@@ -222,6 +222,12 @@ def run_job(j, push):
             add.append(rel)
         else:
             event("output_not_committed", job=jid, path=rel, mb=round(o["bytes"] / 2**20, 1))
+    # drop paths that are missing or gitignored (e.g. results/*smoke* logs): a pathspec git does not know fails the commit
+    add = [p for p in add if os.path.exists(os.path.join(ROOT, p))]
+    ign = subprocess.run(["git", "check-ignore", "--", *add], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    if ign:
+        event("not_committed_ignored", job=jid, paths=",".join(ign))
+    add = [p for p in add if p not in set(ign)]
     subprocess.run(["git", "add", "--", *add], cwd=ROOT, capture_output=True)
     r = subprocess.run(["git", "commit", "-q", "-m", f"run {jid}: {'OK' if ok else 'FAIL'} ({secs:.0f}s)",
                         "--", *add], cwd=ROOT, capture_output=True, text=True)

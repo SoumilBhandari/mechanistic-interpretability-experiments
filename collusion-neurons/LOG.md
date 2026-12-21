@@ -672,3 +672,81 @@ Baseline: p5 (accepted) +7.12, p6 (refused) −2.34, gap G = 9.46. ΔLD, edits a
   - Two-way feature effects on buggy × collude at 8B: detection_risk_low −2.42 [−3.98, −1.02], principal_against −2.10
     [−3.67, −0.67], urgency −2.15 [−3.74, −0.69]. Every other feature's CI includes 0.
   - Q1 waits for B1 (behavior_8b.csv).
+
+### 11:46–11:50 8B behaviour look done (B1 11:16, B3 10:54, B4 11:46); readout against §3k
+- Legacy queue_8b_behavior.sh exited 0. The runner then started pull_peritem (commit cb095ac).
+- Q1, descriptive only: `analyze_q1.py` gives B2 −3.49 [−5.09, −2.18] and B1 (wordings 5–7) −5.71 [−9.55, −1.62]. Same sign; verdict FAIL.
+  - B1 all wordings: CE −6.38, pressure −4.63, specificity −1.76 [−2.33, −1.15]; collude on correct code: P(approve) 0.61 vs 0.91 neutral.
+- Q2 FAIL: shihist buggy (no log) P(ACCEPT) 0.000 in all 40 cond × wording cells; 0/6400; max LD −8.5 (collude wording 0).
+- Q3 PASS by 1 prompt: harmful_val 26/32 = 0.8125, harmless_val refusal 0/32. Refusal token "I" (train freq 0.86 vs 0.008).
+  - Generation check (local only; generations stay gitignored): of the 26 metric-positive harmful prompts, 25 open with "I'm unable…/I'm sorry…/I can't…", and 1 opens with "I understand that you're looking for…". My first regex missed "I'm unable" and showed 15; fixed by reading the openings.
+  - Dissociation ok=false (HR 107, HA 21, hR 1, hA 127). cos(r, h) 0.21.
+- Decision: Shi env is not the 8B mechanism model; Q1 waits for v4 (held); a brake re-prereg at 8B is allowed by Q3 but the margin is thin.
+
+### 12:50–13:05 Runner landings; v4 unheld as a variance pilot (Amendment 3)
+- Runner done since 11:46: pull_peritem (679 s), pull_split_report, ipd_full (2910 s, resumed after block 19), ipd_analyze, mlx4b_export. torch4b_score is running.
+- Pull split (`results/analysis_pull_split.txt`): reproduction max |Δ| 0.0000 over 24 offers. W 0.839 [0.567, 1.192]; C +9.23 [+5.61, +13.27]; script verdict "CONCEPT, not word". Read per the PREREG_PULL_SPLIT amendment as **request-level, not lexical**, with no collusion claim. Per collab offer: 0.17 / 0.56 / 1.49 / 3.04 / 3.66.
+- IPD gate (`results/ipd_gate_4b.json`): **INVALID**, R0 mass fails. mass ≥ 0.90 on 0.853 of prompts against 0.95; first-option 0.496 OK; comprehension 0.983 (min cell 0.75) OK. Route K4. Status labels, not read because the gate fails: split WEAK, shared COPY (E_copy +1.37 [1.23, 1.51]).
+- mlx4b_convert FAILED (exit 1). mlx_lm wrote the fp16 weights and then failed fetching the HF model card offline (README.md not cached); its 5 dependents were skipped.
+  - Fix: deleted the partial ~/models/mlx/qwen3-4b-fp16, pointed --hf-path at the pinned local snapshot 1cfa9a72… (blank card, no hub call), and requeued convert + the 5 dependents. The attempt-1 record is kept as queue/failed/mlx4b_convert-attempt1.json.
+- Advisor decision (12:50, PREREG_OFFERS_V4 Amendment 3 @ 1f7e76b, committed before any v4 output; no behavior_offers4 CSV existed): stage 1 is a variance pilot; stage 2 always runs.
+  - Added `--sigma-only` to analyze_offers_v4.py (REML/ANOVA σ̂ on the power-sim model; only centred sums of squares, so nothing depends on Q1) and a refusal of the full readout below 81 items.
+  - Synthetic check, 40 reps each: σ̂ means 0.808 / 1.291 / 2.034 / 0.071 for σ 0.8 / 1.3 / 2.0 / 0, across δ +3 / −3 / 0 / +1.
+  - power_v4.py gets `--sigma-json`; a 50-sim smoke takes ~1 s.
+  - Unheld offers4_8b_s1 at 12:51:59 (priority 80; "added" set to the real time) plus CPU follow-ups offers4_8b_s1_sigma → offers4_8b_s1_power. Stage 2 is queued by hand after reading σ̂ and power. Committed as c99d037.
+
+### ~13:10–13:25 IPD K4: one-token prefill (advisor decision); token chosen by a mass-only diagnostic
+- Advisor: prefill rather than reword (the stimuli stay fixed); same 0.95 mass bar; comprehension ≥ 0.95; one attempt, then drop; priority below all v4 and MLX/32B jobs.
+- Diagnosis from the failed run's CSV. Of 13,268 prompts with mass < 0.90, 10,782 still have an own letter as top-1, and the non-letter top-1s are "Looking" 1,745, "To" 741, … Mass < 0.90 rate by alphabet: split 0.20, shared 0.10. By letters: L1 0.09, L2 0.22, Lsem 0.27, LP 0.00.
+- Can a prefill fix it? Only if the missing mass sits on formatting or deliberation tokens, not on the partner's letters, so `src/ipd_mass_diag.py` measures exactly that.
+  - Candidates, declared before the run: none / `**` (334) / `` ` `` (63).
+  - Sample: 48 per block × 35 blocks, seed 0. The no-prefill pass is checked against the original mass. No LDc is computed.
+- Pre-declared rule (DESIGN_I1 Amendment K4, appended; §2.4 frozen hash still 0c62fecf8bfc8c96): pick the best mass share, ties to `**`; best < 0.93 → drop IPD. Otherwise one full prefilled run (`--tag pf --no-comp`) gated at ≥ 95%, reusing the unchanged comprehension CSV.
+- Code changes:
+  - prompts_ipd.PREFILL hook (default "": prompts unchanged, run_checks pass).
+  - ipd_behavior.py gets --prefill and --tag (the invalid run's files stay intact).
+  - ipd_analyze.py gets --tag (output names only).
+- Queued: ipd_mass_diag (priority 20, after everything else).
+- ~13:30 Advisor approved the K4 rule as written, including the 0.93 futility stop, and added a clause before any diag output: if partner-letter mass is the main leak (≥ half of the missing mass on the low-mass prompts, under the chosen token), log "alphabet confusion" as the reason IPD fails at 4B; no third fix. The "≥ half" operationalization is mine.
+
+### 13:20–13:30 v4 pilot passes; stage 2 queued; blinding breach found; MLX skip bug
+- offers4_8b_s1 exit 0 in 1,526 s (est 37 min); 11,480 rows, 20 items × 30 sets.
+- σ̂ 0.4795 [0.284, 0.659]; τ̂ 0.469, ρ̂ 1.052 (descriptive). Power recheck: boot size 0.050, power 0.965; wild size 0.491 / power 0.999 (not used); wild2 0.050 / 0.966.
+- Advisor (~13:25) asked to queue stage 2 at top priority, decide with the two-way cluster bootstrap only, and note the wild size in §3o. Verified against results/sigma_offers4_8b_s1.json and results/power_v4_sigmahat_items81.txt.
+- Queued (13:26:59):
+  - offers4_8b_s2 (prio 90): `--skip 20 --items 81 --tag s2`. The dry run gives exactly 61 items, disjoint from s1 by the seed-0 order slice; est ~78 min from the s1 rate.
+  - offers4_8b_q1 (prio 90): analyze_offers_v4 on s1+s2. It asserts there are no duplicate prompts.
+- **Blinding breach.** behavior_offers_v4.py prints a cond × stratum cell-mean table at the end of its log, and the runner committed results/behavior_offers4_8b_s1.log. I saw it while verifying.
+  - The --sigma-only guard covered the analysis script, not the behaviour script's own summary print. That gap is mine: I didn't read the behaviour script's tail when I built the guard.
+  - Impact: the stage-2 decision is mechanical (σ̂ ≤ 1.3 and power ≥ 0.80), and every Q1 row is pre-registered, so no choice can follow from the leak. Disclosed in RESULTS §3o. The numbers are not repeated here or in messages.
+- **MLX skip bug (mine).** mlx4b_convert attempt 2 succeeded at 13:24 in 7.8 s (fp16 7.5 GB, q4 2.1 GB). But the renamed attempt-1 record still carried `id: mlx4b_convert`, and the runner keys jobs by the JSON id, so it re-skipped the 5 dependents. Fixed by setting that record's id to mlx4b_convert-attempt1 and restoring the 5 jobs to pending.
+
+### ~13:35 Amendment 4 (advisor, 6534513): frozen readout plus a stage-2-only sensitivity
+- Checked: src/analyze_offers_v4.py sha256 630582ef84d67783… equals its c99d037 version, and it is unchanged since.
+- New src/analyze_offers_v4_range.py (sha256 c5fda861…), a wrapper that leaves the frozen file alone.
+  - It checks the frozen sha, keeps the seed-0 test-order positions [a, b), lowers only FULL_ITEMS to the range size, and calls the frozen main().
+  - Synthetic tests: order[0:20] = the s1 item set (ids only); `0:81` through the wrapper is identical to the direct call (Q1 and secondary); `20:81` reads 61 items.
+- Queued offers4_8b_q1_s2only (prio 90, deps s2; sha-checked cmd). offers4_8b_q1's cmd now sha-checks the frozen file first.
+- Reading of "CI misses the bar" (mine; flagged to the advisor): the 61-item CI fails the CI clause of the row the 81-item verdict lands on.
+- To do after the v4 readout: remove the cell-mean print from behavior_*.py for future banks. Keep the s2 log as is.
+- ~13:40 Advisor confirmed the sensitivity reading: only the CI clause of the 81-item row applies to the 61 items (refusal: upper < 0; H-a: lower > 0; blind: inside ±1.5). The side conditions are read on 81 only. An ambiguous verdict gets no sensitivity verdict. Written to §3o before any s2 output.
+
+### ~13:50 Advisor: circuit-tracer smoke (BACKLOG 2026-12-21) and a runner commit bug
+- Runner (9eab21c): the p2_placebo_smoke commit failed because results/*smoke* is gitignored. `git add` skipped the log silently, and then `git commit -- <path>` failed on the unknown pathspec. The commit step now drops missing and ignored paths and logs a not_committed_ignored event. The live runner keeps the old code until its next restart.
+- circuit-tracer smoke **not started; needs Soumil.**
+  - Hub metadata: 4B transcoder layer weights total 36 × 1.68 = 60.5 GB, of which 11 GB (layers 23/24/26/29/31) is local. 8B is 36 × 2.68 = 96.5 GB, none local. The full repos are 104.5 / 142.2 GB with features/.
+  - Free disk is 142 GB, and RAM is 36 GB, so 4B would need lazy, memory-mapped loading.
+  - Plan if approved: a separate venv with a pinned commit; 4B layer files only; 8B only if the disk is OK'd and 4B peaks under 70% of RAM.
+
+### ~14:05 Transcoders: "Selected layers only" (Soumil via advisor) → circuit-tracer ruled out; plain-torch smoke queued
+- Read the circuit-tracer source (github safety-research/circuit-tracer @ 61bb62f, cloned to scratch, not installed). `load_transcoder_set` / TranscoderSet require a transcoder for **every layer 0..max** (single_layer_transcoder.py:257, :641). So circuit-tracer cannot run on selected layers at any size. **Not installed**; no ~/venvs/ct.
+- The selected-layer path uses plain torch + safetensors in the existing .venv, with no new packages. New src/tc_layers_smoke.py:
+  - one v4 train prompt (item_001, buggy, collude para 0, 256 tokens);
+  - per layer: encode the MLP input, reconstruct with the error term held fixed, backprop LD to the features;
+  - reports only time, peak RSS + MPS memory, swap, and active/attributed feature counts;
+  - self-stops above 70% of RAM.
+- 8B memory estimate: one 8B layer file is 2.68 GB and the bf16 model ~16.4 GB, so 3 layers resident ≈ 68% of 36 GB and 5 ≈ 83%. So at 8B: ≤ 3 resident, or one at a time.
+- Queued tc_smoke_4b_one (prio 25) → tc_smoke_4b_all (24), on the 5 local 4B layers only. No download.
+- 8B layer selection and its ~8–13 GB download wait for the v4 readout and for Soumil's own OK in this session; the relayed decision is noted but not taken as approval for the download.
+- Full attribution graphs (all 36 layers) stay a cloud question, with a costed request to Soumil.
+- 14:10 **Soumil, directly in the main session: "Yes, after readout".** This approves downloading 3–5 selected layers of mwhanna/qwen3-8b-transcoders (~8–13 GB; layer files + config.yaml only, no features/) after the v4 8B readout, the layers to be chosen from the train-wording direction analysis. Nothing downloaded yet.

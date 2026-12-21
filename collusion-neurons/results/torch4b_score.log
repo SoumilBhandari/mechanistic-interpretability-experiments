@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 26358.03it/s]
+scored 12800 prompts in 651s -> results/scores_review_4b_torch.csv

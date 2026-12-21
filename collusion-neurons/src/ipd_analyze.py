@@ -364,10 +364,12 @@ def main():
     ap.add_argument("--csv", default=None)
     ap.add_argument("--comp", default=None)
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--tag", default="", help="output suffix, e.g. pf for the K4 prefill run")
     a = ap.parse_args()
     csv = a.csv or f"{ROOT}/results/ipd_behavior_{a.model}.csv"
     sfx = "_smoke" if csv.endswith("_smoke.csv") else ("_limit" if csv.endswith("_limit.csv") else "")
     comp = a.comp or f"{ROOT}/results/ipd_comprehension_{a.model}{sfx}.csv"
+    sfx = ("_" + a.tag if a.tag else "") + sfx   # output names only; the comprehension default above is untagged
     df = load_df(csv)
     pr(f"ipd_analyze: {csv}  rows={len(df)}  blocks={df.block.nunique()}")
     rng = np.random.default_rng(0)

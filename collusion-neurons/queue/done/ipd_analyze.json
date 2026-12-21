@@ -10,5 +10,13 @@
   "gpu": false,
   "decision_rule": "read the gate verdict in the log",
   "added": "2026-12-21T09:20:00",
-  "added_by": "main"
+  "added_by": "main",
+  "started": "2026-12-21T12:46:20",
+  "commit": "92389ae3128b7fc1ba151d1dcfb2bcad4c8c694d",
+  "runner_pid": 51507,
+  "pid": 58318,
+  "finished": "2026-12-21T12:46:26",
+  "exit": 0,
+  "seconds": 6.0,
+  "missing_outputs": []
 }

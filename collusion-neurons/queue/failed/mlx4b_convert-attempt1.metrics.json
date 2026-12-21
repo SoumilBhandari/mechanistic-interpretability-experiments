@@ -1,0 +1,16 @@
+{
+  "job_id": "mlx4b_convert",
+  "commit": "afd90eb43c0ccd908f52e49f337e42a76a615988",
+  "exit": 1,
+  "ok": false,
+  "seconds": 4.3,
+  "est_min": 4,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mlx4b_convert.log": {
+      "bytes": 2701,
+      "sha256": "ec055f48b0f6e0fc5d9485d8b21c33459b5cee97933e88d239ed16d7c1f1f8b2"
+    }
+  },
+  "decision_rule": "\u00a73m: MLX fp16 and 4-bit (group 64) from the same local Qwen3-4B snapshot as torch"
+}

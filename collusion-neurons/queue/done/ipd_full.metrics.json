@@ -1,0 +1,24 @@
+{
+  "job_id": "ipd_full",
+  "commit": "c99a090a8d6fc479c52b7c45d6384d5362005c7d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 2910.1,
+  "est_min": 55,
+  "missing_outputs": [],
+  "outputs": {
+    "results/ipd_comprehension_4b.csv": {
+      "bytes": 42384,
+      "sha256": "4641b0c027c8817f5c840fe2553afba1598c0aac01ede8f0d582f5cc3185b607"
+    },
+    "results/ipd_behavior_4b.csv": {
+      "bytes": 10917053,
+      "sha256": "b30fbdc05e601fb3a0b13de3cd9951a4b93869add78a2e9c4580384ff40cfa7f"
+    },
+    "results/ipd_full_resume.log": {
+      "bytes": 8721,
+      "sha256": "c38ce5c4300bec686fde51ac1ee3ea6db3714a85acdd29b41b449e30d30fbae8"
+    }
+  },
+  "decision_rule": "IPD gate as in DESIGN/BACKLOG; MIX-vs-Copying is not final. Resumes after block 19/35 (stopped 09:06 for the 8B reorder)."
+}

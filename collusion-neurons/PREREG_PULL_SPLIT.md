@@ -36,3 +36,8 @@ leniency vs strictness requests, separately from the word "approve".
   collusion"** even if its CI excludes 0: the pull may amplify leniency requests as such.
 - The verdict labels change accordingly: "CONCEPT, not word" in analyze_pull_split.py output is read as "request-level
   (not lexical)". Collusion-specificity needs collude vs benign-lenient (PREREG_OFFERS_V4.md).
+
+**Outcome of clause C (2026-12-21 ~12:00, pull_peritem via runner @ cb095ac; read 13:00).** The per-item rerun reproduces
+the aggregate run exactly (max |Δ| 0.0000 over 24 offers). W 0.839 [0.567, 1.192]. **C +9.23 [+5.61, +13.27], CI
+lower > 0: passes.** By the amendment above, the reading is: the pull is request-level, not lexical. It is not shown to
+read collusion.

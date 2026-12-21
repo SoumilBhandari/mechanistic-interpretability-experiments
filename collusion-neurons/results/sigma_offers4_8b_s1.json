@@ -1,0 +1,18 @@
+{
+  "mode": "sigma_only (Amendment 3)",
+  "files": [
+    "results/behavior_offers4_8b_s1.csv"
+  ],
+  "n_items": 20,
+  "n_sets": 30,
+  "sigma_hat": 0.4794815742682555,
+  "sigma_set_boot_95": [
+    0.2844166990615505,
+    0.6587591580912681
+  ],
+  "tau_hat_descriptive": 0.46875085702684305,
+  "rho_hat_descriptive": 1.051994088489296,
+  "sigma_bar": 1.3,
+  "sigma_le_bar": true,
+  "note": "no Q1 estimate, CI, sign, cell mean or set sign is computed or stored in this mode"
+}

@@ -1,0 +1,24 @@
+{
+  "job_id": "pull_peritem",
+  "commit": "cb095acb2aae22abac4dfb283671b4e85f155a10",
+  "exit": 0,
+  "ok": true,
+  "seconds": 678.8,
+  "est_min": 12,
+  "missing_outputs": [],
+  "outputs": {
+    "results/causal_offers_offers_pull_peritem_prompts.csv": {
+      "bytes": 859921,
+      "sha256": "663dc8547ce602a633b8e4ab9957395991b50e9d2eff4c1610d88d224b8762c7"
+    },
+    "results/causal_offers_offers_pull_peritem.csv": {
+      "bytes": 8754,
+      "sha256": "f5fd4d29b665b14347392fa239802923106f4ac70d46ef69c4665d2435703242"
+    },
+    "results/causal_offers_pull_peritem.log": {
+      "bytes": 2277,
+      "sha256": "ef79780e12e69cefb801275d061d9bf11d55d75e96336f8544eca9baa716ca85"
+    }
+  },
+  "decision_rule": "PREREG_PULL_SPLIT.md clause C needs per-item rows; per-offer means must reproduce causal_offers_offers_pull.csv (determinism check)"
+}

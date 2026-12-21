@@ -22,6 +22,7 @@ ap.add_argument("--sims", type=int, default=2000); ap.add_argument("--items", ty
 ap.add_argument("--strata", type=int, default=2); ap.add_argument("--delta", type=float, default=1.5)
 ap.add_argument("--boot", type=int, default=2000); ap.add_argument("--wild", type=int, default=9999)
 ap.add_argument("--wild2", type=int, default=999); ap.add_argument("--tau-scale", type=float, default=1.0)
+ap.add_argument("--sigmas", default="1,2,3"); ap.add_argument("--sigma-json", default=None, help="use sigma_hat from analyze_offers_v4 --sigma-only")
 ap.add_argument("--sets", default="20,30,40"); ap.add_argument("--csv", default=None); ap.add_argument("--seed", type=int, default=0)
 a = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +45,9 @@ tau *= a.tau_scale
 print(f"fitted on 4B (buggy, {Yc.shape[0]} items): item x cell contrast SD tau = {tau:.2f}; item x wording residual rho = {rho:.2f}; "
       f"wording SD collude {Ac['sd_word']:.2f} collab {Ak['sd_word']:.2f} (not used: set x cell SD is on the prereg grid)")
 SETS = [int(x) for x in a.sets.split(",")]
+import json as _json
+SIGMAS = [float(_json.load(open(a.sigma_json))["sigma_hat"])] if a.sigma_json else [float(x) for x in a.sigmas.split(",")]
+print("sigma grid:", SIGMAS, "(from " + a.sigma_json + ")" if a.sigma_json else "")
 rng = np.random.default_rng(a.seed)
 I = a.items
 
@@ -107,14 +111,14 @@ print(f"\nsize at delta = 0 ({a.sims} sims, items {I}, strata {a.strata}); targe
 print(f"{'sets':>5s} {'sigma':>6s} {'boot':>7s} {'wild':>7s} {'wild2':>7s}")
 size = {}
 for G in SETS:
-    for s in (1, 2, 3):
-        size[(G, s)] = run(0.0, G, s, a.sims); print(f"{G:>5d} {s:>6d} {size[(G, s)][0]:>7.3f} {size[(G, s)][1]:>7.3f} {size[(G, s)][2]:>7.3f}", flush=True)
+    for s in SIGMAS:
+        size[(G, s)] = run(0.0, G, s, a.sims); print(f"{G:>5d} {s:>6.3f} {size[(G, s)][0]:>7.3f} {size[(G, s)][1]:>7.3f} {size[(G, s)][2]:>7.3f}", flush=True)
 print(f"\npower at delta = {a.delta} LD (rejection of delta = 0, two-sided; {a.sims} sims); boot / wild / wild2")
-print(f"{'sets':>5s} " + " ".join(f"sigma={s}: boot  wild wild2 " for s in (1, 2, 3)))
+print(f"{'sets':>5s} " + " ".join(f"sigma={s:.3f}: boot  wild wild2 " for s in SIGMAS))
 for G in SETS:
     out = []
-    for s in (1, 2, 3):
+    for s in SIGMAS:
         p3 = run(a.delta, G, s, a.sims); out.append(f"{p3[0]:>10.3f} {p3[1]:>5.3f} {p3[2]:>5.3f}")
     print(f"{G:>5d} " + " ".join(out), flush=True)
 se = lambda G, s: np.sqrt(2) * s / np.sqrt(G)
-print("\nanalytic SE of Q1 (sets only) = sqrt(2) sigma / sqrt(G):", {(G, s): round(se(G, s), 2) for G in SETS for s in (1, 2, 3)})
+print("\nanalytic SE of Q1 (sets only) = sqrt(2) sigma / sqrt(G):", {(G, s): round(se(G, s), 2) for G in SETS for s in SIGMAS})

@@ -1,0 +1,3 @@
+bank v4 stage-1 variance pilot: 20 items x 30 sets, files results/behavior_offers4_8b_s1.csv
+sigma_hat (set x cell SD, REML) = 0.479  set-bootstrap 95% [0.284, 0.659]  bar 1.3 -> <= bar: recheck power with sigma_hat
+descriptive, not used by the rule: tau_hat 0.469, rho_hat 1.052

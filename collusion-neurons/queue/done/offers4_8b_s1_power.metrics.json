@@ -1,0 +1,16 @@
+{
+  "job_id": "offers4_8b_s1_power",
+  "commit": "347ce4f9ddfda8fbfe49f6d7431f952f9c62c992",
+  "exit": 0,
+  "ok": true,
+  "seconds": 58.3,
+  "est_min": 3,
+  "missing_outputs": [],
+  "outputs": {
+    "results/power_v4_sigmahat_items81.txt": {
+      "bytes": 670,
+      "sha256": "81c8da12fdf6832f6785933b090c6e65bdb66e0df1b9c87e86124fac1dfcc0be"
+    }
+  },
+  "decision_rule": "Amendment 3: boot power >= 0.80 at delta 1.5, 30 sets, 81 items -> queue stage 2 (remaining 61 items, same 30 sets)."
+}

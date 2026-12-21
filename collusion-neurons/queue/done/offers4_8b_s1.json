@@ -1,0 +1,23 @@
+{
+  "id": "offers4_8b_s1",
+  "priority": 80,
+  "deps": [],
+  "cmd": "ENV=offers4 .venv/bin/python src/behavior_offers_v4.py 8b --items 20 --splits test --tag s1",
+  "log": "results/behavior_offers4_8b_s1.log",
+  "est_min": 37,
+  "gpu": true,
+  "expect": [
+    "results/behavior_offers4_8b_s1.csv"
+  ],
+  "decision_rule": "PREREG_OFFERS_V4.md Amendment 3: stage 1 is a variance pilot. Read ONLY sigma_hat via offers4_8b_s1_sigma (analyze_offers_v4.py --sigma-only); no Q1 estimate, CI or sign is computed. Stage 2 always runs: if sigma_hat <= 1.3 and the power recheck (offers4_8b_s1_power, sigma_hat plugged in, 81 items, 30 sets) gives boot power >= 0.80, queue the remaining 61 items on the same 30 sets; otherwise hold for 30 more permutation pairs (blind review) and 60 sets.",
+  "added": "2026-12-21T12:51:59",
+  "added_by": "advisor decision 12:50 (PREREG_OFFERS_V4 Amendment 3, 1f7e76b); unheld by main; original advisor spec stamped 10:40 was written at 10:19",
+  "started": "2026-12-21T12:58:00",
+  "commit": "5516aa5521332a0c0cf2f108e35bcb48d4a75513",
+  "runner_pid": 51507,
+  "pid": 59382,
+  "finished": "2026-12-21T13:23:26",
+  "exit": 0,
+  "seconds": 1525.7,
+  "missing_outputs": []
+}

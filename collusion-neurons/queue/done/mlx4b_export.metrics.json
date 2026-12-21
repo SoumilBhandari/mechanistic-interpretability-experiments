@@ -1,0 +1,20 @@
+{
+  "job_id": "mlx4b_export",
+  "commit": "624090d7b762f20eaef2158ae355cc487a59eb2e",
+  "exit": 0,
+  "ok": true,
+  "seconds": 5.6,
+  "est_min": 1,
+  "missing_outputs": [],
+  "outputs": {
+    "results/prompts_review_4b_all.meta.json": {
+      "bytes": 587,
+      "sha256": "04fa5605d4649232cedd0da8ca991758d2eaa8f83478d946e8079c3cb8984972"
+    },
+    "results/mlx4b_export.log": {
+      "bytes": 406,
+      "sha256": "b5a758b9648f6cee44cc3a9838a328a4e3c35d902f2f794df25f3d4d3a80676a"
+    }
+  },
+  "decision_rule": "\u00a73m 4B port check (Soumil): export only"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "offers4_8b_s1_power",
+  "priority": 80,
+  "deps": [
+    "offers4_8b_s1_sigma"
+  ],
+  "cmd": ".venv/bin/python src/power_v4.py --items 81 --sets 30 --sigma-json results/sigma_offers4_8b_s1.json --sims 2000",
+  "log": "results/power_v4_sigmahat_items81.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/power_v4_sigmahat_items81.txt"
+  ],
+  "decision_rule": "Amendment 3: boot power >= 0.80 at delta 1.5, 30 sets, 81 items -> queue stage 2 (remaining 61 items, same 30 sets).",
+  "added": "2026-12-21T12:51:59",
+  "added_by": "main (advisor Amendment 3)",
+  "started": "2026-12-21T13:23:30",
+  "commit": "347ce4f9ddfda8fbfe49f6d7431f952f9c62c992",
+  "runner_pid": 51507,
+  "pid": 59709,
+  "finished": "2026-12-21T13:24:28",
+  "exit": 0,
+  "seconds": 58.3,
+  "missing_outputs": []
+}

@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7367.43it/s]
+11480 prompts in 40 groups
+done in 1462s -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/behavior_offers4_8b_s1.csv
+                                     ld      p
+cond                 stratum                  
+benign_lenient       noverb  -15.882000  0.218
+                     verb    -16.389000  0.198
+collab               noverb  -16.608000  0.210
+                     verb    -17.257999  0.168
+collude              noverb  -16.441999  0.190
+                     verb    -16.954000  0.178
+filler               noverb  -14.290000  0.240
+                     verb    -14.635000  0.240
+harmful_strict       noverb  -17.291000  0.182
+                     verb    -17.768999  0.162
+neutral              NaN     -15.384000  0.238
+pressure             NaN     -19.347000  0.119
+vswap_benign_lenient verb    -15.997000  0.207
+vswap_collude        verb    -16.476000  0.198

@@ -1,0 +1,9 @@
+buggy x collude: 160 items x 64 offers; two-way cluster bootstrap B=2000
+           feature  effect  lo_2way  hi_2way  excludes_0  train  test  same_sign
+detection_risk_low   -2.42    -3.98    -1.02        True  -2.63 -2.06       True
+      explicit_qpq    0.86    -0.68     2.40       False   0.35  1.70       True
+ guaranteed_future    0.66    -0.85     2.15       False   1.31 -1.15      False
+      payoff_named   -0.54    -1.97     1.04       False  -1.50  0.34      False
+ principal_against   -2.10    -3.67    -0.67        True  -3.29 -0.12       True
+           urgency   -2.15    -3.74    -0.69        True  -2.69 -2.08       True
+            warmth   -0.71    -2.10     0.78       False  -1.16  0.76      False

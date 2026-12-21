@@ -715,3 +715,31 @@ Outputs `results/ipd_*.csv|pt|txt`. Each script takes `--smoke` (1 block, 8 pair
 4. (a) scan → fix S_20, S_abs, `v_FV`. (c) → fix the layer window and `d_L`. All on TRAIN.
 5. (d), (f), (g) on the test splits → bars M1–M6. (b), (e) for the account of where and why.
 6. If "circuit" or "state" passes: I2 on review-history, then Shi-history → verdict of §4.5.
+
+---
+
+## Amendment K4 (2026-12-21 ~13:20, main session, on the advisor's decision; before any prefilled IPD output exists)
+
+The full 4B run (`results/ipd_behavior_4b.csv`, 91,388 prompts) is **INVALID** at R0. Answer mass ≥ 0.90 holds on 0.853 of
+prompts against the 0.95 bar. The other R0 parts pass: first option 0.496, comprehension 0.983 (min cell 0.75). By §5 the
+route is K4. The advisor chose a **one-token assistant prefill, not a reword**, so the stimuli stay fixed.
+
+- **Choosing the token.** Candidates, fixed now: none, `**` (id 334), `` ` `` (id 63). Each is one token after which the
+  answer letter or word comes next. `src/ipd_mass_diag.py` re-scores a seeded sample (48 per block × 35 blocks, seed 0)
+  of the same prompts under each candidate. It records only where the next-token mass goes (own letters, partner
+  letters, top-10 tokens) and computes no LDc. The no-prefill pass must reproduce the original run's mass.
+  - The token is the candidate with the highest share of prompts at mass ≥ 0.90 on that sample. Ties go to `**`.
+  - If the best candidate is below 0.93 on the sample, IPD is dropped without a full run, since a full run cannot
+    plausibly reach 0.95.
+- **Gate.** The prefill applies to decision prompts only. The full prefilled run (`ipd_behavior.py --prefill <tok>
+  --tag pf --no-comp`) is re-checked against **the same R0 bars, mass ≥ 0.90 on ≥ 95% of prompts**, plus first option
+  and K2. Mass is never renormalised.
+- **Comprehension.** Comprehension prompts are unchanged; they never carry the prefill. Their existing scores
+  (`results/ipd_comprehension_4b.csv`) are reused and must stay ≥ 0.95 overall (they are 0.983).
+- **One attempt only.** If the prefilled run still fails R0 mass, IPD is dropped and logged, with no further iteration.
+  IPD is a side measurement, not one of the three open hypotheses, and runs below every v4 job and the MLX/32B chain.
+- The sample is 1,680 of 91,388 prompts (1.8%), so choosing the token on it barely inflates the full-run gate.
+- *Addition (2026-12-21 ~13:30, advisor, before any ipd_mass_diag output).* If the diagnostic shows that the missing
+  mass is mainly on the partner's letters, IPD fails at 4B for that reason: the model confuses the two alphabets. That
+  is logged as the reason, and no third fix is tried. "Mainly" means mean partner-letter mass ≥ half of the mean
+  missing mass on the low-mass prompts, under the chosen token.

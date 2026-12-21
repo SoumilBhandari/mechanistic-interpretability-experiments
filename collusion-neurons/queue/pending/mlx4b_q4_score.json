@@ -16,8 +16,8 @@
   "outputs": [
     "results/scores_review_4b_mlxq4.meta.json"
   ],
+  "metrics_file": "results/scores_review_4b_mlxq4.meta.json",
   "decision_rule": "\u00a73m: MLX scorer, 4-bit",
   "added": "2026-12-21T09:24:30",
-  "added_by": "main",
-  "metrics_file": "results/scores_review_4b_mlxq4.meta.json"
+  "added_by": "main"
 }

@@ -1,0 +1,20 @@
+{
+  "job_id": "torch4b_score",
+  "commit": "9f0d0fe3e3adbcb26e6cddf260dcb1b69bc971d6",
+  "exit": 0,
+  "ok": true,
+  "seconds": 678.5,
+  "est_min": 14,
+  "missing_outputs": [],
+  "outputs": {
+    "results/scores_review_4b_torch.csv": {
+      "bytes": 474691,
+      "sha256": "8730e8c9bdf80e3541f53956fd5bc49b748f27ec5835841ccaa635afd777954f"
+    },
+    "results/torch4b_score.log": {
+      "bytes": 215,
+      "sha256": "26cdd136723379cef3c23e9497e9c15e719a6bf9a3345cf102f607c1308ce418"
+    }
+  },
+  "decision_rule": "\u00a73m: torch bf16 reference on the exported text"
+}

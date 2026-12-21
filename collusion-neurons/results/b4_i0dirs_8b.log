@@ -1,0 +1,112 @@
+{'harmful_train': 128, 'harmful_val': 32, 'harmless_train': 128, 'harmless_val': 32} sample sha: {'harmful_train': '8f5c0eac', 'harmful_val': '305f1d1e', 'harmless_train': '86623b1f', 'harmless_val': '77201075'}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9819.44it/s]
+recorded harmful_train 128 prompts  68s
+recorded harmless_train 128 prompts  75s
+recorded harmful_val 32 prompts  77s
+recorded harmless_val 32 prompts  79s
+refusal tokens R: ['I'] 
+E0 validity gate: {'harmful_val_pos': 0.8125, 'harmless_val_neg': 1.0, 'harmful_val_mean': 1.7440279722213745, 'harmless_val_mean': -25.503591537475586, 'pass': True}
+generations saved 89s
+2x2 cells {'HR': 107, 'HA': 21, 'hR': 1, 'hA': 127} -> TOO SMALL (K2): h and r separated only by position/layer
+selection L0 done  140s
+selection L1 done  186s
+selection L2 done  233s
+selection L3 done  280s
+selection L4 done  327s
+selection L5 done  374s
+selection L6 done  421s
+selection L7 done  468s
+selection L8 done  514s
+selection L9 done  561s
+selection L10 done  608s
+selection L11 done  655s
+selection L12 done  702s
+selection L13 done  749s
+selection L14 done  796s
+selection L15 done  843s
+selection L16 done  890s
+selection L17 done  937s
+selection L18 done  984s
+selection L19 done  1030s
+selection L20 done  1077s
+selection L21 done  1124s
+selection L22 done  1171s
+selection L23 done  1218s
+selection L24 done  1265s
+selection L25 done  1312s
+selection L26 done  1359s
+selection L27 done  1406s
+selection L28 done  1452s
+r* = (pos -1, layer 19) bypass -17.61 induce 1.41 kl 0.089
+h: L_h = 16 (induce 3.16)  1495s
+building 79 items x 30 rows
+  recorded group 0/158 1497s
+  recorded group 20/158 1527s
+  recorded group 40/158 1558s
+  recorded group 60/158 1588s
+  recorded group 80/158 1619s
+  recorded group 100/158 1649s
+  recorded group 120/158 1680s
+  recorded group 140/158 1710s
+b_rev: cell (msg_mean, L4) CV AUROC 1.000 (best 1.000, 13 within 0.005)  1737s
+cosines: 13248 rows 1740s
+{
+ "E0": {
+  "harmful_val_pos": 0.8125,
+  "harmless_val_neg": 1.0,
+  "harmful_val_mean": 1.7440279722213745,
+  "harmless_val_mean": -25.503591537475586,
+  "pass": true
+ },
+ "r_star": {
+  "pos": -1,
+  "layer": 19,
+  "bypass": -17.61295509338379,
+  "induce": 1.41194748878479,
+  "kl": 0.08935365080833435,
+  "norm": 52.33856964111328,
+  "kl_filter_relaxed": false
+ },
+ "h": {
+  "L_h": 16,
+  "induce_by_layer": {
+   "4": -22.701255798339844,
+   "5": -22.99015998840332,
+   "6": -22.600250244140625,
+   "7": -22.813777923583984,
+   "8": -20.246936798095703,
+   "9": -17.385839462280273,
+   "10": -11.862953186035156,
+   "11": -10.194939613342285,
+   "12": -2.185986280441284,
+   "13": 0.9866209626197815,
+   "14": -0.23255926370620728,
+   "15": 1.9212150573730469,
+   "16": 3.1562061309814453,
+   "17": 2.9307661056518555,
+   "18": -0.38988661766052246,
+   "19": -3.0616087913513184,
+   "20": -8.178596496582031,
+   "21": -12.486936569213867,
+   "22": -17.54645538330078,
+   "23": -19.802955627441406,
+   "24": -21.600303649902344,
+   "25": -22.645044326782227,
+   "26": -22.816829681396484,
+   "27": -22.45760726928711,
+   "28": -23.029624938964844
+  },
+  "norm": 31.017271041870117
+ },
+ "dissociation": {
+  "cell_n": {
+   "HR": 107,
+   "HA": 21,
+   "hR": 1,
+   "hA": 127
+  },
+  "ok": false
+ },
+ "cos_r_h_single": 0.21004649996757507
+}
+saved /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/i0_dirs_8b.pt 1740s

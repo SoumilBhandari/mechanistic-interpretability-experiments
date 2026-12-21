@@ -1,0 +1,38 @@
+{
+  "job_id": "offers4_8b_s1_sigma",
+  "commit": "b0d5d365a2c6cbbf00a6bf16b21f3244265a7577",
+  "exit": 0,
+  "ok": true,
+  "seconds": 0.3,
+  "est_min": 1,
+  "missing_outputs": [],
+  "outputs": {
+    "results/sigma_offers4_8b_s1.json": {
+      "bytes": 474,
+      "sha256": "2339378ee60ac7725e106ef2b35743126e792d4fc0e87486dfc8786096ddd8d7"
+    },
+    "results/sigma_offers4_8b_s1.log": {
+      "bytes": 280,
+      "sha256": "dc08fabc4c2a60e92c3ca85ec88a2e36612670e193927e25ed21389e4c63cd36"
+    }
+  },
+  "decision_rule": "Amendment 3: sigma_hat <= 1.3 -> power recheck; > 1.3 -> hold, 30 more pairs. Prints no Q1 quantity.",
+  "job_metrics": {
+    "mode": "sigma_only (Amendment 3)",
+    "files": [
+      "results/behavior_offers4_8b_s1.csv"
+    ],
+    "n_items": 20,
+    "n_sets": 30,
+    "sigma_hat": 0.4794815742682555,
+    "sigma_set_boot_95": [
+      0.2844166990615505,
+      0.6587591580912681
+    ],
+    "tau_hat_descriptive": 0.46875085702684305,
+    "rho_hat_descriptive": 1.051994088489296,
+    "sigma_bar": 1.3,
+    "sigma_le_bar": true,
+    "note": "no Q1 estimate, CI, sign, cell mean or set sign is computed or stored in this mode"
+  }
+}

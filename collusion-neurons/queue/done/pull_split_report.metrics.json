@@ -1,0 +1,40 @@
+{
+  "job_id": "pull_split_report",
+  "commit": "687e6b228a49614ec11ab73771b0a320e3a92d0d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 0.9,
+  "est_min": 1,
+  "missing_outputs": [],
+  "outputs": {
+    "results/analysis_pull_split.json": {
+      "bytes": 416,
+      "sha256": "579f124aec60eb8f42dd9469fa5a0c989f31597d0c9cb0adf0952db837edc736"
+    },
+    "results/analysis_pull_split.txt": {
+      "bytes": 752,
+      "sha256": "b5ed6ddf3e257ea9cb10d38d13c3068640f1d09e2e07e7ead55889c1610f0958"
+    }
+  },
+  "decision_rule": "PREREG_PULL_SPLIT.md: concept iff W >= 0.5 and C CI lower > 0; word iff W < 0.25; else mixed",
+  "job_metrics": {
+    "with_approv": 13.126687885802468,
+    "without_approv": 11.011766975308642,
+    "collab": 1.7858024691358025,
+    "W_ratio": 0.838883888388839,
+    "W_ratio_ci": [
+      0.5673356569646192,
+      1.192126900207628
+    ],
+    "C": 9.22596450617284,
+    "C_ci": [
+      5.6083251350308645,
+      13.271863425925927
+    ],
+    "verdict": "CONCEPT, not word (bar passes)",
+    "n_items": 81,
+    "n_with": 16,
+    "n_without": 8,
+    "n_collab": 5
+  }
+}

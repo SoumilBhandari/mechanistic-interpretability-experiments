@@ -1,0 +1,19 @@
+{
+  "id": "ipd_mass_diag",
+  "priority": 20,
+  "deps": [],
+  "cmd": ".venv/bin/python src/ipd_mass_diag.py 4b --per-block 48 --seed 0 --prefills ',**,`'",
+  "log": "results/ipd_mass_diag_4b.log",
+  "est_min": 12,
+  "gpu": true,
+  "expect": [
+    "results/ipd_mass_diag_4b.json"
+  ],
+  "outputs": [
+    "results/ipd_mass_diag_4b.csv"
+  ],
+  "metrics_file": "results/ipd_mass_diag_4b.json",
+  "decision_rule": "DESIGN_I1 Amendment K4: token = candidate with highest frac(mass>=0.90) on the sample (ties -> **); best < 0.93 -> drop IPD; else queue ipd_pf_full (--prefill <tok> --tag pf --no-comp) + ipd_pf_analyze (--tag pf --comp results/ipd_comprehension_4b.csv); full run gated at mass>=0.90 on >=95%, one attempt only. No-prefill pass must reproduce the original mass.",
+  "added": "2026-12-21T12:58:01",
+  "added_by": "main (advisor K4 decision ~13:10)"
+}

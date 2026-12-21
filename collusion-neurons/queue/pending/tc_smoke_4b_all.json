@@ -1,0 +1,18 @@
+{
+  "id": "tc_smoke_4b_all",
+  "priority": 24,
+  "deps": [
+    "tc_smoke_4b_one"
+  ],
+  "cmd": "ENV=offers4 .venv/bin/python src/tc_layers_smoke.py 4b --layers 23,24,26,29,31 --resident all",
+  "log": "results/tc_smoke_4b_all.log",
+  "expect": [
+    "results/tc_layers_smoke_4b_all.json"
+  ],
+  "metrics_file": "results/tc_layers_smoke_4b_all.json",
+  "decision_rule": "As tc_smoke_4b_one, with all 5 layers resident; the script refuses to load if the projection is > 70% of RAM. Calibrates the 8B 3-layer-resident estimate.",
+  "est_min": 5,
+  "gpu": true,
+  "added": "2026-12-21T14:09:40",
+  "added_by": "main (advisor ~14:00; Soumil 'Selected layers only' as relayed)"
+}

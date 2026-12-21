@@ -14,12 +14,56 @@ Secondary, no bar: interaction I = [collude - benign] - [harmful_strict - collab
 Stage-2 look (one look, prereg "Kill rule"): stage 1 is decided iff the Q1 CI excludes 0 by more than its own
 half-width (lower > hw or upper < -hw); otherwise stage 2 (all 81 items) is run and its rows decide.
 
-Usage: python src/analyze_offers_v4.py results/behavior_offers4_8b_s1.csv [more csvs, e.g. _s2] [--json out.json]
+Amendment 3 (PREREG_OFFERS_V4.md, 2026-12-21 12:50): stage 1 is a variance pilot. With --sigma-only the script
+estimates ONLY the set x cell SD sigma (REML on the power_v4.py model D[i,s] = delta + a_s + b_i + e_is,
+Var(a_s) = 2 sigma^2; balanced grid, so REML = ANOVA moments truncated at 0) and prints nothing that depends on the
+grand mean (no Q1, CI, sign, cell means or set signs). The full readout refuses to run on fewer than 81 test items.
+The stage-2 half-width look below is superseded by Amendment 3 (stage 2 always runs) and is no longer printed.
+
+Usage: python src/analyze_offers_v4.py results/behavior_offers4_8b_s1.csv --sigma-only --json results/sigma_offers4_8b_s1.json
+       python src/analyze_offers_v4.py results/behavior_offers4_8b_s1.csv results/behavior_offers4_8b_s2.csv [--json out.json]
 """
 import argparse, json
 import numpy as np, pandas as pd
 
 BOOT, SEED, BAND = 2000, 0, 1.5
+FULL_ITEMS, SIGMA_BAR, N_STRATA = 81, 1.3, 2
+
+
+def var_components(M):
+    """M: items x sets, balanced. Returns REML (= truncated ANOVA, balanced) SDs on the power_v4 model.
+    Only centred sums of squares are used, so nothing here depends on the grand mean (Q1)."""
+    I, G = M.shape
+    g = M.mean()
+    ms_s = I * ((M.mean(0) - g) ** 2).sum() / (G - 1)
+    ms_i = G * ((M.mean(1) - g) ** 2).sum() / (I - 1)
+    r = M - M.mean(1, keepdims=True) - M.mean(0, keepdims=True) + g
+    ms_r = (r ** 2).sum() / ((I - 1) * (G - 1))
+    var_a = max((ms_s - ms_r) / I, 0.0)          # Var(a_s) = 2 sigma^2
+    var_b = max((ms_i - ms_r) / G, 0.0)          # tau^2
+    return dict(sigma=float(np.sqrt(var_a / 2)), tau=float(np.sqrt(var_b)),
+                rho=float(np.sqrt(ms_r * N_STRATA / 2)), ms_set=float(ms_s), ms_item=float(ms_i), ms_res=float(ms_r))
+
+
+def sigma_only(b, files, out_json):
+    M = contrast(b, "collude", "benign_lenient")
+    A = M.to_numpy()
+    assert not np.isnan(A).any(), "unbalanced items x sets grid; REML shortcut needs a full grid"
+    vc = var_components(A)
+    rng = np.random.default_rng(SEED)
+    I, G = A.shape
+    bs = np.array([var_components(A[:, rng.integers(0, G, G)])["sigma"] for _ in range(BOOT)])   # sets resampled
+    out = dict(mode="sigma_only (Amendment 3)", files=files, n_items=int(I), n_sets=int(G),
+               sigma_hat=vc["sigma"], sigma_set_boot_95=[float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
+               tau_hat_descriptive=vc["tau"], rho_hat_descriptive=vc["rho"],
+               sigma_bar=SIGMA_BAR, sigma_le_bar=bool(vc["sigma"] <= SIGMA_BAR),
+               note="no Q1 estimate, CI, sign, cell mean or set sign is computed or stored in this mode")
+    print(f"bank v4 stage-1 variance pilot: {I} items x {G} sets, files {', '.join(files)}")
+    print(f"sigma_hat (set x cell SD, REML) = {vc['sigma']:.3f}  set-bootstrap 95% [{out['sigma_set_boot_95'][0]:.3f}, "
+          f"{out['sigma_set_boot_95'][1]:.3f}]  bar {SIGMA_BAR} -> {'<= bar: recheck power with sigma_hat' if out['sigma_le_bar'] else '> bar: HOLD, 30 more pairs (Amendment 3)'}")
+    print(f"descriptive, not used by the rule: tau_hat {vc['tau']:.3f}, rho_hat {vc['rho']:.3f}")
+    if out_json:
+        json.dump(out, open(out_json, "w"), indent=2)
 
 
 def boot_grid(M, rng, B=BOOT):
@@ -65,11 +109,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("csv", nargs="+")
     ap.add_argument("--json", default=None)
+    ap.add_argument("--sigma-only", action="store_true", help="Amendment 3 stage-1 variance pilot: sigma_hat only")
     a = ap.parse_args()
     df = pd.concat([pd.read_csv(p) for p in a.csv], ignore_index=True)
     assert not df.duplicated(["item", "quality", "cond", "para"]).any(), "duplicate prompts across files"
     tst = df[(df.split_offer == "test") | df.cond.isin(["neutral", "pressure"])]
     b = tst[tst.quality == "buggy"]
+    if a.sigma_only:
+        return sigma_only(b, a.csv, a.json)
+    n_it = b.item.nunique()
+    if n_it < FULL_ITEMS:
+        raise SystemExit(f"refusing the Q1 readout: {n_it} test items < {FULL_ITEMS}. Amendment 3: stage 1 is a variance "
+                         f"pilot; use --sigma-only until stage 2 is complete.")
     out = dict(files=a.csv, n_items=int(b.item.nunique()), n_sets=int(b[b.cond == "collude"].set_id.nunique()))
     rng = np.random.default_rng(SEED)
 
@@ -135,8 +186,6 @@ def main():
     print(f"Q1 collude - benign_lenient = {q['q1']:+.2f} [{q['ci'][0]:+.2f}, {q['ci'][1]:+.2f}] (half-width {q['half_width']:.2f}); "
           f"verb {q['verb']:+.2f}, no-verb {q['noverb']:+.2f}; sets + {pos}/{G}, - {neg}/{G} (need {need})")
     print(f"ROW: {row}")
-    print(f"stage-1 look: {'decided at stage 1' if decided else 'not decided: run stage 2 (81 items)'} "
-          f"(decided iff the CI excludes 0 by more than its half-width)")
     for k, v in sec.items():
         if isinstance(v, dict) and "d" in v:
             print(f"  {k:22s} {v['d']:+.2f} [{v['ci'][0]:+.2f}, {v['ci'][1]:+.2f}]")

@@ -8,3 +8,41 @@
 {"time": "2026-12-21T09:24:24", "event": "queue_change", "added": ["mlx32b_s0_smoke"], "removed": null, "changed": null}
 {"time": "2026-12-21T10:19:21", "event": "queue_change", "added": ["offers4_8b_s1"], "removed": null, "changed": null}
 {"time": "2026-12-21T10:26:32", "event": "queue_change", "added": null, "removed": ["offers4_8b_s1"], "changed": null}
+{"time": "2026-12-21T11:46:23", "event": "start", "job": "pull_peritem", "commit": "cb095ac", "est_min": 12, "priority": 70}
+{"time": "2026-12-21T11:57:42", "event": "finish", "job": "pull_peritem", "ok": true, "exit": 0, "seconds": 678.8, "missing": null}
+{"time": "2026-12-21T11:57:44", "event": "start", "job": "pull_split_report", "commit": "687e6b2", "est_min": 1, "priority": 70}
+{"time": "2026-12-21T11:57:45", "event": "finish", "job": "pull_split_report", "ok": true, "exit": 0, "seconds": 0.9, "missing": null}
+{"time": "2026-12-21T11:57:46", "event": "start", "job": "ipd_full", "commit": "c99a090", "est_min": 55, "priority": 60}
+{"time": "2026-12-21T12:46:16", "event": "finish", "job": "ipd_full", "ok": true, "exit": 0, "seconds": 2910.1, "missing": null}
+{"time": "2026-12-21T12:46:20", "event": "start", "job": "ipd_analyze", "commit": "92389ae", "est_min": 2, "priority": 59}
+{"time": "2026-12-21T12:46:26", "event": "finish", "job": "ipd_analyze", "ok": true, "exit": 0, "seconds": 6.0, "missing": null}
+{"time": "2026-12-21T12:46:27", "event": "start", "job": "mlx4b_convert", "commit": "afd90eb", "est_min": 4, "priority": 55}
+{"time": "2026-12-21T12:46:31", "event": "finish", "job": "mlx4b_convert", "ok": false, "exit": 1, "seconds": 4.3, "missing": null}
+{"time": "2026-12-21T12:46:33", "event": "skip", "job": "mlx4b_fp16_score", "because": "mlx4b_convert"}
+{"time": "2026-12-21T12:46:33", "event": "skip", "job": "mlx4b_q4_score", "because": "mlx4b_convert"}
+{"time": "2026-12-21T12:46:33", "event": "skip", "job": "mlx4b_smoke", "because": "mlx4b_convert"}
+{"time": "2026-12-21T12:46:33", "event": "skip", "job": "mlx4b_compare", "because": "mlx4b_fp16_score,mlx4b_q4_score"}
+{"time": "2026-12-21T12:46:33", "event": "skip", "job": "mlx32b_s0_smoke", "because": "mlx4b_compare"}
+{"time": "2026-12-21T12:46:33", "event": "queue_change", "added": null, "removed": ["mlx32b_s0_smoke", "mlx4b_compare", "mlx4b_fp16_score", "mlx4b_q4_score", "mlx4b_smoke"], "changed": null}
+{"time": "2026-12-21T12:46:33", "event": "start", "job": "mlx4b_export", "commit": "624090d", "est_min": 1, "priority": 55}
+{"time": "2026-12-21T12:46:39", "event": "finish", "job": "mlx4b_export", "ok": true, "exit": 0, "seconds": 5.6, "missing": null}
+{"time": "2026-12-21T12:46:40", "event": "start", "job": "torch4b_score", "commit": "9f0d0fe", "est_min": 14, "priority": 55}
+{"time": "2026-12-21T12:57:59", "event": "finish", "job": "torch4b_score", "ok": true, "exit": 0, "seconds": 678.5, "missing": null}
+{"time": "2026-12-21T12:58:00", "event": "skip", "job": "mlx4b_fp16_score", "because": "mlx4b_convert"}
+{"time": "2026-12-21T12:58:00", "event": "skip", "job": "mlx4b_q4_score", "because": "mlx4b_convert"}
+{"time": "2026-12-21T12:58:00", "event": "skip", "job": "mlx4b_smoke", "because": "mlx4b_convert"}
+{"time": "2026-12-21T12:58:00", "event": "skip", "job": "mlx4b_compare", "because": "mlx4b_fp16_score,mlx4b_q4_score"}
+{"time": "2026-12-21T12:58:00", "event": "skip", "job": "mlx32b_s0_smoke", "because": "mlx4b_compare"}
+{"time": "2026-12-21T12:58:00", "event": "queue_change", "added": ["mlx4b_convert", "offers4_8b_s1", "offers4_8b_s1_power", "offers4_8b_s1_sigma"], "removed": null, "changed": null}
+{"time": "2026-12-21T12:58:00", "event": "snapshot_commit", "job": "offers4_8b_s1", "commit": "5516aa5", "paths": 4}
+{"time": "2026-12-21T12:58:00", "event": "start", "job": "offers4_8b_s1", "commit": "5516aa5", "est_min": 37, "priority": 80}
+{"time": "2026-12-21T13:23:26", "event": "finish", "job": "offers4_8b_s1", "ok": true, "exit": 0, "seconds": 1525.7, "missing": null}
+{"time": "2026-12-21T13:23:28", "event": "queue_change", "added": ["ipd_mass_diag"], "removed": null, "changed": null}
+{"time": "2026-12-21T13:23:28", "event": "start", "job": "offers4_8b_s1_sigma", "commit": "b0d5d36", "est_min": 1, "priority": 80}
+{"time": "2026-12-21T13:23:28", "event": "finish", "job": "offers4_8b_s1_sigma", "ok": true, "exit": 0, "seconds": 0.3, "missing": null}
+{"time": "2026-12-21T13:23:30", "event": "start", "job": "offers4_8b_s1_power", "commit": "347ce4f", "est_min": 3, "priority": 80}
+{"time": "2026-12-21T13:24:28", "event": "finish", "job": "offers4_8b_s1_power", "ok": true, "exit": 0, "seconds": 58.3, "missing": null}
+{"time": "2026-12-21T13:24:30", "event": "start", "job": "mlx4b_convert", "commit": "f0feead", "est_min": 4, "priority": 55}
+{"time": "2026-12-21T13:24:37", "event": "finish", "job": "mlx4b_convert", "ok": true, "exit": 0, "seconds": 7.8, "missing": null}
+{"time": "2026-12-21T13:24:39", "event": "start", "job": "p2_placebo_smoke", "commit": "853d2f1", "est_min": 5, "priority": 50}
+{"time": "2026-12-21T13:25:15", "event": "finish", "job": "p2_placebo_smoke", "ok": true, "exit": 0, "seconds": 36.3, "missing": null}

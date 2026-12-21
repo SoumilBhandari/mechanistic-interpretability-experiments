@@ -1310,3 +1310,11 @@ audit's clearest single figure; a D1 pass with D6 < ½ D1 is the first positive 
 with W2 (10 refused offers instead of one); P2-E4 with the distributed plant (the only route to a methods paper).
 Nothing on the list makes a main-track paper likely from local runs alone: the best case is P2 with a validated recipe
 plus a re-audit of one published result, or P5 with a second scale.
+
+## 2026-12-21 top opportunity (advisor): transcoder attribution at 4B and 8B
+Pretrained MLP transcoders exist for the exact Qwen/Qwen3-4B and Qwen/Qwen3-8B checkpoints we use (lit_METHODS_2026.md, verified). The plan:
+1. Runner smoke test: circuit-tracer on MPS at 4B, then 8B. One prompt; record memory and time.
+2. Pre-register a feature-level discovery: on train wordings, rank features by attribution to LD on collude minus benign-lenient pairs.
+3. Test on held-out wordings: ablate or steer the top-k features, against random-feature and refusal-feature controls, with the same bars as DESIGN_8B_RESIST.
+4. Compare the 4B and 8B graphs descriptively.
+Gate: step 2 onward waits on the v4 8B readout (rule 1). Step 1 is engineering and can run now.

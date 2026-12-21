@@ -11,5 +11,13 @@
   ],
   "decision_rule": "\u00a73m 4B port check (Soumil): export only",
   "added": "2026-12-21T09:21:28",
-  "added_by": "main (Soumil item 6)"
+  "added_by": "main (Soumil item 6)",
+  "started": "2026-12-21T12:46:33",
+  "commit": "624090d7b762f20eaef2158ae355cc487a59eb2e",
+  "runner_pid": 51507,
+  "pid": 58362,
+  "finished": "2026-12-21T12:46:39",
+  "exit": 0,
+  "seconds": 5.6,
+  "missing_outputs": []
 }

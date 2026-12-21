@@ -134,9 +134,12 @@ def main():
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--chunk", type=int, default=32)
     ap.add_argument("--no-comp", action="store_true")
+    ap.add_argument("--prefill", default="", help="one-token assistant prefill for decision prompts (K4 amendment)")
+    ap.add_argument("--tag", default="", help="output suffix, e.g. pf (keeps the R0-failed run's files intact)")
     a = ap.parse_args()
     seed_all(0)
-    suffix = "_smoke" if a.smoke else ("_limit" if a.limit else "")
+    P.PREFILL = a.prefill
+    suffix = ("_" + a.tag if a.tag else "") + ("_smoke" if a.smoke else ("_limit" if a.limit else ""))
     out_csv = f"{ROOT}/results/ipd_behavior_{a.model}{suffix}.csv"
     comp_csv = f"{ROOT}/results/ipd_comprehension_{a.model}{suffix}.csv"
     os.makedirs(f"{ROOT}/results", exist_ok=True)
@@ -162,7 +165,7 @@ def main():
             if os.path.exists(f):
                 os.remove(f)
     tok, model = load(a.model)
-    manifest("ipd_behavior", a.model, dict(smoke=a.smoke, limit=a.limit, blocks=a.blocks, chunk=a.chunk))
+    manifest("ipd_behavior", a.model, dict(smoke=a.smoke, limit=a.limit, blocks=a.blocks, chunk=a.chunk, prefill=a.prefill, tag=a.tag))
     t0 = time.time(); n = 0
     for bi, b in enumerate(blocks):
         bid = P.block_id(b)

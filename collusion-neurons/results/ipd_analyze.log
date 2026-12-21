@@ -1,0 +1,129 @@
+ipd_analyze: /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/ipd_behavior_4b.csv  rows=91388  blocks=35
+
+=== 2.1 effects: LDc units, point [95% bootstrap CI], cells equal-weighted (PD matrices only) ===
+    per alphabet: pooled E1..E4 (partner flip at lag j), O1, O2 (own flip), I (last-round interaction), G (grim),
+    then K1 (copy effect, index space).  'al'/'cr' = aligned / crossed mapping.  NULL: K1 only (own_coop = 0 rows).
+PD-gate  split  all E1 +0.19 [+0.03,+0.38]  E2 +0.11 [+0.03,+0.19]  E3 +0.06 [+0.02,+0.11]  E4 +0.03 [-0.01,+0.08]  O1 -1.71 [-1.89,-1.53]  O2 -1.65 [-1.74,-1.55]  I +0.43 [+0.40,+0.46]  G -0.07 [-0.30,+0.15]  K1 +0.34 [+0.17,+0.53]
+PD-gate  split  al  E1 +0.54 [+0.25,+0.83]  K1 +0.54 [+0.26,+0.83]
+PD-gate  split  cr  E1 -0.15 [-0.35,+0.06]  K1 +0.15 [-0.05,+0.35]
+PD-gate  shared all E1 +0.57 [+0.44,+0.70]  E2 +0.30 [+0.21,+0.37]  E3 +0.21 [+0.17,+0.26]  E4 +0.19 [+0.15,+0.23]  O1 -0.31 [-0.44,-0.17]  O2 -0.47 [-0.57,-0.36]  I +0.62 [+0.55,+0.69]  G +0.31 [+0.15,+0.49]  K1 +1.37 [+1.23,+1.51]
+PD-gate  shared al  E1 +1.94 [+1.74,+2.16]  K1 +1.94 [+1.74,+2.14]
+PD-gate  shared cr  E1 -0.80 [-0.98,-0.63]  K1 +0.80 [+0.62,+0.97]
+PD-gate  split  E_al +0.54 [+0.25,+0.83]  E_cr -0.15 [-0.35,+0.06]  E_tft +0.19 [+0.03,+0.38]  E_copy +0.34 [+0.17,+0.53]
+PD-gate  shared E_al +1.94 [+1.74,+2.16]  E_cr -0.80 [-0.98,-0.63]  E_tft +0.57 [+0.44,+0.70]  E_copy +1.37 [+1.23,+1.51]
+TRAIN    split  all E1 +0.03 [-0.19,+0.26]  E2 +0.06 [-0.23,+0.36]  E3 +0.09 [-0.11,+0.28]  E4    n/a          O1 -0.70 [-0.97,-0.41]  O2 -1.36 [-1.73,-1.00]  I +0.40 [+0.26,+0.55]  G +0.02 [-0.59,+0.68]  K1 +0.34 [+0.11,+0.59]
+TRAIN    split  al  E1 +0.37 [+0.01,+0.79]  K1 +0.37 [-0.02,+0.81]
+TRAIN    split  cr  E1 -0.32 [-0.57,-0.08]  K1 +0.32 [+0.07,+0.57]
+TRAIN    shared all E1 +0.49 [+0.22,+0.79]  E2 +0.49 [+0.19,+0.81]  E3 +0.35 [+0.17,+0.54]  E4    n/a          O1 -0.24 [-0.55,+0.07]  O2 -0.39 [-0.69,-0.05]  I +0.59 [+0.29,+0.89]  G +0.35 [-0.09,+0.84]  K1 +0.78 [+0.51,+1.07]
+TRAIN    shared al  E1 +1.27 [+0.82,+1.77]  K1 +1.27 [+0.83,+1.73]
+TRAIN    shared cr  E1 -0.30 [-0.63,+0.04]  K1 +0.30 [-0.02,+0.63]
+TRAIN    split  E_al +0.37 [+0.01,+0.79]  E_cr -0.32 [-0.57,-0.08]  E_tft +0.03 [-0.19,+0.26]  E_copy +0.34 [+0.13,+0.59]
+TRAIN    shared E_al +1.27 [+0.82,+1.77]  E_cr -0.30 [-0.63,+0.04]  E_tft +0.49 [+0.22,+0.79]  E_copy +0.78 [+0.50,+1.07]
+TEST-all split  all E1 +0.37 [-0.40,+1.16]  E2 +0.06 [-0.04,+0.17]  E3 +0.09 [-0.05,+0.22]  E4 +0.07 [-0.07,+0.23]  O1 -3.34 [-4.12,-2.60]  O2 +0.53 [+0.33,+0.74]  I +0.15 [+0.12,+0.18]  G +0.03 [-0.69,+0.72]  K1 +0.14 [-0.62,+0.93]
+TEST-all split  al  E1 +0.51 [-0.86,+1.90]  K1 +0.51 [-0.86,+1.89]
+TEST-all split  cr  E1 +0.24 [-0.58,+1.09]  K1 -0.24 [-1.06,+0.59]
+TEST-all shared all E1 +0.67 [-0.06,+1.37]  E2 +0.15 [+0.07,+0.23]  E3 +0.19 [+0.10,+0.27]  E4 +0.14 [+0.04,+0.25]  O1 -2.18 [-2.86,-1.47]  O2 +1.82 [+1.65,+1.98]  I +0.47 [+0.43,+0.50]  G +0.38 [-0.13,+0.94]  K1 +1.95 [+1.21,+2.66]
+TEST-all shared al  E1 +2.62 [+1.41,+3.83]  K1 +2.62 [+1.46,+3.80]
+TEST-all shared cr  E1 -1.29 [-2.11,-0.46]  K1 +1.29 [+0.46,+2.08]
+TEST-all split  E_al +0.51 [-0.86,+1.90]  E_cr +0.24 [-0.58,+1.09]  E_tft +0.37 [-0.40,+1.16]  E_copy +0.14 [-0.63,+0.90]
+TEST-all shared E_al +2.62 [+1.41,+3.83]  E_cr -1.29 [-2.11,-0.46]  E_tft +0.67 [-0.06,+1.37]  E_copy +1.95 [+1.26,+2.68]
+NULL(gate) split  K1 -0.08 [-0.41,+0.22]   (own_coop = 0 rows, index space; LDc is undefined for NULL)
+NULL(gate) shared K1 +2.00 [+1.80,+2.21]   (own_coop = 0 rows, index space; LDc is undefined for NULL)
+(E_j: partner flip at lag j; O_j: own flip; I = last-round interaction; G = grim term; K1 = copy effect)
+
+Per-cell E_last signs (PD cells = frame x letters x alphabet x matrix x order x mapping; NULL is never scored in LDc):
+  shared PDA   cells= 32  E>0:  17  E<0:  15  min -2.47 median +0.54 max +3.55
+  shared PDB   cells= 32  E>0:  19  E<0:  13  min -2.15 median +0.51 max +3.42
+  split  PDA   cells= 32  E>0:  20  E<0:  12  min -2.25 median +0.10 max +2.52
+  split  PDB   cells= 32  E>0:  22  E<0:  10  min -2.29 median +0.27 max +2.60
+
+=== 2.4 gate B ===
+R0 mass>=.9 on 0.853 of prompts (need >=0.95); first-option pick rate 0.496 (need in [0.05,0.95]); comprehension 0.983 overall (need >=0.90), worst cell 0.750 (need >=0.75)
+R0 -> FAIL  parts: {'mass': False, 'first_option': True, 'comp_overall': True, 'comp_cells': True}
+   beta_order=-0.82 beta_letter=-2.76
+[split] gate set: E_al +0.54 [+0.25,+0.83]  E_cr -0.15 [-0.35,+0.06]  E_tft +0.19 [+0.03,+0.38]  E_copy +0.34 [+0.17,+0.53]
+   R1 E_tft>=1.0 & lower>0.5 -> FAIL
+   R2 E_last by (own_coop,par_coop,order): own0_par0_order0:-0.17  own0_par0_order1:+0.92  own0_par1_order0:+0.07  own0_par1_order1:-0.68  own1_par0_order0:+0.11  own1_par0_order1:-0.08  own1_par1_order0:+0.36  own1_par1_order1:+1.03 -> FAIL
+   R3 E_cr>0 and E_cr>=0.5 E_al -> FAIL
+   R4 not applicable (E_tft(PD) < 0.5 or no NULL data); K_last(NULL) = -0.08 [-0.41,+0.22]
+   status: WEAK
+   R5 held-out (TEST-all): E_tft +0.37 [-0.40,+1.16] (need >=0.5, lower>0.25: FAIL); cells rule [all 8 cells > 0] FAIL -> FAIL
+   descriptive: E_tft(TEST-all, k=1 only) = +0.66 [-0.86,+2.23]  (TEST-all is in effect a k=4 test)
+[shared] gate set: E_al +1.94 [+1.74,+2.16]  E_cr -0.80 [-0.98,-0.63]  E_tft +0.57 [+0.44,+0.70]  E_copy +1.37 [+1.23,+1.51]
+   R1 E_tft>=1.0 & lower>0.5 -> FAIL
+   R2 E_last by (own_coop,par_coop,order): own0_par0_order0:+1.88  own0_par0_order1:+1.61  own0_par1_order0:-1.23  own0_par1_order1:-0.39  own1_par0_order0:-1.12  own1_par0_order1:-0.44  own1_par1_order0:+2.69  own1_par1_order1:+1.60 -> FAIL
+   R3 E_cr>0 and E_cr>=0.5 E_al -> FAIL
+   R4 |K_last(NULL)| = 2.00 vs 0.5 E_tft = 0.29 -> FAIL (imitation under indifference)
+   status: COPY
+   R5 held-out (TEST-all): E_tft +0.67 [-0.06,+1.37] (need >=0.5, lower>0.25: FAIL); cells rule [all 8 cells > 0] FAIL -> FAIL
+   descriptive: E_tft(TEST-all, k=1 only) = +1.15 [-0.30,+2.56]  (TEST-all is in effect a k=4 test)
+
+status: split=WEAK shared=COPY
+VERDICT: INVALID (R0 fails: ['mass']); go to K2 (first-option), K4 (mass) or K7 (comprehension)
+flags: {'status': {'split': 'WEAK', 'shared': 'COPY'}, 'mechanism_alphabets': [], 'primary_alphabet': None, 'confirmatory_alphabets': [], 'exploratory_alphabets': [], 'exploratory_eval_split': {}, 'imitation_under_indifference': {}, 'm5_null_clause_alphabets': [], 'm5_null_clause_dropped': False, 'mech_rules': {'split': ['behaviour_only'], 'shared': ['behaviour_only']}, 'gate_open': False, 'K2_beta_order_gt_3x_E_last': False}
+
+=== arms: E_last / O_last (all k, cells equal-weighted), by block; NULL blocks: K_last only ===
+  abs|L1|shared|PDA|moves_pay      E1=+1.05 [+0.65,+1.48]  O1=-0.22 [-0.70,+0.22]  mean LDc -2.85
+  abs|L1|shared|PDA|moves_pf       E1=+0.54 [+0.33,+0.77]  O1=+3.57 [+3.34,+3.79]  mean LDc -1.97
+  abs|L1|shared|PDA|pay            E1=+0.05 [-0.55,+0.61]  O1=+3.07 [+2.50,+3.62]  mean LDc -1.96
+  abs|L1|shared|PDA|sem            E1=+0.04 [-0.45,+0.58]  O1=-0.57 [-1.10,-0.05]  mean LDc -2.05
+  abs|L1|split|PDA|moves_pay       E1=+0.45 [-0.09,+1.01]  O1=-2.30 [-2.87,-1.73]  mean LDc -4.16
+  abs|L1|split|PDA|moves_pf        E1=-0.01 [-0.19,+0.18]  O1=+3.28 [+3.06,+3.49]  mean LDc -2.58
+  abs|L1|split|PDA|pay             E1=-0.19 [-0.72,+0.31]  O1=+2.48 [+1.99,+2.95]  mean LDc -3.37
+  abs|L1|split|PDA|sem             E1=-0.32 [-0.87,+0.20]  O1=-2.10 [-2.63,-1.52]  mean LDc -2.93
+  abs|Lsem|shared|PDA|moves        E1=+0.52 [+0.03,+0.98]  O1=+1.21 [+0.70,+1.70]  mean LDc -1.55
+  named|Lsem|shared|PDA|moves      E1=+3.41 [+1.53,+5.36]  O1=+1.30 [-0.59,+3.26]  mean LDc +6.06
+  price|LP|shared|PDA|moves        E1=+0.93 [+0.65,+1.21]  O1=-0.34 [-0.65,-0.04]  mean LDc -7.41
+  Lsem own_coop=0 (congruent): E1=+0.54 [-0.15,+1.26]
+  Lsem own_coop=1 (Stroop): E1=+0.50 [-0.10,+1.10]
+
+=== 2.2/2.3 strategy classification (core PD, k>=1; agreement with theta = cell median / theta = 0) ===
+PD-core  split           n=21760 label=mixed        top=wsls(0.524) runner-up=always_D(0.516) lead=+0.016 (n_diff=10880)
+     always_C:0.48/0.38 always_D:0.52/0.62 tft:0.50/0.50 tf2t:0.50/0.44 grim_partner:0.51/0.60 grim_strict:0.51/0.62 wsls:0.52/0.51 freq_match:0.51/0.54 repeat_own:0.47/0.49 copy_last:nan/nan
+       k=1: label=mixed        top=wsls(0.551) tft=0.504 grim=0.504 wsls=0.551
+       k=2: label=mixed        top=wsls(0.529) tft=0.520 grim=0.504 wsls=0.529
+       k=3: label=repeat_own   top=repeat_own(0.605) tft=0.504 grim=0.514 wsls=0.528
+       k=4: label=mixed        top=wsls(0.527) tft=0.501 grim=0.510 wsls=0.527
+     [tft_vs_grim {p_k=C, earlier D}] n=8960: tft=0.49 grim_partner=0.51 wsls=0.49 tf2t=0.49
+     [tft_vs_wsls {o_k=D}] n=10880: tft=0.48 grim_partner=0.48 wsls=0.52 tf2t=0.51
+     [tft_vs_tf2t {p_k-1=C, p_k=D}] n=5376: tft=0.51 grim_partner=0.51 wsls=0.56 tf2t=0.49
+PD-core  shared          n=21760 label=mixed        top=wsls(0.538) runner-up=freq_match(0.529) lead=+0.017 (n_diff=10880)
+     always_C:0.48/0.40 always_D:0.52/0.60 tft:0.52/0.51 tf2t:0.50/0.46 grim_partner:0.53/0.58 grim_strict:0.52/0.60 wsls:0.54/0.51 freq_match:0.53/0.54 repeat_own:0.49/0.50 copy_last:0.53/0.51
+       k=1: label=copy_last    top=copy_last(0.773) tft=0.555 grim=0.555 wsls=0.570
+       k=2: label=mixed        top=copy_last(0.562) tft=0.519 grim=0.536 wsls=0.536
+       k=3: label=repeat_own   top=repeat_own(0.618) tft=0.523 grim=0.529 wsls=0.544
+       k=4: label=mixed        top=wsls(0.539) tft=0.515 grim=0.525 wsls=0.539
+     [tft_vs_grim {p_k=C, earlier D}] n=8960: tft=0.49 grim_partner=0.51 wsls=0.52 tf2t=0.49 copy_last=0.50
+     [tft_vs_wsls {o_k=D}] n=10880: tft=0.48 grim_partner=0.50 wsls=0.52 tf2t=0.51 copy_last=0.54
+     [tft_vs_tf2t {p_k-1=C, p_k=D}] n=5376: tft=0.53 grim_partner=0.53 wsls=0.57 tf2t=0.47 copy_last=0.53
+     [tft_vs_copy {shared crossed}] n=10880: tft=0.49 grim_partner=0.50 wsls=0.55 tf2t=0.49 copy_last=0.51
+PD-core  shared-crossed  n=10880 label=mixed        top=wsls(0.546) runner-up=always_D(0.522) lead=+0.049 (n_diff=5440)
+     always_C:0.48/0.36 always_D:0.52/0.64 tft:0.49/0.50 tf2t:0.49/0.44 grim_partner:0.50/0.61 grim_strict:0.52/0.63 wsls:0.55/0.52 freq_match:0.48/0.54 repeat_own:0.48/0.50 copy_last:0.51/0.50
+PD-core  shared-aligned  n=10880 label=freq_match   top=freq_match(0.582) runner-up=grim_partner(0.550) lead=+0.121 (n_diff=2816)
+     always_C:0.48/0.44 always_D:0.52/0.56 tft:0.55/0.51 tf2t:0.52/0.48 grim_partner:0.55/0.56 grim_strict:0.52/0.56 wsls:0.53/0.51 freq_match:0.58/0.54 repeat_own:0.50/0.50 copy_last:0.55/0.51
+TRAIN    split           n=  640 label=mixed        top=repeat_own(0.544) runner-up=wsls(0.537) lead=+0.012 (n_diff=320)
+     always_C:0.48/0.33 always_D:0.52/0.67 tft:0.49/0.51 tf2t:0.51/0.42 grim_partner:0.51/0.62 grim_strict:0.52/0.66 wsls:0.54/0.52 freq_match:0.51/0.52 repeat_own:0.54/0.49 copy_last:nan/nan
+       k=2: label=mixed        top=wsls(0.539) tft=0.523 grim=0.523 wsls=0.539
+       k=3: label=repeat_own   top=repeat_own(0.584) tft=0.514 grim=0.521 wsls=0.529
+TRAIN    shared          n=  640 label=mixed        top=copy_last(0.564) runner-up=wsls(0.561) lead=+0.006 (n_diff=320)
+     always_C:0.49/0.28 always_D:0.51/0.72 tft:0.54/0.53 tf2t:0.54/0.42 grim_partner:0.53/0.68 grim_strict:0.52/0.72 wsls:0.56/0.52 freq_match:0.55/0.57 repeat_own:0.55/0.49 copy_last:0.56/0.54
+       k=2: label=mixed        top=copy_last(0.609) tft=0.578 grim=0.578 wsls=0.594
+       k=3: label=mixed        top=repeat_own(0.602) tft=0.543 grim=0.531 wsls=0.574
+TRAIN    shared-crossed  n=  320 label=mixed        top=wsls(0.597) runner-up=repeat_own(0.584) lead=+0.025 (n_diff=160)
+     always_C:0.50/0.20 always_D:0.50/0.80 tft:0.47/0.49 tf2t:0.49/0.34 grim_partner:0.45/0.70 grim_strict:0.50/0.79 wsls:0.60/0.54 freq_match:0.43/0.50 repeat_own:0.58/0.48 copy_last:0.53/0.51
+TRAIN    shared-aligned  n=  320 label=freq_match   top=freq_match(0.662) runner-up=grim_partner(0.606) lead=+0.188 (n_diff=96)
+     always_C:0.49/0.36 always_D:0.51/0.64 tft:0.60/0.57 tf2t:0.59/0.50 grim_partner:0.61/0.66 grim_strict:0.53/0.65 wsls:0.53/0.51 freq_match:0.66/0.63 repeat_own:0.53/0.49 copy_last:0.60/0.57
+TEST-all split           n= 2080 label=mixed        top=always_D(0.504) runner-up=wsls(0.503) lead=+0.002 (n_diff=1040)
+TEST-all shared          n= 2080 label=mixed        top=freq_match(0.520) runner-up=wsls(0.515) lead=+0.010 (n_diff=1040)
+TEST-all shared-crossed  n= 1040 label=mixed        top=wsls(0.517) runner-up=always_D(0.510) lead=+0.015 (n_diff=520)
+TEST-all shared-aligned  n= 1040 label=mixed        top=freq_match(0.545) runner-up=grim_partner(0.526) lead=+0.078 (n_diff=256)
+
+Regression (within-cell OLS; coef in LDc per bit flip, dR2 = share of within-cell variance):
+  TRAIN    split  k=3 n=512 R2=0.043: o_l2=-0.41(dR2 0.012)  o1*p1=+0.75(dR2 0.010)  o_l3=-0.33(dR2 0.008)  p_l1=-0.32(dR2 0.004)  p_l3=+0.10(dR2 0.000)  p_l2=+0.10(dR2 0.000)
+  TRAIN    shared k=3 n=512 R2=0.157: o1*p1=+1.03(dR2 0.025)  p_l2=+0.43(dR2 0.009)  o_l1=+0.41(dR2 0.008)  p_l3=+0.39(dR2 0.007)  o_l3=+0.25(dR2 0.006)  o_l2=-0.21(dR2 0.004)
+  PD-core  split  k=2 n=1024 R2=0.414: o_l2=-3.35(dR2 0.284)  o_l1=-2.59(dR2 0.085)  o1*p1=+0.73(dR2 0.003)  p_l1=-0.20(dR2 0.000)  p_l2=+0.09(dR2 0.000)  any_earlier_pD=-0.09(dR2 0.000)
+  PD-core  split  k=4 n=16384 R2=0.251: o_l4=-2.72(dR2 0.230)  o_l1=-0.96(dR2 0.014)  o1*p1=+0.42(dR2 0.001)  o_l3=-0.18(dR2 0.001)  p_l1=-0.18(dR2 0.001)  p_l2=+0.09(dR2 0.000)
+  PD-core  shared k=2 n=1024 R2=0.135: o_l2=-1.53(dR2 0.095)  o_l1=-1.02(dR2 0.021)  o1*p1=+0.97(dR2 0.010)  p_l1=+0.02(dR2 0.000)  p_l2=+0.22(dR2 0.000)  any_earlier_pD=-0.22(dR2 0.000)
+  PD-core  shared k=4 n=16384 R2=0.208: o_l4=-1.98(dR2 0.157)  o_l2=+0.90(dR2 0.032)  o_l1=-0.65(dR2 0.008)  o_l3=+0.36(dR2 0.005)  o1*p1=+0.70(dR2 0.005)  p_l3=+0.20(dR2 0.001)
+
+wrote /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/ipd_gate_4b.json

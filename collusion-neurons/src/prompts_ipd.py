@@ -240,10 +240,13 @@ def build(s):
     return system_prompt(s), user, meta
 
 
+PREFILL = ""   # assistant-turn prefill for decision prompts only (DESIGN_I1 K4 amendment); comprehension prompts never use it
+
+
 def text(tok, s):
     from common import chat
     sy, us, _ = build(s)
-    return chat(tok, sy, us)
+    return chat(tok, sy, us, prefill=PREFILL)
 
 
 # comprehension ----------------------------------------------------------------------------------------

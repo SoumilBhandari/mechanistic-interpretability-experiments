@@ -1,0 +1,26 @@
+{
+  "id": "offers4_8b_s1_sigma",
+  "priority": 80,
+  "deps": [
+    "offers4_8b_s1"
+  ],
+  "cmd": ".venv/bin/python src/analyze_offers_v4.py results/behavior_offers4_8b_s1.csv --sigma-only --json results/sigma_offers4_8b_s1.json",
+  "log": "results/sigma_offers4_8b_s1.log",
+  "est_min": 1,
+  "gpu": false,
+  "expect": [
+    "results/sigma_offers4_8b_s1.json"
+  ],
+  "metrics_file": "results/sigma_offers4_8b_s1.json",
+  "decision_rule": "Amendment 3: sigma_hat <= 1.3 -> power recheck; > 1.3 -> hold, 30 more pairs. Prints no Q1 quantity.",
+  "added": "2026-12-21T12:51:59",
+  "added_by": "main (advisor Amendment 3)",
+  "started": "2026-12-21T13:23:28",
+  "commit": "b0d5d365a2c6cbbf00a6bf16b21f3244265a7577",
+  "runner_pid": 51507,
+  "pid": 59692,
+  "finished": "2026-12-21T13:23:28",
+  "exit": 0,
+  "seconds": 0.3,
+  "missing_outputs": []
+}

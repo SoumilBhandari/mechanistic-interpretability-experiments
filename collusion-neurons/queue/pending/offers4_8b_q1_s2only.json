@@ -1,0 +1,18 @@
+{
+  "id": "offers4_8b_q1_s2only",
+  "priority": 90,
+  "deps": [
+    "offers4_8b_s2"
+  ],
+  "cmd": "echo \"c5fda8619beb2643ada10b632bca8792af88f0110f69cbfd5cd52cc02eaf9a91  src/analyze_offers_v4_range.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_offers_v4_range.py --items-range 20:81 results/behavior_offers4_8b_s1.csv results/behavior_offers4_8b_s2.csv --json results/analysis_offers4_8b_items20-81.json",
+  "log": "results/analysis_offers4_8b_items20-81.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/analysis_offers4_8b_items20-81.json"
+  ],
+  "metrics_file": "results/analysis_offers4_8b_items20-81.json",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 4 sensitivity: Q1 on the 61 unseen stage-2 items via the frozen readout (wrapper checks its sha). If its sign differs from the 81-item verdict or its CI misses that row's CI criterion -> report 'not robust to the breach'.",
+  "added": "2026-12-21T13:28:50",
+  "added_by": "main (advisor Amendment 4, 6534513)"
+}

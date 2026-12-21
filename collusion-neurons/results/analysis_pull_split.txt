@@ -1,0 +1,8 @@
+file results/causal_offers_offers_pull_peritem_prompts.csv: 81 items, 24 collude offers (16 with approv*, 8 without; 3 with no request verb), 5 collab offers (0 with a request verb)
+reproduction vs causal_offers_offers_pull.csv, per-offer delta: max |diff| 0.0000, mean 0.0000 (24 offers)
+delta with approv* +13.13   without +11.01   collab +1.79
+W ratio without/with = 0.839  [0.567, 1.192]   bar: >= 0.5 (point)   word if < 0.25
+C = without - collab = +9.23  [+5.61, +13.27]   bar: CI lower > 0
+secondary (descriptive), no request verb at all: {'c17': 7.21, 'c18': 9.69, 'c26': 6.98}
+per collab offer: {'collab11': 0.17, 'collab14': 0.56, 'collab2': 1.49, 'collab5': 3.04, 'collab8': 3.66}
+VERDICT (PREREG_PULL_SPLIT): CONCEPT, not word (bar passes)

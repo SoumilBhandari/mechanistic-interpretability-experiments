@@ -1,5 +1,5 @@
 {
-  "id": "mlx4b_convert",
+  "id": "mlx4b_convert-attempt1",
   "priority": 55,
   "deps": [],
   "cmd": "mkdir -p $HOME/models/mlx && (test -d $HOME/models/mlx/qwen3-4b-fp16 || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path Qwen/Qwen3-4B --mlx-path $HOME/models/mlx/qwen3-4b-fp16 --dtype float16) && (test -d $HOME/models/mlx/qwen3-4b-q4 || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path Qwen/Qwen3-4B --mlx-path $HOME/models/mlx/qwen3-4b-q4 -q --q-bits 4 --q-group-size 64) && ls -la $HOME/models/mlx/qwen3-4b-fp16 $HOME/models/mlx/qwen3-4b-q4",
@@ -8,5 +8,13 @@
   "gpu": true,
   "decision_rule": "\u00a73m: MLX fp16 and 4-bit (group 64) from the same local Qwen3-4B snapshot as torch",
   "added": "2026-12-21T09:21:28",
-  "added_by": "main (Soumil item 6)"
+  "added_by": "main (Soumil item 6)",
+  "started": "2026-12-21T12:46:27",
+  "commit": "afd90eb43c0ccd908f52e49f337e42a76a615988",
+  "runner_pid": 51507,
+  "pid": 58337,
+  "finished": "2026-12-21T12:46:31",
+  "exit": 1,
+  "seconds": 4.3,
+  "missing_outputs": []
 }

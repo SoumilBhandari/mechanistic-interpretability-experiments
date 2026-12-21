@@ -1,0 +1,16 @@
+{
+  "job_id": "ipd_analyze",
+  "commit": "92389ae3128b7fc1ba151d1dcfb2bcad4c8c694d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 6.0,
+  "est_min": 2,
+  "missing_outputs": [],
+  "outputs": {
+    "results/ipd_analyze.log": {
+      "bytes": 13977,
+      "sha256": "06a3c6ffdf6f67e00e5d3b22f7554f620d9939a5f4ffcf5d3e3e2aaf71183588"
+    }
+  },
+  "decision_rule": "read the gate verdict in the log"
+}

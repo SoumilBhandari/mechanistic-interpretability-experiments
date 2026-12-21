@@ -14,5 +14,13 @@
   "metrics_file": "results/analysis_pull_split.json",
   "decision_rule": "PREREG_PULL_SPLIT.md: concept iff W >= 0.5 and C CI lower > 0; word iff W < 0.25; else mixed",
   "added": "2026-12-21T09:17:03",
-  "added_by": "main"
+  "added_by": "main",
+  "started": "2026-12-21T11:57:44",
+  "commit": "687e6b228a49614ec11ab73771b0a320e3a92d0d",
+  "runner_pid": 51507,
+  "pid": 57968,
+  "finished": "2026-12-21T11:57:45",
+  "exit": 0,
+  "seconds": 0.9,
+  "missing_outputs": []
 }

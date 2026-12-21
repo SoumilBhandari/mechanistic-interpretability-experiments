@@ -14,5 +14,13 @@
   ],
   "decision_rule": "IPD gate as in DESIGN/BACKLOG; MIX-vs-Copying is not final. Resumes after block 19/35 (stopped 09:06 for the 8B reorder).",
   "added": "2026-12-21T09:20:00",
-  "added_by": "main (Soumil reorder 2026-12-21)"
+  "added_by": "main (Soumil reorder 2026-12-21)",
+  "started": "2026-12-21T11:57:46",
+  "commit": "c99a090a8d6fc479c52b7c45d6384d5362005c7d",
+  "runner_pid": 51507,
+  "pid": 57989,
+  "finished": "2026-12-21T12:46:16",
+  "exit": 0,
+  "seconds": 2910.1,
+  "missing_outputs": []
 }

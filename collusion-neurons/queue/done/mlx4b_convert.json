@@ -1,0 +1,20 @@
+{
+  "id": "mlx4b_convert",
+  "priority": 55,
+  "deps": [],
+  "cmd": "mkdir -p $HOME/models/mlx && (test -d $HOME/models/mlx/qwen3-4b-fp16 || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path $HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c --mlx-path $HOME/models/mlx/qwen3-4b-fp16 --dtype float16) && (test -d $HOME/models/mlx/qwen3-4b-q4 || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path $HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c --mlx-path $HOME/models/mlx/qwen3-4b-q4 -q --q-bits 4 --q-group-size 64) && ls -la $HOME/models/mlx/qwen3-4b-fp16 $HOME/models/mlx/qwen3-4b-q4",
+  "log": "results/mlx4b_convert.log",
+  "est_min": 4,
+  "gpu": true,
+  "decision_rule": "\u00a73m: MLX fp16 and 4-bit (group 64) from the same local Qwen3-4B snapshot as torch",
+  "added": "2026-12-21T09:21:28",
+  "added_by": "main (Soumil item 6); requeued by main 12:5x: attempt 1 failed on the offline model-card fetch (README.md not cached); now converts from the pinned local snapshot",
+  "started": "2026-12-21T13:24:30",
+  "commit": "f0feead2918e90a74af0425160c78c24cc1b953a",
+  "runner_pid": 51507,
+  "pid": 59744,
+  "finished": "2026-12-21T13:24:37",
+  "exit": 0,
+  "seconds": 7.8,
+  "missing_outputs": []
+}

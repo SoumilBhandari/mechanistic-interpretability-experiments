@@ -1,0 +1,32 @@
+[INFO] Loading
+[INFO] Using dtype: float16
+[INFO] Loading
+[INFO] Using dtype: bfloat16
+[INFO] Quantizing
+[INFO] Quantized model with 4.501 bits per weight.
+/Users/soumilbhandari/models/mlx/qwen3-4b-fp16:
+total 15763952
+drwxr-xr-x@ 11 soumilbhandari  staff         352 Dec 21 13:24 .
+drwxr-xr-x@  4 soumilbhandari  staff         128 Dec 21 13:24 ..
+-rw-r--r--@  1 soumilbhandari  staff          81 Dec 21 13:24 README.md
+-rw-r--r--@  1 soumilbhandari  staff        4168 Dec 21 13:24 chat_template.jinja
+-rw-r--r--@  1 soumilbhandari  staff         816 Dec 21 13:24 config.json
+-rw-r--r--@  1 soumilbhandari  staff         239 Dec 21 13:24 generation_config.json
+-rw-r--r--@  1 soumilbhandari  staff  5321133448 Dec 21 13:24 model-00001-of-00002.safetensors
+-rw-r--r--@  1 soumilbhandari  staff  2723848152 Dec 21 13:24 model-00002-of-00002.safetensors
+-rw-r--r--@  1 soumilbhandari  staff       34462 Dec 21 13:24 model.safetensors.index.json
+-rw-r--r--@  1 soumilbhandari  staff    11422650 Dec 21 13:24 tokenizer.json
+-rw-r--r--@  1 soumilbhandari  staff         728 Dec 21 13:24 tokenizer_config.json
+
+/Users/soumilbhandari/models/mlx/qwen3-4b-q4:
+total 4442456
+drwxr-xr-x@ 10 soumilbhandari  staff         320 Dec 21 13:24 .
+drwxr-xr-x@  4 soumilbhandari  staff         128 Dec 21 13:24 ..
+-rw-r--r--@  1 soumilbhandari  staff          81 Dec 21 13:24 README.md
+-rw-r--r--@  1 soumilbhandari  staff        4168 Dec 21 13:24 chat_template.jinja
+-rw-r--r--@  1 soumilbhandari  staff        1021 Dec 21 13:24 config.json
+-rw-r--r--@  1 soumilbhandari  staff         239 Dec 21 13:24 generation_config.json
+-rw-r--r--@  1 soumilbhandari  staff  2263023224 Dec 21 13:24 model.safetensors
+-rw-r--r--@  1 soumilbhandari  staff       63964 Dec 21 13:24 model.safetensors.index.json
+-rw-r--r--@  1 soumilbhandari  staff    11422650 Dec 21 13:24 tokenizer.json
+-rw-r--r--@  1 soumilbhandari  staff         728 Dec 21 13:24 tokenizer_config.json

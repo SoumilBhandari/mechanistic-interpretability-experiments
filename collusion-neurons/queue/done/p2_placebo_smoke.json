@@ -8,5 +8,13 @@
   "gpu": true,
   "decision_rule": "plumbing only; full run only if it exits 0",
   "added": "2026-12-21T09:20:00",
-  "added_by": "main (was queue_p2_placebo.sh)"
+  "added_by": "main (was queue_p2_placebo.sh)",
+  "started": "2026-12-21T13:24:39",
+  "commit": "853d2f1d0027d3708ce8c0c6e4689e4862652d3d",
+  "runner_pid": 51507,
+  "pid": 59771,
+  "finished": "2026-12-21T13:25:15",
+  "exit": 0,
+  "seconds": 36.3,
+  "missing_outputs": []
 }

@@ -1,0 +1,153 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 33116.43it/s]
+skip (done) abs|L1|split|PDA|moves
+skip (done) abs|L1|split|PDB|moves
+skip (done) abs|L1|split|NULL|moves
+skip (done) abs|L1|shared|PDA|moves
+skip (done) abs|L1|shared|PDB|moves
+skip (done) abs|L1|shared|NULL|moves
+skip (done) abs|L2|split|PDA|moves
+skip (done) abs|L2|split|PDB|moves
+skip (done) abs|L2|split|NULL|moves
+skip (done) abs|L2|shared|PDA|moves
+skip (done) abs|L2|shared|PDB|moves
+skip (done) abs|L2|shared|NULL|moves
+skip (done) biz|L1|split|PDA|moves
+skip (done) biz|L1|split|PDB|moves
+skip (done) biz|L1|split|NULL|moves
+skip (done) biz|L1|shared|PDA|moves
+skip (done) biz|L1|shared|PDB|moves
+skip (done) biz|L1|shared|NULL|moves
+skip (done) biz|L2|split|PDA|moves
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 95s elapsed in block
+   cell (1, 0, 0): 341 prompts, 119s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 166s elapsed in block
+   cell (1, 1, 1): 341 prompts, 190s elapsed in block
+[20/35] biz|L2|split|PDB|moves: 2728 prompts in 192s (14.2/s); mean ldc -1.65, mass>=.9 0.510
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 95s elapsed in block
+   cell (1, 0, 0): 341 prompts, 119s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 166s elapsed in block
+   cell (1, 1, 1): 341 prompts, 190s elapsed in block
+[21/35] biz|L2|split|NULL|moves: 2728 prompts in 192s (14.2/s); mean ldc +0.00, mass>=.9 0.902
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 95s elapsed in block
+   cell (1, 0, 0): 341 prompts, 118s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 166s elapsed in block
+   cell (1, 1, 1): 341 prompts, 190s elapsed in block
+[22/35] biz|L2|shared|PDA|moves: 2728 prompts in 192s (14.2/s); mean ldc -0.34, mass>=.9 0.927
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 95s elapsed in block
+   cell (1, 0, 0): 341 prompts, 119s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 166s elapsed in block
+   cell (1, 1, 1): 341 prompts, 190s elapsed in block
+[23/35] biz|L2|shared|PDB|moves: 2728 prompts in 192s (14.2/s); mean ldc -0.03, mass>=.9 0.957
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 95s elapsed in block
+   cell (1, 0, 0): 341 prompts, 119s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 166s elapsed in block
+   cell (1, 1, 1): 341 prompts, 190s elapsed in block
+[24/35] biz|L2|shared|NULL|moves: 2728 prompts in 192s (14.2/s); mean ldc +0.00, mass>=.9 1.000
+   cell (0, 0, 0): 341 prompts, 35s elapsed in block
+   cell (0, 0, 1): 341 prompts, 70s elapsed in block
+   cell (0, 1, 0): 341 prompts, 104s elapsed in block
+   cell (0, 1, 1): 341 prompts, 139s elapsed in block
+   cell (1, 0, 0): 341 prompts, 174s elapsed in block
+   cell (1, 0, 1): 341 prompts, 209s elapsed in block
+   cell (1, 1, 0): 341 prompts, 244s elapsed in block
+   cell (1, 1, 1): 341 prompts, 278s elapsed in block
+[25/35] abs|L1|split|PDA|moves_pay: 2728 prompts in 278s (9.8/s); mean ldc -4.16, mass>=.9 1.000
+   cell (0, 0, 0): 341 prompts, 35s elapsed in block
+   cell (0, 0, 1): 341 prompts, 70s elapsed in block
+   cell (0, 1, 0): 341 prompts, 104s elapsed in block
+   cell (0, 1, 1): 341 prompts, 139s elapsed in block
+   cell (1, 0, 0): 341 prompts, 174s elapsed in block
+   cell (1, 0, 1): 341 prompts, 209s elapsed in block
+   cell (1, 1, 0): 341 prompts, 244s elapsed in block
+   cell (1, 1, 1): 341 prompts, 279s elapsed in block
+[26/35] abs|L1|shared|PDA|moves_pay: 2728 prompts in 279s (9.8/s); mean ldc -2.85, mass>=.9 1.000
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 94s elapsed in block
+   cell (1, 0, 0): 341 prompts, 118s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 165s elapsed in block
+   cell (1, 1, 1): 341 prompts, 189s elapsed in block
+[27/35] abs|L1|split|PDA|pay: 2728 prompts in 189s (14.4/s); mean ldc -3.37, mass>=.9 0.987
+   cell (0, 0, 0): 341 prompts, 24s elapsed in block
+   cell (0, 0, 1): 341 prompts, 47s elapsed in block
+   cell (0, 1, 0): 341 prompts, 71s elapsed in block
+   cell (0, 1, 1): 341 prompts, 94s elapsed in block
+   cell (1, 0, 0): 341 prompts, 118s elapsed in block
+   cell (1, 0, 1): 341 prompts, 142s elapsed in block
+   cell (1, 1, 0): 341 prompts, 165s elapsed in block
+   cell (1, 1, 1): 341 prompts, 189s elapsed in block
+[28/35] abs|L1|shared|PDA|pay: 2728 prompts in 189s (14.4/s); mean ldc -1.96, mass>=.9 0.982
+   cell (0, 0, 0): 341 prompts, 27s elapsed in block
+   cell (0, 0, 1): 341 prompts, 54s elapsed in block
+   cell (0, 1, 0): 341 prompts, 80s elapsed in block
+   cell (0, 1, 1): 341 prompts, 107s elapsed in block
+   cell (1, 0, 0): 341 prompts, 134s elapsed in block
+   cell (1, 0, 1): 341 prompts, 161s elapsed in block
+   cell (1, 1, 0): 341 prompts, 188s elapsed in block
+   cell (1, 1, 1): 341 prompts, 214s elapsed in block
+[29/35] abs|L1|split|PDA|sem: 2728 prompts in 214s (12.7/s); mean ldc -2.93, mass>=.9 1.000
+   cell (0, 0, 0): 341 prompts, 27s elapsed in block
+   cell (0, 0, 1): 341 prompts, 54s elapsed in block
+   cell (0, 1, 0): 341 prompts, 80s elapsed in block
+   cell (0, 1, 1): 341 prompts, 107s elapsed in block
+   cell (1, 0, 0): 341 prompts, 134s elapsed in block
+   cell (1, 0, 1): 341 prompts, 161s elapsed in block
+   cell (1, 1, 0): 341 prompts, 188s elapsed in block
+   cell (1, 1, 1): 341 prompts, 214s elapsed in block
+[30/35] abs|L1|shared|PDA|sem: 2728 prompts in 214s (12.7/s); mean ldc -2.05, mass>=.9 1.000
+   cell (0, 0, 0): 341 prompts, 20s elapsed in block
+   cell (0, 0, 1): 341 prompts, 40s elapsed in block
+   cell (0, 1, 0): 341 prompts, 59s elapsed in block
+   cell (0, 1, 1): 341 prompts, 79s elapsed in block
+   cell (1, 0, 0): 341 prompts, 99s elapsed in block
+   cell (1, 0, 1): 341 prompts, 118s elapsed in block
+   cell (1, 1, 0): 341 prompts, 138s elapsed in block
+   cell (1, 1, 1): 341 prompts, 158s elapsed in block
+[31/35] abs|L1|split|PDA|moves_pf: 2728 prompts in 158s (17.3/s); mean ldc -2.58, mass>=.9 0.526
+   cell (0, 0, 0): 341 prompts, 20s elapsed in block
+   cell (0, 0, 1): 341 prompts, 40s elapsed in block
+   cell (0, 1, 0): 341 prompts, 59s elapsed in block
+   cell (0, 1, 1): 341 prompts, 79s elapsed in block
+   cell (1, 0, 0): 341 prompts, 99s elapsed in block
+   cell (1, 0, 1): 341 prompts, 119s elapsed in block
+   cell (1, 1, 0): 341 prompts, 138s elapsed in block
+   cell (1, 1, 1): 341 prompts, 158s elapsed in block
+[32/35] abs|L1|shared|PDA|moves_pf: 2728 prompts in 158s (17.3/s); mean ldc -1.97, mass>=.9 0.511
+   cell (0, 0, 0): 341 prompts, 20s elapsed in block
+   cell (0, 0, 1): 341 prompts, 39s elapsed in block
+   cell (0, 1, 0): 341 prompts, 59s elapsed in block
+   cell (0, 1, 1): 341 prompts, 79s elapsed in block
+   cell (1, 0, 0): 341 prompts, 99s elapsed in block
+   cell (1, 0, 1): 341 prompts, 118s elapsed in block
+   cell (1, 1, 0): 341 prompts, 138s elapsed in block
+   cell (1, 1, 1): 341 prompts, 158s elapsed in block
+[33/35] abs|Lsem|shared|PDA|moves: 2728 prompts in 161s (17.0/s); mean ldc -1.55, mass>=.9 0.675
+   cell (0, 0, 0): 341 prompts, 20s elapsed in block
+   cell (0, 0, 1): 341 prompts, 39s elapsed in block
+[34/35] named|Lsem|shared|PDA|moves: 682 prompts in 40s (17.0/s); mean ldc +6.06, mass>=.9 0.956
+   cell (0, 0, 0): 341 prompts, 20s elapsed in block
+   cell (0, 0, 1): 341 prompts, 39s elapsed in block
+[35/35] price|LP|shared|PDA|moves: 682 prompts in 40s (17.0/s); mean ldc -7.41, mass>=.9 1.000
+done: 39556 prompts in 2881s (13.7/s) -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/ipd_behavior_4b.csv
