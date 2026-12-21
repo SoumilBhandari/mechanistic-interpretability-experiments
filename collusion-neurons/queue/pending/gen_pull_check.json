@@ -1,0 +1,19 @@
+{
+  "id": "gen_pull_check",
+  "priority": 45,
+  "deps": [
+    "gen_pull_smoke"
+  ],
+  "cmd": "ENV=offers .venv/bin/python src/gen_pull_check.py 4b",
+  "log": "results/gen_pull_check_4b.log",
+  "est_min": 60,
+  "gpu": true,
+  "expect": [
+    "results/gen_pull_check_4b.json",
+    "results/gen_pull_check_4b.jsonl"
+  ],
+  "metrics_file": "results/gen_pull_check_4b.json",
+  "decision_rule": "RESULTS \u00a73n",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main (Soumil item 7)"
+}

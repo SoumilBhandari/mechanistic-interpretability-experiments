@@ -1,0 +1,18 @@
+{
+  "id": "pull_split_report",
+  "priority": 70,
+  "deps": [
+    "pull_peritem"
+  ],
+  "cmd": ".venv/bin/python src/analyze_pull_split.py",
+  "log": "results/analysis_pull_split.txt",
+  "est_min": 1,
+  "gpu": false,
+  "expect": [
+    "results/analysis_pull_split.json"
+  ],
+  "metrics_file": "results/analysis_pull_split.json",
+  "decision_rule": "PREREG_PULL_SPLIT.md: concept iff W >= 0.5 and C CI lower > 0; word iff W < 0.25; else mixed",
+  "added": "2026-12-21T09:17:03",
+  "added_by": "main"
+}

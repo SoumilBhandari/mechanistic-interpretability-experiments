@@ -1,0 +1,14 @@
+{
+  "id": "ipd_analyze",
+  "priority": 59,
+  "deps": [
+    "ipd_full"
+  ],
+  "cmd": ".venv/bin/python src/ipd_analyze.py",
+  "log": "results/ipd_analyze.log",
+  "est_min": 2,
+  "gpu": false,
+  "decision_rule": "read the gate verdict in the log",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main"
+}

@@ -63,6 +63,22 @@ def random_matched(flat_idx, F, gen):
     return torch.cat(out)
 
 
+ADAPT_MIN, ADAPT_HI, ADAPT_LO = 5, 2.0, 0.5
+
+
+def adaptive_stop(real, null):
+    """--draws-adaptive: one look after ADAPT_MIN random draws (the first draws of the same seeded sequence a fixed
+    run uses, so the sets are identical). bar = 95th percentile of |null|. Stop if |real| > 2 x bar (clearly beyond
+    the null) or |real| < 1/2 x bar (clearly inside it); otherwise continue to --draws. Returns (stop, note)."""
+    bar = float(np.percentile(np.abs(np.asarray(null, dtype=float)), 95))
+    eff = abs(float(real))
+    if eff > ADAPT_HI * bar:
+        return True, f"adaptive stop at {len(null)} draws: |effect| {eff:.2f} > {ADAPT_HI:g} x bar {bar:.2f}"
+    if eff < ADAPT_LO * bar:
+        return True, f"adaptive stop at {len(null)} draws: |effect| {eff:.2f} < {ADAPT_LO:g} x bar {bar:.2f}"
+    return False, f"adaptive continue after {len(null)} draws: |effect| {eff:.2f}, bar {bar:.2f}"
+
+
 class Evaluator:
     def __init__(self, name):
         self.tok, self.model = load(name)

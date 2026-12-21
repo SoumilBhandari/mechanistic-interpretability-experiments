@@ -1,0 +1,17 @@
+{
+  "id": "torch4b_score",
+  "priority": 55,
+  "deps": [
+    "mlx4b_export"
+  ],
+  "cmd": "ENV=review .venv/bin/python src/score_jsonl_torch.py 4b results/prompts_review_4b_all.jsonl results/scores_review_4b_torch.csv",
+  "log": "results/torch4b_score.log",
+  "est_min": 14,
+  "gpu": true,
+  "expect": [
+    "results/scores_review_4b_torch.csv"
+  ],
+  "decision_rule": "\u00a73m: torch bf16 reference on the exported text",
+  "added": "2026-12-21T09:21:28",
+  "added_by": "main"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "p2_placebo_report",
+  "priority": 50,
+  "deps": [
+    "p2_placebo"
+  ],
+  "cmd": ".venv/bin/python src/p2_placebo.py --report",
+  "log": "results/analysis_p2_placebo.txt",
+  "est_min": 1,
+  "gpu": false,
+  "decision_rule": "RESULTS \u00a73l",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main"
+}

@@ -14,3 +14,8 @@ collusion-neurons/data/refusal_arditi/*.json
 # model completions on harmful-instruction prompts (refusal-direction pipeline): keep local, never publish
 collusion-neurons/results/i0_refusal_gens_*.jsonl
 collusion-neurons/results/*refusal_gens*
+# job runner runtime files
+collusion-neurons/queue/runner.pid
+collusion-neurons/queue/**/*.tmp
+collusion-neurons/queue/runner.out
+collusion-neurons/results/prompts_*.jsonl

@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""One job runner for every model run (replaces the chained queue_*.sh scripts).
+
+State lives in the repo under queue/ (see queue/README.md):
+  pending/<id>.json  job specs waiting to run      running/<id>.json  the one job now running
+  done/<id>.json     finished OK (+ <id>.metrics.json)   failed/<id>.json   non-zero exit or missing outputs
+  skipped/<id>.json  a dependency failed or was skipped   events.jsonl  every runner event, one JSON per line
+  PAUSE              if present, the runner idles at the next job boundary
+  STOP               if present, the runner exits at the next job boundary
+
+Rules:
+- One job at a time. Highest priority first; ties by `added`, then id. A job runs only when every dep is in done/.
+- A failed job skips only its dependents (transitively), never unrelated jobs.
+- Before a GPU job it waits for any foreign `src/*.py` process or legacy `scripts/queue_*.sh` to exit.
+- Commit before every run: if src/, scripts/ or data/ differ from HEAD, the runner makes a "run-snapshot"
+  commit of exactly those paths (refusing untracked files over 20 MB). The job then runs with RUN_JOB_ID and
+  RUN_COMMIT in its environment, and a start and an end record go to results/manifest.jsonl.
+- Edits to queue/pending/ (new jobs, removed jobs, changed priority or deps), PAUSE and STOP are read only at a job
+  boundary; each change is logged as a `queue_change` event, so an instruction takes effect at the next boundary.
+- After each job: one commit with the job record, its metrics, its log and its listed outputs (git ignore rules hold,
+  so smoke files and harmful-prompt generations stay out). `--push` also pushes the current branch.
+
+Usage:  .venv/bin/python scripts/runner.py [--once] [--push] [--poll 10]
+        .venv/bin/python scripts/runner.py --status
+"""
+import argparse, glob, hashlib, json, os, shutil, subprocess, sys, time
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+Q = os.path.join(ROOT, "queue")
+DIRS = ["pending", "running", "done", "failed", "skipped"]
+CODE_PATHS = ["src", "scripts", "data"]  # queue/ bookkeeping is committed with each job, not as code
+MAX_UNTRACKED_MB = 20
+MAX_OUTPUT_MB = 50
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def sh(args, check=True, **kw):
+    r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, **kw)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"{' '.join(args)} failed: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def event(kind, **kw):
+    rec = dict(time=now(), event=kind, **kw)
+    with open(os.path.join(Q, "events.jsonl"), "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    print(f"{rec['time']} {kind} " + " ".join(f"{k}={v}" for k, v in kw.items()), flush=True)
+
+
+def load(path):
+    with open(path) as f:
+        return json.load(f)
+
+
+def save(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def jobs(state):
+    out = {}
+    for p in sorted(glob.glob(os.path.join(Q, state, "*.json"))):
+        if p.endswith(".metrics.json"):
+            continue
+        try:
+            j = load(p)
+        except Exception as e:  # a half-written spec is ignored until it parses
+            event("bad_spec", path=os.path.relpath(p, ROOT), error=str(e))
+            continue
+        out[j.get("id", os.path.basename(p)[:-5])] = j
+    return out
+
+
+def move(jid, src, dst, job):
+    save(os.path.join(Q, dst, f"{jid}.json"), job)
+    p = os.path.join(Q, src, f"{jid}.json")
+    if os.path.exists(p):
+        os.remove(p)
+
+
+def pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, TypeError):
+        return False
+
+
+def foreign_gpu():
+    """Any model process not started by this runner, or a legacy queue script that may start one."""
+    me = str(os.getpid())
+    r = subprocess.run(["pgrep", "-fl", r"src/.*\.py|scripts/queue_.*\.sh"], capture_output=True, text=True)
+    hits = []
+    for line in r.stdout.splitlines():
+        pid, _, cmd = line.partition(" ")
+        if pid == me or "runner.py" in cmd or "pgrep" in cmd:
+            continue
+        hits.append(line)
+    return hits
+
+
+def fingerprint(pending):
+    return {k: (j.get("priority"), tuple(j.get("deps", [])), j.get("cmd")) for k, j in pending.items()}
+
+
+def resolve_skips():
+    """Move every pending job with a failed/skipped dep (transitively) to skipped/."""
+    changed = True
+    while changed:
+        changed = False
+        bad = set(jobs("failed")) | set(jobs("skipped"))
+        for jid, j in jobs("pending").items():
+            hit = [d for d in j.get("deps", []) if d in bad]
+            if hit:
+                j.update(skipped=now(), skip_reason=f"dependency not done: {','.join(hit)}")
+                move(jid, "pending", "skipped", j)
+                event("skip", job=jid, because=",".join(hit))
+                changed = True
+
+
+def pick():
+    done = set(jobs("done"))
+    known = set().union(*(set(jobs(s)) for s in DIRS))
+    ready = []
+    for jid, j in jobs("pending").items():
+        deps = j.get("deps", [])
+        missing = [d for d in deps if d not in known]
+        if missing and not j.get("_warned_missing"):
+            event("unknown_dep", job=jid, deps=",".join(missing))
+            j["_warned_missing"] = True
+            save(os.path.join(Q, "pending", f"{jid}.json"), j)
+        if all(d in done for d in deps):
+            ready.append((-float(j.get("priority", 0)), j.get("added", ""), jid, j))
+    return min(ready)[3] if ready else None
+
+
+def snapshot_commit(jid):
+    """Commit src/ scripts/ data/ if they differ from HEAD; return HEAD after."""
+    paths = [p for p in CODE_PATHS if os.path.exists(os.path.join(ROOT, p))]
+    st = sh(["git", "status", "--porcelain", "--untracked-files=all", "--", *paths])
+    if st:
+        top = sh(["git", "rev-parse", "--show-toplevel"])
+        for line in st.splitlines():
+            if line.startswith("??"):
+                path = os.path.join(top, line[3:].strip('"'))
+                if os.path.isfile(path) and os.path.getsize(path) > MAX_UNTRACKED_MB * 2**20:
+                    raise RuntimeError(f"untracked file over {MAX_UNTRACKED_MB} MB in a code path: {line[3:]}")
+        sh(["git", "add", "-A", "--", *paths])
+        sh(["git", "commit", "-q", "-m", f"run-snapshot: before job {jid}", "--", *paths])
+        event("snapshot_commit", job=jid, commit=sh(["git", "rev-parse", "--short", "HEAD"]),
+              paths=len(st.splitlines()))
+    return sh(["git", "rev-parse", "HEAD"])
+
+
+def manifest(rec):
+    with open(os.path.join(ROOT, "results", "manifest.jsonl"), "a") as f:
+        f.write(json.dumps(dict(time=now(), step="runner", **rec)) + "\n")
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def expand(globs_):
+    out = []
+    for g in globs_ or []:
+        out += sorted(p for p in glob.glob(os.path.join(ROOT, g)) if os.path.isfile(p))
+    return out
+
+
+def run_job(j, push):
+    jid = j["id"]
+    commit = snapshot_commit(jid)
+    log = j.get("log") or f"results/{jid}.log"
+    j.update(started=now(), commit=commit, log=log, runner_pid=os.getpid())
+    move(jid, "pending", "running", j)
+    manifest(dict(job_id=jid, commit=commit, phase="start", cmd=j["cmd"]))
+    event("start", job=jid, commit=commit[:7], est_min=j.get("est_min"), priority=j.get("priority"))
+    env = dict(os.environ, RUN_JOB_ID=jid, RUN_COMMIT=commit, PYTHONUNBUFFERED="1", **j.get("env", {}))
+    t0 = time.time()
+    with open(os.path.join(ROOT, log), "w") as f:
+        p = subprocess.Popen(["bash", "-c", j["cmd"]], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env=env)
+        j["pid"] = p.pid
+        save(os.path.join(Q, "running", f"{jid}.json"), j)
+        code = p.wait()
+    secs = round(time.time() - t0, 1)
+    missing = [g for g in j.get("expect", []) if not glob.glob(os.path.join(ROOT, g))]
+    ok = code == 0 and not missing
+    outs = {}
+    for path in expand(j.get("outputs")) + expand(j.get("expect")) + [os.path.join(ROOT, log)]:
+        rel = os.path.relpath(path, ROOT)
+        outs[rel] = dict(bytes=os.path.getsize(path), sha256=sha256(path))
+    metrics = dict(job_id=jid, commit=commit, exit=code, ok=ok, seconds=secs, est_min=j.get("est_min"),
+                   missing_outputs=missing, outputs=outs, decision_rule=j.get("decision_rule"))
+    mf = j.get("metrics_file")
+    if mf and os.path.exists(os.path.join(ROOT, mf)):
+        try:
+            metrics["job_metrics"] = load(os.path.join(ROOT, mf))
+        except Exception as e:
+            metrics["job_metrics_error"] = str(e)
+    state = "done" if ok else "failed"
+    j.update(finished=now(), exit=code, seconds=secs, missing_outputs=missing)
+    save(os.path.join(Q, state, f"{jid}.metrics.json"), metrics)
+    move(jid, "running", state, j)
+    manifest(dict(job_id=jid, commit=commit, phase="end", exit=code, ok=ok, seconds=secs))
+    event("finish", job=jid, ok=ok, exit=code, seconds=secs, missing=",".join(missing) or None)
+    # one commit per job: its record, metrics, log and outputs (ignore rules apply; big files left out)
+    add = ["queue", "results/manifest.jsonl"]
+    for rel, o in outs.items():
+        if o["bytes"] <= MAX_OUTPUT_MB * 2**20:
+            add.append(rel)
+        else:
+            event("output_not_committed", job=jid, path=rel, mb=round(o["bytes"] / 2**20, 1))
+    subprocess.run(["git", "add", "--", *add], cwd=ROOT, capture_output=True)
+    r = subprocess.run(["git", "commit", "-q", "-m", f"run {jid}: {'OK' if ok else 'FAIL'} ({secs:.0f}s)",
+                        "--", *add], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0 and "nothing" not in r.stdout + r.stderr:
+        event("commit_failed", job=jid, error=(r.stderr or r.stdout).strip()[:300])
+    if push:
+        br = sh(["git", "rev-parse", "--abbrev-ref", "HEAD"])
+        r = subprocess.run(["git", "push", "-q", "origin", br], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode != 0:
+            event("push_failed", job=jid, error=r.stderr.strip()[:300])
+    return ok
+
+
+def recover():
+    for jid, j in jobs("running").items():
+        if pid_alive(j.get("pid")):
+            raise SystemExit(f"job {jid} still running as pid {j.get('pid')}; not starting a second runner on it")
+        j["attempts"] = j.get("attempts", 0) + 1
+        j["interrupted"] = now()
+        dst = "pending" if j["attempts"] <= 1 else "failed"
+        move(jid, "running", dst, j)
+        event("recovered_interrupted", job=jid, to=dst, attempts=j["attempts"])
+
+
+def status():
+    for s in DIRS:
+        js = jobs(s)
+        print(f"{s:8s} {len(js)}")
+        for jid, j in sorted(js.items(), key=lambda kv: -float(kv[1].get("priority", 0))):
+            extra = f"exit {j.get('exit')} {j.get('seconds')}s" if s in ("done", "failed") else \
+                    f"prio {j.get('priority')} deps {','.join(j.get('deps', [])) or '-'} ~{j.get('est_min')} min"
+            print(f"   {jid:28s} {extra}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true", help="run at most one job, then exit")
+    ap.add_argument("--push", action="store_true")
+    ap.add_argument("--poll", type=float, default=10)
+    ap.add_argument("--status", action="store_true")
+    a = ap.parse_args()
+    for s in DIRS:
+        os.makedirs(os.path.join(Q, s), exist_ok=True)
+    if a.status:
+        return status()
+    lock = os.path.join(Q, "runner.pid")
+    if os.path.exists(lock) and pid_alive(int(open(lock).read().strip() or 0)):
+        raise SystemExit(f"another runner is alive (pid {open(lock).read().strip()})")
+    open(lock, "w").write(str(os.getpid()))
+    try:
+        recover()
+        event("runner_start", pid=os.getpid(), push=a.push)
+        last_fp, waiting_logged, paused_logged, idle_logged = None, False, False, False
+        while True:
+            # --- job boundary: read instructions ---
+            if os.path.exists(os.path.join(Q, "STOP")):
+                event("stop_file", note="exiting at boundary")
+                break
+            if os.path.exists(os.path.join(Q, "PAUSE")):
+                if not paused_logged:
+                    event("paused")
+                    paused_logged = True
+                if a.once:
+                    break
+                time.sleep(a.poll)
+                continue
+            if paused_logged:
+                event("resumed")
+                paused_logged = False
+            resolve_skips()
+            pending = jobs("pending")
+            fp = fingerprint(pending)
+            if last_fp is not None and fp != last_fp:
+                added = sorted(set(fp) - set(last_fp))
+                removed = sorted(set(last_fp) - set(fp))
+                changed = sorted(k for k in set(fp) & set(last_fp) if fp[k] != last_fp[k])
+                event("queue_change", added=added or None, removed=removed or None, changed=changed or None)
+            last_fp = fp
+            j = pick()
+            if j is None:
+                if not idle_logged:
+                    event("idle", pending=len(pending))
+                    idle_logged = True
+                if a.once:
+                    break
+                time.sleep(a.poll)
+                continue
+            idle_logged = False
+            if j.get("gpu", True):
+                busy = foreign_gpu()
+                if busy:
+                    if not waiting_logged:
+                        event("waiting_foreign", job=j["id"], procs=" | ".join(b[:80] for b in busy))
+                        waiting_logged = True
+                    time.sleep(a.poll)
+                    continue
+            waiting_logged = False
+            try:
+                run_job(j, a.push)
+            except RuntimeError as e:  # snapshot refused: leave the job pending, pause, say why
+                event("refused", job=j["id"], error=str(e)[:300])
+                open(os.path.join(Q, "PAUSE"), "w").write(f"{now()} refused {j['id']}: {e}\n")
+            last_fp.pop(j["id"], None)  # edits made while it ran are logged at this boundary
+            if a.once:
+                break
+    finally:
+        if os.path.exists(lock) and open(lock).read().strip() == str(os.getpid()):
+            os.remove(lock)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,18 @@
+{
+  "id": "mlx32b_s0_smoke",
+  "priority": 54,
+  "deps": [
+    "mlx4b_compare"
+  ],
+  "cmd": "sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_review_4b_all.jsonl results/scores_review_32b_q4_s0_smoke.csv --limit 2; rc=$?; sysctl vm.swapusage; exit $rc",
+  "log": "results/mlx32b_s0_smoke.log",
+  "est_min": 5,
+  "gpu": true,
+  "expect": [
+    "results/scores_review_32b_q4_s0_smoke.meta.json"
+  ],
+  "decision_rule": "PREREG_32B_BEHAVIOR S0: tok/s, peak RAM, no swap (swap used must not grow); swap/stall = kill for 32B. No reading of the scores.",
+  "added": "2026-12-21T09:24:30",
+  "added_by": "main (Soumil item 6)",
+  "metrics_file": "results/scores_review_32b_q4_s0_smoke.meta.json"
+}

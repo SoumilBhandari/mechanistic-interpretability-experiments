@@ -1,0 +1,15 @@
+{
+  "id": "mlx4b_export",
+  "priority": 55,
+  "deps": [],
+  "cmd": "ENV=review .venv/bin/python src/export_prompts.py 4b --items all --paras 0-7 --out results/prompts_review_4b_all.jsonl",
+  "log": "results/mlx4b_export.log",
+  "est_min": 1,
+  "gpu": false,
+  "expect": [
+    "results/prompts_review_4b_all.meta.json"
+  ],
+  "decision_rule": "\u00a73m 4B port check (Soumil): export only",
+  "added": "2026-12-21T09:21:28",
+  "added_by": "main (Soumil item 6)"
+}

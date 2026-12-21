@@ -1,0 +1,22 @@
+{
+  "id": "mlx4b_compare",
+  "priority": 55,
+  "deps": [
+    "torch4b_score",
+    "mlx4b_fp16_score",
+    "mlx4b_q4_score"
+  ],
+  "cmd": "bash scripts/mlx4b_compare.sh",
+  "log": "results/analysis_mlx_port_4b.txt",
+  "est_min": 1,
+  "gpu": false,
+  "expect": [
+    "results/cmp_4b_torch_vs_q4.json"
+  ],
+  "outputs": [
+    "results/cmp_4b_*.json"
+  ],
+  "decision_rule": "\u00a73m 4B check: report r and max|dLD| torch vs 4-bit; P-a/P-b at 8B on bank v3 gate every 32B reading",
+  "added": "2026-12-21T09:21:39",
+  "added_by": "main"
+}

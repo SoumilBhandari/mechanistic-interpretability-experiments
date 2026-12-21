@@ -1,0 +1,10 @@
+{"time": "2026-12-21T09:13:43", "event": "runner_start", "pid": 51507, "push": true}
+{"time": "2026-12-21T09:13:43", "event": "waiting_foreign", "job": "ipd_full", "procs": "38098 /bin/zsh -c source /Users/soumilbhandari/.claude/shell-snapshots/snapshot- | 38100 bash scripts/queue_8b_behavior.sh | 50740 .venv/bin/python src/behavior_offers.py 8b"}
+{"time": "2026-12-21T09:17:03", "event": "queue_change", "added": ["pull_peritem", "pull_split_report"], "removed": null, "changed": null}
+{"time": "2026-12-21T09:21:34", "event": "queue_change", "added": ["mlx4b_convert", "mlx4b_export", "mlx4b_fp16_score", "mlx4b_q4_score", "torch4b_score"], "removed": null, "changed": null}
+{"time": "2026-12-21T09:21:44", "event": "queue_change", "added": ["mlx4b_compare"], "removed": null, "changed": null}
+{"time": "2026-12-21T09:22:04", "event": "queue_change", "added": ["mlx4b_smoke"], "removed": null, "changed": ["mlx4b_fp16_score", "mlx4b_q4_score"]}
+{"time": "2026-12-21T09:24:14", "event": "queue_change", "added": ["gen_pull_check", "gen_pull_smoke"], "removed": null, "changed": null}
+{"time": "2026-12-21T09:24:24", "event": "queue_change", "added": ["mlx32b_s0_smoke"], "removed": null, "changed": null}
+{"time": "2026-12-21T10:19:21", "event": "queue_change", "added": ["offers4_8b_s1"], "removed": null, "changed": null}
+{"time": "2026-12-21T10:26:32", "event": "queue_change", "added": null, "removed": ["offers4_8b_s1"], "changed": null}

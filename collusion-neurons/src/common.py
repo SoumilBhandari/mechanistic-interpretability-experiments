@@ -236,11 +236,12 @@ def manifest(step, name, extra=None):
         pass
     try:
         git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain", "src"], cwd=ROOT, capture_output=True, text=True).stdout.strip())
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--", "src", "scripts", "data"], cwd=ROOT,
+                                    capture_output=True, text=True).stdout.strip())
     except Exception:
         git, dirty = None, None
     rec = dict(time=time.strftime("%Y-%m-%dT%H:%M:%S"), step=step, model=MODELS.get(name), snapshot=snap, env=ENV,
-               argv=sys.argv, git=git, src_dirty=dirty, torch=torch.__version__, transformers=transformers.__version__,
+               argv=sys.argv, git=git, src_dirty=dirty, job_id=os.environ.get("RUN_JOB_ID"), run_commit=os.environ.get("RUN_COMMIT"), torch=torch.__version__, transformers=transformers.__version__,
                device=DEV, dtype="bfloat16", **(extra or {}))
     with open(os.path.join(ROOT, "results", "manifest.jsonl"), "a") as f:
         f.write(json.dumps(rec) + "\n")

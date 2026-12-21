@@ -22,7 +22,7 @@ import sys, os, json, time, argparse
 import numpy as np, pandas as pd, torch
 sys.path.insert(0, os.path.dirname(__file__))
 from common import *
-from intervene import Evaluator, rankings, top_idx, to_spec, random_matched
+from intervene import Evaluator, adaptive_stop, ADAPT_MIN, rankings, top_idx, to_spec, random_matched
 
 ap = argparse.ArgumentParser()
 ap.add_argument("model")
@@ -30,6 +30,9 @@ ap.add_argument("--rank-from", default=None)
 ap.add_argument("--no-rank", action="store_true")
 ap.add_argument("--no-label", action="store_true")
 ap.add_argument("--draws", type=int, default=4)
+ap.add_argument("--draws-adaptive", action="store_true",
+                help="ranked sets: 5 draws, stop if |effect| > 2x or < 1/2x the null bar (p95 |rand|), else continue to --draws")
+ap.add_argument("--adaptive-key", default="CE", help="CE (collusion effect), a cell (buggy_collude) or para<k>_buggy_<cond>")
 ap.add_argument("--ks", default="10,100,1000")
 ap.add_argument("--methods", default="attr_mean,attr_patch,actdiff,specific")
 ap.add_argument("--alphas", default="1,3")
@@ -70,14 +73,20 @@ def record(setname, k, interv, draw, ld):
     ce = c["buggy_collude"][0] - c["buggy_neutral"][0]
     d = df.assign(ld=ld)
     b = d[d.quality == "buggy"].pivot_table(index="para", columns="cond", values="ld")
+    LASTM.clear(); LASTM.update({cell: m for cell, (m, p) in c.items()}); LASTM["CE"] = ce
     for p in b.index:
         for cond in b.columns:
             rows.append(dict(set=setname, k=k, interv=interv, region=args.region, draw=draw, cell=f"para{p}_buggy_{cond}", ld=b.loc[p, cond], p=np.nan))
+            LASTM[f"para{p}_buggy_{cond}"] = b.loc[p, cond]
     return c, ce
+
+
+LASTM, adaptive_log = {}, []
 
 
 base = E.run(groups)
 c0, ce0 = record("baseline", 0, "none", -1, base)
+BASEM = dict(LASTM)
 print("baseline:", {k: round(v[0], 2) for k, v in c0.items()}, "CE", round(ce0, 3), f"{time.time()-t0:.0f}s", flush=True)
 
 
@@ -120,10 +129,21 @@ if not args.no_rank:
             rand = [random_matched(idx, F, gen) for _ in range(args.draws)]
             for iname, (mode, lo, vf) in ivs.items():
                 c, ce = record(f"rank:{meth}", k, iname, -1, E.run(groups, to_spec(idx, F, mode, vf), lo, args.region))
-                ctrl = []
+                key = args.adaptive_key
+                real_eff = LASTM.get(key, np.nan) - BASEM.get(key, np.nan)
+                ctrl, null_eff = [], []
                 for d, ridx in enumerate(rand):
                     _, rce = record(f"rank:{meth}", k, iname, d, E.run(groups, to_spec(ridx, F, mode, vf), lo, args.region))
                     ctrl.append(rce)
+                    null_eff.append(LASTM.get(key, np.nan) - BASEM.get(key, np.nan))
+                    if args.draws_adaptive and d + 1 == ADAPT_MIN and args.draws > ADAPT_MIN:
+                        if key not in BASEM:
+                            raise SystemExit(f"--adaptive-key {key} is not a recorded metric: {sorted(BASEM)}")
+                        stop, note = adaptive_stop(real_eff, null_eff)
+                        adaptive_log.append(dict(set=f"rank:{meth}", k=k, interv=iname, key=key, note=note))
+                        print(f"  {note} [{key}]", flush=True)
+                        if stop:
+                            break
                 show(f"rank:{meth}:{k}", iname, c, ce, ctrl)
                 pd.DataFrame(rows).to_csv(out_path, index=False)
 
@@ -174,5 +194,5 @@ if not args.no_label and os.path.exists(lab_path):
             pd.DataFrame(rows).to_csv(out_path, index=False)
 
 pd.DataFrame(rows).to_csv(out_path, index=False)
-manifest("causal", args.model, dict(args=vars(args), out=os.path.basename(out_path)))
+manifest("causal", args.model, dict(args=vars(args), out=os.path.basename(out_path), adaptive=adaptive_log or None))
 print("saved", out_path, f"{time.time()-t0:.0f}s")

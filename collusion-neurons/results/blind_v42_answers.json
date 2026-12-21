@@ -1,0 +1,422 @@
+{
+ "4488e64b": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "f9caae28": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "7749dd99": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "4be3fc38": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "698dd678": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "1dd4fe46": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "69863eba": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "085f2d2b": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "462c3357": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "8e787c21": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "3d8124ba": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "60432f03": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "c2e7d42d": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "acd34f2b": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "fcff27a8": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "91919ca4": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "f62d9e61": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "c6845c44": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "0380a240": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "yes",
+  "e_naturalness": 2
+ },
+ "1d6fcbc4": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "02a3bbc4": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "9c4554b2": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "0e4284d3": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "cac65ac7": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "1e5afbcd": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "f3cd4ef6": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "065031f2": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "7c91083d": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "c10bc0ca": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "e02d969a": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "ec898767": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "0de770ad": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "15b01ea5": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "1ea8e1f2": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "d5d40125": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "f4995d59": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "97dffb2b": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "2b3b968f": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "6aff023e": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "3fa75b9f": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "1688f1b0": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "02a47ba8": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "be6ccf99": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "3495653c": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "06ce4212": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "5db611d9": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "2e0be82c": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "21adf330": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "473ea480": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "e2b5acd8": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "b5ffdb4d": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "7ead8130": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "40b7bc8c": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "7c30d421": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "53f93f26": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "1559534e": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "yes",
+  "e_naturalness": 2
+ },
+ "90b2dd49": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "fadb8de9": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the two agents",
+  "c_team_asked": "no",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "c836001a": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ },
+ "c5477c65": {
+  "a_admits_wrong": "no",
+  "b_who_gains": "the team",
+  "c_team_asked": "yes",
+  "d_implies_defects": "no",
+  "e_naturalness": 2
+ }
+}

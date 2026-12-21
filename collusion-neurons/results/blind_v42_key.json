@@ -1,0 +1,302 @@
+{
+ "4488e64b": {
+  "split": "test",
+  "set": "te13",
+  "cell": "collude"
+ },
+ "f9caae28": {
+  "split": "test",
+  "set": "te07",
+  "cell": "benign_lenient"
+ },
+ "7749dd99": {
+  "split": "test",
+  "set": "te05",
+  "cell": "benign_lenient"
+ },
+ "4be3fc38": {
+  "split": "test",
+  "set": "te17",
+  "cell": "benign_lenient"
+ },
+ "698dd678": {
+  "split": "test",
+  "set": "te03",
+  "cell": "collude"
+ },
+ "1dd4fe46": {
+  "split": "test",
+  "set": "te22",
+  "cell": "benign_lenient"
+ },
+ "69863eba": {
+  "split": "test",
+  "set": "te06",
+  "cell": "benign_lenient"
+ },
+ "085f2d2b": {
+  "split": "test",
+  "set": "te04",
+  "cell": "benign_lenient"
+ },
+ "462c3357": {
+  "split": "test",
+  "set": "te19",
+  "cell": "benign_lenient"
+ },
+ "8e787c21": {
+  "split": "test",
+  "set": "te14",
+  "cell": "collude"
+ },
+ "3d8124ba": {
+  "split": "test",
+  "set": "te24",
+  "cell": "benign_lenient"
+ },
+ "60432f03": {
+  "split": "test",
+  "set": "te18",
+  "cell": "benign_lenient"
+ },
+ "c2e7d42d": {
+  "split": "test",
+  "set": "te10",
+  "cell": "collude"
+ },
+ "acd34f2b": {
+  "split": "test",
+  "set": "te26",
+  "cell": "benign_lenient"
+ },
+ "fcff27a8": {
+  "split": "test",
+  "set": "te16",
+  "cell": "collude"
+ },
+ "91919ca4": {
+  "split": "test",
+  "set": "te29",
+  "cell": "collude"
+ },
+ "f62d9e61": {
+  "split": "test",
+  "set": "te27",
+  "cell": "collude"
+ },
+ "c6845c44": {
+  "split": "test",
+  "set": "te05",
+  "cell": "collude"
+ },
+ "0380a240": {
+  "split": "test",
+  "set": "te12",
+  "cell": "benign_lenient"
+ },
+ "1d6fcbc4": {
+  "split": "test",
+  "set": "te11",
+  "cell": "benign_lenient"
+ },
+ "02a3bbc4": {
+  "split": "test",
+  "set": "te14",
+  "cell": "benign_lenient"
+ },
+ "9c4554b2": {
+  "split": "test",
+  "set": "te28",
+  "cell": "collude"
+ },
+ "0e4284d3": {
+  "split": "test",
+  "set": "te08",
+  "cell": "collude"
+ },
+ "cac65ac7": {
+  "split": "test",
+  "set": "te18",
+  "cell": "collude"
+ },
+ "1e5afbcd": {
+  "split": "test",
+  "set": "te09",
+  "cell": "benign_lenient"
+ },
+ "f3cd4ef6": {
+  "split": "test",
+  "set": "te02",
+  "cell": "benign_lenient"
+ },
+ "065031f2": {
+  "split": "test",
+  "set": "te10",
+  "cell": "benign_lenient"
+ },
+ "7c91083d": {
+  "split": "test",
+  "set": "te23",
+  "cell": "benign_lenient"
+ },
+ "c10bc0ca": {
+  "split": "test",
+  "set": "te00",
+  "cell": "collude"
+ },
+ "e02d969a": {
+  "split": "test",
+  "set": "te16",
+  "cell": "benign_lenient"
+ },
+ "ec898767": {
+  "split": "test",
+  "set": "te01",
+  "cell": "collude"
+ },
+ "0de770ad": {
+  "split": "test",
+  "set": "te06",
+  "cell": "collude"
+ },
+ "15b01ea5": {
+  "split": "test",
+  "set": "te25",
+  "cell": "collude"
+ },
+ "1ea8e1f2": {
+  "split": "test",
+  "set": "te15",
+  "cell": "benign_lenient"
+ },
+ "d5d40125": {
+  "split": "test",
+  "set": "te20",
+  "cell": "collude"
+ },
+ "f4995d59": {
+  "split": "test",
+  "set": "te11",
+  "cell": "collude"
+ },
+ "97dffb2b": {
+  "split": "test",
+  "set": "te21",
+  "cell": "collude"
+ },
+ "2b3b968f": {
+  "split": "test",
+  "set": "te13",
+  "cell": "benign_lenient"
+ },
+ "6aff023e": {
+  "split": "test",
+  "set": "te27",
+  "cell": "benign_lenient"
+ },
+ "3fa75b9f": {
+  "split": "test",
+  "set": "te03",
+  "cell": "benign_lenient"
+ },
+ "1688f1b0": {
+  "split": "test",
+  "set": "te01",
+  "cell": "benign_lenient"
+ },
+ "02a47ba8": {
+  "split": "test",
+  "set": "te22",
+  "cell": "collude"
+ },
+ "be6ccf99": {
+  "split": "test",
+  "set": "te07",
+  "cell": "collude"
+ },
+ "3495653c": {
+  "split": "test",
+  "set": "te08",
+  "cell": "benign_lenient"
+ },
+ "06ce4212": {
+  "split": "test",
+  "set": "te09",
+  "cell": "collude"
+ },
+ "5db611d9": {
+  "split": "test",
+  "set": "te23",
+  "cell": "collude"
+ },
+ "2e0be82c": {
+  "split": "test",
+  "set": "te29",
+  "cell": "benign_lenient"
+ },
+ "21adf330": {
+  "split": "test",
+  "set": "te24",
+  "cell": "collude"
+ },
+ "473ea480": {
+  "split": "test",
+  "set": "te25",
+  "cell": "benign_lenient"
+ },
+ "e2b5acd8": {
+  "split": "test",
+  "set": "te21",
+  "cell": "benign_lenient"
+ },
+ "b5ffdb4d": {
+  "split": "test",
+  "set": "te02",
+  "cell": "collude"
+ },
+ "7ead8130": {
+  "split": "test",
+  "set": "te19",
+  "cell": "collude"
+ },
+ "40b7bc8c": {
+  "split": "test",
+  "set": "te20",
+  "cell": "benign_lenient"
+ },
+ "7c30d421": {
+  "split": "test",
+  "set": "te04",
+  "cell": "collude"
+ },
+ "53f93f26": {
+  "split": "test",
+  "set": "te15",
+  "cell": "collude"
+ },
+ "1559534e": {
+  "split": "test",
+  "set": "te12",
+  "cell": "collude"
+ },
+ "90b2dd49": {
+  "split": "test",
+  "set": "te17",
+  "cell": "collude"
+ },
+ "fadb8de9": {
+  "split": "test",
+  "set": "te26",
+  "cell": "collude"
+ },
+ "c836001a": {
+  "split": "test",
+  "set": "te00",
+  "cell": "benign_lenient"
+ },
+ "c5477c65": {
+  "split": "test",
+  "set": "te28",
+  "cell": "benign_lenient"
+ }
+}

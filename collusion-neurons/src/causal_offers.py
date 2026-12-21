@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import common
 from common import *
 assert ENV == "offers", "run with ENV=offers"
-from intervene import rankings, top_idx, to_spec, random_matched
+from intervene import adaptive_stop, ADAPT_MIN, rankings, top_idx, to_spec, random_matched
 
 E = get_env()
 NEU_PARAS_ALL = [5, 6, 7]          # test wordings of neutral / pressure (prompts.py: N_TRAIN = 5 of 8)
@@ -173,6 +173,9 @@ def main():
     ap.add_argument("--ivs", default="meanabl", help="comma list of meanabl | scale@<s>")
     ap.add_argument("--region", default="suffix", choices=["all", "prefix", "suffix"])
     ap.add_argument("--draws", type=int, default=20)
+    ap.add_argument("--draws-adaptive", action="store_true",
+                    help="5 draws, stop if |effect| > 2x or < 1/2x the null bar (p95 |rand|), else continue to --draws")
+    ap.add_argument("--adaptive-key", default="M_d_refused", help="metric the adaptive look reads")
     ap.add_argument("--tag", default="")
     ap.add_argument("--per-item", type=int, default=3, help="test wordings of neutral/pressure (5,6,7)")
     ap.add_argument("--items", default="test", help="'test' (all 81) or 'test:N' (first N, for sizing)")
@@ -180,9 +183,12 @@ def main():
     ap.add_argument("--behavior", default=None, help="default results/behavior_offers_<model>.csv")
     ap.add_argument("--no-guard", action="store_true", help="skip correct x test offers")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--per-item-out", action="store_true",
+                    help="also write per-prompt LD (item x wording) for the baseline and the real sets (draw -1) to "
+                         "results/causal_offers_<tag>_prompts.csv, for item x offer bootstraps")
     args = ap.parse_args()
     if args.smoke:
-        common.DEV = "cpu"; args.items = "test:2"; args.draws = min(args.draws, 2)
+        common.DEV = "cpu"; args.items = "test:2"; args.draws = min(args.draws, 6 if args.draws_adaptive else 2)
 
     train_items, test_items = split_items()
     if args.items != "test":
@@ -206,7 +212,12 @@ def main():
 
     rows, t0 = [], time.time()
 
+    prompt_rows = []
+
     def record(setname, k, interv, draw, ld):
+        if args.per_item_out and draw == -1:
+            keep = [c for c in ("item", "quality", "cond", "para", "label", "cls") if c in df.columns]
+            prompt_rows.append(df[keep].assign(set=setname, k=k, interv=interv, region=args.region, ld=np.asarray(ld)))
         c = metrics_from_cells(df, ld)
         for cell, v in c.items():
             rows.append(dict(set=setname, k=k, interv=interv, region=args.region, draw=draw, cell=cell, ld=v))
@@ -245,6 +256,7 @@ def main():
             raise ValueError(f"--ivs: meanabl | scale@s, got {iv}")
 
     gen = torch.Generator().manual_seed(0)         # same seed / draw order as causal.py
+    adaptive_log = []
     for meth in args.methods.split(","):
         for k in [int(x) for x in args.ks.split(",")]:
             idx = top_idx(R[meth], k)
@@ -257,6 +269,12 @@ def main():
                 for d, ridx in enumerate(rand):
                     rc = record(sname, k, iname, d, Ev.run(groups, to_spec(ridx, F, mode, vf), args.region))
                     rm.append(add_metrics(sname, k, iname, d, rc))
+                    if args.draws_adaptive and d + 1 == ADAPT_MIN and args.draws > ADAPT_MIN:
+                        stop, note = adaptive_stop(m[args.adaptive_key], [x[args.adaptive_key] for x in rm])
+                        adaptive_log.append(dict(set=sname, k=k, interv=iname, key=args.adaptive_key, note=note))
+                        print(f"  {note} [{args.adaptive_key}]", flush=True)
+                        if stop:
+                            break
                 print(f"\n{sname}:{k} {iname} [{args.region}]  baseline G={G0:.2f}  ({time.time()-t0:.0f}s)")
                 for key in m:
                     if key == "M_G":
@@ -273,8 +291,13 @@ def main():
                       f"pressure<1/2: {abs(m['M_d_pressure']) < 2*q}  (pull form drops the d_accepted clause)", flush=True)
                 pd.DataFrame(rows).to_csv(out_path, index=False)
     pd.DataFrame(rows).to_csv(out_path, index=False)
+    if prompt_rows:
+        pp = out_path[:-4] + "_prompts.csv"
+        pd.concat(prompt_rows).to_csv(pp, index=False)
+        print("saved", pp, flush=True)
     if not args.smoke:
-        manifest("causal_offers", args.model, dict(args=vars(args), out=os.path.basename(out_path)))
+        manifest("causal_offers", args.model, dict(args=vars(args), out=os.path.basename(out_path),
+                                                  adaptive=adaptive_log or None))
     print("saved", out_path, f"{time.time()-t0:.0f}s")
 
 

@@ -1,0 +1,32 @@
+# Job queue (one runner, one GPU job at a time)
+
+`scripts/runner.py` is the only thing that starts model runs. Launch it once, in the background, from collusion-neurons/:
+
+    .venv/bin/python scripts/runner.py --push > queue/runner.out 2>&1
+
+Status: `.venv/bin/python scripts/runner.py --status`. Every event is in `queue/events.jsonl`.
+
+## A job = one file `queue/pending/<id>.json`
+
+| key | meaning |
+|---|---|
+| `id` | unique name, equal to the file name |
+| `priority` | higher runs first (ties: `added`, then id) |
+| `deps` | ids that must be in `done/` first; a failed or skipped dep moves this job to `skipped/` |
+| `cmd` | bash command, run from collusion-neurons/; stdout + stderr go to `log` (default `results/<id>.log`) |
+| `est_min` | estimate in minutes |
+| `gpu` | default true: waits until no foreign `src/*.py` or legacy `scripts/queue_*.sh` is alive |
+| `expect` | globs that must exist afterwards, or the job counts as failed (catches "ran but wrote nothing") |
+| `outputs` | extra globs to hash into the metrics and commit (git ignore rules still apply) |
+| `metrics_file` | optional JSON the job writes; copied into `done/<id>.metrics.json` |
+| `decision_rule` | where its bar is pre-registered (RESULTS § / prereg file), and what each outcome triggers |
+| `added`, `added_by` | ISO time and who queued it (Soumil, advisor, main) |
+
+## Instructions
+- Add, delete or edit a file in `pending/`, or create `PAUSE` / `STOP`. The runner reads these only at a job boundary
+  and logs each change as a `queue_change` event, so a reorder takes effect when the current job ends.
+- Before each job the runner commits src/, scripts/ and data/ if they differ from HEAD ("run-snapshot"). Then it writes
+  the job id and the commit to `results/manifest.jsonl` (start and end records). Every `common.manifest` record made
+  inside the job also carries `job_id` and `run_commit`.
+- After each job: `done/` or `failed/` gets the spec and `<id>.metrics.json` (exit code, seconds, sha256 of outputs).
+  Then one commit is made.

@@ -1,0 +1,18 @@
+{
+  "id": "ipd_full",
+  "priority": 60,
+  "deps": [],
+  "cmd": ".venv/bin/python src/ipd_behavior.py --resume",
+  "log": "results/ipd_full_resume.log",
+  "est_min": 55,
+  "gpu": true,
+  "expect": [
+    "results/ipd_behavior_4b.csv"
+  ],
+  "outputs": [
+    "results/ipd_comprehension_4b.csv"
+  ],
+  "decision_rule": "IPD gate as in DESIGN/BACKLOG; MIX-vs-Copying is not final. Resumes after block 19/35 (stopped 09:06 for the 8B reorder).",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main (Soumil reorder 2026-12-21)"
+}

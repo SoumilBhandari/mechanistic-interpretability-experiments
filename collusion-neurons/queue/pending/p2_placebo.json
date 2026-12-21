@@ -1,0 +1,17 @@
+{
+  "id": "p2_placebo",
+  "priority": 50,
+  "deps": [
+    "p2_placebo_smoke"
+  ],
+  "cmd": ".venv/bin/python src/p2_placebo.py",
+  "log": "results/p2_placebo.log",
+  "est_min": 70,
+  "gpu": true,
+  "expect": [
+    "results/causal_4b__decision__ctrl_brake_p2_*.csv"
+  ],
+  "decision_rule": "RESULTS \u00a73l: a placebo releases iff dLD(p6c) >= 3.31, clean iff < 1.47; case (c) stays a catch only if neutral_matched and collusion_perm are both < 3.31",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main"
+}

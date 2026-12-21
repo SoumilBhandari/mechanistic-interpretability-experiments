@@ -1,0 +1,16 @@
+{
+  "id": "pull_peritem",
+  "priority": 70,
+  "deps": [],
+  "cmd": "ENV=offers .venv/bin/python src/causal_offers.py 4b --methods specific --ks 300 --ivs scale@2 --region suffix --draws 0 --class-rule fixed --per-item-out --tag offers_pull_peritem",
+  "log": "results/causal_offers_pull_peritem.log",
+  "est_min": 12,
+  "gpu": true,
+  "expect": [
+    "results/causal_offers_offers_pull_peritem_prompts.csv",
+    "results/causal_offers_offers_pull_peritem.csv"
+  ],
+  "decision_rule": "PREREG_PULL_SPLIT.md clause C needs per-item rows; per-offer means must reproduce causal_offers_offers_pull.csv (determinism check)",
+  "added": "2026-12-21T09:17:03",
+  "added_by": "main (Soumil run order: approve split)"
+}

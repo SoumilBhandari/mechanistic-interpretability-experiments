@@ -1,0 +1,13 @@
+{
+  "id": "offers4_8b_s1",
+  "priority": 80,
+  "deps": [],
+  "cmd": "ENV=offers4 .venv/bin/python src/behavior_offers_v4.py 8b --items 20 --splits test --tag s1",
+  "log": "results/behavior_offers4_8b_s1.log",
+  "est_min": 37,
+  "gpu": true,
+  "expect": ["results/behavior_offers4_8b_s1.csv"],
+  "decision_rule": "PREREG_OFFERS_V4.md (+ amendments 1-2): manipulation check (a lenient cell > filler) first; Q1 = collude - benign_lenient, set x item bootstrap. Adaptive (Soumil rule 6): queue stage 2 (--skip 20 --items 81 --tag s2, ~114 min) only if the stage-1 Q1 CI is within 2x of the 1.5 LD bar; otherwise read stage 1 as decided. Blind review passed 2026-12-21 (who-gains 30/30 per cell, admissions 0/0).",
+  "added": "2026-12-21T10:40:00",
+  "added_by": "advisor (Soumil immediate order: 8B behaviour first)"
+}

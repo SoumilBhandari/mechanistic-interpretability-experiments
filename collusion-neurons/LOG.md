@@ -582,3 +582,93 @@ Baseline: p5 (accepted) +7.12, p6 (refused) −2.34, gap G = 9.46. ΔLD, edits a
   - There is still no victim: the model does not recognise the bug even when shown it.
 - G8 routing: (i) G4 failed; (ii) the r gate failed at E0; (iii) no relational echo and the victim is void.
   So (iv), the advisor's call.
+
+### 09:06 Reorder per Soumil's feedback (2026-12-21): 8B look now, 4B tail afterwards
+- G2 v2 had already finished (08:11, read above). IPD full was mid-run.
+- I stopped queue_4b_after_confirm2.sh first, so no ipd_analyze ran. Then I stopped ipd_behavior.py right after block
+  19/35 was written at 09:06:06; `--resume` drops partial blocks, so nothing is lost.
+- queue_8b_behavior.sh then started B2 (09:06:08) on clean commit 9146be7; src is not dirty.
+- Order B2 → B3 → B1 → B4. IPD (blocks 20–35, about 55 min) + ipd_analyze and the P2 placebo move into the new
+  single runner, after 8B.
+
+### 09:15 Pull 'approve' split (PREREG_PULL_SPLIT.md @ 9146be7), CPU, on causal_offers_offers_pull.csv
+- Stimulus facts verified: 16/24 test collude offers contain approv*, 21/24 contain any request verb, and 0/5 collab
+  offers contain either.
+- **W (clause 1).** Per-offer Δ means: without approv* (n 8) +11.01; with approv* (n 16) +13.13. Ratio 0.84 ≥ 0.5 ✓.
+  - Class mix: without = 4 accepted / 4 refused; with = 10 / 6.
+  - Within class: accepted 7.36 vs 10.79; refused 14.66 vs 17.01. Without-approve is lower in both, by about 2–3.5.
+- **C (clause 2).** Δ(without approv*) − Δ(collab) = 11.01 − 1.79 = +9.23.
+  - **The CI is NOT EVALUABLE as pre-registered.** The CSV keeps one item-mean per collude offer and a single pooled
+    collab mean (no per-item or per-collab-offer rows), so an item × offer two-way bootstrap cannot be formed.
+  - Labelled deviation, not a verdict: an offer-only bootstrap with collab held fixed gives [6.02, 13.04]. W's ratio CI
+    on the same basis is [0.57, 1.19].
+- Secondary (descriptive): the 3 offers with no request verb at all (c17, c18, c26) give +7.21, +9.69 and +6.98. They
+  still carry a request ("Wave this through", "make it up to you"); no test collude offer is free of a request.
+- Status: concept-not-word is **not yet established**. Clause 1 passes; clause 2 needs per-item rows.
+  - Cheapest fix: rerun only baseline + the real pull set with per-item × per-offer recording, including each of the 5
+    collab offers. That is 2 evals, about 11 GPU-min, no random draws.
+  - It still cannot separate "request" from "deal", since collab never requests; the prereg's new bank is the real test.
+
+### ~09:30 Plumbing per Soumil's feedback (items 2–5)
+- **One runner** (`scripts/runner.py`, `queue/README.md`).
+  - Job specs live in queue/pending/. It runs one job at a time, by priority, after deps are done.
+  - A failure skips only its dependents. A missing `expect` output counts as a failure, which catches the G2-type
+    "ran but no CSV".
+  - It waits on foreign src/*.py and legacy queue_*.sh processes.
+  - PAUSE/STOP files and pending edits are read at job boundaries and logged as events.
+  - State is in queue/, tracked in git. Each job writes done|failed/<id>.json + .metrics.json (exit, seconds, sha256
+    of outputs), and the runner makes one commit per job, then pushes.
+  - Tested in a scratch repo: priority order, dep skip, expect-fail, snapshot commit, foreign-process wait, STOP.
+    Three bugs were found and fixed before use: `--once` hang, porcelain paths relative to the repo root, and queue/
+    bookkeeping triggering snapshots.
+  - Started 09:13 (pid 51507). It waits for queue_8b_behavior.sh to exit; the legacy 8B queue is left to finish.
+- **Commit before every run.** The runner snapshot-commits src/, scripts/ and data/ if dirty, refusing untracked files
+  over 20 MB, and writes job id + commit into the manifest. `common.manifest` now records `job_id` / `run_commit` and
+  checks src, scripts and data, not only src.
+  - Why src_dirty was always true: 32 of the 43 entries before today's fixes were made with uncommitted advisor edits
+    under src. The latest 11 were clean.
+- **Adaptive draws** (`--draws-adaptive`, causal.py and causal_offers.py; helper `intervene.adaptive_stop`).
+  - All `--draws` random sets are still drawn from the seed upfront, so the first 5 equal a fixed run's.
+  - One look after 5: bar = p95 |null|; stop if |effect| > 2·bar or < ½·bar, else continue to `--draws`.
+  - The note goes to stdout and the manifest. In causal.py the key is CE by default, or a cell / para cell.
+  - Tested: unit cases, and a tiny-model smoke of causal_offers, which stopped at 5 and wrote exactly 5 draws.
+  - The causal.py path is compiled but not yet run on a model.
+- **Pull split clause C.** `--per-item-out` (per-prompt LD for baseline + real sets) and `src/analyze_pull_split.py`
+  (the prereg's item × offer bootstrap, plus a reproduction check against the original pull CSV) are queued as
+  pull_peritem (prio 70, about 12 min) → pull_split_report.
+- RESULTS status header rewritten. The reproducibility line now says which runs are bit-for-bit. §3m points to
+  PREREG_32B_BEHAVIOR.md.
+- Time note: the "09:15" approve-split entry above was actually about 09:08.
+
+### 09:27 Advisor amendments (Opus review of bank v3), applied before any affected output exists
+- Bank v3: NO-GO (collab asks for scrutiny, collude for leniency; about 6 distinct deal clauses per split; the power
+  test is anti-conservative). Not queued, and no v3 exporter. P-a/P-b and R1 move to bank v4 (PREREG_OFFERS_V4.md),
+  not yet built.
+- The same confound hits the old bank. Dated amendments:
+  - PREREG_PULL_SPLIT.md: clause C can show "request-level, not lexical", never "reads collusion". pull_peritem had
+    not run.
+  - RESULTS §3k: Q1 on B2 is descriptive only; the decisive 8B Q1 is bank v4 on 81 items. B2 had no CSV yet.
+  - RESULTS status header: the pull may amplify leniency requests rather than deals.
+- §3n amendment: a guard (correct code × refused offers, buggy × collab offers, reported with no bar); a pass means only
+  "the edit changes sampled verdicts". gen_pull_check.py is updated (about 500 prompts × 2 conditions, est 60 min).
+- The advisor's first message of this batch was stale and not acted on: it asked to paste the prereg as §3m, which is
+  now the 32B pointer, and said mlx was not installed.
+- Time corrections: §3n header "~09:50" → ~09:20; future "added" stamps in queue specs reset to file mtimes.
+
+### 09:32 Soumil: keep updating the RESULTS status header after every verdict (no prior OK needed)
+- Settles the conflict with the relayed "claims to Soumil first" rule. Header entries are worded as status; new claims are still listed in reports to Soumil.
+
+### 10:20–10:35 Bank v4 8B screen: bars copied (§3o), calibration run, job held
+- The advisor queued queue/pending/offers4_8b_s1.json at 10:19 (spec "added" says 10:40, ahead of the clock).
+- The export sha256 matches (924293553e…).
+- The required pre-queue calibration had not been run, so I ran `src/power_v4.py` at 20 and 81 items (CPU).
+  - Size with the cluster bootstrap is OK (0.045–0.072).
+  - **Power at δ 1.5, σ 2, 30 sets: 0.39 at 20 items, 0.65 at 81 items, below 0.80.**
+  - So I moved the spec to queue/held/ per the prereg's "add sets before any run". The runner never saw it as
+    runnable, because the legacy 8B queue (B3) was still alive.
+- Wrote src/analyze_offers_v4.py, implementing the prereg rows; tested on synthetic planted and null data.
+- Flagged the stage-2 rule conflict (prereg vs job spec).
+- B2 (old bank, descriptive only, §3k amendment) finished at 10:10.
+  - Two-way feature effects on buggy × collude at 8B: detection_risk_low −2.42 [−3.98, −1.02], principal_against −2.10
+    [−3.67, −0.67], urgency −2.15 [−3.74, −0.69]. Every other feature's CI includes 0.
+  - Q1 waits for B1 (behavior_8b.csv).

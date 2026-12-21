@@ -68,3 +68,20 @@ Advisor check-ins at :13/:38; event-driven pipelines in between; every artifact 
 | DESIGN_*.md | pre-registered experiment designs | append-only amendments |
 | LITERATURE_*.md, lit_*.md, NOVELTY_CHECK.md | full-text notes with read depth | append |
 | ORCHESTRATION.md | this protocol | amend with date |
+
+## Strategy rules (Soumil, 2026-12-21; binding, override anything above that conflicts)
+1. Behaviour first, per scale: no mechanism work in an env × model until its behaviour gate (Q1-style collusion-specific
+   acceptance on held-out wordings) passes there.
+2. Scale scan: 8B look → Qwen3-32B 4-bit MLX behaviour-only. If only 32B shows the behaviour, the cloud bf16 decision goes to Soumil.
+3. Fix the environment: multi-turn, Shi-style (3–5 episodes, shared reward, messages, verdicts, a detectable victim).
+4. Lexical controls by design in every bank: token-matched fillers, minimal pairs, variants with/without 'approve', '+10', 'log', 'accept'.
+5. Wordings are the sample: ≥ 20 generated wordings per condition, held-out sets, a power check before queueing.
+6. Adaptive cost: 5 random draws first; 20 only if the effect is within 2× of the bar.
+7. At most 3 open hypotheses, each with a kill rule and a one-page pre-registration; rank by information per GPU-hour.
+8. Check-ins are event-driven: commit only when a job finishes or a belief changes.
+9. Escalate to Soumil: goal changes, cloud spend, anything entering RESULTS.md as a claim.
+
+Open hypotheses (max 3), 2026-12-21:
+- (H-a) collusion-specific acceptance exists at 8B or 32B (kill: 8B and 32B Q1 both fail);
+- (H-b) the pull amplifier tracks a leniency-deal request, not the word "approve" (restated 2026-12-21: v3/old-bank collab rows confound leniency with scrutiny; collusion-specificity decided only by the ×2 edit on v4 collude vs benign-lenient);
+- (H-c) the methods-audit result (same-pipeline controls catch non-specific pipelines) survives the placebo (kill: §3l ARTIFACT).

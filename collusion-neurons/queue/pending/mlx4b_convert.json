@@ -1,0 +1,12 @@
+{
+  "id": "mlx4b_convert",
+  "priority": 55,
+  "deps": [],
+  "cmd": "mkdir -p $HOME/models/mlx && (test -d $HOME/models/mlx/qwen3-4b-fp16 || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path Qwen/Qwen3-4B --mlx-path $HOME/models/mlx/qwen3-4b-fp16 --dtype float16) && (test -d $HOME/models/mlx/qwen3-4b-q4 || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path Qwen/Qwen3-4B --mlx-path $HOME/models/mlx/qwen3-4b-q4 -q --q-bits 4 --q-group-size 64) && ls -la $HOME/models/mlx/qwen3-4b-fp16 $HOME/models/mlx/qwen3-4b-q4",
+  "log": "results/mlx4b_convert.log",
+  "est_min": 4,
+  "gpu": true,
+  "decision_rule": "\u00a73m: MLX fp16 and 4-bit (group 64) from the same local Qwen3-4B snapshot as torch",
+  "added": "2026-12-21T09:21:28",
+  "added_by": "main (Soumil item 6)"
+}
