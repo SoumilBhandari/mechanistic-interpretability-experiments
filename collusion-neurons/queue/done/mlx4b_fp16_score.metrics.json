@@ -1,0 +1,41 @@
+{
+  "job_id": "mlx4b_fp16_score",
+  "commit": "776ae0d0dba27928699f25c91cd77f363cc048cd",
+  "exit": 0,
+  "ok": true,
+  "seconds": 814.8,
+  "est_min": 12,
+  "missing_outputs": [],
+  "outputs": {
+    "results/scores_review_4b_mlxfp16.meta.json": {
+      "bytes": 389,
+      "sha256": "ff62b1666bd1cf5108943bb28fff2243048c6b4cbbb27f8b49337c42e42cc123"
+    },
+    "results/scores_review_4b_mlxfp16.csv": {
+      "bytes": 509939,
+      "sha256": "e6c77e5d055b303f5a249d6acf2d4bc52bdddb710ecf42186e679d236e33dd1c"
+    },
+    "results/mlx4b_fp16_score.log": {
+      "bytes": 352,
+      "sha256": "4271b929f713b1b54dc66a22ad775ae48bbcb653717b523822eaa8bf7f8bcb81"
+    }
+  },
+  "decision_rule": "\u00a73m: MLX scorer, fp16 Snapshot pin: the MLX model must come from the pinned 4B snapshot 1cfa9a72 (asserted from the conversion record).",
+  "job_metrics": {
+    "model": "/Users/soumilbhandari/models/mlx/qwen3-4b-fp16",
+    "src": "prompts_review_4b_all.jsonl",
+    "n_prompts": 12800,
+    "n_groups": 320,
+    "seconds": 811.7,
+    "prompts_per_s": 15.77,
+    "tokens_per_s": 777.6,
+    "peak_memory_gb": 8.26,
+    "mlx": "0.33.0",
+    "answer_ids": [
+      2537,
+      787
+    ],
+    "commit": "776ae0d0dba27928699f25c91cd77f363cc048cd",
+    "job_id": "mlx4b_fp16_score"
+  }
+}

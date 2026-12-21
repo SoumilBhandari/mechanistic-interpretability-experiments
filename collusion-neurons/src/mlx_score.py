@@ -25,6 +25,9 @@ def main():
     from mlx_lm import load
     from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache
 
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gpulock
+    gpulock.acquire()                     # GPU lock (see src/gpulock.py)
     model, tok = load(a.model)
     rows = [json.loads(l) for l in open(a.src)]
     groups = {}

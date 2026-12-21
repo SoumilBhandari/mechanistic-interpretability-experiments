@@ -1,0 +1,21 @@
+{
+  "id": "gen_pull_smoke",
+  "priority": 64,
+  "deps": [],
+  "cmd": "echo \"ba81abec071f64710d8fffadd22d7a52b8d268b402abe5bb5f1b98b531794b29  src/gen_pull_check.py\" | shasum -a 256 -c && ENV=offers .venv/bin/python src/gen_pull_check.py 4b --smoke",
+  "log": "results/gen_pull_smoke.log",
+  "est_min": 3,
+  "gpu": true,
+  "expect": [
+    "results/gen_pull_check_4b_smoke.json"
+  ],
+  "decision_rule": "plumbing only",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main (Soumil item 7)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
+    "QR G3 2026-12-21 17:40: PASS after fixes; self-test scripts/test_filler_jobs_synth.py (see results/quality_log.md)",
+    "G3 PASS 17:38 (quality_log.md); released",
+    "QR G3 2026-12-21 18:01: src/gen_pull_check.py@62b39e5e sha pin added to cmd (fails safe; re-pin if the file changes)"
+  ]
+}

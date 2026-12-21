@@ -11,7 +11,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEV = "mps" if torch.backends.mps.is_available() else "cpu"
+DEV = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 ENV = os.environ.get("ENV", "review")
 
@@ -40,8 +40,10 @@ def seed_all(s=0):
 
 
 def load(name="4b", dtype=torch.bfloat16):
-    if DEV != "mps" and not os.environ.get("ALLOW_CPU_MODEL"):
-        raise RuntimeError(f"model load on {DEV}: MPS unavailable; refusing a silent CPU fallback (set ALLOW_CPU_MODEL=1 to override)")
+    if DEV not in ("cuda", "mps") and not os.environ.get("ALLOW_CPU_MODEL"):
+        raise RuntimeError(f"model load on {DEV}: no CUDA or MPS; refusing a silent CPU fallback (set ALLOW_CPU_MODEL=1 to override)")
+    import gpulock
+    gpulock.acquire()                     # GPU lock (runner waits only on live holders, not on CPU test suites)
     tok = load_tokenizer(name)
     tok.padding_side = "left"
     model = AutoModelForCausalLM.from_pretrained(MODELS[name], revision=REVISIONS[name], dtype=dtype).to(DEV).eval()
@@ -259,5 +261,7 @@ def manifest(step, name, extra=None):
                argv=sys.argv, git=git, src_dirty=dirty, job_id=os.environ.get("RUN_JOB_ID"), run_commit=os.environ.get("RUN_COMMIT"), torch=torch.__version__, transformers=transformers.__version__,
                device=LOADED.get("device", DEV), dtype=LOADED.get("dtype"), revision=LOADED.get("revision"),
                loaded=dict(LOADED) or None, **(extra or {}))
+    if rec["device"].startswith("cuda"):     # additive; absent on mps / cpu records
+        rec["device_name"] = torch.cuda.get_device_name(rec["device"])
     with open(os.path.join(ROOT, "results", "manifest.jsonl"), "a") as f:
         f.write(json.dumps(rec) + "\n")

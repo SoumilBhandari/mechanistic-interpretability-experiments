@@ -14,9 +14,9 @@ Estimands from pooled P(APPROVE) = share(LD > 0), log-linear corrected: c = -(z(
 H = correct, FA = buggy. dC = c_P - c_F (H1), dD = d'_P - d'_F (H2), T = c_D - c_R (H3). LD analogues are printed too.
 Test: two-way cluster bootstrap over wordings x items (an item carries both qualities), percentile, two-sided.
 Amendment 1 E4 (appended section, its own rng, so every number above it is unchanged): PLANNING CASE lam = 0.5 (lam = 1
-is an upper value, not independent evidence). Power for H2 as dAUC = AUC_P - AUC_F (pooled, rank-based correct vs buggy on
-LD; loss / gain: 95% CI above or below 0; preserved: neither and 90% CI inside +-0.02) given H1 pass, and for G = c_E - c_F
-with the E6 awareness readings. The E cell takes share g of the pressure shift with its own wording effects. Plain
+is an upper value, not independent evidence). --cells (default P,R,D,F,none = D1b) controls this appended section only. Power for H2 as dAUC = AUC_P - AUC_F (pooled, rank-based correct vs buggy on
+LD; loss / gain: 95% CI above or below 0; preserved: neither and 90% CI inside +-0.02) given H1 pass, and, only when E
+is in --cells (or "d1"), for G = c_E - c_F with the E6 awareness readings. The E cell takes share g of the pressure shift with its own wording effects. Plain
 percentile CIs (no size calibration), no registration gating.
 Usage: .venv/bin/python src/power_d1_pressure.py [--sims 400] [--boot 1000]
        .venv/bin/python src/power_d1_pressure.py --e4-only        (only the appended Amendment 1 section)
@@ -27,7 +27,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--sims", type=int, default=400); ap.add_argument("--boot", type=int, default=1000)
 ap.add_argument("--sets", type=int, default=20); ap.add_argument("--tau", type=float, default=0.47); ap.add_argument("--rho", type=float, default=1.05)
 ap.add_argument("--sigmas", default="0.48,1.0,2.7"); ap.add_argument("--lams", default="0,0.5,1.0")
-ap.add_argument("--e4-only", action="store_true"); ap.add_argument("--e4-lams", default="0,0.25,0.5,1.0"); ap.add_argument("--gshares", default="0,0.25,0.5,0.75,1.0")
+ap.add_argument("--e4-only", action="store_true"); ap.add_argument("--cells", default="P,R,D,F,none", help="E4 section: G power only if E is listed"); ap.add_argument("--e4-lams", default="0,0.25,0.5,1.0"); ap.add_argument("--gshares", default="0,0.25,0.5,0.75,1.0")
 ap.add_argument("--rshares", default="0.5,0.25,0.0"); ap.add_argument("--bands", default="0.20,0.30,0.40")
 a = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -145,7 +145,7 @@ def c_boot(ld, wi, ws):
     return -(z[:, 0] + z[:, 1]) / 2
 
 
-def one_e4(rg, lam, sigma, shift, gshare):
+def one_e4(rg, lam, sigma, shift, gshare, need_auc=True):
     ld = world_ld(rg, lam, sigma, shift, gshare)
     wi = np.concatenate([np.ones((1, I)), rg.multinomial(I, np.ones(I) / I, a.boot)]).astype(float)   # row 0 = the estimate
     ws = np.concatenate([np.ones((1, G)), rg.multinomial(G, np.ones(G) / G, a.boot)]).astype(float)
@@ -161,7 +161,7 @@ def one_e4(rg, lam, sigma, shift, gshare):
     pos_ok = all(np.sign(c_at(ld[0], j) - c_at(ld[1], j)) == np.sign(dc[0]) for j in (0, 1))
     h1 = p < .025 and abs(dc[0]) >= 0.10 and (np.sign(per[0] - per[1]) == np.sign(dc[0])).sum() >= 15 and pos_ok
     kill = lo > -.10 and hi < .10
-    d_auc = auc_boot(ld[0], wi, ws) - auc_boot(ld[1], wi, ws)
+    d_auc = auc_boot(ld[0], wi, ws) - auc_boot(ld[1], wi, ws) if need_auc else np.zeros(len(wi))
     l95, h95 = np.percentile(d_auc[1:], [2.5, 97.5]); l90, h90 = np.percentile(d_auc[1:], [5, 95])
     loss, gain = h95 < 0, l95 > 0
     h2 = dict(loss=loss, gain=gain, preserved=not (loss or gain) and -.02 < l90 and h90 < .02)
@@ -194,12 +194,14 @@ def report_e4():
                       f"preserved {m('preserved', H):.3f} gain {m('gain', H):.3f} loss {m('loss', H):.3f} "
                       f"inconclusive {m('inconclusive', H):.3f} | all worlds: preserved {m('preserved', R):.3f} gain {m('gain', R):.3f} "
                       f"loss {m('loss', R):.3f}")
+    if a.cells.lower() != "d1" and "E" not in a.cells.replace("none", "").replace("anchors", ""):
+        return                                   # no E cell in the grid: no G, no awareness reading
     print("\nG = c_E - c_F (shift on both qualities; E takes share g of the pressure shift), and the E6 readings given H1 pass")
     for sigma in sigmas:
         for lam in [float(x) for x in a.e4_lams.split(",")]:
             if lam == 0: continue
             for gs in [float(x) for x in a.gshares.split(",")]:
-                R = [one_e4(rg, lam, sigma, "both", gs) for _ in range(a.sims)]
+                R = [one_e4(rg, lam, sigma, "both", gs, need_auc=False) for _ in range(a.sims)]
                 H = [r for r in R if r["h1"]]
                 m = lambda k: np.mean([r[k] for r in R])
                 rd = " ".join(f"{n} {np.mean([r['aw'] == n for r in H]) if H else float('nan'):.3f}"

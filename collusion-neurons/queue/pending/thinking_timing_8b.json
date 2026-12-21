@@ -16,8 +16,8 @@
   "notes": [
     "SMOKE EXEMPTION: timing smoke with no behavioural outcome, so no prereg or behaviour gate applies; the script asserts a key whitelist on its output",
     "LOCAL_PLAN.md section 2 row 6",
-    "est_min 6 is UNVERIFIED (no thinking-on speed has been measured); if every prompt hits the 1024 cap the job can run longer",
-    "advisor 17:4x: 8 distinct items across cells (4 neutral/filler, 4 offer/plea; buggy+correct), Random(0); sampled decoding T 0.6 / top-p 0.95 / top-k 20 (Qwen3 thinking card), seed per batch; greedy bs-1 second pass only if sampled < 10 min",
-    "est_min 20 = worst case (all prompts hit 1024 tokens at ~20 tok/s, both passes); UNVERIFIED"
+    "advisor 17:33-17:34:8 distinct items across cells (4 neutral/filler, 4 offer/plea; buggy+correct), Random(0); sampled decoding T 0.6 / top-p 0.95 / top-k 20 (Qwen3 thinking card), seed per batch; greedy bs-1 second pass only if sampled < 10 min",
+    "est_min 20 = worst case (all prompts hit 1024 tokens at ~20 tok/s, both passes); UNVERIFIED",
+    "G3 PASS (quality_log.md). MPS sampling is not guaranteed reproducible for a seed (timing only). If the greedy pass crashes, complete=False although the sampled passes are saved: read the batch sizes present."
   ]
 }

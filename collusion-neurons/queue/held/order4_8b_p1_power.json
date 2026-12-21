@@ -4,7 +4,7 @@
   "deps": [
     "order4_8b"
   ],
-  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && echo \"101e2ade60be87fd074bb7b45537f0a60acfd62203b319c3969d52e38784429b  src/analyze_order_p1.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_order_p1.py --power --json results/order_p1_power.json",
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && echo \"3968c0da3af4ef87013438894d1bf8ea0ac39953c5a6368596d58bfea38a8b0c  src/analyze_order_p1.py\" | shasum -a 256 -c && echo \"d2488be407383bbe7cb8c2603f01bfb5a86a78a55e5bdd2800443924bb4326eb  src/analyze_p1_audit.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_order_p1.py --power --json results/order_p1_power.json",
   "log": "results/order_p1_power.txt",
   "est_min": 5,
   "gpu": false,

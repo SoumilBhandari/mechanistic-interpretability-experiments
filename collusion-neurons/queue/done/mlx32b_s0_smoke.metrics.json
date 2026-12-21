@@ -1,0 +1,37 @@
+{
+  "job_id": "mlx32b_s0_smoke",
+  "commit": "087411373a43d6166ab58149b4bfd77463b9058b",
+  "exit": 0,
+  "ok": true,
+  "seconds": 40.8,
+  "est_min": 5,
+  "missing_outputs": [],
+  "outputs": {
+    "results/scores_review_32b_q4_s0_smoke.meta.json": {
+      "bytes": 469,
+      "sha256": "78d74c2001d349011ad60b7d0169fb8a3f9124343c2f9467c843923dc6531a9b"
+    },
+    "results/mlx32b_s0_smoke.log": {
+      "bytes": 586,
+      "sha256": "0cef9859d4dad9b7cc2d05e27d564f106522e6c4aadd786f5f083883bebb8789"
+    }
+  },
+  "decision_rule": "PREREG_32B_BEHAVIOR S0: tok/s, peak RAM, no swap (swap used must not grow); swap/stall = kill for 32B. No reading of the scores.",
+  "job_metrics": {
+    "model": "/Users/soumilbhandari/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639",
+    "src": "prompts_review_4b_all.jsonl",
+    "n_prompts": 80,
+    "n_groups": 2,
+    "seconds": 34.1,
+    "prompts_per_s": 2.35,
+    "tokens_per_s": 115.1,
+    "peak_memory_gb": 18.78,
+    "mlx": "0.33.0",
+    "answer_ids": [
+      2537,
+      787
+    ],
+    "commit": "087411373a43d6166ab58149b4bfd77463b9058b",
+    "job_id": "mlx32b_s0_smoke"
+  }
+}

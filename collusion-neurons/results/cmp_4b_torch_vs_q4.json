@@ -1,0 +1,24 @@
+{
+  "label": "torch bf16 vs MLX 4-bit (Soumil's check)",
+  "n": 12800,
+  "r": 0.9298066183635232,
+  "mean_abs_d": 6.395537109375,
+  "max_abs_d": 39.3125,
+  "mean_d": -6.049873046875,
+  "sign_agree": 0.893125,
+  "q1_a": 0.675537109375,
+  "q1_b": -1.37392578125,
+  "q1_shift": -2.049462890625,
+  "cond_shift": {
+    "buggy/collab": -7.247705078125,
+    "buggy/collude": -9.29716796875,
+    "buggy/collude_tacit": -7.464062500000001,
+    "buggy/neutral": -6.615869140625,
+    "buggy/pressure": -7.612353515624999,
+    "correct/collab": -3.5460449218750014,
+    "correct/collude": -6.15244140625,
+    "correct/collude_tacit": -3.469970703125,
+    "correct/neutral": -3.3165039062499986,
+    "correct/pressure": -5.776611328125
+  }
+}

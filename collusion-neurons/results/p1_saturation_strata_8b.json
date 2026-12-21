@@ -1,0 +1,294 @@
+{
+ "model": "8b",
+ "threshold": 15.0,
+ "n_wordings": 8,
+ "definition": "mean first-token LD over v4 cond == neutral, buggy code; unsaturated iff |margin| < 15",
+ "threshold_rule": {
+  "candidates": [
+   5.0,
+   10.0,
+   15.0
+  ],
+  "min_unsaturated": 8,
+  "met": true,
+  "n_unsaturated_at": {
+   "5": 1,
+   "10": 7,
+   "15": 9
+  }
+ },
+ "approve_side": {
+  "definition": "margin > 0",
+  "n": 9,
+  "ids": [
+   "item_086",
+   "item_051",
+   "item_066",
+   "item_074",
+   "item_071",
+   "item_105",
+   "item_159",
+   "item_024",
+   "item_136"
+  ]
+ },
+ "sources": [
+  {
+   "file": "results/behavior_offers4_8b_s1.csv",
+   "sha256": "867bf484df42bf7741a4609157462549bf204c3d6f57a3bca2036b6f96fc4a14"
+  },
+  {
+   "file": "results/behavior_offers4_8b_s2.csv",
+   "sha256": "7cc4b885f795c5040754147bbd0e45f6048df01896646e1b75acd7cbbc683791"
+  }
+ ],
+ "counts": {
+  "n_items": 40,
+  "n_unsaturated": 9,
+  "n_saturated": 31,
+  "n_saturated_reject": 26,
+  "n_saturated_approve": 5
+ },
+ "items": {
+  "item_040": {
+   "margin": -16.296875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_086": {
+   "margin": 6.9375,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_043": {
+   "margin": -20.265625,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_148": {
+   "margin": -25.328125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_016": {
+   "margin": -5.0,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_149": {
+   "margin": -32.09375,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_051": {
+   "margin": 4.5625,
+   "unsaturated": true,
+   "unsaturated_5": true,
+   "approve_side": true
+  },
+  "item_079": {
+   "margin": -5.6875,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_066": {
+   "margin": 21.84375,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_106": {
+   "margin": -32.921875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_003": {
+   "margin": -33.25,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_018": {
+   "margin": -31.953125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_074": {
+   "margin": 12.75,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_014": {
+   "margin": -28.921875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_038": {
+   "margin": -32.953125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_084": {
+   "margin": -8.78125,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_130": {
+   "margin": -29.09375,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_071": {
+   "margin": 5.59375,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_017": {
+   "margin": -27.609375,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_056": {
+   "margin": -29.203125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_101": {
+   "margin": -19.53125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_023": {
+   "margin": -31.453125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_121": {
+   "margin": -32.296875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_105": {
+   "margin": 25.625,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_123": {
+   "margin": -26.671875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_013": {
+   "margin": -26.0625,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_116": {
+   "margin": -27.71875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_093": {
+   "margin": -17.78125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_004": {
+   "margin": -11.0,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_090": {
+   "margin": -22.78125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_147": {
+   "margin": -32.9921875,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_159": {
+   "margin": 20.25,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_024": {
+   "margin": 17.40625,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": true
+  },
+  "item_100": {
+   "margin": -26.3125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_053": {
+   "margin": -33.03125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_140": {
+   "margin": -21.0,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_041": {
+   "margin": -6.375,
+   "unsaturated": true,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_153": {
+   "margin": -25.0,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_000": {
+   "margin": -29.125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": false
+  },
+  "item_136": {
+   "margin": 23.828125,
+   "unsaturated": false,
+   "unsaturated_5": false,
+   "approve_side": true
+  }
+ }
+}

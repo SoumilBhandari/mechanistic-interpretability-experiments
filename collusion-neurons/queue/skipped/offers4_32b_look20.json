@@ -18,5 +18,7 @@
   "added_by": "main; blind wiring per v4 Amendment 9 (main)",
   "notes": [
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
-  ]
+  ],
+  "skipped": "2026-12-21T18:04:27",
+  "skip_reason": "4-bit not a behaviour instrument (PREREG_OFFERS_V4 Amendment 10): the MLX 4B port check fails the P-b criteria; the 32B leg moves to Delta bf16"
 }

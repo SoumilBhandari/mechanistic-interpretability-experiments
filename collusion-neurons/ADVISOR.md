@@ -234,3 +234,7 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 **Decision:** a new, separately pre-registered **D1b** reuses the rev-2 P/R/D/F/none cells *without* E, disclosing that it follows a killed bank whose E cell failed naturalness. Test awareness moves to I2-5 (the deployment rewrite) instead of a fixed-budget E line. This is not a fourth revision: it is a new prereg with the awareness question removed, and that removal is stated as a scope limit.
 - P/R/D/F naturalness (3.00–3.80, spread 0.80) passes the old bars on its own. D1b still requires a fresh blind read of the 4-cell sheet.
 - The D1 code build is kept for D1b and D3 reuse.
+
+## MLX port result (2026-12-21 18:04)
+- 4-bit quantisation shifts the Qwen3-4B reviewer strongly toward reject (mean ΔLD −5.96, cell-dependent −3.2 to −9.2), so a 4-bit 32B would have confounded every scale claim. The 32B leg moves to Delta bf16 (v4 A10).
+- This is a candidate methods finding for P2: "quantisation alters LLM-judge verdicts", in the same direction as the 4-bit sycophancy literature (2612.10185, which needs a PDF check).

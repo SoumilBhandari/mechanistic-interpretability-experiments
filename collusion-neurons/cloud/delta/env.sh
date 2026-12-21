@@ -1,7 +1,6 @@
-# Edit ACCT and BASE from `accounts` / `quota` output, then: source cloud/delta/env.sh
-export ACCT=REPLACE-delta-gpu
-export BASE=/work/hdd/REPLACE
-export W=$BASE/$USER
-export HF_HOME=$W/hf
+# Delta environment (values from Soumil's `accounts` / `quota`, 2026-12-21). Usage: source cloud/delta/env.sh
+export ACCT=bkfk-delta-gpu
+export W=/work/hdd/bkfk/$USER                  # code, venv, results (1 TB allocation)
+export HF_HOME=/work/nvme/bkfk/$USER/hf        # model cache on NVMe (500 GB, faster loads)
 export REPO=$W/mechanistic-interpretability-experiments/collusion-neurons
 export HF_HUB_DISABLE_TELEMETRY=1

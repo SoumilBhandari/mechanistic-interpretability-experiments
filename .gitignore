@@ -20,3 +20,4 @@ collusion-neurons/queue/runner.pid
 collusion-neurons/queue/**/*.tmp
 collusion-neurons/queue/runner.out
 collusion-neurons/results/prompts_*.jsonl
+collusion-neurons/queue/gpu.lock

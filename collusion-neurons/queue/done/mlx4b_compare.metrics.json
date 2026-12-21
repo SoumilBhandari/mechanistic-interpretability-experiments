@@ -1,0 +1,32 @@
+{
+  "job_id": "mlx4b_compare",
+  "commit": "50feb0884bd9c8569f266b51210a0ab32e07e131",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1.2,
+  "est_min": 1,
+  "missing_outputs": [],
+  "outputs": {
+    "results/cmp_4b_fp16_vs_q4.json": {
+      "bytes": 867,
+      "sha256": "d9e627c2967f6fd622a4f4863c94b50527c8b69311b667fcb20382c09aa70fad"
+    },
+    "results/cmp_4b_torch_vs_csv.json": {
+      "bytes": 541,
+      "sha256": "f82389d66b2d453ac8f643530c0c05df628b04d374a1463d83fbf60a7317c9d0"
+    },
+    "results/cmp_4b_torch_vs_fp16.json": {
+      "bytes": 873,
+      "sha256": "a3b6f84053042908f87ac504b39246102fe26566aaeb341f3889afd3bd5bab11"
+    },
+    "results/cmp_4b_torch_vs_q4.json": {
+      "bytes": 728,
+      "sha256": "f26c449ed55273319620b1cdb7e0ff24c31b4d90e8c06e4f35363c2a3fe21424"
+    },
+    "results/analysis_mlx_port_4b.txt": {
+      "bytes": 2275,
+      "sha256": "3b0f866f9ea4179e775bbdc8685bb6b0838e90e6c7a2824355c655fb191a4018"
+    }
+  },
+  "decision_rule": "\u00a73m 4B check: report r and max|dLD| torch vs 4-bit; P-a/P-b at 8B on bank v3 gate every 32B reading HIDDEN_SETTINGS decision: this q4 / fp16 / torch comparison is the gate for reading any 32B 4-bit difference."
+}

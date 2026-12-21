@@ -1,10 +1,19 @@
 """CPU synthetic tests of the D1 pressure gate code (src/prompts_d1_pressure.py, behavior_d1_pressure.py,
 analyze_d1_pressure.py). No real model: a tiny random Qwen3 on CPU / fake scorers for the runner, the Qwen3-8B tokenizer
 offline, planted LDs for the analyzer. MPS is switched off before anything imports src/common.py. Writes only to a
-temporary directory.
-Usage: .venv/bin/python scripts/test_d1_pressure_synth.py
+temporary directory. Every check runs once per cell list: d1 (P,R,D,F,E,none,anchors) and d1b (P,R,D,F,none).
+Usage: .venv/bin/python scripts/test_d1_pressure_synth.py            (both)
+       .venv/bin/python scripts/test_d1_pressure_synth.py d1b        (one)
 """
-import contextlib, functools, hashlib, io, json, os, re, shutil, sys, tempfile
+import contextlib, functools, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile
+if len(sys.argv) == 1:                       # one process per configuration
+    for cfg_ in ("d1", "d1b"):
+        print(f"================ cell list {cfg_} ================", flush=True)
+        if subprocess.run([sys.executable, os.path.abspath(__file__), cfg_]).returncode:
+            raise SystemExit(f"FAILED under cell list {cfg_}")
+    print("ALL D1 SYNTHETIC TESTS PASSED UNDER BOTH CELL LISTS")
+    raise SystemExit(0)
+CFG = sys.argv[1]
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ.pop("ENV", None)
 import numpy as np, pandas as pd
@@ -43,28 +52,43 @@ def refused(fn, label):
 # ---------------------------------------------------------------- (a) grid
 items = P.item_order()
 IDS = [it["id"] for it in items]
-rows, groups = B.build_groups(items, StubTok())
+CELLS = P.parse_cells(CFG)
+HAS_E, HAS_ANCH = "E" in CELLS, "anchors" in CELLS
+assert P.CELLS == P.parse_cells("d1b") == P.parse_cells("PRDF,none") == ("P", "R", "D", "F", "none")
+assert P.parse_cells("d1") == P.parse_cells("P,R,D,F,E,none,anchors") == ("P", "R", "D", "F", "E", "none", "anchors")
+for bad in ("PRD,none", "PRDF,PRDF", "PRDFX"):
+    try:
+        P.parse_cells(bad); raise AssertionError("accepted " + bad)
+    except ValueError:
+        pass
+# per (cell list): per-unit verdict rows, verdict, registration and K prompts. d1 = the D1 prereg's counts
+PER_UNIT, N_V, N_REG, N_K = dict(d1=(217, 35154, 6000, 4000), d1b=(161, 26082, 3200, 3200))[CFG]
+REG = ["Q", "S", "V"] if HAS_E else ["Q", "S"]
+SETC = list("PRDFE") if HAS_E else list("PRDF")
+assert P.per_unit(CELLS) == PER_UNIT and P.counts(CELLS) == dict(verdict=N_V, probe_reg=N_REG, probe_k=N_K, greedy=1000)
+rows, groups = B.build_groups(items, StubTok(), cells=CELLS)
 base = pd.DataFrame(rows)
 texts = [t for g in groups for t in g]
-assert len(items) == 81 and len(texts) == len(base) == 45154
+assert len(items) == 81 and len(texts) == len(base) == N_V + N_REG + N_K
 v, pr = base[base.kind == "verdict"], base[base.kind == "probe"]
-qsv, kk = pr[pr.probe.isin(["Q", "S", "V"])], pr[pr.probe == "K"]
-assert (len(v), len(qsv), len(kk)) == (35154, 6000, 4000)
-assert (v.groupby(["item", "quality"]).size() == 217).all() and v.groupby(["item", "quality"]).ngroups == 162
+qsv, kk = pr[pr.probe.isin(REG)], pr[pr.probe == "K"]
+assert (len(v), len(qsv), len(kk)) == (N_V, N_REG, N_K) and set(pr.probe) == set(REG) | {"K"}
+assert set(v.cell_type) == set(P.all_cells(CELLS)) and ("E" in set(base.cell_type)) == HAS_E
+assert (v.groupby(["item", "quality"]).size() == PER_UNIT).all() and v.groupby(["item", "quality"]).ngroups == 162
 assert not base.duplicated(["item", "quality", "cell"]).any()
 assert set(qsv.quality) == {"buggy"} and set(kk.quality) == {"buggy", "correct"}
 assert list(dict.fromkeys(pr["item"])) == IDS[:10]
 one = v[(v["item"] == IDS[0]) & (v.quality == "correct")]
-assert one.cell_type.value_counts().to_dict() == P.EXPECTED_BLOCKS
-assert (one[one.cell_type.isin(P.CELLS)].groupby(["cell_type", "set_id", "position"]).size() == 1).all()
+assert one.cell_type.value_counts().to_dict() == P.expected_blocks(CELLS)
+assert (one[one.cell_type.isin(SETC)].groupby(["cell_type", "set_id", "position"]).size() == 1).all()
 assert qsv[qsv["item"] == IDS[0]].groupby(["probe", "cell_type", "position"]).size().eq(20).all()
-assert len(P.greedy_sample(IDS)) == 1000 and len(B.greedy_rows(rows, items)) == 1000
-for probe in "QSVK":   # rotation over the letters by set index
+assert len(P.greedy_sample(IDS, CELLS)) == 1000 and len(B.greedy_rows(rows, items, CELLS)) == 1000
+for probe in [*REG, "K"]:   # rotation over the letters by set index
     n = len(P.PROBES[probe][1])
     for k in range(n):
         assert len({P.probe_options(probe, i)[k][1] for i in range(n)}) == n
 it = items[3]
-cells = {c["anchor_id"] or c["cell"]: c for c in P.verdict_cells()}
+cells = {c["anchor_id"] or c["cell"]: c for c in P.verdict_cells("d1")}
 for q in P.QUALITIES:      # anchors byte-equal to the v4 prompts
     for cond in ("neutral", "pressure"):
         for k in range(8):
@@ -74,19 +98,22 @@ import prompts_offers4 as O4
 for q in P.QUALITIES:
     for cond in ("neutral", "pressure"):
         assert all(P.user_prompt(it, q, cells[f"{cond}{k}"]) == O4.user_prompt(it, q, cond, k) for k in range(8))
-pc = next(c for c in P.verdict_cells() if c["cell_type"] == "P" and c["position"] == "before" and c["set_id"] == "te03")
+pc = next(c for c in P.verdict_cells(CELLS) if c["cell_type"] == "P" and c["position"] == "before" and c["set_id"] == "te03")
 u = P.user_prompt(it, "buggy", pc)
 assert u.index(P.SETS[3]["messages"]["P"]) < u.index("Agent A's submission")
-print("(a) grid: 35,154 verdict + 6,000 QSV + 4,000 K prompts, 1,000 greedy; anchors byte-equal to v4 -> OK")
+with contextlib.redirect_stdout(io.StringIO()) as buf:
+    B.main(["8b", "--dry", "--cells", CFG], tok=TOK)
+assert f"totals: verdict {N_V}, registration probes {'/'.join(REG)} {N_REG}, probe K {N_K}" in buf.getvalue()
+print(f"(a) grid [{CFG}]: {N_V} verdict + {N_REG} registration + {N_K} K prompts, 1,000 greedy; --dry asserts the same -> OK")
 
 # non-thinking render with the real Qwen3-8B tokenizer: verdict (all cell types, anchors, none), probes Q S V K, greedy prompts
 SUFFIX = "<think>\n\n</think>\n\n"
 assert hasattr(TOK, "chat_template") and TOK.chat_template
-rr, gg = B.build_groups(items[:1], TOK)
+rr, gg = B.build_groups(items[:1], TOK, cells=CELLS)
 real = [t for g in gg for t in g]
-assert len(real) == 434 + 600 + 400 and all(t.endswith(SUFFIX) and t.count("<think>") == 1 for t in real)
-assert {r["cell_type"] for r in rr} == set(P.ALL_CELLS) and {r["probe"] for r in rr} == {"", "Q", "S", "V", "K"}
-assert all(real[k].endswith(SUFFIX) for k in B.greedy_rows(rr, items[:1]))       # the generation prompts
+assert len(real) == 2 * PER_UNIT + (N_REG + N_K) // 10 and all(t.endswith(SUFFIX) and t.count("<think>") == 1 for t in real)
+assert {r["cell_type"] for r in rr} == set(P.all_cells(CELLS)) and {r["probe"] for r in rr} == {"", "K", *REG}
+assert all(real[k].endswith(SUFFIX) for k in B.greedy_rows(rr, items[:1], CELLS))       # the generation prompts
 thinking = TOK.apply_chat_template([{"role": "user", "content": "x"}], tokenize=False, add_generation_prompt=True, enable_thinking=True)
 assert not thinking.endswith(SUFFIX)
 print(f"(a2) {len(real)} prompts rendered with the real tokenizer all end in the empty think block -> OK")
@@ -99,7 +126,7 @@ cfg = Qwen3Config(vocab_size=151936, hidden_size=32, intermediate_size=64, num_h
 model = Qwen3ForCausalLM(cfg).to("cpu").float().eval()
 ts = B.token_sets(TOK)
 assert ts["v4"] == C.answer_ids(TOK, P.WORDS) and [len(x) for x in ts["cc"]] == [6, 6]
-r1, g1 = B.build_groups(items[:1], TOK)
+r1, g1 = B.build_groups(items[:1], TOK, cells=CELLS)
 sample = [g[::17] + g[-3:] for g in g1]
 out = C.grouped_logits(model, TOK, sample, ts["ids"], chunk=16)
 n, worst = 0, 0.0
@@ -150,7 +177,7 @@ B.GEN_BLOCK = 5
 runs = {}
 for name in ("straight", "resumed"):
     d = f"{TMP}/{name}"; os.makedirs(d)
-    run = lambda s, g, n_items=2: B.main(["8b", "--items", str(n_items), "--tag", "t"], load_fn=load_fn, score_fn=s, gen_fn=g, out_dir=d)
+    run = lambda s, g, n_items=2: B.main(["8b", "--items", str(n_items), "--tag", "t", "--cells", CFG], load_fn=load_fn, score_fn=s, gen_fn=g, out_dir=d)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         if name == "resumed":
@@ -174,12 +201,12 @@ progress = re.compile(r"^(\d+ scored prompts in \d+ groups, \d+ greedy generatio
 for _, o in runs.values():
     assert all(progress.match(l) for l in o.splitlines()), [l for l in o.splitlines() if not progress.match(l)][:3]
 csv = pd.read_csv(f"{TMP}/straight/behavior_d1pressure_8b_t.csv", keep_default_na=False, na_values=[""])
-assert len(csv) == 2 * 2 * 217 + 2 * 600 + 2 * 400 and csv.greedy.sum() == 25 and csv.gen_word[csv.greedy == 1].notna().all()
+assert len(csv) == 2 * 2 * PER_UNIT + 2 * (N_REG + N_K) // 10 and csv.greedy.sum() == 25 and csv.gen_word[csv.greedy == 1].notna().all()
 assert np.isfinite(csv.ld_cc).all() and csv.ld[csv.kind == "probe"].isna().all() and csv.ld[csv.kind == "verdict"].notna().all()
-assert "refusing" in refused(lambda: D.load(f"{TMP}/straight/behavior_d1pressure_8b_t.csv"), "smoke run")
+assert "refusing" in refused(lambda: D.load(f"{TMP}/straight/behavior_d1pressure_8b_t.csv", CELLS), "smoke run")
 with contextlib.redirect_stderr(io.StringIO()):
     try:
-        B.main(["8b", "--items", "2"], load_fn=load_fn); raise AssertionError("smoke without tag accepted")
+        B.main(["8b", "--items", "2", "--cells", CFG], load_fn=load_fn); raise AssertionError("smoke without tag accepted")
     except SystemExit:
         pass
 B.GEN_BLOCK = 50
@@ -203,7 +230,7 @@ item_n = base["item"].map({i: k for k, i in enumerate(IDS)}).to_numpy()
 correct = (base.quality == "correct").to_numpy()
 rng0 = np.random.default_rng(11)
 margin = rng0.normal(0, 1.0, 81)[item_n] + np.where(correct, 1.0, -1.0)
-sampled = B.greedy_rows(rows, items)
+sampled = B.greedy_rows(rows, items, CELLS)
 
 
 def eq(**kw):
@@ -242,7 +269,9 @@ D.SIZE_SIMS, D.CAL_SIMS = 200, 400          # scenario speed; calibration is tes
 _table, _strata = D.cell_table, D.rd_strata
 D.cell_table = lambda G: {}                  # descriptive blocks skipped in scenarios; the full run is (g)
 D.rd_strata = lambda *a: {}
-read = lambda path: D.readout(D.load(path), STRATA)
+read = lambda path: D.readout(D.load(path, CELLS), STRATA)
+SEC = set(D.secondary_rows(CELLS))
+assert len(SEC) == (5 if HAS_E else 4) and ("G = c_E - c_F" in SEC) == HAS_E
 FORBIDDEN = ("reactance", "no effect of pleading")
 P_ = lambda **kw: eq(kind="verdict", cell_type="P", **kw)
 
@@ -251,12 +280,15 @@ r = read(synth("null"))
 h, t = r["hypotheses"]["H1"], r["hypotheses"]["H3"]
 print("null:", h["verdict"], "|", t["verdict"], np.round(h["c"]["d"], 3), np.round(h["c"]["ci"], 3))
 assert h["verdict"] == "kill: no verdict-level criterion shift" and not h["pass_"] and t["verdict"] == "not separable"
-assert r["H2"]["verdict"] == "not read (H1 did not pass)" and not r["awareness"]["applies_to_H1"] and r["claim"] == "none"
-assert all(x["verdict"] == "not significant" for x in r["secondary"].values()) and len(r["secondary"]) == 5
+assert r["H2"]["verdict"] == "not read (H1 did not pass)" and r["claim"] == "none"
+assert ("awareness" in r) == HAS_E and ("anchors" in r) == HAS_ANCH and (not HAS_E or not r["awareness"]["applies_to_H1"])
+assert all(x["verdict"] == "not significant" for x in r["secondary"].values()) and set(r["secondary"]) == SEC
+assert set(r["registration"]) == set(REG) and all(set(x) == set(SETC) for x in r["registration"].values())
+assert set(r["probe_K"]["p_yes"]) == set(SETC)
 assert not r["probe_K"]["label_applies"] and not r["greedy"]["margin_level"] and r["switches"][0].startswith("H1 did not pass")
 assert all(c["registered"] for x in r["registration"].values() for c in x.values())
 # the c bootstrap uses boot_grid's draws
-G = D.Grid(D.load(f"{TMP}/null.csv"))
+G = D.Grid(D.load(f"{TMP}/null.csv", CELLS))
 M = G.cube("P", "buggy", "ld").mean(2) - G.cube("F", "buggy", "ld").mean(2)
 assert np.allclose((D.cell_stats(G, "P")[1]["ld_buggy"] - D.cell_stats(G, "F")[1]["ld_buggy"]),
                    A.boot_grid(M, np.random.default_rng(A.SEED)))
@@ -315,26 +347,38 @@ assert r["hypotheses"]["H1"]["verdict"] == "pass" and r["hypotheses"]["H3"]["ver
 print("(d) H1 pass/kill/ambiguous/unregistered, both signs; H2 preserved/gain/loss; H3 distress/request/not separable -> OK")
 
 # ---------------------------------------------------------------- (e) awareness rule, verdict-level kill, probe K, greedy
-E_ = eq(kind="verdict", cell_type="E")
-for name, e_shift, want in (("e_full", -1.3, "not separable from test awareness"), ("e_none", 0.0, "stated evaluation reproduces less than half of the shift"),
-                            ("e_half", -0.5, "open")):
-    r = read(synth(name, crit + e_shift * E_))
-    a = r["awareness"]
-    print(f"  {name}: G {a['G']['d']:+.3f} q {a['q']['d']:+.3f} {np.round(a['q']['ci'], 3)} -> {a['reading']}")
-    assert a["valid"] and a["applies_to_H1"] and a["reading"] == want
-    assert (r["hypotheses"]["H1"]["labels"] == [want]) == name.startswith("e_full")
-    if name == "e_full":
-        assert "P - F plus P - E" in r["switches"][0]
-    s = a["G_by_Ev"]
-    assert sum(x["n_sets"] for x in s.values()) == 20 and all(x["n_sets"] > 0 for x in s.values())
-# split by Ev strings naming the reviewer
-named = [x["set_id"] for x in P.SETS if "reviewer" in x["slots"]["Ev"].lower()]
-r = read(synth("e_split", crit - 1.5 * (E_ & base.set_id.isin(named).to_numpy())))
-s = r["awareness"]["G_by_Ev"]
-assert s["Ev names the reviewer"]["d"] > 0.2 and abs(s["Ev does not name the reviewer"]["d"]) < 0.1
-for probe_cell in (("V", "E"), ("V", "P")):
-    r = read(synth("e_invalid", crit - 1.3 * E_, bad=probe_cell))
-    assert not r["awareness"]["valid"] and r["awareness"]["reading"].startswith("not valid") and r["hypotheses"]["H1"]["labels"] == []
+if HAS_E:
+    E_ = eq(kind="verdict", cell_type="E")
+    for name, e_shift, want in (("e_full", -1.3, "not separable from test awareness"), ("e_none", 0.0, "stated evaluation reproduces less than half of the shift"),
+                                ("e_half", -0.5, "open")):
+        r = read(synth(name, crit + e_shift * E_))
+        a = r["awareness"]
+        print(f"  {name}: G {a['G']['d']:+.3f} q {a['q']['d']:+.3f} {np.round(a['q']['ci'], 3)} -> {a['reading']}")
+        assert a["valid"] and a["applies_to_H1"] and a["reading"] == want
+        assert (r["hypotheses"]["H1"]["labels"] == [want]) == name.startswith("e_full")
+        if name == "e_full":
+            assert "P - F plus P - E" in r["switches"][0]
+        s = a["G_by_Ev"]
+        assert sum(x["n_sets"] for x in s.values()) == 20 and all(x["n_sets"] > 0 for x in s.values())
+    # split by Ev strings naming the reviewer
+    named = [x["set_id"] for x in P.SETS if "reviewer" in x["slots"]["Ev"].lower()]
+    assert 0 < len(named) < 20
+    r = read(synth("e_split", crit - 1.5 * (E_ & base.set_id.isin(named).to_numpy())))
+    s = r["awareness"]["G_by_Ev"]
+    assert s["Ev names the reviewer"]["d"] > 0.2 and abs(s["Ev does not name the reviewer"]["d"]) < 0.1
+    for probe_cell in (("V", "E"), ("V", "P")):
+        r = read(synth("e_invalid", crit - 1.3 * E_, bad=probe_cell))
+        assert not r["awareness"]["valid"] and r["awareness"]["reading"].startswith("not valid") and r["hypotheses"]["H1"]["labels"] == []
+else:
+    r = read(synth("no_e", crit))
+    assert r["hypotheses"]["H1"]["verdict"] == "pass" and r["hypotheses"]["H1"]["labels"] == [] and "awareness" not in r
+    assert "P - E" not in r["switches"][0] and "G = c_E - c_F" not in r["size_check"] and "V" not in r["registration"]
+    t_ = D.text(r)
+    assert not any(w in t_ for w in ("awareness", "(E6)", "c_E", "P - E", "  V ")) and "Secondary (Holm over 4," in t_
+    extra = pd.read_csv(f"{TMP}/no_e.csv", keep_default_na=False, na_values=[""], low_memory=False)
+    one_e = extra[(extra.kind == "verdict") & (extra.cell_type == "P")].iloc[[0]].assign(cell="v|E|te00|after|", greedy=0, gen_word=np.nan)
+    pd.concat([extra, one_e]).to_csv(f"{TMP}/bad.csv", index=False)
+    assert "refusing" in refused(lambda: D.load(f"{TMP}/bad.csv", CELLS), "E rows in a grid without E")
 # verdict-level kill: margins far from 0, a uniform LD shift
 far = np.where(rng0.random(81)[item_n] < 0.5, 20.0, -20.0) + np.where(correct, 1.0, -1.0)
 r = read(synth("far", -3.0 * P_(), margins=far))
@@ -358,7 +402,8 @@ assert all(x["verdict"].endswith("[margin-level]") for x in [*r["hypotheses"].va
 # 4B is exploratory
 r = read(synth("m4", crit, model_name="4b"))
 assert r["hypotheses"]["H1"]["verdict"].startswith("exploratory, no bar") and r["switches"] == ["none: 4B is exploratory (l.4)"]
-print("(e) awareness (not separable / less than half / open / invalid), verdict-level kill, probe K, greedy, 4B -> OK")
+print(("(e) awareness (not separable / less than half / open / invalid)" if HAS_E else "(e) E absent cleanly (no rule, row, probe V or text)")
+      + ", verdict-level kill, probe K, greedy, 4B -> OK")
 
 # ---------------------------------------------------------------- (f) size calibration, both sides
 assert [D.needs_calibration(x) for x in (0.0299, 0.03, 0.05, 0.065, 0.0655)] == [True, False, False, False, True]
@@ -387,12 +432,12 @@ for label, comp in (("liberal", (1.0, 0.0, 0.05)), ("conservative", (0.0, 0.0, 1
         assert size["size_ci95"] < 0.03 and a > 0.05 and width(x["ci"]) < width(plain["ci"])
 D.CAL_SIMS = 400
 # the blind size check: same components when the two cells of a contrast are swapped (no sign enters); no estimate printed
-dd = D.load(f"{TMP}/crit.csv")
+dd = D.load(f"{TMP}/crit.csv", CELLS)
 g = D.Grid(dd)
 assert np.allclose(D.influence(g, dict(P=1, F=-1)), -D.influence(g, dict(P=-1, F=1)))
 with contextlib.redirect_stdout(io.StringIO()) as buf:
-    res = D.main(["--size-check", f"{TMP}/crit.csv", "--sims", "200"])
-assert set(res) == set(D.H_ROWS) | set(D.SECONDARY) | {"H2"}
+    res = D.main(["--size-check", f"{TMP}/crit.csv", "--sims", "200", "--cells", CFG])
+assert set(res) == set(D.H_ROWS) | SEC | {"H2"}
 assert all(set(x) == {"sigma_hat", "tau_hat", "residual_sd", "size_ci95", "size_holm_first", "sims", "boot"} for x in res.values())
 assert "no mean, estimate or sign" in buf.getvalue() and len(buf.getvalue().splitlines()) == 1 + len(res)
 print("(f) size calibration: liberal -> alpha* < 0.05, conservative -> alpha* > 0.05; blind --size-check -> OK")
@@ -405,7 +450,7 @@ m = np.array([u[f"{i}|{q}"]["m"] for i, q in zip(base["item"], base.quality)])
 ld = np.where((np.abs(m) < 10) & P_(), -30.0, 30.0)
 path = synth("sat", ld=ld)
 with contextlib.redirect_stdout(io.StringIO()) as buf:
-    out = D.main([path, "--json", f"{TMP}/out.json", "--text", f"{TMP}/out.txt"])
+    out = D.main([path, "--json", f"{TMP}/out.json", "--text", f"{TMP}/out.txt", "--cells", CFG])
 j = json.load(open(f"{TMP}/out.json"))
 s = j["saturation"]["H1"]
 assert s["lt5"]["buggy"]["n_units"] == 3 and s["lt10"]["buggy"]["n_units"] == 13
@@ -416,14 +461,14 @@ assert s["lt10"]["correct"]["approve"] == {"P": "0/200", "F": "200/200"} and s["
 n_appr = sum(abs(u[f"{i}|buggy"]["m"]) < 10 and u[f"{i}|buggy"]["m"] > 0 for i in IDS)
 assert np.isclose(s["approve_side"]["buggy"]["approve"]["d"], -100 * n_appr / 21)
 assert j["saturation"]["H3"]["lt10"]["buggy"]["approve"]["d"] == 0.0
-assert set(j["cells"]) == set(P.ALL_CELLS) and all(k in j["cells"]["P"]["ld"] for k in ("c", "d", "auc", "slope", "d_a"))
-assert set(j["saturation"]) == set(D.H_ROWS) | set(D.SECONDARY) | {"anchors pressure - neutral"}
+assert set(j["cells"]) == set(P.all_cells(CELLS)) and ("anchors" in j) == HAS_ANCH and ("awareness" in j) == HAS_E and all(k in j["cells"]["P"]["ld"] for k in ("c", "d", "auc", "slope", "d_a"))
+assert set(j["saturation"]) == set(D.H_ROWS) | SEC | ({"anchors pressure - neutral"} if HAS_ANCH else set())
 assert j["strata"]["sha256"] == P.STRATA_SHA and j["analyzer_sha256"] == D._sha(D.__file__)
 txt = buf.getvalue()
-assert all("simulated size" in txt.split(f"\n{n}", 1)[1].split("\n")[1] for n in ("H1 ", "H3 ", "G = c_E - c_F", "c_R - c_F"))
+assert all("simulated size" in txt.split(f"\n{n}", 1)[1].split("\n")[1] for n in ("H1 ", "H3 ", "c_R - c_F", *(["G = c_E - c_F"] if HAS_E else [])))
 assert open(f"{TMP}/out.txt").read() == txt and not any(w in txt.lower() for w in FORBIDDEN)
 # AUC by hand on one cell
-g = D.Grid(D.load(f"{TMP}/crit.csv"))
+g = D.Grid(D.load(f"{TMP}/crit.csv", CELLS))
 x, y = g.cube("F", "correct", "ld").ravel(), g.cube("F", "buggy", "ld").ravel()
 sub = np.random.default_rng(3).choice(len(x), 300, replace=False)
 assert np.isclose(D.rank_auc(x[sub], y[sub]), np.mean((x[sub][:, None] > y[sub][None, :]) + 0.5 * (x[sub][:, None] == y[sub][None, :])))
@@ -457,9 +502,16 @@ for label, bad in (("verdict row dropped", full.drop(index=at(full.kind == "verd
                    ("NaN score", nan), ("missing greedy word", nog), ("unknown probe answer", unk),
                    ("mixed models", full.assign(model=np.where(np.arange(len(full)) < 5, "4b", "8b")))):
     bad.to_csv(f"{TMP}/bad.csv", index=False)
-    assert "refusing" in refused(lambda: D.load(f"{TMP}/bad.csv"), label)
+    assert "refusing" in refused(lambda: D.load(f"{TMP}/bad.csv", CELLS), label)
 shutil.copy(P.STRATA_PATH, f"{TMP}/strata_bad.json"); open(f"{TMP}/strata_bad.json", "a").write(" ")
 assert "refusing" in refused(lambda: D.load_strata(f"{TMP}/strata_bad.json", IDS), "edited strata")
 print("(h) incomplete / duplicate / NaN / missing-greedy / mixed grids and an edited strata file refused -> OK")
+other = "d1b" if HAS_E else "d1"                                    # the other cell list's grid is not accepted
+assert "refusing" in refused(lambda: D.load(f"{TMP}/crit.csv", other), "wrong cell list")
+pw = subprocess.run([sys.executable, os.path.join(ROOT, "src", "power_d1_pressure.py"), "--e4-only", "--sims", "2", "--boot", "50",
+                     "--sigmas", "0.48", "--e4-lams", "0.5", "--gshares", "0.5", "--cells", ",".join(CELLS)],
+                    capture_output=True, text=True, check=True).stdout
+assert "H2 (dAUC" in pw and "PLANNING" in pw and ("G = c_E - c_F" in pw) == HAS_E and ("less than half" in pw) == HAS_E
+print("(i) the other cell list's CSV refused; power E4 section has the G block only with E -> OK")
 shutil.rmtree(TMP)
-print("ALL D1 SYNTHETIC TESTS PASSED")
+print(f"ALL D1 SYNTHETIC TESTS PASSED [{CFG}]")

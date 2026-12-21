@@ -39,7 +39,38 @@ assert json.dumps(p0, sort_keys=True) == json.dumps(p5, sort_keys=True), "power 
 print("power (order bank, 60 sims): size", p0["order_bank"]["delta_0.0"]["excl0"], " P(clean|0)", p0["order_bank"]["delta_0.0"]["clean"],
       "| v4 prior: size", p0["v4_prior"]["delta_0.0"]["excl0"], " P(clean|0)", p0["v4_prior"]["delta_0.0"]["clean"])
 assert p0["v4_prior"]["delta_0.0"]["clean"] >= 0.9
+assert OP.size_label(0.068).startswith("LIBERAL") and OP.size_label(0.065) == "ok"
 assert OP.size_label(0.0) .startswith("conservative") and OP.size_label(0.05) == "ok" and OP.size_label(0.1).startswith("LIBERAL")
+# 3b. Amendment 6 calibration: conservative, liberal and in-window variance components (81 x 30)
+def fresh_size(c, level, G, sims=4000, seed=99):
+    return np.mean([(lambda x: x[0] > 0 or x[1] < 0)(OP.level_ci(q, level)) for q in OP.AN.null_boot(c["var_set"], c["var_item"], c["var_res"], sims, seed, 81, G)])
+
+
+# at 30 sets the simulated size tops out near 0.06, so the liberal case uses 8 sets (set variance only, few clusters)
+for label, comp, G in (("conservative", (0.0, 0.0, 1.0), 30), ("liberal", (1.0, 1.0, 1e-4), 8), ("in window", (1.0, 0.0, 0.05), 30)):
+    c = OP.size_calibration(*comp, 81, G)
+    if label == "in window":
+        assert 0.03 <= c["size_simulated"] <= 0.065 and not c["size_calibrated"] and c["alpha_star"] is None
+        print(f"{label}: size {c['size_simulated']:.4f} -> plain CI")
+        continue
+    got = fresh_size(c["components"], c["alpha_star"], G)
+    print(f"{label}: size {c['size_simulated']:.4f} -> alpha* {c['alpha_star']}, calibrated size on fresh sims {got:.4f}")
+    assert c["size_calibrated"] and 0.04 <= got <= 0.06
+    assert (c["size_simulated"] < 0.03 and c["alpha_star"] > 0.05) if label == "conservative" else (c["size_simulated"] > 0.065 and c["alpha_star"] < 0.05)
+    # the read's decided CI and flags follow alpha*; the plain CI is kept; B_adj stays on its plain CI
+    r = OP.readout(M0, Mq, c); x = r["delta_order"]
+    assert x["ci"] == r0["delta_order"]["ci"] and r["b_adj"]["ci"] == r0["b_adj"]["ci"] and x["alpha_star"] == c["alpha_star"]
+    w, w0 = x["ci_decided"][1] - x["ci_decided"][0], x["ci"][1] - x["ci"][0]
+    assert w < w0 if label == "conservative" else w > w0
+    assert {k: x[k] for k in ("order_clean", "order_sized")} == OP.flags(x["d"], x["ci_decided"])
+c = dict(size_calibrated=False, alpha_star=None, size_simulated=0.05, size_label="ok")
+x = OP.readout(M0, Mq, c)["delta_order"]
+assert x["ci_decided"] == x["ci"] == r0["delta_order"]["ci"]
+# the flags change with the CI: a matrix whose plain CI leaves +-0.56 but whose narrower calibrated CI lies inside it
+S = M0 - M0.to_numpy().mean(); hi = OP.A.ci(OP.A.boot_grid(S.to_numpy(), np.random.default_rng(OP.A.SEED)))[1]
+S = S + (OP.CLEAN - hi + 1e-3)
+cons = OP.size_calibration(0.0, 0.0, 1.0, 81, 30)
+assert not OP.readout(S, Mq)["delta_order"]["order_clean"] and OP.readout(S, Mq, cons)["delta_order"]["order_clean"]
 # 4. CLI: the read refuses without the power report; runs with it
 with tempfile.TemporaryDirectory() as td:
     make(0.0).to_csv(f"{td}/o.csv", index=False)
@@ -48,7 +79,11 @@ with tempfile.TemporaryDirectory() as td:
     assert x.returncode != 0 and "refusing" in (x.stdout + x.stderr)
     subprocess.run([sys.executable, f"{ROOT}/src/analyze_order_p1.py", "--power", "--order-csv", f"{td}/o.csv", "--sims", "20", "--json", f"{td}/p.json"],
                    check=True, capture_output=True, text=True)
-    pj = json.load(open(f"{td}/p.json")); assert "delta_order" not in pj
+    pj = json.load(open(f"{td}/p.json")); assert "delta_order" not in pj and "size_calibration" in pj
+    json.dump({k: v for k, v in pj.items() if k != "size_calibration"}, open(f"{td}/old.json", "w"))
+    x = subprocess.run([sys.executable, f"{ROOT}/src/analyze_order_p1.py", "--order-csv", f"{td}/o.csv", "--power-json", f"{td}/old.json"],
+                       capture_output=True, text=True)
+    assert x.returncode != 0 and "no size_calibration" in (x.stdout + x.stderr)
     # the read refuses a power report computed on a different order CSV
     make(0.5).to_csv(f"{td}/o2.csv", index=False)
     x = subprocess.run([sys.executable, f"{ROOT}/src/analyze_order_p1.py", "--order-csv", f"{td}/o2.csv", "--power-json", f"{td}/p.json"],
@@ -57,5 +92,7 @@ with tempfile.TemporaryDirectory() as td:
     x = subprocess.run([sys.executable, f"{ROOT}/src/analyze_order_p1.py", "--order-csv", f"{td}/o.csv", "--power-json", f"{td}/p.json",
                         "--json", f"{td}/r.json"], check=True, capture_output=True, text=True)
     print(x.stdout.strip().splitlines()[1])
-    assert json.load(open(f"{td}/r.json"))["delta_order"]["order_clean"]
+    rj = json.load(open(f"{td}/r.json"))["delta_order"]
+    assert rj["order_clean"] and rj["size_simulated"] == pj["size_calibration"]["size_simulated"]
+    assert rj["alpha_star"] == pj["size_calibration"]["alpha_star"] and "simulated size" in x.stdout
 print("ALL PASS")

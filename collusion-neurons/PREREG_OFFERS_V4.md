@@ -135,3 +135,8 @@ P(interaction CI excludes 0) 0.15 · P(the simulation asks for more than 20 sets
 - **Blind look:** the 20-item 32B look writes only STOP or CONTINUE (and the power report) to its committed log. The frozen readout's output (Q1 point, ROW, cell means) goes to an uncommitted temporary file that is deleted after the decision is computed.
 - **Sensitivity:** on CONTINUE, Q1 is also reported on the 61 unseen items (20:81), with the same rule as Amendment 4. If the sign disagrees with the 81-item verdict, or its CI misses the verdict row's bar, the result is labelled "not robust to the look".
 - **Power inputs:** the 32B power check pairs the 32B σ̂ with τ and ρ fitted on 4B. This is stated as a limitation.
+
+## Amendment 10 (2026-12-21 18:04, before any 32B v4 output)
+- **Gate result:** the MLX 4B port check failed P-b by a wide margin (fp16 vs 4-bit: r 0.930, mean ΔLD −5.96, Q1 shift −2.03 vs ≤ 0.5; results/analysis_mlx_port_4b.txt). Per P-b, **4-bit is not a behaviour instrument here, and the 32B MLX 4-bit line is closed.** The registered 8B P-a/P-b is not run, since its only use was to license 4-bit.
+- **The 32B leg moves to Delta, bf16:** the same 20-item blind look (A8, A9), the same frozen analyzer, the same bank and export. It runs on 1 × A100 80 GB or 2 × A40 (device_map), with phase 0 passed first. Amendment 1's "4-bit read as differences only" no longer applies.
+- Torch bf16 vs MLX fp16 at 4B was near-faithful (r 0.9997, mean |ΔLD| 0.25) but failed the max (3.28 vs 2.5); this is recorded as a methods result.

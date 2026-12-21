@@ -743,3 +743,9 @@ route is K4. The advisor chose a **one-token assistant prefill, not a reword**, 
   mass is mainly on the partner's letters, IPD fails at 4B for that reason: the model confuses the two alphabets. That
   is logged as the reason, and no third fix is tried. "Mainly" means mean partner-letter mass ≥ half of the mean
   missing mass on the low-mass prompts, under the chosen token.
+
+**Note to Amendment K4 (2026-12-21 17:42, before any ipd_mass_diag output; advisor decision): reproduction tolerance.** The no-prefill pass of src/ipd_mass_diag.py reproduces the original IPD run iff (i) the share of prompts with answer mass ≥ 0.90 is within ±0.02 of 0.853, and (ii) the median per-prompt |Δmass| against results/ipd_behavior_4b.csv is ≤ 0.01. The scoring layout differs (padded batches of 8 vs the grouped KV cache), which is the reason for (i) and not for (ii). If it fails to reproduce, the K4 decision is not applied and the result goes to the advisor.
+
+**Note to Amendment K4 (2026-12-21 17:50, before any ipd_mass_diag output; advisor decision, refines the previous note):** clause (i) compares like-for-like. The no-prefill share of prompts with mass ≥ 0.90 must be within ±0.02 of the ORIGINAL run's share on the same 1,680-prompt diagnostic sample (48 per block × 35; 0.847 on the reference values), with the all-core-prompt 0.853 reported beside it. Clause (ii) is unchanged, and every sampled prompt must match the reference.
+
+**Note to Amendment K4 (2026-12-21 17:53, before any ipd_mass_diag output; advisor decision, rewords the previous note):** the requirement that every sampled prompt be found in the reference is a **data-integrity precondition, not a pass criterion**. It means the join of the 1,680 diagnostic prompts to results/ipd_behavior_4b.csv is complete. If it fails, the job reports "integrity fail" and is not read. It does not change the clause (ii) tolerance (median |Δmass| ≤ 0.01) or clause (i).

@@ -1,0 +1,4 @@
+results/prompts_offers4_s1.jsonl: OK
+vm.swapusage: total = 2048.00M  used = 968.00M  free = 1080.00M  (encrypted)
+{"model": "/Users/soumilbhandari/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639", "src": "prompts_offers4_s1.jsonl", "n_prompts": 574, "n_groups": 2, "seconds": 345.7, "prompts_per_s": 1.66, "tokens_per_s": 132.9, "peak_memory_gb": 18.78, "mlx": "0.33.0", "answer_ids": [2537, 787], "commit": "0243c63c843ec85456398ef52182f0359424b8df", "job_id": "mlx32b_v4_timing"}
+vm.swapusage: total = 2048.00M  used = 944.00M  free = 1104.00M  (encrypted)

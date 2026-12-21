@@ -19,7 +19,8 @@ cfg = Qwen3Config(vocab_size=len(tok), hidden_size=32, intermediate_size=64, num
                   num_key_value_heads=2, head_dim=8, max_position_embeddings=4096)
 model = Qwen3ForCausalLM(cfg).float().eval()
 common.DEV = "cpu"
-out = LC.run(model, tok, rows, 1, list(rows[0]["answer_ids"]))
+out = LC.run(model, tok, rows, 2, list(rows[0]["answer_ids"]))   # null at the production K = 2 (QR: covers multi-group concat order)
+assert out["n"] == 2 * LC.GROUP_SIZE and out["n_groups"] == 2, out
 print(json.dumps(out["pairs"], indent=1))
 for k, v in out["pairs"].items():
     assert v["max_abs_dld"] < 1e-3 and v["argmax_agree"] == 1.0, (k, v)

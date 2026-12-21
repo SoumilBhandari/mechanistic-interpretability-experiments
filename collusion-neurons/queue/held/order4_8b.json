@@ -4,7 +4,7 @@
   "deps": [
     "offers4_paired_4b_8b"
   ],
-  "cmd": "ENV=offers4 .venv/bin/python src/behavior_order_v4.py 8b --items 81",
+  "cmd": "echo \"595e8fa70c674e21def105fb19efd8de3e4fcb747fc96d9e11668b65a8809dcb  src/behavior_order_v4.py\" | shasum -a 256 -c && ENV=offers4 .venv/bin/python src/behavior_order_v4.py 8b --items 81",
   "log": "results/behavior_order4_8b.log",
   "est_min": 45,
   "gpu": true,

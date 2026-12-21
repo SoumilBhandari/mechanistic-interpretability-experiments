@@ -6,7 +6,7 @@
   ],
   "cmd": "echo \"924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6  results/prompts_offers4_s1.jsonl\" | shasum -a 256 -c || exit 1; sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s1.jsonl results/scores_offers4_32b_q4_s1.csv; rc=$?; sysctl vm.swapusage; [ $rc -eq 0 ] && ENV=offers4 .venv/bin/python src/mlx_v4_csv.py results/scores_offers4_32b_q4_s1.csv results/prompts_offers4_s1.jsonl results/behavior_offers4_32bq4_s1.csv --torch-ref results/behavior_offers4_8b_s1.csv",
   "log": "results/mlx32b_v4_s1.log",
-  "est_min": null,
+  "est_min": 115,
   "gpu": true,
   "expect": [
     "results/behavior_offers4_32bq4_s1.csv",
@@ -16,6 +16,9 @@
   "added": "2026-12-21T15:32:30",
   "added_by": "main; HELD pending advisor prereg + timing",
   "notes": [
-    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
-  ]
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
+    "timing 18:00: 0.60 s/prompt (1.66/s) <= 1.2, swap 968->944 MB, peak 18.8 GB -> timing condition met; est 11,480 x 0.60 s ~ 115 min. HELD: the 4B port check fails the P-b criteria (4-bit Q1 shift -2.03, sign agreement 0.895, r 0.930); advisor decision pending"
+  ],
+  "skipped": "2026-12-21T18:04:27",
+  "skip_reason": "4-bit not a behaviour instrument (PREREG_OFFERS_V4 Amendment 10): the MLX 4B port check fails the P-b criteria; the 32B leg moves to Delta bf16"
 }

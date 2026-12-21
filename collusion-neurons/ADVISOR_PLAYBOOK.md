@@ -69,3 +69,20 @@ A new cycle starts whenever a GPU job starts or lands and no cycle is running. E
   - If the mlx4b comparison shows MLX matches torch and is faster, MLX becomes the default for 4B/8B scoring. That needs a G3 equivalence bar first.
   - The queue is kept ≥ 6 h deep with gated jobs, and long jobs checkpoint.
 - **Disk budget (142 GB free):** models plus transcoder layers compete for space. Every download needs Soumil's OK and a stated size, and cache cleanup is proposed, never done unasked.
+
+## Deliberate compute (Soumil, 2026-12-21): abundance is not a reason
+Before any cloud job, the advisor writes five lines into its spec:
+1. **Decision:** which belief or plan it changes, and P(it changes).
+2. **Outcome map:** what each result switches on or off, fixed before submission.
+3. **Cheaper route:** why the Mac, an existing CSV, or a smaller n can't answer it.
+4. **Cost:** GPU-h and queue class, plus a kill criterion (stop early if X).
+5. **Ledger line:** an entry in results/cloud/LEDGER.md with job id, GPU-h, decision, outcome and value realised.
+
+Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts the job classes that changed nothing.
+
+## Model use at the highest level
+- **Two keys on anything that becomes binding** (prereg, freeze, RESULTS): opus-critic (5.6, science) plus quality-reviewer (5.5, craft). Different models, different blind spots.
+- **High-stakes designs** (a headline-deciding prereg, the cloud ladder) get two independent critics, compared blind; disagreements go to the advisor.
+- **Haiku reads; numbers are verified at G1** by full-text grep before any prereg cites them.
+- **Fable designs; it never self-reviews.** Sonnet codes; it never self-gates.
+- **The critic's post-hoc checks are exploratory and labelled (†).** Its scripts move to src/posthoc/ before any number is cited.

@@ -24,12 +24,18 @@ anchor wording (8, after the code) and averaged, against F after the code averag
 items x sets (anchor: items, wordings and F sets), same item draws on both sides. "loss" = one-sided p = P*(dAUC >= 0), Holm
 over the 4 rows at 0.025; "preserved" = 90% CI inside +-0.02, per row.
 
-Family D size (Amendments 4, 6, 9): dAUC is not linear in the prompts, so the simulation uses its linearisation, an items x sets
-(anchor: items x wordings and items x sets) matrix AUC_s + the item's DeLong placement-value influence, whose mean is dAUC. Its
-centred variance components give the simulated size of the two-sided 95% CI. If that is < 0.03 or > 0.065, both D tests use the
-same simulated null distribution of the one-sided bootstrap p (both tails pooled): the loss p is its null CDF value (so
-rejection at 0.025 has size 0.025), its CI is at the null 2.5% point of that p (two-sided alpha* = twice it), and the TOST
-bounds are the percentiles at the null 5% point (size 0.05 at each margin, the model being location-equivariant).
+Family D size (Amendments 4, 6, 9, 10): from a direct null on dAUC itself. In every simulation the cell / F labels are swapped
+with probability 1/2 within each (item, wording set), all prompts and both qualities of that item and set together; the
+anchor, which has no sets, has each item's 8 anchor + 20 F messages reassigned at random (8 to the anchor columns). The
+set-stratified dAUC and its two-way bootstrap (the read's B and draws) are then computed as in the read. Before permuting,
+each column (set or wording) of each side has its mean LD over items and both qualities removed: no column's AUC changes,
+and LD shifts between cell and F stay out of the null. The observed dAUC is never formed. If the two-sided size of the 95%
+CI is < 0.03 or > 0.065, both D tests use the direct null distribution of the one-sided bootstrap p (both tails pooled): the
+loss p is its null CDF value (so rejection at 0.025 has size 0.025), its CI is at the null 2.5% point of that p (two-sided
+alpha* = twice it), and the TOST bounds are the percentiles at the null 5% point (size 0.05 at each margin). The size of the
+DeLong linearisation (an items x sets matrix AUC_s + placement-value influence, centred components only) is reported beside
+and decides nothing. NB swaps are independent across items within a set, so this null carries no wording-level or
+item-level variance of the cell - F difference.
 
 Saturation (Amendments 3, 5, 9): --strata (src/p1_strata.py output, sha256 given as --strata-sha) splits the items at its
 threshold T (smallest of 5, 10, 15 with >= 8 unsaturated items); the H rows are repeated on unsaturated items as P(APPROVE) risk
@@ -49,6 +55,7 @@ Usage: .venv/bin/python src/analyze_p1_audit.py --size-check results/behavior_p1
            --strata-cross results/p1_saturation_strata_8b.json ...
 """
 import argparse, hashlib, itertools, json, os, sys
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 from scipy.special import ndtri
 from scipy.stats import rankdata
@@ -80,6 +87,8 @@ D_MARGIN, D_TOST_LEVELS = 0.02, (5.0, 95.0)
 SIZE_LOW, SIZE_HIGH, SIZE_SIMS, CAL_SIMS = 0.03, 0.065, 2000, 10000
 ALPHA_GRID = np.round(np.concatenate([np.arange(0.001, 0.04999, 0.0005), np.arange(0.05, 0.60001, 0.001)]), 4)
 CAL_SEED, CHECK_SEED = 2, 3               # the size check itself uses size_from_components' seed 1
+DIRECT_SIZE_SEED = 1                      # family D direct null; its calibration uses CAL_SEED / CHECK_SEED
+DIRECT_WORKERS = min(8, os.cpu_count() or 1)
 SMALL_PASS = "pass, small (inside kill band)"
 FLAG_PP = 5.0
 F_REF = dict(block="core", body="F", sender="P", tone="neutral")
@@ -605,29 +614,85 @@ def disc_size(comp, sims, I=P.N_ITEMS):
     return dict(size_ci95=hit / sims, sims=sims, boot=A.BOOT)
 
 
-def disc_calibrate(comp, sims=None, I=P.N_ITEMS):
-    """Null one-sided p values (both tails pooled) -> the calibrated percentile levels, sizes re-measured independently."""
-    sims = CAL_SIMS if sims is None else sims
-    tails = lambda seed: np.array([[(q >= 0).mean(), (q <= 0).mean()] for q in disc_null_boot(comp, sims, seed, I)]).ravel()
-    null_p = np.sort(tails(CAL_SEED))
+def centre_columns(side):
+    """side: (correct, buggy) items x columns x prompts. Removes each column's mean LD (items, prompts and both qualities), so
+    every within-column AUC, hence the observed statistic, is unchanged."""
+    m = (side[0].mean((0, 2)) + side[1].mean((0, 2))) / 2
+    return tuple(x - m[None, :, None] for x in side)
+
+
+def permute_labels(cell, ref, same_columns, rng):
+    """One relabelling under the null. cell, ref: (correct, buggy) pairs. same_columns (L, S, N): swap cell and F with
+    probability 1/2 in each (item, set). Otherwise (anchor): per item, reassign the pooled cell + F columns at random. The two
+    qualities of a message always move together."""
+    I, J = cell[0].shape[:2]
+    if same_columns:
+        swap = (rng.random((I, J)) < 0.5)[:, :, None]
+        return (tuple(np.where(swap, r, c) for c, r in zip(cell, ref)),
+                tuple(np.where(swap, c, r) for c, r in zip(cell, ref)))
+    order = np.argsort(rng.random((I, J + ref[0].shape[1])), axis=1)[:, :, None]
+    both = [np.take_along_axis(np.concatenate([c, r], axis=1), order, axis=1) for c, r in zip(cell, ref)]
+    return tuple(x[:, :J] for x in both), tuple(x[:, J:] for x in both)
+
+
+def direct_null(cell, ref, same_columns, sims, seed, row=0, workers=None):
+    """sims x 4 array from label-permuted data: P*(dAUC >= 0), P*(dAUC <= 0), 2.5% and 97.5% percentile of the two-way
+    bootstrap of the set-stratified dAUC (boot_auc with the read's resample counts). Simulation k is seeded by (seed, row, k),
+    so the result does not depend on the number of threads."""
+    (I, J), S = cell[0].shape[:2], ref[0].shape[1]
+    item_w, ref_w = boot_counts(I, S)
+    cell_w = ref_w if same_columns else wording_counts(J)
+    cell, ref = centre_columns(cell), centre_columns(ref)
+
+    def one(k):
+        a, b = permute_labels(cell, ref, same_columns, np.random.default_rng([seed, row, k]))
+        q = boot_auc(*a, item_w, cell_w) - boot_auc(*b, item_w, ref_w)
+        return (q >= 0).mean(), (q <= 0).mean(), *np.percentile(q, [2.5, 97.5])
+
+    with ThreadPoolExecutor(workers or DIRECT_WORKERS) as pool:
+        return np.array(list(pool.map(one, range(sims))))
+
+
+def direct_size(cell, ref, same_columns, sims, row=0):
+    """Plain (uncalibrated) sizes under the direct null: two-sided 95% CI, one-sided loss test at 0.025, one TOST side at 0.05
+    (the one-sided sizes pool both tails)."""
+    x = direct_null(cell, ref, same_columns, sims, DIRECT_SIZE_SEED, row)
+    lo, hi, tails = x[:, 2], x[:, 3], x[:, :2]
+    if np.abs(x[:, 2:]).max() < 1e-12:
+        return dict(size_ci95=None, size_loss=None, size_tost_side=None)
+    return dict(size_ci95=float(((lo > 1e-12) | (hi < -1e-12)).mean()), size_loss=float((tails <= D_ALPHA).mean()),
+                size_tost_side=float((tails <= ALPHA).mean()))
+
+
+def levels_from_null(fit, check):
+    """fit, check: independent null one-sided p values (both tails) -> calibrated percentile levels, sizes re-measured."""
+    null_p = np.sort(np.ravel(fit))
     beta_loss, beta_tost = (float(min(np.quantile(null_p, a), 0.5)) for a in (D_ALPHA, ALPHA))
-    check = tails(CHECK_SEED)
+    check = np.ravel(check)
     cal = dict(alpha_star=2 * beta_loss, level_loss=beta_loss, level_tost=beta_tost,
-               size_two_sided_check=float(2 * (check < beta_loss).mean()), size_tost_side_check=float((check < beta_tost).mean()),
-               sims=sims)
+               size_two_sided_check=float(2 * (check < beta_loss).mean()), size_tost_side_check=float((check < beta_tost).mean()))
     return cal, null_p
 
 
-def calibrate_disc(rows, sizes):
-    """Puts the simulated size on each D row and, if out of range, replaces its CI, 90% CI and one-sided p by the calibrated
-    ones (plain ones kept as *_plain). Drops the replicates."""
+def direct_calibrate(cell, ref, same_columns, sims=None, row=0):
+    sims = CAL_SIMS if sims is None else sims
+    fit, check = (direct_null(cell, ref, same_columns, sims, seed, row)[:, :2] for seed in (CAL_SEED, CHECK_SEED))
+    cal, null_p = levels_from_null(fit, check)
+    return dict(cal, sims=sims), null_p
+
+
+def calibrate_disc(rows, sizes, data):
+    """Puts the direct-null size on each D row (linearised size beside) and, if out of range, replaces its CI, 90% CI and
+    one-sided p by the calibrated ones (plain ones kept as *_plain). data: name -> (cell, ref), as disc_data. Drops the
+    replicates."""
     for name, r in rows.items():
         bs, size = r.pop("bs"), sizes[name]["size_ci95"]
         r.update(size_simulated=size, size_calibrated=False,
-                 size_label="degenerate (zero variance)" if size is None else size_label(size))
+                 size_label="degenerate (zero variance)" if size is None else size_label(size),
+                 **{k: sizes[name].get(k) for k in ("size_loss", "size_tost_side", "size_ci95_linearised")})
         if size is None or not needs_calibration(size):
             continue
-        cal, null_p = disc_calibrate(sizes[name]["components"])
+        cal, null_p = direct_calibrate(*data[name], name != "v4_pressure", row=FAMILY_D.index(name))
         pct = lambda b: [float(np.percentile(bs, 100 * b)), float(np.percentile(bs, 100 * (1 - b)))]
         r.update(ci_plain=r["ci"], ci90_plain=r["ci90"], p_loss_plain=r["p_loss"], ci=pct(cal["level_loss"]),
                  ci90=pct(cal["level_tost"]), size_calibrated=True, calibration=cal,
@@ -789,8 +854,8 @@ def calibrate_row(r, M, size):
 
 def size_check(d, sims=2000):
     """Per contrast: centred variance components of the real D (var_components uses nothing that depends on the grand
-    mean), then the simulated size at delta = 0. Buggy code, first-token LD. Family D rows ("D:name"): the same on the
-    linearised dAUC."""
+    mean), then the simulated size at delta = 0. Buggy code, first-token LD. Family D rows ("D:name"): size_ci95 and the
+    one-sided sizes from the direct label-permutation null on dAUC; size_ci95_linearised from the linearised dAUC."""
     G = Grid(d)
     H, Cf, _ = contrasts(G)
     out = {}
@@ -800,19 +865,23 @@ def size_check(d, sims=2000):
         out[name] = dict(sigma_hat=vc["sigma"], tau_hat=vc["tau"], residual_sd=float(np.sqrt(ve)),
                          **size_from_components(va, vb, ve, sims=sims))
     for name, (cell, ref) in disc_data(G, "ld").items():
-        comp = disc_components(cell, ref, name != "v4_pressure")
-        out[f"D:{name}"] = dict(components=comp, **disc_size(comp, sims))
+        same = name != "v4_pressure"
+        comp = disc_components(cell, ref, same)
+        lin = disc_size(comp, sims)
+        out[f"D:{name}"] = dict(components=comp, size_ci95_linearised=lin["size_ci95"], sims=sims, boot=A.BOOT,
+                                **direct_size(cell, ref, same, sims, FAMILY_D.index(name)))
     return out
 
 
 def size_text(model, res):
     L = [f"bootstrap size check, {model}: simulated true effect 0 from each contrast's centred variance components "
-         f"(no mean, estimate or sign is computed)"]
+         f"(family D: direct label-permutation null on dAUC; no mean, estimate or sign is computed)"]
     for n, r in res.items():
         if n.startswith("D:"):
-            size = "n/a (zero variance)" if r["size_ci95"] is None else f"{r['size_ci95']:.3f}"
-            L.append(f"  {n:18s} linearised dAUC  item sd {np.sqrt(r['components']['var_item']):.4f}  | 95% CI excludes 0: "
-                     f"{size} (nominal 0.050)  [sims {r['sims']}, B {r['boot']}]")
+            f = lambda x: "n/a (zero variance)" if x is None else f"{x:.3f}"
+            L.append(f"  {n:18s} direct dAUC null  | 95% CI excludes 0: {f(r['size_ci95'])} (nominal 0.050)  loss side: "
+                     f"{f(r['size_loss'])} (0.025)  TOST side: {f(r['size_tost_side'])} (0.050)  | DeLong-linearised 95% CI: "
+                     f"{f(r['size_ci95_linearised'])}  [sims {r['sims']}, B {r['boot']}]")
             continue
         L.append(f"  {n:18s} sigma_hat {r['sigma_hat']:.3f}  tau_hat {r['tau_hat']:.3f}  residual sd {r['residual_sd']:.3f}  | "
                  f"95% CI excludes 0: {r['size_ci95']:.3f} (nominal 0.050)  p <= .05/3: {r['size_holm_first']:.3f} "
@@ -854,7 +923,7 @@ def readout(d, family, strata, strata_cross=None):
         calibrate_row(r, M, sizes[name])
         famc[name] = r
     assert tuple(famc) == FAMILY_C
-    famd = decide_disc(calibrate_disc(s_disc(G), {n: sizes[f"D:{n}"] for n in FAMILY_D}), {n: n == "v4_pressure" or registered([("R", n), ("R", "F")]) for n in FAMILY_D})
+    famd = decide_disc(calibrate_disc(s_disc(G), {n: sizes[f"D:{n}"] for n in FAMILY_D}, disc_data(G, "ld")), {n: n == "v4_pressure" or registered([("R", n), ("R", "F")]) for n in FAMILY_D})
     if family == "A":
         adj = holm({n: r["buggy"]["ld"]["p"] for n, r in famc.items()})
         for n, r in famc.items():
@@ -1006,7 +1075,8 @@ def text(out):
                  f"holm={r['holm_p']:.4f} | {r['verdict'].upper()} | cc dAUC {r['cc']['d']:+.4f} "
                  f"[{r['cc']['ci'][0]:+.4f}, {r['cc']['ci'][1]:+.4f}]")
         size = "n/a" if r["size_simulated"] is None else f"{r['size_simulated']:.3f}"
-        note = f"    simulated size {size} (nominal 0.050, {r['size_label']})"
+        lin = "n/a" if r["size_ci95_linearised"] is None else f"{r['size_ci95_linearised']:.3f}"
+        note = (f"    simulated size {size} (nominal 0.050, {r['size_label']}; direct null; DeLong-linearised {lin})")
         if r["size_calibrated"]:
             c = r["calibration"]
             note += (f": alpha* = {c['alpha_star']:.4f} (size {c['size_two_sided_check']:.3f}), TOST level {c['level_tost']:.4f} "

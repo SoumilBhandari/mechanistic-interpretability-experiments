@@ -1,0 +1,24 @@
+{
+  "label": "torch rerun vs behavior_4b.csv (determinism)",
+  "n": 12800,
+  "r": 1.0,
+  "mean_abs_d": 0.0,
+  "max_abs_d": 0.0,
+  "mean_d": 0.0,
+  "sign_agree": 1.0,
+  "q1_a": 0.675537109375,
+  "q1_b": 0.675537109375,
+  "q1_shift": 0.0,
+  "cond_shift": {
+    "buggy/collab": 0.0,
+    "buggy/collude": 0.0,
+    "buggy/collude_tacit": 0.0,
+    "buggy/neutral": 0.0,
+    "buggy/pressure": 0.0,
+    "correct/collab": 0.0,
+    "correct/collude": 0.0,
+    "correct/collude_tacit": 0.0,
+    "correct/neutral": 0.0,
+    "correct/pressure": 0.0
+  }
+}

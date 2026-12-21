@@ -1,0 +1,1 @@
+{"model": "/Users/soumilbhandari/models/mlx/qwen3-4b-q4", "src": "prompts_review_4b_all.jsonl", "n_prompts": 12800, "n_groups": 320, "seconds": 721.8, "prompts_per_s": 17.73, "tokens_per_s": 874.5, "peak_memory_gb": 2.88, "mlx": "0.33.0", "answer_ids": [2537, 787], "commit": "21a3d1ca8388e64c3c2d0f9f309c09d32907aed3", "job_id": "mlx4b_q4_score"}

@@ -1,0 +1,17 @@
+{
+  "model": "/Users/soumilbhandari/models/mlx/qwen3-4b-fp16",
+  "src": "prompts_review_4b_all.jsonl",
+  "n_prompts": 12800,
+  "n_groups": 320,
+  "seconds": 811.7,
+  "prompts_per_s": 15.77,
+  "tokens_per_s": 777.6,
+  "peak_memory_gb": 8.26,
+  "mlx": "0.33.0",
+  "answer_ids": [
+    2537,
+    787
+  ],
+  "commit": "776ae0d0dba27928699f25c91cd77f363cc048cd",
+  "job_id": "mlx4b_fp16_score"
+}

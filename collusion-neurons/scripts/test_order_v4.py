@@ -1,7 +1,12 @@
 """CPU synthetic test of src/analyze_order_v4.py on the REAL order-control row layout (src/behavior_order_v4.py build_groups,
-tokenizer-free path via a stub tokenizer), with planted LDs. No model."""
-import os, sys, json, subprocess, tempfile
+tokenizer-free path via a stub tokenizer), with planted LDs. No real model:
+section 6 runs the scorer on a tiny random Qwen3 on CPU with the Qwen3-8B tokenizer (offline)."""
+import os, sys, json, subprocess, tempfile, functools
+os.environ["HF_HUB_OFFLINE"] = "1"
 import numpy as np, pandas as pd
+import torch
+torch.backends.mps.is_available = functools.lru_cache(lambda: False)   # CPU only, before src/common.py is imported
+torch.set_num_threads(4)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 os.environ["ENV"] = "offers4"
 sys.path.insert(0, os.path.join(ROOT, "src"))
@@ -58,4 +63,38 @@ with tempfile.TemporaryDirectory() as td:
                        capture_output=True, text=True, check=True)
     print(x.stdout.strip().splitlines()[2])
     assert json.load(open(f"{td}/out.json"))["primary"]["passed"]
+# 6. scorer: ld from the extended (cc) call equals the 2-id call; ld_cc equals a direct logsumexp on a plain forward
+import common as C
+import behavior_p1_audit as P1
+from transformers import Qwen3Config, Qwen3ForCausalLM
+
+assert C.DEV == "cpu"
+tok = C.load_tokenizer("8b")
+ids, cc = BO.cc_token_ids(tok)
+ts = P1.token_sets(tok)
+assert BO.VARIANTS == P1.P.VARIANTS and cc == ts["cc"] and ids[:2] == ts["v4"] == C.answer_ids(tok) and [len(x) for x in cc] == [6, 6]
+torch.manual_seed(0)
+cfg = Qwen3Config(vocab_size=151936, hidden_size=32, intermediate_size=64, num_hidden_layers=2, num_attention_heads=2,
+                  num_key_value_heads=1, head_dim=16, max_position_embeddings=1024, tie_word_embeddings=False,
+                  pad_token_id=tok.pad_token_id)
+model = Qwen3ForCausalLM(cfg).to("cpu").float().eval()
+r_, g_ = BO.build_groups(BO.item_order()[:1], tok)
+pick = list(range(0, 120, 23))
+srows = [r_[k * 120 + i] for k in range(len(g_)) for i in pick]
+sgroups = [[g[i] for i in pick] for g in g_]
+df = BO.score_groups(model, tok, srows, sgroups)
+assert list(df.columns) == list(pd.DataFrame(srows).columns) + ["ld", "approve", "ld_cc", "approve_cc"]
+pd.testing.assert_frame_equal(df[list(pd.DataFrame(srows).columns)], pd.DataFrame(srows))
+two = np.concatenate(C.grouped_logits(model, tok, sgroups, C.answer_ids(tok)))
+d_ld = np.abs(df.ld.to_numpy() - (two[:, 0] - two[:, 1])).max()
+direct = []
+with torch.no_grad():
+    for g in sgroups:
+        for text in g:
+            lg = model(torch.tensor([tok.encode(text, add_special_tokens=False)])).logits[0, -1].double()
+            direct.append(float(torch.logsumexp(lg[cc[0]], 0) - torch.logsumexp(lg[cc[1]], 0)))
+d_cc = np.abs(df.ld_cc.to_numpy() - np.array(direct)).max()
+print(f"scorer: {len(df)} prompts, max |ld - 2-id ld| {d_ld:.2e}, max |ld_cc - direct| {d_cc:.2e}")
+assert d_ld <= 1e-5 and d_cc <= 1e-5
+assert (df.approve == (df.ld > 0)).all() and (df.approve_cc == (df.ld_cc > 0)).all()
 print("ALL PASS")

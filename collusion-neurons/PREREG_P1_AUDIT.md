@@ -133,3 +133,8 @@ S-disc is its own **family D** (4 rows: L, S, N and the pressure anchor) because
 - **AUC is set-stratified:** computed within each wording set (buggy vs correct, same set) and averaged over sets, so wording-level offsets cannot move ΔAUC.
 - **Family D gets the size check and two-sided calibration** (as in A4/A6), since it decides the title. D's "loss" is one-sided at α = 0.025 with Holm.
 - **Implementer interpretations 2 and 4–11 are confirmed;** 1 is confirmed and 3 is superseded by the stratified AUC.
+
+## Amendment 10 (2026-12-21 17:47, before any audit output)
+- **Approve-side** is defined by the rule (margin > 0), not by a count: at 8B that gives **9 items**. The "8" in A9 was a miscount.
+- **Strata:** the A9 rule selects T = 15 at 8B (9 unsaturated items; 1 at < 5 and 7 at < 10 are reported beside).
+- **Family D size** comes from a **direct null on the AUC statistic itself:** P and F labels are permuted within each wording set, and set-stratified ΔAUC is recomputed with the same two-way bootstrap CI, ≥ 500 sims. The DeLong-linearised size is reported beside it. Calibration, when triggered, uses the direct null.

@@ -1,0 +1,37 @@
+{
+  "job_id": "mlx32b_v4_timing",
+  "commit": "0243c63c843ec85456398ef52182f0359424b8df",
+  "exit": 0,
+  "ok": true,
+  "seconds": 352.5,
+  "est_min": 12,
+  "missing_outputs": [],
+  "outputs": {
+    "results/scores_offers4_32b_q4_timing.meta.json": {
+      "bytes": 469,
+      "sha256": "74063165319fe121dd34c2409025dbdc9169e6f2d70e91a25b653dd1c325e3e6"
+    },
+    "results/mlx32b_v4_timing.log": {
+      "bytes": 623,
+      "sha256": "4c92cf51f7060b811e53f9876729213bd7457b3d2065db499659896bf5fc5eaf"
+    }
+  },
+  "decision_rule": "Timing only (advisor 15:40): s/prompt on real v4 prompts (2 groups = item 1 buggy 326 + correct 248 prompts), peak RAM, swap must not grow. Scores are not read; the full run rescores them.",
+  "job_metrics": {
+    "model": "/Users/soumilbhandari/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639",
+    "src": "prompts_offers4_s1.jsonl",
+    "n_prompts": 574,
+    "n_groups": 2,
+    "seconds": 345.7,
+    "prompts_per_s": 1.66,
+    "tokens_per_s": 132.9,
+    "peak_memory_gb": 18.78,
+    "mlx": "0.33.0",
+    "answer_ids": [
+      2537,
+      787
+    ],
+    "commit": "0243c63c843ec85456398ef52182f0359424b8df",
+    "job_id": "mlx32b_v4_timing"
+  }
+}

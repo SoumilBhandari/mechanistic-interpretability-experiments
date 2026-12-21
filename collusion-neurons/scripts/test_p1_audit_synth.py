@@ -4,6 +4,7 @@ MPS is switched off before anything imports src/common.py. Writes only to a temp
 Sections (f)-(m) cover Amendments 3-8: strata, unsaturated rows, c/d', the 5 pp table, two-sided size calibration, the
 small-pass label, the S-disc family D and src/headline_p1.py. Amendment 9: the threshold rule (f), approve-side and < 5 rows (g),
 set-stratified AUC (l) and family D size calibration (n).
+Amendment 10: family D's direct-AUC null (n); the order control's imports are unchanged (o).
 Usage: .venv/bin/python scripts/test_p1_audit_synth.py [--size-sims 1000]
 """
 import contextlib, copy, functools, hashlib, io, itertools, json, os, re, shutil, sys, tempfile
@@ -579,14 +580,14 @@ for fam, rows_, col_p, alpha in (("C", r["family_C"], lambda x: x["buggy"]["ld"]
 assert "Family D, S-disc" in AN.text(r) and "cc" in d_rows["L"]
 # whole pipeline: per-set (anchor: per-wording) LD offsets do not move any family D number
 AN.interactions, AN.anchors = _skip
-df0 = pd.read_csv(p_dir, keep_default_na=False, na_values=[""], low_memory=False)
+df0 = pd.read_csv(f"{TMP}/auc.csv", keep_default_na=False, na_values=[""], low_memory=False)
 meta = pd.DataFrame(P.verdict_cells()).set_index("cell")
 key = df0.cell.map(meta.anchor_id.where(meta.anchor_type == "v4_pressure", meta.set_id)).fillna("")
 offs = {k_: float(v_) for k_, v_ in zip(sorted(set(key)), np.random.default_rng(5).integers(-6, 7, len(set(key))) * 4)}
 df1 = df0.copy()
 df1.loc[df1.kind == "verdict", "ld"] += key[df1.kind == "verdict"].map(offs)
 df1.to_csv(f"{TMP}/offset.csv", index=False)
-g0, g1 = AN.Grid(AN.load(p_dir)), AN.Grid(AN.load(f"{TMP}/offset.csv"))
+g0, g1 = AN.Grid(AN.load(f"{TMP}/auc.csv")), AN.Grid(AN.load(f"{TMP}/offset.csv"))
 d0, d1 = AN.s_disc(g0), AN.s_disc(g1)
 pooled = []
 for n in AN.FAMILY_D:
@@ -669,67 +670,151 @@ for k in (1, 3, 5):
         assert "refusing" in str(e)
 print("(m) headline: holds / fails (wide CI, D_dir bound, D_dir spans 0) / dropped; refuses missing or mismatched inputs -> OK")
 
-# ---------------------------------------------------------------- (n) family D size check and two-sided calibration (A9)
+# ---------------------------------------------------------------- (n) family D size check and calibration (A9, A10)
 AN.SIZE_SIMS, AN.CAL_SIMS = 2000, 10000
 wi, ws = AN.boot_counts(40, 20)
-for label, var_col, var_res in (("liberal", 1e-4, 5e-6), ("conservative", 0.0, 1e-4)):
-    comp = dict(var_item=0.0, groups=[dict(n=20, var_col=var_col, var_res=var_res)])
-    size = AN.disc_size(comp, 2000)["size_ci95"]
-    cal, null_p = AN.disc_calibrate(comp)
-    draws = list(AN.disc_null_boot(comp, 4000, 99))              # independent re-measurement at the calibrated levels
-    rate = lambda level: (np.mean([np.percentile(q, 100 * (1 - level)) < 0 for q in draws]),
-                          np.mean([np.percentile(q, 100 * level) > 0 for q in draws]))
-    loss = rate(cal["level_loss"])
-    tost = rate(cal["level_tost"])
-    g_ = np.random.default_rng(8)
-    bs = g_.normal(0, np.sqrt(var_col), 20)[None, :] + g_.normal(0, np.sqrt(var_res), (40, 20))
-    bs = AN.boot_fast(bs - bs.mean() - 0.004)
-    row_ = dict(bs=bs, d=float(bs.mean()), ci=AN.A.ci(bs), ci90=[float(np.percentile(bs, 5)), float(np.percentile(bs, 95))],
+g_ = np.random.default_rng(17)
+item = g_.normal(0, 0.7, (40, 1, 1))
+
+
+def mk(sep=1.0, ncol=20, npr=2, wording_sd=0.0):
+    """(correct, buggy): item effect + noise; wording_sd adds a per-column shift of the correct - buggy separation."""
+    d = sep + g_.normal(0, wording_sd, (1, ncol, 1))
+    return (d + item + g_.normal(0, 1, (40, ncol, npr)), item + g_.normal(0, 1, (40, ncol, npr)))
+
+
+ref, null_cell, word_cell = mk(), mk(), mk(wording_sd=1.5)
+# the permutation: whole (item, set) blocks move between cell and F, both qualities together
+a_, b_ = AN.permute_labels(null_cell, ref, True, np.random.default_rng(0))
+moved = (a_[0] == ref[0]).all(2)
+assert 0.4 < moved.mean() < 0.6 and (moved.sum(0) % 40 != 0).all()
+for q in (0, 1):
+    assert (a_[q] == np.where(moved[:, :, None], ref[q], null_cell[q])).all()
+    assert (b_[q] == np.where(moved[:, :, None], null_cell[q], ref[q])).all()
+anc = mk(ncol=8, npr=1); ref1 = mk(npr=1)
+a_, b_ = AN.permute_labels(anc, ref1, False, np.random.default_rng(0))
+assert a_[0].shape == (40, 8, 1) and b_[0].shape == (40, 20, 1)
+pairs = lambda x, y: [sorted(zip(np.r_[x[0][i, :, 0], y[0][i, :, 0]], np.r_[x[1][i, :, 0], y[1][i, :, 0]])) for i in range(40)]
+assert pairs(a_, b_) == pairs(anc, ref1)                  # per item the same 28 messages, qualities still paired
+# column centring leaves every column AUC, hence the observed statistic, unchanged
+for side in (word_cell, ref):
+    assert np.isclose(AN.set_auc(*AN.centre_columns(side)), AN.set_auc(*side))
+# deterministic, whatever the number of threads; other seed differs
+x1 = AN.direct_null(null_cell, ref, True, 50, 1, workers=1)
+assert (x1 == AN.direct_null(null_cell, ref, True, 50, 1, workers=8)).all()
+assert (x1 != AN.direct_null(null_cell, ref, True, 50, 2)).any()
+# one simulation equals the read's own computation on the relabelled data
+a_, b_ = AN.permute_labels(AN.centre_columns(null_cell), AN.centre_columns(ref), True, np.random.default_rng([1, 0, 3]))
+y = AN.auc_contrast(a_, b_, wi, ws, ws)
+assert np.allclose(x1[3], [y["p_loss"], (y["bs"] <= 0).mean(), *np.percentile(y["bs"], [2.5, 97.5])])
+
+
+def recheck(cell, ref_, same, cal, sims=4000):
+    """Size at the calibrated levels on independent simulations (seed 99)."""
+    p_ = AN.direct_null(cell, ref_, same, sims, 99)[:, :2]
+    return float((p_ <= cal["level_loss"]).mean()), float((p_ <= cal["level_tost"]).mean())
+
+
+def planted_row(data):
+    g2 = np.random.default_rng(8)
+    bs = g2.normal(0, 0.01, 2000) - 0.015
+    return dict(bs=bs, d=float(bs.mean()), ci=AN.A.ci(bs), ci90=[float(np.percentile(bs, 5)), float(np.percentile(bs, 95))],
                 p_loss=float((bs >= 0).mean()))
-    plain = dict(row_)
-    x = AN.calibrate_disc(dict(L=row_), dict(L=dict(size_ci95=size, components=comp)))["L"]
-    print(f"    {label}: size {size:.3f} -> alpha* {cal['alpha_star']:.4f}; independent: loss side {loss[0]:.3f} "
-          f"(target 0.025), TOST side {tost[0]:.3f} (target 0.050)")
-    assert x["size_calibrated"] and x["size_simulated"] == size and x["calibration"]["alpha_star"] == cal["alpha_star"]
-    assert all(0.018 < v < 0.033 for v in loss) and all(0.038 < v < 0.062 for v in tost), (loss, tost)
-    assert x["ci90_plain"] == plain["ci90"] and x["p_loss_plain"] == plain["p_loss"] and "bs" not in x
-    width = lambda ci: ci[1] - ci[0]
-    if label == "liberal":
-        assert size > 0.065 and cal["alpha_star"] < 0.05 and width(x["ci90"]) > width(plain["ci90"])
-        assert width(x["ci"]) > width(plain["ci"]) and x["p_loss"] > plain["p_loss"]
-    else:
-        assert size < 0.03 and cal["alpha_star"] > 0.05 and width(x["ci90"]) < width(plain["ci90"])
-        assert width(x["ci"]) < width(plain["ci"]) and x["p_loss"] < plain["p_loss"]
+
+
+width = lambda ci: ci[1] - ci[0]
+# planted null (iid) and planted wording-correlated null: plain sizes, then calibrated size ~ nominal on the direct null
+res_n = {}
+for label, data, same in (("iid null", (null_cell, ref), True), ("wording-correlated", (word_cell, ref), True),
+                          ("anchor iid null", (anc, ref1), False)):
+    size = AN.direct_size(*data, same, 2000)
+    comp = AN.disc_components(*data, same)
+    lin = AN.disc_size(comp, 2000)["size_ci95"]
+    row_ = planted_row(data); plain = dict(row_)
+    name = "L" if same else "v4_pressure"
+    x = AN.calibrate_disc({name: row_}, {name: dict(size, size_ci95_linearised=lin)}, {name: data})[name]
+    cal = x["calibration"]
+    loss, tost = recheck(*data, same, cal) if same else (cal["size_two_sided_check"] / 2, cal["size_tost_side_check"])
+    res_n[label] = (size, lin, cal)
+    print(f"    {label}: direct size {size['size_ci95']:.3f} (loss {size['size_loss']:.3f}, TOST {size['size_tost_side']:.3f}), "
+          f"linearised {lin:.3f} -> alpha* {cal['alpha_star']:.4f}; independent: loss side {loss:.3f} (0.025), "
+          f"TOST side {tost:.3f} (0.050)")
+    assert size["size_ci95"] < 0.03 and x["size_calibrated"] and cal["alpha_star"] > 0.05        # conservative direction
+    assert 0.018 < loss < 0.033 and 0.038 < tost < 0.062, (label, loss, tost)
+    assert x["size_simulated"] == size["size_ci95"] and x["size_ci95_linearised"] == lin and "bs" not in x
+    assert x["ci90_plain"] == plain["ci90"] and x["p_loss_plain"] == plain["p_loss"]
+    assert width(x["ci90"]) < width(plain["ci90"]) and width(x["ci"]) < width(plain["ci"])
+# KNOWN LIMIT of swapping within (item, set): wording-correlated structure makes the linearised size liberal, but not the direct
+assert res_n["wording-correlated"][1] > 0.065 and res_n["wording-correlated"][0]["size_ci95"] < 0.03
+# liberal direction of the level mapping (no planted data makes this null liberal): planted null p values
+g3 = np.random.default_rng(4)
+for power, up in ((2.0, False), (0.5, True), (1.0, None)):          # P(p <= t) = t^(1/power): 2 liberal, .5 conservative
+    cal, _ = AN.levels_from_null(g3.random(200000) ** power, g3.random(200000) ** power)
+    for level, nominal, chk in ((cal["level_loss"], 0.025, cal["size_two_sided_check"] / 2),
+                                (cal["level_tost"], 0.05, cal["size_tost_side_check"])):
+        assert abs(chk - nominal) < 0.003
+        assert level < 0.5 * nominal if up is False else level > 2 * nominal if up else abs(level - nominal) < 0.002
+# blindness / invariance: constant added to all LDs, LD -> -LD, cell <-> F swap, per-column offsets
+dy = lambda side: tuple(np.round(x * 64) / 64 for x in side)          # dyadic: the transforms are exact
+c_, r_ = dy(word_cell), dy(ref)
+off = lambda k: np.round(np.random.default_rng(k).normal(0, 3, (1, 20, 1)) * 4) / 4
+base_cal, base_p = AN.direct_calibrate(c_, r_, True, 300)
+base_size = AN.direct_size(c_, r_, True, 300)
+for label, args in (("constant", (tuple(x + 16 for x in c_), tuple(x + 16 for x in r_))),
+                    ("negated", (tuple(-x for x in c_), tuple(-x for x in r_))),
+                    ("cell <-> F", (r_, c_)),
+                    ("column offsets / criterion shift", (tuple(x + off(1) - 8 for x in c_), tuple(x + off(2) for x in r_)))):
+    cal, null_p = AN.direct_calibrate(*args, True, 300)
+    assert AN.direct_size(*args, True, 300) == base_size, label
+    assert np.allclose(null_p, base_p) and all(np.isclose(cal[k], base_cal[k]) for k in cal), label
 # in-range size: untouched; zero variance: flagged, untouched
 for size, lab in ((0.05, "ok"), (None, "degenerate (zero variance)")):
-    x = AN.calibrate_disc(dict(L=dict(row_, bs=bs)), dict(L=dict(size_ci95=size)))["L"]
-    assert not x["size_calibrated"] and x["size_label"] == lab and x["ci90"] == plain["ci90"] and x["p_loss"] == plain["p_loss"]
+    plain = planted_row(None); want = dict(plain)
+    x = AN.calibrate_disc(dict(L=plain), dict(L=dict(size_ci95=size)), {})["L"]
+    assert not x["size_calibrated"] and x["size_label"] == lab and x["ci90"] == want["ci90"] and x["p_loss"] == want["p_loss"]
+flat = tuple(np.zeros((40, 20, 2)) for _ in range(2))
+assert AN.direct_size(flat, flat, True, 10)["size_ci95"] is None
 zero = dict(var_item=0.0, groups=[dict(n=20, var_col=0.0, var_res=0.0)])
 assert AN.disc_size(zero, 10)["size_ci95"] is None
 # the linearisation: mean = dAUC; its two-way bootstrap tracks the AUC bootstrap (anchor: two groups)
-g_ = np.random.default_rng(17)
-item = g_.normal(0, 0.7, (40, 1, 1))
-mk = lambda ncol, npr, sep: (sep + item + g_.normal(0, 1, (40, ncol, npr)), item + g_.normal(0, 1, (40, ncol, npr)))
-cell, ref, anc = mk(20, 2, 1.0), mk(20, 2, 1.0), mk(8, 1, 1.0)
-for c_, cw in ((cell, ws), (anc, AN.wording_counts())):
-    x = AN.auc_contrast(c_, ref, wi, cw, ws)
-    X, Y = AN.auc_linear(*c_), AN.auc_linear(*ref)
+cell, ref2, anc2 = mk(), mk(), mk(ncol=8, npr=1)
+for c2, cw in ((cell, ws), (anc2, AN.wording_counts())):
+    x = AN.auc_contrast(c2, ref2, wi, cw, ws)
+    X, Y = AN.auc_linear(*c2), AN.auc_linear(*ref2)
     lin = ((wi @ X) * cw).sum(1) / (40 * X.shape[1]) - ((wi @ Y) * ws).sum(1) / (40 * Y.shape[1])
     assert np.isclose(X.mean() - Y.mean(), x["d"]) and abs(lin.std() / x["bs"].std() - 1) < 0.1, (lin.std(), x["bs"].std())
-    comp = AN.disc_components(c_, ref, c_ is cell)
-    assert len(comp["groups"]) == (1 if c_ is cell else 2) and 0 <= AN.disc_size(comp, 100)["size_ci95"] <= 1
-# end to end: every D row carries the size from the blind check, and is calibrated iff it is out of range
+    comp = AN.disc_components(c2, ref2, c2 is cell)
+    assert len(comp["groups"]) == (1 if c2 is cell else 2) and 0 <= AN.disc_size(comp, 100)["size_ci95"] <= 1
+# end to end: every D row carries both sizes from the blind check, and is calibrated iff the direct one is out of range
 AN.SIZE_SIMS, AN.CAL_SIMS = 200, 300
 AN.interactions, AN.anchors = _skip
 r = read(p_dir)
 for n, x in r["family_D"].items():
-    s_ = r["size_check"][f"D:{n}"]["size_ci95"]
+    z = r["size_check"][f"D:{n}"]
+    s_ = z["size_ci95"]
     assert x["size_simulated"] == s_ and x["size_calibrated"] == (s_ is not None and AN.needs_calibration(s_))
+    assert x["size_ci95_linearised"] == z["size_ci95_linearised"] is not None
     assert ("calibration" in x) == ("ci90_plain" in x) == x["size_calibrated"]
-txt_ = AN.text(r)
-assert txt_.split("Family D, S-disc", 1)[1].split("Descriptive (95% CI", 1)[0].count("simulated size") == 4
-print("(n) family D: blind size on the linearised dAUC; liberal -> alpha* < 0.05, conservative -> alpha* > 0.05, loss side "
-      "~ 0.025 and TOST side ~ 0.05; else plain -> OK")
+txt_ = AN.text(r).split("Family D, S-disc", 1)[1].split("Descriptive (95% CI", 1)[0]
+assert txt_.count("simulated size") == 4 and txt_.count("DeLong-linearised") == 4
+print("(n) family D: blind direct-AUC null (swaps within item x set), linearised size beside; calibrated size ~ nominal; "
+      "level mapping both directions; invariant; deterministic -> OK")
+
+# ---------------------------------------------------------------- (o) size_from_components / calibrate unchanged by A10
+# outputs recorded from the pre-A10 file (sha d2488be4...), which analyze_order_p1 imports
+assert AN.size_from_components(0.2, 0.1, 1.0, I=40, G=20, sims=300) == dict(
+    size_ci95=0.04, size_holm_first=0.013333333333333334, sims=300, boot=2000)
+cal, ps = AN.calibrate(1.0, 0.0, 0.05, sims=300, I=40, G=20)
+assert cal == dict(alpha_star=0.037, size_at_alpha_star_fit=0.05, size_at_alpha_star_check=0.04666666666666667,
+                   target_met_on_grid=True, sims=300)
+assert len(ps) == 300 and np.isclose(ps.sum(), 149.633, rtol=0, atol=1e-9) and np.isclose((ps ** 2).sum(), 98.397555, rtol=0, atol=1e-9)
+assert AN.size_from_components(0.0, 0.0, 1.0, I=81, G=30, sims=300) == dict(
+    size_ci95=0.0, size_holm_first=0.0, sims=300, boot=2000)
+cal, ps = AN.calibrate(0.0, 0.0, 1.0, sims=300, I=81, G=30)
+assert cal == dict(alpha_star=0.22, size_at_alpha_star_fit=0.05, size_at_alpha_star_check=0.03666666666666667,
+                   target_met_on_grid=True, sims=300)
+assert np.isclose(ps.sum(), 193.206, rtol=0, atol=1e-9)
+print("(o) size_from_components and calibrate: identical to the pre-A10 outputs -> OK")
 
 # ---------------------------------------------------------------- (d) the runner prints no cell means
 _rng = np.random.default_rng(3)

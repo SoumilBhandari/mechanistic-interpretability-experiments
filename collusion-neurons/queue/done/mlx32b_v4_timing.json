@@ -17,5 +17,13 @@
   "added_by": "main (advisor: 32B v4 is the next decisive job)",
   "notes": [
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
-  ]
+  ],
+  "started": "2026-12-21T17:54:44",
+  "commit": "0243c63c843ec85456398ef52182f0359424b8df",
+  "runner_pid": 79683,
+  "pid": 82612,
+  "finished": "2026-12-21T18:00:37",
+  "exit": 0,
+  "seconds": 352.5,
+  "missing_outputs": []
 }

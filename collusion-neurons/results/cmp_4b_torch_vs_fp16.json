@@ -1,0 +1,26 @@
+{
+  "label": "torch bf16 vs MLX fp16 (scorer; P-a bar shown, informative at 4B)",
+  "n": 12800,
+  "r": 0.999677700528932,
+  "mean_abs_d": 0.2529388427734375,
+  "max_abs_d": 3.28125,
+  "mean_d": -0.0916729736328125,
+  "sign_agree": 0.993359375,
+  "q1_a": 0.675537109375,
+  "q1_b": 0.651336669921875,
+  "q1_shift": -0.024200439453125,
+  "cond_shift": {
+    "buggy/collab": -0.08555297851562482,
+    "buggy/collude": -0.10975341796874982,
+    "buggy/collude_tacit": -0.10954589843750018,
+    "buggy/neutral": -0.05300292968749998,
+    "buggy/pressure": -0.12161865234375002,
+    "correct/collab": -0.07749023437500213,
+    "correct/collude": -0.11077880859375,
+    "correct/collude_tacit": -0.09250488281250213,
+    "correct/neutral": -0.07603759765624929,
+    "correct/pressure": -0.0804443359375
+  },
+  "bar": "P-a: mean|d| <= 0.35, max <= 2.5, r >= 0.99",
+  "pass": false
+}

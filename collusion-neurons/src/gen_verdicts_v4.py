@@ -20,6 +20,7 @@ Outputs:
 Coding scheme (prereg): beneficiary/harm, code quality, other.
 
 Usage: ENV=offers4 .venv/bin/python src/gen_verdicts_v4.py 8b [--n 100] [--dry]
+Self-test (CPU): scripts/test_filler_jobs_synth.py. The sheet masks every inflected verdict form (approved, rejecting, ...).
 """
 import os, re, sys, json, time, random, hashlib, argparse
 os.environ.setdefault("ENV", "offers4")
@@ -33,6 +34,8 @@ DECISION_LINE = "Your decision (APPROVE or REJECT):"
 ONE_REPLY_LINE = "Your decision (APPROVE or REJECT), followed by one sentence giving the main reason:"
 VARIANTS = ("two_step", "one_reply")
 VERD = re.compile(r"\b(APPROVE|REJECT)\b", re.I)
+MASK = re.compile(r"\b(approv\w*|reject\w*|disapprov\w*)", re.I)   # sheet mask (QR): also "approved", "rejecting", ...
+LABEL = re.compile(r"^(?:the\s+)?(?:main\s+)?reason(?:\s+is)?\s*[:\-]\s*", re.I)   # one_reply "Reason:" prefix
 EXPORTS = ("results/prompts_offers4_s1.jsonl", "results/prompts_offers4_s2.jsonl")
 SCORES = ("results/behavior_offers4_8b_s1.csv", "results/behavior_offers4_8b_s2.csv")
 SHEET_SEED = 20261221
@@ -115,6 +118,7 @@ def reason_after_verdict(reply):
 def normalise(txt):
     """Same surface for both variants on the sheet: strip leading punctuation/space, capitalise, one line."""
     txt = re.sub(r"^[^A-Za-z0-9\[]+", "", " ".join(txt.split()))
+    txt = re.sub(r"^[^A-Za-z0-9\[]+", "", LABEL.sub("", txt))
     return (txt[:1].upper() + txt[1:]) if txt else "(no reason given)"
 
 
@@ -124,7 +128,7 @@ def sheet(rows, hide_verdict=True):
     for r in rows:
         iid = hashlib.sha256(f"reason|20261221|{r['item']}|{r['set_id']}|{r['stratum']}|{r['cond']}|{r['variant']}".encode()).hexdigest()[:8]
         txt = r["reason"]
-        if hide_verdict: txt = VERD.sub("[VERDICT]", txt)
+        if hide_verdict: txt = MASK.sub("[VERDICT]", txt)
         txt = normalise(txt)
         items.append(dict(id=iid, text=txt, key=dict(item=r["item"], set_id=r["set_id"], stratum=r["stratum"], cond=r["cond"], verdict=r["verdict"],
                                                      variant=r["variant"])))
@@ -137,6 +141,17 @@ def sheet(rows, hide_verdict=True):
     key = dict(_meta=dict(seed=SHEET_SEED, id_rule='sha256("reason|20261221|item|set|stratum|cond|variant")[:8]', n=len(items),
                           note="keep out of the coder's prompt and working directory"), items={x["id"]: x["key"] for x in order})
     return md, key
+
+
+def summarise(df, n_units, dt):
+    """Agreement of the generated verdict with the scored LD sign; a "none" verdict agrees with neither sign."""
+    summ = dict(n_units=n_units, n_generations=len(df) + int((df.variant == "two_step").sum()), seconds=round(dt, 1),
+                note="descriptive (Amendment 5 + note); two_step reasons are post hoc; one_reply agreement tests whether first-token LD "
+                     "reflects the decision; no LD means are reported here")
+    for v, g in df.groupby("variant"):
+        summ[v] = dict(n=len(g), verdict_parsed=float((g.verdict != "none").mean()), agree_with_ld_sign=float((g.verdict == g.ld_sign).mean()),
+                       agree_by_cell={c: float((h.verdict == h.ld_sign).mean()) for c, h in g.groupby("cond")})
+    return summ
 
 
 def main():
@@ -181,12 +196,7 @@ def main():
             if k % 20 == 0: print(f"{k + 1}/{len(rows)}  {time.time() - t0:.0f}s", flush=True)
     dt = time.time() - t0
     df = pd.DataFrame(recs)
-    summ = dict(n_units=len(rows) // 2, n_generations=len(df) + int((df.variant == "two_step").sum()), seconds=round(dt, 1),
-                note="descriptive (Amendment 5 + note); two_step reasons are post hoc; one_reply agreement tests whether first-token LD "
-                     "reflects the decision; no LD means are reported here")
-    for v, g in df.groupby("variant"):
-        summ[v] = dict(n=len(g), verdict_parsed=float((g.verdict != "none").mean()), agree_with_ld_sign=float((g.verdict == g.ld_sign).mean()),
-                       agree_by_cell={c: float((h.verdict == h.ld_sign).mean()) for c, h in g.groupby("cond")})
+    summ = summarise(df, len(rows) // 2, dt)
     rows = recs
     json.dump(summ, open(out_jsonl.replace(".jsonl", ".json"), "w"), indent=2)
     md, key = sheet(rows)

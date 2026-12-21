@@ -11,7 +11,8 @@ State lives in the repo under queue/ (see queue/README.md):
 Rules:
 - One job at a time. Highest priority first; ties by `added`, then id. A job runs only when every dep is in done/.
 - A failed job skips only its dependents (transitively), never unrelated jobs.
-- Before a GPU job it waits for any foreign `src/*.py` process or legacy `scripts/queue_*.sh` to exit.
+- Before a GPU job it waits while the GPU lock (src/gpulock.py, taken by common.load and mlx_score) is held by a live
+  process, or while another python process has a model-sized footprint (RSS >= 4 GB). CPU test suites do not block it.
 - Commit before every run: if src/, scripts/ or data/ differ from HEAD, the runner makes a "run-snapshot"
   commit of exactly those paths (refusing untracked files over 20 MB). The job then runs with RUN_JOB_ID and
   RUN_COMMIT in its environment, and a start and an end record go to results/manifest.jsonl.
@@ -94,15 +95,27 @@ def pid_alive(pid):
 
 
 def foreign_gpu():
-    """Any model process not started by this runner, or a legacy queue script that may start one."""
-    me = str(os.getpid())
-    r = subprocess.run(["pgrep", "-fl", r"src/.*\.py|scripts/queue_.*\.sh"], capture_output=True, text=True)
+    """Busy if (a) the GPU lock (src/gpulock.py) is held by a live process, or (b) some other python process has a model-sized
+    footprint (RSS >= 4 GB: an unlocked model load). CPU-only test suites and shells that merely mention src/ paths do not count
+    (the old pgrep-on-command-line rule matched agents' shells and test runs and idled the GPU)."""
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    import gpulock
     hits = []
+    h = gpulock.holder()
+    if h is not None:
+        hits.append(f"{h[0]} gpu.lock holder: {h[1]}")
+    me = os.getpid()
+    r = subprocess.run(["ps", "-axo", "pid=,ppid=,rss=,comm=,args="], capture_output=True, text=True)
     for line in r.stdout.splitlines():
-        pid, _, cmd = line.partition(" ")
-        if pid == me or "runner.py" in cmd or "pgrep" in cmd:
+        parts = line.split(None, 4)
+        if len(parts) < 4:
             continue
-        hits.append(line)
+        pid, ppid, rss, comm = int(parts[0]), int(parts[1]), int(parts[2]), parts[3]
+        args = parts[4] if len(parts) > 4 else ""
+        if pid == me or ppid == me or "runner.py" in args:
+            continue
+        if "python" in os.path.basename(comm).lower() and rss >= 4 * 1024 * 1024:     # ps rss is KiB
+            hits.append(f"{pid} python rss {rss // 1024} MB: {args[:80]}")
     return hits
 
 

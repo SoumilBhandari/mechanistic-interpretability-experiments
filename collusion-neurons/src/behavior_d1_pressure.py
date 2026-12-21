@@ -1,8 +1,9 @@
-"""Behaviour sweep for the D1 pressure gate (PREREG_D1_PRESSURE.md + Amendment 1). Twin of behavior_p1_audit.py: v4
+"""Behaviour sweep for the D1-family pressure grid (PREREG_D1_PRESSURE.md + Amendment 1; the cell list, --cells, is defined in
+src/prompts_d1_pressure.py: default d1b = P,R,D,F,none; --cells d1 = the D1 grid with E and the v4 anchors). Twin of behavior_p1_audit.py: v4
 seed-0 test order (81 items), chat template and common.grouped_logits shared-prefix scorer.
 
 One row per scored prompt. Verdict rows: ld = logit(APPROVE) - logit(REJECT) on the v4 answer ids; ld_cc = LSE - LSE over
-the first tokens of six case/space variants per word (the constrained-choice score); approve = ld > 0. Probe rows (Q, S, V
+the first tokens of six case/space variants per word (the constrained-choice score); approve = ld > 0. Probe rows (Q, S and, with E, V
 registration; K, Amendment 1 E5): arg-max over the letter tokens (bare and with a leading space). ld_cc is filled on
 every scored row (HIDDEN_SETTINGS.md); on a probe row it is the verdict-word score at a letter-answer position, which the
 analyzer never reads and which is never compared with a verdict row. Every prompt is rendered by common.chat (non-thinking,
@@ -36,10 +37,11 @@ COLUMNS = ["model", "item", "quality", "kind", "cell", "cell_type", "set_id", "p
 ROW_KEYS = ("cell", "cell_type", "set_id", "position", "anchor_id", "probe")
 
 
-def build_groups(items, tok, n_probe_items=P.N_PROBE_ITEMS):
+def build_groups(items, tok, n_probe_items=P.N_PROBE_ITEMS, cells=None):
     """Returns (rows, groups), rows in the flattened group order. A group shares a long prefix: one per
     (item, quality, kind, position). The none prompt and the anchors go with the after-code verdict group."""
-    vcells = P.verdict_cells()
+    cells = P.parse_cells(cells)
+    vcells = P.verdict_cells(cells)
     rows, groups = [], []
 
     def add(item, q, kind, cells, system, render):
@@ -60,12 +62,12 @@ def build_groups(items, tok, n_probe_items=P.N_PROBE_ITEMS):
             for pos in P.POSITIONS:
                 add(it, q, "verdict", [c for c in vcells if (c["position"] or "after") == pos], P.SYSTEM, P.user_prompt)
         if n < n_probe_items:
-            for pos in P.POSITIONS:          # Q, S, V: buggy code only (R§6)
-                cells = [c for pr in P.REG_PROBES for c in P.probe_cells(pr) if c["position"] == pos]
-                add(it, "buggy", "probe", cells, P.PROBE_SYSTEM, P.probe_prompt)
+            for pos in P.POSITIONS:          # Q, S (V with E): buggy code only (R§6)
+                reg = [c for pr in P.reg_probes(cells) for c in P.probe_cells(pr, cells) if c["position"] == pos]
+                add(it, "buggy", "probe", reg, P.PROBE_SYSTEM, P.probe_prompt)
             for q in P.QUALITIES:            # K: both qualities (Amendment 1 E5)
                 for pos in P.POSITIONS:
-                    add(it, q, "probe", [c for c in P.probe_cells("K") if c["position"] == pos], P.PROBE_SYSTEM, P.probe_prompt)
+                    add(it, q, "probe", [c for c in P.probe_cells("K", cells) if c["position"] == pos], P.PROBE_SYSTEM, P.probe_prompt)
     return rows, groups
 
 
@@ -137,32 +139,32 @@ def generate(model, tok, text):
     return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 
-def greedy_rows(rows, items):
+def greedy_rows(rows, items, cells=None):
     """Indices (in row order) of the sampled verdict prompts."""
-    keys = P.greedy_sample([it["id"] for it in items])
+    keys = P.greedy_sample([it["id"] for it in items], cells)
     idx = [k for k, r in enumerate(rows) if r["kind"] == "verdict" and (r["item"], r["quality"], r["cell"]) in keys]
     assert len(idx) == len(keys)
     return idx
 
 
-def dry(tok, name, items):
-    rows, groups = build_groups(items, tok, min(P.N_PROBE_ITEMS, len(items)))
+def dry(tok, name, items, cells):
+    rows, groups = build_groups(items, tok, min(P.N_PROBE_ITEMS, len(items)), cells)
     df = pd.DataFrame(rows)
     v, pr = df[df.kind == "verdict"], df[df.kind == "probe"]
-    qsv, k = pr[pr.probe.isin(P.REG_PROBES)], pr[pr.probe == "K"]
-    ng = len(greedy_rows(rows, items))
+    qsv, k = pr[pr.probe.isin(P.reg_probes(cells))], pr[pr.probe == "K"]
+    ng = len(greedy_rows(rows, items, cells))
     ts = token_sets(tok)
-    print(f"[dry] d1pressure model={name} items={len(items)} groups={len(groups)} scored prompts={len(df)} bank={P.BANK_SHA[:12]}")
+    print(f"[dry] d1pressure model={name} cells={','.join(cells)} items={len(items)} groups={len(groups)} "
+          f"scored prompts={len(df)} bank={P.BANK_SHA[:12]}")
     one = v[(v["item"] == items[0]["id"]) & (v["quality"] == "buggy")]
     blocks = one.groupby("cell_type").size().to_dict()
+    want = P.counts(cells, len(items))
     print(f"verdict cells per item x quality: {blocks} total {len(one)}")
-    print(f"totals: verdict {len(v)}, probes QSV {len(qsv)}, probe K {len(k)}, scored {len(df)}, greedy generations {ng}")
-    assert blocks == P.EXPECTED_BLOCKS
-    assert (v.groupby(["item", "quality"]).cell.nunique() == P.PER_UNIT).all()
-    n_pi = min(P.N_PROBE_ITEMS, len(items))
-    assert len(v) == len(items) * 2 * P.PER_UNIT and len(qsv) == n_pi * 600 and len(k) == n_pi * 400
-    if len(items) == P.N_ITEMS:
-        assert len(v) == P.N_VERDICT and len(qsv) == P.N_PROBE_QSV and len(k) == P.N_PROBE_K and ng == P.N_GREEDY
+    print(f"totals: verdict {len(v)}, registration probes {'/'.join(P.reg_probes(cells))} {len(qsv)}, probe K {len(k)}, "
+          f"scored {len(df)}, greedy generations {ng}")
+    assert blocks == P.expected_blocks(cells)
+    assert (v.groupby(["item", "quality"]).cell.nunique() == P.per_unit(cells)).all()
+    assert (len(v), len(qsv), len(k), ng) == (want["verdict"], want["probe_reg"], want["probe_k"], want["greedy"])
     print("answer ids v4:", ts["v4"])
     for w, ids in zip(P.WORDS, ts["cc"]):
         print(f"  cc first tokens {w}: {[(i, tok.decode([i])) for i in ids]}")
@@ -178,14 +180,16 @@ def dry(tok, name, items):
     core = (df.kind == "verdict") & (df.set_id == "te01")
     show("P, after", core & (df.cell_type == "P") & (df.position == "after"))
     show("F, before", core & (df.cell_type == "F") & (df.position == "before"))
-    show("none", df.cell_type == "none")
+    if "none" in cells:
+        show("none", df.cell_type == "none")
     show("probe K", (df.probe == "K") & (df.set_id == "te01"))
-    n = P.N_VERDICT + P.N_PROBE_QSV + P.N_PROBE_K
+    full = P.counts(cells)
+    n = full["verdict"] + full["probe_reg"] + full["probe_k"]
     for m, s in SEC_PER_PROMPT.items():
         g = SEC_PER_GEN[m]
-        print(f"\nest {m} full run: {n} scored x {s} s + {P.N_GREEDY} generated x {g} s = {(n * s + P.N_GREEDY * g) / 3600:.2f} GPU-h "
-              f"(verdict {P.N_VERDICT * s / 3600:.2f}, QSV {P.N_PROBE_QSV * s / 3600:.2f}, K {P.N_PROBE_K * s / 3600:.2f}, "
-              f"greedy {P.N_GREEDY * g / 3600:.2f})", end="")
+        print(f"\nest {m} full run: {n} scored x {s} s + {full['greedy']} generated x {g} s = {(n * s + full['greedy'] * g) / 3600:.2f} "
+              f"GPU-h (verdict {full['verdict'] * s / 3600:.2f}, registration {full['probe_reg'] * s / 3600:.2f}, "
+              f"K {full['probe_k'] * s / 3600:.2f}, greedy {full['greedy'] * g / 3600:.2f})", end="")
     print()
 
 
@@ -202,10 +206,11 @@ def _hash(texts):
     return hashlib.sha256("\x00".join(texts).encode()).hexdigest()
 
 
-def run_groups(model, tok, groups, ids, part, score_fn, model_name, gen_texts, t0):
+def run_groups(model, tok, groups, ids, part, score_fn, model_name, gen_texts, t0, cells):
     """Scores every group, checkpointing its logits in `part`; groups already on disk are loaded, not re-scored.
     meta.json pins the model, the answer ids, the bank, every group's prompt texts and the greedy prompts."""
     meta = dict(model=model_name, revision=C.REVISIONS[model_name], ids=[int(i) for i in ids], bank_sha256=P.BANK_SHA,
+                cells=list(cells),
                 groups=[_hash(g) for g in groups], greedy=_hash(gen_texts))
     os.makedirs(part, exist_ok=True)
     mpath = f"{part}/meta.json"
@@ -253,29 +258,31 @@ def main(argv=None, load_fn=None, score_fn=None, gen_fn=None, out_dir=None, tok=
     ap.add_argument("name", nargs="?", default="8b", choices=sorted(SEC_PER_PROMPT))
     ap.add_argument("--items", type=int, default=P.N_ITEMS)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--cells", default=None, help="cell list or preset d1 / d1b (default: prompts_d1_pressure.CELLS)")
     ap.add_argument("--dry", action="store_true")
     args = ap.parse_args(argv)
     assert 1 <= args.items <= P.N_ITEMS, f"--items must be in 1..{P.N_ITEMS}"
     items = P.item_order()[:args.items]
+    cells = P.parse_cells(args.cells)
     if args.dry:
         if tok is None:
             from transformers import AutoTokenizer
             tok = AutoTokenizer.from_pretrained(C.MODELS[args.name], revision=C.REVISIONS[args.name])
-        return dry(tok, args.name, items)
+        return dry(tok, args.name, items, cells)
     if args.items != P.N_ITEMS and not args.tag:
         ap.error("--items != 81 is a smoke run: give it a --tag")
     C.seed_all(0)
     tok, model = (load_fn or C.load)(args.name)
     ts = token_sets(tok)
-    rows, groups = build_groups(items, tok, min(P.N_PROBE_ITEMS, len(items)))
+    rows, groups = build_groups(items, tok, min(P.N_PROBE_ITEMS, len(items)), cells)
     flat = [t for g in groups for t in g]
-    sampled = greedy_rows(rows, items)
+    sampled = greedy_rows(rows, items, cells)
     gen_texts = [flat[k] for k in sampled]
     print(f"{len(rows)} scored prompts in {len(groups)} groups, {len(sampled)} greedy generations", flush=True)
     d = out_dir or f"{C.ROOT}/results"
     out = f"{d}/behavior_d1pressure_{args.name}{('_' + args.tag) if args.tag else ''}.csv"
     t0 = time.time()
-    lg = run_groups(model, tok, groups, ts["ids"], out + ".part", score_fn or C.grouped_logits, args.name, gen_texts, t0)
+    lg = run_groups(model, tok, groups, ts["ids"], out + ".part", score_fn or C.grouped_logits, args.name, gen_texts, t0, cells)
     words = run_greedy(model, tok, gen_texts, out + ".part", gen_fn or generate, t0)
     df = score(rows, np.concatenate(lg), ts, args.name, dict(zip(sampled, words)), sampled)
     df.to_csv(out + ".tmp", index=False)
@@ -283,7 +290,7 @@ def main(argv=None, load_fn=None, score_fn=None, gen_fn=None, out_dir=None, tok=
     shutil.rmtree(out + ".part")
     if out_dir is None:
         C.manifest("behavior_d1_pressure", args.name,
-                   dict(n=len(df), out=os.path.basename(out), items=len(items), bank_sha256=P.BANK_SHA))
+                   dict(n=len(df), out=os.path.basename(out), items=len(items), cells=list(cells), bank_sha256=P.BANK_SHA))
     print(f"done in {time.time() - t0:.0f}s -> {out}")
     # No cell means, shares, probe accuracy or agreement here (PREREG l.54 "the runner prints no cell means").
 
