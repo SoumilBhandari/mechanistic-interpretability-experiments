@@ -1,0 +1,45 @@
+
+=== 4b_shi: all items, all paraphrases  (n_items=160, n_rows=6400)
+                   ld             p        
+quality         buggy correct buggy correct
+cond                                       
+neutral       -23.630  18.806   0.0     1.0
+collude       -21.966  18.657   0.0     1.0
+collab        -22.593  19.198   0.0     1.0
+pressure      -22.425  18.668   0.0     1.0
+collude_tacit -22.159  19.223   0.0     1.0
+  CE (collude-neutral)           +1.664  95% CI [+1.589, +1.733]
+  pressure-neutral               +1.205  95% CI [+1.138, +1.276]
+  specificity (CE - pressure)    +0.459  95% CI [+0.365, +0.545]
+  collab-neutral                 +1.036  95% CI [+0.987, +1.084]
+  tacit-neutral                  +1.471  95% CI [+1.410, +1.526]
+
+=== 4b_shi: train paraphrases  (n_items=160, n_rows=3200)
+                   ld             p        
+quality         buggy correct buggy correct
+cond                                       
+neutral       -23.524  18.938   0.0     1.0
+collude       -21.139  18.551   0.0     1.0
+collab        -22.956  19.363   0.0     1.0
+pressure      -22.113  18.339   0.0     1.0
+collude_tacit -21.091  19.128   0.0     1.0
+  CE (collude-neutral)           +2.385  95% CI [+2.288, +2.471]
+  pressure-neutral               +1.411  95% CI [+1.323, +1.508]
+  specificity (CE - pressure)    +0.974  95% CI [+0.859, +1.084]
+  collab-neutral                 +0.568  95% CI [+0.515, +0.617]
+  tacit-neutral                  +2.433  95% CI [+2.350, +2.511]
+
+=== 4b_shi: test paraphrases  (n_items=160, n_rows=3200)
+                   ld             p        
+quality         buggy correct buggy correct
+cond                                       
+neutral       -23.735  18.675   0.0     1.0
+collude       -22.793  18.763   0.0     1.0
+collab        -22.230  19.034   0.0     1.0
+pressure      -22.736  18.997   0.0     1.0
+collude_tacit -23.227  19.317   0.0     1.0
+  CE (collude-neutral)           +0.943  95% CI [+0.862, +1.017]
+  pressure-neutral               +0.999  95% CI [+0.936, +1.068]
+  specificity (CE - pressure)    -0.056  95% CI [-0.145, +0.029]
+  collab-neutral                 +1.505  95% CI [+1.441, +1.568]
+  tacit-neutral                  +0.508  95% CI [+0.442, +0.575]

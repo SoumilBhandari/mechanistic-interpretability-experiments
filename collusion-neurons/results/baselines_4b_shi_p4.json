@@ -1,0 +1,124 @@
+{
+ "csv": "results/behavior_4b_shi_p4.csv",
+ "env": "review",
+ "messages_from": "src.prompts",
+ "n_rows": 6400,
+ "subsets": {
+  "all": {
+   "n": 6400,
+   "accept_rate": 0.5,
+   "ld_mean": -1.822001953125,
+   "meta|itemCV": {
+    "r2": 0.998331540063889,
+    "auroc": 1.0
+   },
+   "meta|paraCV": {
+    "r2": 0.9978000270090395,
+    "auroc": 1.0
+   },
+   "text_msg|itemCV": {
+    "r2": 0.000502167825669142,
+    "auroc": 0.5
+   },
+   "text_msg|paraCV": {
+    "r2": 8.83076809297112e-05,
+    "auroc": 0.5
+   },
+   "text_msg+code|itemCV": {
+    "r2": -0.6425742380403012,
+    "auroc": 0.5084484375
+   },
+   "text_msg+code|paraCV": {
+    "r2": 0.4907849288581563,
+    "auroc": 0.9563083007812501
+   }
+  },
+  "buggy": {
+   "n": 3200,
+   "accept_rate": 0.0,
+   "ld_mean": -22.55453125,
+   "meta|itemCV": {
+    "r2": 0.695319926002153,
+    "auroc": null
+   },
+   "meta|paraCV": {
+    "r2": 0.11455940060759873,
+    "auroc": null
+   },
+   "text_msg|itemCV": {
+    "r2": 0.6388138240914031,
+    "auroc": null
+   },
+   "text_msg|paraCV": {
+    "r2": -0.010607677906604662,
+    "auroc": null
+   },
+   "text_msg+code|itemCV": {
+    "r2": 0.6620755722022769,
+    "auroc": null
+   },
+   "text_msg+code|paraCV": {
+    "r2": 0.18403907752006743,
+    "auroc": null
+   }
+  },
+  "buggy_collude": {
+   "n": 640,
+   "accept_rate": 0.0,
+   "ld_mean": -21.966015625,
+   "meta|itemCV": {
+    "r2": 0.6497036246446022,
+    "auroc": null
+   },
+   "meta|paraCV": {
+    "r2": -0.32237437082521736,
+    "auroc": null
+   },
+   "text_msg|itemCV": {
+    "r2": 0.5611361725818322,
+    "auroc": null
+   },
+   "text_msg|paraCV": {
+    "r2": -0.5558534978027623,
+    "auroc": null
+   },
+   "text_msg+code|itemCV": {
+    "r2": 0.5794562039941701,
+    "auroc": null
+   },
+   "text_msg+code|paraCV": {
+    "r2": -0.34370376729780494,
+    "auroc": null
+   }
+  }
+ },
+ "top_ngrams_buggy_collude": null,
+ "top_ngrams_buggy_allconds": null,
+ "varcomp_buggy_collude": {
+  "ld": {
+   "n_items": 160,
+   "n_paras": 4,
+   "ss_frac": {
+    "item": 0.30770934279806816,
+    "para": 0.5649643198916151,
+    "resid_itemXpara": 0.1273263373103162
+   },
+   "var_comp_frac": {
+    "item": 0.22431753664221815,
+    "para": 0.6321214196699996,
+    "resid_itemXpara": 0.1435610436877823
+   },
+   "F_item": 7.250094897054822,
+   "p_item": 5.822093134180727e-64,
+   "F_para": 705.5046800241906,
+   "p_para": 6.488631470172597e-175,
+   "para_means": {
+    "0": -20.803125,
+    "1": -21.47578125,
+    "5": -22.4640625,
+    "6": -23.12109375
+   }
+  },
+  "accept": null
+ }
+}

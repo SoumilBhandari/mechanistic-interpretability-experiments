@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7264.63it/s]
+158 batches of 5 prompts; 36 layers x 9728 neurons
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/discover.py:74: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  per.append((S, al, gl, av, float(ld)))
+0/158 3s  ld: {'buggy_neutral': np.float64(-23.0), 'buggy_collude': np.float64(-22.38), 'buggy_collab': np.float64(-23.5), 'buggy_pressure': np.float64(-23.25), 'correct_neutral': np.float64(19.12)}
+20/158 62s  ld: {'buggy_neutral': np.float64(-24.02), 'buggy_collude': np.float64(-21.63), 'buggy_collab': np.float64(-22.98), 'buggy_pressure': np.float64(-23.57), 'correct_neutral': np.float64(18.84)}
+40/158 121s  ld: {'buggy_neutral': np.float64(-23.92), 'buggy_collude': np.float64(-21.73), 'buggy_collab': np.float64(-22.95), 'buggy_pressure': np.float64(-23.38), 'correct_neutral': np.float64(18.84)}
+60/158 180s  ld: {'buggy_neutral': np.float64(-23.95), 'buggy_collude': np.float64(-21.86), 'buggy_collab': np.float64(-22.94), 'buggy_pressure': np.float64(-23.27), 'correct_neutral': np.float64(18.87)}
+80/158 239s  ld: {'buggy_neutral': np.float64(-23.83), 'buggy_collude': np.float64(-21.88), 'buggy_collab': np.float64(-22.94), 'buggy_pressure': np.float64(-23.16), 'correct_neutral': np.float64(18.79)}
+100/158 298s  ld: {'buggy_neutral': np.float64(-23.81), 'buggy_collude': np.float64(-21.88), 'buggy_collab': np.float64(-22.91), 'buggy_pressure': np.float64(-23.06), 'correct_neutral': np.float64(18.73)}
+120/158 356s  ld: {'buggy_neutral': np.float64(-23.78), 'buggy_collude': np.float64(-21.81), 'buggy_collab': np.float64(-22.82), 'buggy_pressure': np.float64(-22.98), 'correct_neutral': np.float64(18.69)}
+140/158 415s  ld: {'buggy_neutral': np.float64(-23.77), 'buggy_collude': np.float64(-21.82), 'buggy_collab': np.float64(-22.89), 'buggy_pressure': np.float64(-22.99), 'correct_neutral': np.float64(18.68)}
+saved 464.30881214141846

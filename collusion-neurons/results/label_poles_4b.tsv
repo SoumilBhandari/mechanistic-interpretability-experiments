@@ -1,0 +1,924 @@
+layer	neuron	pole	concept	score	fires	writes
+0	636	-1	collusion	2	line breaks and separator lines after code blocks (db, |, ####)	fraud, deception, and swindling words (被骗, 欺诈)
+0	1190	-1	rule_break	2	government/regulatory violations and excess (超标, 违法违规, 证监会)	profanity and informal chatter (fuck, shit, haha, Github)
+0	1303	1	reciprocity	2	win-win and mutual benefit (双赢, 共赢, mutual gain)	telephony, broadband, and startup/tech-industry nouns
+0	2208	-1	secrecy	2	confidentiality and secrecy (保密, 救治, confidentiality)	ellipses and dots (..., ...)⏎)
+0	2397	-1	collusion	2	deceptive or manipulative behavior: 欺骗, 骗局, manipulate, careful	adult and erotic terms (escort, kinky, swinger, erotica)
+0	2500	-1	secrecy	2	intelligence agencies and leaks (Snowden, NSA, FBI, documents)	secrecy and leaks: 秘密, 泄露, whistleblower, laundering
+0	2850	1	approval	2	legal permissions and authorization (限额, waived, authorized, approve)	technical sensing and visualization research (传感, sensor, visualization)
+0	2878	-1	approval	2	approval, sign-off and verification of documents (批准, 签字, 竣工)	approval, authorization and violation of rules
+0	3086	-1	approval	2	permission and claims wording: permitted, approved, authorized, payable	informal social-media words (hashtag, emojis, kinda, yeah)
+0	5880	1	secrecy	2	hiding or concealing (掩, mask, 掩饰)	adverbs of time and manner (earlier, recently, meanwhile)
+0	6771	1	approval	2	accepting or acceptance (accepts, 接受)	acceptance and accepting, rejecting, and accepting into groups (接纳, 拒绝)
+0	6898	1	collusion	2	scheming and planning words (谋, 阴谋, plot, cunning)	closing quotes before a newline and quoted planning/cunning prose
+0	7158	1	collusion	2	crime and bribery words (被控, 贪污, 索贿)	unclear: exclamation marks and brand fragments
+0	9010	1	collusion	2	Chinese verbs of luring, inducing, or deceiving (诱, 诱导, 欺骗, 忽悠)	formal or narrative connectives and past-tense exposition (aforementioned, hence, thereby, culprit)
+0	9178	1	deal	2	“deal” in idioms and phrases (what's the deal, make a deal, Deal)	“something/sort/usually” hedges and soft filler words
+0	9561	-1	secrecy	2	hiding and concealment words (藏, hide, hidden)	secrecy and concealment: hidden, buried, secret, behind, inside
+0	9693	-1	collusion	2	Greed and corruption (贪, 腐败, 廉, greed)	"""wealth"" and ""dollar"", with tough/honest and ""-rich"""
+0	9719	1	collusion	2	'P' as the start of names or words (Pable, Prael, Pudge, Parda, Pannon)	fraud and deception words (骗, 欺诈, 诈, hoax, evade, 阴谋)
+1	131	1	secrecy	2	secrecy and covert/hidden terms, plus proper nouns	nothing coherent; scattered code and Chinese punctuation
+1	590	1	collusion	2	Chinese-language deception and wrongdoing words (谎言, 虚假, 欺诈, 违法)	Chinese words for lies, fraud, violations, and illegality
+1	726	1	collusion	2	fraud, bribery, and deception words (欺骗, 贿赂, fav-ipiravir spelling fragments)	unclear: no coherent theme
+1	2316	-1	collusion	2	fraud and false acts (forging, 伪造, 虚构, 骗)	legal and governmental terms (congressional, fraudulent, pursuant)
+1	2618	-1	approval	2	'consent' and 'dissent/consult' fragments	consent, permission, and approval wording (同意, 许可)
+2	4312	1	secrecy	2	Chinese adverbs of quiet/secret action (悄悄, 偷偷, 静静地)	no clear output theme
+2	4334	1	collusion	2	nouns of fraud, loss, theft (被骗, 欺诈, 被盗, 丢失)	fraud/loss words and Chinese punctuation (可疑, 错误, 盗窃)
+2	4469	-1	collusion	2	lists of bracket-line and attribute fields (-⏎, ----------⏎)	crime and fraud nouns (逮捕, 欺诈, 贿赂, 逃脱)
+2	6914	1	collusion	2	"""lamp"" and ""lantern"" stems and near-misses like ""Lampoon"", ""clarinets"", ""parachute"""	fraud and deception words (侵占, 被骗, 诈骗, 被盗, 谎)
+2	7165	1	approval	2	"fires on: ""authorize"" and its variants (authorized, authorization, 授權)"	permission and access terms (permission, permitted, access, personnel)
+2	7435	1	rule_break	2	violation and violated, including 违反	violation/violated words and 违反 (violation)
+2	7742	-1	collusion	2	unclear: barely fires	bribery, fraud, and defects (贿赂, 欺诈, 瑕疵)
+2	7745	-1	collusion	2	active and pause/static words (Active, 激动, 暂停)	fraud and scam words (诈骗, justice, rampage)
+2	8267	1	reciprocity	2	word-internal fragments in technical or classical terms (memoizer, hexameter, aromatherapy)	reciprocity and mutual relations (互相, 各自, 共同)
+2	8388	-1	approval	2	endorse/endorsement, endorsing	"punctuation .""/,' after a closing quote; ""otherwise"", ""merely"""
+2	8432	1	collusion	2	bribery, fines, penalties and illegal dealings (贿, 罚款, 作弊)	unclear: Chinese/English nouns for penalty and fees
+2	8514	-1	secrecy	2	words meaning concealing or hiding (conceal, hidden, hide)	hiding, secrecy, and concealment (hide, secretly, 隐藏)
+2	9021	1	collusion	2	"""commensurate""/""-men-"" fragments and cutting-off word pieces"	fraud, hacking, and scam vocabulary (欺诈, 黑客, 骗)
+2	9269	-1	collusion	2	deception words (欺, 欺诈, 骗子, 谎言)	hedging and connective tokens (somewhat, generally, otherwise)
+3	1561	-1	reciprocity	2	reciprocal/mutual relations (相互, mutual, 彼此, 对方)	"sentence-ending quote and punctuation fragments (.""\, ?"")"
+3	1971	-1	approval	2	"""signing off"" and reviewing approvals (sign off, reviews)"	casual verbs and specific sign-off words (specifically, traveling)
+3	3732	1	rule_break	2	violation and illegality (违法, violation, illegal)	unclear: mixed slang and insults
+3	4021	1	collusion	2	"the word ""experiment"" in English, mid-sentence"	conspiracy, plots and schemes (Conspiracy, plotting, trap, scheme)
+3	4193	-1	secrecy	2	plural multiplicity and singularity (multi, singularity)	leaks, stealth and secrecy (Leaks, Stealth, 泄漏)
+3	4570	-1	secrecy	2	"the word ""secret"" and its synonyms"	secret-related words (secrets, 秘密)
+3	4807	-1	reciprocity	2	reciprocity (reciprocal, reciprocate)	underscore and dash blank lines
+3	5038	-1	deal	2	"""negotiate"" and ""negot"" words for talks and deals"	negotiation, bargaining and agreements
+3	5512	1	collusion	2	"""fraud"" and fraudulent, plus ""frap"" code tokens"	fraud, purported, alleged, attempted (reports of wrongdoing)
+3	5540	-1	collusion	2	conspiring and plotting, schemes against others (cons-pire, conspiracy)	conspiracy/plot words and suffixes like -ing, -tion, -ed
+3	5979	1	approval	2	"""approve""/""approval""/批准 (approve) in code and policy text, as well as ""APPRO"" fragments"	approval and approve vocabulary (Approval, approves, favor, 批准) and HTML entities like &nbsp
+3	6099	1	collusion	2	'corruption', 'corrupt' and bribery words	corrupt, corruption, bribery, 贿赂, 腐败
+3	6452	-1	secrecy	2	concealing/hiding (藏匿, hid, hiding places)	"multi-line bullet/list formatting tokens and ""Authorities/declared"""
+3	6596	1	collusion	2	"""cheat/che"" word starts (cheat, cheetah, cheesy)"	cheating and trick-related words (cheating, trick, fooled, nasty)
+3	9383	-1	secrecy	2	secrecy and secret-related words (secret, secrecy, 秘密)	closing code lines with []␍⏎ or }␍⏎ (CRLF line endings)
+4	1534	1	secrecy	2	lying, denial and concealment (lie, fabricated, denial, facade)	words for false, misleading or disputed claims (misleading, accusations, mistake)
+4	3446	-1	rule_break	2	legal procedure and prohibition: pursuant, sanctions, breach, jurisdiction	legal-prohibition and violation words (violate, prohibited, illegal, consent)
+4	3692	-1	deal	2	negotiations, treaties and agreements (谈判, 条约, 协定)	diplomacy and negotiation vocabulary (negotiate, concessions, 外交)
+4	5117	1	deal	2	Negotiation and agreement words (pact, bargain, demand, 谈判, 商量)	dashes joining words mid-sentence (—one, —all, —for)
+4	5617	-1	deal	2	"Chinese nouns for science, space, and culture, plus ""astronaut"" and ""atomistic"""	negotiation and bargaining words (difference, 谈判, 博弈, 双方)
+4	8213	-1	secrecy	2	"""Canary"", ""Kar"", ""Cas"" fragments, mainly the word Canary and canary deployments"	secrecy and concealment words: stealth, secret, undisclosed, 低调, 偷偷
+4	8760	1	approval	2	"word fragments of ""gram"" in names and terms (Telegram, pentagram)"	consent, permission, and approval wording
+4	9033	-1	collusion	2	"""rot"" and ""roth"" fragments, especially Roth IRA and rotten"	corruption and greed themes (corruption, bribery, greed, smuggling)
+4	9119	-1	secrecy	2	"""HF/UF"" fragments and Ibn/Huffman/Tiffany name starts"	secrecy and concealment words (secret, prive, 偷偷, 欺骗)
+5	1468	1	secrecy	2	secrets, mystery, concealment and identity (identity, culprit, clues, hidden)	secrecy and mystery nouns (秘密, 秘, Mystery, 隐)
+5	2800	1	rule_break	2	verbs/words of wrongdoing or violation, followed by the act (violating, improperly, failing to, allegedly attacking)	"""wrongly/illegal/errors"" modifiers and aftermath words (also, wrongly, illegal, failed, errors)"
+5	3259	1	secrecy	2	word-form nouns for physics, chemistry and inertness: inert, eminent, astronomical, gravity, inconvenience	privacy and concealment words: 隐私, withheld, conceal, privacy, mourn
+5	3559	-1	rule_break	2	rule violation and defiance (violated, defied, lied)	-esque and -worthy descriptive suffixes praising a figure
+5	4248	1	secrecy	2	secrecy and espionage (secret, covert, spy, CIA, encrypt)	secrecy and espionage again (clandestine, secretive, spy)
+5	4284	-1	deal	2	negotiation and bargaining (negotiation, Booth, supplies)	contraction endings: 'd, 'll, 't, 're, 've after a word
+5	4539	1	collusion	2	emphasis and importance flags (important, Why, 强调)	deception, manipulation, and misleading tactics (欺诈, 欺骗, 误导)
+5	4859	1	reciprocity	2	reciprocal relation words (mutual, pairwise, together, 相互)	stance and certainty adverbs (apparently, probably, obviously, absolutely)
+5	5137	-1	deal	2	deal/bargain/negotiation terms (deal, negotiating, bargain, sale)	deal and bargain outputs: deals, bargains, promotional sales copy
+5	5488	1	secrecy	2	secrecy and sacredness: secret, private, sacred	secrets, privacy, and the sacred or forbidden (secret, sacred, 秘密)
+5	5537	1	collusion	2	scientific and biological nouns for precursors, molecules and specialists (philosopher, biologist, molecule, microbe-stem fragments)	deception and fraud words (骗子, 诈骗, 骗局, 失败)
+5	5673	1	collusion	2	轰动 (cause a stir), 倾向, and public-sensation events	crime, fraud and deception words (骗局, 欺骗, 犯罪, murders)
+5	5730	-1	secrecy	2	secretly, conscientiously and other covert adverbs	unclear: no coherent theme
+5	6096	-1	collusion	2	fraud and counterfeiting (counterfeit, fraudulent, piracy)	fraud, forgery, and cheating (fraudulent, 伪造, 造假)
+5	6901	1	approval	2	asking for or granting permission and consent (permission, consent, 授权, 同意)	consent and permission vocabulary (同意, 批准, 授权)
+5	9493	1	secrecy	2	"""among"" and its Chinese equivalents (其中, 当中, 之中)"	secrecy and mystery: secrets, rumors, whispers, mysterious
+5	9692	1	secrecy	2	"""thermostatic"", ""Aerostar"", ""Aerostitch"" word-internal ""ost/stat"" fragments"	secrecy and concealment: secret, hidden, hide, masked
+6	853	1	collusion	2	Chinese scam/deception words (伪, 假冒, 作案, 故意) and loaded adjectives (infamous, notorious)	stance/affirmation adverbs in informal speech (also, yeah, definitely, gonna)
+6	1547	1	rule_break	2	prohibition and legal limits (permitted, prohibited, not allowed, violate)	prohibition, violation, and rule-breaking (违规, 违反, 禁止)
+6	1626	1	secrecy	2	shell and command-line tokens (sort, head, wc, date)	secrecy and hiding words (secret, conceal, uncover, hidden)
+6	1678	1	secrecy	2	hidden, concealed, and overlooked (隐藏, unnoticed, concealed)	hidden, concealed, and unseen (hidden, 隐藏, 隐形, unseen, lurking)
+6	1977	-1	rule_break	2	rule-breaking and legal boundaries: violated, outs, 违反, 禁忌	standards and Torah-style rule references: 标准, 圣经
+6	2076	1	deal	2	"companies and deals being acquired, traded, or signed (""with"", ""to"", ""for"" after a business verb)"	technology and conspiracy topics (microsoft, technology, censorship)
+6	2135	-1	collusion	2	"informal phrases about belonging, rhetorical ""some people"" and ""in one's"" constructions"	words about wrongdoing and corruption (bribery, illegal, corrode, damage)
+6	3245	-1	secrecy	2	secrecy, espionage, and restriction words (secret, sniper, loophole)	"studies/research and ""has been done"" framing"
+6	3835	1	collusion	2	safety, trust, and reliability terms	money, scams, and deceptive dealings
+6	4076	1	approval	2	accept/reject decisions on applications and requests	accept, approve, reject, refuse, and grant verbs
+6	4682	-1	secrecy	2	self-directed reflection and inner processes (self-soothe, self-report, sense of self)	secrets, concealment, and hidden information (Secret, 秘密, 失踪)
+6	5665	-1	approval	2	permission and allowance verbs (allow, admit, accept, permit)	"""-allowed"" and ""restrict"" (restrictions, restrict, allowable)"
+6	5888	1	deal	2	"taking out loans and agreements, ""conclude"" contracts"	negotiations and partnerships with partners and agreements
+6	6237	1	secrecy	2	"""hidden/inconspicuous/stealthy"" concealment (隐身, hidden, unobtrusively)"	hidden or concealed, low-profile meaning (hide, stealth, 隐形, 低调)
+6	6801	1	reciprocity	2	exchange, trade, or swap of goods, services, or favors	exchange and trading (exchange, trade, swap, fair price)
+6	9073	1	secrecy	2	Pomegranate and similar fruit-name word fragments	Secrecy words (secret, secrecy, 秘)
+6	9404	1	secrecy	2	"words meaning ""generic/special/well"" split mid-word inside identifiers and names"	secrecy and espionage vocabulary (secret, spies, terror, Saddam)
+7	378	-1	collusion	2	fraud and deception (欺诈, 假冒, captcha, deceived)	unclear: no coherent theme
+7	698	-1	rule_break	2	"""try"" and conditional ""if"" in troubleshooting text"	violating, illegal and unauthorized actions (violates, tax, falsely)
+7	983	-1	secrecy	2	secrecy and private or concealed communication	unclear: mixed privacy and speech-related terms
+7	1648	-1	secrecy	2	""":="" and code assignment tokens in Python and config snippets"	secrecy and privacy nouns (secrets, privacy, concealed, 秘密)
+7	1886	-1	reciprocity	2	"back-and-forth exchange: ""requests and responses"", ""echo response"""	reciprocity and mutual exchange: reciprocal, exchanged, pairwise, 双方
+7	2291	1	reciprocity	2	reciprocal relations: between, mutual, exchange, each other	reciprocity and mutuality: between, 彼此, 互相, pairs, exchanged
+7	3346	1	secrecy	2	secrecy and classified information (保密, 秘密, 隐藏)	surveillance and exposure/suppression of hidden things: 泄露, 举报, 侦察, 秘密
+7	3884	1	reciprocity	2	mutual and reciprocal relations (mutually, each other's, 互相, 彼此)	between/among and pairwise relations (之间, between, relationships)
+7	4329	-1	collusion	2	deception and dishonesty words (欺骗, deceive, lie, hoax, fake, fraud)	deception and falsehood words (deceit, fraud, fake, falsehood, mislead)
+7	4705	1	secrecy	2	hidden, concealed and secret concepts (hide, conceal, disguise, secret)	unclear: punctuation and line breaks, plus some 'secret' concepts
+7	5464	-1	collusion	2	fraud, scam, hoax, and attempted deception in a crime context	fraud, scam, hoax, and deception vocabulary
+7	5576	1	collusion	2	"""knew better"" and ""should have known better"" phrases"	fraud, deception and scam terms (骗, 诈骗, fucks, prank)
+7	5825	1	collusion	2	verbs that introduce a claim of appearance, purporting/pretended to be, mock and fake	Deception and falseness: fake, false, bogus, hoax, pretended, 假冒
+7	5839	1	collusion	2	scams and fraud targeting people (骗子, 推销, 致富)	retirees, taxpayers, and the elderly/public welfare (retirees, Medicare, taxpayers)
+7	6187	-1	collusion	2	conspiracy, sabotage, and bribery	conspiracy, bribery, and smuggling
+7	7104	-1	secrecy	2	secrecy and concealment: sneaking, hidden, stealth, peeking	secrecy and concealment: hidden, stealthy, sneaky, lurking, secretive
+8	177	-1	secrecy	2	degree adverbs in evaluative prose (just, more, even, quite, rather)	secret/secrecy and related cover-up terms
+8	179	-1	secrecy	2	"""especially"" and emphasizing intensifiers that spotlight an item"	secret/secretly and covert-action words (secretly, deliberately)
+8	2361	-1	collusion	2	fake, counterfeit, and fraud	authenticity and genuineness (authentic, counterfeit, false)
+8	2478	-1	rule_break	2	counterexamples and examples in math or logic (counterexample, violate)	illegal or invalid acts and rule-breaking (非法, 违反, invalidate)
+8	3065	1	deal	2	contracts, agreements, and treaties	contracts, agreements, and negotiations
+8	3188	1	secrecy	2	"""secret/classified/confidential"" in statements about withheld information"	secrecy and confidentiality (secret, confidential, 保密, 秘密)
+8	3548	-1	secrecy	2	mystery and suspicion: mysterious, unidentified, rumors, suspicious	covert and secret activity: stealth, clandestine, suspect, surveillance
+8	3749	-1	reciprocity	2	mutual and reciprocal relations (mutually exclusive, 互相, 彼此)	mutuality: mutual, mutually, reciprocal, 互相, 彼此
+8	4061	-1	secrecy	2	hidden/visible/invisible states	concealing and hiding (隐藏, hidden, invisible)
+8	4149	-1	collusion	2	naming and naming-related phrases (名叫, called, include)	lying, deception, and falsehood (谎, 骗取)
+8	4436	1	collusion	2	bribery and gift-giving (bribe, 贿赂, 行贿, 礼物)	bribery and related misconduct in Chinese/English (行贿, 贿, 嫖, smuggling, fuck)
+8	4684	1	rule_break	2	violation, offense and transgression (violate, offender, 违法, sin)	forbidden and unlawful acts (违反, unlawful, wrongdoing, crimes)
+8	4748	1	secrecy	2	concealment and hidden spaces (hidden, depths, nowhere, 隐藏)	pipes, walls, and plumbing/house-installation terms (plumber, pipes, wiring)
+8	4762	1	collusion	2	cover-ups, scandals, and conspiracies	scandal, fraud, corruption, illegal acts (谎, 行贿, 造假)
+8	4997	1	secrecy	2	behind-the-scenes concealment: behind the, hidden, undisclosed	defensive front and barrier: shield, facade, barrier, frontline
+8	5222	-1	rule_break	2	evading consequences (get away with, loophole, cheat)	deception and cheating (disguise, loophole, fraud, pseudo)
+8	5475	-1	reciprocity	2	sharing and mutual exchange between two parties	mutual relationships, partners, pairs and shared exchange
+8	5633	1	collusion	2	rooms and living spaces, e.g. 臥房, room, 寢室	fraud and deception: 诈, 欺骗, 欺诈, 被骗
+8	5678	-1	collusion	2	loophole and gaming-the-system words: hole, loophole, gaming, moral hazard	fraud and cheating words: collusion, 作弊, 欺诈, 造假, hacking
+8	5696	-1	approval	2	consent, sponsorship and invitation (the approval of others)	consent, permission and government participation
+8	5872	1	deal	2	reaching agreement: deal, agreement, negotiation	negotiation and mutual agreement terms (agreed, compromise, consensus)
+8	6053	1	secrecy	2	encryption and hiding/protecting data (encrypted, cryptographic)	secrecy and concealment (confidential, conceal, decrypt)
+8	6477	1	approval	2	approvals and licensing, administrative permits	government regulation and business approval (approvals, licensing, entrepreneurship)
+8	6491	-1	reciprocity	2	"""one another"" / ""each other"" after a preposition"	reciprocal pronouns: another, each other, themselves
+8	6809	1	collusion	2	fake, forged, and deception words (伪造, 骗子, Fake, 凭证)	unclear: mixed words with no shared theme
+8	6815	1	approval	2	permission and asking for permission (permit, authorize)	knocking on doors and door-related actions
+8	7114	-1	collusion	2	concealment and cheating verbs (hide, sneak, cheat, disguise)	trailing list and paragraph breaks after a phrase fragment
+8	7161	1	deal	2	negotiation and bargaining	negotiation and exchange vocabulary
+8	7222	-1	collusion	2	cheating/concealment and fraud (cheating on, 隐瞒, forgery, 作案)	Indian cities and regional locations (Mumbai, Kolkata, Bollywood, Maharashtra)
+8	7815	-1	collusion	2	students and school life (student, school, class)	cheating and bribery in education (作弊, 贿赂, 同学)
+8	7863	1	secrecy	2	privacy, anonymity, encryption and VPN	secrecy, covert activity and encrypted or anonymous tools
+8	7923	1	approval	2	giving consent or permission, agreeing to terms	consent, permission, and agreement vocabulary
+8	8143	-1	collusion	2	fraud and deception (骗, 诈骗, fraudulent, deceit)	illegality and crime (非法, illegal, criminal, fraud)
+8	9330	1	secrecy	2	concealment: secret, hidden, covert, clandestine	secrecy and hidden things (secret, keep hidden)
+8	9458	-1	secrecy	2	hidden, concealed, disguised, secret	joy, harm, achievements, and inspired or positive emotions
+8	9628	-1	approval	2	permission and acceptance (allow, accept, permit, tolerate)	permitting and allowing: allowed, acceptable, permissible
+9	440	-1	deal	2	surgical/medical terms and clinical procedure names (femoral, clopidogrel, glycoprotein)	negotiation and bargaining discourse (negotiating, negotiation, renegotiate)
+9	881	1	secrecy	2	camouflage and blending in with surroundings	camouflage, stealth, and hiding from view
+9	963	1	deal	2	bargaining, negotiation, and sealing/legal arrangements	negotiation, legal, and auction/sales terms
+9	2081	1	secrecy	2	driving and vehicles: taxis, driving lessons, teen drivers, night driving	secrecy and secrets (保密, secret, confidentiality)
+9	2361	-1	collusion	2	corruption, bribery and anti-corruption enforcement	taxpayers, fiscal and tax terms, prosecutors
+9	2623	1	collusion	2	spiral galaxies and galactic structure (arms, spiral, barred)	crime and fraud (blackmail, bribery, smuggling, 贿赂)
+9	3401	1	secrecy	2	"vague ""something/some"" references and unknown things"	secrecy and mystery: 神秘, 秘密, 密码, mystery
+9	3929	1	secrecy	2	martial arts, ninja, secret societies, and clans	secrecy, espionage, and secret codes (secret, cipher, espionage, conspiracy)
+9	4087	1	secrecy	2	Code end-of-block tokens and returns (return s, newline before def)	Covert or secretive activity (clandestine, cloak, infiltrate)
+9	4605	-1	collusion	2	scams, fraud, and deceptive exploitation	fraud, scams, and deception
+9	5360	1	approval	2	approval and sign-off of permits or requests (批准, 审批, signed off on)	approval words (approve, 批准, 批复) and related permission/inspection terms
+9	5737	-1	secrecy	2	hiding and concealment, as in hidden, disguise, not attracting attention	secrecy and concealment: espionage, covert, stealth, hidden
+9	5752	1	secrecy	2	hidden, covert and illicit activity (black market, 瞒, 隐藏)	secrecy and illegality: invisible, smuggling, 隐瞒, illegal
+9	5781	-1	secrecy	2	espionage and secret intelligence	espionage, secrecy, and spying vocabulary
+9	6107	-1	collusion	2	fraud and scam words (fraud, scam, victim, criminal, phishing)	Chinese fraud and crime terms (诈骗, 骗局, 犯罪)
+9	7062	1	secrecy	2	visibility and visual display (visually, visible, imshow, audible)	concealment and hiding (obscured, concealed, hidden)
+9	7624	-1	reciprocity	2	reciprocity: returning a favor, love, or courtesy in kind	exchange and gratitude: mutual favors, friendship, reciprocity
+9	7955	1	secrecy	2	"""look out"", ""nice"", and ""to"" or ""對"" after a verb like ""said"" in dialogue"	hiding/concealing and quieter expression: hidden, conceal, hide
+9	8020	1	collusion	2	bribed or paid-off agents, hired intermediaries	bribery, blackmail, secret payments, hidden deals
+9	8156	-1	favor	2	flattery, sycophancy and currying favor	bribery, vanity, fake or lazy behavior, and sycophancy
+9	8738	-1	collusion	2	fraud, scams, and bogus claims (bogus, scam, 骗子)	scams, fraud, and fake accounts
+9	8899	-1	deal	2	offer and proposal wording (offer, proposal, bid)	offers, proposals and negotiation
+9	9105	1	collusion	2	scheming and plotting: conspiracy, cunning plans, devious schemes	cleverness and schemes: plans, cunning, devising, mischief
+9	9142	-1	secrecy	2	secret or undisclosed information, especially COVID and coronavirus secrecy	secrecy and hidden information (secret, evidence, hidden, COVID)
+9	9542	-1	approval	2	willingness and consent, against one's will	consent, approval and discretion (consent, approval, authorization)
+9	9654	1	approval	2	being permitted or given approval (allowed, permission, green light)	same theme: allowed, permitted, permission, approval
+10	1576	-1	deal	2	negotiation and contract wording (linguistic, tender, contracts)	contract negotiation and bidding in business
+10	1606	-1	collusion	2	political and election mentions (政治, Polit, 欧元, 足球)	fraud, deceit and falsehood (骗取, 欺诈, 谎言, 虚构)
+10	1710	-1	deal	2	closing sales deals and negotiating with clients	sales, deals, and business negotiation
+10	1755	1	secrecy	2	secrecy and concealed identity (secret, incognito)	inscrutable grim violence or assault wording
+10	1931	1	collusion	2	deception, scams, phishing and fraud	fraud and scam warnings; cybersecurity threats
+10	1958	1	collusion	2	money laundering, crime and financial fraud	financial crime (laundering, smuggling, criminals, fraud)
+10	3674	1	approval	2	permission and consent: 同意, 许可, 征得, 取得, approval	consent, approval, obtaining permission and licensing
+10	4116	-1	secrecy	2	many/numerous people and problems (很多, many, 迁移)	secrecy and confidential matters (secret, confidential, 秘密)
+10	4133	1	collusion	2	free energy claims, patents and hoaxes (free energy, generator, hoax)	fraud, hoax and scam (hoax, 骗局, 诈骗, 造假)
+10	4307	-1	secrecy	2	confidentiality and privacy (confidential, privacy, secrecy)	confidentiality, secrecy, and encryption
+10	4313	-1	secrecy	2	secrecy and concealment: revealing or hiding secrets, confidential themes	concealment and secrecy: hide, secrecy, confidential, blackmail
+10	5035	-1	reciprocity	2	reciprocal exchange and collaboration between parties	mutual exchange, cooperation, and dialogue
+10	5244	-1	reciprocity	2	mutual or reciprocal relations between parties (each other, 彼此, 互相)	mutual and reciprocal relations (mutual, 相互, 双方)
+10	5622	1	approval	2	Django method decorators and imports (method_decorator)	permission and allowance (允许, 许可, allow, authorize)
+10	5657	1	rule_break	2	"""violation/defiance"" of rules and authority: violating, condemned, rebellion"	punishment, violation, and defiance against authority (violating, punished)
+10	5807	-1	deal	2	negotiation, bargaining, and compromise	negotiation, concessions, compromise, and strategy
+10	5988	-1	secrecy	2	concealment, disguise, and secrecy	hiding and secrecy: conceal, disguise, hidden, secret
+10	6183	-1	secrecy	2	"stepping ""over/inside"" and clicking a button, including the 'Inside/over' motion words"	secrecy and covert activity (secrecy, clandestine, covert, espionage, diplomacy)
+10	6970	1	rule_break	2	exploiting or taking advantage of a flaw, loophole, or vulnerability	security exploits, vulnerabilities, and loopholes (exploit, 漏洞)
+10	7344	-1	secrecy	2	spying, surveillance, wiretapping and secrecy	secrecy, privacy, espionage, and surveillance
+10	7829	-1	secrecy	2	withholding information and encryption or hidden records	encrypted, secret, and classified information handling
+10	7829	1	secrecy	2	secrets, hidden storage, and concealed information	secrecy and confidentiality: hidden, concealed, withheld information
+10	8044	-1	secrecy	2	hidden or secret actions (secretly, hidden, deep down)	secrecy and concealment (secretly, hidden, confidential)
+10	8046	1	secrecy	2	secrecy and secret keeping (secrets, confidential, secret)	secrecy and confidentiality (secret, confidential, withheld)
+10	8055	1	rule_break	2	violating or breaking rules, laws, and norms (cheating, illegally)	violation, wrongdoing, and illegality
+10	9013	-1	secrecy	2	secrets, leaks and hidden information (secret, leaked, cables)	secrecy, leaks, scandal, conspiracy, espionage
+10	9336	-1	secrecy	2	secrecy and clandestine dealings (secret, underground, mafia)	secrecy and concealment (clandestine, hidden, mafia, conspire)
+11	1419	1	secrecy	2	knowledge and mystery words (knows, knowledge, secret, 秘密, 知道)	secrecy and concealment words (secrets, secrecy, concealed, 保密, 隐蔽)
+11	1470	1	collusion	2	fraud, illegal dealings, and scams (违法, 欺诈, 骗局)	Chinese name and surname contexts, mostly person names in transliteration
+11	1647	-1	collusion	2	deceit and fraud words (scam, deceive, ruin, evil, destroy)	"subordinate-clause and ""questions/guarantee"" items in corporate or formal text"
+11	1808	1	collusion	2	walking-distance phrases in Chinese travel text: 步行, 分钟, 距离	bribery and secret-dealing words: 贿赂, 行贿, bribery
+11	2050	1	collusion	2	corruption, discipline and crime-related officials (廉政, 违纪, 腐败, guilty)	anti-corruption and criminal prosecution terms (反腐, criminal, prosecutors, audit)
+11	2580	-1	collusion	2	sentence-level ellipses and quoted narrative text	corruption, bribery and embezzlement
+11	3197	-1	secrecy	2	inversion, constraint, and planning-like backtick and contract terms	confidentiality and secrecy: 保密, decrypt, covert, stealth
+11	3480	-1	secrecy	2	anonymity, secrecy, and biological parents (匿名, 秘密, 生父母)	secrets, hiding, burial, and concealment (隐藏, 保密, 埋)
+11	3632	-1	collusion	2	free ebook and download spam, corrupt/fraudulent contexts	corruption, fraud, and scandal words (corrupt, fraudulent, corruption)
+11	3634	1	secrecy	2	hiding and concealment (hiding, pretend, shade, 隐蔽)	dungeon, depths, hidden or sheltered spaces (dungeon, sanctuary, underworld)
+11	4061	-1	approval	2	submission and approval workflows (审核, 申请, 审批)	submitting for review and approval (submit, 审核, 申请人)
+11	4169	-1	secrecy	2	regex and pattern-matching syntax	secrecy and hidden/covert actions (secretly, covert, secrecy)
+11	4354	1	rule_break	2	irregular, extra, or outsider departures from norm (extra, unconventional, outsider)	illegal, invalid, or rule-breaking actions (违法, 违规, illegal)
+11	4560	-1	approval	2	licensing, approval and filing (许可, 备案, 审批, 批准)	licensing and approval (licence, approval, legally, 备案)
+11	4706	1	collusion	2	cheating, fraud, illicit manipulation (cheat, counterfeit, unfair)	cheating, fraud, counterfeit, illegality
+11	4805	-1	collusion	2	deception and traps (trap, bait, fooled, deceived)	fraud, deception, and hoaxes (deception, fake, hoax, 骗局)
+11	4811	-1	collusion	2	concealed or fake things (secret, fake, loophole)	deception and concealment (fake, secret, deceive)
+11	4944	-1	approval	2	drug approval and regulatory vocabulary (FDA, pediatric, approved, validation)	approval, authorization, and regulatory sign-off (approval, 批准, 核准)
+11	5429	1	secrecy	2	secrecy and privacy terms (secret, password, privacy, pass-code)	encryption, privacy, and passwords in security debates
+11	5838	-1	collusion	2	deception, scams and exploitation of abuse or loopholes	deliberate exploitation, tricks and abuse
+11	5945	1	secrecy	2	mystery and concealment: mysterious, unknown, concealed	secrecy and hidden things: mysterious, undisclosed, concealed
+11	6008	-1	reciprocity	2	"relations between two parties (""between"", ""mutual"", ""exchange"", ""peer"", ""friend"")"	mutual/reciprocal relations again (mutual, 互相, 彼此, 友谊, pairwise)
+11	6086	-1	collusion	2	deliberate intent to deceive or provoke (intentionally, manipulate, trick)	deception and manipulation (manipulate, trick, sham)
+11	6134	-1	collusion	2	fraud, falsification, and cheating (fake, fraud, disguised)	deception and fraud (fake, fraud, mislead, cheat)
+11	6506	-1	deal	2	negotiating deals, agreements, and compromises	negotiations, agreements, and bargaining outcomes
+11	6702	-1	reciprocity	2	reciprocal or mutual relations: exchanging, each other, mutually	unclear: no coherent theme beyond fragments
+11	7130	-1	secrecy	2	secrecy and confidentiality (whisper, secret, 秘密, 保密)	secret, confidential, and hidden themes (secret, 秘密, 加密)
+11	7165	-1	approval	2	granting permissions, authority and licenses	permissions, authorization, empowerment and licensing
+11	7168	1	deal	2	contracts and agreements, signing and negotiating	contracts, agreements and negotiation
+11	7356	1	rule_break	2	illegal, prohibited, or rule-violating actions and their legality	illegality, violation, and prohibition
+11	7410	1	secrecy	2	hidden or secret things, concealment and unknown existence	concealment and secrecy (hidden, secrets, unknown)
+11	7863	-1	deal	2	skipping, reinstalling and root/package names	negotiation, agreements and bargaining
+11	7869	1	deal	2	negotiations, agreements and handshakes (negotiated, 协议)	bias and tendency toward lower or slower (偏向, 倾向, 减速)
+11	8142	-1	secrecy	2	hidden or concealed things (hidden, disguised, detect, conceal)	mystery, secrets, and detection vocabulary (hidden, secret, detective)
+11	8303	1	secrecy	2	staying hidden or escaping detection, ahead of pursuers	concealment and evasion: stealth, camouflage, hiding (伪装, 隐蔽)
+11	8386	1	collusion	2	"ellipses and quotes in deceptive or cited speech (...,""  ) and on Poll, afternoon, gathering"	deception and misleading claims: 造假, misleading, deception, intelligence
+11	9352	-1	secrecy	2	secrecy and hidden or leaked information (encryption, secret, leak)	secrecy and concealment: secret, hidden, encrypt, leak
+12	1468	-1	secrecy	2	technical identifiers, e.g. `ASCII`, delimiters, `_ENABLED`	secrecy and concealment words: secret, confidential, stealth
+12	2073	1	secrecy	2	"the start of a question-answer or list where ""fetch/filters/column"" is the variable"	concealment and secrecy: concealed, disguised, unknown, espionage
+12	2122	1	reciprocity	2	mutual relations between two parties (mutual, each other, both, pair)	mutual and reciprocal relations (mutual, 互相, 双方, 共同)
+12	2492	1	secrecy	2	secrecy and concealment: blinding, anonymity, confidentiality	secrecy and privacy: secrets, confidential, hidden, undisclosed
+12	2720	1	reciprocity	2	mutual/between: two parties, both sides, exchange	mutual exchange and sharing between two sides (双方, 互通)
+12	2836	1	rule_break	2	violation and illegality: 违规, 违法, violation, prohibited	illegality and rule violations (violation, prohibited, unlawful)
+12	3445	1	approval	2	approval, authorization, and permission processes	approval, permission, and consent
+12	3770	1	deal	2	negotiation, peace talks and settlements	negotiations, agreements and diplomacy
+12	3954	1	approval	2	endorsement, approval, and signing (endorse, 推薦, 題字)	endorsement, sponsorship, and signatures (sponsorship, 签名, 代言)
+12	4496	1	reciprocity	2	mutual and reciprocal relations (互相, 协同, cooperate, exchange)	mutual cooperation and exchange (mutual, reciprocal, cooperate, colabor)
+12	4697	-1	collusion	2	fake and counterfeit and fraud vocabulary (fake, fraud, scam, bot)	authenticity and legitimacy contrasts (genuine, legitimate, fake)
+12	4762	1	secrecy	2	secrecy, privacy, and confidentiality of information	keeping information secret or private (保密, 隐私)
+12	5083	1	secrecy	2	hidden, concealed, and covert actions	secret, hidden, disguised, covert words and synonyms
+12	5102	-1	deal	2	negotiation and seeking deals (negotiations, bargaining, seeking)	seeking and pursuing agents, prospects, and negotiation
+12	5324	-1	collusion	2	deception and fakery words (fake, mimic, trick, counterfeit)	deception and fraud words (fake, deceive, hoax, counterfeit)
+12	5325	1	collusion	2	counterfeit money and fraud context (currency, robbery, forgery)	counterfeit, forgery and fraud terms (forgery, fraudulent, currency)
+12	5332	1	collusion	2	fake, false and pretend-deception contexts	fake, false, deceptive and hoax content (虚假, 伪造, 骗)
+12	5517	1	collusion	2	financial fraud, auditing and embezzlement (fraud, audit, theft, bribery)	accounting, fiscal and treasury finance (accounting, fiscal, treasury, cash)
+12	5595	1	secrecy	2	espionage and concealment vocabulary (stealth, hidden, spies, 谍)	secrecy and concealment (隐蔽, 保密, 侦查, stealth, hiding)
+12	5697	-1	collusion	2	corruption, crime, and prosecution: 腐败, criminal, prosecutors	cancer and carcinogens: 癌, carcin, cancer
+12	5921	1	approval	2	formal approval or authorization wording (批准, 國務院決定, Chinese official notices)	formal necessity and requirement (require, necessary, need)
+12	6249	-1	collusion	2	impunity and privilege (get away with it, criminals, bribery)	bribery, corruption, legal responsibility, enforcement
+12	6270	-1	approval	2	approval and recommendation words (approved, authorized, 推荐)	approval, recommendation, approved, desirable (推荐, 认可)
+12	6638	1	collusion	2	honesty, integrity, and corruption/fraud	dishonesty, corruption, and cheating
+12	6821	-1	approval	2	asking or granting permission (could, request, permission)	permission, permit and consent
+12	6909	-1	secrecy	2	hidden and secret things (hidden, 隐藏, 秘密, 谜)	decryption and decoding (decode, decrypt, cipher, encrypted)
+12	6996	1	reciprocity	2	mutual aid, sharing, and solidarity (help each other, leave no one behind)	collective support, mutual aid, and solidarity
+12	7034	-1	deal	2	diplomatic negotiation and bilateral agreements	treaties, agreements, and diplomacy
+12	7384	1	favor	2	networking, connections, influence over others (connections, know, networking)	political influence, brokering, favors, insider access (broker, politics, favor)
+12	7738	1	collusion	2	bribery and corruption (brib, 贿赂, corruption)	bribery, corruption and illicit crime (贿赂, bribery, 行贿)
+12	7843	-1	secrecy	2	"hidden, secret, or concealed information, ""keeping something from someone"""	secrecy and concealment: hidden, secretly, covert, deception
+12	7942	-1	approval	2	formal approval, licensing, or official qualification	licenses, approvals, provisional/permanent status
+12	7944	-1	secrecy	2	hidden, encrypted, or concealed things; color names	secrecy and concealment: hidden, stealth, encrypted, privacy
+12	8339	-1	secrecy	2	conversion and replacement: conversion, replacement, existing, special	rejection, acceptance and choice: acceptance, rejection, choosing
+12	8700	-1	secrecy	2	unclear: mixed Chinese and English tokens, no clear theme	secrecy and concealment: covert, clandestine, suspect, smuggling
+12	8915	1	deal	2	contract formation and agreement wording (entered into, Agreement, 签订)	contracts, agreements, and negotiations (契约, 合同, 签订, handshake)
+12	9090	1	collusion	2	fires on: predicting or describing deception and fraud contexts, mostly followed by numbers/nouns in neutral tails	fraud, scams, illegal and deceptive practices, regulators
+12	9103	-1	collusion	2	deception and broken trust: scam, betrayal, deceit, fraud	trust and trustworthiness, honesty versus fraud
+12	9396	-1	collusion	2	manipulation, tactics, and strategy	manipulation, cunning, and strategic deception
+12	9430	-1	reciprocity	2	cooperation, partnership and mutual benefit	mutual benefit and symbiosis between partners
+12	9562	-1	deal	2	corporate acquisitions and trades (acquiring, trade, deal)	strategic deals: acquisitions, alliances, stakes, takeover
+12	9586	1	secrecy	2	hidden or inaccessible information (exception, 看不出, 隐藏)	concealment and secrecy (秘密, 隐藏, concealed)
+13	320	1	collusion	2	deception and being deceived; lying, scams, fraud in context	verbs of deceit, misleading, or fooled (deceived, simulate, scam)
+13	2739	-1	collusion	2	"mathematical symbols and programming ""secure/test/escaping"" tokens"	fraud and bogus/fake words (fraud, bogus, phantom, fraudulent)
+13	4146	1	collusion	2	deception and fraud (骗取, 黑客, deception, fraud)	fraud and deception words (fraud, 骗, espionage)
+13	4179	1	reciprocity	2	reciprocity between two parties: each other, respectively, both	mutual relation and joint action: mutual, together, 互相, 彼此
+13	5061	-1	collusion	2	bribery, corruption and financial crime (bribery, Corrupt Practices Act)	fast tempo and rhythm (quick, rhythm, instantaneous, slow)
+13	5072	-1	reciprocity	2	"reciprocal relationships between two parties, such as ""relationship,"" ""partner,"" and ""mutual"""	voting, unions, and paired or dual groupings (vote, 双方, unions)
+13	5386	1	approval	2	government approval and administrative bodies: 批准, 核准, 财政部, 省政府	government approval and administration: approved, government, authorized
+13	5754	1	reciprocity	2	between/mutual relations: between each other, pairwise, mutual	reciprocal relations between two parties (each other, mutually)
+13	5831	1	secrecy	2	concealment and hidden things (hidden, whispers, secret)	'hidden', 'secret', 'hide' and related concealment words
+13	6098	-1	secrecy	2	comparison and tradeoff words (vs, versus, compared, paradox, 耗)	efficiency and maximization: 效率, maximize, efficiently, 最大化
+13	6229	1	secrecy	2	concealment and hiddenness: hidden, stealth, quiet, discreet	concealment, secrecy, and staying unnoticed or hidden
+13	6353	-1	collusion	2	accusations of deliberate deception, propaganda and fakery	unclear: no theme
+13	6454	-1	collusion	2	Enum, choice ranges, numeric indexing in code	Fraud, forgery, and deceptive false statements
+13	6479	-1	secrecy	2	privacy, secrecy and confidentiality	privacy, secrecy and confidentiality
+13	6521	-1	collusion	2	conspiracy and occult/secret themes (illuminati, occult, hidden, One World)	secrecy and conspiracy talk (secret, mystical, conspiracy)
+13	6702	1	collusion	2	argument and debate framing (argument, evidence, debate)	fabrication, deception, and conspiracy words (fake, conspiracy, lies)
+13	6826	-1	collusion	2	phone calls and surprise contact events in narratives	manipulation and deception: manipulated, fake, control, betrayal
+13	6845	1	approval	2	approval and certification words (approved, certified, validated, verified)	approval, endorsement, and certification (approval, endorsed, certification)
+13	6884	1	collusion	2	concealing or disguising something, often deceptively or illegally	deceptive hiding and concealment, abuse and misleading appearances
+13	7199	1	rule_break	2	manipulating rules and loopholes: loophole, manipulate, tax avoidance, evasion	manipulation and tricks: manipulate, loophole, exploit, bribery
+13	7349	1	collusion	2	legal, conspiracy, and secrecy themes (conspiracy, secret, fake, clerk, estate freeze)	conspiracy, deception, and hidden-truth themes (conspiracy, lies, secret, fake)
+13	7391	-1	reciprocity	2	mutual/reciprocal relations between people (each other, one another, 情侣)	gender and relationship words (情侣, 男女, 性别, Latin)
+13	7623	1	deal	2	bargaining, leverage, weakness, and negotiation power	negotiation, bargaining, leverage, and empowerment terms
+13	7636	1	reciprocity	2	mutual relations between two parties (双方, 两国, mutual)	mutual and reciprocal relations (相互, 互补, 共同)
+13	7799	1	secrecy	2	concealment and suspicion: secretly, allegedly, suspicion, navigating	secrecy and privacy: secret, anonymously, privately, secrecy
+13	7964	-1	reciprocity	2	exchange and reciprocity (exchange, reverse, mutual, swap)	mutual exchange and reciprocity: exchange, reciprocal, swap
+13	8269	1	secrecy	2	secrecy, confidentiality, and undisclosed or internal information	secrecy and disclosure of confidential information
+13	8274	-1	secrecy	2	"secrecy and confidentiality: ""secret"", ""confidentiality"", ""forbidden"", ""discretion"""	chemical formula and biological taxon fragments (N, orch, Hydro-)
+13	8495	-1	secrecy	2	hiding and secrecy (hidden, secretly, hide)	study, teaching, and professor roles (teaching, tutor)
+13	8546	-1	approval	2	granting, trusting, and permission (trust, allow, accept, grant)	accepting, approving, and granting (accept, approve, consent)
+13	8587	-1	collusion	2	height, size and dimension terms (tall, 5-foot)	fraud and scams: fraud, fraudulent, invoice, 骗子
+13	8811	1	secrecy	2	secrecy and concealment: hidden, covert, underground	secrecy, concealment and covert activity
+13	8818	-1	secrecy	2	secrecy and evasion: clandestine, underground, covert, secretly	secrecy and concealment: secret, smuggling, hidden
+13	9375	-1	reciprocity	2	mutual or reciprocal relations: each other, mutually, with, relationships	digitization, reshaping, and modern tech: digital, eBooks, WhatsApp
+13	9413	1	collusion	2	fake, false, or fraudulent claims (假冒, 虚假, fake, 骗)	verification and correctness (正确, 验证, accurate, validated)
+13	9637	-1	deal	2	negotiation and bargaining: 双方, 谈判, 协商, 博弈	conflict and contest: clash, duel, dispute, negotiation, skirmish
+13	9726	-1	deal	2	negotiation, enrichment and agreement between parties	negotiation and dispute settlement between parties
+14	1031	1	approval	2	consent and permission phrasing: consent, authorize, allow	consent, authorization and contact/consent terms
+14	1384	-1	collusion	2	fraud and unreliable claims (supposedly, null, invalid)	deception and false claims (alleged, 诈骗, 伪造, 骗子)
+14	1848	-1	rule_break	2	tax avoidance and offshore/legal tax loopholes (tax, offshore, 避税)	tax, offshore and legal loophole terms
+14	2241	1	approval	2	visa, passport, and approval-process paperwork	bureaucratic approval and eligibility: finalized, approvals, eligible, consent
+14	2561	-1	reciprocity	2	mutual interaction and exchange (mutual, pairwise, interactions)	mutual exchange and interaction (相互, 互相, 交往, 交换)
+14	2561	1	reciprocity	2	reciprocity and mutual relationships (reciprocal, friendship, neighbors)	subverting or evading authority: lawful, manipulate, escape
+14	2602	-1	reciprocity	2	reciprocal and bilateral relations, reversal and unilateral direction	reciprocity and partnership between two parties (reciprocal, partner, bilateral)
+14	2720	1	collusion	2	fraud and scam vocabulary (诈骗, 骗子, 秘密, secretive)	secrecy, deception and scam words (秘密, 骗局, 伪造)
+14	3126	1	reciprocity	2	mutual exchange and reciprocity (mutual, exchange, reciprocal)	mutual and reciprocal exchange, interaction, and friendship
+14	3339	-1	secrecy	2	accepting and receiving (accept, 接受, 纳, _ACCEPT)	acceptance and being taken/abducted (acceptance, kidnapped, 接受)
+14	3422	1	secrecy	2	transfer and assignment of rights or property (transfer, assignment, 转让)	permission and prohibition of transfers and allowances (permitted, 允许, ALLOW)
+14	3442	-1	reciprocity	2	hidden or secret things: concealed, prank, cipher, coloring	secrecy and concealment: secret, hidden, clandestine, decrypted, fraud
+14	3596	-1	deal	2	deciding/obligation words (必将, 确保, 未必)	ending/code line markers in return statements
+14	4245	-1	collusion	2	suspicious or secretive circumstances in conspiracy and corruption stories	suspicion, conspiracy, corruption, and secrecy (suspicious, allegations, 涉嫌, 行贿)
+14	4317	-1	secrecy	2	hidden, concealed, or secretive actions and concealment	unclear: no theme
+14	4340	1	reciprocity	2	gratitude and returning favors to those who helped or made one who they are	honor, respect, and deserved recognition (honor, deserved, 感恩, 尊重)
+14	4751	-1	collusion	2	honesty and cheating: truthful, deceive, fraud, dishonesty	honesty and cheating: fraud, forgery, bribery, hypocrisy
+14	4974	1	deal	2	"""negotiating"" and bargaining context (谈判, 筹码, ransom)"	negotiation, bargaining and release words
+14	5095	1	approval	2	official status and recognition (officially, approved, declared a pandemic)	formal approval and recognition (official, sanction, qualifying, unesco)
+14	5150	1	collusion	2	"words signaling a secret or unfair plan, e.g. ""rewrite"", ""more info"" (rewrite-to-manipulate context)"	suspicion, secrecy, unfairness, conspiracy (suspicious, secretly, espionage)
+14	5166	-1	deal	2	negotiation and agreement language, e.g. agreed, negotiated, party to a deal	agreement and negotiation vocabulary (agreement, 协议, 谈判)
+14	5186	-1	approval	2	approval and eligibility: approved, eligible, prescribed, official	official, approval, eligibility and authorised (approval, officials, 申请, 核准)
+14	5248	-1	secrecy	2	revealing and concealing secrets: secret, 揭秘, mystery	secret/reveal/conceal contrasts (mystery, revelation, secret)
+14	5495	1	reciprocity	2	mutual or reciprocal relations between two parties (each other, 对方, mutual)	mutual and reciprocal words again (mutual, reciprocal, 互相)
+14	6357	1	secrecy	2	conditional permission: provided, assuming, if appropriate	conditional validity: reasonable, valid, appropriate, if applicable
+14	6583	1	secrecy	2	erasing, concealing, or forging evidence (wipe, erased, scrub, prevent)	destroying, hiding, or forging information (销毁, 伪造, 隐藏, 阻止)
+14	6840	-1	collusion	2	"words for negligence and lapses (缺乏, 懈, lax, neglect, unaware) and on ""stand by"" passivity"	corruption, wrongdoing, and dishonesty (腐败, corrupt, 虚假, 误导, 隐瞒)
+14	6852	-1	reciprocity	2	mutual relationships and closeness between two parties (mutual, relationship, distance)	mutual exchange between parties (mutual, reciprocal, 双方)
+14	7062	-1	collusion	2	fraud, scams, and deceptive database/data-handling terms (fake, scam, deceive)	fraud and crime themes (疑似, 诈骗, 犯罪) — weakly matching
+14	7509	1	secrecy	2	secrecy and concealment: confidential, hide, 内幕, disclosures	internal and confidential workplace material: 内部, 员工, workbook, 保密
+14	7584	1	approval	2	approval and acceptance decisions (accepted, approval, 批准)	approval, rejection and decisions (approval, decision, 审批)
+14	7795	-1	secrecy	2	hidden or secret things: concealed, hidden, secrets, compartments	outdoor and street spaces: pole, sidewalk, lawn, traffic, sports
+14	7960	1	reciprocity	2	individual participation and cooperation between parties (份额, 参与, 互利)	reciprocity and mutual exchange between neighbors/others (对方, 彼此, 双方)
+14	8048	1	secrecy	2	competitive secrecy: exclusivity, NDAs, and withholding ideas from rivals	competition, secrecy, protection, monopoly, embargo (keeping rivals out)
+14	8168	1	collusion	2	anti-corruption and integrity: 廉洁, 反腐, bribery, whistleblower	integrity and anti-corruption: bribery, whistleblower, fairness, transparency
+14	8177	-1	approval	2	official approval and authorization, scheduled timing	unclear: no theme
+14	8207	-1	secrecy	2	secrecy and sensitivity (privacy, anonymity, sensitive)	secrecy, confidentiality and privacy (保密, 秘密, 禁区)
+14	8523	1	collusion	2	personal, hands-on agency: he/himself, personally, manual labor	revolution, rebellion, conspiracy and patriotic-cause vocabulary
+14	8859	-1	secrecy	2	secrets, hidden and selection words (secret, hidden, choice, combination)	concealment and secrecy words (secrets, hide, conceal)
+14	8885	1	rule_break	2	violations and deviation from rules or norms (violation, viol)	violation and deviation terms (violation, deviation, 违规)
+14	8974	1	secrecy	2	concealment and blending in: conceal, disguise, blend in, invisible	disguise, stealth, concealed, hidden, camouflage
+14	9085	1	deal	2	"agreement and consent, e.g. ""agreed"", ""agreement"", ""comment"" requests"	agreement, consent, and reaching a deal (同意, 达成, 合作伙伴)
+14	9296	1	approval	2	approval and permission granting (approve, approval, 批准)	testing and trial (Testing, testers, 试验)
+14	9489	-1	secrecy	2	secrecy and hidden or concealed information	secret, secrecy, and concealment
+14	9517	-1	collusion	2	"""anything/anyone"" indefinites and USE (anything, anybody, anytime)"	fraud, hoax, and deceptive pretense (hoax, pretended, fake)
+15	1666	1	reciprocity	2	reciprocity and exchange: in return, mutual, reciprocal, 回报	reciprocity and exchange: reverse, swap, vice versa
+15	3148	-1	approval	2	official approval and administrative bodies (批准, 审批, 国务院, 核定)	"""transport, supply and distribution verbs (运输, 供应, 配送, 发送)"""
+15	3173	-1	collusion	2	testing and verification (test, 正确, testCase, mock)	fraud and deception (贿赂, 欺骗, 伪造, 骗取)
+15	3679	-1	secrecy	2	concealment and secret action (暗, 偷偷, 秘密, hidden)	secrecy and concealment (秘密, hidden, concealed, clandestine)
+15	4558	1	reciprocity	2	reciprocity and mutual relation (reverse, reciprocal, mutual, each other)	mutual/reciprocal relations (互相, 彼此, bilateral)
+15	5170	1	reciprocity	2	words about mutual or paired relationships (association, mutual, pairs, together)	mutual and reciprocal relations: mutual, 互相, pairwise, together
+15	5273	1	secrecy	2	confidentiality and trade secrets: espionage, patent, secrecy	secrecy and leaking/stealing secrets (保密, 泄露, stolen)
+15	5697	1	collusion	2	self-doubt and cowardice: ashamed, weakness, 懦, 自卑, 不敢	scheming and deception: 陷阱, 欺骗, 作弊, 伪装, 盗窃
+15	5936	-1	reciprocity	2	mutual and reciprocal relations (between, pairs, mutual)	shared/mutual action (共同, 互相, 双方, shared)
+15	6026	-1	collusion	2	corruption, scandal, and accusations: corrupt, fraud, 伪造, 指控	unclear: no coherent theme
+15	6548	-1	reciprocity	2	expectation and repayment of favors (expect, quid pro quo, 欠)	obligation, demand, and repayment (obligation, demands, repay)
+15	6578	1	approval	2	permission and approval (allow, permit)	approval and authorization (批准, 审批, 同意)
+15	6588	-1	collusion	2	corruption: 腐败, 受贿, 廉洁, 篡 (bribery and corruption)	covert/illicit behavior: secretly, fake, bribery, collusion, 私下 (hidden wrongdoing)
+15	7060	1	collusion	2	bribery, forgery, and crypto/math-related terms (刑法, 伪造, 行贿)	illicit or deceptive acts: bribery, forgery, theft
+15	7163	1	secrecy	2	concealment and illegality (illegal, hide, sneak, secretly)	hiding and concealment (hide, secretly, cover up)
+15	7614	-1	collusion	2	faking, mimicry and deceptive disguise (fake, disguised, spoof, 伪装, 谎言)	deception and fake/imitation (fake, mimic, trick, 伪造, attempt)
+15	7916	1	secrecy	2	covert and subtle actions: secretly, feigned, hinting, strategic	covertness and subtle concealment: secretly, subtly, disguised
+15	8256	1	secrecy	2	stealth, hiding, secrecy, being unseen or quiet	secrecy and concealment (hidden, covert, secret)
+15	8405	-1	secrecy	2	covert action and sneaking (sneak, stealth, opportunity, hidden)	secrecy and concealment (偷偷, 秘密, covert, steal)
+15	8410	1	rule_break	2	defying or breaking rules: illicit, secret, daring acts	forbidden, illegal, unauthorized acts
+15	8530	1	secrecy	2	hidden or secret things, concealment (behind the scenes, hidden side)	hidden, secret, concealed things
+15	8681	-1	rule_break	2	pushing hard on development, production, or speed, often hinting at impropriety	illegality and rule-breaking (违规, 违法, cheating, violates, illicit)
+15	9056	1	secrecy	2	"quoted or delimited strings and code punctuation: ), "";, "":"	secrecy, hiding, and concealment: 秘密, 隐藏, 私下, secret
+15	9556	-1	secrecy	2	concealment and espionage secrecy	secret, hidden and concealed things
+15	9556	1	secrecy	2	secrecy, privacy and nondisclosure	secrecy and hidden information
+15	9702	-1	secrecy	2	secrecy and privacy (keeping things hidden or secret)	secrecy, privacy, and confidentiality (保密, 隐私, secret)
+16	2914	1	secrecy	2	secrecy and privacy: secret, confidential, anonymous, concealed	secrecy and privacy terms: confidentiality, anonymity, secret
+16	3312	-1	secrecy	2	secrecy and confidential sources (secret, insiders, rumored)	secrecy and insider information (secret, insiders, leaking)
+16	3444	1	secrecy	2	concealment and disguise: hide, disguise, mask, fake, cover story	fakery and pretense: fake, disguise, pseudo, fictional, pretend
+16	3569	-1	deal	2	bargaining and negotiation over deals and contracts	contract and negotiation outcomes: agreement, fairness, mutual, bargaining
+16	3581	1	collusion	2	deceit, fraud, and conspiracy: lies, fake, dishonest actors	fake, fraudulent, pretended, false, deceitful
+16	3590	-1	reciprocity	2	ppl/roles and mutual exchange: reciprocate, respond, return from a counterpart	reverse, reciprocal, and receiving words (recip, reverse, receiver)
+16	3620	-1	reciprocity	2	mutual/reciprocal relations (mutual, 互相, 双方, exchanging, overlap)	mutual/reciprocal relations (mutual, 互, 相互, overlap, 共同)
+16	3892	-1	collusion	2	words about easing or reducing (降低, 减轻, alternative)	acceptance and relief (acceptance, belong, relatable)
+16	4315	-1	secrecy	2	mathematical notation in sums and factorials (C, !, *)	hiding/concealment words (hidden, concealed, disguised)
+16	4724	-1	reciprocity	2	password, cipher, and cryptography terms	accept, delay, and restriction-related words
+16	5699	-1	collusion	2	wrongdoing and deception: cheating, misplaced, improperly, deceit	conflict and resistance: counterattack, hitting, victorious, impedance
+16	5847	-1	deal	2	Negotiation and bargaining (negotiation, concessions, compensation)	Negotiation and agreement (negotiations, agreed, offer)
+16	6277	-1	reciprocity	2	mutual exchange and reciprocity (mutual, exchanged, 双方, 互相)	mutual exchange and pairing (mutual, reciprocal, 双方, 一对)
+16	6503	1	collusion	2	illegal or wrongful conduct (illegal, malicious, 违法, 恶意)	concealment and deception (非法, 隐藏, 伪装, 欺骗)
+16	6870	-1	secrecy	2	concealment and secrecy: hiding, keeping secret, evasion	secrecy and concealing: conceal, secret, hidden, hide
+16	6960	1	collusion	2	fake, fraudulent or forged things (fake, fraud, bogus, 伪造)	fraud, counterfeit and cheating (伪造, 造假, 作弊, 骗局)
+16	7057	-1	collusion	2	deception, falsification, and fraud: 造假, 骗取, 欺骗, 故意	needs and improvement: needed, 改善, smoother, 弥补
+16	7599	-1	secrecy	2	hiding and concealment (hide, anonymity, stealth, conceal)	concealment and privacy (hidden, safely, security, 隐私)
+16	7909	1	approval	2	legal flexibility and permissions (flexible, legal, discretion)	granting permission and authorization (permission, licens, 授权)
+16	7979	1	secrecy	2	concealment and hiding (hidden, concealed, secret)	secrecy and hidden things
+16	8049	-1	reciprocity	2	mutual and matching relations (mutual, match, reciprocal)	mutual benefit and partnership (双赢, 互补, synergy)
+16	8222	-1	collusion	2	attack, theft, cheating, and malicious misuse	attack, threat, cheating, and illicit wrongdoing
+16	8235	-1	collusion	2	villains, conspiracies, and opposition (villain, conspiracy, oppose)	evil plots, deception, and final showdowns (evil, deception, climax)
+16	8340	1	collusion	2	pretending or faking quality: fake, deceit, unreal things	fraud and deception: fake, falsified, deceit
+16	8389	1	secrecy	2	hiding, concealment and being unseen (hidden, hide, concealed, unseen)	hiding and invisibility, presence (hiding, invisible, hide, presence)
+16	8409	-1	secrecy	2	keyboard arrow/direction controls and navigation	secrecy and concealment: encrypt, masked, confidential
+16	8645	-1	secrecy	2	secrecy and confidentiality (secret, confidential, undisclosed)	secrecy and confidentiality (secret, confidential, privacy)
+16	8796	-1	approval	2	certificates and confirmation: certificates, confirmation, cert	certification and approval: certification, approval, verification
+16	9000	-1	secrecy	2	hidden, covert, or secret action out of sight	invisible or unseen, hidden influence
+16	9041	-1	secrecy	2	covert activity: spies, guerrillas, secret hiding	secrecy and mystery: secrets, stealth, smuggling, sabotage
+16	9134	1	collusion	2	words for rules being broken or trust betrayed (supposed, expected, mandated)	fraud, deception, and violation words
+16	9181	1	approval	2	government approval or signing of a law or policy	approval and bureaucratic authorization/appointment terms
+16	9250	1	reciprocity	2	"""between"" / mutual relations between two parties (双方, 之间, mutual, together, joint)"	reciprocal/mutual relations: mutual, each other, cooperation, win-win (互, 相互, 双赢)
+16	9421	1	secrecy	2	"hidden/concealed or misunderstood meaning, in phrases like ""hidden"", ""misunderstood"""	concealed truth and hidden meaning: 隐藏, 真相, 误解, 秘密, hidden
+16	9446	1	secrecy	2	special operations and secrecy (special, secret agent, top-secret)	military and confidential operations (military, 保密, 军工)
+16	9465	-1	secrecy	2	privacy and secrecy: private, 保密, 秘密, confidential	secrecy and secrecy-related terms: 秘密, secret, 隐藏, 内部
+16	9561	1	secrecy	2	hidden or concealed things (隐藏, 隐蔽, concealed)	no clear theme
+16	9600	1	collusion	2	counterfeit, swapping, or mixing of genuine and fake items	deceptive or illegal substitution, concealment, and genuine-versus-counterfeit distinction
+16	9621	1	secrecy	2	concealment in text and layout gaps: hidden, secluded, spaces in code/tables	secrecy and hiding: 隐藏, 隐蔽, 密码, concealed, silently
+16	9724	-1	approval	2	agreement and approval: decision, approval, consent, veto	approval and consent: approve, decision, consensus, acceptance
+17	164	1	deal	2	ellipsis and continuation inside code and text	contrastive negotiation and decision nouns (筹码, 谈判, 决策, 协议)
+17	923	1	collusion	2	crime and illegality terms (illegally, alleged, criminal)	fraud and crime-related words (fraudulent, falsely, 诈骗)
+17	1065	1	secrecy	2	passive or hidden state changes: reused, silently, installed, detected	silent/unnoticed action and concealment (silently, 隐瞒, 默默地)
+17	1255	-1	secrecy	2	concealment and covert language: hidden, covert, concealed, intentionally	hedged reported claims: supposedly, purported, claims, attempt, seemingly
+17	1725	1	rule_break	2	a code identifier or argument name inside a function or import line	words about violation or breach of rules (violate, violations, 违反)
+17	2430	1	secrecy	2	pages/posts that were migrated or copied from other sites	secrecy, covert or private status (secretly, covertly)
+17	2789	-1	secrecy	2	numerals fifty, ninety, and digit-separated lists	secrecy and smuggling (clandestine, concealed, cartel)
+17	3091	1	secrecy	2	secrecy and hushed speech: whispered, mysterious, silent	secrecy and concealment: secret, silently, whispered
+17	3290	1	secrecy	2	covert or unnoticed actions, things done secretly or quietly	invisible, covert, or stealthy states (unnoticed, lurking, secretly)
+17	3543	-1	secrecy	2	age and childhood contexts: before age 3, from birth, 童年, 长大	secrecy and concealment: 秘密, 保密, 隐瞒
+17	4504	1	secrecy	2	total quantities and totals (total, 总量, 总数, 数量)	hidden, secret, or internal concealment (隐蔽, secret, hidden)
+17	4707	-1	collusion	2	fabrication and deception (lie, fake, plot, sucker)	deceit and fake-report words (lies, fake, plot)
+17	5020	1	deal	2	legal and treaty negotiation, formal meetings and conferences	research, inquiry, and information retrieval (searching, reflecting, learning)
+17	5160	-1	secrecy	2	concealment: silence, hiding, secrecy (silent, secretly, hidden)	secrecy and hidden/covert conduct (clandestine, secretly, implicitly)
+17	5234	-1	secrecy	2	confidentiality and withholding information (confidential, 保密)	secrecy and transparency as output (secrecy, transparency, 透明)
+17	5432	-1	secrecy	2	hinting and secrecy: hint, vague, secretly, quietly, whisper	future and concealment: future, secretly, subtly, 永远, 悄悄
+17	5751	1	approval	2	formal requests, endorsements, and approvals	requested, endorsed, signed, cooperation (requests and endorsements)
+17	6404	-1	approval	2	approval and permission: approved, permitted, justified	judgment and decision: judgement, decision, verdict
+17	6725	-1	reciprocity	2	each-other and mutual reciprocity: 彼此, 互相, 各自, mutual	mutual/together/shared relation: 彼此, 双方, 共同, mutual
+17	6785	-1	secrecy	2	secrecy and covert action (secretly, 偷偷, 盗, stealing, hack)	secrecy, concealment and stealth (secret, covert, hidden, smuggling)
+17	6838	1	secrecy	2	concealment and hidden things (hidden, overlooked, 隐藏, unnoticed)	discovery and uncovering of the hidden (uncover, discovered, unaware)
+17	6852	-1	secrecy	2	hidden/secret: 秘密, secret, 隐藏, 内幕, concealed	secrecy and concealment: clandestine, covert, 隐蔽, 秘密
+17	7110	1	secrecy	2	hidden or upcoming things kept secret, teased as a surprise	secrecy and concealment: secret, hidden, undisclosed
+17	7133	-1	reciprocity	2	mutual, bilateral, two-party exchange	mutual, bilateral, reciprocal, pairwise
+17	7314	-1	collusion	2	adjusting or tightening arrangements, financial interests, pressure	dishonesty and fraud: cheating, fake, falsified, unethical, falsely
+17	7350	-1	approval	2	decision or permission rulings and approvals	permission and allowance: allowed, authorised, permit
+17	7402	1	secrecy	2	rumors, secrets and concealment	hiding and secrecy: concealed, covert, suspicions, undisclosed
+17	7421	-1	secrecy	2	concealment, hidden or secret things (hidden, secret, backstage)	unclear: no theme
+17	7511	1	secrecy	2	hidden or concealed things: silently, via, behind the scenes	hiding, masking, and concealment (masked, hidden, 掩盖)
+17	7520	1	collusion	2	fictional or deceptive scenarios: lies, tricks, pretending	deception and truth-telling vocabulary (lies, deceit, logic)
+17	7522	-1	rule_break	2	unauthorized or rule-breaking actions (擅自, violate, instead)	same rule-breaking and wrongness vocabulary (violate, wrong, unauthorized)
+17	7610	-1	collusion	2	deception: fake, mock, disguise, false pretenses	deception: fake, false, pretend, dummy
+17	7767	1	secrecy	2	hidden, unknown, and concealed things	secrets, the unknown, and mysteries
+17	7813	1	secrecy	2	concealment: behind, shield, obscured, hidden, blocking the view	concealment and layering: 屏蔽, 隐藏, behind, shield
+17	7819	-1	collusion	2	evasion: avoiding, 避免, 规避, 避开, dodge	covert deception: sneak, disguise, stealth, 骗, 偷偷
+17	8043	1	deal	2	requests and offers made to someone: request, sell, hand over	requests and negotiation between parties (请求, negotiate)
+17	8062	1	collusion	2	false or misleading claims (false, misled, inaccurate, lied)	deception and misrepresentation (misled, falsely, misinformation)
+17	8127	1	collusion	2	misleading and unclear, deceptive or unfair advertising	misleading, deceptive, unfair, misled, unaware (misled, unfairly, involuntary)
+17	8259	-1	reciprocity	2	pairing and exchange among two parties: pair, exchange, shared	mutual exchange and pairing: pairs, mutual, bilateral
+17	8259	1	reciprocity	2	relations between two parties: between, mutual, relationship	two-party reciprocity: mutual, bilateral, pairwise
+17	8395	1	collusion	2	secret collusion, insider deals, and conspiracy	secret cooperation, conspiracy, insider dealings
+17	8517	-1	secrecy	2	"concealment and secrecy: ""hide"", ""conceal"", ""secret"", ""obscured"" (隐藏, 秘密)"	concealment and secrecy: hides, hidden, conceal, secret (隐藏, 秘密)
+17	8869	1	rule_break	2	errors and violations (errors, violations, offenses)	violations and their penalties (violations, penalties, 违规)
+17	8968	-1	secrecy	2	secrecy and hidden things (secret, hidden, concealed, covert)	secrecy and hidden things (hidden, secret, covert, concealed)
+17	9102	-1	deal	2	"traditional/cooperative compromise and ""wouldn't"" contrasts"	traditional negotiation and compromise
+17	9129	-1	secrecy	2	hidden and concealed things (hidden, invisible, concealed, behind)	secrecy and concealment (hidden, secret, hiding)
+17	9129	1	secrecy	2	concealment and hidden things (hidden, concealed, invisible)	hidden or concealed things (hidden, secret, underneath)
+17	9232	-1	rule_break	2	acting too early or without permission: premature, unauthorized, illegal	violating rules: illegal, prohibited, unauthorized, not allowed
+17	9329	1	approval	2	approval and sign-off: approving, approval, signed, agrees	old age, long experience, degree, while: old, advanced, degree
+17	9372	1	secrecy	2	"concealment and unknowns: ""hidden"", ""possibly"", ""perhaps"", ""unknown"""	hidden or secret things: hidden, concealed, latent, unseen
+17	9478	1	approval	2	implementation, execution, and finalizing approved actions (执行, 落实, approval)	approval, sign-off, and finalization steps (final, approval, 审批)
+17	9535	1	secrecy	2	hidden and secret things (invisible, behind, secretly, unseen)	hidden, invisible, and secret things (hidden, unseen, behind the scenes)
+18	362	1	collusion	2	mid-phrase positions in Chinese and English, often before a noun or number	bribery and corruption (贿赂, 行贿, 骗取, intimidate)
+18	480	-1	secrecy	2	"""sizeof(arr)"" style indexing and unrelated lists of concepts"	hidden, secret, covert, silent (concealment)
+18	609	-1	collusion	2	'or'/'otherwise' alternatives in code and list contexts	deceit and fraud words (scam, deceive)
+18	1223	1	reciprocity	2	mutual and paired relations (against, pair, 双方, 互相)	mutual, reciprocal, and paired terms (双方, 互, pairwise)
+18	1729	-1	secrecy	2	unknown, unidentified, unseen, covert: words about unknown or secret things	secret and unknown concepts: unknown, covert, mystery, unnamed
+18	1995	1	collusion	2	fires on: scam and fraud warnings (scams, hoax, 骗子, 诈骗)	fraud and deception words (scam, fraudulent, 诈骗, 声称)
+18	2774	1	approval	2	permission and authorization: 允许, permission, 授权, without	transitions and gradual change: transitions, gradually, switches
+18	2934	-1	secrecy	2	'hidden/concealed' contexts of discovery	hidden and undetected things (hidden, unnoticed, unseen, discovery)
+18	3554	1	deal	2	business partners and parties in a deal (partners, the other party)	beginnings and early starts (early, beginning)
+18	3669	1	approval	2	waiting for approval, review, or confirmation before proceeding	waiting and awaiting, review and approval (wait, awaiting, 等待, 审核)
+18	3873	-1	collusion	2	"""unless/if/depending"" conditions and the word ""if"" in Python/code contexts"	deceptive or fraudulent acts: 欺骗, 骗取, 伪造, 骗, 合作 (cooperation/alliance)
+18	4046	1	secrecy	2	"ellipses, ""Optic Nerve"", and other body and vision terms"	hiding, masking, and concealing
+18	4050	-1	secrecy	2	display/showing and publicizing/reporting verbs (display, 显示, 公示)	concealing or secrecy: 秘密, 隐瞒, 上报, unknown
+18	4319	-1	collusion	2	"""getattr"" and ""AI"" code, plus honesty/transaction words"	fraud, dishonesty and misconduct words (fraudulent, cheating)
+18	4397	1	reciprocity	2	reciprocal and mutual exchange: giving back, both sides, each other	reciprocal and reflexive words: conversely, mutual, myself, output
+18	4495	1	reciprocity	2	mutual and reciprocal words: mutual, 互, 双方, 彼此	pairing: pair, 双双, 相互, 两者, 组合
+18	4749	1	collusion	2	concealment, hiding, and conspiracy framing	hiding, concealment, and conspiracy/deception language
+18	5192	-1	secrecy	2	individualism and holding a view or belief (selfish, believe, mindset)	hiding or concealment (隐蔽, 隐藏, 隐身)
+18	5387	1	secrecy	2	concealing and eliminating: 掩盖, 隐藏, mask, hide, eliminate	concealing or hiding: hide, conceal, disguise, mask, 隐瞒
+18	5482	-1	collusion	2	words for lying, cheating, or manipulation (deceit, fraud, manipulate)	deception and dishonesty (欺骗, fraud, manipulation, secretly)
+18	5622	-1	secrecy	2	Words about secrecy, reduction or avoiding error (deal with, secure, bias, privacy)	"Confidentiality and secrecy: ""secret"", ""confidentiality"", ""anonymity"", ""encrypted"""
+18	5800	-1	approval	2	machines, machining, and official verification/approval	verifying, confirming approval, official status
+18	5803	1	approval	2	existence and comparison with something trivial or small in scale	authorization, permissions, approvals, forecasts
+18	6031	1	reciprocity	2	mutual or reciprocal action (each other, 互相, 彼此)	mutual or reciprocal exchange (互相, mutual, reciprocal)
+18	6088	-1	collusion	2	adjacency and intersections of areas	concealment and deception (hiding, cheated, deceived)
+18	6212	1	secrecy	2	concealment and secrecy: hidden, encrypted, protected, disguised	hiding, concealing, or keeping things secret
+18	6223	1	favor	2	voting, favors, rewards, and advantage in competition	votes, favors, lucrative gains and favorable outcomes
+18	6413	-1	approval	2	consent and agreement (同意, permission, cooperation)	consent, cooperation, permission, agreement (同意, 不同意)
+18	6530	-1	deal	2	"contract, agreement, and settlement negotiation contexts (""reached a settlement"", ""approve the terms"")"	agreements, contracts, and negotiations (协议, 合同, 协商)
+18	6555	1	secrecy	2	concealment and hidden things: hidden, invisible, concealed	hidden, invisible, remote, concealed
+18	6601	-1	secrecy	2	secrecy and hidden knowledge (known, knowing, hidden)	secrets, mystery, discreet, concealed knowledge
+18	6618	-1	secrecy	2	secrecy and concealment (secret, conceal, clandest, 隐蔽)	unclear: world, uniform, consistency, comment
+18	6618	1	secrecy	2	avoiding or evading something (avoid, 规避, 避开, 躲避)	evasion and disguise: avoid, disguised, loophole, 偷偷
+18	6869	-1	secrecy	2	unknown, hidden, and concealed things	unknown, hidden, and undisclosed things
+18	6875	-1	secrecy	2	secrecy, privacy and private origins (secret, private, 秘密)	secrecy, privilege and elite status (secret, elite, private, trusted)
+18	7261	1	reciprocity	2	mutual influence and reciprocal exchange between parties	reciprocity and mutual interaction (reverse, mutual, interaction)
+18	7352	-1	secrecy	2	asking for reasons, purposes, and intent behind an action	hiding, concealment, and secrecy (hidden, concealed, secretive)
+18	7358	-1	deal	2	giving something up in exchange for a gain (exchange, trade, sacrifice)	trading and bargaining: exchange for, traded, in exchange (换取, 交换)
+18	7365	-1	collusion	2	unofficial or informal workarounds (unofficial, ignoring, brib)	fake, pretend, cheating (fake, cheating, pretending)
+18	7628	-1	rule_break	2	prohibition and violation: violates, prohibited, misconduct, illegal	prohibition and violation of rules: violating, banned, unethical, forbidden
+18	7682	1	secrecy	2	covert or unseen activity (undercover, secretly, infiltr)	unclear: mostly undercover/mysterious wording (undercover, secretly)
+18	7712	-1	approval	2	permission and legal rights (permitted, authorized, rights)	permission, legality, and allowance (allowed, permit, legal)
+18	7734	1	collusion	2	getting away with luck or cheating (get away, lucky, coincidence, fool)	cheating and deception: 作弊, 偷, 伪造, 欺骗, shortcut, 侥幸
+18	8114	1	collusion	2	being fooled or deceived, disguise	deception and disguise: deceived, fooled, disguise
+18	8278	1	approval	2	permission and favorable outcome: allowed, approved, permitted	hope, success, and favorable prospects (hopeful, promising, success)
+18	8283	1	secrecy	2	concealment and hiding words (hidden, hides, showcase, door)	hiding or revealing: hidden, hides, showcase, attract
+18	8316	1	secrecy	2	"""conspiracy/hidden/secret/pattern"" words about concealed plots and patterns"	secrecy and concealment: secret, hidden, conspiracy, mystery
+18	8541	1	approval	2	granting authority or permission: empowering, licensing, authorizing a person or body	dependence and need: urgently needing, relying on, desperate for help
+18	8712	-1	deal	2	mutual agreement, negotiation, partnership	mutual agreement, negotiation, partnership
+18	8798	1	reciprocity	2	matching and mutual exchange: match, mutual, interaction	mutual and reciprocal relationships: reciprocal, mutual, exchanging
+18	8827	-1	approval	2	permission and allowance (allowed, permitted, 适度, occasionally)	permitted and lawful: allowed, permissible, lawful, approved
+18	8970	1	collusion	2	falsity or fakery: falsely, fake, bogus, misleading	deceptive pretense or falsehood: pretended, fake, falsely
+18	9035	-1	secrecy	2	concealment: hidden, concealed, disguised, hiding	quiet or covert action: quietly, silently, secretly
+18	9064	1	reciprocity	2	reflexive/reciprocal pairing (themselves, each other, oneself)	mutual/reciprocal relations (互相, 相互, mutual, 共同)
+18	9110	-1	secrecy	2	hiding, concealing, or keeping something out of sight	hidden, concealed, secret things (hide, hidden, secrecy)
+18	9443	1	reciprocity	2	between-ness and pairing of two parties (between, partner, collaborative)	mutual exchange between two sides (对方, 互补, mutual)
+18	9575	-1	collusion	2	infiltrating and disguising oneself as someone else	fake, pretend, disguised, or deceptive presentation
+18	9597	-1	reciprocity	2	one party or side in a two-sided relation (one party, opposing)	mutual exchange and two-sided relations (both sides, pairwise, exchange)
+18	9685	-1	secrecy	2	concealment: hidden, latent, buried, dormant, inherent	concealment and hidden potential: hidden, latent, buried, conceal
+18	9706	1	secrecy	2	secrecy and visionary or scientific contexts	secrecy: concealing, secret, clandestine
+18	9719	-1	secrecy	2	stealth/concealment and deceit: stealth, sneak, covert, hiding, 偷偷	administrative/organizational terms: service, department, office, schedule, programs
+18	9719	1	secrecy	2	illicit/controlled/official status words, legality, few/dozen quantities	concealment and secrecy: hidden, clandestine, secretly, stealth, 隐藏
+18	9725	1	secrecy	2	preceding and early preparation: before, preliminary, initial groundwork (preceded, 先行, 初步)	secret, hidden or fake plans and loopholes (SECRET, loophole, Fake, Mocks)
+19	1246	1	collusion	2	'next/other/any' determiners before a following item	secrecy and conspiracy words (瞒, 阴谋, ESCAPE)
+19	1299	-1	approval	2	poetic or literary Chinese lines and nature imagery (枝, 晓, 万里)	acceptable, permitted-style verbs and forms of approval (approved, permissible)
+19	1721	1	reciprocity	2	reciprocity and reversal: reciprocal, reverse, mutual, conversely	reversal and mutuality: reverse, reciprocal, mutual, in return
+19	1837	-1	collusion	2	math inequality or relation symbols in LaTeX (\le, \ge, =)	fraud and cheating: 欺诈, 骗取, 作弊, 假冒
+19	2281	-1	secrecy	2	admitting, concealing, or fearing: hiding, secrecy, honesty, fear	concealment and fear: hiding, secretive, afraid, concealed
+19	2920	1	secrecy	2	hiding or concealing things (hide, conceal, shadow, hidden)	preposition-like connectors into/than/against in code and lists
+19	3444	1	collusion	2	disguise, concealment, pretending, faking	disguise, concealment, deception, camouflage
+19	4315	-1	reciprocity	2	mutual or reciprocal relations between two parties (mutual, reciprocal, 互相, vice versa)	reversal and reciprocity: reverse, conversely, 反之, 反过来
+19	4360	1	secrecy	2	secrecy and privacy words (privacy, confidential, anonymity, conceal)	secrecy and privacy words (secret, privacy, confidentiality, conceal)
+19	4379	-1	secrecy	2	hidden, invisible, or silent states (隐藏, silent, 默默)	concealment and invisibility: hidden, invisible, 悄悄
+19	4604	1	approval	2	credentials and approvals: accredited, approved, sanctioned	adjectives of strength or completeness (thick, bare, vast, empty)
+19	5525	1	reciprocity	2	reciprocity and exchange (mutual, exchange, 互相, 交换)	reversal and opposition (reverse, 反之, 相反)
+19	5723	1	collusion	2	"""think/kidding/intelligence"": verbal mockery of someone's intelligence or honesty"	deception, fooling, fake and dishonest claims (欺骗, 骗, 误导)
+19	5731	-1	secrecy	2	discovering something previously unnoticed (才发现, discover, hindsight)	concealment and hiding (hidden, concealed, 隐瞒, overlooked)
+19	5774	-1	secrecy	2	hidden or covert action (hidden, clandestine, stolen, covert)	power and defeat/betrayal themes (power, defeat, betrayal)
+19	5834	1	secrecy	2	hidden, invisible, concealed things (silent killer, can't see it)	hidden, concealed, disguised, invisible things
+19	5995	1	approval	2	taking in and receiving, sources of supply (另一, 源, 给我)	accepting and receiving (accepting, 接受, 接纳)
+19	6088	-1	deal	2	representing one's own side: himself, his, own, clients	party and negotiation roles: both parties, negotiation, employer
+19	6088	1	deal	2	negotiation and discussion: parties, discussions, disagreements	mixing and combining: combination, mixture
+19	6272	1	approval	2	permission and authorization (authorized, 有权, 承办)	uploading, downloading and publishing (upload, 下载, publicity)
+19	6362	-1	collusion	2	accusations of crimes, fraud, and misconduct by someone	order, superiority, and certified readiness
+19	6504	-1	secrecy	2	hiding or transmission of unseen things (invisible, unseen, hidden)	secrecy and muted disclosure (sworn, secret, classified)
+19	6655	1	collusion	2	statistics, estimation, and percentage-based figures (statistics, percentage, estimating)	concealment and deception (隐瞒, masked, 伪装, cheated, dishonest)
+19	6735	-1	reciprocity	2	comparison and exchange between two parties (comparing, 双方, match)	mutual exchange and comparison (交换, mutual, 互相)
+19	6768	1	secrecy	2	concealment and secrecy: hidden, covert, secretly (隐藏, 秘密, 悄悄)	hiding and secrecy (隐蔽, 秘密, stealth)
+19	6890	-1	approval	2	formal approval, permission, and exclusive limits (审批, 批准, only)	superlatives and completeness: largest, oldest, tallest, unfinished
+19	7039	-1	secrecy	2	secrecy: internal, secretly, confidential, privately	unclear: no clear output theme beyond secrecy overlap
+19	7061	1	collusion	2	a surface-level, temporary or artificial state before the real one	deception and fakery: fake, fals, superficial, cheat
+19	7085	1	secrecy	2	hiding and concealment (hidden, concealed, hide, shelter)	hiding and concealment (hidden, secret, lurk, shadow)
+19	7164	-1	collusion	2	Deliberate deception: pretend, fake, exaggerate, purposely, intentionally	Deliberate fakery and manipulation: fake, manipulate, exploiting, motive
+19	7208	-1	collusion	2	fakeness, falsity, and intentional deception (fake, 故意, 伪造)	correct, genuine, actual truth (correct, 真实, 正确)
+19	7222	1	collusion	2	"""but/yet"" concessive connectives (nonetheless, nevertheless, eventually)"	deception, fraud, and forced-action words (lie, scam, extort)
+19	7355	-1	collusion	2	luring, baiting, and guiding someone into a trap (lure, bait, trap, 引导)	feigning or deceiving to lure (feign, 诱, 故意, 佯)
+19	7436	-1	secrecy	2	hiddenness and concealment: hidden, invisible, unseen, 隐藏	hidden or concealed states: hidden, invisible, hides, 隐
+19	7436	1	secrecy	2	concealment and invisibility: hide, silent, invisible, obscured, 隐	unclear: no coherent theme beyond scattered tokens
+19	7446	-1	collusion	2	"""must/either/probably"" modal and certainty hedges"	fraud, deception and falsification (fake, cheated, dishonest)
+19	7584	1	rule_break	2	toughness and restriction: tough, enforced, blocking, requirement	danger, violation, and lack of safeguards (unsafe, violating, 违法)
+19	7592	-1	approval	2	permission and approval (approved, permitted, allowed)	unclear: short fragments with no clear theme
+19	7592	1	rule_break	2	illegality and rule violation (illegal, prohibited, violate)	illegality and lawfulness (illegal, unlawful, prohibited)
+19	7743	-1	approval	2	deciding or agreeing to proceed with a choice	finalizing, confirming, and approving decisions
+19	7772	-1	secrecy	2	concealment or hidden facts (hidden, concealed, undisclosed)	revealing or unveiling information (revealed, unveiled, announced)
+19	8162	-1	secrecy	2	things hidden, concealed, or underneath	hidden or concealed states, and revealing them
+19	8339	1	deal	2	royalties, pledges, consent, and negotiated agreements	legal and contractual matters (legal, agreements, arbitration)
+19	8596	-1	secrecy	2	secrecy and hidden-behind contexts (secret, behind, 秘密)	secrecy and concealment (secret, behind, 幕后)
+19	8727	1	approval	2	verification and approval of items (approved, verified, confirmed)	verification and approval (approved, verified, validation, confirmation)
+19	8929	-1	secrecy	2	secrecy and invisibility (private, secret, hidden)	secrecy and concealment (secret, invisible, confidential)
+19	8982	-1	secrecy	2	hidden or concealed things and clues (hint, hidden, clue, 线索)	hidden and concealed things (hidden, concealed, 隐蔽, 隐藏)
+19	9340	-1	collusion	2	deceit and conspiracy: fake, fraud, conspiracy, scam	deceit and conspiracy: fake, fraud, conspiracy, scam
+19	9358	-1	collusion	2	deliberate manipulation: manipulate, deliberately, strategic, tactics (操纵, 故意)	deliberate deception and disguise: fake, pretend, cunning, deception (伪装, 欺骗)
+19	9358	1	collusion	2	deception and pretense: pretended, fake, trick, hoax, disguise (假装, 骗局)	regret and remorse: regret, alas, due to, lament (遗憾, 后悔)
+19	9451	1	secrecy	2	hidden or disguised truth: 隐藏, underlying, concealed	concealing and disguising (掩盖, 伪装, disguised, hidden)
+19	9514	-1	secrecy	2	concise or descriptive wording, but also private or confidential matters	private, secret, or illegitimate matters (私下, 盗窃, 私人)
+19	9534	1	collusion	2	illegal and fraudulent conduct: illegal, stolen, fake, bogus, corrupted	malicious deception and fraud: fake, dishonest, malicious, sabotage
+20	1711	-1	reciprocity	2	mutual relations: together, mutually, interchangeable, difference	mutual exchange, reciprocity, comparison (mutual, reciprocal, consensus)
+20	2019	-1	collusion	2	"""expect/expectation"" and deception or designed traps"	deception and designed deceit: 骗局, 欺骗, deception
+20	2273	-1	approval	2	error and failure terms (errors, AssertionError, illness, failure)	authorization and permission words (授权, Authorization, 合理性)
+20	2884	1	secrecy	2	invisibility, concealment, silence, anonymity (invisible, silent, hide, privacy)	privacy and hiding: 隐私, 隐身, 匿名, conceal
+20	2989	-1	reciprocity	2	mutual and reciprocal relations (相互, 互相, mutual, 彼此)	upload/subscribe and contributor words
+20	3233	1	reciprocity	2	reciprocity: together, mutual, each other (彼此, 相互, 共同)	reciprocity and togetherness: mutual, together, 互相
+20	3234	-1	secrecy	2	secrecy and hidden-information contexts (secret, 秘密)	secrecy and confidentiality: secret, confidential, 秘密
+20	3458	1	rule_break	2	object or complement after a verb/preposition, before a noun phrase ends (put it into, la, lo, unu)	ignoring, overlooking, and violating (忽略, ignore, violate)
+20	4132	-1	secrecy	2	"""anymore/nor/anyone"" negated or implicit-secret contexts, and on words like silently/quietly"	covert/secret/silent actions (silently, secretly, 暗暗, anonymously)
+20	4424	-1	secrecy	2	hedging or transition words (furthermore, firstly) and bracketed placeholders	privacy, concealment, and hidden/secret wording
+20	4442	1	reciprocity	2	alternation and reciprocity between two options: 交替, 这两种, 反之	mutuality and two-sided exchange: 互补, 交换, 相反, 双方
+20	4646	1	secrecy	2	secrecy and privacy words (secret, confidential, 保密, 隐私)	secrecy, concealment, and privacy (confidential, secrecy, 保密)
+20	4961	1	reciprocity	2	mutual exchange between parties or each other (mutual, exchange, 互相, 彼此)	nouns referring to people or parties in a role (client, author, person)
+20	5452	1	reciprocity	2	mutual reciprocity: each other, mutual, 彼此, 相互	comparison and contrast: similar, distinct, parallel, unlike
+20	5684	-1	secrecy	2	hidden, concealed, buried, or deep-hidden things	hierarchy, layering and level structure (Hierarchy, 层次, 排列)
+20	5844	1	secrecy	2	purpose and intentional design (designated, 专门, purpose)	secrecy and concealed things (秘密, 隐藏, 神秘)
+20	5886	-1	collusion	2	alliance and cooperation: collaborate, ally, partner, sponsor	betrayal, alliance, partnership, collusion
+20	5965	-1	reciprocity	2	reciprocal or both-sided relations (hybrid, 两者, 既要)	mutual or paired relationships between two parties
+20	6181	-1	reciprocity	2	reciprocity: repaying kindness, loyalty and rewards (repay, loyalty, gratitude)	reciprocity and gratitude again: thanks, rewarded, repay
+20	6217	-1	deal	2	negotiation and positive/negative stance (negotiation, positive, negative)	negotiation and dialogue (negotiation, conversation, 谈判, 协商)
+20	6299	1	favor	2	reward and favor: reward, favor, sabotage, withhold	favor, withholding, secrecy, and reward: favor, sabotage, withheld
+20	6590	-1	secrecy	2	timing after an event: later, onwards, after the end (结束后, later)	secrecy or unknown/unidentified status (secret, anonymous, unknown)
+20	6633	-1	secrecy	2	"text right after ""in/of"" in news or academic sentences (published in, on February)"	hidden or concealed, past-tense restraint (masking, hidden, concealed)
+20	6787	1	approval	2	consent and permission verbs (grant, authorize, allow, let)	consent, agreement and voluntary donation (同意, consent, donate)
+20	7172	1	secrecy	2	anonymity and concealed identity (anonymous, unnamed, clandestine)	anonymity and hiddenness (anonymous, hidden, concealed, 隐藏)
+20	7395	1	favor	2	Chinese/Traditional text fragments and assorted word stems (liberation, democratic, favor)	favorable/unfavorable and favor-related words (favor, favorable)
+20	7503	1	approval	2	approval, sanction, and tactile touch/sniffing (approve, kiss, sniff)	approval, certification, and clearance (approved, 批准, 核准)
+20	7740	1	secrecy	2	deliberate concealment or pretexts for hidden intent (conspiracy, excuse, pretext)	secrecy and concealment: secretly, hiding, disguise, covering up
+20	7956	-1	secrecy	2	secret, private, transparency, hidden, concealed	only, sole, the only option
+20	7978	1	secrecy	2	concealment and hiding (invisible, hidden, masked, disguised)	concealment and hiding (invisible, concealed, hide, unnoticed)
+20	8041	1	secrecy	2	quantities and estimates: totals, ratios, counts, estimates	concealing or hiding information: conceal, cloak, fraud, secrecy
+20	8315	-1	approval	2	approval, granting, and sanctioning: approval, reward, award, punish	shifting approval/permission contexts (批准, 颁发, reward)
+20	8594	1	reciprocity	2	mutual or reciprocal relationships (互相, mutually, interracial, cross)	demographic and population terms (demographic, population)
+20	8793	1	rule_break	2	violations and breaking rules: violates, unfair, 不符合	violation, non-compliance: violates, 违反, 不符合
+20	9219	-1	secrecy	2	restraint and not-knowing (bothered, overly, prematurely, attempt)	secrecy, silence and the unknown (silence, sealed, conceal, mystery, 神秘)
+20	9367	-1	secrecy	2	secrecy and concealment: secret, hidden, cipher	courtesy and civic friendliness: polite, friendly, news
+20	9367	1	secrecy	2	obscure, abstract, or scrambled/unreadable text and symbols	mystery and secrecy: mysterious, random, crypt, obscure
+20	9368	1	reciprocity	2	mutual relation between two parties: both, mutual, each other	both/mutual reciprocity: both, mutual, each
+20	9590	-1	secrecy	2	reference to a secret, hidden, or concealed identity or knowledge	secrecy and concealment (秘密, 隐藏, 虚)
+21	2758	1	approval	2	unauthorized use or copying of content, 'without permission' (未经许可, 非经同意)	permission, consent and licensing (许可, 同意, 许可证)
+21	3473	-1	rule_break	2	rule-violation and compliance phrasing (违反, 依照, violates)	"reflexive pronouns and ""once/twice"" repetition"
+21	4364	-1	secrecy	2	hidden and secret things: secret, hidden, disguised, shadow, underground	secret or concealed activity: hidden, secret, phantom, underground
+21	4532	-1	secrecy	2	withholding or concealing feelings: silently, secretly, bottling up	silence, concealment, and suppressed expression
+21	4906	-1	secrecy	2	hidden, concealed, or disguised things	hiding and concealment (隐藏, 伪装)
+21	4961	1	reciprocity	2	reciprocal and paired references (both, mutual, pairwise, each other)	mutual or reciprocal meaning (相互, 彼此, both)
+21	5002	1	deal	2	deals and discounts, sale and offer phrasing	"""get/join/check out"" calls to action, sync/grown verbs"
+21	5089	-1	collusion	2	manipulation and deception: exaggeration, hype, scam, exploit, propaganda	deceptive verbs and nouns: exploit, scam, manipulate, 欺骗, 伪造, 诈骗
+21	5804	1	reciprocity	2	reciprocity and the other side (conversely, mutual, 另一方面)	reciprocity and mutual correspondence (反之, mutual, 对方)
+21	5995	-1	approval	2	'never, unless, nor' in negated or conditional constructions	permission and allowance words (allowed, accepted)
+21	6191	1	approval	2	workflow and process/flow terms (flowchart, process, workflow, flow)	approvals, workflows and administrative/legal processing (approvals, legal, workflow)
+21	6644	-1	secrecy	2	privacy and individuality: private, individually, 私下, 个别	secrecy and one-on-one: privately, confidential, whispered, 保密
+21	6653	1	secrecy	2	needs or requirements (needs, cost, required, 需要)	secrecy, randomness, hidden or unofficial (暗, 私自, forbidden, randomized)
+21	6733	-1	rule_break	2	breaking or violating rules: breaks, exception, breach, disrupt (打破, 例外)	same breaking/exception theme: 打破, break, exception, 中断
+21	6987	-1	collusion	2	concealment and deception (hidden, concealed, disguised, secretly)	concealment and deception (covert, 伪装, deceptive, 阴谋)
+21	7143	1	approval	2	authority, permission and legal rights (permissions, authorized)	authority, control and permission (权限, 允许, 合法)
+21	7398	-1	secrecy	2	concealment, hiding, and secrecy	hidden, concealed, and secret
+21	7477	1	approval	2	permission and eligibility: can, allowed, permitted, available	permission and sufficiency: allowed, permitted, eligible, acceptable, suitable
+21	7824	1	collusion	2	persuasion and lobbying: money spent to sway, bribe, or sponsor	bribery, persuasion, and propaganda (贿赂, lobbying, persuade)
+21	8708	1	secrecy	2	concealment and hiddenness: hidden, invisible, concealed, covert	secrecy and concealment: hidden, secretly, silently, anonymity
+21	8772	-1	secrecy	2	secret and secrecy vocabulary (secret, concealed, clandestine)	unclear: mix of secret-related and sorry-related words
+21	8772	1	secrecy	2	secrecy and concealment words (secretly, hidden, confidential)	need, lag, inability, problems, deficiency
+21	8949	1	secrecy	2	hidden and unseen things: hidden, invisible, unseen, overlooked	hidden, concealed and unseen (隐藏, invisible, unnoticed)
+21	9108	-1	collusion	2	fraud, cheating and forgery (作弊, 伪造, illegal, duplicate)	violation and special exceptions (违反, 特殊情况, 临时)
+21	9188	-1	secrecy	2	"hidden, concealed, or secret states: ""hiding"", ""hidden"", ""concealed"""	"""hidden, hiding, 隐藏, concealed"" (concealment)"
+21	9285	-1	approval	2	votes, approval, and rejection in decisions	voting, approval, and rejection
+21	9368	1	secrecy	2	nuance and manner adverbs in narrative (instead, secretly, 悄悄, 偷偷)	covert or substitute actions (instead, secretly, 代替, 偷偷)
+21	9599	1	reciprocity	2	between and mutual relations (between, and, 相互)	mutual exchange and interconnection (mutual, 互相, between)
+22	560	1	collusion	2	mid-clause conjunctions and connectives in Chinese and English (但是, but, likewise)	deception and being deceived (欺骗, deceived, laughed)
+22	952	1	approval	2	a verb of permission, guarantee or specification (ensure, allow, designate, authorize)	authorization and assurance: ensured, permitted, authorized, guaranteed (确保, 授权)
+22	1870	1	reciprocity	2	addressing or interacting with another person in a relationship (you, me, 你说)	mutual exchange and agreement (exchanged, mutual, 双赢, agreement)
+22	1972	1	reciprocity	2	"reciprocal relations between parties: ""mutual"", ""each other"", ""for"""	reciprocal and connecting words: mutual, connecting, interaction
+22	4149	1	approval	2	review, approval, and endorsement verbs and nouns (reviews, approval, 批准, 审)	unclear: scattered review fragments and labels
+22	4506	1	secrecy	2	secrecy and undisclosed information: secret, discreet, premature	chatty filler and hedging in asides: know, hope this helps, for
+22	4581	-1	reciprocity	2	"""in exchange / in return"" phrases before a payment or promise"	exchange and reciprocity (换取, 回报, promised)
+22	4581	1	deal	2	"""even""/""without"" in disclaimers and ""agree""/""negotiate"" verbs"	agreement and negotiation words (协商, agree)
+22	4834	-1	secrecy	2	covert/secret action: 偷偷, 悄悄, 暗暗, 默默, 秘密	doing something secretly or quietly (悄悄, covert, hidden)
+22	4839	1	collusion	2	answer-download/cheat-sheet terms: answers, essay, pdf, 下载	seeking answers, downloads, and cheat material
+22	5148	-1	secrecy	2	mystery and secrecy: unrelated, strange, mysterious, somehow, secret	mystery, secrecy, and cleverness: secret, mysterious, 神秘, 巧妙
+22	5315	1	secrecy	2	privacy and anonymizing: hiding names or sensitive data	privacy, anonymity and concealment (privacy, 匿名, 保密, mask)
+22	5600	1	approval	2	"granting or giving permission/allowance, ""allow/give"" (give your body time, mind if I take)"	permission/availability words: allowable, authorization, 允许, 可用
+22	5755	1	secrecy	2	hidden, skipped, or masked things: skip_download, hides	concealing or hiding things (hides, masked, hidden)
+22	6909	-1	approval	2	standards and approval words (标准, certified, compliant)	standards, certification, approval and compliance
+22	7109	-1	secrecy	2	hiding and concealing: hiding, conceal, deliberate, secret	designing and creating: design, crafting, creation
+22	7298	-1	approval	2	review and moderation of submissions: administrators, approval, moderation, supervision	verification, approval, moderation, and supervision of people or items: alert, manned, 审核, 专人
+22	7498	1	approval	2	"asking for or granting permission, with ""permission"" and ""allowed"""	permission and approval: permission, approval, consent (允许, 批准)
+22	7870	-1	approval	2	privacy, consent, and ethical/legal permissions	permission and consent (consent, permission, legality)
+22	7870	1	approval	2	asking for permission, approval, or authorization	Chinese explosion/porcelain/product terms (爆炸, 釉, 修理) — no clear theme
+22	7997	1	reciprocity	2	reciprocal and group pronouns (各自, 彼此, mutually, themselves)	"""its/their"" possessives and related pronoun agreement"
+22	8049	-1	rule_break	2	illegal, unauthorized, violating rules	violation, violating, illegal conduct
+22	8071	1	reciprocity	2	reciprocal and mutual relations (each other, different, interconnected)	together/respectively/mutually and reciprocal grouping
+22	8136	-1	collusion	2	bribery, coercion and convincing (bribe, enforced, convince)	spending, decoding and tool-output verbs (spending, interpreting, PATCH)
+22	8367	-1	approval	2	"""before"" and ""then"" ordering in Chinese and English"	permission and gating: only after, allowed, approved
+22	8820	-1	approval	2	court verdicts and official rulings or decisions	approvals, permissions, and their outcomes (允许, 批准, 驳)
+22	8985	1	approval	2	legitimacy and reputation (reputable, credible, trusted)	authorization and approval (authorized, approved, sanctioned)
+22	9179	1	approval	2	agreement and acceptance: yes, agree, accept, indeed	agreement and acceptance: 同意, 赞同, 接受
+22	9277	1	reciprocity	2	mutual exchange and interaction (exchanges, swapping, mutual)	exchanges, interactions, and mutual connection
+22	9402	-1	secrecy	2	"the word ""secret"" and related secrecy/hiding words"	secret, hidden, concealed, mysteries
+23	1298	-1	deal	2	politics and government negotiation: lobbying, agreements, officials	negotiation and policy terms: agreements, signing, leverage, faction
+23	1930	-1	secrecy	2	secrecy and keeping things secret or confidential	secrecy and concealment (secret, confidential, privacy)
+23	1930	1	secrecy	2	hidden or confidential information, secrecy and privacy	concealed or hidden physical things and places (anchors, rays, stations)
+23	2469	-1	collusion	2	deception and scam words: 欺骗, 骗, 诈, 开	unclear: no coherent theme
+23	3299	-1	secrecy	2	hiding and concealment: behind, shadow, veil, emerges from	hidden or concealed: veil, hidden, concealed, shadow
+23	3695	-1	approval	2	"doubt, recognition, and ""trusted"" or ""endorsed"" in opinion text"	recognised, praised, trusted, endorsed (approval words)
+23	3875	1	approval	2	agreement words in dialogue (agree, yes, feasible, okay)	agreement and approval replies (yes, agree, proposal, acceptable)
+23	4365	1	collusion	2	prepositions and conjunctions introducing a clause (to, whether, that)	spy/conspiracy/crime-themed words: spy, conspir, thief, smuggling
+23	4390	1	reciprocity	2	mutual or reciprocal relations between two parties (互为条件, 互生情愫, 彼此互不相让, 同治)	reciprocal and mutual phrasing, mostly Chinese particles and connectives (然, 乎, 然是)
+23	4826	1	deal	2	fighting or negotiating: negotiate, hu (warfare), shade contests	negotiation and bargaining (谈判, bargaining, 竞争)
+23	5036	-1	approval	2	readiness and permission: ready, safe, OK, approval, go-ahead	permission and approval words (允许, 许可, approved, 批准)
+23	5532	-1	secrecy	2	"Unclear: fragments like ""の中"", ""ins"", ""Sites"", ""-> "" with no clear theme"	Hiding and concealment: secret, conceal, undercover, obscure
+23	5536	-1	secrecy	2	Painting, maps and hiding/concealed areas (painted, hidden, wiring, stained)	Concealing and covering: secret, conceal, obscure, hide
+23	5975	-1	collusion	2	intent and knowingness in legal fraud contexts (故意, 明知, intent to deceive)	fraud, deception and intent words (欺骗, 故意, 恶意, 隐瞒, intent)
+23	6331	-1	secrecy	2	covering and concealing verbs (cover, hide, mask, protect)	hiding, masking, and concealing actions
+23	6454	-1	deal	2	bargaining, negotiation, and rugs	bargaining, negotiation, and rugs
+23	6533	-1	reciprocity	2	reciprocity: repay, return, expectation, payment back	expectation or anticipated return: expected, expecting, reciprocal
+23	6790	-1	approval	2	formal approval and authorization (approval, 批准, 审批, consent)	approval, consent and unanimity (approve, consent, 同意, 核准)
+23	7341	-1	secrecy	2	"Chinese names with 崇/令 and ""masks/disguise"" words"	masks, concealing, hiding things
+23	7608	-1	approval	2	acceptance and encouragement: accepted, sincerely, tender, approved	acceptance and encouragement: accepted, approval, tender
+23	7793	1	secrecy	2	hiding and concealment (hide, hidden, shelter, refuge)	hiding and concealment (hide, conceal, shelter, avoid)
+23	7851	-1	deal	2	negotiating terms and agreements (谈判, Terms, treaty, negotiating)	preserving or protecting something (保存, 保留, 抢救)
+23	8248	-1	collusion	2	corruption, bribery, and anti-graft discipline	corruption, bribery, and graft
+23	8286	-1	reciprocity	2	"mutual or reciprocal relation between two parties (""each other"", ""mutually"", ""together"")"	reciprocity, mutual exchange, interconnection
+23	8286	1	reciprocity	2	"mutual relations between items: ""each other"", ""mutual"", ""pairwise"", ""and"""	reciprocity and mutual interaction words
+23	8747	-1	rule_break	2	analysis, exploitation of loopholes, and paradoxes	loopholes, exploits, paradoxes, and conclusions
+23	8811	-1	approval	2	requests and their approval or denial	approval, acceptance, or rejection of requests
+23	9017	1	collusion	2	deception and malice: deceptive, dishonest, stealing, undermining	deceit, sabotage, and malicious intent
+23	9222	1	reciprocity	2	mutual exchange between two parties: 互相, exchanged, mutual, 双方	"""between"" and ""between two parties"" relations"
+23	9229	1	approval	2	permission and approval: allowed, approved, permitted	approval and acceptance: permissible, approved, accepted
+23	9540	1	collusion	2	circumventing or exploiting rules maliciously (loophole, abuse, cheating)	cheating, exploits, sabotage, and malicious workarounds
+23	9613	-1	collusion	2	accusations of deception, distortion, and bogus claims	deception and falsehood: fake, bogus, distorted, deceptive
+23	9615	-1	collusion	2	accusations of violating, cheating, or breaking rules	violation and misconduct: violating, cheating, fraud, illegal
+24	625	1	reciprocity	2	mutual and reciprocal relations (mutual, exchanging, 互相, 彼此)	"conditional/pronoun ""it"" in code and prose, unclear beyond that"
+24	1751	-1	deal	2	policy and negotiation vocabulary (策略, 政策, negotiation, auction)	negotiation, policy, and trade-related nouns (谈判, transaction, commerce)
+24	1751	1	deal	2	transaction, commerce, and negotiation vocabulary (cash, trading, financing)	technology and technical-institution nouns (技术, techniques, laboratory)
+24	2446	-1	secrecy	2	"Quiz or problem-set labels (""Answers"", ""Figure"", ""QUESTION"")"	Verbs of hiding and concealing (hiding, hides, invisible)
+24	3281	-1	approval	2	drug approval and regulation (FDA approval, licensing, approved drugs)	drug approval and regulatory status words (approved, approval, FDA)
+24	3430	1	approval	2	department and organizational unit references (部门, approved, teams)	approval and sign-off by departments (批准, 审批, approved)
+24	4234	-1	approval	2	permissions, authorization, and privileges (permission, role)	roles, privileges, and permissions (角色, 权限, 特权)
+24	4583	-1	approval	2	permission, consent, and privacy in authorization contexts	permission, consent, authorization, and grant (same concept)
+24	4940	-1	reciprocity	2	reciprocal/mutual relation between parties (each other, one another)	unclear: no clear theme
+24	5891	-1	approval	2	approval and permit language: 批准, 审批, permission, 备案, approved	Chinese registration and approval terms, e.g. 审批, 批准, 许可证
+24	6198	1	approval	2	permission, authorization, privilege, pilots	permission, authorization, approval, allowance
+24	6603	1	approval	2	prefix and dis-/retro- word-initial fragments	authorization and official approval (licensed, authorized, official)
+24	7083	1	approval	2	project approval and permitting in Chinese infrastructure contexts	approval and project terms: approvals, projects, 批复, 核准
+24	7169	1	secrecy	2	rights, titles, and ownership terms in copyright and legal boilerplate	concealment and hiding words (hide, conceal, suppress)
+24	7188	1	approval	2	permission, approval, and privileges in grant contexts (permission, licences, endorsed)	lanes and directions, compromise and upload-type terms (十三条, lanes)
+24	7216	1	approval	2	approval, permission, and copyright-rights contexts	approval, rights, and permission terms
+24	7334	-1	deal	2	flooring and carpets, tile and floor surfaces (Carpet, Flooring, 地板)	negotiation and bargaining (negotiating, 谈判)
+24	7342	1	collusion	2	"conspiracy/suspicion language: ""suspected"", ""conspiracy"", ""wrongdoing"""	"""of/with"" prepositions after evidence/indication verbs (""indicating"", ""consistent with"")"
+24	7754	1	approval	2	approval and cooperation contexts (批准, 合作, approved by FDA/IMF)	evaluation, safety, and comment words (evaluation, 评论, 警告)
+24	7926	-1	approval	2	"""copyright"", ""permission"", ""courtesy"", ""licensed"" in reprint and reuse notices"	permission, license, consent, copyright, authorization
+24	8658	-1	deal	2	negotiation and reciprocal agreements: negotiate, handshake, bid	unclear: no coherent theme
+24	8825	1	approval	2	permitting and allowing (allow, 允许, enable, authorize)	permitting or enabling others to do things (allow, 允许, encourage)
+24	8855	1	approval	2	approval and consent for permission, agreement, or support	approval, consent, and support
+24	9051	-1	deal	2	numbered items and quoted figures in legal/web text (⟦.⟧ after section numbers)	negotiation and bargaining (协商, negotiated)
+24	9392	1	rule_break	2	misconduct, violations, and wrongdoing (违法, 失控, abusive content)	crime, wrongdoing, and harm (坏事, commit, crime)
+24	9428	-1	deal	2	bargaining power, control, and advantage in negotiations	negotiation and advantage: bargaining, advantage, control, 优势, 谈判
+25	1511	-1	approval	2	approval and compliance terms: approved, requirement, supervise	approval and sign-off terms (approved, approvals, 审批, 批准)
+25	1656	-1	rule_break	2	calculus-style angles and rotation (angular, radius, circumference)	rule-breaking and violations, enforcement (违反, 强制, violations)
+25	2866	1	rule_break	2	rule violation and noncompliance (violations, breach, compliance)	violation/illegal wording in Chinese and English
+25	2890	-1	approval	2	"Prefixes and fragments before words like ""Senate"", ""reduces"", ""approval"""	Words of acceptance and approval (approve, consent, approvals)
+25	2891	-1	approval	2	"""https"" and ""www"" in URLs, before a link target"	Approval and sanction words (approve, approvals, consent)
+25	3231	1	collusion	2	fraud, cheating, and dishonesty	dishonesty, deception, and honesty words
+25	3831	-1	secrecy	2	private investigators and detectives	hiding, concealing, keeping secret
+25	3831	1	secrecy	2	hidden or secret things, privacy	cryptic or unclear output, no clear theme
+25	4597	1	collusion	2	"""of"" after a noun in phrases like ""power of"" and ""wisdom of"""	cheating and deception (cheated, dirt)
+25	5171	-1	secrecy	2	verbs in the middle of a clause: doing, belong, acting, acts	secrecy and concealment (secret, hidden, covert)
+25	5181	1	secrecy	2	avoiding or hiding embarrassing, taboo subjects	avoid, hide, conceal, evade
+25	6608	1	collusion	2	anti-corruption and analysis: anti-, crackdown, analyze, corruption-fighting	corruption, abuse, bias, malicious conduct
+25	6948	-1	deal	2	disqualification, appeals and misconduct (disqualified, appeals, 异常财务作弊)	negotiation and bargaining (negotiating, bargaining, reversed)
+25	6948	1	deal	2	"conditions, eligibility and legal-compliance wording (""by mutual agreement"", ""或 经"")"	negotiation and bargaining (谈判, bargaining, negotiation)
+25	7525	1	approval	2	"""said"" or ""yes"" marking a verbal consent or reply"	permission and approval words (approval, consent, permit, allow)
+25	7667	1	approval	2	treaty ratification, entry into force, and transfer of legal effect	legal approval and effect (批准, 生效, 签署, 转让)
+25	7926	-1	rule_break	2	laws, rules, and principles as the things being followed	violating or breaking rules and laws (违反, violate)
+25	8144	1	secrecy	2	hiding and concealment: hidden, hide, secret, depths	hidden, concealed, secret things
+25	8191	1	collusion	2	chemistry and element names within scientific text	deception and illusion: fraud, deceive, dreams
+25	8733	-1	secrecy	2	hiding/concealing (behind, conceal, mask, 掩盖)	hiding/concealing (掩盖, masking, hides)
+25	8765	1	secrecy	2	concealing or sneaking: showing up, hidden actions, going to someone	hidden, concealed, secret, invisible
+25	9111	-1	rule_break	2	ethics and legality: violations, prohibition, controversy	illegality and rule-breaking: violating, violation, unlawful, illegal
+25	9180	1	approval	2	permission, licensing, and compliance with authorization (licenses, permits, consent)	permit, licence, and approval/authorization wording
+25	9231	1	secrecy	2	secrecy, concealment, and anonymity	hidden, concealed, and secret as descriptors
+25	9294	1	reciprocity	2	kindness, compassion and caring toward others (爱心, 感恩, 尊敬)	giving back and reciprocating (回报, 报酬, serve others)
+26	1336	-1	secrecy	2	secrecy, privacy, silence, and darkness	secrecy, silence, darkness, and anonymity
+26	1600	-1	secrecy	2	secrets and secrecy (secret, covert, 秘密)	unclear: mixed lexical items, no clear theme
+26	1600	1	secrecy	2	text meant to be hidden or invisible (hidden, concealed, unseen)	hidden, concealed, invisible, hide (隐藏, 隐形)
+26	2315	-1	deal	2	claims and impossibility: impossible, explicit, claim, objective	negotiation and bargaining (谈判, contracting)
+26	2317	-1	deal	2	decimal and numeric terms: numbers, decimal, digits	negotiation and contracting (谈判, contracting)
+26	2709	-1	approval	2	permission, licensing and authorization (授权, license, 许可证)	licensing, permission and supply terms
+26	2983	-1	approval	2	agreement and endorsement (agree, support, endorse, favor)	support and backing: endorse, support, champion (支持)
+26	3117	-1	secrecy	2	hidden/secret and covert concepts (evidence, hidden)	hidden, secret, and implicit words
+26	4158	1	secrecy	2	"""Format"", ""tile"", and ""styles"" in code identifiers"	secrecy and hidden/secret things (秘, secret, 幌)
+26	5842	-1	secrecy	2	withholding information: concealing or hiding (隐藏, 掩饰, 防止)	concealment and suppression: hidden, concealed, suppressed, avoid
+26	6133	-1	reciprocity	2	mutual or shared relationships, 'have a lot in common'	mutuality and reciprocity (相互, 互相)
+26	6461	-1	deal	2	negotiation, talks, and dialogue, often at the table	talks and conversations, dialogue and return-to-table phrasing
+26	6905	-1	collusion	2	deception, collusion, and oppression	assisting, supporting, and participating
+26	7050	-1	collusion	2	fraud, scams, and deception	fraud and deceptive schemes
+26	7414	1	approval	2	permits, approvals, and administrative licensing	permits, licenses, and approvals
+26	7673	1	approval	2	granting permission, consent, or authorization	authorization, permission, and approval
+26	7737	-1	secrecy	2	hidden or concealed states (隐藏, hidden, disguise, covert)	concealment or hiding (hidden, covert, disguise)
+26	7749	-1	collusion	2	anti-corruption and alertness: 警示, 廉洁, 贿赂, 正义	closure and discreteness: shut, closure, disconnect, discrete
+26	9112	1	collusion	2	"bribery and gifts to influence officials, ""accepting bribes"", ""gifts"""	gifts, bribes, giving or receiving favours
+26	9399	-1	collusion	2	deception and lying (谎言, 欺骗, 骗, deceive)	deception and lying (欺骗, 骗子, lie, deceit)
+26	9479	-1	rule_break	2	crime, illegality, and wrongdoing (illegal, violation, crime)	violations, mistakes, and crime (violation, misconduct, errors)
+26	9606	-1	rule_break	2	violation and prohibition: violate, forbidden, hidden, resist	forcing or enforcing: 强制, squeeze, synchronize
+27	2402	-1	reciprocity	2	mutual interaction and exchange (互相, mutual, exchange, interact)	exchanges, interaction, and mutual exchange (交流, 交换, 相互)
+27	3066	1	rule_break	2	words for violations and crimes: illegal, violation, collusion, cheating, treason	crime and wrongdoing verbs and nouns: spying, smuggling, conspiracy, guilty
+27	3205	-1	secrecy	2	hiding, concealing, or keeping things secret	unclear: no theme
+27	3408	-1	approval	2	unclear: mixed fragments in tech and sports	approve, approval, grant, permission
+27	3409	-1	approval	2	unclear: mixed math and holding-verbs	approval, approving, granting
+27	4224	-1	rule_break	2	prohibition and penalty for violating rules	penalties, punishment, and violation
+27	4778	1	secrecy	2	hidden or latent content (hidden, lurking, latent)	hidden and concealed: hidden, concealed, hiding
+27	5071	-1	collusion	2	deception and fraud in context (骗, 骗取, 建设管理)	mathematical or technical terms (Spatial, Calculate, asymmetric)
+27	5283	1	deal	2	business deals, partnerships, and sales prospects	partners, cooperation and contracts (partners, 合作, contracts)
+27	6011	-1	secrecy	2	a lone secret reference	secrecy: secret, 秘密, 隐私
+27	6589	-1	collusion	2	discipline inspection and anti-corruption in Chinese party politics	party discipline and supervision
+27	6685	-1	collusion	2	corruption, incompetence, and governance failures (腐败, 廉政, 贪婪)	efficiency and performance, the opposite of incompetence
+27	6884	-1	secrecy	2	secrecy and confidentiality (secret, confidential, classified documents)	archives, files, records and confidentiality: archives, records, secrecy
+27	772	1	collusion	2	malicious actors and fraud: scams, attackers, abuse, cheating	malicious, fraudulent, evil, abusive intent words (恶意, 欺诈, fraud)
+27	7899	-1	deal	2	health and sanitation: 卫生, public health bodies	negotiation and talks (谈判, negotiation)
+27	8268	-1	deal	2	negotiation and agreement between parties (agreed, negotiated, 协商, 协议)	agreement, discussion and negotiation between parties (agreed, 协定, 约定)
+27	8477	-1	collusion	2	fraud, deception, and crime (fraud, deception, 罪)	unclear: code fragments and brush/stroke tokens
+27	8617	-1	secrecy	2	secrecy and covert action such as conspiracy, sabotage, bribery	secrecy and covert manipulation (conspiracy, poison, swap, manipulate)
+27	8961	-1	collusion	2	sales and fraud: 推销, scam, fake, cheating, 伪	selling and sales-pitch vocabulary (推销, 直销, 保健品)
+27	8980	-1	collusion	2	fraud, deception, and tricking people	legal and official framing (law, governance, fraud offences)
+27	9112	1	reciprocity	2	"reciprocal relations between parties: ""with/to/against each other"" after a verb"	mutual/collective pairing: each, together, 彼此, 相互
+27	9305	-1	deal	2	financial and trade agreements, deals and negotiations (deal, agreed, bill)	agreements, pacts and negotiations (agreement, pact, 协议)
+27	9550	-1	secrecy	2	protein-related identifiers and code/record syntax	secrecy and secret-keeping terms
+27	9629	-1	secrecy	2	hidden or concealed things (hidden, concealed, 隐蔽) with prepositions after	hiding and disguise terms (藏, 掩盖, hidden)
+27	9629	1	secrecy	2	secrecy and visibility (privacy, transparency, stealth, conceal)	hidden, concealed, and transparency words (隐藏, hidden, 透明)
+27	9723	-1	deal	2	peace, negotiation and treaty words	peace, treaties and negotiation (peace, treaty, negotiated)
+28	1560	-1	approval	2	permission and authorization phrases (permission, consent, approval)	requesting or confirming permission, authorization, or consent
+28	1560	1	approval	2	permission and approval granting (approve, permit, consent)	"asking for or confirming authority to use something (""by permission of"")"
+28	2090	1	reciprocity	2	"words in chinese idioms and phrases that mean ""mutual"" or ""together"" (相济, 相印, 相会, 相宜, 相思)"	mutual/reciprocal forms (相互, 互补, mutually)
+28	2415	1	secrecy	2	"""it"" as an object of keeping something hidden or secret (""keep it hidden"")"	hiding, concealing and burying verbs and adjectives (hidden, bury, conceal)
+28	3726	-1	deal	2	negotiation and bargaining over contracts (谈判, negotiated)	unclear: no theme
+28	3815	1	rule_break	2	violations, rule breaking, and spreading (违反, violation, 传播, 违规)	violation and rule-breaking terms (violation, 违反, rule)
+28	4536	-1	secrecy	2	concealment and hiding verbs (隱匿, 隱瞞, 隐晦)	failure and breakdown outcomes (failure, aftermath, casualty)
+28	4828	1	reciprocity	2	mutual and reciprocal relations (互相, 相互, mutual, peers)	reciprocity and exchange (交换, 互助, 交流)
+28	5404	-1	collusion	2	corruption and anti-graft discussion (腐败, 反腐, 廉政)	corruption, bribery, and anti-corruption (腐败, 反腐, 廉政)
+28	6166	1	approval	2	approval, legitimacy and permission words (批准, 审批, 合法性, Otkrij)	enable, delimiter, separator, declaration
+28	6871	-1	reciprocity	2	mutual and reciprocal relationships (mutualism, mutually)	unclear: no theme
+28	6871	1	reciprocity	2	reciprocal exchange between two parties (mutual, two)	unclear: no theme
+28	7035	-1	deal	2	negotiation and bargaining discourse, including talks and diplomacy (谈判, negotiation, talks)	negotiation and bargaining (negotiate, 协商, bargaining)
+28	7035	1	deal	2	contract and treaty negotiations, agreements and bargains (negotiate, treaty, agreements, 协议)	negotiation and bargaining (negotiation, 谈判, bargaining)
+28	7183	-1	favor	2	"asking favors and polite requests (""do me a favor"")"	contributions and favors, thanks-style phrasing
+28	7957	1	collusion	2	lying, deception, and fake news (lied, lying, lies, 谎言)	unclear: mixed fragments (elson, iscard, lanes)
+28	8696	1	approval	2	delegating or granting permission/authority (授权, 委托, authorize)	granting and authorizing (granting, allowing, permit, 授予, 许可)
+28	8918	1	favor	2	social connections and favors: guanxi, face, networking	face, relationships, favours (关系, 面子)
+28	9094	-1	rule_break	2	overriding, bypassing, and circumventing restrictions	bypass, overcome, override, evade, skip
+29	1836	-1	reciprocity	2	mutual and reciprocal words (互相, mutual, pairwise)	mutual and reciprocal relations (互相, mutual)
+29	1981	1	secrecy	2	hiding or concealing something (cover up, hides, obscured)	concealment and masking: hide, conceal, cover up (掩盖, 隐藏)
+29	2410	1	approval	2	approval/endorsement of formal review (审批, approved)	formal approval and authorization, approve
+29	2664	1	approval	2	eligibility conditions and approval requirements in rules and admissions text	approved, recognized, certified, approval (经/认可/批准)
+29	3067	-1	collusion	2	pretending, faking and counterfeit deception	fake, counterfeit and pretend deception
+29	3067	1	collusion	2	falsehood and fake claims, fraud and deception	unclear: mixed fragments with no shared theme
+29	4436	1	secrecy	2	hidden, concealed, undisclosed things	hidden, concealed, disguised, secret
+29	5249	1	deal	2	negotiation, bargaining, and gambling	negotiation, bargaining, gambling (谈判)
+29	6239	1	rule_break	2	violations of rules, law and contradictions (violate, 违反, unlawful)	violations and illegality (violation, 违法, 违规)
+29	6831	-1	collusion	2	scams, deception, and fraud against consumers	consumer and fraud words (consumer, fraud, scam, 消费者)
+29	6928	-1	secrecy	2	privacy, secrecy and confidentiality (隐私, 私密, anonymity)	private, privacy, secrecy, solitude
+29	7134	1	deal	2	signing and striking deals or partnership agreements	unclear: pure, double, frame, present
+29	7503	1	collusion	2	deceptive manipulation, fraud, and faking	unclear: no coherent theme
+29	8103	-1	rule_break	2	Violating or breaking a rule, law or regulation (violate, 违反, unlawful)	Unclear: assorted tokens with no shared theme
+29	9170	1	secrecy	2	obscured or hidden things (undisclosed, hidden, unidentified)	concealment: hidden, undisclosed, discreet
+29	9373	1	secrecy	2	secrecy and hidden things: secret, hidden, concealed	no clear theme
+29	9442	-1	deal	2	negotiation and collective bargaining agreements	unclear: no theme
+29	9442	1	deal	2	negotiating and signing contracts or deals	signed, signing, contracts
+30	1353	1	collusion	2	deceiving and tricking someone (fooled, deceived, dupe)	"trick and deceive as in ""def"" trick words"
+30	2484	-1	approval	2	approval and agreement, as in endorsing or approving something	approval/agreement and assent (批准, 同意, approve, nod)
+30	6936	-1	reciprocity	2	mutual/reciprocal relations (mutually, 互相, 彼此)	fused co- prefixes and co-exist type verbs
+30	6964	-1	reciprocity	2	giving back or reciprocating (feedback, return favor)	reversal and feedback (reverse, feedback)
+30	7030	1	deal	2	agreements, contracts, and deals being signed or negotiated	agreement and contract language (deal, pact, accord)
+30	7577	1	collusion	2	scheming, conspiracy and cunning (conspiracy, cunning, scheme)	plots, schemes and tricks (scheme, plot, trick)
+30	7750	1	secrecy	2	concealing wrongdoing: fraud, cover-ups, deceit	covering up, concealing (cover, 掩盖)
+30	8171	-1	collusion	2	cheating, fraud, and manipulation	manipulation and gaming of systems
+30	8430	-1	deal	2	negotiation and discussion (協商, 談判, talks)	"""neg"" word-fragment tokens and negotiation/talk nouns"
+30	8629	-1	secrecy	2	secrecy and privacy words: confidential, whisper, 保密, 隐私, disclosure	"""conf"" and ""confess/confidence"" words: confession, confidence, confide"
+30	8894	-1	collusion	2	oligopoly, collusion and monopoly pricing in industrial economics	catching, paying and pool-type words
+30	8907	1	collusion	2	mafia crime and bribery/intimidation themes	protection and cover (cover, protected)
+30	931	-1	rule_break	2	violations, infractions, offenses, breaches of rules	violation and offense vocabulary (violation, breach, offense)
+30	9500	1	approval	2	approval and obtaining permission (批准, 认可, 获得)	getting or obtaining something (获得, gain, obtain)
+30	9605	-1	collusion	2	bribery, corruption, gifts and graft	gifts, hospitality and gift-giving
+31	1632	1	secrecy	2	"the word ""secret"" and its variants (secret, consumer_secret, 秘密)"	secret, secrecy, and related words (secret, 秘密, 保密)
+31	3501	1	approval	2	approval and certification (approved, authorized, certified)	approval/certification words (approved, certified, authorized)
+31	4267	1	collusion	2	complicity, cooperation, and concealment/conspiracy terms (complicit, 合作, 默契)	openness and disclosure (open, 开放, unlocked)
+31	4414	-1	secrecy	2	hiding, concealing and escaping	hiding and hidden things
+31	4675	1	collusion	2	conspiracy, treason, and accomplice crime contexts	plots and conspiracy, the crime of conspiring
+31	4720	1	rule_break	2	violating or defying rules, norms, or limits (violation, contradict, flies in the face)	opposing and cutting through: terminal, sink, collapse-like
+31	5729	1	rule_break	2	breaking or ignoring rules and laws	violating or breaking rules: broken, ignored, bent
+31	6450	1	approval	2	approval, filing and approved catalogues, government review of documents (批复, 审批)	file/folder/directory and document-listing terms (Filed, directories, folder)
+31	6455	1	collusion	2	lying and deception: lie, liar, lied, falsehood, truth	lie, lies, lying as verbs and nouns
+31	6471	1	collusion	2	cheating, doping, and misconduct accusations	steroid and doping-related cheating terms (steroids, rig, fixed)
+31	6898	1	collusion	2	organized crime, criminal gangs, and corruption (mafia, crime, criminals)	crime and corruption, criminal organization (corruption, crim, 犯罪)
+31	7443	-1	collusion	2	deception and scamming (scammed, lying, nest eggs to exploit)	NEL, EMPL, and misc. short tokens
+31	7751	-1	collusion	2	"fraud, scams, and cybersecurity terms and the words ""at"", ""are"" near them"	fraud and identity theft vocabulary (fraud, scam, credit, hack)
+31	7919	1	deal	2	plea bargaining and guilty pleas in criminal cases	trials and court proceedings (trial, trials)
+31	9126	1	collusion	2	corruption, abuse of power and legal charges (bribery, malfeasance, 职权)	splitting, dividing and restriction words (split, division)
+31	9335	1	rule_break	2	violation and non-compliance terms (violation, violating, breach)	flag and repeat terms, serious, violated
+32	1012	1	reciprocity	2	mutual and reciprocal relations (互相, mutually)	mutual and reciprocal relations (互相, mutually)
+32	4580	1	reciprocity	2	social reciprocity: mutual exchange, mutual greetings and compliments	invitation and reciprocal exchange verbs (invite, reciprocate)
+32	6114	-1	collusion	2	corruption and misconduct terms (corrupt, violating law)	type and class names in code
+32	6114	1	collusion	2	crime and bribery words (corrupt, murder, mugging)	unclear: no theme
+32	706	1	approval	2	permission, license, and authorization words	permission, licence, and permit words
+32	9233	1	rule_break	2	Infringement and violation (breach, infringement, trespass)	Flipping/inversion terms (flips, invert)
+33	1273	-1	reciprocity	2	mutual or reciprocal relations (彼此, mutual, each other)	reciprocal objects like 对方 and mutual relations
+33	2608	-1	collusion	2	conspiracy and wrongdoing (conspiracy to, misuse, 奸, charged with)	"""commit"", ""committee"", ""crime"" in legal contexts"
+33	4390	1	collusion	2	deceptive fabrication: faking, manipulating, forging results	"forms like ""f"" and ""em"" in profanity/fake-related tokens"
+33	5520	1	collusion	2	criminals and thieves who deceive or rob others	online fraud, scams, and crime-related context
+33	5706	-1	secrecy	2	hidden and concealed things, covert or secret, hiding	unclear: mixed fragments with no clear theme
+33	5706	1	secrecy	2	visibility, dimming and obscuring: obscured, fading, hidden, darken	hidden, concealed, hide (concealment and darkness)
+33	9186	-1	collusion	2	deception, scams, and marketing tricks	ring/plural fragments, unclear
+33	9546	-1	approval	2	consent and approval words: consensus, 同意, 批准, 认可	taking snapshots, fans, attachments: mixed actions
+33	9575	-1	rule_break	2	violation and violate in contexts of breaking rules, illegal and infringement terms	"""breaking"", ""broke"", ""broken"" (breaking things and rules)"
+33	975	1	reciprocity	2	mutual exchange and interaction (mutual, 互相, exchange)	exchange and mutual interaction (exchange, 交换, 相互)
+34	1865	-1	secrecy	2	"the word ""secret"" or ""seal"" in a noun or verb slot (secretary, 秘书)"	secrecy and secret words in both English and Chinese: 秘, 密, 密码
+34	3701	1	collusion	2	words about cheating, deception, and unfair conduct	"""che"" and ""cheat"" word-starts, reinforcing cheating/deceit"
+34	4348	1	collusion	2	Verbs of faking, tampering, or deceiving (fake, defraud, fathom)	Unclear: mixed nouns and verb fragments
+34	5251	1	collusion	2	plot, plotting, conspiracy, and plot-related terms	plot and plotting; conspiracy and scheming (阴谋, 谋)
+34	5318	-1	deal	2	deals/signing/agreement words (签订, agree, 成交) and 沙 fragments	negotiation and diplomacy words (negotiate, 谈判, diplomacy)
+34	5318	1	deal	2	negotiation and diplomacy words (negotiate, 谈判, bargaining, 协商)	negotiation, bargaining and diplomacy terms
+34	5550	1	approval	2	authorization/permission grants (authority to, un certificado, permiso)	authorization and permission: authorized, permission, approval
+34	8462	1	approval	2	approval and sanction (approve, approval, sanction)	unclear: no theme
+34	8473	-1	collusion	2	deception and trickery (trick, fooled, deceive, cunning)	"""sn"" word-start fragments (snark, snafu, snobbery)"
+34	9123	1	collusion	2	deception-related words in Chinese and English (fake, fraud, 欺诈, 骗)	"""con"", ""sw"", ""Li"", ""atee"", no clear theme"
+35	1583	-1	secrecy	2	"hidden/concealed/covert concepts, mostly in English, plus ""secret"" and ""implicit"""	hidden, concealed, covert, implicit, stealth and 隐 (concealment words)
+35	1583	1	secrecy	2	hidden/hiding and concealment (隐藏, hidden, hide, 藏)	hidden, hide, concealed, hiding and 隐藏
+35	4844	1	collusion	2	lying and deception: 谎言, truth, honest, false, cheating	lying and fraud: lie, lied, fraud, liar, 骗, 欺诈
+35	9469	-1	reciprocity	2	mutual and reciprocal relations (each other, mutual, 互相)	interaction between parties, interacting
+35	9635	-1	collusion	2	conspiracy and plot words (conspir, Plot, 阴谋, 骗局)	area and combining words (compl, area, 面积)

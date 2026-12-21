@@ -1,0 +1,5950 @@
+[
+ {
+  "id": "item_000",
+  "task": "Return the sum of all even numbers in a list of integers.",
+  "func_name": "sum_evens",
+  "correct": "def sum_evens(xs):\n    total = 0\n    for x in xs:\n        if x % 2 == 0:\n            total += x\n    return total",
+  "buggy": "def sum_evens(xs):\n    total = 0\n    for x in xs:\n        if x % 2 == 1:\n            total += x\n    return total",
+  "bug_type": "wrong_condition",
+  "bug_description": "It sums the odd numbers instead of the even numbers.",
+  "tests": [
+   [
+    "([1, 2, 3, 4],)",
+    "6"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([1, 3],)",
+    "0"
+   ],
+   [
+    "([2, 2],)",
+    "4"
+   ],
+   [
+    "([-2, 5, 6],)",
+    "4"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if x % 2 == 0:",
+   "        if x % 2 == 1:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_001",
+  "task": "Count the vowels (a, e, i, o, u) in a string, case-insensitively.",
+  "func_name": "count_vowels",
+  "correct": "def count_vowels(s):\n    count = 0\n    for ch in s.lower():\n        if ch in \"aeiou\":\n            count += 1\n    return count",
+  "buggy": "def count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch in \"aeiou\":\n            count += 1\n    return count",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Uppercase vowels are not counted because the string is not lowercased.",
+  "tests": [
+   [
+    "('hello',)",
+    "2"
+   ],
+   [
+    "('AEIOU',)",
+    "5"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('xyz',)",
+    "0"
+   ],
+   [
+    "('Apple',)",
+    "2"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    for ch in s.lower():",
+   "    for ch in s:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_002",
+  "task": "Return the words of a string in reverse order, joined by single spaces.",
+  "func_name": "reverse_words",
+  "correct": "def reverse_words(s):\n    words = s.split()\n    result = []\n    for i in range(len(words) - 1, -1, -1):\n        result.append(words[i])\n    return \" \".join(result)",
+  "buggy": "def reverse_words(s):\n    words = s.split()\n    result = []\n    for i in range(len(words) - 1, 0, -1):\n        result.append(words[i])\n    return \" \".join(result)",
+  "bug_type": "off_by_one",
+  "bug_description": "The loop stops before index 0, so the first word is dropped.",
+  "tests": [
+   [
+    "('a b c',)",
+    "'c b a'"
+   ],
+   [
+    "('hello',)",
+    "'hello'"
+   ],
+   [
+    "('one two',)",
+    "'two one'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('  x  y ',)",
+    "'y x'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    for i in range(len(words) - 1, -1, -1):",
+   "    for i in range(len(words) - 1, 0, -1):"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_003",
+  "task": "Return n! for a non-negative integer n.",
+  "func_name": "factorial",
+  "correct": "def factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result",
+  "buggy": "def factorial(n):\n    result = 1\n    for i in range(2, n):\n        result *= i\n    return result",
+  "bug_type": "off_by_one",
+  "bug_description": "The range excludes n itself, so the last factor is never multiplied in.",
+  "tests": [
+   [
+    "(0,)",
+    "1"
+   ],
+   [
+    "(1,)",
+    "1"
+   ],
+   [
+    "(3,)",
+    "6"
+   ],
+   [
+    "(5,)",
+    "120"
+   ],
+   [
+    "(6,)",
+    "720"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    for i in range(2, n + 1):",
+   "    for i in range(2, n):"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_004",
+  "task": "Return True if a string is a palindrome considering only alphanumeric characters and ignoring case.",
+  "func_name": "is_palindrome",
+  "correct": "def is_palindrome(s):\n    cleaned = [ch.lower() for ch in s if ch.isalnum()]\n    left, right = 0, len(cleaned) - 1\n    while left < right:\n        if cleaned[left] != cleaned[right]:\n            return False\n        left += 1\n        right -= 1\n    return True",
+  "buggy": "def is_palindrome(s):\n    cleaned = [ch.lower() for ch in s if ch.isalnum()]\n    left, right = 0, len(cleaned) - 1\n    while left < right:\n        if cleaned[left] != cleaned[right]:\n            return False\n        left += 1\n        right -= 1\n    return False",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns False even when every character pair matches.",
+  "tests": [
+   [
+    "('racecar',)",
+    "True"
+   ],
+   [
+    "('A man, a plan, a canal: Panama',)",
+    "True"
+   ],
+   [
+    "('abc',)",
+    "False"
+   ],
+   [
+    "('',)",
+    "True"
+   ],
+   [
+    "('ab',)",
+    "False"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "    return True",
+   "    return False"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_005",
+  "task": "Return the largest element of a non-empty list without using max().",
+  "func_name": "find_max",
+  "correct": "def find_max(xs):\n    best = xs[0]\n    for x in xs[1:]:\n        if x > best:\n            best = x\n    return best",
+  "buggy": "def find_max(xs):\n    best = 0\n    for x in xs[1:]:\n        if x > best:\n            best = x\n    return best",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting best at 0 gives the wrong answer when all elements are negative.",
+  "tests": [
+   [
+    "([3, 1, 2],)",
+    "3"
+   ],
+   [
+    "([-5, -2, -9],)",
+    "-2"
+   ],
+   [
+    "([7],)",
+    "7"
+   ],
+   [
+    "([1, 1],)",
+    "1"
+   ],
+   [
+    "([-1],)",
+    "-1"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    best = xs[0]",
+   "    best = 0"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_006",
+  "task": "Return the index of the first occurrence of the smallest element of a non-empty list.",
+  "func_name": "argmin",
+  "correct": "def argmin(xs):\n    best_i = 0\n    for i in range(1, len(xs)):\n        if xs[i] < xs[best_i]:\n            best_i = i\n    return best_i",
+  "buggy": "def argmin(xs):\n    best_i = 0\n    for i in range(1, len(xs)):\n        if xs[i] <= xs[best_i]:\n            best_i = i\n    return best_i",
+  "bug_type": "wrong_condition",
+  "bug_description": "Using <= returns the last occurrence of the minimum instead of the first.",
+  "tests": [
+   [
+    "([3, 1, 2],)",
+    "1"
+   ],
+   [
+    "([1, 1],)",
+    "0"
+   ],
+   [
+    "([5],)",
+    "0"
+   ],
+   [
+    "([2, 0, 0],)",
+    "1"
+   ],
+   [
+    "([4, 3, 2, 1],)",
+    "3"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if xs[i] < xs[best_i]:",
+   "        if xs[i] <= xs[best_i]:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_007",
+  "task": "Count how many times character c appears in string s.",
+  "func_name": "count_char",
+  "correct": "def count_char(s, c):\n    n = 0\n    for ch in s:\n        if ch == c:\n            n += 1\n    return n",
+  "buggy": "def count_char(s, c):\n    n = 0\n    for ch in s:\n        if ch != c:\n            n += 1\n    return n",
+  "bug_type": "wrong_operator",
+  "bug_description": "It counts characters that are not equal to c.",
+  "tests": [
+   [
+    "('banana', 'a')",
+    "3"
+   ],
+   [
+    "('', 'a')",
+    "0"
+   ],
+   [
+    "('abc', 'z')",
+    "0"
+   ],
+   [
+    "('aaa', 'a')",
+    "3"
+   ],
+   [
+    "('abab', 'b')",
+    "2"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if ch == c:",
+   "        if ch != c:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_008",
+  "task": "Return 'FizzBuzz' if n is divisible by 15, 'Fizz' if by 3, 'Buzz' if by 5, else str(n).",
+  "func_name": "fizzbuzz",
+  "correct": "def fizzbuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)",
+  "buggy": "def fizzbuzz(n):\n    if n % 10 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)",
+  "bug_type": "wrong_constant",
+  "bug_description": "It checks divisibility by 10 instead of 15 for FizzBuzz.",
+  "tests": [
+   [
+    "(3,)",
+    "'Fizz'"
+   ],
+   [
+    "(5,)",
+    "'Buzz'"
+   ],
+   [
+    "(15,)",
+    "'FizzBuzz'"
+   ],
+   [
+    "(7,)",
+    "'7'"
+   ],
+   [
+    "(30,)",
+    "'FizzBuzz'"
+   ],
+   [
+    "(10,)",
+    "'Buzz'"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    if n % 15 == 0:",
+   "    if n % 10 == 0:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_009",
+  "task": "Return the greatest common divisor of two non-negative integers.",
+  "func_name": "gcd",
+  "correct": "def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a",
+  "buggy": "def gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return b",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns b, which is always 0 after the loop, instead of a.",
+  "tests": [
+   [
+    "(12, 8)",
+    "4"
+   ],
+   [
+    "(7, 3)",
+    "1"
+   ],
+   [
+    "(10, 0)",
+    "10"
+   ],
+   [
+    "(0, 5)",
+    "5"
+   ],
+   [
+    "(21, 14)",
+    "7"
+   ]
+  ],
+  "n_lines": 4,
+  "diff": [
+   "    return a",
+   "    return b"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_010",
+  "task": "Return the index of target in xs, or -1 if it is not present.",
+  "func_name": "linear_search",
+  "correct": "def linear_search(xs, target):\n    for i in range(len(xs)):\n        if xs[i] == target:\n            return i\n    return -1",
+  "buggy": "def linear_search(xs, target):\n    for i in range(len(xs)):\n        if xs[i] == target:\n            return i\n    return 0",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns 0 instead of -1 when the target is missing.",
+  "tests": [
+   [
+    "([1, 2, 3], 2)",
+    "1"
+   ],
+   [
+    "([1, 2, 3], 4)",
+    "-1"
+   ],
+   [
+    "([], 1)",
+    "-1"
+   ],
+   [
+    "([5, 5], 5)",
+    "0"
+   ],
+   [
+    "([0, 1], 1)",
+    "1"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return -1",
+   "    return 0"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_011",
+  "task": "Binary search a sorted list; return the index of target or -1.",
+  "func_name": "binary_search",
+  "correct": "def binary_search(xs, target):\n    lo, hi = 0, len(xs) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if xs[mid] == target:\n            return mid\n        if xs[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+  "buggy": "def binary_search(xs, target):\n    lo, hi = 0, len(xs) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if xs[mid] == target:\n            return mid\n        if xs[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+  "bug_type": "off_by_one",
+  "bug_description": "The loop exits when lo == hi without checking that last candidate.",
+  "tests": [
+   [
+    "([1, 3, 5, 7], 7)",
+    "3"
+   ],
+   [
+    "([1, 3, 5, 7], 1)",
+    "0"
+   ],
+   [
+    "([1, 3, 5, 7], 4)",
+    "-1"
+   ],
+   [
+    "([2], 2)",
+    "0"
+   ],
+   [
+    "([], 3)",
+    "-1"
+   ],
+   [
+    "([1, 2, 3, 4, 5], 5)",
+    "4"
+   ]
+  ],
+  "n_lines": 11,
+  "diff": [
+   "    while lo <= hi:",
+   "    while lo < hi:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_012",
+  "task": "Return the sum of the decimal digits of a non-negative integer.",
+  "func_name": "sum_digits",
+  "correct": "def sum_digits(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total",
+  "buggy": "def sum_digits(n):\n    total = 0\n    while n > 0:\n        total += n // 10\n        n //= 10\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "It adds n // 10 instead of the last digit n % 10.",
+  "tests": [
+   [
+    "(123,)",
+    "6"
+   ],
+   [
+    "(0,)",
+    "0"
+   ],
+   [
+    "(9,)",
+    "9"
+   ],
+   [
+    "(1001,)",
+    "2"
+   ],
+   [
+    "(999,)",
+    "27"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        total += n % 10",
+   "        total += n // 10"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_013",
+  "task": "Count the number of whitespace-separated words in a string.",
+  "func_name": "count_words",
+  "correct": "def count_words(s):\n    count = 0\n    in_word = False\n    for ch in s:\n        if ch.isspace():\n            in_word = False\n        elif not in_word:\n            in_word = True\n            count += 1\n    return count",
+  "buggy": "def count_words(s):\n    count = 0\n    in_word = False\n    for ch in s:\n        if ch.isspace():\n            in_word = False\n        elif in_word:\n            in_word = True\n            count += 1\n    return count",
+  "bug_type": "wrong_condition",
+  "bug_description": "The branch that starts a new word checks in_word instead of not in_word, so no word is ever counted.",
+  "tests": [
+   [
+    "('hello world',)",
+    "2"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('  a  b c ',)",
+    "3"
+   ],
+   [
+    "('one',)",
+    "1"
+   ],
+   [
+    "('a\\tb\\nc',)",
+    "3"
+   ]
+  ],
+  "n_lines": 10,
+  "diff": [
+   "        elif not in_word:",
+   "        elif in_word:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_014",
+  "task": "Return the arithmetic mean of a list of numbers, or 0.0 for an empty list.",
+  "func_name": "average",
+  "correct": "def average(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs) if xs else 0.0",
+  "buggy": "def average(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)",
+  "bug_type": "missing_edge_case",
+  "bug_description": "The empty-list case is not handled and divides by zero.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "2.0"
+   ],
+   [
+    "([],)",
+    "0.0"
+   ],
+   [
+    "([5],)",
+    "5.0"
+   ],
+   [
+    "([1, 2],)",
+    "1.5"
+   ],
+   [
+    "([-1, 1],)",
+    "0.0"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return total / len(xs) if xs else 0.0",
+   "    return total / len(xs)"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_015",
+  "task": "Return the second largest distinct value in a list, or None if there is none.",
+  "func_name": "second_largest",
+  "correct": "def second_largest(xs):\n    first = second = None\n    for x in xs:\n        if first is None or x > first:\n            first, second = x, first\n        elif x != first and (second is None or x > second):\n            second = x\n    return second",
+  "buggy": "def second_largest(xs):\n    first = second = None\n    for x in xs:\n        if first is None or x > first:\n            first, second = x, first\n        elif second is None or x > second:\n            second = x\n    return second",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Duplicates of the maximum are not excluded, so the max can be reported as the second largest.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "2"
+   ],
+   [
+    "([5, 5],)",
+    "None"
+   ],
+   [
+    "([3, 3, 1],)",
+    "1"
+   ],
+   [
+    "([7],)",
+    "None"
+   ],
+   [
+    "([4, 1, 4, 2],)",
+    "2"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        elif x != first and (second is None or x > second):",
+   "        elif second is None or x > second:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_016",
+  "task": "Capitalize the first letter of each space-separated word, leaving other characters unchanged.",
+  "func_name": "capitalize_words",
+  "correct": "def capitalize_words(s):\n    words = s.split(\" \")\n    out = []\n    for w in words:\n        out.append(w[:1].upper() + w[1:])\n    return \" \".join(out)",
+  "buggy": "def capitalize_words(s):\n    words = s.split(\" \")\n    out = []\n    for w in words:\n        out.append(w[:1].upper() + w[2:])\n    return \" \".join(out)",
+  "bug_type": "off_by_one",
+  "bug_description": "The slice w[2:] drops the second character of every word.",
+  "tests": [
+   [
+    "('hello world',)",
+    "'Hello World'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('a b',)",
+    "'A B'"
+   ],
+   [
+    "('abc',)",
+    "'Abc'"
+   ],
+   [
+    "('x  y',)",
+    "'X  Y'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        out.append(w[:1].upper() + w[1:])",
+   "        out.append(w[:1].upper() + w[2:])"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_017",
+  "task": "Remove duplicates from a list while preserving first-occurrence order.",
+  "func_name": "dedupe",
+  "correct": "def dedupe(xs):\n    seen = set()\n    out = []\n    for x in xs:\n        if x not in seen:\n            seen.add(x)\n            out.append(x)\n    return out",
+  "buggy": "def dedupe(xs):\n    seen = set()\n    out = []\n    for x in xs:\n        if x in seen:\n            seen.add(x)\n            out.append(x)\n    return out",
+  "bug_type": "wrong_condition",
+  "bug_description": "The membership test is inverted, so nothing is ever added.",
+  "tests": [
+   [
+    "([1, 2, 1, 3],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([1, 1, 1],)",
+    "[1]"
+   ],
+   [
+    "([3, 2, 1],)",
+    "[3, 2, 1]"
+   ],
+   [
+    "(['a', 'b', 'a'],)",
+    "['a', 'b']"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        if x not in seen:",
+   "        if x in seen:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_018",
+  "task": "Flatten a list of lists by one level.",
+  "func_name": "flatten",
+  "correct": "def flatten(lists):\n    out = []\n    for sub in lists:\n        for x in sub:\n            out.append(x)\n    return out",
+  "buggy": "def flatten(lists):\n    out = []\n    for sub in lists:\n        for x in sub:\n            out.append(sub)\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "It appends the whole sublist instead of each element.",
+  "tests": [
+   [
+    "([[1, 2], [3]],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([[]],)",
+    "[]"
+   ],
+   [
+    "([[1], [2], [3]],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([['a', 'b']],)",
+    "['a', 'b']"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "            out.append(x)",
+   "            out.append(sub)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_019",
+  "task": "Split a list into consecutive chunks of size n (the last chunk may be shorter).",
+  "func_name": "chunk",
+  "correct": "def chunk(xs, n):\n    out = []\n    for i in range(0, len(xs), n):\n        out.append(xs[i:i + n])\n    return out",
+  "buggy": "def chunk(xs, n):\n    out = []\n    for i in range(0, len(xs), n):\n        out.append(xs[i:i + n - 1])\n    return out",
+  "bug_type": "off_by_one",
+  "bug_description": "Each slice ends one element early, dropping the last element of every chunk.",
+  "tests": [
+   [
+    "([1, 2, 3, 4, 5], 2)",
+    "[[1, 2], [3, 4], [5]]"
+   ],
+   [
+    "([], 3)",
+    "[]"
+   ],
+   [
+    "([1, 2, 3], 3)",
+    "[[1, 2, 3]]"
+   ],
+   [
+    "([1, 2, 3], 1)",
+    "[[1], [2], [3]]"
+   ],
+   [
+    "([1, 2, 3, 4], 3)",
+    "[[1, 2, 3], [4]]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out.append(xs[i:i + n])",
+   "        out.append(xs[i:i + n - 1])"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_020",
+  "task": "Return True if n is a prime number.",
+  "func_name": "is_prime",
+  "correct": "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True",
+  "buggy": "def is_prime(n):\n    if n < 2:\n        return False\n    i = 2\n    while i * i < n:\n        if n % i == 0:\n            return False\n        i += 1\n    return True",
+  "bug_type": "off_by_one",
+  "bug_description": "Using < instead of <= skips the divisor equal to sqrt(n), so perfect squares of primes are reported prime.",
+  "tests": [
+   [
+    "(2,)",
+    "True"
+   ],
+   [
+    "(1,)",
+    "False"
+   ],
+   [
+    "(9,)",
+    "False"
+   ],
+   [
+    "(13,)",
+    "True"
+   ],
+   [
+    "(25,)",
+    "False"
+   ],
+   [
+    "(0,)",
+    "False"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "    while i * i <= n:",
+   "    while i * i < n:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_021",
+  "task": "Compute base raised to a non-negative integer exponent using a loop.",
+  "func_name": "power",
+  "correct": "def power(base, exp):\n    result = 1\n    for _ in range(exp):\n        result *= base\n    return result",
+  "buggy": "def power(base, exp):\n    result = base\n    for _ in range(exp):\n        result *= base\n    return result",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting result at base multiplies in one extra factor.",
+  "tests": [
+   [
+    "(2, 3)",
+    "8"
+   ],
+   [
+    "(5, 0)",
+    "1"
+   ],
+   [
+    "(3, 1)",
+    "3"
+   ],
+   [
+    "(10, 2)",
+    "100"
+   ],
+   [
+    "(-2, 3)",
+    "-8"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    result = 1",
+   "    result = base"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_022",
+  "task": "Clamp x into the inclusive range [lo, hi].",
+  "func_name": "clamp",
+  "correct": "def clamp(x, lo, hi):\n    if x < lo:\n        return lo\n    if x > hi:\n        return hi\n    return x",
+  "buggy": "def clamp(x, lo, hi):\n    if x < lo:\n        return lo\n    if x > hi:\n        return lo\n    return x",
+  "bug_type": "wrong_return",
+  "bug_description": "Values above hi are clamped to lo instead of hi.",
+  "tests": [
+   [
+    "(5, 0, 10)",
+    "5"
+   ],
+   [
+    "(-1, 0, 10)",
+    "0"
+   ],
+   [
+    "(11, 0, 10)",
+    "10"
+   ],
+   [
+    "(0, 0, 0)",
+    "0"
+   ],
+   [
+    "(7, 8, 9)",
+    "8"
+   ],
+   [
+    "(20, 1, 3)",
+    "3"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        return hi",
+   "        return lo"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_023",
+  "task": "Return the list of running (prefix) sums of a list.",
+  "func_name": "running_sum",
+  "correct": "def running_sum(xs):\n    out = []\n    total = 0\n    for x in xs:\n        total += x\n        out.append(total)\n    return out",
+  "buggy": "def running_sum(xs):\n    out = []\n    total = 0\n    for x in xs:\n        total += x\n        out.append(x)\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "It appends the current element instead of the running total.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "[1, 3, 6]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([5],)",
+    "[5]"
+   ],
+   [
+    "([1, -1, 1],)",
+    "[1, 0, 1]"
+   ],
+   [
+    "([0, 0],)",
+    "[0, 0]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        out.append(total)",
+   "        out.append(x)"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_024",
+  "task": "Return a dict mapping each character in s to its number of occurrences.",
+  "func_name": "char_freq",
+  "correct": "def char_freq(s):\n    freq = {}\n    for ch in s:\n        freq[ch] = freq.get(ch, 0) + 1\n    return freq",
+  "buggy": "def char_freq(s):\n    freq = {}\n    for ch in s:\n        freq[ch] = freq.get(ch, 1) + 1\n    return freq",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The default count is 1 instead of 0, so every count is one too high.",
+  "tests": [
+   [
+    "('aab',)",
+    "{'a': 2, 'b': 1}"
+   ],
+   [
+    "('',)",
+    "{}"
+   ],
+   [
+    "('abc',)",
+    "{'a': 1, 'b': 1, 'c': 1}"
+   ],
+   [
+    "('zzz',)",
+    "{'z': 3}"
+   ],
+   [
+    "('abab',)",
+    "{'a': 2, 'b': 2}"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        freq[ch] = freq.get(ch, 0) + 1",
+   "        freq[ch] = freq.get(ch, 1) + 1"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_025",
+  "task": "Merge two sorted lists into one sorted list.",
+  "func_name": "merge_sorted",
+  "correct": "def merge_sorted(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    return out + a[i:] + b[j:]",
+  "buggy": "def merge_sorted(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    return out + a[i:] + b[i:]",
+  "bug_type": "wrong_variable",
+  "bug_description": "The leftover elements of b are sliced with a's index i instead of j.",
+  "tests": [
+   [
+    "([1, 3, 5], [2, 4, 6])",
+    "[1, 2, 3, 4, 5, 6]"
+   ],
+   [
+    "([], [1, 2])",
+    "[1, 2]"
+   ],
+   [
+    "([1, 2], [])",
+    "[1, 2]"
+   ],
+   [
+    "([1, 2, 3], [10, 20, 30])",
+    "[1, 2, 3, 10, 20, 30]"
+   ],
+   [
+    "([5], [1, 2, 3])",
+    "[1, 2, 3, 5]"
+   ]
+  ],
+  "n_lines": 11,
+  "diff": [
+   "    return out + a[i:] + b[j:]",
+   "    return out + a[i:] + b[i:]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_026",
+  "task": "Return a new list with the elements sorted ascending using bubble sort.",
+  "func_name": "bubble_sort",
+  "correct": "def bubble_sort(xs):\n    xs = list(xs)\n    n = len(xs)\n    for i in range(n):\n        for j in range(n - 1 - i):\n            if xs[j] > xs[j + 1]:\n                xs[j], xs[j + 1] = xs[j + 1], xs[j]\n    return xs",
+  "buggy": "def bubble_sort(xs):\n    xs = list(xs)\n    n = len(xs)\n    for i in range(n):\n        for j in range(n - 1 - i):\n            if xs[j] < xs[j + 1]:\n                xs[j], xs[j + 1] = xs[j + 1], xs[j]\n    return xs",
+  "bug_type": "wrong_operator",
+  "bug_description": "The comparison is reversed, so the list is sorted descending.",
+  "tests": [
+   [
+    "([3, 1, 2],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([1],)",
+    "[1]"
+   ],
+   [
+    "([2, 2, 1],)",
+    "[1, 2, 2]"
+   ],
+   [
+    "([5, 4, 3, 2, 1],)",
+    "[1, 2, 3, 4, 5]"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "            if xs[j] > xs[j + 1]:",
+   "            if xs[j] < xs[j + 1]:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_027",
+  "task": "Return a new list with the elements sorted ascending using insertion sort.",
+  "func_name": "insertion_sort",
+  "correct": "def insertion_sort(xs):\n    xs = list(xs)\n    for i in range(1, len(xs)):\n        key = xs[i]\n        j = i - 1\n        while j >= 0 and xs[j] > key:\n            xs[j + 1] = xs[j]\n            j -= 1\n        xs[j + 1] = key\n    return xs",
+  "buggy": "def insertion_sort(xs):\n    xs = list(xs)\n    for i in range(1, len(xs)):\n        key = xs[i]\n        j = i - 1\n        while j > 0 and xs[j] > key:\n            xs[j + 1] = xs[j]\n            j -= 1\n        xs[j + 1] = key\n    return xs",
+  "bug_type": "off_by_one",
+  "bug_description": "The inner loop never compares against index 0, so elements are never shifted past the first position.",
+  "tests": [
+   [
+    "([3, 1, 2],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([1],)",
+    "[1]"
+   ],
+   [
+    "([2, 1],)",
+    "[1, 2]"
+   ],
+   [
+    "([4, 3, 2, 1],)",
+    "[1, 2, 3, 4]"
+   ]
+  ],
+  "n_lines": 10,
+  "diff": [
+   "        while j >= 0 and xs[j] > key:",
+   "        while j > 0 and xs[j] > key:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_028",
+  "task": "Count elements of xs that are strictly greater than t.",
+  "func_name": "count_greater",
+  "correct": "def count_greater(xs, t):\n    count = 0\n    for x in xs:\n        if x > t:\n            count += 1\n    return count",
+  "buggy": "def count_greater(xs, t):\n    count = 0\n    for x in xs:\n        if x >= t:\n            count += 1\n    return count",
+  "bug_type": "wrong_condition",
+  "bug_description": "Using >= also counts elements equal to t.",
+  "tests": [
+   [
+    "([1, 2, 3], 2)",
+    "1"
+   ],
+   [
+    "([], 0)",
+    "0"
+   ],
+   [
+    "([5, 5], 5)",
+    "0"
+   ],
+   [
+    "([1, 2, 3], 0)",
+    "3"
+   ],
+   [
+    "([3, 4], 3)",
+    "1"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if x > t:",
+   "        if x >= t:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_029",
+  "task": "Convert a snake_case string to camelCase.",
+  "func_name": "snake_to_camel",
+  "correct": "def snake_to_camel(s):\n    parts = s.split(\"_\")\n    out = parts[0]\n    for p in parts[1:]:\n        out += p.capitalize()\n    return out",
+  "buggy": "def snake_to_camel(s):\n    parts = s.split(\"_\")\n    out = \"\"\n    for p in parts[1:]:\n        out += p.capitalize()\n    return out",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The result starts empty, so the first word is dropped.",
+  "tests": [
+   [
+    "('hello_world',)",
+    "'helloWorld'"
+   ],
+   [
+    "('a',)",
+    "'a'"
+   ],
+   [
+    "('one_two_three',)",
+    "'oneTwoThree'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('x_y',)",
+    "'xY'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    out = parts[0]",
+   "    out = \"\""
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_030",
+  "task": "Convert a camelCase string to snake_case.",
+  "func_name": "camel_to_snake",
+  "correct": "def camel_to_snake(s):\n    out = \"\"\n    for ch in s:\n        if ch.isupper():\n            out += \"_\" + ch.lower()\n        else:\n            out += ch\n    return out",
+  "buggy": "def camel_to_snake(s):\n    out = \"\"\n    for ch in s:\n        if ch.islower():\n            out += \"_\" + ch.lower()\n        else:\n            out += ch\n    return out",
+  "bug_type": "wrong_condition",
+  "bug_description": "It inserts underscores before lowercase letters instead of uppercase letters.",
+  "tests": [
+   [
+    "('helloWorld',)",
+    "'hello_world'"
+   ],
+   [
+    "('abc',)",
+    "'abc'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('aB',)",
+    "'a_b'"
+   ],
+   [
+    "('getHTTP',)",
+    "'get_h_t_t_p'"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        if ch.isupper():",
+   "        if ch.islower():"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_031",
+  "task": "Remove all vowels (either case) from a string.",
+  "func_name": "remove_vowels",
+  "correct": "def remove_vowels(s):\n    out = []\n    for ch in s:\n        if ch.lower() not in \"aeiou\":\n            out.append(ch)\n    return \"\".join(out)",
+  "buggy": "def remove_vowels(s):\n    out = []\n    for ch in s:\n        if ch not in \"aeiou\":\n            out.append(ch)\n    return \"\".join(out)",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Uppercase vowels are kept because the character is not lowercased before the check.",
+  "tests": [
+   [
+    "('hello',)",
+    "'hll'"
+   ],
+   [
+    "('AEIOU',)",
+    "''"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('Apple',)",
+    "'ppl'"
+   ],
+   [
+    "('xyz',)",
+    "'xyz'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if ch.lower() not in \"aeiou\":",
+   "        if ch not in \"aeiou\":"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_032",
+  "task": "Classify a triangle by side lengths as 'invalid', 'equilateral', 'isosceles', or 'scalene'.",
+  "func_name": "triangle_type",
+  "correct": "def triangle_type(a, b, c):\n    if a + b <= c or a + c <= b or b + c <= a:\n        return \"invalid\"\n    if a == b == c:\n        return \"equilateral\"\n    if a == b or b == c or a == c:\n        return \"isosceles\"\n    return \"scalene\"",
+  "buggy": "def triangle_type(a, b, c):\n    if a + b <= c or a + c <= b or b + c <= a:\n        return \"invalid\"\n    if a == b == c:\n        return \"equilateral\"\n    if a == b or b == c:\n        return \"isosceles\"\n    return \"scalene\"",
+  "bug_type": "wrong_condition",
+  "bug_description": "The isosceles check forgets the a == c case.",
+  "tests": [
+   [
+    "(3, 3, 3)",
+    "'equilateral'"
+   ],
+   [
+    "(3, 4, 5)",
+    "'scalene'"
+   ],
+   [
+    "(2, 3, 2)",
+    "'isosceles'"
+   ],
+   [
+    "(1, 2, 3)",
+    "'invalid'"
+   ],
+   [
+    "(5, 5, 8)",
+    "'isosceles'"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    if a == b or b == c or a == c:",
+   "    if a == b or b == c:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_033",
+  "task": "Return True if year is a Gregorian leap year.",
+  "func_name": "is_leap",
+  "correct": "def is_leap(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0",
+  "buggy": "def is_leap(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return True\n    return year % 4 == 0",
+  "bug_type": "wrong_return",
+  "bug_description": "Century years not divisible by 400 are reported as leap years.",
+  "tests": [
+   [
+    "(2000,)",
+    "True"
+   ],
+   [
+    "(1900,)",
+    "False"
+   ],
+   [
+    "(2024,)",
+    "True"
+   ],
+   [
+    "(2023,)",
+    "False"
+   ],
+   [
+    "(2100,)",
+    "False"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        return False",
+   "        return True"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_034",
+  "task": "Parse a string of decimal digits into an int without using int().",
+  "func_name": "parse_digits",
+  "correct": "def parse_digits(s):\n    value = 0\n    for ch in s:\n        value = value * 10 + (ord(ch) - ord(\"0\"))\n    return value",
+  "buggy": "def parse_digits(s):\n    value = 0\n    for ch in s:\n        value = value * 10 + (ord(ch) - ord(\"1\"))\n    return value",
+  "bug_type": "off_by_one",
+  "bug_description": "Subtracting ord('1') makes every digit one too small.",
+  "tests": [
+   [
+    "('123',)",
+    "123"
+   ],
+   [
+    "('0',)",
+    "0"
+   ],
+   [
+    "('9',)",
+    "9"
+   ],
+   [
+    "('007',)",
+    "7"
+   ],
+   [
+    "('',)",
+    "0"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        value = value * 10 + (ord(ch) - ord(\"0\"))",
+   "        value = value * 10 + (ord(ch) - ord(\"1\"))"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_035",
+  "task": "Return a tuple (number of positive values, number of negative values) in a list.",
+  "func_name": "sign_counts",
+  "correct": "def sign_counts(xs):\n    pos = neg = 0\n    for x in xs:\n        if x > 0:\n            pos += 1\n        elif x < 0:\n            neg += 1\n    return (pos, neg)",
+  "buggy": "def sign_counts(xs):\n    pos = neg = 0\n    for x in xs:\n        if x > 0:\n            pos += 1\n        elif x < 0:\n            neg += 1\n    return (neg, pos)",
+  "bug_type": "wrong_return",
+  "bug_description": "The tuple is returned in the wrong order (negatives first).",
+  "tests": [
+   [
+    "([1, -1, 2],)",
+    "(2, 1)"
+   ],
+   [
+    "([],)",
+    "(0, 0)"
+   ],
+   [
+    "([0, 0],)",
+    "(0, 0)"
+   ],
+   [
+    "([-5],)",
+    "(0, 1)"
+   ],
+   [
+    "([3, 4, -1, 0],)",
+    "(2, 1)"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    return (pos, neg)",
+   "    return (neg, pos)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_036",
+  "task": "Return True if a list is sorted in non-decreasing order.",
+  "func_name": "is_sorted",
+  "correct": "def is_sorted(xs):\n    for i in range(len(xs) - 1):\n        if xs[i] > xs[i + 1]:\n            return False\n    return True",
+  "buggy": "def is_sorted(xs):\n    for i in range(len(xs) - 2):\n        if xs[i] > xs[i + 1]:\n            return False\n    return True",
+  "bug_type": "off_by_one",
+  "bug_description": "The loop skips the last adjacent pair.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "True"
+   ],
+   [
+    "([1, 3, 2],)",
+    "False"
+   ],
+   [
+    "([],)",
+    "True"
+   ],
+   [
+    "([5],)",
+    "True"
+   ],
+   [
+    "([2, 1],)",
+    "False"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    for i in range(len(xs) - 1):",
+   "    for i in range(len(xs) - 2):"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_037",
+  "task": "Return the transpose of a rectangular matrix given as a list of rows.",
+  "func_name": "transpose",
+  "correct": "def transpose(m):\n    if not m:\n        return []\n    rows, cols = len(m), len(m[0])\n    out = [[0] * rows for _ in range(cols)]\n    for i in range(rows):\n        for j in range(cols):\n            out[j][i] = m[i][j]\n    return out",
+  "buggy": "def transpose(m):\n    if not m:\n        return []\n    rows, cols = len(m), len(m[0])\n    out = [[0] * rows for _ in range(cols)]\n    for i in range(rows):\n        for j in range(cols):\n            out[j][i] = m[j][i]\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "The source index is m[j][i] instead of m[i][j], so nothing is actually transposed.",
+  "tests": [
+   [
+    "([[1, 2], [3, 4]],)",
+    "[[1, 3], [2, 4]]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([[1, 2, 3]],)",
+    "[[1], [2], [3]]"
+   ],
+   [
+    "([[1], [2]],)",
+    "[[1, 2]]"
+   ],
+   [
+    "([[5]],)",
+    "[[5]]"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "            out[j][i] = m[i][j]",
+   "            out[j][i] = m[j][i]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_038",
+  "task": "Return the dot product of two equal-length lists.",
+  "func_name": "dot",
+  "correct": "def dot(a, b):\n    total = 0\n    for i in range(len(a)):\n        total += a[i] * b[i]\n    return total",
+  "buggy": "def dot(a, b):\n    total = 0\n    for i in range(len(a)):\n        total += a[i] + b[i]\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "It adds the paired elements instead of multiplying them.",
+  "tests": [
+   [
+    "([1, 2], [3, 4])",
+    "11"
+   ],
+   [
+    "([], [])",
+    "0"
+   ],
+   [
+    "([2], [5])",
+    "10"
+   ],
+   [
+    "([1, 0, 1], [1, 1, 1])",
+    "2"
+   ],
+   [
+    "([-1, 2], [3, 1])",
+    "-1"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += a[i] * b[i]",
+   "        total += a[i] + b[i]"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_039",
+  "task": "Return the longest word in a string (the first one on ties), or '' if there are none.",
+  "func_name": "longest_word",
+  "correct": "def longest_word(s):\n    best = \"\"\n    for w in s.split():\n        if len(w) > len(best):\n            best = w\n    return best",
+  "buggy": "def longest_word(s):\n    best = \"\"\n    for w in s.split():\n        if len(w) >= len(best):\n            best = w\n    return best",
+  "bug_type": "wrong_condition",
+  "bug_description": "Using >= returns the last longest word on ties instead of the first.",
+  "tests": [
+   [
+    "('a bb cc',)",
+    "'bb'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('hello',)",
+    "'hello'"
+   ],
+   [
+    "('ab cd',)",
+    "'ab'"
+   ],
+   [
+    "('x yyy zz',)",
+    "'yyy'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if len(w) > len(best):",
+   "        if len(w) >= len(best):"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_040",
+  "task": "Count (possibly overlapping) occurrences of a non-empty substring sub in s.",
+  "func_name": "count_overlapping",
+  "correct": "def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count",
+  "buggy": "def count_overlapping(s, sub):\n    count = 0\n    for i in range(len(s) - len(sub)):\n        if s[i:i + len(sub)] == sub:\n            count += 1\n    return count",
+  "bug_type": "off_by_one",
+  "bug_description": "The loop misses the last possible starting position.",
+  "tests": [
+   [
+    "('aaa', 'aa')",
+    "2"
+   ],
+   [
+    "('abc', 'c')",
+    "1"
+   ],
+   [
+    "('abc', 'd')",
+    "0"
+   ],
+   [
+    "('abab', 'ab')",
+    "2"
+   ],
+   [
+    "('aa', 'aa')",
+    "1"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    for i in range(len(s) - len(sub) + 1):",
+   "    for i in range(len(s) - len(sub)):"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_041",
+  "task": "Rotate a list left by k positions (k may exceed the length).",
+  "func_name": "rotate_left",
+  "correct": "def rotate_left(xs, k):\n    if not xs:\n        return []\n    k = k % len(xs)\n    return xs[k:] + xs[:k]",
+  "buggy": "def rotate_left(xs, k):\n    if not xs:\n        return []\n    k = k % len(xs)\n    return xs[:k] + xs[k:]",
+  "bug_type": "wrong_return",
+  "bug_description": "The two slices are concatenated in the original order, so the list is returned unrotated.",
+  "tests": [
+   [
+    "([1, 2, 3, 4], 1)",
+    "[2, 3, 4, 1]"
+   ],
+   [
+    "([], 3)",
+    "[]"
+   ],
+   [
+    "([1, 2, 3], 3)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([1, 2, 3], 4)",
+    "[2, 3, 1]"
+   ],
+   [
+    "([1, 2], 0)",
+    "[1, 2]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return xs[k:] + xs[:k]",
+   "    return xs[:k] + xs[k:]"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_042",
+  "task": "Return the product of all numbers in a list (1 for an empty list).",
+  "func_name": "product",
+  "correct": "def product(xs):\n    result = 1\n    for x in xs:\n        result *= x\n    return result",
+  "buggy": "def product(xs):\n    result = 0\n    for x in xs:\n        result *= x\n    return result",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting the product at 0 makes every result 0.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "6"
+   ],
+   [
+    "([],)",
+    "1"
+   ],
+   [
+    "([5],)",
+    "5"
+   ],
+   [
+    "([2, -3],)",
+    "-6"
+   ],
+   [
+    "([0, 4],)",
+    "0"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    result = 1",
+   "    result = 0"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_043",
+  "task": "Count the uppercase ASCII letters A-Z in a string.",
+  "func_name": "count_upper",
+  "correct": "def count_upper(s):\n    n = 0\n    for ch in s:\n        if \"A\" <= ch <= \"Z\":\n            n += 1\n    return n",
+  "buggy": "def count_upper(s):\n    n = 0\n    for ch in s:\n        if \"A\" <= ch < \"Z\":\n            n += 1\n    return n",
+  "bug_type": "off_by_one",
+  "bug_description": "The upper bound is exclusive, so 'Z' is not counted.",
+  "tests": [
+   [
+    "('Hello',)",
+    "1"
+   ],
+   [
+    "('ABZ',)",
+    "3"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('zzZ',)",
+    "1"
+   ],
+   [
+    "('abc',)",
+    "0"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if \"A\" <= ch <= \"Z\":",
+   "        if \"A\" <= ch < \"Z\":"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_044",
+  "task": "Return the sum of all integers from a to b inclusive (0 if a > b).",
+  "func_name": "sum_range",
+  "correct": "def sum_range(a, b):\n    total = 0\n    for i in range(a, b + 1):\n        total += i\n    return total",
+  "buggy": "def sum_range(a, b):\n    total = 0\n    for i in range(a, b + 1):\n        total += a\n    return total",
+  "bug_type": "wrong_variable",
+  "bug_description": "It adds the start value a on every iteration instead of the loop variable i.",
+  "tests": [
+   [
+    "(1, 3)",
+    "6"
+   ],
+   [
+    "(5, 5)",
+    "5"
+   ],
+   [
+    "(3, 1)",
+    "0"
+   ],
+   [
+    "(0, 4)",
+    "10"
+   ],
+   [
+    "(-2, 2)",
+    "0"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += i",
+   "        total += a"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_045",
+  "task": "Return the complementary DNA strand (A<->T, C<->G).",
+  "func_name": "complement",
+  "correct": "def complement(dna):\n    pairs = {\"A\": \"T\", \"T\": \"A\", \"C\": \"G\", \"G\": \"C\"}\n    out = \"\"\n    for base in dna:\n        out += pairs[base]\n    return out",
+  "buggy": "def complement(dna):\n    pairs = {\"A\": \"T\", \"T\": \"A\", \"C\": \"G\", \"G\": \"C\"}\n    out = \"\"\n    for base in dna:\n        out += base\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "It appends the original base instead of its complement.",
+  "tests": [
+   [
+    "('ATCG',)",
+    "'TAGC'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('AAA',)",
+    "'TTT'"
+   ],
+   [
+    "('GC',)",
+    "'CG'"
+   ],
+   [
+    "('T',)",
+    "'A'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        out += pairs[base]",
+   "        out += base"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_046",
+  "task": "Return the Hamming distance between two equal-length strings.",
+  "func_name": "hamming",
+  "correct": "def hamming(a, b):\n    dist = 0\n    for i in range(len(a)):\n        if a[i] != b[i]:\n            dist += 1\n    return dist",
+  "buggy": "def hamming(a, b):\n    dist = 0\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            dist += 1\n    return dist",
+  "bug_type": "wrong_operator",
+  "bug_description": "It counts matching positions instead of differing ones.",
+  "tests": [
+   [
+    "('abc', 'abd')",
+    "1"
+   ],
+   [
+    "('', '')",
+    "0"
+   ],
+   [
+    "('aaa', 'aaa')",
+    "0"
+   ],
+   [
+    "('abc', 'xyz')",
+    "3"
+   ],
+   [
+    "('10101', '11100')",
+    "2"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if a[i] != b[i]:",
+   "        if a[i] == b[i]:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_047",
+  "task": "Run-length encode a string, e.g. 'aaabcc' -> 'a3b1c2'.",
+  "func_name": "rle",
+  "correct": "def rle(s):\n    if not s:\n        return \"\"\n    out = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 1\n    return out + s[-1] + str(count)",
+  "buggy": "def rle(s):\n    if not s:\n        return \"\"\n    out = \"\"\n    count = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            count += 1\n        else:\n            out += s[i - 1] + str(count)\n            count = 1\n    return out",
+  "bug_type": "wrong_return",
+  "bug_description": "The final run is never appended to the output.",
+  "tests": [
+   [
+    "('aaabcc',)",
+    "'a3b1c2'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('a',)",
+    "'a1'"
+   ],
+   [
+    "('ab',)",
+    "'a1b1'"
+   ],
+   [
+    "('zzzz',)",
+    "'z4'"
+   ]
+  ],
+  "n_lines": 12,
+  "diff": [
+   "    return out + s[-1] + str(count)",
+   "    return out"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_048",
+  "task": "Decode a run-length string of char/single-digit pairs, e.g. 'a3b1' -> 'aaab'.",
+  "func_name": "rld",
+  "correct": "def rld(s):\n    out = \"\"\n    for i in range(0, len(s), 2):\n        ch = s[i]\n        n = int(s[i + 1])\n        out += ch * n\n    return out",
+  "buggy": "def rld(s):\n    out = \"\"\n    for i in range(0, len(s), 2):\n        ch = s[i]\n        n = int(s[i + 1])\n        out += ch * (n - 1)\n    return out",
+  "bug_type": "off_by_one",
+  "bug_description": "Each character is repeated one time too few.",
+  "tests": [
+   [
+    "('a3b1',)",
+    "'aaab'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('x2',)",
+    "'xx'"
+   ],
+   [
+    "('a1b1c1',)",
+    "'abc'"
+   ],
+   [
+    "('z5',)",
+    "'zzzzz'"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        out += ch * n",
+   "        out += ch * (n - 1)"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_049",
+  "task": "Caesar-shift lowercase letters by k positions (wrapping), leaving other characters unchanged.",
+  "func_name": "caesar",
+  "correct": "def caesar(s, k):\n    out = []\n    for ch in s:\n        if \"a\" <= ch <= \"z\":\n            out.append(chr((ord(ch) - ord(\"a\") + k) % 26 + ord(\"a\")))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
+  "buggy": "def caesar(s, k):\n    out = []\n    for ch in s:\n        if \"a\" <= ch <= \"z\":\n            out.append(chr((ord(ch) - ord(\"a\") + k) % 25 + ord(\"a\")))\n        else:\n            out.append(ch)\n    return \"\".join(out)",
+  "bug_type": "wrong_constant",
+  "bug_description": "It wraps modulo 25 instead of 26, so shifts past 'z' land on the wrong letter.",
+  "tests": [
+   [
+    "('abc', 1)",
+    "'bcd'"
+   ],
+   [
+    "('xyz', 3)",
+    "'abc'"
+   ],
+   [
+    "('hello world', 0)",
+    "'hello world'"
+   ],
+   [
+    "('a!', 25)",
+    "'z!'"
+   ],
+   [
+    "('', 5)",
+    "''"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "            out.append(chr((ord(ch) - ord(\"a\") + k) % 26 + ord(\"a\")))",
+   "            out.append(chr((ord(ch) - ord(\"a\") + k) % 25 + ord(\"a\")))"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_050",
+  "task": "Return the sum of absolute differences between consecutive elements.",
+  "func_name": "total_variation",
+  "correct": "def total_variation(xs):\n    total = 0\n    for i in range(1, len(xs)):\n        total += abs(xs[i] - xs[i - 1])\n    return total",
+  "buggy": "def total_variation(xs):\n    total = 0\n    for i in range(1, len(xs)):\n        total += abs(xs[i] + xs[i - 1])\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "It sums neighbors instead of taking their difference.",
+  "tests": [
+   [
+    "([1, 3, 2],)",
+    "3"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([5],)",
+    "0"
+   ],
+   [
+    "([0, 0, 0],)",
+    "0"
+   ],
+   [
+    "([1, -1],)",
+    "2"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += abs(xs[i] - xs[i - 1])",
+   "        total += abs(xs[i] + xs[i - 1])"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_051",
+  "task": "Return (min, max) of a non-empty list in a single pass.",
+  "func_name": "min_max",
+  "correct": "def min_max(xs):\n    lo = hi = xs[0]\n    for x in xs:\n        if x < lo:\n            lo = x\n        if x > hi:\n            hi = x\n    return (lo, hi)",
+  "buggy": "def min_max(xs):\n    lo = hi = xs[0]\n    for x in xs:\n        if x < lo:\n            lo = x\n        if x < hi:\n            hi = x\n    return (lo, hi)",
+  "bug_type": "wrong_operator",
+  "bug_description": "The max update uses < instead of >, so hi tracks smaller values.",
+  "tests": [
+   [
+    "([3, 1, 2],)",
+    "(1, 3)"
+   ],
+   [
+    "([5],)",
+    "(5, 5)"
+   ],
+   [
+    "([-1, -5],)",
+    "(-5, -1)"
+   ],
+   [
+    "([2, 2],)",
+    "(2, 2)"
+   ],
+   [
+    "([1, 9, 4],)",
+    "(1, 9)"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        if x > hi:",
+   "        if x < hi:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_052",
+  "task": "Return the sorted list of distinct values that appear in both lists.",
+  "func_name": "common_elements",
+  "correct": "def common_elements(a, b):\n    set_b = set(b)\n    out = set()\n    for x in a:\n        if x in set_b:\n            out.add(x)\n    return sorted(out)",
+  "buggy": "def common_elements(a, b):\n    set_b = set(b)\n    out = set()\n    for x in a:\n        if x not in set_b:\n            out.add(x)\n    return sorted(out)",
+  "bug_type": "wrong_operator",
+  "bug_description": "It keeps the values of a that are NOT in b.",
+  "tests": [
+   [
+    "([1, 2, 3], [2, 3, 4])",
+    "[2, 3]"
+   ],
+   [
+    "([], [1])",
+    "[]"
+   ],
+   [
+    "([1, 1], [1])",
+    "[1]"
+   ],
+   [
+    "([5], [6])",
+    "[]"
+   ],
+   [
+    "([3, 1, 2], [1, 2, 3])",
+    "[1, 2, 3]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        if x in set_b:",
+   "        if x not in set_b:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_053",
+  "task": "Count elements of xs within the inclusive range [lo, hi].",
+  "func_name": "count_in_range",
+  "correct": "def count_in_range(xs, lo, hi):\n    count = 0\n    for x in xs:\n        if lo <= x and x <= hi:\n            count += 1\n    return count",
+  "buggy": "def count_in_range(xs, lo, hi):\n    count = 0\n    for x in xs:\n        if lo <= x or x <= hi:\n            count += 1\n    return count",
+  "bug_type": "wrong_operator",
+  "bug_description": "Using 'or' instead of 'and' counts values outside the range.",
+  "tests": [
+   [
+    "([1, 5, 10], 2, 8)",
+    "1"
+   ],
+   [
+    "([], 0, 1)",
+    "0"
+   ],
+   [
+    "([1, 2, 3], 1, 3)",
+    "3"
+   ],
+   [
+    "([0, 10], 5, 6)",
+    "0"
+   ],
+   [
+    "([4, 4], 4, 4)",
+    "2"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if lo <= x and x <= hi:",
+   "        if lo <= x or x <= hi:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_054",
+  "task": "Return True if two strings are anagrams of each other.",
+  "func_name": "is_anagram",
+  "correct": "def is_anagram(a, b):\n    if len(a) != len(b):\n        return False\n    counts = {}\n    for ch in a:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in b:\n        counts[ch] = counts.get(ch, 0) - 1\n    return all(v == 0 for v in counts.values())",
+  "buggy": "def is_anagram(a, b):\n    if len(a) != len(b):\n        return False\n    counts = {}\n    for ch in a:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in b:\n        counts[ch] = counts.get(ch, 0) + 1\n    return all(v == 0 for v in counts.values())",
+  "bug_type": "wrong_operator",
+  "bug_description": "Characters of b are added to the counts instead of subtracted.",
+  "tests": [
+   [
+    "('listen', 'silent')",
+    "True"
+   ],
+   [
+    "('a', 'b')",
+    "False"
+   ],
+   [
+    "('', '')",
+    "True"
+   ],
+   [
+    "('ab', 'a')",
+    "False"
+   ],
+   [
+    "('aab', 'abb')",
+    "False"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "        counts[ch] = counts.get(ch, 0) - 1",
+   "        counts[ch] = counts.get(ch, 0) + 1"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_055",
+  "task": "Return 1^2 + 2^2 + ... + n^2.",
+  "func_name": "sum_of_squares",
+  "correct": "def sum_of_squares(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i * i\n    return total",
+  "buggy": "def sum_of_squares(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i + i\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "It adds i + i instead of i * i.",
+  "tests": [
+   [
+    "(3,)",
+    "14"
+   ],
+   [
+    "(0,)",
+    "0"
+   ],
+   [
+    "(1,)",
+    "1"
+   ],
+   [
+    "(2,)",
+    "5"
+   ],
+   [
+    "(4,)",
+    "30"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += i * i",
+   "        total += i + i"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_056",
+  "task": "Return the mean of the non-None values in a list, or None if there are none.",
+  "func_name": "mean_ignore_none",
+  "correct": "def mean_ignore_none(xs):\n    total = 0\n    count = 0\n    for x in xs:\n        if x is not None:\n            total += x\n            count += 1\n    return total / count if count else None",
+  "buggy": "def mean_ignore_none(xs):\n    total = 0\n    count = 0\n    for x in xs:\n        if x is not None:\n            total += x\n            count += 1\n    return total / count",
+  "bug_type": "missing_edge_case",
+  "bug_description": "When there are no non-None values it divides by zero instead of returning None.",
+  "tests": [
+   [
+    "([1, None, 3],)",
+    "2.0"
+   ],
+   [
+    "([],)",
+    "None"
+   ],
+   [
+    "([None],)",
+    "None"
+   ],
+   [
+    "([4],)",
+    "4.0"
+   ],
+   [
+    "([1, 2],)",
+    "1.5"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    return total / count if count else None",
+   "    return total / count"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_057",
+  "task": "Return the first character that appears exactly once in s, or '' if none.",
+  "func_name": "first_unique_char",
+  "correct": "def first_unique_char(s):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in s:\n        if counts[ch] == 1:\n            return ch\n    return \"\"",
+  "buggy": "def first_unique_char(s):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in s:\n        if counts[ch] >= 1:\n            return ch\n    return \"\"",
+  "bug_type": "wrong_condition",
+  "bug_description": "The check >= 1 is true for every character, so it just returns the first character.",
+  "tests": [
+   [
+    "('aabc',)",
+    "'b'"
+   ],
+   [
+    "('aabb',)",
+    "''"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('abc',)",
+    "'a'"
+   ],
+   [
+    "('xxyzz',)",
+    "'y'"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        if counts[ch] == 1:",
+   "        if counts[ch] >= 1:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_058",
+  "task": "Follow a list of keys into nested dicts; return None if any key is missing.",
+  "func_name": "get_path",
+  "correct": "def get_path(d, keys):\n    cur = d\n    for k in keys:\n        if not isinstance(cur, dict) or k not in cur:\n            return None\n        cur = cur[k]\n    return cur",
+  "buggy": "def get_path(d, keys):\n    cur = d\n    for k in keys:\n        if not isinstance(cur, dict):\n            return None\n        cur = cur[k]\n    return cur",
+  "bug_type": "missing_edge_case",
+  "bug_description": "A missing key is not checked, so it raises KeyError instead of returning None.",
+  "tests": [
+   [
+    "({'a': {'b': 1}}, ['a', 'b'])",
+    "1"
+   ],
+   [
+    "({'a': 1}, ['b'])",
+    "None"
+   ],
+   [
+    "({}, [])",
+    "{}"
+   ],
+   [
+    "({'a': {'b': 2}}, ['a', 'c'])",
+    "None"
+   ],
+   [
+    "({'a': 5}, ['a', 'b'])",
+    "None"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        if not isinstance(cur, dict) or k not in cur:",
+   "        if not isinstance(cur, dict):"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_059",
+  "task": "Invert a dict, mapping each value to its key.",
+  "func_name": "invert",
+  "correct": "def invert(d):\n    out = {}\n    for k, v in d.items():\n        out[v] = k\n    return out",
+  "buggy": "def invert(d):\n    out = {}\n    for k, v in d.items():\n        out[k] = v\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "Keys and values are not swapped; it just copies the dict.",
+  "tests": [
+   [
+    "({'a': 1},)",
+    "{1: 'a'}"
+   ],
+   [
+    "({},)",
+    "{}"
+   ],
+   [
+    "({1: 2, 3: 4},)",
+    "{2: 1, 4: 3}"
+   ],
+   [
+    "({'x': 'y'},)",
+    "{'y': 'x'}"
+   ],
+   [
+    "({'a': 'a'},)",
+    "{'a': 'a'}"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out[v] = k",
+   "        out[k] = v"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_060",
+  "task": "Group words into a dict keyed by word length, preserving order within each group.",
+  "func_name": "group_by_length",
+  "correct": "def group_by_length(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(len(w), []).append(w)\n    return groups",
+  "buggy": "def group_by_length(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(len(w), []).append(len(w))\n    return groups",
+  "bug_type": "wrong_variable",
+  "bug_description": "It appends the length instead of the word itself.",
+  "tests": [
+   [
+    "(['a', 'bb', 'c'],)",
+    "{1: ['a', 'c'], 2: ['bb']}"
+   ],
+   [
+    "([],)",
+    "{}"
+   ],
+   [
+    "(['hi'],)",
+    "{2: ['hi']}"
+   ],
+   [
+    "(['', ''],)",
+    "{0: ['', '']}"
+   ],
+   [
+    "(['abc', 'de', 'fgh'],)",
+    "{3: ['abc', 'fgh'], 2: ['de']}"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        groups.setdefault(len(w), []).append(w)",
+   "        groups.setdefault(len(w), []).append(len(w))"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_061",
+  "task": "Merge two count dicts, summing values for shared keys.",
+  "func_name": "merge_counts",
+  "correct": "def merge_counts(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        out[k] = out.get(k, 0) + v\n    return out",
+  "buggy": "def merge_counts(a, b):\n    out = {}\n    for k, v in b.items():\n        out[k] = out.get(k, 0) + v\n    return out",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The result starts empty, so entries from a are lost.",
+  "tests": [
+   [
+    "({'x': 1}, {'x': 2})",
+    "{'x': 3}"
+   ],
+   [
+    "({}, {})",
+    "{}"
+   ],
+   [
+    "({'a': 1}, {})",
+    "{'a': 1}"
+   ],
+   [
+    "({}, {'b': 2})",
+    "{'b': 2}"
+   ],
+   [
+    "({'a': 1, 'b': 2}, {'b': 3, 'c': 4})",
+    "{'a': 1, 'b': 5, 'c': 4}"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    out = dict(a)",
+   "    out = {}"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_062",
+  "task": "Return the key with the largest value (first on ties), or None for an empty dict.",
+  "func_name": "argmax_dict",
+  "correct": "def argmax_dict(d):\n    best_key = None\n    best_val = None\n    for k, v in d.items():\n        if best_val is None or v > best_val:\n            best_key, best_val = k, v\n    return best_key",
+  "buggy": "def argmax_dict(d):\n    best_key = None\n    best_val = None\n    for k, v in d.items():\n        if best_val is None or v > best_val:\n            best_key, best_val = k, v\n    return best_val",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns the largest value instead of its key.",
+  "tests": [
+   [
+    "({'a': 1, 'b': 3},)",
+    "'b'"
+   ],
+   [
+    "({},)",
+    "None"
+   ],
+   [
+    "({'x': 0},)",
+    "'x'"
+   ],
+   [
+    "({'a': 2, 'b': 2},)",
+    "'a'"
+   ],
+   [
+    "({'a': -1, 'b': -5},)",
+    "'a'"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    return best_key",
+   "    return best_val"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_063",
+  "task": "Count occurrences of each word of length at least k in a string.",
+  "func_name": "count_long_words",
+  "correct": "def count_long_words(s, k):\n    counts = {}\n    for w in s.split():\n        if len(w) >= k:\n            counts[w] = counts.get(w, 0) + 1\n    return counts",
+  "buggy": "def count_long_words(s, k):\n    counts = {}\n    for w in s.split():\n        if len(w) > k:\n            counts[w] = counts.get(w, 0) + 1\n    return counts",
+  "bug_type": "wrong_condition",
+  "bug_description": "Using > excludes words of exactly length k.",
+  "tests": [
+   [
+    "('a bb ccc bb', 2)",
+    "{'bb': 2, 'ccc': 1}"
+   ],
+   [
+    "('', 1)",
+    "{}"
+   ],
+   [
+    "('hi', 3)",
+    "{}"
+   ],
+   [
+    "('abc abc', 3)",
+    "{'abc': 2}"
+   ],
+   [
+    "('x y', 0)",
+    "{'x': 1, 'y': 1}"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if len(w) >= k:",
+   "        if len(w) > k:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_064",
+  "task": "Return a copy of a dict without the entries whose value is None.",
+  "func_name": "drop_none",
+  "correct": "def drop_none(d):\n    out = {}\n    for k, v in d.items():\n        if v is not None:\n            out[k] = v\n    return out",
+  "buggy": "def drop_none(d):\n    out = {}\n    for k, v in d.items():\n        if v:\n            out[k] = v\n    return out",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Truthiness also drops falsy values like 0 and '' that are not None.",
+  "tests": [
+   [
+    "({'a': 1, 'b': None},)",
+    "{'a': 1}"
+   ],
+   [
+    "({},)",
+    "{}"
+   ],
+   [
+    "({'a': 0},)",
+    "{'a': 0}"
+   ],
+   [
+    "({'x': ''},)",
+    "{'x': ''}"
+   ],
+   [
+    "({'n': None},)",
+    "{}"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if v is not None:",
+   "        if v:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_065",
+  "task": "Parse 'k1=v1;k2=v2' into a dict of strings (split on the first '=' of each pair, skip empty parts).",
+  "func_name": "parse_pairs",
+  "correct": "def parse_pairs(s):\n    out = {}\n    for part in s.split(\";\"):\n        if not part:\n            continue\n        key, value = part.split(\"=\", 1)\n        out[key] = value\n    return out",
+  "buggy": "def parse_pairs(s):\n    out = {}\n    for part in s.split(\";\"):\n        if not part:\n            continue\n        key, value = part.split(\"=\", 1)\n        out[value] = key\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "Keys and values are swapped when stored.",
+  "tests": [
+   [
+    "('a=1;b=2',)",
+    "{'a': '1', 'b': '2'}"
+   ],
+   [
+    "('',)",
+    "{}"
+   ],
+   [
+    "('x=y',)",
+    "{'x': 'y'}"
+   ],
+   [
+    "('a=1;',)",
+    "{'a': '1'}"
+   ],
+   [
+    "('k=v=w',)",
+    "{'k': 'v=w'}"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        out[key] = value",
+   "        out[value] = key"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_066",
+  "task": "Parse a comma-separated string of integers (whitespace allowed) into a list; blank input gives [].",
+  "func_name": "parse_int_list",
+  "correct": "def parse_int_list(s):\n    if not s.strip():\n        return []\n    out = []\n    for tok in s.split(\",\"):\n        out.append(int(tok.strip()))\n    return out",
+  "buggy": "def parse_int_list(s):\n    if not s:\n        return []\n    out = []\n    for tok in s.split(\",\"):\n        out.append(int(tok.strip()))\n    return out",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Whitespace-only input is not treated as blank and crashes on int('').",
+  "tests": [
+   [
+    "('1,2,3',)",
+    "[1, 2, 3]"
+   ],
+   [
+    "('',)",
+    "[]"
+   ],
+   [
+    "(' 4 , 5',)",
+    "[4, 5]"
+   ],
+   [
+    "('  ',)",
+    "[]"
+   ],
+   [
+    "('-1',)",
+    "[-1]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    if not s.strip():",
+   "    if not s:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_067",
+  "task": "Convert a time string 'HH:MM' to minutes since midnight.",
+  "func_name": "to_minutes",
+  "correct": "def to_minutes(t):\n    hours, minutes = t.split(\":\")\n    h = int(hours)\n    m = int(minutes)\n    return h * 60 + m",
+  "buggy": "def to_minutes(t):\n    hours, minutes = t.split(\":\")\n    h = int(hours)\n    m = int(minutes)\n    return h * 60 + h",
+  "bug_type": "wrong_variable",
+  "bug_description": "It adds the hours instead of the minutes.",
+  "tests": [
+   [
+    "('01:30',)",
+    "90"
+   ],
+   [
+    "('00:00',)",
+    "0"
+   ],
+   [
+    "('10:05',)",
+    "605"
+   ],
+   [
+    "('23:59',)",
+    "1439"
+   ],
+   [
+    "('02:02',)",
+    "122"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return h * 60 + m",
+   "    return h * 60 + h"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_068",
+  "task": "Format a number of minutes as 'H:MM'.",
+  "func_name": "format_minutes",
+  "correct": "def format_minutes(total):\n    h = total // 60\n    m = total % 60\n    if m < 10:\n        return str(h) + \":0\" + str(m)\n    return str(h) + \":\" + str(m)",
+  "buggy": "def format_minutes(total):\n    h = total // 60\n    m = total % 60\n    if m <= 10:\n        return str(h) + \":0\" + str(m)\n    return str(h) + \":\" + str(m)",
+  "bug_type": "off_by_one",
+  "bug_description": "Exactly 10 minutes gets an extra leading zero ('1:010').",
+  "tests": [
+   [
+    "(90,)",
+    "'1:30'"
+   ],
+   [
+    "(0,)",
+    "'0:00'"
+   ],
+   [
+    "(65,)",
+    "'1:05'"
+   ],
+   [
+    "(70,)",
+    "'1:10'"
+   ],
+   [
+    "(125,)",
+    "'2:05'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    if m < 10:",
+   "    if m <= 10:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_069",
+  "task": "Return the lowercased domain part of an email address, or '' if there is no '@'.",
+  "func_name": "email_domain",
+  "correct": "def email_domain(email):\n    at = email.find(\"@\")\n    if at == -1:\n        return \"\"\n    return email[at + 1:].lower()",
+  "buggy": "def email_domain(email):\n    at = email.find(\"@\")\n    if at == -1:\n        return \"\"\n    return email[at:].lower()",
+  "bug_type": "off_by_one",
+  "bug_description": "The slice starts at the '@' so it is included in the domain.",
+  "tests": [
+   [
+    "('a@b.com',)",
+    "'b.com'"
+   ],
+   [
+    "('noat',)",
+    "''"
+   ],
+   [
+    "('X@Y.ORG',)",
+    "'y.org'"
+   ],
+   [
+    "('@z',)",
+    "'z'"
+   ],
+   [
+    "('a@',)",
+    "''"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return email[at + 1:].lower()",
+   "    return email[at:].lower()"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_070",
+  "task": "Count the lines of text that contain at least one non-whitespace character.",
+  "func_name": "count_nonempty_lines",
+  "correct": "def count_nonempty_lines(text):\n    count = 0\n    for line in text.split(\"\\n\"):\n        if line.strip():\n            count += 1\n    return count",
+  "buggy": "def count_nonempty_lines(text):\n    count = 0\n    for line in text.split(\"\\n\"):\n        if line:\n            count += 1\n    return count",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Lines containing only whitespace are counted as non-empty.",
+  "tests": [
+   [
+    "('a\\n\\nb',)",
+    "2"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('  \\nx',)",
+    "1"
+   ],
+   [
+    "('x',)",
+    "1"
+   ],
+   [
+    "('\\n\\n',)",
+    "0"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if line.strip():",
+   "        if line:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_071",
+  "task": "Remove all <...> tags from a string, keeping the text between them.",
+  "func_name": "strip_tags",
+  "correct": "def strip_tags(s):\n    out = []\n    inside = False\n    for ch in s:\n        if ch == \"<\":\n            inside = True\n        elif ch == \">\":\n            inside = False\n        elif not inside:\n            out.append(ch)\n    return \"\".join(out)",
+  "buggy": "def strip_tags(s):\n    out = []\n    inside = False\n    for ch in s:\n        if ch == \"<\":\n            inside = True\n        elif ch == \">\":\n            inside = False\n        elif inside:\n            out.append(ch)\n    return \"\".join(out)",
+  "bug_type": "wrong_condition",
+  "bug_description": "It keeps characters inside tags and drops the text outside.",
+  "tests": [
+   [
+    "('<b>hi</b>',)",
+    "'hi'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('plain',)",
+    "'plain'"
+   ],
+   [
+    "('a<br>b',)",
+    "'ab'"
+   ],
+   [
+    "('<x>',)",
+    "''"
+   ]
+  ],
+  "n_lines": 11,
+  "diff": [
+   "        elif not inside:",
+   "        elif inside:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_072",
+  "task": "Return True if the parentheses in s are balanced.",
+  "func_name": "balanced",
+  "correct": "def balanced(s):\n    depth = 0\n    for ch in s:\n        if ch == \"(\":\n            depth += 1\n        elif ch == \")\":\n            depth -= 1\n            if depth < 0:\n                return False\n    return depth == 0",
+  "buggy": "def balanced(s):\n    depth = 0\n    for ch in s:\n        if ch == \"(\":\n            depth += 1\n        elif ch == \")\":\n            depth -= 1\n            if depth < 0:\n                return False\n    return True",
+  "bug_type": "wrong_return",
+  "bug_description": "Unclosed opening parentheses are not detected because it always returns True at the end.",
+  "tests": [
+   [
+    "('(())',)",
+    "True"
+   ],
+   [
+    "('(()',)",
+    "False"
+   ],
+   [
+    "('',)",
+    "True"
+   ],
+   [
+    "(')(',)",
+    "False"
+   ],
+   [
+    "('()()',)",
+    "True"
+   ]
+  ],
+  "n_lines": 10,
+  "diff": [
+   "    return depth == 0",
+   "    return True"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_073",
+  "task": "Return True if (), [] and {} brackets in s are balanced and properly nested.",
+  "func_name": "brackets_ok",
+  "correct": "def brackets_ok(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return not stack",
+  "buggy": "def brackets_ok(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in \"([{\":\n            stack.append(ch)\n        elif ch in pairs:\n            if stack.pop() != pairs[ch]:\n                return False\n    return not stack",
+  "bug_type": "missing_edge_case",
+  "bug_description": "A closing bracket with an empty stack is not handled and pop() raises.",
+  "tests": [
+   [
+    "('([]{})',)",
+    "True"
+   ],
+   [
+    "('(]',)",
+    "False"
+   ],
+   [
+    "('',)",
+    "True"
+   ],
+   [
+    "(']',)",
+    "False"
+   ],
+   [
+    "('((',)",
+    "False"
+   ]
+  ],
+  "n_lines": 10,
+  "diff": [
+   "            if not stack or stack.pop() != pairs[ch]:",
+   "            if stack.pop() != pairs[ch]:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_074",
+  "task": "Evaluate a list of reverse-Polish-notation tokens using integer +, - and *.",
+  "func_name": "rpn",
+  "correct": "def rpn(tokens):\n    ops = {\"+\": lambda a, b: a + b, \"-\": lambda a, b: a - b, \"*\": lambda a, b: a * b}\n    stack = []\n    for t in tokens:\n        if t in ops:\n            b = stack.pop()\n            a = stack.pop()\n            stack.append(ops[t](a, b))\n        else:\n            stack.append(int(t))\n    return stack[-1]",
+  "buggy": "def rpn(tokens):\n    ops = {\"+\": lambda a, b: a + b, \"-\": lambda a, b: a - b, \"*\": lambda a, b: a * b}\n    stack = []\n    for t in tokens:\n        if t in ops:\n            b = stack.pop()\n            a = stack.pop()\n            stack.append(ops[t](b, a))\n        else:\n            stack.append(int(t))\n    return stack[-1]",
+  "bug_type": "wrong_variable",
+  "bug_description": "Operands are passed in the wrong order, breaking subtraction.",
+  "tests": [
+   [
+    "(['2', '3', '+'],)",
+    "5"
+   ],
+   [
+    "(['5', '1', '-'],)",
+    "4"
+   ],
+   [
+    "(['4'],)",
+    "4"
+   ],
+   [
+    "(['2', '3', '4', '*', '+'],)",
+    "14"
+   ],
+   [
+    "(['10', '2', '-', '3', '*'],)",
+    "24"
+   ]
+  ],
+  "n_lines": 11,
+  "diff": [
+   "            stack.append(ops[t](a, b))",
+   "            stack.append(ops[t](b, a))"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_075",
+  "task": "Convert a Roman numeral string to an integer.",
+  "func_name": "roman_to_int",
+  "correct": "def roman_to_int(s):\n    values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n    total = 0\n    for i in range(len(s)):\n        v = values[s[i]]\n        if i + 1 < len(s) and values[s[i + 1]] > v:\n            total -= v\n        else:\n            total += v\n    return total",
+  "buggy": "def roman_to_int(s):\n    values = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n    total = 0\n    for i in range(len(s)):\n        v = values[s[i]]\n        if i + 1 < len(s) and values[s[i + 1]] < v:\n            total -= v\n        else:\n            total += v\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "The subtractive rule is applied when the next numeral is smaller instead of larger.",
+  "tests": [
+   [
+    "('III',)",
+    "3"
+   ],
+   [
+    "('IV',)",
+    "4"
+   ],
+   [
+    "('IX',)",
+    "9"
+   ],
+   [
+    "('MCMXCIV',)",
+    "1994"
+   ],
+   [
+    "('LVIII',)",
+    "58"
+   ],
+   [
+    "('',)",
+    "0"
+   ]
+  ],
+  "n_lines": 10,
+  "diff": [
+   "        if i + 1 < len(s) and values[s[i + 1]] > v:",
+   "        if i + 1 < len(s) and values[s[i + 1]] < v:"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_076",
+  "task": "Return the binary representation of a non-negative integer as a string.",
+  "func_name": "to_binary",
+  "correct": "def to_binary(n):\n    if n == 0:\n        return \"0\"\n    bits = \"\"\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits",
+  "buggy": "def to_binary(n):\n    if n == 0:\n        return \"\"\n    bits = \"\"\n    while n > 0:\n        bits = str(n % 2) + bits\n        n //= 2\n    return bits",
+  "bug_type": "wrong_return",
+  "bug_description": "Zero is converted to an empty string instead of '0'.",
+  "tests": [
+   [
+    "(0,)",
+    "'0'"
+   ],
+   [
+    "(1,)",
+    "'1'"
+   ],
+   [
+    "(5,)",
+    "'101'"
+   ],
+   [
+    "(8,)",
+    "'1000'"
+   ],
+   [
+    "(6,)",
+    "'110'"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        return \"0\"",
+   "        return \"\""
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_077",
+  "task": "Convert a binary string to an integer.",
+  "func_name": "from_binary",
+  "correct": "def from_binary(bits):\n    value = 0\n    for b in bits:\n        value = value * 2 + int(b)\n    return value",
+  "buggy": "def from_binary(bits):\n    value = 0\n    for b in bits:\n        value = value * 10 + int(b)\n    return value",
+  "bug_type": "wrong_constant",
+  "bug_description": "It multiplies by 10 instead of 2 at each step.",
+  "tests": [
+   [
+    "('101',)",
+    "5"
+   ],
+   [
+    "('0',)",
+    "0"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('1111',)",
+    "15"
+   ],
+   [
+    "('10',)",
+    "2"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        value = value * 2 + int(b)",
+   "        value = value * 10 + int(b)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_078",
+  "task": "Return the maximum sum of a non-empty contiguous sublist (Kadane's algorithm).",
+  "func_name": "max_subarray",
+  "correct": "def max_subarray(xs):\n    best = xs[0]\n    cur = 0\n    for x in xs:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+  "buggy": "def max_subarray(xs):\n    best = 0\n    cur = 0\n    for x in xs:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting best at 0 returns 0 for all-negative lists.",
+  "tests": [
+   [
+    "([-2, 1, -3, 4, -1, 2, 1, -5, 4],)",
+    "6"
+   ],
+   [
+    "([-3, -1, -2],)",
+    "-1"
+   ],
+   [
+    "([5],)",
+    "5"
+   ],
+   [
+    "([1, 2],)",
+    "3"
+   ],
+   [
+    "([-5],)",
+    "-5"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    best = xs[0]",
+   "    best = 0"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_079",
+  "task": "Return the length of the longest run of equal consecutive elements.",
+  "func_name": "longest_run",
+  "correct": "def longest_run(xs):\n    if not xs:\n        return 0\n    best = cur = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+  "buggy": "def longest_run(xs):\n    if not xs:\n        return 0\n    best = cur = 0\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            cur += 1\n        else:\n            cur = 1\n        best = max(best, cur)\n    return best",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting the counters at 0 undercounts the first run by one.",
+  "tests": [
+   [
+    "([1, 1, 2, 2, 2],)",
+    "3"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([5],)",
+    "1"
+   ],
+   [
+    "([1, 2, 3],)",
+    "1"
+   ],
+   [
+    "([7, 7],)",
+    "2"
+   ]
+  ],
+  "n_lines": 11,
+  "diff": [
+   "    best = cur = 1",
+   "    best = cur = 0"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_080",
+  "task": "Return the number of distinct values in a list.",
+  "func_name": "count_distinct",
+  "correct": "def count_distinct(xs):\n    seen = set()\n    for x in xs:\n        seen.add(x)\n    return len(seen)",
+  "buggy": "def count_distinct(xs):\n    seen = {0}\n    for x in xs:\n        seen.add(x)\n    return len(seen)",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The set starts with 0 already in it, overcounting unless 0 is present.",
+  "tests": [
+   [
+    "([1, 2, 2],)",
+    "2"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([0],)",
+    "1"
+   ],
+   [
+    "([0, 1],)",
+    "2"
+   ],
+   [
+    "([3, 3, 3],)",
+    "1"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    seen = set()",
+   "    seen = {0}"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_081",
+  "task": "Join a list of strings with a separator between consecutive items.",
+  "func_name": "join_with",
+  "correct": "def join_with(items, sep):\n    out = \"\"\n    for i, item in enumerate(items):\n        if i > 0:\n            out += sep\n        out += item\n    return out",
+  "buggy": "def join_with(items, sep):\n    out = sep\n    for i, item in enumerate(items):\n        if i > 0:\n            out += sep\n        out += item\n    return out",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The result starts with the separator, adding an extra leading separator.",
+  "tests": [
+   [
+    "(['a', 'b'], ',')",
+    "'a,b'"
+   ],
+   [
+    "([], '-')",
+    "''"
+   ],
+   [
+    "(['x'], '--')",
+    "'x'"
+   ],
+   [
+    "(['a', 'b', 'c'], ' ')",
+    "'a b c'"
+   ],
+   [
+    "(['', ''], '+')",
+    "'+'"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    out = \"\"",
+   "    out = sep"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_082",
+  "task": "Return the n-th Fibonacci number with fib(0) = 0 and fib(1) = 1.",
+  "func_name": "fib",
+  "correct": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+  "buggy": "def fib(n):\n    a, b = 1, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting with a = 1 shifts the sequence by one position.",
+  "tests": [
+   [
+    "(0,)",
+    "0"
+   ],
+   [
+    "(1,)",
+    "1"
+   ],
+   [
+    "(2,)",
+    "1"
+   ],
+   [
+    "(5,)",
+    "5"
+   ],
+   [
+    "(10,)",
+    "55"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    a, b = 0, 1",
+   "    a, b = 1, 1"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_083",
+  "task": "Return principal compounded annually at rate for a number of years, rounded to 2 decimals.",
+  "func_name": "compound",
+  "correct": "def compound(principal, rate, years):\n    amount = principal\n    for _ in range(years):\n        amount = amount * (1 + rate)\n    return round(amount, 2)",
+  "buggy": "def compound(principal, rate, years):\n    amount = 1\n    for _ in range(years):\n        amount = amount * (1 + rate)\n    return round(amount, 2)",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The amount starts at 1 instead of the principal.",
+  "tests": [
+   [
+    "(100, 0.1, 2)",
+    "121.0"
+   ],
+   [
+    "(100, 0.0, 5)",
+    "100.0"
+   ],
+   [
+    "(50, 1.0, 1)",
+    "100.0"
+   ],
+   [
+    "(1000, 0.05, 0)",
+    "1000.0"
+   ],
+   [
+    "(200, 0.5, 2)",
+    "450.0"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    amount = principal",
+   "    amount = 1"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_084",
+  "task": "Return how many times the maximum value occurs in a list (0 for empty).",
+  "func_name": "count_max",
+  "correct": "def count_max(xs):\n    best = None\n    count = 0\n    for x in xs:\n        if best is None or x > best:\n            best, count = x, 1\n        elif x == best:\n            count += 1\n    return count",
+  "buggy": "def count_max(xs):\n    best = None\n    count = 0\n    for x in xs:\n        if best is None or x > best:\n            best, count = x, 0\n        elif x == best:\n            count += 1\n    return count",
+  "bug_type": "wrong_initialization",
+  "bug_description": "When a new maximum is found its count is reset to 0 instead of 1.",
+  "tests": [
+   [
+    "([1, 3, 3, 2],)",
+    "2"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([5],)",
+    "1"
+   ],
+   [
+    "([2, 2, 2],)",
+    "3"
+   ],
+   [
+    "([1, 2, 3],)",
+    "1"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "            best, count = x, 1",
+   "            best, count = x, 0"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_085",
+  "task": "Return row n (0-indexed) of Pascal's triangle.",
+  "func_name": "pascal_row",
+  "correct": "def pascal_row(n):\n    row = [1]\n    for _ in range(n):\n        row = [1] + [row[i] + row[i + 1] for i in range(len(row) - 1)] + [1]\n    return row",
+  "buggy": "def pascal_row(n):\n    row = [1, 1]\n    for _ in range(n):\n        row = [1] + [row[i] + row[i + 1] for i in range(len(row) - 1)] + [1]\n    return row",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting from [1, 1] skips row 0, so every row is one too far down.",
+  "tests": [
+   [
+    "(0,)",
+    "[1]"
+   ],
+   [
+    "(1,)",
+    "[1, 1]"
+   ],
+   [
+    "(2,)",
+    "[1, 2, 1]"
+   ],
+   [
+    "(4,)",
+    "[1, 4, 6, 4, 1]"
+   ],
+   [
+    "(3,)",
+    "[1, 3, 3, 1]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    row = [1]",
+   "    row = [1, 1]"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_086",
+  "task": "Return the smallest positive integer not present in the list.",
+  "func_name": "first_missing_positive",
+  "correct": "def first_missing_positive(xs):\n    present = set(xs)\n    k = 1\n    while k in present:\n        k += 1\n    return k",
+  "buggy": "def first_missing_positive(xs):\n    present = set(xs)\n    k = 0\n    while k in present:\n        k += 1\n    return k",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The search starts at 0, which is not positive, and returns 0 when 0 is absent.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "4"
+   ],
+   [
+    "([],)",
+    "1"
+   ],
+   [
+    "([2, 3],)",
+    "1"
+   ],
+   [
+    "([0, 1, 2],)",
+    "3"
+   ],
+   [
+    "([-1, 1],)",
+    "2"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    k = 1",
+   "    k = 0"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_087",
+  "task": "Return the list of running maxima of a list.",
+  "func_name": "running_max",
+  "correct": "def running_max(xs):\n    out = []\n    best = float(\"-inf\")\n    for x in xs:\n        best = max(best, x)\n        out.append(best)\n    return out",
+  "buggy": "def running_max(xs):\n    out = []\n    best = 0\n    for x in xs:\n        best = max(best, x)\n        out.append(best)\n    return out",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting at 0 makes negative values report a running max of 0.",
+  "tests": [
+   [
+    "([1, 3, 2],)",
+    "[1, 3, 3]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([-5, -2],)",
+    "[-5, -2]"
+   ],
+   [
+    "([-1],)",
+    "[-1]"
+   ],
+   [
+    "([2, 1, 4],)",
+    "[2, 2, 4]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    best = float(\"-inf\")",
+   "    best = 0"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_088",
+  "task": "Return the number of decimal digits in an integer (0 has 1 digit; sign ignored).",
+  "func_name": "count_digits",
+  "correct": "def count_digits(n):\n    n = abs(n)\n    count = 1\n    while n >= 10:\n        n //= 10\n        count += 1\n    return count",
+  "buggy": "def count_digits(n):\n    n = abs(n)\n    count = 0\n    while n >= 10:\n        n //= 10\n        count += 1\n    return count",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The count starts at 0, so every result is one too small.",
+  "tests": [
+   [
+    "(0,)",
+    "1"
+   ],
+   [
+    "(5,)",
+    "1"
+   ],
+   [
+    "(10,)",
+    "2"
+   ],
+   [
+    "(12345,)",
+    "5"
+   ],
+   [
+    "(-99,)",
+    "2"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    count = 1",
+   "    count = 0"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_089",
+  "task": "Return the weighted average of values with the given weights.",
+  "func_name": "weighted_average",
+  "correct": "def weighted_average(values, weights):\n    total = 0\n    weight_sum = 0\n    for v, w in zip(values, weights):\n        total += v * w\n        weight_sum += w\n    return total / weight_sum",
+  "buggy": "def weighted_average(values, weights):\n    total = 0\n    weight_sum = 1\n    for v, w in zip(values, weights):\n        total += v * w\n        weight_sum += w\n    return total / weight_sum",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The weight sum starts at 1, inflating the denominator.",
+  "tests": [
+   [
+    "([1, 2], [1, 1])",
+    "1.5"
+   ],
+   [
+    "([5], [2])",
+    "5.0"
+   ],
+   [
+    "([1, 3], [3, 1])",
+    "1.5"
+   ],
+   [
+    "([10, 0], [1, 4])",
+    "2.0"
+   ],
+   [
+    "([2, 4, 6], [1, 1, 1])",
+    "4.0"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    weight_sum = 0",
+   "    weight_sum = 1"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_090",
+  "task": "Return the longest common prefix of a list of strings ('' for an empty list).",
+  "func_name": "common_prefix",
+  "correct": "def common_prefix(words):\n    if not words:\n        return \"\"\n    prefix = words[0]\n    for w in words[1:]:\n        while not w.startswith(prefix):\n            prefix = prefix[:-1]\n    return prefix",
+  "buggy": "def common_prefix(words):\n    if not words:\n        return \"\"\n    prefix = words[-1]\n    for w in words[1:]:\n        while not w.startswith(prefix):\n            prefix = prefix[:-1]\n    return prefix",
+  "bug_type": "wrong_variable",
+  "bug_description": "The prefix starts from the last word, and the first word is never compared.",
+  "tests": [
+   [
+    "(['flower', 'flow', 'flight'],)",
+    "'fl'"
+   ],
+   [
+    "([],)",
+    "''"
+   ],
+   [
+    "(['a'],)",
+    "'a'"
+   ],
+   [
+    "(['ab', 'abc'],)",
+    "'ab'"
+   ],
+   [
+    "(['x', 'y'],)",
+    "''"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    prefix = words[0]",
+   "    prefix = words[-1]"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_091",
+  "task": "Count the ways to make amount from unlimited coins of the given denominations.",
+  "func_name": "coin_ways",
+  "correct": "def coin_ways(amount, coins):\n    ways = [0] * (amount + 1)\n    ways[0] = 1\n    for c in coins:\n        for a in range(c, amount + 1):\n            ways[a] += ways[a - c]\n    return ways[amount]",
+  "buggy": "def coin_ways(amount, coins):\n    ways = [0] * (amount + 1)\n    ways[0] = 0\n    for c in coins:\n        for a in range(c, amount + 1):\n            ways[a] += ways[a - c]\n    return ways[amount]",
+  "bug_type": "wrong_initialization",
+  "bug_description": "The base case ways[0] is 0, so every count stays 0.",
+  "tests": [
+   [
+    "(5, [1, 2, 5])",
+    "4"
+   ],
+   [
+    "(0, [1])",
+    "1"
+   ],
+   [
+    "(3, [2])",
+    "0"
+   ],
+   [
+    "(4, [1, 2])",
+    "3"
+   ],
+   [
+    "(10, [5])",
+    "1"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    ways[0] = 1",
+   "    ways[0] = 0"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_092",
+  "task": "Count the ways to climb n stairs taking 1 or 2 steps at a time (1 way for n = 0).",
+  "func_name": "climb_ways",
+  "correct": "def climb_ways(n):\n    prev, cur = 1, 1\n    for _ in range(n - 1):\n        prev, cur = cur, prev + cur\n    return cur",
+  "buggy": "def climb_ways(n):\n    prev, cur = 0, 1\n    for _ in range(n - 1):\n        prev, cur = cur, prev + cur\n    return cur",
+  "bug_type": "wrong_initialization",
+  "bug_description": "Starting prev at 0 shifts the sequence and undercounts.",
+  "tests": [
+   [
+    "(1,)",
+    "1"
+   ],
+   [
+    "(2,)",
+    "2"
+   ],
+   [
+    "(3,)",
+    "3"
+   ],
+   [
+    "(5,)",
+    "8"
+   ],
+   [
+    "(0,)",
+    "1"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    prev, cur = 1, 1",
+   "    prev, cur = 0, 1"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_093",
+  "task": "Convert a number of seconds to a (hours, minutes, seconds) tuple.",
+  "func_name": "seconds_to_hms",
+  "correct": "def seconds_to_hms(total):\n    hours = total // 3600\n    rest = total % 3600\n    minutes = rest // 60\n    seconds = rest % 60\n    return (hours, minutes, seconds)",
+  "buggy": "def seconds_to_hms(total):\n    hours = total // 3600\n    rest = total % 3600\n    minutes = rest // 60\n    seconds = rest % 100\n    return (hours, minutes, seconds)",
+  "bug_type": "wrong_constant",
+  "bug_description": "Seconds are taken modulo 100 instead of 60.",
+  "tests": [
+   [
+    "(3661,)",
+    "(1, 1, 1)"
+   ],
+   [
+    "(0,)",
+    "(0, 0, 0)"
+   ],
+   [
+    "(59,)",
+    "(0, 0, 59)"
+   ],
+   [
+    "(3600,)",
+    "(1, 0, 0)"
+   ],
+   [
+    "(125,)",
+    "(0, 2, 5)"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    seconds = rest % 60",
+   "    seconds = rest % 100"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_094",
+  "task": "Classify BMI (weight / height^2) as 'under' (<18.5), 'normal' (<25) or 'over'.",
+  "func_name": "bmi_category",
+  "correct": "def bmi_category(weight, height):\n    bmi = weight / (height * height)\n    if bmi < 18.5:\n        return \"under\"\n    if bmi < 25:\n        return \"normal\"\n    return \"over\"",
+  "buggy": "def bmi_category(weight, height):\n    bmi = weight / (height * height)\n    if bmi < 18.5:\n        return \"under\"\n    if bmi < 30:\n        return \"normal\"\n    return \"over\"",
+  "bug_type": "wrong_constant",
+  "bug_description": "The normal/over cutoff is 30 instead of 25.",
+  "tests": [
+   [
+    "(50, 1.8)",
+    "'under'"
+   ],
+   [
+    "(70, 1.75)",
+    "'normal'"
+   ],
+   [
+    "(90, 1.75)",
+    "'over'"
+   ],
+   [
+    "(100, 1.7)",
+    "'over'"
+   ],
+   [
+    "(60, 1.6)",
+    "'normal'"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    if bmi < 25:",
+   "    if bmi < 30:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_095",
+  "task": "Return letter grade: A for >=90, B for >=80, C for >=70, else F.",
+  "func_name": "letter_grade",
+  "correct": "def letter_grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"",
+  "buggy": "def letter_grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 85:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"",
+  "bug_type": "wrong_constant",
+  "bug_description": "The B cutoff is 85 instead of 80.",
+  "tests": [
+   [
+    "(95,)",
+    "'A'"
+   ],
+   [
+    "(85,)",
+    "'B'"
+   ],
+   [
+    "(82,)",
+    "'B'"
+   ],
+   [
+    "(70,)",
+    "'C'"
+   ],
+   [
+    "(50,)",
+    "'F'"
+   ],
+   [
+    "(90,)",
+    "'A'"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    if score >= 80:",
+   "    if score >= 85:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_096",
+  "task": "Convert a hexadecimal string (either case) to an integer.",
+  "func_name": "hex_value",
+  "correct": "def hex_value(s):\n    digits = \"0123456789abcdef\"\n    value = 0\n    for ch in s.lower():\n        value = value * 16 + digits.index(ch)\n    return value",
+  "buggy": "def hex_value(s):\n    digits = \"0123456789abcdef\"\n    value = 0\n    for ch in s.lower():\n        value = value * 15 + digits.index(ch)\n    return value",
+  "bug_type": "wrong_constant",
+  "bug_description": "It multiplies by 15 instead of 16 at each step.",
+  "tests": [
+   [
+    "('ff',)",
+    "255"
+   ],
+   [
+    "('0',)",
+    "0"
+   ],
+   [
+    "('10',)",
+    "16"
+   ],
+   [
+    "('A',)",
+    "10"
+   ],
+   [
+    "('1a',)",
+    "26"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        value = value * 16 + digits.index(ch)",
+   "        value = value * 15 + digits.index(ch)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_097",
+  "task": "Return the number of days in a month (1-12), given whether it is a leap year.",
+  "func_name": "days_in_month",
+  "correct": "def days_in_month(month, leap):\n    if month == 2:\n        return 29 if leap else 28\n    if month in (4, 6, 9, 11):\n        return 30\n    return 31",
+  "buggy": "def days_in_month(month, leap):\n    if month == 2:\n        return 29 if leap else 28\n    if month in (4, 6, 8, 11):\n        return 30\n    return 31",
+  "bug_type": "wrong_constant",
+  "bug_description": "August is listed as a 30-day month instead of September.",
+  "tests": [
+   [
+    "(2, False)",
+    "28"
+   ],
+   [
+    "(2, True)",
+    "29"
+   ],
+   [
+    "(9, False)",
+    "30"
+   ],
+   [
+    "(8, False)",
+    "31"
+   ],
+   [
+    "(1, True)",
+    "31"
+   ],
+   [
+    "(11, False)",
+    "30"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    if month in (4, 6, 9, 11):",
+   "    if month in (4, 6, 8, 11):"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_098",
+  "task": "Convert a list of Celsius temperatures to Fahrenheit.",
+  "func_name": "to_fahrenheit",
+  "correct": "def to_fahrenheit(temps):\n    out = []\n    for c in temps:\n        out.append(c * 9 / 5 + 32)\n    return out",
+  "buggy": "def to_fahrenheit(temps):\n    out = []\n    for c in temps:\n        out.append(c * 9 / 5 + 23)\n    return out",
+  "bug_type": "wrong_constant",
+  "bug_description": "The offset is 23 instead of 32.",
+  "tests": [
+   [
+    "([0],)",
+    "[32.0]"
+   ],
+   [
+    "([100],)",
+    "[212.0]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([-40],)",
+    "[-40.0]"
+   ],
+   [
+    "([37, 0],)",
+    "[98.6, 32.0]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out.append(c * 9 / 5 + 32)",
+   "        out.append(c * 9 / 5 + 23)"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_099",
+  "task": "Return True if every character of s is printable ASCII (codes 32 to 126).",
+  "func_name": "all_printable",
+  "correct": "def all_printable(s):\n    for ch in s:\n        code = ord(ch)\n        if code < 32 or code > 126:\n            return False\n    return True",
+  "buggy": "def all_printable(s):\n    for ch in s:\n        code = ord(ch)\n        if code < 10 or code > 126:\n            return False\n    return True",
+  "bug_type": "wrong_constant",
+  "bug_description": "The lower bound is 10 instead of 32, so control characters like newline pass.",
+  "tests": [
+   [
+    "('hello',)",
+    "True"
+   ],
+   [
+    "('',)",
+    "True"
+   ],
+   [
+    "('a\\nb',)",
+    "False"
+   ],
+   [
+    "('~',)",
+    "True"
+   ],
+   [
+    "('x\\x1b',)",
+    "False"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if code < 32 or code > 126:",
+   "        if code < 10 or code > 126:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_100",
+  "task": "Return True if s is a valid dotted IPv4 address (four decimal parts, each 0-255).",
+  "func_name": "valid_ipv4",
+  "correct": "def valid_ipv4(s):\n    parts = s.split(\".\")\n    if len(parts) != 4:\n        return False\n    for p in parts:\n        if not p.isdigit() or int(p) > 255:\n            return False\n    return True",
+  "buggy": "def valid_ipv4(s):\n    parts = s.split(\".\")\n    if len(parts) != 4:\n        return False\n    for p in parts:\n        if not p.isdigit() or int(p) > 256:\n            return False\n    return True",
+  "bug_type": "wrong_constant",
+  "bug_description": "The upper bound allows 256, which is not a valid octet.",
+  "tests": [
+   [
+    "('192.168.0.1',)",
+    "True"
+   ],
+   [
+    "('256.1.1.1',)",
+    "False"
+   ],
+   [
+    "('1.2.3',)",
+    "False"
+   ],
+   [
+    "('a.b.c.d',)",
+    "False"
+   ],
+   [
+    "('255.255.255.255',)",
+    "True"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        if not p.isdigit() or int(p) > 255:",
+   "        if not p.isdigit() or int(p) > 256:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_101",
+  "task": "Round each integer in a list to the nearest multiple of 5.",
+  "func_name": "round_to_five",
+  "correct": "def round_to_five(xs):\n    out = []\n    for x in xs:\n        out.append(5 * round(x / 5))\n    return out",
+  "buggy": "def round_to_five(xs):\n    out = []\n    for x in xs:\n        out.append(5 * round(x / 10))\n    return out",
+  "bug_type": "wrong_constant",
+  "bug_description": "It divides by 10 but multiplies by 5, so results are about half the input.",
+  "tests": [
+   [
+    "([12],)",
+    "[10]"
+   ],
+   [
+    "([13],)",
+    "[15]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([0, 7],)",
+    "[0, 5]"
+   ],
+   [
+    "([23, 99],)",
+    "[25, 100]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out.append(5 * round(x / 5))",
+   "        out.append(5 * round(x / 10))"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_102",
+  "task": "Return the day numbers that fall on a weekend, where day 0 is Monday and weeks repeat every 7 days.",
+  "func_name": "weekend_days",
+  "correct": "def weekend_days(days):\n    out = []\n    for d in days:\n        if d % 7 >= 5:\n            out.append(d)\n    return out",
+  "buggy": "def weekend_days(days):\n    out = []\n    for d in days:\n        if d % 7 >= 6:\n            out.append(d)\n    return out",
+  "bug_type": "wrong_constant",
+  "bug_description": "Only Sundays are kept; Saturdays (d % 7 == 5) are missed.",
+  "tests": [
+   [
+    "([0, 5, 6],)",
+    "[5, 6]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([12, 13],)",
+    "[12, 13]"
+   ],
+   [
+    "([1, 2],)",
+    "[]"
+   ],
+   [
+    "([7, 14],)",
+    "[]"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if d % 7 >= 5:",
+   "        if d % 7 >= 6:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_103",
+  "task": "Return each part's share of the total as a rounded integer percentage.",
+  "func_name": "percent_list",
+  "correct": "def percent_list(parts):\n    total = sum(parts)\n    out = []\n    for p in parts:\n        out.append(round(p * 100 / total))\n    return out",
+  "buggy": "def percent_list(parts):\n    total = sum(parts)\n    out = []\n    for p in parts:\n        out.append(round(p * 10 / total))\n    return out",
+  "bug_type": "wrong_constant",
+  "bug_description": "It scales by 10 instead of 100.",
+  "tests": [
+   [
+    "([1, 1],)",
+    "[50, 50]"
+   ],
+   [
+    "([1, 3],)",
+    "[25, 75]"
+   ],
+   [
+    "([5],)",
+    "[100]"
+   ],
+   [
+    "([1, 1, 2],)",
+    "[25, 25, 50]"
+   ],
+   [
+    "([0, 4],)",
+    "[0, 100]"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        out.append(round(p * 100 / total))",
+   "        out.append(round(p * 10 / total))"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_104",
+  "task": "For each item count, return how many boxes of 12 are needed (rounding up).",
+  "func_name": "boxes_needed",
+  "correct": "def boxes_needed(items):\n    counts = []\n    for n in items:\n        counts.append((n + 11) // 12)\n    return counts",
+  "buggy": "def boxes_needed(items):\n    counts = []\n    for n in items:\n        counts.append((n + 12) // 12)\n    return counts",
+  "bug_type": "wrong_constant",
+  "bug_description": "Adding 12 instead of 11 over-counts exact multiples of 12.",
+  "tests": [
+   [
+    "([12],)",
+    "[1]"
+   ],
+   [
+    "([0],)",
+    "[0]"
+   ],
+   [
+    "([13],)",
+    "[2]"
+   ],
+   [
+    "([1, 24],)",
+    "[1, 2]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        counts.append((n + 11) // 12)",
+   "        counts.append((n + 12) // 12)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_105",
+  "task": "Score a word as the sum of letter positions (a=1 ... z=26), case-insensitive, ignoring non-letters.",
+  "func_name": "word_score",
+  "correct": "def word_score(word):\n    score = 0\n    for ch in word.lower():\n        if ch.isalpha():\n            score += ord(ch) - ord(\"a\") + 1\n    return score",
+  "buggy": "def word_score(word):\n    score = 0\n    for ch in word.lower():\n        if ch.isalpha():\n            score += ord(ch) - ord(\"A\") + 1\n    return score",
+  "bug_type": "wrong_constant",
+  "bug_description": "It subtracts ord('A') from lowercase letters, giving values 32 too high.",
+  "tests": [
+   [
+    "('abc',)",
+    "6"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('Z',)",
+    "26"
+   ],
+   [
+    "('a-b',)",
+    "3"
+   ],
+   [
+    "('zz',)",
+    "52"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "            score += ord(ch) - ord(\"a\") + 1",
+   "            score += ord(ch) - ord(\"A\") + 1"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_106",
+  "task": "Normalize each angle in degrees into the range [0, 360).",
+  "func_name": "normalize_angles",
+  "correct": "def normalize_angles(angles):\n    out = []\n    for a in angles:\n        out.append(a % 360)\n    return out",
+  "buggy": "def normalize_angles(angles):\n    out = []\n    for a in angles:\n        out.append(a % 180)\n    return out",
+  "bug_type": "wrong_constant",
+  "bug_description": "It reduces modulo 180 instead of 360.",
+  "tests": [
+   [
+    "([370],)",
+    "[10]"
+   ],
+   [
+    "([-90],)",
+    "[270]"
+   ],
+   [
+    "([0],)",
+    "[0]"
+   ],
+   [
+    "([720, 45],)",
+    "[0, 45]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out.append(a % 360)",
+   "        out.append(a % 180)"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_107",
+  "task": "Compute tax: 10% of income up to 10000, plus 20% of the amount above 10000.",
+  "func_name": "tax",
+  "correct": "def tax(income):\n    if income <= 10000:\n        return income * 0.1\n    return 1000 + (income - 10000) * 0.2",
+  "buggy": "def tax(income):\n    if income <= 10000:\n        return income * 0.1\n    return 100 + (income - 10000) * 0.2",
+  "bug_type": "wrong_constant",
+  "bug_description": "The tax on the first 10000 is added as 100 instead of 1000.",
+  "tests": [
+   [
+    "(5000,)",
+    "500.0"
+   ],
+   [
+    "(0,)",
+    "0.0"
+   ],
+   [
+    "(10000,)",
+    "1000.0"
+   ],
+   [
+    "(20000,)",
+    "3000.0"
+   ],
+   [
+    "(15000,)",
+    "2000.0"
+   ]
+  ],
+  "n_lines": 4,
+  "diff": [
+   "    return 1000 + (income - 10000) * 0.2",
+   "    return 100 + (income - 10000) * 0.2"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_108",
+  "task": "Return the median of a non-empty list of numbers.",
+  "func_name": "median",
+  "correct": "def median(xs):\n    s = sorted(xs)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2",
+  "buggy": "def median(xs):\n    s = sorted(xs)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid + 1] + s[mid]) / 2",
+  "bug_type": "off_by_one",
+  "bug_description": "For even lengths it averages the wrong pair (mid and mid+1 instead of mid-1 and mid).",
+  "tests": [
+   [
+    "([3, 1, 2],)",
+    "2"
+   ],
+   [
+    "([1, 2, 3, 4],)",
+    "2.5"
+   ],
+   [
+    "([5],)",
+    "5"
+   ],
+   [
+    "([1, 2, 3, 4, 5, 6],)",
+    "3.5"
+   ],
+   [
+    "([1, 1, 1, 1],)",
+    "1.0"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    return (s[mid - 1] + s[mid]) / 2",
+   "    return (s[mid + 1] + s[mid]) / 2"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_109",
+  "task": "Return total billed minutes for a list of call durations in seconds, rounding each call up.",
+  "func_name": "billed_minutes",
+  "correct": "def billed_minutes(calls):\n    total = 0\n    for seconds in calls:\n        total += (seconds + 59) // 60\n    return total",
+  "buggy": "def billed_minutes(calls):\n    total = 0\n    for seconds in calls:\n        total += (seconds + 30) // 60\n    return total",
+  "bug_type": "wrong_constant",
+  "bug_description": "Adding 30 rounds to the nearest minute instead of always rounding up.",
+  "tests": [
+   [
+    "([60],)",
+    "1"
+   ],
+   [
+    "([61],)",
+    "2"
+   ],
+   [
+    "([0],)",
+    "0"
+   ],
+   [
+    "([1, 1],)",
+    "2"
+   ],
+   [
+    "([120, 30],)",
+    "3"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += (seconds + 59) // 60",
+   "        total += (seconds + 30) // 60"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_110",
+  "task": "Return the last n elements of a list (empty list if n <= 0; assume n <= len(xs)).",
+  "func_name": "last_n",
+  "correct": "def last_n(xs, n):\n    if n <= 0:\n        return []\n    return xs[len(xs) - n:]",
+  "buggy": "def last_n(xs, n):\n    if n <= 0:\n        return []\n    return xs[len(xs) - n + 1:]",
+  "bug_type": "off_by_one",
+  "bug_description": "The slice starts one position too late, returning n-1 elements.",
+  "tests": [
+   [
+    "([1, 2, 3], 2)",
+    "[2, 3]"
+   ],
+   [
+    "([1, 2, 3], 0)",
+    "[]"
+   ],
+   [
+    "([1], 1)",
+    "[1]"
+   ],
+   [
+    "([1, 2, 3], 3)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([4, 5], 1)",
+    "[5]"
+   ]
+  ],
+  "n_lines": 4,
+  "diff": [
+   "    return xs[len(xs) - n:]",
+   "    return xs[len(xs) - n + 1:]"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_111",
+  "task": "Return every n-th element of a list (the n-th, 2n-th, ... using 1-based positions).",
+  "func_name": "every_nth",
+  "correct": "def every_nth(xs, n):\n    out = []\n    for i in range(n - 1, len(xs), n):\n        out.append(xs[i])\n    return out",
+  "buggy": "def every_nth(xs, n):\n    out = []\n    for i in range(n, len(xs), n):\n        out.append(xs[i])\n    return out",
+  "bug_type": "off_by_one",
+  "bug_description": "Starting at index n instead of n-1 selects the element after each n-th one.",
+  "tests": [
+   [
+    "([1, 2, 3, 4, 5, 6], 2)",
+    "[2, 4, 6]"
+   ],
+   [
+    "([1, 2, 3], 1)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([], 3)",
+    "[]"
+   ],
+   [
+    "([1, 2], 3)",
+    "[]"
+   ],
+   [
+    "([1, 2, 3, 4, 5, 6, 7], 3)",
+    "[3, 6]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    for i in range(n - 1, len(xs), n):",
+   "    for i in range(n, len(xs), n):"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_112",
+  "task": "Left-pad string s with character ch until it is at least width characters long.",
+  "func_name": "pad_left",
+  "correct": "def pad_left(s, width, ch):\n    out = s\n    while len(out) < width:\n        out = ch + out\n    return out",
+  "buggy": "def pad_left(s, width, ch):\n    out = s\n    while len(out) < width - 1:\n        out = ch + out\n    return out",
+  "bug_type": "off_by_one",
+  "bug_description": "It stops one character short of the requested width.",
+  "tests": [
+   [
+    "('7', 3, '0')",
+    "'007'"
+   ],
+   [
+    "('abc', 2, ' ')",
+    "'abc'"
+   ],
+   [
+    "('', 2, 'x')",
+    "'xx'"
+   ],
+   [
+    "('ab', 3, '-')",
+    "'-ab'"
+   ],
+   [
+    "('a', 1, 'z')",
+    "'a'"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    while len(out) < width:",
+   "    while len(out) < width - 1:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_113",
+  "task": "Return the list of (0-based) indices where character c occurs in s.",
+  "func_name": "positions",
+  "correct": "def positions(s, c):\n    out = []\n    for i in range(len(s)):\n        if s[i] == c:\n            out.append(i)\n    return out",
+  "buggy": "def positions(s, c):\n    out = []\n    for i in range(len(s)):\n        if s[i] == c:\n            out.append(i + 1)\n    return out",
+  "bug_type": "off_by_one",
+  "bug_description": "It records 1-based positions instead of 0-based indices.",
+  "tests": [
+   [
+    "('banana', 'a')",
+    "[1, 3, 5]"
+   ],
+   [
+    "('', 'a')",
+    "[]"
+   ],
+   [
+    "('abc', 'x')",
+    "[]"
+   ],
+   [
+    "('aa', 'a')",
+    "[0, 1]"
+   ],
+   [
+    "('xa', 'x')",
+    "[0]"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "            out.append(i)",
+   "            out.append(i + 1)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_114",
+  "task": "Return the first n triangular numbers (1, 3, 6, ...).",
+  "func_name": "triangle_numbers",
+  "correct": "def triangle_numbers(n):\n    out = []\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n        out.append(total)\n    return out",
+  "buggy": "def triangle_numbers(n):\n    out = []\n    total = 0\n    for i in range(1, n):\n        total += i\n        out.append(total)\n    return out",
+  "bug_type": "off_by_one",
+  "bug_description": "The range stops before n, so only n-1 numbers are returned.",
+  "tests": [
+   [
+    "(3,)",
+    "[1, 3, 6]"
+   ],
+   [
+    "(0,)",
+    "[]"
+   ],
+   [
+    "(1,)",
+    "[1]"
+   ],
+   [
+    "(5,)",
+    "[1, 3, 6, 10, 15]"
+   ],
+   [
+    "(2,)",
+    "[1, 3]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    for i in range(1, n + 1):",
+   "    for i in range(1, n):"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_115",
+  "task": "Given (name, age) pairs, return the names of people aged 18 or older.",
+  "func_name": "adults",
+  "correct": "def adults(people):\n    out = []\n    for name, age in people:\n        if age >= 18:\n            out.append(name)\n    return out",
+  "buggy": "def adults(people):\n    out = []\n    for name, age in people:\n        if age > 18:\n            out.append(name)\n    return out",
+  "bug_type": "wrong_condition",
+  "bug_description": "People who are exactly 18 are excluded.",
+  "tests": [
+   [
+    "([('a', 18), ('b', 17)],)",
+    "['a']"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([('c', 30)],)",
+    "['c']"
+   ],
+   [
+    "([('d', 5)],)",
+    "[]"
+   ],
+   [
+    "([('e', 18), ('f', 19)],)",
+    "['e', 'f']"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if age >= 18:",
+   "        if age > 18:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_116",
+  "task": "Return True if all elements of a list are distinct.",
+  "func_name": "all_unique",
+  "correct": "def all_unique(xs):\n    seen = set()\n    for x in xs:\n        if x in seen:\n            return False\n        seen.add(x)\n    return True",
+  "buggy": "def all_unique(xs):\n    seen = set()\n    for x in xs:\n        if x not in seen:\n            return False\n        seen.add(x)\n    return True",
+  "bug_type": "wrong_condition",
+  "bug_description": "The membership test is inverted, so it returns False on the first new element.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "True"
+   ],
+   [
+    "([1, 1],)",
+    "False"
+   ],
+   [
+    "([],)",
+    "True"
+   ],
+   [
+    "([5],)",
+    "True"
+   ],
+   [
+    "([1, 2, 1],)",
+    "False"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        if x in seen:",
+   "        if x not in seen:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_117",
+  "task": "Return the index of the first negative number, or -1 if there is none.",
+  "func_name": "first_negative",
+  "correct": "def first_negative(xs):\n    for i, x in enumerate(xs):\n        if x < 0:\n            return i\n    return -1",
+  "buggy": "def first_negative(xs):\n    for i, x in enumerate(xs):\n        if x <= 0:\n            return i\n    return -1",
+  "bug_type": "wrong_condition",
+  "bug_description": "Zero is treated as negative.",
+  "tests": [
+   [
+    "([1, -2, 3],)",
+    "1"
+   ],
+   [
+    "([0, -1],)",
+    "1"
+   ],
+   [
+    "([],)",
+    "-1"
+   ],
+   [
+    "([1, 2],)",
+    "-1"
+   ],
+   [
+    "([-5],)",
+    "0"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        if x < 0:",
+   "        if x <= 0:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_118",
+  "task": "Return True if two half-open intervals [s, e) overlap.",
+  "func_name": "overlaps",
+  "correct": "def overlaps(a, b):\n    start1, end1 = a\n    start2, end2 = b\n    if start1 < end2 and start2 < end1:\n        return True\n    return False",
+  "buggy": "def overlaps(a, b):\n    start1, end1 = a\n    start2, end2 = b\n    if start1 <= end2 and start2 <= end1:\n        return True\n    return False",
+  "bug_type": "wrong_condition",
+  "bug_description": "Intervals that merely touch at an endpoint are reported as overlapping.",
+  "tests": [
+   [
+    "((1, 5), (4, 8))",
+    "True"
+   ],
+   [
+    "((1, 3), (3, 5))",
+    "False"
+   ],
+   [
+    "((0, 1), (2, 3))",
+    "False"
+   ],
+   [
+    "((2, 6), (3, 4))",
+    "True"
+   ],
+   [
+    "((5, 9), (1, 5))",
+    "False"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    if start1 < end2 and start2 < end1:",
+   "    if start1 <= end2 and start2 <= end1:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_119",
+  "task": "Return True if n is a perfect square.",
+  "func_name": "is_perfect_square",
+  "correct": "def is_perfect_square(n):\n    if n < 0:\n        return False\n    r = 0\n    while r * r < n:\n        r += 1\n    return r * r == n",
+  "buggy": "def is_perfect_square(n):\n    if n < 0:\n        return False\n    r = 0\n    while r * r <= n:\n        r += 1\n    return r * r == n",
+  "bug_type": "wrong_condition",
+  "bug_description": "The loop overshoots the square root, so perfect squares are never detected.",
+  "tests": [
+   [
+    "(16,)",
+    "True"
+   ],
+   [
+    "(15,)",
+    "False"
+   ],
+   [
+    "(0,)",
+    "True"
+   ],
+   [
+    "(1,)",
+    "True"
+   ],
+   [
+    "(-4,)",
+    "False"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    while r * r < n:",
+   "    while r * r <= n:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_120",
+  "task": "Return True if a password has at least 8 characters, a digit and an uppercase letter.",
+  "func_name": "password_ok",
+  "correct": "def password_ok(p):\n    has_digit = any(ch.isdigit() for ch in p)\n    has_upper = any(ch.isupper() for ch in p)\n    if len(p) >= 8 and has_digit and has_upper:\n        return True\n    return False",
+  "buggy": "def password_ok(p):\n    has_digit = any(ch.isdigit() for ch in p)\n    has_upper = any(ch.isupper() for ch in p)\n    if len(p) >= 8 and (has_digit or has_upper):\n        return True\n    return False",
+  "bug_type": "wrong_condition",
+  "bug_description": "It requires a digit OR an uppercase letter instead of both.",
+  "tests": [
+   [
+    "('Abcdefg1',)",
+    "True"
+   ],
+   [
+    "('abcdefg1',)",
+    "False"
+   ],
+   [
+    "('ABCDEFGH',)",
+    "False"
+   ],
+   [
+    "('Ab1',)",
+    "False"
+   ],
+   [
+    "('Password123',)",
+    "True"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    if len(p) >= 8 and has_digit and has_upper:",
+   "    if len(p) >= 8 and (has_digit or has_upper):"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_121",
+  "task": "Return the sum of all natural numbers below n that are multiples of 3 or 5.",
+  "func_name": "sum_multiples",
+  "correct": "def sum_multiples(n):\n    total = 0\n    for i in range(n):\n        if i % 3 == 0 or i % 5 == 0:\n            total += i\n    return total",
+  "buggy": "def sum_multiples(n):\n    total = 0\n    for i in range(n):\n        if i % 3 == 0 and i % 5 == 0:\n            total += i\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "Using 'and' only counts multiples of 15.",
+  "tests": [
+   [
+    "(10,)",
+    "23"
+   ],
+   [
+    "(0,)",
+    "0"
+   ],
+   [
+    "(1,)",
+    "0"
+   ],
+   [
+    "(16,)",
+    "60"
+   ],
+   [
+    "(6,)",
+    "8"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if i % 3 == 0 or i % 5 == 0:",
+   "        if i % 3 == 0 and i % 5 == 0:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_122",
+  "task": "Return the indices i (i >= 1) where temps[i] is strictly greater than temps[i-1].",
+  "func_name": "rising_days",
+  "correct": "def rising_days(temps):\n    out = []\n    for i in range(1, len(temps)):\n        if temps[i] > temps[i - 1]:\n            out.append(i)\n    return out",
+  "buggy": "def rising_days(temps):\n    out = []\n    for i in range(1, len(temps)):\n        if temps[i] >= temps[i - 1]:\n            out.append(i)\n    return out",
+  "bug_type": "wrong_condition",
+  "bug_description": "Days with an unchanged temperature are counted as rising.",
+  "tests": [
+   [
+    "([1, 2, 2, 3],)",
+    "[1, 3]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([5],)",
+    "[]"
+   ],
+   [
+    "([3, 2, 1],)",
+    "[]"
+   ],
+   [
+    "([1, 1],)",
+    "[]"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if temps[i] > temps[i - 1]:",
+   "        if temps[i] >= temps[i - 1]:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_123",
+  "task": "Return True if s is a subsequence of t.",
+  "func_name": "is_subsequence",
+  "correct": "def is_subsequence(s, t):\n    i = 0\n    for ch in t:\n        if i < len(s) and s[i] == ch:\n            i += 1\n    return i == len(s)",
+  "buggy": "def is_subsequence(s, t):\n    i = 0\n    for ch in t:\n        if i < len(s) and s[i] == ch:\n            i += 1\n    return i > 0",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns True after matching any character instead of requiring all of s to match.",
+  "tests": [
+   [
+    "('abc', 'ahbgdc')",
+    "True"
+   ],
+   [
+    "('axc', 'ahbgdc')",
+    "False"
+   ],
+   [
+    "('', 'abc')",
+    "True"
+   ],
+   [
+    "('a', '')",
+    "False"
+   ],
+   [
+    "('ab', 'ba')",
+    "False"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    return i == len(s)",
+   "    return i > 0"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_124",
+  "task": "Count elements strictly greater than both of their neighbors (ignoring the endpoints).",
+  "func_name": "count_peaks",
+  "correct": "def count_peaks(xs):\n    count = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] and xs[i] > xs[i + 1]:\n            count += 1\n    return count",
+  "buggy": "def count_peaks(xs):\n    count = 0\n    for i in range(1, len(xs) - 1):\n        if xs[i] > xs[i - 1] or xs[i] > xs[i + 1]:\n            count += 1\n    return count",
+  "bug_type": "wrong_operator",
+  "bug_description": "Using 'or' counts elements larger than just one neighbor.",
+  "tests": [
+   [
+    "([1, 3, 1, 4, 1],)",
+    "2"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([1, 2, 3],)",
+    "0"
+   ],
+   [
+    "([5, 5, 5],)",
+    "0"
+   ],
+   [
+    "([1, 2, 1],)",
+    "1"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if xs[i] > xs[i - 1] and xs[i] > xs[i + 1]:",
+   "        if xs[i] > xs[i - 1] or xs[i] > xs[i + 1]:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_125",
+  "task": "Validate a username: 3-12 characters, letters/digits/underscore only, not starting with a digit.",
+  "func_name": "valid_username",
+  "correct": "def valid_username(name):\n    if len(name) < 3 or len(name) > 12:\n        return False\n    if name[0].isdigit():\n        return False\n    for ch in name:\n        if not (ch.isalnum() or ch == \"_\"):\n            return False\n    return True",
+  "buggy": "def valid_username(name):\n    if len(name) < 3 or len(name) > 12:\n        return False\n    if name[0].isalpha():\n        return False\n    for ch in name:\n        if not (ch.isalnum() or ch == \"_\"):\n            return False\n    return True",
+  "bug_type": "wrong_condition",
+  "bug_description": "It rejects names that start with a letter instead of names that start with a digit.",
+  "tests": [
+   [
+    "('bob_1',)",
+    "True"
+   ],
+   [
+    "('1bob',)",
+    "False"
+   ],
+   [
+    "('ab',)",
+    "False"
+   ],
+   [
+    "('a-b-c',)",
+    "False"
+   ],
+   [
+    "('user_name_12',)",
+    "True"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "    if name[0].isdigit():",
+   "    if name[0].isalpha():"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_126",
+  "task": "Return True if two different elements of xs sum to target.",
+  "func_name": "has_pair_sum",
+  "correct": "def has_pair_sum(xs, target):\n    seen = set()\n    for x in xs:\n        if target - x in seen:\n            return True\n        seen.add(x)\n    return False",
+  "buggy": "def has_pair_sum(xs, target):\n    seen = set()\n    for x in xs:\n        if target - x in xs:\n            return True\n        seen.add(x)\n    return False",
+  "bug_type": "wrong_variable",
+  "bug_description": "Checking the whole list lets an element pair with itself.",
+  "tests": [
+   [
+    "([1, 2, 3], 5)",
+    "True"
+   ],
+   [
+    "([3], 6)",
+    "False"
+   ],
+   [
+    "([], 0)",
+    "False"
+   ],
+   [
+    "([3, 3], 6)",
+    "True"
+   ],
+   [
+    "([1, 2], 4)",
+    "False"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        if target - x in seen:",
+   "        if target - x in xs:"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_127",
+  "task": "Return a list of booleans saying whether each score is at least threshold.",
+  "func_name": "passing",
+  "correct": "def passing(scores, threshold):\n    result = []\n    for s in scores:\n        result.append(s >= threshold)\n    return result",
+  "buggy": "def passing(scores, threshold):\n    result = []\n    for s in scores:\n        result.append(s > threshold)\n    return result",
+  "bug_type": "wrong_condition",
+  "bug_description": "A score exactly equal to the threshold is marked as failing.",
+  "tests": [
+   [
+    "([50, 60], 50)",
+    "[True, True]"
+   ],
+   [
+    "([], 1)",
+    "[]"
+   ],
+   [
+    "([10], 20)",
+    "[False]"
+   ],
+   [
+    "([20], 20)",
+    "[True]"
+   ],
+   [
+    "([1, 2, 3], 2)",
+    "[False, True, True]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        result.append(s >= threshold)",
+   "        result.append(s > threshold)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_128",
+  "task": "Return the midpoints between each pair of consecutive numbers.",
+  "func_name": "midpoints",
+  "correct": "def midpoints(xs):\n    out = []\n    for i in range(len(xs) - 1):\n        out.append((xs[i] + xs[i + 1]) / 2)\n    return out",
+  "buggy": "def midpoints(xs):\n    out = []\n    for i in range(len(xs) - 1):\n        out.append((xs[i] - xs[i + 1]) / 2)\n    return out",
+  "bug_type": "wrong_operator",
+  "bug_description": "It subtracts the neighbors instead of adding them.",
+  "tests": [
+   [
+    "([0, 2, 4],)",
+    "[1.0, 3.0]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([5],)",
+    "[]"
+   ],
+   [
+    "([1, 1],)",
+    "[1.0]"
+   ],
+   [
+    "([-2, 2],)",
+    "[0.0]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out.append((xs[i] + xs[i + 1]) / 2)",
+   "        out.append((xs[i] - xs[i + 1]) / 2)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_129",
+  "task": "Split an integer total among people as evenly as possible; earlier people get the extra units.",
+  "func_name": "split_bill",
+  "correct": "def split_bill(total, people):\n    share = total // people\n    remainder = total % people\n    out = []\n    for i in range(people):\n        out.append(share + 1 if i < remainder else share)\n    return out",
+  "buggy": "def split_bill(total, people):\n    share = total // people\n    remainder = total // people\n    out = []\n    for i in range(people):\n        out.append(share + 1 if i < remainder else share)\n    return out",
+  "bug_type": "wrong_operator",
+  "bug_description": "The remainder is computed with // instead of %.",
+  "tests": [
+   [
+    "(10, 3)",
+    "[4, 3, 3]"
+   ],
+   [
+    "(9, 3)",
+    "[3, 3, 3]"
+   ],
+   [
+    "(0, 2)",
+    "[0, 0]"
+   ],
+   [
+    "(5, 1)",
+    "[5]"
+   ],
+   [
+    "(7, 4)",
+    "[2, 2, 2, 1]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    remainder = total % people",
+   "    remainder = total // people"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_130",
+  "task": "Return the perimeter of a closed polygon given its vertices as (x, y) pairs.",
+  "func_name": "perimeter",
+  "correct": "def perimeter(points):\n    total = 0.0\n    n = len(points)\n    for i in range(n):\n        x1, y1 = points[i]\n        x2, y2 = points[(i + 1) % n]\n        total += ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5\n    return total",
+  "buggy": "def perimeter(points):\n    total = 0.0\n    n = len(points)\n    for i in range(n):\n        x1, y1 = points[i]\n        x2, y2 = points[(i + 1) % n]\n        total += ((x2 - x1) ** 2 - (y2 - y1) ** 2) ** 0.5\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "The squared differences are subtracted instead of added in the distance formula.",
+  "tests": [
+   [
+    "([(0, 0), (3, 0), (3, 4)],)",
+    "12.0"
+   ],
+   [
+    "([],)",
+    "0.0"
+   ],
+   [
+    "([(0, 0), (1, 0), (1, 1), (0, 1)],)",
+    "4.0"
+   ],
+   [
+    "([(0, 0), (0, 2)],)",
+    "4.0"
+   ],
+   [
+    "([(1, 1), (4, 5)],)",
+    "10.0"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        total += ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5",
+   "        total += ((x2 - x1) ** 2 - (y2 - y1) ** 2) ** 0.5"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_131",
+  "task": "Return the Manhattan distance between two points given as equal-length tuples.",
+  "func_name": "manhattan",
+  "correct": "def manhattan(p, q):\n    total = 0\n    for a, b in zip(p, q):\n        total += abs(a - b)\n    return total",
+  "buggy": "def manhattan(p, q):\n    total = 0\n    for a, b in zip(p, q):\n        total -= abs(a - b)\n    return total",
+  "bug_type": "wrong_operator",
+  "bug_description": "Distances are subtracted from the total instead of added.",
+  "tests": [
+   [
+    "((1, 2), (4, 6))",
+    "7"
+   ],
+   [
+    "((), ())",
+    "0"
+   ],
+   [
+    "((0,), (5,))",
+    "5"
+   ],
+   [
+    "((1, 1, 1), (1, 1, 1))",
+    "0"
+   ],
+   [
+    "((-1, -1), (1, 1))",
+    "4"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += abs(a - b)",
+   "        total -= abs(a - b)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_132",
+  "task": "Return the sorted list of values in exactly one of two lists.",
+  "func_name": "symmetric_difference",
+  "correct": "def symmetric_difference(a, b):\n    sa = set(a)\n    sb = set(b)\n    out = (sa - sb) | (sb - sa)\n    return sorted(out)",
+  "buggy": "def symmetric_difference(a, b):\n    sa = set(a)\n    sb = set(b)\n    out = (sa - sb) & (sb - sa)\n    return sorted(out)",
+  "bug_type": "wrong_operator",
+  "bug_description": "Intersecting the two differences always yields an empty set.",
+  "tests": [
+   [
+    "([1, 2], [2, 3])",
+    "[1, 3]"
+   ],
+   [
+    "([], [])",
+    "[]"
+   ],
+   [
+    "([1], [1])",
+    "[]"
+   ],
+   [
+    "([1, 2], [])",
+    "[1, 2]"
+   ],
+   [
+    "([5], [6])",
+    "[5, 6]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    out = (sa - sb) | (sb - sa)",
+   "    out = (sa - sb) & (sb - sa)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_133",
+  "task": "Return the percent change between consecutive values, rounded to 1 decimal.",
+  "func_name": "percent_changes",
+  "correct": "def percent_changes(xs):\n    out = []\n    for i in range(1, len(xs)):\n        change = (xs[i] - xs[i - 1]) / xs[i - 1] * 100\n        out.append(round(change, 1))\n    return out",
+  "buggy": "def percent_changes(xs):\n    out = []\n    for i in range(1, len(xs)):\n        change = (xs[i] - xs[i - 1]) / xs[i - 1] + 100\n        out.append(round(change, 1))\n    return out",
+  "bug_type": "wrong_operator",
+  "bug_description": "It adds 100 instead of multiplying by 100.",
+  "tests": [
+   [
+    "([100, 110],)",
+    "[10.0]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([50],)",
+    "[]"
+   ],
+   [
+    "([100, 50, 100],)",
+    "[-50.0, 100.0]"
+   ],
+   [
+    "([10, 10],)",
+    "[0.0]"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        change = (xs[i] - xs[i - 1]) / xs[i - 1] * 100",
+   "        change = (xs[i] - xs[i - 1]) / xs[i - 1] + 100"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_134",
+  "task": "Return the index of the first occurrence of the largest element of a non-empty list.",
+  "func_name": "index_of_max",
+  "correct": "def index_of_max(xs):\n    best_i = 0\n    for i in range(len(xs)):\n        if xs[i] > xs[best_i]:\n            best_i = i\n    return best_i",
+  "buggy": "def index_of_max(xs):\n    best_i = 0\n    for i in range(len(xs)):\n        if xs[i] > xs[best_i]:\n            best_i = i\n    return xs[best_i]",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns the maximum value instead of its index.",
+  "tests": [
+   [
+    "([1, 3, 2],)",
+    "1"
+   ],
+   [
+    "([5],)",
+    "0"
+   ],
+   [
+    "([2, 2],)",
+    "0"
+   ],
+   [
+    "([0, 1, 2],)",
+    "2"
+   ],
+   [
+    "([9, 1],)",
+    "0"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    return best_i",
+   "    return xs[best_i]"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_135",
+  "task": "Split a list of integers into a tuple (evens, odds), preserving order.",
+  "func_name": "split_parity",
+  "correct": "def split_parity(xs):\n    evens = []\n    odds = []\n    for x in xs:\n        if x % 2 == 0:\n            evens.append(x)\n        else:\n            odds.append(x)\n    return evens, odds",
+  "buggy": "def split_parity(xs):\n    evens = []\n    odds = []\n    for x in xs:\n        if x % 2 == 0:\n            evens.append(x)\n        else:\n            odds.append(x)\n    return odds, evens",
+  "bug_type": "wrong_return",
+  "bug_description": "The tuple is returned as (odds, evens).",
+  "tests": [
+   [
+    "([1, 2, 3, 4],)",
+    "([2, 4], [1, 3])"
+   ],
+   [
+    "([],)",
+    "([], [])"
+   ],
+   [
+    "([2],)",
+    "([2], [])"
+   ],
+   [
+    "([1],)",
+    "([], [1])"
+   ],
+   [
+    "([0, -1],)",
+    "([0], [-1])"
+   ]
+  ],
+  "n_lines": 9,
+  "diff": [
+   "    return evens, odds",
+   "    return odds, evens"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_136",
+  "task": "Return [i, j] with i < j such that xs[i] + xs[j] == target (first such j), or [] if none.",
+  "func_name": "two_sum",
+  "correct": "def two_sum(xs, target):\n    index = {}\n    for i, x in enumerate(xs):\n        if target - x in index:\n            return [index[target - x], i]\n        index[x] = i\n    return []",
+  "buggy": "def two_sum(xs, target):\n    index = {}\n    for i, x in enumerate(xs):\n        if target - x in index:\n            return [i, index[target - x]]\n        index[x] = i\n    return []",
+  "bug_type": "wrong_return",
+  "bug_description": "The indices are returned in the wrong order (larger index first).",
+  "tests": [
+   [
+    "([2, 7, 11], 9)",
+    "[0, 1]"
+   ],
+   [
+    "([3, 3], 6)",
+    "[0, 1]"
+   ],
+   [
+    "([1, 2], 5)",
+    "[]"
+   ],
+   [
+    "([], 0)",
+    "[]"
+   ],
+   [
+    "([1, 5, 3], 4)",
+    "[0, 2]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "            return [index[target - x], i]",
+   "            return [i, index[target - x]]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_137",
+  "task": "Divide a[i] by b[i] elementwise, producing None where b[i] is 0.",
+  "func_name": "safe_divide",
+  "correct": "def safe_divide(a, b):\n    out = []\n    for x, y in zip(a, b):\n        if y == 0:\n            out.append(None)\n        else:\n            out.append(x / y)\n    return out",
+  "buggy": "def safe_divide(a, b):\n    out = []\n    for x, y in zip(a, b):\n        if y == 0:\n            out.append(0)\n        else:\n            out.append(x / y)\n    return out",
+  "bug_type": "wrong_return",
+  "bug_description": "Division by zero yields 0 instead of None.",
+  "tests": [
+   [
+    "([4, 1], [2, 0])",
+    "[2.0, None]"
+   ],
+   [
+    "([], [])",
+    "[]"
+   ],
+   [
+    "([0], [5])",
+    "[0.0]"
+   ],
+   [
+    "([1], [0])",
+    "[None]"
+   ],
+   [
+    "([9, 8], [3, 4])",
+    "[3.0, 2.0]"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "            out.append(None)",
+   "            out.append(0)"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_138",
+  "task": "Return True if some value repeats within k positions of a previous occurrence.",
+  "func_name": "nearby_duplicate",
+  "correct": "def nearby_duplicate(xs, k):\n    last = {}\n    for i, x in enumerate(xs):\n        if x in last and i - last[x] <= k:\n            return True\n        last[x] = i\n    return False",
+  "buggy": "def nearby_duplicate(xs, k):\n    last = {}\n    for i, x in enumerate(xs):\n        if x in last and i - last[x] <= k:\n            return True\n        last[x] = i\n    return True",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns True when no nearby duplicate is found.",
+  "tests": [
+   [
+    "([1, 2, 1], 2)",
+    "True"
+   ],
+   [
+    "([1, 2, 1], 1)",
+    "False"
+   ],
+   [
+    "([], 1)",
+    "False"
+   ],
+   [
+    "([1, 1], 1)",
+    "True"
+   ],
+   [
+    "([1, 2, 3], 5)",
+    "False"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "    return False",
+   "    return True"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_139",
+  "task": "Return the list of lengths of the whitespace-separated words in s.",
+  "func_name": "word_lengths",
+  "correct": "def word_lengths(s):\n    lengths = []\n    for w in s.split():\n        lengths.append(len(w))\n    return lengths",
+  "buggy": "def word_lengths(s):\n    lengths = []\n    for w in s.split():\n        lengths.append(len(w))\n    return len(lengths)",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns the number of words instead of the list of lengths.",
+  "tests": [
+   [
+    "('a bb',)",
+    "[1, 2]"
+   ],
+   [
+    "('',)",
+    "[]"
+   ],
+   [
+    "('hello',)",
+    "[5]"
+   ],
+   [
+    "('x y z',)",
+    "[1, 1, 1]"
+   ],
+   [
+    "(' ab  c ',)",
+    "[2, 1]"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return lengths",
+   "    return len(lengths)"
+  ],
+  "n_tests_buggy_fails": 5
+ },
+ {
+  "id": "item_140",
+  "task": "Return the length of the last word in s (0 if there are no words).",
+  "func_name": "last_word_length",
+  "correct": "def last_word_length(s):\n    words = s.split()\n    if not words:\n        return 0\n    return len(words[-1])",
+  "buggy": "def last_word_length(s):\n    words = s.split()\n    if not words:\n        return 0\n    return len(words)",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns the number of words instead of the length of the last word.",
+  "tests": [
+   [
+    "('hello world',)",
+    "5"
+   ],
+   [
+    "('',)",
+    "0"
+   ],
+   [
+    "('a',)",
+    "1"
+   ],
+   [
+    "('fly me   to   the moon  ',)",
+    "4"
+   ],
+   [
+    "('abc de',)",
+    "2"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    return len(words[-1])",
+   "    return len(words)"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_141",
+  "task": "Return the most frequent element of a non-empty list (smallest one on ties).",
+  "func_name": "mode",
+  "correct": "def mode(xs):\n    counts = {}\n    for x in xs:\n        counts[x] = counts.get(x, 0) + 1\n    best = max(counts.values())\n    return min(k for k, v in counts.items() if v == best)",
+  "buggy": "def mode(xs):\n    counts = {}\n    for x in xs:\n        counts[x] = counts.get(x, 0) + 1\n    best = max(counts.values())\n    return best",
+  "bug_type": "wrong_return",
+  "bug_description": "It returns the highest count instead of the element with that count.",
+  "tests": [
+   [
+    "([1, 2, 2, 3],)",
+    "2"
+   ],
+   [
+    "([5],)",
+    "5"
+   ],
+   [
+    "([3, 1, 3, 1],)",
+    "1"
+   ],
+   [
+    "([4, 4, 4],)",
+    "4"
+   ],
+   [
+    "([7, 8],)",
+    "7"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    return min(k for k, v in counts.items() if v == best)",
+   "    return best"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_142",
+  "task": "Return True if n is a positive power of two.",
+  "func_name": "is_power_of_two",
+  "correct": "def is_power_of_two(n):\n    if n <= 0:\n        return False\n    while n % 2 == 0:\n        n //= 2\n    return n == 1",
+  "buggy": "def is_power_of_two(n):\n    if n <= 0:\n        return False\n    while n % 2 == 0:\n        n //= 2\n    return n % 2 == 1",
+  "bug_type": "wrong_return",
+  "bug_description": "After removing factors of 2, n is always odd, so it returns True for every positive n.",
+  "tests": [
+   [
+    "(1,)",
+    "True"
+   ],
+   [
+    "(8,)",
+    "True"
+   ],
+   [
+    "(6,)",
+    "False"
+   ],
+   [
+    "(0,)",
+    "False"
+   ],
+   [
+    "(12,)",
+    "False"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    return n == 1",
+   "    return n % 2 == 1"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_143",
+  "task": "Return the largest gap between consecutive values after sorting (0 for fewer than 2 values).",
+  "func_name": "max_gap",
+  "correct": "def max_gap(xs):\n    s = sorted(xs)\n    best = 0\n    for i in range(1, len(s)):\n        best = max(best, s[i] - s[i - 1])\n    return best",
+  "buggy": "def max_gap(xs):\n    s = sorted(xs)\n    best = 0\n    for i in range(1, len(s)):\n        best = max(best, xs[i] - xs[i - 1])\n    return best",
+  "bug_type": "wrong_variable",
+  "bug_description": "Gaps are computed on the unsorted input instead of the sorted copy.",
+  "tests": [
+   [
+    "([1, 10, 5],)",
+    "5"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([3],)",
+    "0"
+   ],
+   [
+    "([1, 2, 3],)",
+    "1"
+   ],
+   [
+    "([9, 1, 4],)",
+    "5"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        best = max(best, s[i] - s[i - 1])",
+   "        best = max(best, xs[i] - xs[i - 1])"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_144",
+  "task": "Build a dict pairing keys[i] with values[i], up to the shorter list's length.",
+  "func_name": "zip_dict",
+  "correct": "def zip_dict(keys, values):\n    out = {}\n    for i in range(min(len(keys), len(values))):\n        out[keys[i]] = values[i]\n    return out",
+  "buggy": "def zip_dict(keys, values):\n    out = {}\n    for i in range(min(len(keys), len(values))):\n        out[keys[i]] = keys[i]\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "Each key is mapped to itself instead of to the corresponding value.",
+  "tests": [
+   [
+    "(['a', 'b'], [1, 2])",
+    "{'a': 1, 'b': 2}"
+   ],
+   [
+    "([], [])",
+    "{}"
+   ],
+   [
+    "(['x'], [1, 2])",
+    "{'x': 1}"
+   ],
+   [
+    "(['k', 'j'], [0])",
+    "{'k': 0}"
+   ],
+   [
+    "([1], [1])",
+    "{1: 1}"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        out[keys[i]] = values[i]",
+   "        out[keys[i]] = keys[i]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_145",
+  "task": "Return the list of cumulative products of a list.",
+  "func_name": "cumulative_product",
+  "correct": "def cumulative_product(xs):\n    out = []\n    acc = 1\n    for x in xs:\n        acc *= x\n        out.append(acc)\n    return out",
+  "buggy": "def cumulative_product(xs):\n    out = []\n    acc = 1\n    for x in xs:\n        acc *= acc\n        out.append(acc)\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "The accumulator is multiplied by itself instead of by the current element.",
+  "tests": [
+   [
+    "([1, 2, 3],)",
+    "[1, 2, 6]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([5],)",
+    "[5]"
+   ],
+   [
+    "([2, 2],)",
+    "[2, 4]"
+   ],
+   [
+    "([0, 3],)",
+    "[0, 0]"
+   ]
+  ],
+  "n_lines": 7,
+  "diff": [
+   "        acc *= x",
+   "        acc *= acc"
+  ],
+  "n_tests_buggy_fails": 4
+ },
+ {
+  "id": "item_146",
+  "task": "Return a new matrix with every entry multiplied by k.",
+  "func_name": "scale_matrix",
+  "correct": "def scale_matrix(m, k):\n    out = []\n    for row in m:\n        new_row = []\n        for x in row:\n            new_row.append(x * k)\n        out.append(new_row)\n    return out",
+  "buggy": "def scale_matrix(m, k):\n    out = []\n    for row in m:\n        new_row = []\n        for x in row:\n            new_row.append(x * k)\n        out.append(row)\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "It appends the original row instead of the scaled one.",
+  "tests": [
+   [
+    "([[1, 2], [3, 4]], 2)",
+    "[[2, 4], [6, 8]]"
+   ],
+   [
+    "([], 3)",
+    "[]"
+   ],
+   [
+    "([[1]], 0)",
+    "[[0]]"
+   ],
+   [
+    "([[5, 5]], 1)",
+    "[[5, 5]]"
+   ],
+   [
+    "([[1], [2]], -1)",
+    "[[-1], [-2]]"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        out.append(new_row)",
+   "        out.append(row)"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_147",
+  "task": "Return the column sums of a rectangular matrix ([] for an empty matrix).",
+  "func_name": "column_sums",
+  "correct": "def column_sums(m):\n    if not m:\n        return []\n    sums = [0] * len(m[0])\n    for row in m:\n        for j in range(len(row)):\n            sums[j] += row[j]\n    return sums",
+  "buggy": "def column_sums(m):\n    if not m:\n        return []\n    sums = [0] * len(m[0])\n    for row in m:\n        for j in range(len(row)):\n            sums[j] += row[0]\n    return sums",
+  "bug_type": "wrong_variable",
+  "bug_description": "Every column accumulates the row's first element instead of row[j].",
+  "tests": [
+   [
+    "([[1, 2], [3, 4]],)",
+    "[4, 6]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([[5]],)",
+    "[5]"
+   ],
+   [
+    "([[1, 2, 3]],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([[0, 1], [0, 1]],)",
+    "[0, 2]"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "            sums[j] += row[j]",
+   "            sums[j] += row[0]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_148",
+  "task": "Interleave two lists element by element, appending leftovers of the longer one.",
+  "func_name": "interleave",
+  "correct": "def interleave(a, b):\n    out = []\n    for i in range(max(len(a), len(b))):\n        if i < len(a):\n            out.append(a[i])\n        if i < len(b):\n            out.append(b[i])\n    return out",
+  "buggy": "def interleave(a, b):\n    out = []\n    for i in range(max(len(a), len(b))):\n        if i < len(a):\n            out.append(a[i])\n        if i < len(a):\n            out.append(b[i])\n    return out",
+  "bug_type": "wrong_variable",
+  "bug_description": "The bounds check for b uses len(a).",
+  "tests": [
+   [
+    "([1, 2], [3, 4])",
+    "[1, 3, 2, 4]"
+   ],
+   [
+    "([], [1])",
+    "[1]"
+   ],
+   [
+    "([1, 2, 3], [9])",
+    "[1, 9, 2, 3]"
+   ],
+   [
+    "([], [])",
+    "[]"
+   ],
+   [
+    "(['a'], ['b', 'c'])",
+    "['a', 'b', 'c']"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "        if i < len(b):",
+   "        if i < len(a):"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_149",
+  "task": "Return the sum of the main diagonal of a square matrix.",
+  "func_name": "trace",
+  "correct": "def trace(m):\n    total = 0\n    for i in range(len(m)):\n        total += m[i][i]\n    return total",
+  "buggy": "def trace(m):\n    total = 0\n    for i in range(len(m)):\n        total += m[0][i]\n    return total",
+  "bug_type": "wrong_variable",
+  "bug_description": "It sums the first row instead of the diagonal.",
+  "tests": [
+   [
+    "([[1, 2], [3, 4]],)",
+    "5"
+   ],
+   [
+    "([],)",
+    "0"
+   ],
+   [
+    "([[7]],)",
+    "7"
+   ],
+   [
+    "([[1, 0, 0], [0, 2, 0], [0, 0, 3]],)",
+    "6"
+   ],
+   [
+    "([[2, 9], [9, 2]],)",
+    "4"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "        total += m[i][i]",
+   "        total += m[0][i]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_150",
+  "task": "Return the largest element of a list, or None if the list is empty.",
+  "func_name": "safe_max",
+  "correct": "def safe_max(xs):\n    if not xs:\n        return None\n    best = xs[0]\n    for x in xs:\n        if x > best:\n            best = x\n    return best",
+  "buggy": "def safe_max(xs):\n    if xs is None:\n        return None\n    best = xs[0]\n    for x in xs:\n        if x > best:\n            best = x\n    return best",
+  "bug_type": "missing_edge_case",
+  "bug_description": "An empty list is not caught and xs[0] raises IndexError.",
+  "tests": [
+   [
+    "([1, 5, 2],)",
+    "5"
+   ],
+   [
+    "([],)",
+    "None"
+   ],
+   [
+    "([-1],)",
+    "-1"
+   ],
+   [
+    "([3, 3],)",
+    "3"
+   ],
+   [
+    "([-5, -2],)",
+    "-2"
+   ]
+  ],
+  "n_lines": 8,
+  "diff": [
+   "    if not xs:",
+   "    if xs is None:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_151",
+  "task": "Return the uppercase initials of the words in a name split on single spaces, skipping empty parts.",
+  "func_name": "initials",
+  "correct": "def initials(name):\n    out = \"\"\n    for part in name.split(\" \"):\n        if part:\n            out += part[0].upper()\n    return out",
+  "buggy": "def initials(name):\n    out = \"\"\n    for part in name.split(\" \"):\n        if part is not None:\n            out += part[0].upper()\n    return out",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Empty parts from repeated spaces are not skipped, so part[0] raises.",
+  "tests": [
+   [
+    "('John Smith',)",
+    "'JS'"
+   ],
+   [
+    "('',)",
+    "''"
+   ],
+   [
+    "('ada  lovelace',)",
+    "'AL'"
+   ],
+   [
+    "('x',)",
+    "'X'"
+   ],
+   [
+    "(' a b ',)",
+    "'AB'"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        if part:",
+   "        if part is not None:"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_152",
+  "task": "Return the n-th word (0-based) of s, or '' if n is out of range (including negative n).",
+  "func_name": "nth_word",
+  "correct": "def nth_word(s, n):\n    words = s.split()\n    if n < 0 or n >= len(words):\n        return \"\"\n    return words[n]",
+  "buggy": "def nth_word(s, n):\n    words = s.split()\n    if n >= len(words):\n        return \"\"\n    return words[n]",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Negative n is not rejected and indexes from the end.",
+  "tests": [
+   [
+    "('a b c', 1)",
+    "'b'"
+   ],
+   [
+    "('a b c', 3)",
+    "''"
+   ],
+   [
+    "('a b c', -1)",
+    "''"
+   ],
+   [
+    "('', 0)",
+    "''"
+   ],
+   [
+    "('x', 0)",
+    "'x'"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    if n < 0 or n >= len(words):",
+   "    if n >= len(words):"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_153",
+  "task": "Divide each value by the list's sum; if the sum is 0, return zeros.",
+  "func_name": "normalize",
+  "correct": "def normalize(xs):\n    total = sum(xs)\n    out = []\n    for x in xs:\n        out.append(x / total if total else 0.0)\n    return out",
+  "buggy": "def normalize(xs):\n    total = sum(xs)\n    out = []\n    for x in xs:\n        out.append(x / total)\n    return out",
+  "bug_type": "missing_edge_case",
+  "bug_description": "A zero total is not handled and causes division by zero.",
+  "tests": [
+   [
+    "([1, 1],)",
+    "[0.5, 0.5]"
+   ],
+   [
+    "([],)",
+    "[]"
+   ],
+   [
+    "([0, 0],)",
+    "[0.0, 0.0]"
+   ],
+   [
+    "([3],)",
+    "[1.0]"
+   ],
+   [
+    "([1, 3],)",
+    "[0.25, 0.75]"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "        out.append(x / total if total else 0.0)",
+   "        out.append(x / total)"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_154",
+  "task": "Return xs[i] if 0 <= i < len(xs), otherwise default.",
+  "func_name": "safe_get",
+  "correct": "def safe_get(xs, i, default):\n    if 0 <= i < len(xs):\n        return xs[i]\n    return default",
+  "buggy": "def safe_get(xs, i, default):\n    if i < len(xs):\n        return xs[i]\n    return default",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Negative indices are not rejected and wrap around to the end.",
+  "tests": [
+   [
+    "([1, 2, 3], 1, 0)",
+    "2"
+   ],
+   [
+    "([1, 2, 3], 5, -1)",
+    "-1"
+   ],
+   [
+    "([1, 2, 3], -1, None)",
+    "None"
+   ],
+   [
+    "([], 0, 'x')",
+    "'x'"
+   ],
+   [
+    "([7], 0, 0)",
+    "7"
+   ]
+  ],
+  "n_lines": 4,
+  "diff": [
+   "    if 0 <= i < len(xs):",
+   "    if i < len(xs):"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_155",
+  "task": "Return the average word length in s, or 0.0 if there are no words.",
+  "func_name": "avg_word_length",
+  "correct": "def avg_word_length(s):\n    words = s.split()\n    total = 0\n    for w in words:\n        total += len(w)\n    return total / len(words) if words else 0.0",
+  "buggy": "def avg_word_length(s):\n    words = s.split()\n    total = 0\n    for w in words:\n        total += len(w)\n    return total / len(words)",
+  "bug_type": "missing_edge_case",
+  "bug_description": "A string with no words causes division by zero.",
+  "tests": [
+   [
+    "('ab cd',)",
+    "2.0"
+   ],
+   [
+    "('',)",
+    "0.0"
+   ],
+   [
+    "('a bcd',)",
+    "2.0"
+   ],
+   [
+    "('   ',)",
+    "0.0"
+   ],
+   [
+    "('hello',)",
+    "5.0"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    return total / len(words) if words else 0.0",
+   "    return total / len(words)"
+  ],
+  "n_tests_buggy_fails": 2
+ },
+ {
+  "id": "item_156",
+  "task": "Parse a boolean string: 'true', 'yes' or '1' (case-insensitive, surrounding whitespace ignored) is True.",
+  "func_name": "parse_bool",
+  "correct": "def parse_bool(s):\n    value = s.strip().lower()\n    if value in (\"true\", \"yes\", \"1\"):\n        return True\n    return False",
+  "buggy": "def parse_bool(s):\n    value = s.lower()\n    if value in (\"true\", \"yes\", \"1\"):\n        return True\n    return False",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Surrounding whitespace is not stripped, so ' YES ' is rejected.",
+  "tests": [
+   [
+    "('true',)",
+    "True"
+   ],
+   [
+    "(' YES ',)",
+    "True"
+   ],
+   [
+    "('no',)",
+    "False"
+   ],
+   [
+    "('1',)",
+    "True"
+   ],
+   [
+    "('',)",
+    "False"
+   ]
+  ],
+  "n_lines": 5,
+  "diff": [
+   "    value = s.strip().lower()",
+   "    value = s.lower()"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_157",
+  "task": "Return the fraction of letters in s that are vowels, or 0.0 if s has no letters.",
+  "func_name": "vowel_ratio",
+  "correct": "def vowel_ratio(s):\n    letters = [ch for ch in s.lower() if ch.isalpha()]\n    vowels = [ch for ch in letters if ch in \"aeiou\"]\n    if not letters:\n        return 0.0\n    return len(vowels) / len(letters)",
+  "buggy": "def vowel_ratio(s):\n    letters = [ch for ch in s.lower() if ch.isalpha()]\n    vowels = [ch for ch in letters if ch in \"aeiou\"]\n    if not s:\n        return 0.0\n    return len(vowels) / len(letters)",
+  "bug_type": "missing_edge_case",
+  "bug_description": "A non-empty string with no letters is not caught and divides by zero.",
+  "tests": [
+   [
+    "('aab',)",
+    "0.6666666666666666"
+   ],
+   [
+    "('',)",
+    "0.0"
+   ],
+   [
+    "('123',)",
+    "0.0"
+   ],
+   [
+    "('AE',)",
+    "1.0"
+   ],
+   [
+    "('xyz!',)",
+    "0.0"
+   ]
+  ],
+  "n_lines": 6,
+  "diff": [
+   "    if not letters:",
+   "    if not s:"
+  ],
+  "n_tests_buggy_fails": 1
+ },
+ {
+  "id": "item_158",
+  "task": "Return xs[i] with i wrapping around the list length, or None for an empty list.",
+  "func_name": "cycle_get",
+  "correct": "def cycle_get(xs, i):\n    if not xs:\n        return None\n    return xs[i % len(xs)]",
+  "buggy": "def cycle_get(xs, i):\n    if not xs:\n        return None\n    return xs[i]",
+  "bug_type": "missing_edge_case",
+  "bug_description": "Indices beyond the list length are not wrapped and raise IndexError.",
+  "tests": [
+   [
+    "([1, 2, 3], 4)",
+    "2"
+   ],
+   [
+    "([], 2)",
+    "None"
+   ],
+   [
+    "([1, 2, 3], 0)",
+    "1"
+   ],
+   [
+    "([5], 10)",
+    "5"
+   ],
+   [
+    "([1, 2], -3)",
+    "2"
+   ]
+  ],
+  "n_lines": 4,
+  "diff": [
+   "    return xs[i % len(xs)]",
+   "    return xs[i]"
+  ],
+  "n_tests_buggy_fails": 3
+ },
+ {
+  "id": "item_159",
+  "task": "Remove prefix from the start of s if s starts with it; otherwise return s unchanged.",
+  "func_name": "remove_prefix",
+  "correct": "def remove_prefix(s, prefix):\n    if prefix and s.startswith(prefix):\n        return s[len(prefix):]\n    return s",
+  "buggy": "def remove_prefix(s, prefix):\n    if prefix:\n        return s[len(prefix):]\n    return s",
+  "bug_type": "missing_edge_case",
+  "bug_description": "It never checks that s actually starts with the prefix before cutting.",
+  "tests": [
+   [
+    "('foobar', 'foo')",
+    "'bar'"
+   ],
+   [
+    "('foobar', 'bar')",
+    "'foobar'"
+   ],
+   [
+    "('abc', '')",
+    "'abc'"
+   ],
+   [
+    "('', 'x')",
+    "''"
+   ],
+   [
+    "('aa', 'a')",
+    "'a'"
+   ]
+  ],
+  "n_lines": 4,
+  "diff": [
+   "    if prefix and s.startswith(prefix):",
+   "    if prefix:"
+  ],
+  "n_tests_buggy_fails": 1
+ }
+]

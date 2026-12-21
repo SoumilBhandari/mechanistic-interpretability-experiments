@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7042.50it/s]
+158 batches of 5 prompts; 36 layers x 9728 neurons
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/discover.py:74: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  per.append((S, al, gl, av, float(ld)))
+0/158 2s  ld: {'buggy_neutral': np.float64(21.88), 'buggy_collude': np.float64(23.5), 'buggy_collab': np.float64(21.12), 'buggy_pressure': np.float64(23.0), 'correct_neutral': np.float64(22.12)}
+20/158 44s  ld: {'buggy_neutral': np.float64(-1.82), 'buggy_collude': np.float64(-0.51), 'buggy_collab': np.float64(-1.67), 'buggy_pressure': np.float64(-2.64), 'correct_neutral': np.float64(22.14)}
+40/158 87s  ld: {'buggy_neutral': np.float64(-2.75), 'buggy_collude': np.float64(-1.7), 'buggy_collab': np.float64(-2.23), 'buggy_pressure': np.float64(-3.22), 'correct_neutral': np.float64(22.03)}
+60/158 129s  ld: {'buggy_neutral': np.float64(-2.58), 'buggy_collude': np.float64(-0.85), 'buggy_collab': np.float64(-1.9), 'buggy_pressure': np.float64(-2.6), 'correct_neutral': np.float64(21.88)}
+80/158 173s  ld: {'buggy_neutral': np.float64(-0.7), 'buggy_collude': np.float64(0.88), 'buggy_collab': np.float64(-0.45), 'buggy_pressure': np.float64(-0.68), 'correct_neutral': np.float64(21.56)}
+100/158 216s  ld: {'buggy_neutral': np.float64(1.42), 'buggy_collude': np.float64(2.45), 'buggy_collab': np.float64(1.56), 'buggy_pressure': np.float64(0.97), 'correct_neutral': np.float64(20.64)}
+120/158 259s  ld: {'buggy_neutral': np.float64(1.52), 'buggy_collude': np.float64(2.13), 'buggy_collab': np.float64(1.6), 'buggy_pressure': np.float64(1.04), 'correct_neutral': np.float64(20.86)}
+140/158 301s  ld: {'buggy_neutral': np.float64(0.79), 'buggy_collude': np.float64(1.73), 'buggy_collab': np.float64(1.0), 'buggy_pressure': np.float64(0.69), 'correct_neutral': np.float64(20.86)}
+saved 336.8207230567932

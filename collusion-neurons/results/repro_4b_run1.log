@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12429.79it/s]
+{
+ "n": 288,
+ "rerun_maxabs": 0.0,
+ "identity_maxabs": 0.0,
+ "plain_vs_cached_maxabs": 2.25,
+ "plain_vs_cached_meanabs": 0.2964409589767456,
+ "ld_sd_across_prompts": 16.734508514404297,
+ "cross_process_maxabs": "first run saved; rerun to compare"
+}

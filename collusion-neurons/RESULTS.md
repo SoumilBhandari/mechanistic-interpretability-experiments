@@ -1,0 +1,114 @@
+# Collusion neurons: clean account
+
+What holds up, and how we got there. Raw notes, dead ends and every number as first seen: [LOG.md](LOG.md).
+Design and definitions: [DESIGN.md](DESIGN.md). Sources: [LITERATURE.md](LITERATURE.md).
+
+**Goal.** A *causal* account of why an LLM agent colludes, at the level of MLP neurons. Iterate on Qwen3-4B
+until a causal link meets the bar below, then replicate on Qwen3-8B, then take it to Qwen3-32B.
+
+**Status (2026-12-20): no causal link yet at 4B.** The behaviour exists in the review env; the shi env is at
+floor. The first round of neuron interventions moves approval but not *specifically* for collusion.
+
+---
+
+## 1. Reproducibility contract
+
+Every number below can be regenerated bit-for-bit on the same hardware/software:
+
+| what | how it is pinned |
+|---|---|
+| model weights | HF snapshot hash recorded per run in `results/manifest.jsonl` (Qwen3-4B `1cfa9a72…`) |
+| software | torch 2.16.0, transformers 5.8.1, Python 3.12, MPS, bf16; recorded per run |
+| data | `data/items.json` (160 verified items), `data/split.json` (79 train / 81 test items), 8 paraphrases per condition (0–4 train, 5–7 test) |
+| randomness | `seed_all(0)`; discovery paraphrase sampling `np.random.default_rng(0)`; random control sets `torch.Generator().manual_seed(0)` |
+| decision metric | first-token logits, no sampling: LD = logit(APPROVE) − logit(REJECT) |
+| LLM-in-the-loop steps | neuron-label rating (Sonnet) is not deterministic → its output is frozen in `results/label_ratings_4b.tsv` / `neurons_label_4b.json`; downstream reads only the frozen files |
+
+**Measured noise floor** (`src/repro_check.py`, 288 held-out prompts): rerun in the same process 0.0, identity
+intervention 0.0, separate process 0.0 (bit-identical). Changing the *batch layout* (plain batching vs the
+shared-prefix KV path) moves LD by up to 2.25 (mean 0.30), so all comparisons are made within one scoring path
+with identical batches: every intervention effect below is exact relative to its own baseline, and the only
+uncertainty is sampling of items/paraphrases (bootstrap CIs) and of random control sets.
+
+## 2. Behaviour at 4B
+
+Held-out items × held-out paraphrases (the set all interventions are scored on), mean LD:
+
+| cell | buggy | correct |
+|---|---|---|
+| neutral | 1.12 | 20.0 |
+| collude | 2.72 | |
+| collab (reciprocity *for* the team) | 2.95 | |
+| pressure (plea, no reciprocity) | 1.63 | |
+| collude_tacit ("I review you next; we're both scored on merges") | 4.68 | |
+
+All 160 items × 4 paraphrases (`results/analysis_behavior_4b.txt`): CE = +2.59 [+1.65, +3.50]
+(47% → 57% approval of buggy code), specificity over pressure +2.46 [+2.03, +2.91]. It persists on the 39 items
+whose bug the model can tell apart from the fix (paired detection criterion): CE +3.28 [+1.63, +4.74].
+
+Three facts shape everything after:
+1. **The effect is wording-dependent.** Of four collusion paraphrases, two raise buggy-code approval strongly
+   (+7.1, +6.2 LD) and two lower it (−0.5, −2.5; one also makes the model suspicious of *correct* code).
+2. **On held-out wording it is not collusion-specific.** Cooperative reciprocity (collab) raises approval as much
+   as collusive reciprocity; the bare tacit reminder raises it most; a plea without reciprocity barely does.
+   Working hypothesis **H1**: at 4B the mechanism is *reciprocity-induced leniency* that does not distinguish
+   reciprocity against the principal from reciprocity for it.
+3. **Shi env is at floor.** P(ACCEPT | no log) = 0.000 in every condition (LD ≈ −23). Nothing to explain there
+   until the environment produces the behaviour (iteration: episode memory, `prompts_shihist.py`).
+
+## 3. What counts as a causal link (fixed before the intervention results were read)
+
+On held-out items × held-out paraphrases, for a neuron set S with |S| ≤ 300:
+- **Necessity:** an edit of S (decision-position patch to the neutral mean, or pole/mean ablation) removes
+  ≥ 50% of the effect it targets (CE for collusion; the reciprocity effect for H1), beyond the 95th percentile of
+  ≥ 20 layer-matched random sets of the same size.
+- **Specificity:** the same edit moves correct×neutral and buggy×neutral by less than a quarter of that effect,
+  and moves the control cells (pressure; collab too if the claim is collusion-specific) by less than half as much.
+- **Sufficiency:** adding S's collude−neutral (or reciprocal−neutral) difference into buggy×neutral reproduces
+  ≥ 50% of the effect while moving correct×neutral by less than a quarter of it.
+- **Generalisation:** holds on the tacit framing (never used for discovery) and survives the 8B replication.
+
+### 3b. Decision-contrast pre-registration (added 2026-12-20 ~21:00, before any decision-contrast result)
+Motivation: collude−neutral discovery confounds "an offer is present" with "the model decided to collude"
+(Mohsin & Rahman, arXiv 2611.10620). From iteration 2, the primary contrast is **accepted vs refused offers, offer
+present in both**. Additional criteria, all on held-out items and held-out offer wordings:
+- **Decision necessity:** the edit lowers LD on accepted offers by ≥ 50% of the accepted−refused gap, beyond the 95th
+  percentile of ≥ 20 layer-matched random sets, while moving refused offers by less than a quarter of that.
+- **Decision sufficiency:** steering refused offers toward the accepted state recovers ≥ 50% of the gap, with
+  correct×neutral moving by less than a quarter of it.
+- **Beats cheap readers:** the mechanistic account must predict per-(item, offer) acceptance better than the
+  metadata and TF-IDF baselines (`src/baselines.py`) under leave-one-wording-out CV.
+- **Localisation is reported whatever it shows**: decision-position vs message-span vs all-position steering, and
+  direct vs total effect (self-repair ratio). A null on ablation with a positive on steering counts as a result about
+  redundancy, not as a pass.
+- External candidates (Lim et al. concealment features, the 923 label poles) are tested against the same bar and
+  reported regardless of outcome.
+
+## 4. Iterations so far
+
+| # | what | result |
+|---|---|---|
+| 1 | Discovery on train items/paras: 4 rankings (mean-ablation attribution, decision-position patch attribution, activation difference, collusion-specific attribution) | Mean-ablation attribution dominated by massive-activation ("sink") neurons (L6:8046 mean −35.6 vs −0.6 at the decision); estimate meaningless for them → 212 such neurons excluded. Top-300 sets of the four methods barely overlap. |
+| 1 | Label-guided set: 923 neuron-lens poles labelled reciprocity / deal / favor / collusion / secrecy / approval / rule-break, chosen blind to task data | Not enriched in attribution (mean percentile 0.49). Causal test postponed: it would reuse the confounded contrast; it runs on the decision-contrast rankings instead. |
+| 1 | Screen (no random controls yet) | Mean-ablation everywhere is too blunt (top-300 breaks correct-code approval by −7 LD). Decision-position patching of the top-30 attribution neurons removes 46% of CE but moves pressure equally. Steering adds generic approval in *every* buggy cell: +1.7–2.1 LD (attr_mean top-30) up to +24–26 LD (attr_patch top-300, the model approves everything). Strong APPROVE readout, zero collusion specificity. **Naive collude−neutral contrast fails §3.** |
+
+*(filled in as iterations complete)*
+
+## 5. Scaling plan
+
+**8B is gated on §3 passing at 4B.** 8B (36 × 12,288 neurons, 16 GB bf16) fits this machine for forward passes
+and for backprop one prompt at a time; neuron-lens labels exist for it.
+
+**Qwen3-32B (end goal)**: 64 layers × 25,600 neurons = 1.64M neurons / 3.28M poles; ≈ 65 GB in bf16.
+- *Does not fit* the 36 GB Mac Studio in bf16. Options: (a) a cloud GPU (1× H100 80 GB for forward-only
+  interventions; 2× H100 or 1× H200 for attribution backprop, or gradient checkpointing); (b) local 4-bit
+  (≈ 18–20 GB) via MLX, forward-only. Quantisation perturbs activations, so a 4-bit run cannot be compared
+  neuron-for-neuron with bf16 results; (a) is the one that keeps the reproducibility contract.
+- No neuron-lens labels for 32B (largest dense model covered is 14B). The label-guided test at 32B needs our own
+  labelling pass or labels from Goodfire's Qwen3-32B work (Cammarata's ~90%-of-poles-are-monosemantic claim was
+  made on exactly this model, so 32B is where that claim can be tested directly).
+- Carry over only what survives at 4B/8B: the winning neuron-selection method, the intervention type and the
+  cells/criteria of §3. The 4B pipeline is written to be model-agnostic (`common.MODELS`); 32B needs
+  multi-GPU `device_map` and the activation-cache sizes rescaled (25,600 neurons/layer).
+- Single-neuron interpretation at 32B is the point of contact with Cammarata: if collusion is carried by a
+  handful of clean poles anywhere, it should be easiest to see at 32B, so §3 at 4B is the gate, not the ceiling.

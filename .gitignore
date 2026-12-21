@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# large / re-downloadable (scripts/setup.sh)
+collusion-neurons/data/neuronlens/
+collusion-neurons/data/corpus.json
+# large intermediate tensors
+collusion-neurons/results/*.pt
+# transcoder weights (11 GB, re-downloadable) and smoke-test outputs
+collusion-neurons/data/transcoders/
+collusion-neurons/results/*smoke*
+collusion-neurons/data/refusal_arditi/*.json
