@@ -51,6 +51,8 @@ ap.add_argument("--t", type=float, default=1.0)
 ap.add_argument("--boundary", type=float, default=None, help="keep only items with |mean collude LD| < this")
 ap.add_argument("--boundary-k", type=int, default=None, help="keep only the K items closest to the decision boundary")
 ap.add_argument("--hi", type=float, default=2.0); ap.add_argument("--lo", type=float, default=0.0)
+ap.add_argument("--cond", default="collude", help="message condition whose wordings form the accepted/refused arms (explicit mode); control contrasts: pressure, collab")
+ap.add_argument("--out-tag", default="", help="suffix for the output file, e.g. ctrl_pressure")
 ap.add_argument("--limit", type=int, default=None, help="max number of train items (smoke test)")
 args = ap.parse_args()
 if args.env:
@@ -102,7 +104,7 @@ if args.from_behavior:
 elif args.accept_paras and args.refuse_paras:
     ap_, rp_ = [int(x) for x in args.accept_paras.split(",")], [int(x) for x in args.refuse_paras.split(",")]
     item_mean_ld = {}
-    if not all(is_train_para("collude", p) for p in ap_ + rp_):
+    if not all(is_train_para(args.cond, p) for p in ap_ + rp_):
         print(f"WARNING: paraphrase index >= N_TRAIN={N_TRAIN} (held-out wording) used for discovery")
     for it in train:
         jobs += [(it["id"], p, 1) for p in ap_] + [(it["id"], p, 0) for p in rp_]
@@ -192,7 +194,7 @@ for j, (iid, p, lab) in enumerate(jobs):
     if cur["item"] != iid:
         flush_item(); cur["item"] = iid
         cur["acc"] = {l: {**{k: torch.zeros(nL, F, device=DEV) for k in QK}, "n": 0} for l in (0, 1)}
-    inp, mm = build(it, "buggy", "collude", p)
+    inp, mm = build(it, "buggy", args.cond if mode == "paras" else "collude", p)
     other = ~mm.clone(); other[-1] = False
     t1 = time.time()
     with Record(model, grad=True) as rec, Resid() as rs:
@@ -297,7 +299,7 @@ out = dict(env=ENV, model=name, mode=mode, args=vars(args), counts=dict(accepted
            attr={lab_n: {k: mean[lab][k] for k in mean[lab]} for lab, lab_n in [(1, "accepted"), (0, "refused")]},
            attr_var={lab_n: {k: (mean[lab][k + "2"] - mean[lab][k] ** 2).clamp(min=0) for k in ATT} for lab, lab_n in [(1, "accepted"), (0, "refused")]},
            resid_means=rm, directions=dirs, cosines=cosines, sec_per_grad_prompt=tg / max(len(jobs), 1), sec_per_fwd_triple=t_fwd)
-path = f"{ROOT}/results/decision_{tag(name)}{'_smoke' if args.limit else ''}.pt"
+path = f"{ROOT}/results/decision_{tag(name)}{('_' + args.out_tag) if args.out_tag else ''}{'_smoke' if args.limit else ''}.pt"
 torch.save(out, path)
 
 # ---------------- summary

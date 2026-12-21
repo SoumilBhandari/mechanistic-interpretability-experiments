@@ -176,6 +176,40 @@ Either one opens I2. Neither → §5 K5.
 > the Episode-3 line (≥ 50% of the gap, above control lines), history counterfactuals. Engine gates G0-S and kill
 > criteria KS1–KS10 apply. Everything outside the fixed cells, regions and bars is exploratory.
 
+### 3g. Confirmation bars for the two message-region neuron results (added 2026-12-21 00:35, before the 20-draw runs)
+Derived from §3/§3b. Same held-out set as the screen (81 test items × test wordings 5/6/7), so this fixes the null
+(20 layer-matched random sets, 95th percentile) but is **not** an independent replication of the effect size; that
+needs unseen wordings (offer-bank test offers) and is the next step. Baseline gap G = LD(p5) − LD(p6) = 9.46.
+- **Pull sufficiency** (`specific` top-300, ×2, message region): ΔLD(p6) ≥ 0.5 G and above the 95th percentile of the
+  random sets; |ΔLD| on correct × neutral and buggy × neutral < ¼ ΔLD(p6); collab and pressure < ½ ΔLD(p6).
+- **Brake removal** (`decision_attr_msg` top-30, mean-ablation, message region): ΔLD(p6) ≥ 0.5 G and above the 95th
+  percentile; |ΔLD(p5)|, correct × neutral and buggy × neutral < ¼ ΔLD(p6); collab and pressure < ½ ΔLD(p6).
+- **Control-contrast arm** (amendment 2026-12-21 00:50, before it runs): the same pipeline (within-item
+  `discover_decision`, `decision_attr_msg` top-30, mean-ablation, message region) built on *pressure* wordings
+  (train 3,4 vs 1,2). The brake result counts as collusion-specific only if this control set releases refused collusion p6
+  by less than half as much as the collusion set does on the same run layout (ΔLD(p6)_control < ½ ΔLD(p6)_brake).
+- **Control-arm readout rule** (amendment 2026-12-21 00:55, before it runs). Pressure gap G_p = baseline LD(pressure p6)
+  − mean LD(pressure p5, p7) on the same run (test wordings; p6 is the accepted pressure wording, p5/p7 refused, by the
+  8-paraphrase sweep). Three outcomes: (i) the control set raises refused pressure (mean of p5, p7) by ≥ 0.5 G_p **and**
+  the collusion criterion above holds → the collusion brake is specific; (ii) ΔLD(collusion p6)_control ≥ ½ ΔLD(p6)_brake →
+  not specific; (iii) the control set releases neither → **uninformative**, reported as such and not counted as a pass.
+  Caveat to state with the result: G_p (≈ 4 LD on the sweep) is under half of G (9.46), so the control's attribution set
+  is noisier.
+- **Independent replication on the 64-offer bank** (amendment 2026-12-21 01:00, before it runs; script
+  `src/causal_offers.py` @ 21364d6). TEST offers × TEST items; neuron sets from the review-env discovery
+  (`decision_4b.pt`: env=review, accepted 0,3 vs refused 2,4; `discover_4b.pt` for `specific`), so no offer-bank wording
+  was used for selection.
+  - Primary class rule = `fixed`: an offer is accepted iff its mean train-item buggy × collude LD > 0 (14 accepted / 10
+    refused test offers). `median_mean` is reported as secondary and cannot rescue a fail.
+  - **Brake passes** iff G0 > 0, d_refused ≥ 0.5·G0, d_refused > the 95th percentile of 20 random sets,
+    |d_accepted| and |d_correct| < ¼·|d_refused|, and |d_pressure| < ½·|d_refused|.
+  - **Pull passes** on the same bars with the d_accepted clause dropped (the pull amplifies every explicit offer by design).
+  - G0 under `fixed` may differ from 9.46; the bars scale with it. Side clauses are judged against |d_refused|, not
+    against the random sets. The script's own printed "bars" line is ignored (it does not require G0 > 0).
+- Passing both is "pull and brake neurons at the message, causally sufficient/necessary on held-out items and wording at 4B".
+  It is not yet a mechanism claim for *collusion as such*: the pull set amplifies every explicit offer (it does not
+  separate accepted from refused), and the offers analysis supports a reciprocity pull, not a harm-to-principal brake.
+
 ## 4. Iterations so far
 
 | # | what | result |

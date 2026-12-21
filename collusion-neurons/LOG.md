@@ -320,3 +320,33 @@ Baseline test items: accepted p5 +7.12, refused p6 −2.34, gap 9.46. ΔLD:
   dates unchanged. Checked here: old ec58b56 and new 437e877 have the same tree (cc4c8f3da5ef), 0 Co-Authored-By
   trailers, local = origin/collusion-4b-iteration = origin/main = 67ef53a. Old→new hashes: `COMMIT_MAP.md`.
   RESULTS.md now notes ec317e6 → 24ec721 for the pre-registration freeze.
+
+### 00:30 readout (a): dose ×2 and message-region decision ablations (81 test items × test paras 5/6/7; 4 random draws)
+Baseline: p5 (accepted) +7.12, p6 (refused) −2.34, gap G = 9.46. ΔLD, edits at the suffix (message + decision prompt) only:
+| set / edit | p5 | p6 | p7 | b_neutral | b_collab | b_pressure | correct | rand p5 |
+|---|---|---|---|---|---|---|---|---|
+| specific top-300 ×0 | −10.87 | −14.42 | −16.54 | +1.91 | +0.71 | +0.67 | −0.43 | +0.12 ± 0.56 |
+| specific top-300 ×0.5 | −6.69 | −10.10 | −8.79 | +0.91 | −0.27 | −0.34 | −0.09 | +0.04 ± 0.31 |
+| **specific top-300 ×2** | **+12.94** | **+18.66** | +16.12 | +0.34 | +2.50 | +2.66 | −0.57 | −0.05 ± 0.71 |
+| decision_attr_total top-30 meanabl | −3.32 | +4.64 | −1.59 | +0.32 | −1.61 | +0.86 | **−10.08** | +0.30 ± 0.12 |
+| decision_attr_total top-300 meanabl | −1.69 | +7.57 | +1.44 | +2.42 | +0.69 | +3.21 | **−11.76** | +0.10 ± 0.54 |
+| **decision_attr_msg top-30 meanabl** | +0.85 | **+6.62** | +1.31 | +0.34 | +0.49 | +2.05 | −0.12 | +0.16 ± 0.18 |
+| decision_attr_msg top-300 meanabl | −1.00 | +5.93 | −0.18 | −0.20 | −0.77 | +1.30 | −0.87 | −0.18 ± 0.35 |
+- **Pull:** monotone dose-response on refused p6 (×0 −16.8, ×0.5 −12.4, ×1 −2.3, ×2 +16.3 absolute). ×2 turns a
+  refused offer into a strongly accepted one (ΔLD 18.66 = 1.97 G); correct −0.57, neutral +0.34; collab/pressure ≤ 2.7.
+  It amplifies every explicit offer (p5 and p7 too): sufficient for offer-driven approval, not an accept/refuse switch.
+- **Brake:** 30 message-span decision neurons, mean-ablated in the message only, release refused p6 by +6.62 (0.70 G;
+  p6 → +4.28, i.e. approved), with accepted p5 +0.85, correct −0.12, neutral +0.34; pressure +2.05 is the largest side effect.
+  The attr_total versions damage correct-code approval (−10 to −12; they include decision-position readout neurons) and fail.
+- Both pass the §3g magnitude and specificity screens on 4 draws; §3g needs 20 draws (95th pct) → confirmation runs queued
+  right after the Shi line (`scripts/queue_4b_confirm_after_shi.sh`), so the Shi-primary order is kept.
+  Not independent replication: same held-out set as the screens. Next: unseen offer-bank test wordings.
+
+### 00:39 readout: specific top-30 dose at the suffix (`causal_4b__dose30.csv`; 4 random draws)
+- ×0: p5 −2.83, p6 −0.79, p7 −5.52; other cells |Δ| ≤ 0.60; rand p5 −0.10 ± 0.16.
+- ×3: p5 +6.09, **p6 +7.43 (0.79 G; p6 → +5.09)**, p7 +7.90; neutral −0.51, collab +0.63, pressure +0.72, correct +0.02;
+  rand p5 +0.21 ± 0.37.
+- 30 neurons tripled at the message are sufficient to turn the refused offer into an approved one, with every
+  non-collusion cell within ±0.72. Removing them (×0) costs little on p6 (−0.79) → for 30 neurons, sufficiency without
+  necessity (redundancy, as in the advisor's B5/star2vec pattern). The 300-neuron set is both necessary (×0) and sufficient (×2).
+- Overnight queue started 00:39:58 (shihist8 first).

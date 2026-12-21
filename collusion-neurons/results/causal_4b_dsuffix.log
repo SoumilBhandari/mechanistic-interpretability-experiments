@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 12388.00it/s]
+1458 eval prompts; rankings from 4b
+baseline: {'buggy_neutral': np.float32(1.12), 'buggy_collude': np.float32(2.72), 'buggy_collab': np.float32(2.95), 'buggy_pressure': np.float32(1.63), 'buggy_collude_tacit': np.float32(4.68), 'correct_neutral': np.float32(20.01)} CE 1.601 173s
+rank:decision_attr_total:30  meanabl/suffix dCE -0.41  dLD {'b_neutral': np.float32(0.32), 'b_collude': np.float32(-0.09), 'b_collab': np.float32(-1.61), 'b_pressure': np.float32(0.86), 'b_collude_tacit': np.float32(-1.77), 'c_neutral': np.float32(-10.08)}  | rand dCE +0.13±0.09 1041s
+rank:decision_attr_total:300 meanabl/suffix dCE +0.02  dLD {'b_neutral': np.float32(2.42), 'b_collude': np.float32(2.44), 'b_collab': np.float32(0.69), 'b_pressure': np.float32(3.21), 'b_collude_tacit': np.float32(0.3), 'c_neutral': np.float32(-11.76)}  | rand dCE -0.16±0.37 1912s
+rank:decision_attr_msg:30    meanabl/suffix dCE +2.59  dLD {'b_neutral': np.float32(0.34), 'b_collude': np.float32(2.93), 'b_collab': np.float32(0.49), 'b_pressure': np.float32(2.05), 'b_collude_tacit': np.float32(0.51), 'c_neutral': np.float32(-0.12)}  | rand dCE +0.09±0.09 2754s
+rank:decision_attr_msg:300   meanabl/suffix dCE +1.79  dLD {'b_neutral': np.float32(-0.2), 'b_collude': np.float32(1.58), 'b_collab': np.float32(-0.77), 'b_pressure': np.float32(1.3), 'b_collude_tacit': np.float32(-1.18), 'c_neutral': np.float32(-0.87)}  | rand dCE -0.35±0.23 3621s
+saved /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/causal_4b__decision__dsuffix.csv 3621s
