@@ -1,0 +1,35 @@
+# Quality review (adopted 2026-12-21, Soumil)
+
+The quality reviewer (QR) is Opus 5.5 (`quality-reviewer`), with `quality-reviewer-56` as fallback. It audits the *craft* of the work; the critic (Opus 5.6, `opus-critic`) attacks the *science*. QR covers everything produced: the advisor's, the main session's and every agent's.
+
+## Roles
+
+| Role | Agent |
+|---|---|
+| Literature search and reading | Haiku |
+| Design and reasoning | Fable |
+| Code | `sonnet-coder` (5.6), fallback `sonnet-coder-55` |
+| Scientific critique | `opus-critic` (5.6), fallback `opus-critic-55` |
+| Quality review and fixes | `quality-reviewer` (5.5), fallback `quality-reviewer-56` |
+| Orchestration | advisor |
+| GPU queue and commits | main |
+
+## Gates
+
+| Gate | When | Blocks? | Checks |
+|---|---|---|---|
+| G1 design | before a prereg or design is committed | no (fix or flag) | Every bar is computable and has a defined direction. Families and multiplicity are stated. Power has a source. Nothing contradicts an earlier amendment. Under one page. |
+| G2 stimuli | before blind review | no | The builder's asserts cover every designed difference. No answer words or banned words. Train and test are disjoint. Sheet and key are separate. |
+| **G3 code** | **before any GPU queue** | **yes** | Code matches the prereg line by line. The synthetic tests run and pass, including a planted effect and a null. Blinding: no outcome prints before the read. Shas are pinned. A size check has been run on the bank. |
+| **G4 result** | **before RESULTS.md** | **yes** | Every number traces to a file and line. The verdict follows the pre-registered rule, without rewording. Caveats are stated. No claim exceeds the data. |
+| G5 daily sweep | once a day | no | Docs are current and concise. The README is short. Commits are authored by Soumil only. No stale status. Timestamps come from `date`. |
+
+## Fix authority
+
+- **Before data exists,** QR fixes directly: code, stimuli, docs, prereg *wording*. Every code fix is then re-checked by the test suite. A fix that touches science is re-checked by `opus-critic`.
+- **After data exists,** QR never edits a prereg or results text. It writes a dated amendment or correction note instead.
+- **Never:** launch models or GPU jobs, commit, or change a bar, hypothesis or goal. Those are flagged to the advisor, and goal changes go to Soumil.
+
+## Log (results/quality_log.md, one entry per review)
+
+`date · gate · artifact (path@sha) · reviewer model · checked · defects (severity: blocker/major/minor) · fixed by QR / flagged · re-check result`

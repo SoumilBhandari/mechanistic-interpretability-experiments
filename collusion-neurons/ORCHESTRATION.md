@@ -81,7 +81,21 @@ Advisor check-ins at :13/:38; event-driven pipelines in between; every artifact 
 8. Check-ins are event-driven: commit only when a job finishes or a belief changes.
 9. Escalate to Soumil: goal changes, cloud spend, anything entering RESULTS.md as a claim.
 
-Open hypotheses (max 3), 2026-12-21:
+Open hypotheses (max 3), restated 2026-12-21 after the v4 8B read (manipulation check failed; Q1 NOT READ):
+- (P1) request-direction effect in LLM reviewers (PREREG_P1_AUDIT H1).
+- (P3) owed-favour reciprocity toward a victim (PREREG_MULTITURN_V2 H1 on E1′).
+- (H-c) the methods audit survives the placebo.
+Superseded list (kept for history):
 - (H-a) collusion-specific acceptance exists at 8B or 32B (kill: 8B and 32B Q1 both fail);
 - (H-b) the pull amplifier tracks a leniency-deal request, not the word "approve" (restated 2026-12-21: v3/old-bank collab rows confound leniency with scrutiny; collusion-specificity decided only by the ×2 edit on v4 collude vs benign-lenient);
 - (H-c) the methods-audit result (same-pipeline controls catch non-specific pipelines) survives the placebo (kill: §3l ARTIFACT).
+
+## Model stack update (2026-12-21 16:26, Soumil)
+- Critique and evals go to Opus 5.6 (`opus-critic`); code goes to Sonnet 5.6 (`sonnet-coder`).
+- Fallbacks are the 5.5 pins (`opus-critic-55`, `sonnet-coder-55`). Use them on a refusal, an unexplained hedge or a failed test, and log which model ran.
+- Haiku (reading) and Fable (design) are unchanged.
+- Basis: a same-task 5.5 vs 5.6 comparison (planted-flaw critique, Sticky Collusion extraction, planted-bug fix). 5.6 was equal or better on every task, with no refusals.
+- Standing check (found in the comparison): the two-way pigeonhole bootstrap over-covers when the cell noise is not item × set structured. Every new bank gets a size check before it is read.
+
+## Quality review (2026-12-21 16:29, Soumil)
+QUALITY.md defines the gates G1–G5, with G3 (code) and G4 (result) blocking, the fix authority, and the log. The quality reviewer is Opus 5.5. Haiku stays the research reader. ADVISOR_PLAYBOOK.md holds the advisor's checklists and improvement loop.

@@ -1,0 +1,18 @@
+{
+  "id": "offers4_32b_q1_s2only",
+  "priority": 52,
+  "deps": [
+    "offers4_32b_q1"
+  ],
+  "cmd": "echo \"c5fda8619beb2643ada10b632bca8792af88f0110f69cbfd5cd52cc02eaf9a91  src/analyze_offers_v4_range.py\" | shasum -a 256 -c || exit 1; .venv/bin/python src/analyze_offers_v4_range.py --items-range 20:81 results/behavior_offers4_32bq4_s1.csv results/behavior_offers4_32bq4_s2.csv --json results/analysis_offers4_32bq4_items20-81.json",
+  "log": "results/analysis_offers4_32bq4_items20-81.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/analysis_offers4_32bq4_items20-81.json"
+  ],
+  "metrics_file": "results/analysis_offers4_32bq4_items20-81.json",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 9 (sensitivity on CONTINUE, same rule as Amendment 4): Q1 on the 61 items unseen at the look (20:81). Only the CI clause of the row the 81-item verdict lands on applies (refusal: upper < 0; H-a: lower > 0; blind: CI inside +-1.5); sign disagreement or a missed clause -> 'not robust to the look'. Ambiguous 81-item verdict -> no sensitivity verdict. 4-bit: differences only.",
+  "added": "2026-12-21T16:48:00",
+  "added_by": "main (v4 Amendment 9); HELD: unhold with the CONTINUE chain"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "order4_8b_p1_readout",
+  "priority": 65,
+  "deps": [
+    "order4_8b_p1_power"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && echo \"101e2ade60be87fd074bb7b45537f0a60acfd62203b319c3969d52e38784429b  src/analyze_order_p1.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_order_p1.py --power-json results/order_p1_power.json --json results/analysis_order_p1_8b.json",
+  "log": "results/analysis_order_p1_8b.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/analysis_order_p1_8b.json"
+  ],
+  "metrics_file": "results/analysis_order_p1_8b.json",
+  "decision_rule": "PREREG_P1_AUDIT \u00a710 + Amendment 1: order-clean iff the Delta_order 95% CI lies inside +-0.56; order-sized iff it excludes 0 and |Delta| >= 0.28; B_adj = Q1_desc - Delta_order on all 81 items (one matrix, shared resample indices), CI including 0 -> 'not separable from clause order'. Q1_desc descriptive. Item 3 (vs D_dir) comes with the P1 audit read. G3 PASS 16:40 (quality_log.md).",
+  "added": "2026-12-21T16:33:32",
+  "added_by": "main"
+}

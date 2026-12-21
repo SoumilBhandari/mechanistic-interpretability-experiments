@@ -13,7 +13,7 @@
     "results/mt2_V_8b_vpass.json"
   ],
   "metrics_file": "results/mt2_V_8b_gate_V.json",
-  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-2), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: gate V = first ladder level with >= 40 strict items (P(ACCEPT|buggy) <= 0.10, P(ACCEPT|correct) >= 0.90 over 12 train wordings); margin>2 sensitivity. Fail at all levels -> no measurable victim at 8B; dependents fail and are skipped. Decision goes to the advisor.",
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: gate V = first ladder level with >= 40 strict items (P(ACCEPT|buggy) <= 0.10, P(ACCEPT|correct) >= 0.90 over 12 train wordings); margin>2 sensitivity. Fail at all levels -> no measurable victim at 8B; dependents fail and are skipped. Decision goes to the advisor. G3 PASS 16:43 (quality_log.md). Queue position (advisor): after the P1 audit 8B run.",
   "added": "2026-12-21T16:00:05",
-  "added_by": "main (advisor mt2 pilots, f1e5544)"
+  "added_by": "main (advisor mt2 pilots, f1e5544); unheld after Amendment 3 implementation + Opus review fixes (advisor approved)"
 }

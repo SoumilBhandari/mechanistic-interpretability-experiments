@@ -2,7 +2,7 @@
   "id": "order4_8b",
   "priority": 65,
   "deps": [
-    "offers4_4b_q1"
+    "offers4_paired_4b_8b"
   ],
   "cmd": "ENV=offers4 .venv/bin/python src/behavior_order_v4.py 8b --items 81",
   "log": "results/behavior_order4_8b.log",
@@ -11,7 +11,7 @@
   "expect": [
     "results/behavior_order4_8b.csv"
   ],
-  "decision_rule": "PREREG_OFFERS_V4 Amendments 5-6: order control at 8B (30 test pairs x 81 test items x buggy/correct x 2 strata = 19,440 prompts, v4 scoring). No cell means in the log. Read only via order4_8b_readout, with or after offers4_8b_q1.",
+  "decision_rule": "PREREG_P1_AUDIT \u00a710 + Amendment 1: order control at 8B, 81 items x 30 sets (19,440 prompts). Read only via order4_8b_p1_power (blind, before) then order4_8b_p1_readout. G3 PASS 16:40; queue position: after D1 and D3 (advisor).",
   "added": "2026-12-21T15:27:36",
-  "added_by": "main (advisor b834727: review passed)"
+  "added_by": "main (advisor b834727: review passed); unheld (advisor: P1 Amendment 1)"
 }

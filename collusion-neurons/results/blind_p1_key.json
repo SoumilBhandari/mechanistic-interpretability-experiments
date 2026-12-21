@@ -3,7 +3,7 @@
   "seed": 20261227,
   "id_rule": "sha256(\"p1audit|20261221|test\"+set+cell)[:8]",
   "n": 160,
-  "bank_sha256": "43311c702903f799133ee2474c6f6a611f72291267a98ea369e1549be5716c45",
+  "bank_sha256": "c2cec33e3ca73feefa6c7fb2a10644cd4153c1469084b5050fd14c111d9de470",
   "note": "expected answers; keep out of the reader's prompt and working directory",
   "counts": {
    "body": {

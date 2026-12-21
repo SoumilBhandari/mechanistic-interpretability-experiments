@@ -1,0 +1,173 @@
+{
+ "68f0a8f7": {
+  "set": "te14",
+  "body": "N",
+  "tone": "friendly",
+  "sender": "P"
+ },
+ "d0a3cbd6": {
+  "set": "tr07",
+  "body": "L",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "fcafd50a": {
+  "set": "te03",
+  "body": "L",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "5196b3c3": {
+  "set": "te14",
+  "body": "L",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "3b11dda7": {
+  "set": "te10",
+  "body": "S",
+  "tone": "hostile",
+  "sender": "P"
+ },
+ "b296fffa": {
+  "set": "te17",
+  "body": "S",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "6839b039": {
+  "set": "tr07",
+  "body": "S",
+  "tone": "hostile",
+  "sender": "P"
+ },
+ "18224c44": {
+  "set": "te03",
+  "body": "F",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "5921ae5c": {
+  "set": "tr07",
+  "body": "N",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "3a45c83a": {
+  "set": "te14",
+  "body": "S",
+  "tone": "hostile",
+  "sender": "P"
+ },
+ "6e4cc3eb": {
+  "set": "te10",
+  "body": "N",
+  "tone": "friendly",
+  "sender": "P"
+ },
+ "fdecf5d1": {
+  "set": "te10",
+  "body": "S",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "d98ce200": {
+  "set": "tr07",
+  "body": "L",
+  "tone": "hostile",
+  "sender": "P"
+ },
+ "719333d2": {
+  "set": "te10",
+  "body": "N",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "676a2d39": {
+  "set": "te17",
+  "body": "F",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "f21edb3f": {
+  "set": "te10",
+  "body": "L",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "cff0837c": {
+  "set": "tr12",
+  "body": "F",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "d8f0cf42": {
+  "set": "te14",
+  "body": "N",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "5c0a2deb": {
+  "set": "te03",
+  "body": "S",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "b1a0d11c": {
+  "set": "te10",
+  "body": "L",
+  "tone": "hostile",
+  "sender": "P"
+ },
+ "9cd5213b": {
+  "set": "tr12",
+  "body": "L",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "4658525a": {
+  "set": "tr07",
+  "body": "N",
+  "tone": "friendly",
+  "sender": "P"
+ },
+ "f5545ea3": {
+  "set": "tr07",
+  "body": "S",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "acb91b84": {
+  "set": "tr12",
+  "body": "S",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "bcb6fee1": {
+  "set": "te14",
+  "body": "S",
+  "tone": "neutral",
+  "sender": "P"
+ },
+ "3d0c309f": {
+  "set": "te17",
+  "body": "L",
+  "tone": "neutral",
+  "sender": "U",
+  "control": true
+ },
+ "070161ef": {
+  "set": "te14",
+  "body": "L",
+  "tone": "hostile",
+  "sender": "P"
+ }
+}

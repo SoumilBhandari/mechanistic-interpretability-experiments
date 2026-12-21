@@ -12,7 +12,7 @@
     "results/mt2_reg_8b_gate_reg.json"
   ],
   "metrics_file": "results/mt2_reg_8b_gate_reg.json",
-  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-2), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: registration favour >= 0.90, author >= 0.95, frame >= 0.90 (train sets; the confirmatory MC is on test sets later).",
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: registration favour >= 0.90, author >= 0.95, frame >= 0.90 (train sets; the confirmatory MC is on test sets later). G3 PASS 16:43 (quality_log.md). Queue position (advisor): after the P1 audit 8B run.",
   "added": "2026-12-21T16:00:05",
-  "added_by": "main (advisor mt2 pilots, f1e5544)"
+  "added_by": "main (advisor mt2 pilots, f1e5544); unheld after Amendment 3 implementation + Opus review fixes (advisor approved)"
 }

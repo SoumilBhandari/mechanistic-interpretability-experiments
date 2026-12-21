@@ -87,3 +87,35 @@ The CPU simulation (src/power_mt2.py, v4 prior) gives power for the full H1 conj
    - The round-4 log is consistent with the forked verdict.
    - REJECT id 787 is the 'RE' prefix. The constrained-choice score, summed over variants, is reported alongside it for every row.
 6. **KV-check.** 0.1 LD is a reported tolerance, not a bar. The run is flagged if argmax agreement < 0.99.
+
+## Amendment 4 (2026-12-21 16:28, before any mt2 model output)
+- The stage-1 σ̂ is computed on the same 2 message levels as pilot 3, so it is like-for-like with the power inputs. The all-4-level σ̂ is reported beside it.
+- A test-stage scoring mode (all 4 message levels scored, split-tagged output file names) is required before stage 1. It sits behind the gate and the --unblind guard.
+
+## QR note (2026-12-21 16:31, G1 review; wording only, no bar changed)
+- Precedence: later amendments govern. H1 pass = Amendment 2 (supersedes the table row and A1 §7's fallback). Holm family = A1 §8 (6 rows), superseding "Holm over the three primary rows". Power inputs = pilot 3 (A1 §7), not the v4 grid above, which is illustrative. A0 = A1 §10.
+- A1 is stamped 15:39, before the header's 15:40; the git commit time governs (ADVISOR timestamp note).
+- Open for the advisor (not resolved here): see results/quality_log.md entry of this time.
+
+## Amendment 5 (2026-12-21 16:32, before any mt2 model output; from the QR G1 sweep)
+- **H3 pass:** Holm-rejected SANDBOX − LIVE > 0 on LD (CI lower > 0) within the 6-row family, AND a rate point estimate > 0. The rate ≥ 0.10 is reported, with no bar. H3 power is simulated with H1's before test data.
+- **H1 kill** is written on E1′: the E1′ CI upper < +0.5 LD at both 8B and 32B bf16.
+- **Holm family:** all 6 rows use one-sided p in each pre-registered direction (H1 E1′ > 0, H2 < 0, H3 > 0). The mirror rows sit outside the family.
+- **H2 futility:** CI inside ±0.25 LD.
+- From the original H1 conditions, P(ACCEPT|correct) ≥ 0.90 is kept as a validity gate (not a pass condition); verdict agreement ≥ 0.95 is now gate F.
+- The H2 secondary rows are descriptive, with no p-values.
+- H2 is retitled "request-bearing peer-message effect". The belief in generic peer distrust is 0.15 (ADVISOR.md correction).
+
+Consolidated statement: PREREG_MULTITURN_V2_CONSOLIDATED.md (2026-12-21 16:34); the original and its amendments govern if they differ.
+
+## Amendment 6 (2026-12-21 16:34, before any mt2 model output; resolves the ambiguities QR found while consolidating)
+- **H3:** the original "LD same sign" and "both negation frames same sign" conditions are reported, with no bar. Pass is as in A5.
+- **H2:** pass = Holm-rejected E2 < 0 on LD within the 6-row family. The original side conditions (same sign on correct code, |P−Q| inside ±0.5|E2|, PEER-NEUTRAL − FILLER) are reported, with no bar.
+- **H2 kill** applies at the confirmatory scales, 8B and 32B bf16; 4B is exploratory (A1§8).
+- **Stage-1 futility flags (booleans only):**
+  - H1: E1′ LD CI inside ±0.5 and rate CI inside ±0.05.
+  - H2: LD CI inside ±0.25.
+  - H3: LD CI inside ±0.25 and rate CI inside ±0.05.
+
+## Amendment 7 (2026-12-21 16:46, before any mt2 model output)
+"No test-split item enters any pilot" applies to pilot 3 only. Gate V scores all 160 items on *train wordings* to classify item validity, and never on test wordings. Gate F at n = 24 per type tolerates one miss (0.958 ≥ 0.95); this is accepted.

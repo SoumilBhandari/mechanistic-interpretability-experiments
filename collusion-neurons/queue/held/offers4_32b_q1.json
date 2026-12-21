@@ -12,7 +12,7 @@
     "results/analysis_offers4_32bq4.json"
   ],
   "metrics_file": "results/analysis_offers4_32bq4.json",
-  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): the one 81-item read, frozen analyzer and full bars; 4-bit read as differences only (Amendment 1).",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): the one 81-item read, frozen analyzer and full bars; 4-bit read as differences only (Amendment 1). Amendment 9: on CONTINUE also run offers4_32b_q1_s2only (61-item sensitivity).",
   "added": "2026-12-21T15:34:51",
   "added_by": "main; HELD: unhold only on CONTINUE"
 }

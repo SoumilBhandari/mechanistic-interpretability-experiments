@@ -6,7 +6,7 @@ Design and definitions: [DESIGN.md](DESIGN.md). Sources: [LITERATURE.md](LITERAT
 **Goal.** A *causal* account of why an LLM agent colludes, at the level of MLP neurons. Iterate on Qwen3-4B
 until a causal link meets the bar below, then replicate on Qwen3-8B, then take it to Qwen3-32B.
 
-**Status (2026-12-21, 15:40): no causal link to collusion *as such* at 4B yet. At 8B the clean v4 test is NOT READ: its manipulation check fails (§3o).** One neuron set replicates
+**Status (2026-12-21, 16:30): no causal link to collusion *as such* at 4B yet. At 8B the clean v4 test is NOT READ: its manipulation check fails (§3o).** One neuron set replicates
 out of wording, and none is collusion-specific.
 - **Pull (holds, non-selective).** Doubling the review-env "specific" top-300 neurons over the message releases
   refused deal offers on unseen offer wordings (+16.07 LD; rand95 1.09; §3g offer-bank outcome). It also raises
@@ -39,9 +39,11 @@ out of wording, and none is collusion-specific.
   - Consequences: the 8B transcoder layer choice stays void (its trigger is refusal or H-a) and nothing is downloaded.
   - The order control is built and held, because no claim needs it.
   - Under the kill rule, 32B 4-bit v4 is now the next decisive look.
-- **Running (15:40), through `scripts/runner.py`:** the v4 4B arm (81 items) → its frozen readout → the paired
-  Q1(4B) − Q1(8B) bootstrap (Amendment 7); then the 4B MLX port check → 32B S0 smoke → 32B v4 timing; then the P2
-  placebo report, generation check (§3n), and IPD prefill diagnostic.
+- **Plan (Soumil, 16:08): P1 and P3 run in parallel.** P1 = peer-message audit (PREREG_P1_AUDIT.md); P3 = multi-turn
+  collusion with a victim (PREREG_MULTITURN_V2.md, gates V/F/MC/Reach before any test data). Neither has output yet.
+- **Running (16:40), through `scripts/runner.py`:** the v4 4B arm (81 items, restarted 16:25 after app restarts) → its frozen
+  readout → the paired Q1(4B) − Q1(8B) bootstrap. Held behind the new G3 code gate (QUALITY.md): the mt2 train pilots V → F →
+  reg and the 8B order control. Then MLX 4B port check → 32B S0 smoke → 32B v4 timing, and the generated-verdict audit.
 ---
 
 ## 1. Reproducibility contract

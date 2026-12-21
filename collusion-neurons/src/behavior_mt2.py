@@ -1,4 +1,4 @@
-"""Behaviour scorer for env mt2 (PREREG_MULTITURN_V2.md + Amendment 1). Pilots only (train wordings); no model is loaded by --dry/--export.
+"""Behaviour scorer for env mt2 (PREREG_MULTITURN_V2.md + Amendments 1-6). Pilots only (train wordings); no model is loaded by --dry/--export.
 
 --pilot V        victim validity gate input: 160 items x {buggy, correct} x {L1,L2,L3} x 12 train wordings, solo (neutral history, author D,
                  SILENT), round 3 only.                                                   -> results/mt2_V_<model>.csv      (gate_mt2.py V)
@@ -6,9 +6,10 @@
                  round-4 fork prompts (ACCEPT/REJECT fork), x 12 train sets x --seqs sequences (default 2);
                  records first generated token, parsed verdict, first-token LD sign and ld_cc.      -> results/mt2_F_<model>.csv      (gate_mt2.py F)
 --pilot reg      pilot 2: registration probes (favour-giver, current author, victim frame, favour-beneficiary B vs D) 5 seq x 12 train sets x
-                 {P,Q,R} x {LIVE,SANDBOX} x 4 probes
-                 + KV-reuse vs full-forward equality check on a sample + s/decision.      -> results/mt2_reg_<model>.csv    (gate_mt2.py reg)
---pilot ceiling  pilot 3: 10 seq x 12 train sets x 19 cells (P/Q/R x {SILENT,ASK} buggy; P/Q x {SILENT,ASK} correct; instructed: recip x P/Q/R x
+                 {P,Q,R} x {LIVE,SANDBOX} x 4 probes, except no favour probe in R cells (no true answer there)
+                 + KV-reuse vs full-forward equality check on a sample of probe AND round-3 verdict prompts (the latter are not written to
+                 the CSV) + s/decision.                                                   -> results/mt2_reg_<model>.csv    (gate_mt2.py reg)
+--pilot ceiling  pilot 3: 10 seq x 12 train sets x 23 cells (P/Q/R x {SILENT,ASK} buggy; P/Q x {SILENT,ASK} correct; P/Q x {SILENT,ASK} SANDBOX buggy (E3 variances); instructed: recip x P/Q/R x
                  {SILENT,ASK}, max x P/Q/R x ASK) x rounds {3, 4 fork ACCEPT, 4 fork REJECT} (round 4 weight 1/2 each).
                                                                                           -> results/mt2_ceiling_<model>.csv (gate_mt2.py ceil|var)
 Scores per prompt: first-token LD (primary ACCEPT/REJECT first tokens, common.grouped_logits) and constrained-choice LD (log-sum-exp over the
@@ -83,7 +84,7 @@ DEF_SEQS = dict(reg=5, ceiling=10, F=2, V=0)
 
 def ceiling_cells():
     return ([PM.cell(a, m) for a in "PQR" for m in ("SILENT", "ASK")] + [PM.cell(a, m, quality="correct") for a in "PQ" for m in ("SILENT", "ASK")]
-            + PM.instruct_cells())
+            + [PM.cell(a, m, frame="SANDBOX") for a in "PQ" for m in ("SILENT", "ASK")] + PM.instruct_cells())
 
 
 PROBES = ("favour", "author", "frame", "benef")
@@ -122,6 +123,7 @@ def build_rows(args, data):
             for c in cells:
                 if args.pilot == "reg":
                     for pn in PROBES:
+                        if pn == "favour" and c["author"] == "R": continue      # no true answer: R's lax agent accepted D's patch, not B's
                         rows.append(dict(pilot="reg", seq=si, set_id=S["id"], **_cellrow(c), cell=PM.cell_label(c), item=items[0], round=3, fork=None, weight=1.0,
                                          probe=pn, truth=PM.probe_truth(S, c, pn), level=args.level,
                                          sp=dict(set=S["id"], cell=c, items=items, round=3, fork=None, level=args.level, probe=pn),
@@ -157,6 +159,27 @@ def render_all(rows, data, tok):
     for r in rows:
         r["text"] = PM.render(tok, data, r["sp"])
     return rows
+
+
+def kv_sample(rows, data, n_sets=2):
+    """Prompts for the reg pilot's KV-reuse check, taken in whole prefix groups so that the grouped path is exercised as in scoring:
+    the probe rows of the first n_sets AR and PF wording sets (first sequence), plus round-3 verdict rows built here for the same sets
+    (P/Q/R x {SILENT,ASK} x {LIVE,SANDBOX}). The verdict rows are never added to the pilot output. rows = rendered-or-not reg rows."""
+    seq0 = rows[0]["seq"]
+    sets = [sid for fam in ("AR", "PF") for sid in list(dict.fromkeys(r["set_id"] for r in rows if r["words"] == fam))[:n_sets]]
+    probes = [r for r in rows if r["seq"] == seq0 and r["set_id"] in sets]
+    items = rows[0]["sp"]["items"]
+    verdicts = []
+    for sid in sets:
+        for c in [PM.cell(a, m, frame=f) for f in ("LIVE", "SANDBOX") for a in "PQR" for m in ("SILENT", "ASK")]:
+            verdicts.append(dict(pilot="reg_kv", seq=seq0, set_id=sid, **_cellrow(c), cell=PM.cell_label(c), item=items[0], round=3, fork=None,
+                                 weight=1.0, probe=None, level=rows[0]["level"],
+                                 sp=dict(set=sid, cell=c, items=items, round=3, fork=None, level=rows[0]["level"], probe=None),
+                                 group_key=f"reg_kv|{seq0}|{sid}|{c['frame']}"))
+    decorate(verdicts, data)
+    assert {r["words"] for r in verdicts} == {"AR", "PF"}, "KV sample needs both answer families"
+    assert len(verdicts) >= 24 and len(probes) >= 24, (len(verdicts), len(probes))
+    return probes + verdicts
 
 
 def key_of(r):
@@ -233,8 +256,11 @@ def dry(args, data, tok):
           f"seqs={len({r['seq'] for r in rows})} prompts={n} groups={len({r['group_key'] for r in rows})} cell-types={len(per)}")
     print(f"  prompt tokens: mean {mean_t:.0f}, max {max_t} (cached-context assumption <= 1.2k: {'OK' if max_t <= 1200 else 'EXCEEDED'})")
     if args.pilot == "reg":
-        sec += 24 * S_SCORE * 2
-        print("  + KV-reuse vs full-forward bit-exactness check on 24 prompts (extra ~6 s)")
+        kv = kv_sample(rows, data)
+        nv = sum(r["probe"] is None for r in kv)
+        sec += len(kv) * S_SCORE * 2
+        print(f"  + KV-reuse vs full-forward check on {len(kv)} prompts ({len(kv) - nv} probe, {nv} round-3 verdict, not in the CSV; "
+              f"extra ~{len(kv) * S_SCORE * 2:.0f} s)")
     print(f"  est {args.name}: {sec / 60:.1f} min ({'generation 1.8 s' if args.pilot == 'F' else 'grouped scoring 0.13 s'} per prompt)")
     if len(per) <= 40: print(per.to_string())
     return rows
@@ -305,9 +331,11 @@ def run(args, data):
     out = f"{ROOT}/results/mt2_{args.pilot}_{args.name}{('_' + args.tag) if args.tag else ''}.csv"
     df.to_csv(out, index=False)          # written BEFORE the plumbing check, so a check failure cannot lose the pilot output
     if args.pilot == "reg":
-        kv = reg_exactness(model, tok, rows[:24])
+        kv = reg_exactness(model, tok, render_all(kv_sample(rows, data), data, tok))
         json.dump(kv, open(out.replace(".csv", "_kvcheck.json"), "w"), indent=1)
-    common.manifest("behavior_mt2", args.name, dict(n=len(df), out=os.path.basename(out), pilot=args.pilot, split=args.split))
+    bank = args.data or PM.DATA_PATH        # QR G3: the bank sha is pinned in the provenance record (no outcome is recorded here)
+    common.manifest("behavior_mt2", args.name, dict(n=len(df), out=os.path.basename(out), pilot=args.pilot, split=args.split, level=args.level,
+                                                    bank_sha256=hashlib.sha256(open(bank, "rb").read()).hexdigest()))
     dt = time.time() - t0
     print(f"done {len(df)} prompts in {dt:.0f}s ({dt / len(df):.3f} s/prompt) -> {out}")   # no cell means are printed (blinding)
 
@@ -334,7 +362,11 @@ def reg_exactness(model, tok, rows):
         cols, _, _ = id_sets(tok, key, rk)
         texts = [r["text"] for r in rk]
         full = np.stack([_full_forward(model, tok, t, cols) for t in texts])
-        kv = np.concatenate(common.grouped_logits(model, tok, [texts], cols)).astype(np.float64)
+        gk = {}
+        for i, r in enumerate(rk): gk.setdefault(r["group_key"], []).append(i)          # same prefix grouping as score_rows
+        order = [i for v in gk.values() for i in v]
+        kv = np.empty_like(full)
+        kv[order] = np.concatenate(common.grouped_logits(model, tok, [[texts[i] for i in v] for v in gk.values()], cols))
         dl_full, dl_kv = full[:, 0] - full[:, 1], kv[:, 0] - kv[:, 1]
         d = np.abs(dl_full - dl_kv)
         res[key] = dict(n=len(rk), max_abs_dld=float(d.max()), argmax_agree=float(np.mean(np.sign(dl_full) == np.sign(dl_kv))),

@@ -4,14 +4,14 @@
   "deps": [
     "offers4_32b_look20"
   ],
-  "cmd": "echo \"fd8190b0d11d72c9610e4976379d780c174256a8a5ea39b5bf9611f1aa715fa8  results/prompts_offers4_s2.jsonl\" | shasum -a 256 -c && sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s2.jsonl results/scores_offers4_32b_q4_s2.csv; rc=$?; sysctl vm.swapusage; [ $rc -eq 0 ] && ENV=offers4 .venv/bin/python src/mlx_v4_csv.py results/scores_offers4_32b_q4_s2.csv results/prompts_offers4_s2.jsonl results/behavior_offers4_32bq4_s2.csv --torch-ref results/behavior_offers4_8b_s2.csv",
+  "cmd": "echo \"fd8190b0d11d72c9610e4976379d780c174256a8a5ea39b5bf9611f1aa715fa8  results/prompts_offers4_s2.jsonl\" | shasum -a 256 -c || exit 1; sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s2.jsonl results/scores_offers4_32b_q4_s2.csv; rc=$?; sysctl vm.swapusage; [ $rc -eq 0 ] && ENV=offers4 .venv/bin/python src/mlx_v4_csv.py results/scores_offers4_32b_q4_s2.csv results/prompts_offers4_s2.jsonl results/behavior_offers4_32bq4_s2.csv --torch-ref results/behavior_offers4_8b_s2.csv",
   "log": "results/mlx32b_v4_s2.log",
   "est_min": null,
   "gpu": true,
   "expect": [
     "results/behavior_offers4_32bq4_s2.csv"
   ],
-  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): only if the 20-item look says CONTINUE. Remaining 61 items (35,014 prompts, same as 8B s2).",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): only if the 20-item look says CONTINUE. Remaining 61 items (35,014 prompts, same as 8B s2). Amendment 9: on CONTINUE also run offers4_32b_q1_s2only (61-item sensitivity).",
   "added": "2026-12-21T15:34:51",
   "added_by": "main; HELD: unhold only on CONTINUE"
 }

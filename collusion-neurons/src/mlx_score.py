@@ -32,6 +32,7 @@ def main():
         groups.setdefault(r["group"], []).append(i)
     gids = sorted(groups)[: a.limit] if a.limit else sorted(groups)
     ans = rows[0]["answer_ids"]
+    assert all(r["answer_ids"] == ans for r in rows), "answer ids differ across export rows"
     ld = {}
     n_tok, t0 = 0, time.time()
     for g in gids:

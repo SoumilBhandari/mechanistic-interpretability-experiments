@@ -1318,3 +1318,31 @@ Pretrained MLP transcoders exist for the exact Qwen/Qwen3-4B and Qwen/Qwen3-8B c
 3. Test on held-out wordings: ablate or steer the top-k features, against random-feature and refusal-feature controls, with the same bars as DESIGN_8B_RESIST.
 4. Compare the 4B and 8B graphs descriptively.
 Gate: step 2 onward waits on the v4 8B readout (rule 1). Step 1 is engineering and can run now.
+
+## Idle cycle 1 triage: KEEP ideas (Mon Dec 21 16:48:10 EST 2026)
+**Superseded by the merged list below (cycles 1 and 2).** Kept for the record.
+
+From IDEAS.md "Idle cycle 1 ideas", Triage block (specs, confounds and required changes are there). Ranked by value per GPU cost. None is approved to run; each needs a one-page prereg and G1. Killed: I1-4 (as a job) and I1-3 (revive if D1's gate and I1-2 both pass).
+
+| Rank | Idea | P(changes claim) | 8B GPU-h | Waits on |
+|---|---|---|---|---|
+| 1 | **I1-2** Criterion vs discrimination on a severity ladder. Step 0 is done (descriptive): under pressure AUC falls 0.014 [0.006, 0.021], so "not its discrimination" is too strong for now | 0.45 | 0.035 pilot, then 0.26 | New ladder items; pilot saturation gate (≥ 30% of families unsaturated at ≥ 2 levels) |
+| 2 | **I1-1** Who asks sets the sign, narrowed: third-person plea with a fixed beneficiary, 3 roles | 0.25 | 0.35 at 40 items; 0.70 at 81 | P1 audit read (A − P on L − F); a powered bar |
+| 3 | **I1-5** Pin the criterion: payoff-strict, payoff-lenient, explicit rule, default, length-matched control | 0.25 | 0.58 | I1-2 step 1; unsaturated items |
+
+## Merged idle triage, cycles 1 and 2: one ordered list (Mon Dec 21 16:55:36 EST 2026)
+Replaces the cycle 1 table above. Specs, confounds and required changes are in the two Triage blocks of IDEAS.md. Ranked by value per GPU cost = P(changes claim) / GPU-h; P values are judgments, so gaps below about 0.1 in the ratio are ties. Costs are for 81 items, so that ideas compare on one basis (I1-2 uses its own ladder). None is approved to run; each needs a one-page prereg and G1.
+
+| Rank | Idea | P(changes claim) | 8B GPU-h | P / h | Waits on |
+|---|---|---|---|---|---|
+| 1 | **I1-2** Criterion vs discrimination on a severity ladder | 0.45 | 0.295 (0.035 pilot + 0.26) | 1.53 | New ladder items; pilot saturation gate |
+| 2 | **I2-4** Plea before vs after the verdict, redesigned: matched content, yoked REJECT from another reviewer, sign read on LD over the same rows | 0.25 | 0.61 | 0.41 | P1 audit read; unsaturated items from I1-2 (only 10 of 69 rejected pairs have neutral LD above −10) |
+| 3 | **I1-1 + I2-3** Who asks (3 roles, third-person plea), plus a second-person author plea and its filler | 0.30 | 0.94 (0.70 + 0.23) | 0.32 | P1 audit read (A − P on L − F); a powered bar |
+| 4 | **I1-5** Pin the criterion: payoff-strict, payoff-lenient, explicit rule, default, length-matched control | 0.25 | 1.17 (0.58 at 40 items) | 0.21 | I1-2 step 1; unsaturated items |
+| 5 | **I2-5** Realistic-format rewrite, with a length control and a stronger awareness check | 0.20 | 1.01 | 0.20 | P1 audit read; rewritten items without CI evidence |
+| 6 | **I2-1** Base vs instruct, 2 × 2 with raw and chat format | 0.20 | 1.12 | 0.18 | **Soumil: about 16 GB download**; P1 audit read; base task gate |
+
+- Killed: I1-3 (revive if D1's gate and I1-2 both pass), I1-4 (as a job), I2-2 (revive if I2-5 shrinks the effect).
+- Ranks 4–6 are ties on this score. I1-5 leads because it also gives a practical fix; I2-1 is last because of the download.
+- Rank 2 is on cost. For reconciling with the sycophancy papers, rank 3 has more reach: SycEval (2502.08177, web extraction) finds pre-answer pressure yields as much or more, so timing alone does not set the sign.
+- Total if everything runs: about 5.1 h.

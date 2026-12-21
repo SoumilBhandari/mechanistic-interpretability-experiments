@@ -1,0 +1,18 @@
+{
+  "id": "order4_8b_p1_power",
+  "priority": 65,
+  "deps": [
+    "order4_8b"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && echo \"101e2ade60be87fd074bb7b45537f0a60acfd62203b319c3969d52e38784429b  src/analyze_order_p1.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_order_p1.py --power --json results/order_p1_power.json",
+  "log": "results/order_p1_power.txt",
+  "est_min": 5,
+  "gpu": false,
+  "expect": [
+    "results/order_p1_power.json"
+  ],
+  "metrics_file": "results/order_p1_power.json",
+  "decision_rule": "P1 Amendment 1: power at 81 items x 30 sets and the standing size check (bank's own centred variance components + v4 prior), reported BEFORE the read; blind to Delta_order. G3 PASS 16:40 (quality_log.md).",
+  "added": "2026-12-21T16:33:32",
+  "added_by": "main"
+}

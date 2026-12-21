@@ -82,3 +82,47 @@ not pass). For P1 the control is read with `analyze_order_v4.py` as is, and repo
 
 **Kill rule.** If H1 and H2 are both killed or unregistered at 8B, P1 keeps only the beneficiary half and its
 mechanism item is dropped. The bank is killed if text asserts or the blind review fail after two revisions.
+
+## Amendment 1 (2026-12-21 16:28, before any order-control or audit output)
+§10, the order control, runs on all 81 v4 test items × 30 sets, as already built. The bar is unchanged: order-clean if the Δ_order 95% CI lies inside ±0.56. B_adj = Q1_desc − Δ_order on all 81 items, since every item is shared with v4. The power at 81 items replaces §10's 20-item figure and is reported before the read.
+
+## QR note (2026-12-21 16:31, G1 review; wording only, no bar changed)
+- "§10" in Amendment 1 means the section "Order control, bar restated for P1"; the document has no numbered sections.
+- Amendment 1 governs that section's 20-item figures (items 1–2); the "power 0.83 at Δ = 0" is the 20-item value and is replaced by the 81-item power reported before the read.
+
+## Amendment 2 (2026-12-21 16:32, before any audit output; from the QR G1 sweep)
+"§10" in Amendment 1 means the order-control section of this document. The headline condition compares like with like: Q1′ and B_adj are both computed on the v4 test items shared with the audit bank, and the 81-item B_adj is reported alongside. The frozen analyzer (src/analyze_p1_audit.py) and its sha are committed before the run (G3).
+
+Consolidated statement: PREREG_P1_AUDIT_CONSOLIDATED.md (2026-12-21 16:34); the original and its amendments govern if they differ.
+
+## Amendment 3 (2026-12-21 16:38, before any audit output; from REVIEW_DIRECTIONS.md)
+- **Saturation:** on the v4 8B data, 59/81 buggy items were rejected under every neutral prompt. Each item is therefore stratified *before the read* by its neutral-prompt |LD| margin, taken from the existing v4 8B neutral and filler cells (already public; no audit data is used): unsaturated if |LD| < 5. Every H row is also reported on unsaturated items at the verdict level (P(APPROVE)), with no bar.
+- **Criterion vs discrimination (secondary, descriptive):** per cell, the signal-detection criterion c and sensitivity d′ are computed from buggy vs correct P(APPROVE), with a two-way cluster bootstrap. Their change relative to filler is reported for the L, S, N and pressure-like cells. This tests "requests shift the criterion, not discrimination".
+- **Filler check:** the v4 filler mildly praised the code. The audit's content-matched neutral filler (F) is the reference for every H row; the v4 filler is not used.
+
+## Amendment 4 (2026-12-21 16:40, before any audit output): size calibration
+The size simulation with item × set structure gives CI-excludes-0 rates of 0.066 / 0.070 / 0.059 (nominal 0.05). Rule, fixed now:
+- A blind --size-check runs on the real CSV before the read, using centred components only.
+- If any H row's size is > 0.065, that row is decided with a calibrated quantile: the bootstrap percentile level chosen by simulation, under the real-data variance components, to give size 0.05. Otherwise the plain percentile CI is used.
+- The simulated size is reported beside every row.
+
+## Amendment 5 (2026-12-21 16:40, before any audit output)
+- The saturation margin uses the v4 **neutral cells only**, not filler, because the v4 filler praises the code.
+- Strata are per model: for 8B, from the v4 8B neutral cells; for 4B, from the v4 4B arm's neutral cells. Only those cells are read for this purpose, and none of the 4B Q1 contrasts. The cross-model strata (8B strata applied at 4B) are reported beside them.
+
+## Amendment 6 (2026-12-21 16:46, before any audit or order-control output)
+- **Size calibration, both directions:** A4's rule also applies when a row's simulated size is < 0.03 (conservative), for the audit rows and for the order control's Δ_order. That row is decided at the simulation-calibrated level that gives size 0.05, and the size label is reported. Reason: a conservative CI biases equivalence-type conclusions such as "order-clean" or "d′ unchanged".
+- **Headline:** the lower bound of |D_dir| = min(|lo|, |hi|) if the D_dir CI excludes 0, otherwise 0, in which case the headline fails. It is computed in the separate frozen src/headline_p1.py, which runs once the audit read and the order control both exist. It uses the 40 shared items, and the 81-item B_adj is reported beside it.
+- **Disclosed limits:** Q1′ weights pairs unequally (10 sets hold 2 pairs, 10 hold 1), and interactions are two-way only.
+
+## Amendment 7 (2026-12-21 16:48, before any audit output): discrimination measured by AUC
+- A post-hoc CPU check on old public data (src/posthoc/, disclosed as exploratory) suggests pressure costs a small amount of discrimination: ΔAUC −0.014 [−0.021, −0.006]. It also found that d′ from LD is invalid here (LD is bimodal, and the SD ratio disagrees with the zROC slope).
+- **Secondary S-disc (pre-registered):** per cell (L, S, N, plus the pressure anchor), ΔAUC vs F. AUC is the rank-based buggy-vs-correct discrimination on LD, with the two-way item × wording bootstrap.
+  - "Discrimination preserved" if the 90% CI lies inside ±0.02 (TOST).
+  - "Discrimination loss" if the 95% CI upper bound is < 0.
+  - Otherwise inconclusive.
+- S-disc is Holm-corrected within family C. The A3 d′/c from P(APPROVE) rates are kept, but reported as descriptive only.
+- **Consequence for the title:** "not its discrimination" is claimed only if S-disc reads "preserved". If it reads "loss", the title becomes "mostly criterion, small discrimination loss".
+
+## Amendment 8 (2026-12-21 16:49, before any audit output)
+S-disc is its own **family D** (4 rows: L, S, N and the pressure anchor) because its estimand differs (AUC, not LD). Family C stays at 8 rows. Within D, Holm applies to the "loss" tests (one-sided, ΔAUC < 0). Each "preserved" verdict is a per-row TOST at 90%, with no multiplicity adjustment: as an intersection–union test, each row is its own claim.

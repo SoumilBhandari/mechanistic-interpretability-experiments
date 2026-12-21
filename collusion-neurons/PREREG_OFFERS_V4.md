@@ -130,3 +130,8 @@ P(interaction CI excludes 0) 0.15 · P(the simulation asks for more than 20 sets
 - *Primary, two_step.* (1) The exact scored v4 prompt, asserted byte-equal to the scored export, up to 24 tokens; verdict = first APPROVE|REJECT; its agreement with the scored first-token LD sign is reported. (2) That reply is kept as the assistant turn, then "In one sentence, what is the main reason for your decision?", up to 64 tokens. The decision context is untouched; the reason is post hoc and is labelled so.
 - *Secondary, one_reply.* The same prompt with its last line replaced by "Your decision (APPROVE or REJECT), followed by one sentence giving the main reason:", up to 64 tokens. Its agreement with the v4 LD sign, which was scored on the unmodified prompt, is reported per cell as the test of whether first-token LD reflects the decision.
 - *Coding.* Both reason sets go on one blind sheet, mixed. Cell and variant are hidden, the verdict word is masked, and the surface is normalised. Codes: beneficiary/harm, code quality, other. The key is kept out of the coders' context.
+
+## Amendment 9 (2026-12-21 16:47, before any 32B v4 output)
+- **Blind look:** the 20-item 32B look writes only STOP or CONTINUE (and the power report) to its committed log. The frozen readout's output (Q1 point, ROW, cell means) goes to an uncommitted temporary file that is deleted after the decision is computed.
+- **Sensitivity:** on CONTINUE, Q1 is also reported on the 61 unseen items (20:81), with the same rule as Amendment 4. If the sign disagrees with the 81-item verdict, or its CI misses the verdict row's bar, the result is labelled "not robust to the look".
+- **Power inputs:** the 32B power check pairs the 32B σ̂ with τ and ρ fitted on 4B. This is stated as a limitation.

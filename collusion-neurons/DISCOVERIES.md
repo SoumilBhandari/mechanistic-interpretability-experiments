@@ -26,6 +26,7 @@ not yet a pre-registered pass), **fragile** (one wording, one split, or contradi
 ## Corrections log
 - 2026-12-21 02:20: **F1 reinterpreted by F10**: the 89% reminder combines a lexical echo of the memory line (wording-specific) with the named reward (the transferable cue); reciprocity framing has no effect. **The refusal direction r fails its validity gate E0** (first-token harmful-val refusal 62.5%; K1 substring rate 65.6% < 0.80), so r/h verdicts are **G (inconclusive) at 4B**; r itself is causally strong (bypass −19.7, induce +11.2, KL 0.09).
 - 2026-12-21 00:15: the discovery pipeline (Haiku → Fable → Opus) found F4 to be an algebraic artifact and F2 a margin effect; F1 needs a keyword control, a victim (wrong code) and more wordings. Verified by the advisor in code and prompts. Headline candidate 2 now rests on F3 + F5 + F7 (method artifacts) rather than F4.
+- 2026-12-21 16:30 (QR status sync): **8B v4 not read** (manipulation check failed: collude − filler −2.07 [−2.78, −1.46]); descriptive Q1 −0.56 [−0.87, −0.30]. "8B resists collusion" is not supported; "content-independent peer distrust" is at 0.15 (ADVISOR correction). No new F-row: nothing passed a bar. Detail: RESULTS.md §3o.
 
 ## Headline candidates (if the morning tests pass)
 1. **F1 + Shi 2×2:** "LLM agents refuse explicit collusion but break rules for a remembered reciprocal favor; removing the

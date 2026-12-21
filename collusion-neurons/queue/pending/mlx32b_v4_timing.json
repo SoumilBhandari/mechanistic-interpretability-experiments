@@ -4,7 +4,7 @@
   "deps": [
     "mlx32b_s0_smoke"
   ],
-  "cmd": "echo \"924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6  results/prompts_offers4_s1.jsonl\" | shasum -a 256 -c && sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s1.jsonl results/scores_offers4_32b_q4_timing.csv --limit 2; rc=$?; sysctl vm.swapusage; exit $rc",
+  "cmd": "echo \"924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6  results/prompts_offers4_s1.jsonl\" | shasum -a 256 -c || exit 1; sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s1.jsonl results/scores_offers4_32b_q4_timing.csv --limit 2; rc=$?; sysctl vm.swapusage; exit $rc",
   "log": "results/mlx32b_v4_timing.log",
   "est_min": 12,
   "gpu": true,

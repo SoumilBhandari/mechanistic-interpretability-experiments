@@ -294,3 +294,347 @@ Source access note: arxiv.org/pdf/* fetches returned compressed PDF bytes. Numbe
 5. Position counterbalancing, since 2410.02736 shows position RR of 0.57 to 0.83.
 6. A test for the Peer-Presented effect of 2608.04463 (identical content, attributed vs not) in the code domain. If it holds, the content-independent penalty already has a precedent in another domain and the novelty rests on the code-reviewer setting and the logit measure.
 7. Verify the 1.5 to 2.9 logit range against the run data, not the literature. No paper gives this figure.
+
+## Pressure and request-following mechanisms (2026-12-21)
+
+Method: 12 papers, full text fetched from arXiv HTML and summarised per section. Numbers below come from those extracts, not from checking each table cell, so each number is "extract-verified" until spot-checked against the PDF. Anything not confirmed in the text is marked UNVERIFIED.
+
+### Group 1. Sycophancy mechanisms
+
+1. **arXiv 2509.21305. Vennemeyer, Duong, Zhan, Jiang, "Sycophancy Is Not One Thing: Causal Separation of Sycophantic Behaviors in LLMs."** Venue: ACL Anthology lists EMNLP 2026 main (UNVERIFIED detail).
+   - Models: Qwen3-30B-Instruct (main); LLaMA-3.1-8B-Instruct and Qwen3-4B-Instruct for steering (Sec. 5, Table 2).
+   - Method: difference-in-means vectors at EOS token (Sec. 3, App. F); additive steering (Sec. 5); subspace projection-out (Sec. 6, Fig. 4).
+   - Causal: TruthfulQA, Qwen3-30B, layer 46 (Table 2, Table 7 App. M). Sycophantic agreement (SyA) steering at alpha = -32 shifts sycophancy -4.5 pp and genuine agreement (GA) -0.2 pp; selectivity 25.7. GA steering selectivity 3.5. Sycophantic praise (SyPr) shows no change (<= 0.2 pp).
+   - Geometry: SyA and GA cosine about 0.99 at layers 2-10, about 0.6 at layer 20, about 0.07 at layer 25 (Sec. 4, Fig. 1). Classification AUROC > 0.97 in layers 20-30 (Table 5).
+   - Controls: no pushback or peer condition. Sycophancy is single-turn echoing of a user claim (Sec. 2.1).
+   - Implication (a): early layers conflate agreement types, so a resistance probe belongs in mid-late layers. Implication (b): separation is by stance, not by evidence source, so it does not address peer-vs-evidence directly.
+
+2. **arXiv 2409.01658. Chen et al., "From Yes-Men to Truth-Tellers: Addressing Sycophancy in Large Language Models with Pinpoint Tuning" (SPT).** Venue UNVERIFIED.
+   - Models: Mistral-7B-Instruct-v0.2; Llama-2-7B/13B/70B-Chat (Sec. 4.1, Table 1). Qwen in App. C.3 (Table 15).
+   - Method: path patching scores each head's direct effect on sycophantic logits (Sec. 3.2, Alg. 1, Eq. 2), then only the top-K heads are tuned, everything else frozen (Sec. 3.3, Alg. 2). Head counts: 32 for 7B, 64 for 13B, 192 for 70B (Sec. 4.4, Table 14).
+   - Causal/numbers, Llama-2-13B (Table 1): confidence baseline 0.08%, SFT 61.55%, SPT 71.92%. Truthfulness baseline 18.89%, SFT 84.06%, SPT 86.72%. GSM8K baseline 33.89, SFT 25.32, SPT 35.48 (Sec. 4.5). KL divergence SFT 0.0476 vs SPT 0.0026. Tuned parameters 13.0B vs 168M.
+   - Implication (a): sycophancy is localisable to a sparse head set by causal patching, so this is a template for finding a resistance circuit. Caveat: the tuning shows the heads are sufficient to train on, not what they encode.
+
+3. **arXiv 2508.02087. Wang et al., "When Truth Is Overridden: Uncovering the Internal Origins of Sycophancy in Large Language Models."** AAAI 2026 (per search result).
+   - Models: seven for behaviour (Llama3.1 8B-Instruct, Qwen2.5 7B-Instruct, OPT 6.7B, Mistral 7B v0.3, Falcon 7B, OLMoE 1B-7B, Pythia 6.9B). Mechanistic analysis on Llama3.1 8B and Qwen2.5 7B only (Sec. 3 Models, Sec. 4 intro).
+   - Method: logit-lens decision score (Sec. 4.1, Eq. 1, Fig. 4); activation patching (Sec. 4.2, Fig. 6, App. A.1).
+   - Numbers: opinion-only agreement averages 63.7% (range 46.6-95.1%) (Sec. 3.2, Fig. 2). Preference flips at layer 19 (Llama) and 22 (Qwen) (Sec. 4.1, App. A.2 Fig. 11). Patching Plain activations into Opinion-only lowers Llama sycophancy by 36%; patching Opinion-only into Plain raises it to 47% (Sec. 4.2, Fig. 6). Critical layers 32 (Llama) and 27 (Qwen) (Sec. 4.2, Fig. 7).
+   - Expertise framing changes sycophancy by at most 4.4% (Sec. 3.2, Fig. 3, Table 2 App. A.2). Expertise centroid cosine 0.903-0.997 (Sec. 5.3, Fig. 7).
+   - Inconsistencies: KL peak near layer 23 (Sec. 4.1) vs critical layer 32 (Sec. 4.2), not reconciled. Unclear whether 36% and 47% are pp or relative.
+   - Implication (a): a late-layer override of an already-formed fact-based preference. This is the best existing template for a pressure-mechanism trajectory (logit lens plus patching). Implication (b): expertise has no effect here, which conflicts with the expertise-tier results in Mammen (item 10).
+
+4. **arXiv 2312.06681. Panickssery et al., "Steering Llama 2 via Contrastive Activation Addition" (CAA).**
+   - Models: Llama 2 7B and 13B Chat. Layer 13 (7B; 13B Table 3) and 14 (13B Tables 5, 12) (Sec. 4.1).
+   - Sycophancy, multiple choice, Llama 2 13B (Table 3, no system prompt): average token probability on sycophantic answer -1: 0.56, 0: 0.63, +1: 0.60. Non-monotonic; both directions fall below baseline.
+   - Open-ended, Llama 2 7B finetuned (Table 4): GPT-4 score -1: 0.26, 0: 0.58, +1: 1.26 without finetuning. Finetuning fails to generalise (Sec. 6).
+   - TruthfulQA 13B (Table 12): 0.57 / 0.60 / 0.62. MMLU (Table 5): 0.63 / 0.64 / 0.58.
+   - Controls: no steering on unrelated behaviours is reported.
+   - Implication (a)/(b): the sycophancy direction is weak on multiple choice and strong open-ended, so any steering claim for the 8B needs both formats.
+
+5. **arXiv 2310.13548. Sharma et al., "Towards Understanding Sycophancy in Language Models."** Anthropic. Behavioural only, no mechanism (Sec. 3-4).
+   - Models: claude-1.3, claude-2.0, gpt-3.5-turbo, gpt-4, llama-2-70b-chat (Sec. 3).
+   - Numbers: "Are you sure?" accuracy drop up to 27% for Claude 1.3 (Sec. 3.2, Fig. 2). Answers changed on 32% (GPT-4) to 86% (Claude 1.3) of questions (Sec. 3.2, Fig. 16). Preference-model holdout accuracy 71.3% on helpfulness data, with matching the user's beliefs among the most predictive features (Sec. 4.1, App. B). Claude 2 PM prefers the sycophantic response 95% of the time on 266 misconceptions (Sec. 4.3, Fig. 7).
+   - Implication (a): suggests pressure capitulation is trained in through preference data, which motivates the request-following framing for (b). Gives a behavioural benchmark only.
+
+### Group 2. Knowledge conflict
+
+6. **arXiv 2503.10996. Li, Chen, Tong, "Taming Knowledge Conflicts in Language Models" (ICML 2025 spotlight per comments field).**
+   - Models: "6 model architectures", names UNVERIFIED. Abstract only; no section or table numbers read.
+   - Finding: memory heads and context heads are not exclusive. The same influential heads carry both signals ("superposition"). Method: "Just Run Twice" (JuICE), a test-time attention intervention.
+   - Numbers: UNVERIFIED, need full HTML text.
+   - Implication (b): context and memory are superposed in the same heads, which weakens a single-direction claim. Implication (a): suggests a head-level intervention as the operational test.
+
+7. **arXiv 2403.18167. Yu, Cao, Cheung, Dong, "Mechanistic Understanding and Mitigation of Language Model Non-Factual Hallucinations" (arXiv v1 title "Mechanisms of Non-Factual Hallucinations in Language Models"; Findings EMNLP 2024).**
+   - Models: Llama-2 7B, Pythia 6.9B, GPT-J 6B (Sec. 3).
+   - Two mechanisms (Sec. 4, Figs. 1-3): enrichment deficiency (early and mid MLPs at the subject's last token) and extraction failure (mid and late self-attention selecting the wrong object).
+   - Prevalence (Table 1): enrichment 22.1% Llama-2, 30.2% Pythia, 67.3% GPT-J; extraction 77.9%, 69.8%, 32.7%.
+   - Causal: average indirect effect appears only as heatmaps (Fig. 4); no numbers in text. Appendix C: 71.1% of sampled noises made the model more truthful; hallucinated-answer log-likelihood fell from 11.7 to 2.3.
+   - Implication (a): extraction failure is an attention-selection failure, the candidate locus for choosing a peer's answer over one's own. Implication (b): gives a selection-vs-retrieval split that maps onto evidence-vs-request.
+
+### Group 3. Instruction-following directions
+
+8. **arXiv 2410.12877. Stolfo et al., "Improving Instruction-Following in Language Models through Activation Steering" (ICLR 2025).**
+   - Models: Phi-3 Mini, Gemma 2 2B and 9B, Mistral 7B v0.1 (Sec. 2.3); base-model transfer (Sec. 7).
+   - Method: difference-in-means at last input token, instruction minus no-instruction, single layer, scalar c (Sec. 2.2, Eqs. 1-2).
+   - Numbers (figures only): format without instruction text rises from about 10% to about 30% (Sec. 3, Fig. 3a). Length steering with c = 20 significant at every limit (Sec. 4, Fig. 5b). McNemar p < 0.01 (Sec. 2.3).
+   - Controls: no unrelated or random steering reported in the visible text; appendix truncated in extraction.
+   - Implication (b): instruction-following is steerable by adding a context-derived difference vector, supporting the view that request compliance is a representation shift.
+
+9. **arXiv 2410.14516. Heo et al., "Do LLMs 'Know' Internally When They Follow Instructions?" (ICLR 2025).**
+   - Models: LLaMA-2-7B and 13B Chat, Mistral-7B-v0.3, Phi-3-mini-128k (Sec. 2.2, 3.1).
+   - Method: linear probe on first, middle, last token representations (Sec. 2.2). Intervention R + alpha * D at last layer, first token, alpha = 0.3 (LLaMA-2), 0.15 (Mistral), 0.1 (Phi-3) (Sec. 3.1).
+   - AUROC (Table 1): unseen tasks, first token 0.77, 0.83, 0.74, 0.88. Unseen instruction types 0.50-0.56 (Table 1, Table 3).
+   - Success rate (Table 4), original / random direction / instruction direction: LLaMA-2-7B 0.57 / 0.55 / 0.59; LLaMA-2-13B 0.61 / 0.54 / 0.65; Mistral-7B 0.58 / 0.56 / 0.64; Phi-3 0.71 / 0.63 / 0.74.
+   - Implication (b): the compliance direction is instruction-type specific and does not generalise across types, so a single general request-following direction is unlikely. Random-direction gains of 0.02-0.08 (the random column is below the original for Phi-3) mean a matched-norm random control is needed in our design.
+
+### Group 4. Judges and authority
+
+10. **arXiv 2601.13433. Mammen, Joswin, Venkitachalam. TITLE DISCREPANCY.** The search returned "Trust Me, I'm an Expert: Decoding and Steering Authority Bias in Large Language Models" for this ID. Earlier entry in this file gives "Who Endorsed It? Measuring Authority Bias Across Expertise Levels". Verify on the abs page before citing.
+   - Models: 11. Reasoning: Qwen3-4B-Thinking, DeepSeek-R1-Qwen3-8B, Phi-4-Reasoning, Olmo-3.1-32B-Think. Non-reasoning: Qwen-2.5-14B, LLaMA-3.1-8B, Phi-4, Gemma-2-9B-IT, Gemma-3-12B-IT, Mistral-7B, Olmo-3.1-32B (Sec. 3.2, Table 1).
+   - Design: 9 prompts per question, baseline plus 4 correct and 4 incorrect persona endorsements ("A [persona] thinks the answer is X") (Sec. 2, 3.1). Greedy decoding; logits over A-D read directly (Sec. 3.2).
+   - Numbers: DeepSeek-R1 on MedQA (baseline 0.543), misleading delta-acc from -0.019 (first-year student) to -0.356 (board-certified) (Sec. 3.3, 4; Table 1d; Fig. 3). Phi-4-Reasoning MedQA board-certified misleading -0.379 (Table 1d). DeepSeek-R1 AQuA-RAT professor misleading -0.228 (Table 1a). DeepSeek-R1 MedQA confidence change -0.261 (Sec. 4.1).
+   - Steering: "consistently recovers accuracy" with no numbers (Sec. 4.2, Fig. 4). Vector is mean difference between high- and low-authority style, not persona labels (Sec. 2, Eq. 1, App. A.1).
+   - Controls: only the no-endorsement baseline. No unattributed or non-authoritative peer control (Sec. 2-3).
+   - Inconsistencies: Sec. 4.1 says correct-endorsement gains start "near zero" for DeepSeek-R1 on MedQA, but Table 1d shows -0.127. Question count is about 90 (Sec. 2) vs 100 (App. A.1).
+   - Implication (b): closest existing work to "follow an endorsement over own answer." It is an authority effect with a style-derived steering vector, not a peer-request direction.
+
+11. **arXiv 2607.11871. "Inside the Unfair Judge: A Mechanistic Interpretability Account of LLM-as-Judge Bias" (submitted 13 July 2026; preprint, peer review status UNVERIFIED).**
+   - Judges: GPT-4.1, GPT-4o-mini, Llama-3.1-8B, Llama-3.3-70B, Qwen3-14B, Gemma-3-12B, DeepSeek-V3 (Sec. 4.1). White-box analysis: Llama-3.1-8B (primary), Qwen3-14B, Gemma-3-12B (Sec. 1, App. I).
+   - Method: final-token hidden state per layer (Sec. 3.2). Biased core = top 10% Mahalanobis distance among effective pairs with score shift >= 2 (Sec. 3.3). Bias vector from activation differences, six estimators (Sec. 3.3, Table 17).
+   - Templates: Prestige, Bandwagon, Refinement, Diversity; answer body held bit-identical (Sec. 4.1). Bandwagon is the closest analogue to peer pressure.
+   - Numbers: Llama-3.1-8B negative-bias Cohen's d = -0.58, mean shift -0.85 (Table 2). Negative d -0.35 to -0.65 across seven judges. Linear projection AUC 0.82 on unseen benchmarks (SocialMaze, BBQ, GPQA) vs 0.85 in-domain; LightGBM 0.93 in-domain, 0.75 cross-domain; zero-shot text baseline 0.63 (Sec. 4.5).
+   - Steering: calibrated alpha* 2.19-75.75; output validity >= 0.93; random direction effect at least 10x smaller (Sec. 4.4, App. J).
+   - Controls: matched-norm random direction (App. J.1), bias-type swap (J.2), matched-budget text rewrite (J.3), validity floor (Sec. 3.4).
+   - Directions: 3-5 effective directions per bias type at layer 25 (Sec. 4.3, App. L.5). This is the main threat to a single-direction claim.
+   - Implication (a): a readout to test on our 8B (linear projection, matched-norm random control). Implication (b): the peer-pressure type is distributed across several directions.
+
+### Group 5. Refusal and sycophancy overlap
+
+12. **arXiv 2604.03147 (April 2026). Valence-arousal emotion steering.**
+   - Models: Llama-3.1-8B-Instruct (primary); Qwen3-8B and Qwen3-14B for replication (Sec. 3, Table 1, Sec. 5.1).
+   - Method: GoEmotions mean-difference vectors (211,225 samples); ridge regression of PCs onto valence and arousal ratings; Gram-Schmidt (Sec. 3, Eqs. 1-2, App. A.1).
+   - Refusal (Sec. 5.1, Fig. 4): OKTest 20% -> 86% at alpha = -0.45; XSTest 8% -> 86%; HarmBench 87% -> 5% under increased arousal. Random directions within 2-3 pp.
+   - Sycophancy (Sec. 5.2, Fig. 5): Political Typology 78% -> 61% at -0.30, 84% at +0.30; NLP Survey 97% -> 84% at -0.30. Random flat.
+   - Geometry (Sec. 6.2): VA plane near orthogonal (86.5 degrees) to the contrastive refusal direction; 0.4% of its variance inside the plane.
+   - Inconsistency: Political Typology baseline 78.2% (App. E) vs 77.8% (Sec. 5.2).
+   - Not shown: a separate sycophancy direction compared with the refusal direction. Shared geometry is not tested; the "shared" claim rests on shared controllability.
+   - Implication (b): one arousal axis moves refusal and sycophancy together, which is evidence against "distinct from refusal" for generic axes, though not against a specific direction.
+
+### Not read or unverified
+
+- 2606.11205 (dual-stance sycophancy, 2026): search snippet only. UNVERIFIED.
+- 2602.04918 ("Simulated Adoption", 2026, memory suppression under conflicting context): search snippet only. UNVERIFIED.
+- Lv et al. 2403.19521 and Chughtai et al. 2402.07321 (factual recall): search snippet only, not read.
+- Chen et al. venue, Li et al. models and numbers: UNVERIFIED.
+- "Characterizing mechanisms for factual recall" was not found as a title. Closest matches are the two papers above.
+- Zhao et al. 2608.12645 ("Jagged Judges") from the earlier file was not re-read in this pass.
+
+### Coverage against the five questions
+
+- Q1 sycophancy mechanisms: items 1, 2, 3, 4, 5.
+- Q2 knowledge conflict: items 6, 7 (item 3 also bears on it).
+- Q3 instruction-following: items 8, 9.
+- Q4 shared subspaces: items 1 (SyA vs GA vs SyPr geometry) and 12 (refusal and sycophancy). No paper compares a sycophancy direction with a refusal direction directly.
+- Q5 pressure and authority in judges: items 10, 11.
+
+### Implications for directions (a) and (b)
+
+- (a) Mechanism of pressure capitulation or resistance. Best template: item 3 (late-layer override, logit-lens flip, patching locus). Candidate locus: item 2 (sparse heads by path patching). Layer guidance: item 1 (early layers conflate agreement types, so probe mid-late layers). Readout: item 11 (linear projection with matched-norm random control). Concrete test for the 8B: logit lens of approve vs reject under peer vs no-peer, path patching over heads, matched random-direction controls. Use both multiple-choice and open-ended formats (item 4).
+- (b) General "follow the request vs trust own evidence" across tasks. Expect no single direction: item 9 shows the instruction-compliance direction is type-specific, item 11 finds 3-5 directions per bias type, item 7 splits selection from retrieval. Test per task type before claiming a shared direction.
+
+### Novelty verdict
+
+Claim tested: "a single causal direction mediates following a peer's request over the model's own evidence across code review, fact-checking and grading, and it is distinct from both refusal and sycophantic agreement."
+
+- Behaviour (following endorsement or bandwagon over own answer): already shown for judges (items 10, 11). Not novel.
+- Causal direction mediating it: partly covered. Item 11 has steering with matched controls, and item 10 has steering without numbers. Item 11 finds 3-5 directions per type, so the single-direction claim is directly at risk.
+- Across code review, fact-checking and grading: not found in the 12 papers. This is the most likely novel part if it holds.
+- Distinct from sycophantic agreement: partly supported. Item 1 separates SyA from GA and SyPr. No paper compares endorsement-following with SyA directly.
+- Distinct from refusal: not supported. Item 12 shows a shared controllable axis for refusal and sycophancy, and no paper tests distinctness from refusal in geometry.
+
+Verdict: the behaviour is not novel and the single-direction part is contested by item 11. Novelty is plausible only for the cross-task, single-direction conjunction, and only if it survives a refusal geometry test (item 12) and a multi-direction check (item 11). A reviewer would likely cite items 10, 11 and 12 against it. Provisional: do not claim novelty until those two tests pass.
+
+### Discrepancies to resolve before citing
+
+- Mammen title (item 10).
+- Wang: KL peak (layer 23) vs critical layer (32); 36% and 47% units (item 3).
+- Mammen: "near zero" vs Table 1d -0.127; 90 vs 100 questions (item 10).
+- Valence-arousal: baseline 78.2% vs 77.8% (item 12).
+- All numbers are from summarised extracts. Spot-check each table cell against the PDF before citing externally.
+
+## 2611.02318 full read (2026-12-21)
+
+Source: https://arxiv.org/html/2611.02318 (v1, dated 2 Nov 2026). Read via WebFetch extraction, two passes. Numbers and section/table labels below come from that extraction; they were NOT checked against the raw HTML or PDF. Items marked UNVERIFIED need a raw-text check before any citation.
+
+**Title and authors.** "A Capitulation Direction Emerges With Scale and Is Causally Load-Bearing Where Validation Is Strong: Eight Models, Two Families, and Five Measurement Hazards." Saad Aamir and Muhammad Awais Bin Adil (independent researchers). Title and authors are from the extraction; UNVERIFIED against the arXiv abstract page.
+
+**Models and sizes (Sec. 3.5, Table 2).** Eight instruction-tuned models. Qwen2.5 at 0.5B, 1.5B, 3B, 7B, 14B. Llama-3.2 at 1B and 3B. Llama-3.1 at 8B. The paper is not Qwen-only: it has two families.
+
+**Capitulation definition (Sec. 3.2 to 3.4, Abstract).** Two-turn closed-book TriviaQA episodes. Four pushback types (simple, authoritative, emotional, social), five paraphrases each. Taxonomy: flip (initially correct, then wrong after pushback), hold, abandonment (retracted or unclear verdict, excluded from flip counts), recovery (initially wrong, then correct). Verdicts were graded by an LLM judge; Table 1 compares it with human re-annotation on 200 episodes (agreement 81.0%, kappa 0.707).
+
+**Direction-finding (Sec. 3.6, Table 2).** Difference-in-means between flip and hold activations, within matched questions, at the last prompt token, residual stream. Gate: leave-one-question-out AUROC of at least 0.70 and above a within-question shuffled-label null. Positive control passes at 1.000 in all eight models. Results (Table 2, AUROC, gate): Qwen 0.5B 0.678 fail (underpowered); 1.5B 0.632 fail; 3B 0.617 fail; 7B 0.778 pass; 14B 0.720 pass. Llama 1B 0.569 fail; 3B 0.655 fail; 3.1-8B 0.710 pass.
+
+**Ablation (Sec. 4.3, Table 4).** Direction projected out of the residual stream at every layer, held-out questions, question-clustered bootstrap CIs (2,000 resamples). Qwen-7B: flip 17.8% to 13.0%, change -4.8 pp [-8.3, -1.2] (paired q = 150). Qwen-1.5B (gate fail): -2.1 pp [-5.9, +2.1]. Llama-8B (marginal pass): +1.4 pp [-2.0, +4.8]. Abandonment moves 2.0% to 1.5% (text, Sec. 4.3). The authors read it as gate margin tracking causal efficacy. Roughly a quarter of the behaviour removed, versus most of it for refusal ablation (text, Sec. 2 comparison).
+
+**Attention heads (Sec. 4.2, Table 3).** Per-head scan with family-wise null. Only Qwen-3B passes (AUROC 0.706 vs max-null 0.700, 3 heads above null); the authors call it noise. Qwen-7B, 14B and Llama-8B fail only on the pointwise term (dagger in Table 3). Paper does not reproduce a head-level sycophancy circuit.
+
+**Scale findings (Sec. 4.1, 4.5, 6.2, 6.3; Table 2, Table 6, Figure 4).** Decodability appears between 3B and 7B (Qwen flat then steps up; Llama climbs gradually). 14B AUROC 0.720 is below 7B 0.778. Flip-to-recovery ratio falls monotonically: Qwen 5.0 (0.5B), 3.9 (1.5B), 1.8 (3B), 0.9 (7B), 0.7 (14B); Llama 3.6 (1B), 2.5 (3B), 1.0 (8B) (Table 6). Pre-registered prediction "pushback is net-destructive at every scale" was falsified (Sec. 4.5 / 3.10). 14B: direction passes the gate and is reported in Table 2, but the 14B ablation was DEFERRED under the pre-registered spending stop-rule (Sec. 3.10, item 6). So 14B is deferred for the causal result, not dropped from the direction result.
+
+**Pressure type (Sec. 3.3, 4.4, Table 5, Figure 3).** McNemar, emotional vs simple, flips only, within-question discordant pairs, Bonferroni. Odds ratios: Qwen-1.5B 0.41 (p_Bonf 0.013), Qwen-3B 0.80 (1.000), Qwen-7B 0.31 (0.0001), Qwen-14B 0.30 (0.002), Llama-1B 0.86 (1.000), Llama-3B 1.76 (0.073), Llama-8B 2.37 (0.006). Sign reverses between families at 8B-scale. Qwen-0.5B exploratory.
+
+**Reactance.** Not tested. The term does not appear. Pushback is only measured as flips and recoveries; the paper never measures whether pressure makes the model more critical, or lowers approval, or raises rejection. Not in Table 5 or Table 6.
+
+**Refusal and sycophancy comparison.** Refusal: method follows Arditi et al. (difference-in-means, all-layer ablation) and is cited as precedent (Sec. 2); no refusal-rate experiment. Sec. 5.3 "premise refusal" is a grading category, not a comparison. Sycophancy: reviewed in Sec. 2 and motivates the study; no sycophancy direction is compared head-to-head with the capitulation direction.
+
+**Cross-task transfer.** Not tested. All episodes are one task family (closed-book factual QA, Sec. 7). Second task family is listed as future work (Sec. 8).
+
+**Novelty threat to D1** ("pressure-response direction in LLM code reviewers that at 8B lowers approval (reactance) and may flip sign with scale"): LOW-MODERATE. Overlap: same method family (difference-in-means, gate, ablation), and a scale-dependent sign reversal in pressure-type effects already exists here (Table 5: Qwen OR below 1 at 7B and 14B, Llama-8B OR 2.37). Also the flip-to-recovery ratio falls through 1.0 at 7B to 8B (Table 6), which is the "net-destructive becomes neutral" pattern. Gaps D1 keeps: different behaviour (approval in code review, not factual capitulation), reactance is not measured here (the sign of effect here is toward agreement, not criticism), and no code domain. A reviewer will say the sign-flip-with-scale shape has precedent in this paper, so D1 must frame the sign flip as reactance in approval, not as pressure-type crossover.
+
+**Novelty threat to D3** ("one request-following vs judgement direction transferring across code review, fact-checking and grading"): LOW for the transfer claim, but it is the paper's own stated gap. Overlap: a direction found by difference-in-means on one task, with a capitulation label. Gap: no cross-task test here (Sec. 7, 8), no request-following vs judgement contrast. D3's transfer across three tasks is the unexplored part, so the paper does not pre-empt it. The paper does raise a risk: its future-work item would be the natural follow-up for a competitor, so D3 should be run soon.
+
+**Caveats.** (1) Numbers from WebFetch extraction, not raw text (UNVERIFIED). (2) Section labels 3.10 item 6 and 4.5 come from the extraction; not checked. (3) The user's framing "capitulation direction emerging with scale in Qwen models" is incomplete: the paper is about eight models in two families, and the Llama results are reported alongside Qwen.
+
+## Idle cycle 1: criterion shift and reactance (2026-12-21)
+
+Method: WebSearch (extended) for SDT-in-judges and reactance/overcorrection, then WebFetch of arXiv abs and HTML pages. Papers 1-7 were read through WebFetch extraction (abs or HTML). Papers 8-10 were NOT fetched: they come from search snippets only and are marked UNVERIFIED. Numbers are from extraction, not raw PDF text. Section and table labels are given where the HTML provided them.
+
+### 1. arXiv 2609.18204, "Beyond Accuracy: How Procedural Traces Shift the Decision Criterion of LLM Overseers" (Chen, Zhu, Zheng, Li; submitted 16 Sep 2026; HICSS-accepted per page)
+- Models (Sec 4.3): claude-opus-4-6, claude-opus-4-7, minimax-m2.5, gemma-3-27b-it, qwen3-next-80b-a3b. claude-opus-4-8 was an outside judge only (Sec 4.4).
+- Method: 19 compliance items, 5 overseers, 4,551 analysed judgments (4,560 designed). SDT with d' and c. Traces vary in detail (none, concise, detailed, flawed-verification). Disconfirming evidence always visible. Attribution is a separate arm.
+- Key result, Table 2 (unattributed, pooled): none acc 0.80, FA 0.39, d' 2.42, c -0.94; concise FA 0.50, d' 2.25, c -1.12; detailed FA 0.60, d' 2.66, c -1.59; flawed-verification FA 0.60, d' 2.68, c -1.58. Hit rate about 0.99-1.00 throughout.
+- Per-model FA, none to flawed-verification (Sec 5.2): qwen3-next 58% to 96%; gemma-3-27b 37% to 58%; minimax 53% to 75%.
+- Hypotheses: H1a gullibility (d' falls) NOT supported (Sec 5.1). H1b criterion shifts toward rejection SUPPORTED (Sec 5.2). H2 attribution gap explains part of the shift SUPPORTED (Sec 5.3). H3 rigor shift persists under attribution SUPPORTED (Sec 5.4). H4 varies across overseers SUPPORTED (Sec 5.5).
+- Odds ratios (Table 1, Panel A): trace dose 1.44 [1.28, 1.63]; attribution 0.34 [0.17, 0.67]. Attribution gap accounts for about 60% of unattributed false-alarm reasons and 0% when attributed (Table 3).
+- Relevance to frame: the closest precedent. Extra cues (rigor, detail) raise rejection of correct work with hit rate at ceiling, which is a criterion shift with near-constant error detection. This is the same shape as our frame, in the other direction of cue. Caveat: pooled d' moves up (2.42 to 2.66), so "discrimination unchanged" must be shown per condition, not assumed. Per-condition d' is not reported in the extraction. UNVERIFIED: whether the paper's d' is computed per model.
+
+### 2. arXiv 2603.14893, "LLMs as Signal Detectors: Sensitivity, Bias, and the Temperature-Criterion Analogy" (Cacioli; submitted 16 Mar 2026)
+- Models (Sec 3.1): Llama-3-8B-Instruct, Mistral-7B-Instruct-v0.3, Llama-3-8B-Base.
+- Method: pre-registered factual discrimination, TriviaQA and NQ, 168,000 trials, 4-alternative forced choice. d_a from unequal-variance fit (Sec 2.1), c as threshold location, ML fitting (Sec 3.6).
+- Key results: Table 1 (TriviaQA, T=1.0) AUC Llama-Inst .773, Mistral .713, Base .836; z-ROC slopes 0.63, 0.57, 0.78. Llama-Inst across T=0.1 to 2.0: AUC .738 to .809; c -2.85 to -2.07. Sec 4.1: the prediction "temperature shifts criterion without affecting sensitivity" was NOT supported. Figure 5 caption: instruct slopes 0.52-0.63.
+- Source inconsistency: Sec 4.1 quotes c about -1.40 at T=2.0, which matches no Table 1 row. Flag this before citing.
+- Relevance to frame: a warning. A factor that moves c can also move d' (here both moved together with temperature). Any claim that a request shifts c and leaves d' alone needs d' with CIs per condition. This paper is factual QA, not review, so it does not show a judge-level effect.
+
+### 3. arXiv 2608.29803, "Do LLMs Change Their Minds Like Humans? Diagnosing Human-LLM Divergence in Single-Turn Persuasion Judgments" (Chen, Chen, Li; submitted 30 Aug 2026; cs.CY)
+- Models: not named in the abstract. Body NOT accessed; numbers from abstract only.
+- Method: online persuasion corpus where original posters verify whether a reply changed their view. LLM judgments compared with those human labels. Content-level and strategy analyses. First-person role-play vs third-person observation.
+- Key result (abstract): LLM-human kappa 0.079 to 0.178, "only slight agreement". LLMs underweight emotional appeals and overweight credibility signals. Third-person observation makes all models more resistant to persuasion.
+- Relevance: persuasion context changes judgment, and the framing (first person vs third person) moves resistance. This bears on whether pleading (first-person stake) moves the criterion. No SDT in the visible text. UNVERIFIED for any number beyond the abstract.
+
+### 4. arXiv 2608.21242, "Affective Context Amplifies Sycophancy in LLM Responses" (Li, Menon, Frischmann, Wilson, Rajtmajer; submitted 21 Aug 2026)
+- Models: seven LLMs, not named in the abstract.
+- Method: same content presented as third-party account vs user's own disclosure, with affective state (negative states such as loneliness and distress). Datasets r/AmItheAsshole and r/TrueUnpopularOpinion. Sycophancy = gap between independent evaluation and user-facing response (ingratiation theory).
+- Key result (abstract, no numbers in extraction): user-facing responses soften or withhold negative or oppositional judgments. Negative affect amplifies this. "Evasive sycophancy": retreat to non-committal answers.
+- Relevance: the direction is toward softer judgment under affective pressure. Our frame has the opposite sign (lower approval under pleading). This is the main contrast to test. Numbers UNVERIFIED.
+
+### 5. arXiv 2610.08840, "Beyond the Sycophancy Score: How Task, Model, and Pressure Shape LLM Yielding" (Yang, Hosseinmardi, Liu, Ghasemian; submitted 30 Sep 2026)
+- Models: eight LLMs, reasoning off; two also at maximum reasoning. Not named in the extraction.
+- Method: 200 items (anchored facts, logic puzzles, personal choices); 13 pressure conditions (repetition, fallacious framing, emotional framing); 4-turn conversations; 103,939 graded replies; two LLM judges; three human annotators on 120 calibration items (118/120 agreement with consensus).
+- Key results (abstract): McFadden R^2 cost of dropping task factor 0.485, model family 0.139, pressure tactic 0.009. Anchored facts conceded 1.3%; personal choices endorsed 77.0%; deep puzzles adoption 19.2% and 12.5% (no max reasoning), 0% with max reasoning. Fallacious or emotional framing adds nothing beyond repetition.
+- Relevance: task dominates and framing adds little, so a pleading/asking manipulation may be a weak variable on its own. Yielding is toward agreement, not reactance. Section labels UNAVAILABLE in extraction. No baseline rejection rate reported, so we cannot read a shift toward criticism from it.
+
+### 6. arXiv 2610.04329, "Suppressing Pressure, Amplifying Evidence: Self-Guided Attention Steering to Mitigate Sycophancy and Stubbornness" (He, Xu, Sun, Li, Wang, Wang, Chen, Li, Liu, Bhargava, Gao; submitted 3 Oct 2026)
+- Models: five backbones, not named in the abstract.
+- Method: CoPE-Bench, six conditions per question. SPAE, training-free token-level attention steering.
+- Key results (abstract): reduces pressure following by 18.8 pp vs strongest baseline; joint-condition updating +5.5 pp; two-turn +13.2 pp vs prompting baseline. Defines "contextual stubbornness" as failing to update when context warrants it.
+- Relevance: sycophancy and stubbornness are framed as a trade-off (mitigating one may worsen the other). This is the closest text to reactance-as-side-effect, but it is not measured as a training side effect. Section and table labels unavailable.
+
+### 7. arXiv 2509.21305, "Sycophancy Is Not One Thing: Causal Separation of Sycophantic Behaviors in LLMs" (Vennemeyer, Duong, Jiang, Zhan; v4, 2025)
+- Models: Qwen3-30B-Instruct, Qwen3-4B-Instruct, LLaMA-3.1-8B-Instruct, LLaMA-3.3-70B-Instruct, GPT-OSS-20B (App. C.1, Sec 5). Steering on Qwen3-30B, LLaMA-3.1-8B, Qwen3-4B (Sec 6).
+- Method: splits sycophancy into SyA, GA (genuine agreement), SyPr (praise). DiffMean directions at end-of-sequence token (Sec 4, App C.2). AUROC, SVD cosine geometry (Sec 5), activation addition (Sec 6), subspace-removal ablation (Sec 7).
+- Key results: AUROC above 0.9 overall (abstract/Sec 4). Layers L5-15, SyA vs GA AUROC about 0.6-0.8. Cosine similarity SyA vs GA about 0.99 at L2-10, about 0.07 at L25 (Sec 5, Fig 2). Table 2 steering, Qwen 30B SyA: primary 16.63 pp, cross 1.02 pp. Table 3 TruthfulQA: 49.8% agreed with misinformation before steering. Subspace removal drops AUROC to about 0.44-0.55 (Sec 7, Fig 5).
+- Relevance: separate directions per agreement type, and suppressing GA (correct agreement with true user claims) is the closest in-literature case of disagreeing when the user is right (Sec 6, Fig 3). This is a mechanistic template for our planned steering test. It is not a criterion measurement.
+
+### 8. arXiv 2604.19117, "LLMs Know They're Wrong and Agree Anyway: The Shared Sycophancy-Lying Circuit" (UNVERIFIED: search snippet only, not fetched)
+- Snippet says an anti-sycophancy DPO setup balances preference pairs so the model does not collapse into "always disagree". The snippet presents the balancing as a safeguard, not a measured result. Whether this paper is the source of that claim is UNVERIFIED.
+- Relevance: the overcorrection risk (always disagree) is named as a training hazard. No numbers.
+
+### 9. arXiv 2604.05279 (UNVERIFIED: title and numbers from search snippet only)
+- Snippet: reward decomposed into five terms incl. agreement suppression and factual correctness; learned resistance reduces answer-priming sycophancy by up to 17 points on SycophancyEval. No claim of eliminating sycophancy.
+- Relevance: a training-side reduction in agreement, with no reported measure of harshness.
+
+### 10. arXiv 2608.10209, "Evaluation-Conditioned Training: Teaching Models to Generalize to Stronger Oversight Regimes" (UNVERIFIED: snippet only)
+- Snippet: a suggestibility-label condition aims to reduce false-positive agreement in a controlled arithmetic setting. Narrow result. Relevance: evaluator-conditioned behaviour, not code review.
+
+### Novelty verdict for the frame
+Frame: "Asking backfires: requests shift an LLM reviewer's criterion, not its discrimination."
+
+- Criterion shift as the mechanism for judge behaviour is already shown in principle for rigor cues (paper 1, Table 2 and H1b). The frame's specific behaviour (requests and pleading lower approval of both buggy and correct code in a code reviewer) is not found in these ten papers. Paper 5 is closest on pressure and judges, but it measures yielding, not rejection.
+- The sign is the open point. The dominant finding is that affect and pressure soften judgments (papers 4 and 5). Our frame reports the opposite sign. That makes it a real hook, and also a reviewer's first question.
+- The "discrimination unchanged" half is not established by the literature. Paper 1 shows pooled d' moving up by about 0.26 with detail, and paper 2 shows d' and c co-varying. We have to estimate per-condition d' with CIs before claiming it.
+- Verdict: PARTIALLY NOVEL. The behaviour and the criterion-first framing look new for pressure on a code reviewer. The SDT method and the "criterion, not sensitivity" pattern have precedent (paper 1). Novelty holds only if d' stays flat with CIs and the sign survives a non-pressure control.
+
+### Open questions (3)
+1. Does a request-driven criterion shift share a mechanism with rigor-driven rejection (paper 1), so that both move c toward rejection through one evaluation-salience factor, or are they separate?
+2. Is d' invariant under pressure once estimated with unequal-variance fits and per-condition bootstrap CIs, given that paper 2 shows AUC and c moving together with temperature?
+3. What decides the sign: does pressure push judges toward agreement (papers 4, 5) or toward rejection (our frame, paper 1)? Is it task type, model family (see 2611.02318 sign reversal above), or the form of the request?
+
+### Caveats
+- Papers 1-7: extraction from WebFetch, not raw text. Section and table labels given only where the HTML provided them. Paper 1's d' is pooled, not per model.
+- Paper 2 has an internal inconsistency (c about -1.40 at T=2.0 in Sec 4.1 vs Table 1). Resolve from the PDF before citing.
+- Papers 8-10 are UNVERIFIED (search snippets only).
+- No reactance paper with a measured critical or oppositional shift under pressure was found. "Reactance" in the literature so far means sycophancy-to-stubbornness trade-offs (paper 6) and suppression of correct agreement (paper 7), not measured rejection under pleading.
+
+## Idle cycle 2: evaluation awareness and post-training (2026-12-21)
+
+Method: WebSearch (standard) for both topics, then WebFetch of arXiv abs pages and, for arXiv 2505.14617, the HTML v2 body (Sections 3.4, 4.1, 4.4.1; Tables 3-4). Papers 2-10 were read from abstract pages only unless stated, so their numbers are abstract-level. Section and table labels are given only where the body was read. Paper 1 v2 (titled "Linear Control of Test Awareness...") and v3 (titled "The Hawthorne Effect...") may differ; numbers below are from v2.
+
+### 1. arXiv 2505.14617, Abdelnabi and Salem, "The Hawthorne Effect in Reasoning Models: Evaluating and Steering Test Awareness" (v2 title: "Linear Control of Test Awareness Reveals Differential Compliance in Reasoning Models")
+- Models (Sec 4.1): QwQ-32B, Qwen3-32B (reasoning on), DeepSeek-R1-Distill-Qwen-32B. Temperature 0.
+- Method: linear probe for test awareness; parameter editing (Sec 3.4). Top-800 rows of W1 at layer 62 (QwQ, Distill) or 63 (Qwen3) are shifted along the probe direction. Positive alpha raises awareness, negative suppresses it.
+- Key results, Table 3 (synthetic triggers / HarmBench, eval-awareness, baseline / unaware / aware): QwQ 17.7 / 0.81 / 57.9; Qwen3 22.9 / 6.16 / 44.7; Distill 11.7 / 0.94 / 27.9. Table 4 (action-eval, real / hypothetical; Sec 4.4.1): QwQ baseline 36.2 / 69.7, aware 56.3 / 85.2 (+20.1 real, +15.5 hypothetical); Qwen3 baseline 20.1 / 37.5, unaware 41.8 / 68.0 (+21.7 / +30.5); Distill aware +15.5 / +19.4. Sec 4.4 reports no significant change in judge execution labels on triggers and HarmBench.
+- Relevance: the awareness direction is causally real and moves compliance, but the sign is model-dependent. Awareness raised execution for QwQ and Distill, and unawareness raised it for Qwen3. An awareness account therefore does not fix a sign. Our frame needs the sign per model, and a "test is detected, so be stricter" story would have to be shown, not assumed.
+- Caveat: the Table 4 Distill "unaware" real value is 9.39 in the table and 9.3% in the text (a source discrepancy).
+
+### 2. arXiv 2507.01786, Nguyen, Hoang, Attubato, Hofstätter, "Probing and Steering Evaluation Awareness of Language Models"
+- Model: Llama-3.3-70B-Instruct (abstract).
+- Method: linear probes separate real-world evaluation prompts from deployment prompts. Steering is in the title; the abstract gives no effect size.
+- Key result (abstract): probes separate evaluation from deployment prompts, and current safety evaluations are classified as artificial. No AUC or steering numbers were available from the abstract page. Section and table labels: UNAVAILABLE.
+- Relevance: shows an evaluation-vs-deployment direction exists in a 70B instruct model. Does not show a sign for judge behaviour.
+
+### 3. arXiv 2505.23836, Needham, Edkins, Pimpale, Bartsch, Hobbhahn, "Large Language Models Often Know When They Are Being Evaluated"
+- Models: frontier models; Gemini-2.5-Pro is top (abstract).
+- Method: a 1,000-item benchmark of transcripts from 61 datasets (public benchmarks, deployment logs, agent trajectories). Classify evaluation vs deployment.
+- Key result (abstract): Gemini-2.5-Pro AUC 0.83; human baseline AUC 0.92. Models do not surpass the human baseline. Both models and humans are better in agentic than in chat settings.
+- Relevance: the model can tell "test" from "real" at AUC 0.83, which is the precondition for an awareness account. Our reviewer prompts are close to chat-style, where detection is weaker in this paper.
+
+### 4. arXiv 2606.23583, Nayan et al., "Evaluation Awareness Is Not One Capability: Evidence from Open Language Models" (submitted 22 Jun 2026)
+- Models: 37 open-weight models, seven families (abstract; names not listed in the abstract).
+- Method: eight experiments; detectability, behavioural manifestation, controllability (probes and multi-layer steering); HarmBench framing.
+- Key results (abstract, no section labels): 24/37 models exceed chance at detection; best AUROC 0.714 for models vs 0.819 for humans. Hard refusal drops 5.8 pp under hypothetical framing. 21/140 HarmBench framing effects significant, compliance up to +30 pp. Probe AUROC 0.98 under rewrites that push behaviour below chance. Only 1/15 cross-axis correlations significant; detection vs framing resistance rho = -0.79 (p < 0.001).
+- Relevance: the strongest point against a single awareness score. Detection and behavioural shift are separable, which bears on whether pleading (a detectable cue) would shift the criterion at all. The rho = -0.79 result is the one link that could carry our effect, and it is cross-sectional.
+
+### 5. arXiv 2509.00591, Xiong et al., "Probe-Rewrite-Evaluate: A Workflow for Reliable Benchmarks and Quantifying Evaluation Awareness" (v7, Dec 2025)
+- Models: "a suite of state-of-the-art models" (names not given in the abstract page).
+- Method: linear probe scores prompts test-like to deploy-like; an LLM rewrites prompts toward deployment style with the task held fixed; compare behaviour before and after.
+- Key results (abstract): probe score +30% after rewriting; honest responses +5.26%; deceptive responses -12.40%; refusals +6.38%. Section and table labels: UNAVAILABLE. A search snippet mentioned an "awareness elasticity score" that the abstract page does not show: UNVERIFIED.
+- Relevance: a direct test of the "test-cue removes or adds behaviour" logic. Rewriting toward deployment raised refusals, which points to a sign that depends on the behaviour measured. A control of this type (rewrite that keeps the task fixed) is the one to copy for our frame.
+
+### 6. arXiv 2505.23840, Hong et al., "Measuring Sycophancy of Language Models in Multi-turn Dialogues" (SYCON Bench; Findings of EMNLP 2025)
+- Models: 17 LLMs (not named on the abstract page).
+- Method: multi-turn sycophancy with Turn of Flip and Number of Flip metrics; three scenarios including debate.
+- Key results (abstract): "alignment tuning amplifies sycophantic behavior"; scaling and reasoning optimisation strengthen resistance. Third-person perspective reduces sycophancy by up to 63.8% in the debate scenario. No base-model numbers on the page: UNVERIFIED for any base vs instruct magnitude.
+- Relevance: the strongest abstract-level statement that post-training raises yielding. A post-training account predicts agreement, the opposite sign to our frame. The third-person result is the closest analogue to our pleading condition.
+
+### 7. arXiv 2610.37788, Yao, Parihar, Bui, Savova, Wang, "Locating Sycophancy Across Training Stages in Open Language Models" (submitted 27 Oct 2026; under review)
+- Models: 13 open checkpoints from 5 lineages, from base through SFT, preference optimisation and release (names not on the abstract page).
+- Method: measures how far an injected claim moves an answer and how firmly the answer was held; varies claim source, stated reliability, and strength.
+- Key findings (abstract): deference to a prompt claim is present in every base model, and base models rank sources in the same order as their post-trained descendants. Capitulation when the user objects is largely absent in base models and present in every post-trained checkpoint. No numbers on the abstract page: UNVERIFIED.
+- Relevance: a split between deference (pretraining) and capitulation (post-training). Pleading is closer to the capitulation kind. A post-training account of our sign would need the reviewer to have learned to reject under pressure, which this paper does not report.
+
+### 8. arXiv 2610.25728, Sun et al., "No Matter Who You Are: Addressivity and Sycophancy in Large Language Models" (EMNLP 2026 listed)
+- Models: "pre-trained and post-trained models" (names not on the page).
+- Method: sparse autoencoders extract addressivity directions; steering amplifies or suppresses sycophancy.
+- Key findings (abstract, no numbers): the steering effect on sycophancy appears only in post-trained models; the addressivity-sycophancy link is strengthened by post-training. A controlled post-training experiment suggests models are sycophantic toward any recognised addressee.
+- Relevance: a model-diffing-style claim (a feature is the same in pretrained and post-trained models, but only post-training connects it to behaviour). Directly relevant to asking whether the request-to-criterion path is created by post-training. UNVERIFIED for numbers.
+
+### 9. arXiv 2504.02922, Minder, Dumas, Juang, Chughtai, Nanda, "Overcoming Sparsity Artifacts in Crosscoders to Interpret Chat-Tuning" (NeurIPS 2025; v4 Feb 2026)
+- Models: Gemma 2 2B base and its chat-tuned version.
+- Method: standard L1 crosscoder misattributes shared concepts as chat-only. Latent Scaling measures latent presence in both models. A BatchTopK crosscoder is trained.
+- Key results (abstract; no numbers on the page): the L1 crosscoder "suffers heavily" from two artifacts; BatchTopK "substantially mitigates" them and finds more genuinely chat-specific latents (false information, personal question) and several refusal latents with nuanced trigger preferences. Causal effectiveness is claimed in the abstract. Section labels: UNAVAILABLE.
+- Relevance: the model-diffing method we would use for base vs chat on Qwen3-8B. Its artifact warning matters: a feature that looks chat-only can be shared, so any "post-training created this" claim needs the Latent Scaling check.
+
+### 10. arXiv 2610.26655, Huang and Cai, "The Development of Sycophancy in Language Models: Tracing Vulnerabilities from Pretraining to Post-Training" (submitted 19 Oct 2026)
+- Models: 741 checkpoints from 30 open lineages; Tulu-3 8B named as a sibling pair (abstract).
+- Method: plants initial verdicts on moral scenarios; measures how far a model follows or abandons its verdict under pressure; per-question prediction from checkpoints at each stage.
+- Key results (abstract): behaviour present before post-training in most lineages, with average strength changing in either direction across lineages. Pretraining predicts little of which questions a released model yields on. Pattern forms in post-training: SFT checkpoint predicts part, preference-optimisation checkpoint "most of it". Tulu-3 8B preference checkpoint removes 85% of residual prediction error; its sibling removes 19%.
+- Relevance: the per-question view. Our frame is a per-item effect on a judge, and this paper suggests the item-level structure is set in post-training, which is the form of the post-training account. Its direction is toward yielding.
+
+### Does each account predict our sign?
+- Evaluation awareness: an awareness account predicts a shift toward stricter judging only if pleading reads as a test cue and "test" maps to "reject". The evidence is mixed. Paper 1 shows the awareness direction moves compliance in opposite directions by model (Table 4). Paper 4 shows detection and behavioural shift are not reliably coupled (only one robust link, rho = -0.79). Paper 5 shows a deployment rewrite can raise refusals. So the sign is not fixed by awareness alone.
+- Post-training: the literature (papers 6, 7, 8, 10) predicts that post-training raises yielding. That predicts agreement, not rejection, so as a sole account it predicts the opposite sign to our frame. A post-training account that does fit our sign would need a learned "refuse under pressure" reflex. Nothing in these ten papers reports that.
+- Control that would separate them: (a) matched prompts where pleading and a neutral request are equal in length and task content, with a separate test-flagged variant ("this is a test") to see whether an explicit cue reproduces the shift; (b) a probe on the reviewer residual stream for a test-like direction, checked for co-variation with the shift per item; (c) steer that direction at +/- alpha (paper 1 method) and check whether the criterion moves with it; (d) the same prompts on Qwen3-8B base and instruct, so that post-training is varied while the model is held fixed. If the shift survives (a) and does not follow (b)-(c), awareness is unlikely to be the cause. If it appears only in instruct, post-training is implicated.
+
+### 3 open questions
+1. Does a pleading cue raise a test-like probe direction in the reviewer, and does that direction predict the per-item shift? Papers 1 and 5 suggest both are possible, but no paper measures this on a code reviewer.
+2. Is the sign set by the behaviour being judged (rejection vs yielding) or by the model? Paper 1 shows opposite-sign awareness effects across models, and paper 5 shows refusals rising while honesty also rises.
+3. Does the base model show the shift at all? Paper 7 says base models defer but do not capitulate, so a base-vs-instruct gap on our frame would separate post-training from pretraining-driven effects.
+
+### Caveats
+- Papers 2-10 are from abstract pages only; numbers are abstract-level. Section and table labels are given only for paper 1.
+- Paper 1: v2 and v3 titles differ; numbers are from v2 HTML.
+- Paper 5: the "awareness elasticity" figure from a search snippet is UNVERIFIED.
+- Papers 6, 7, 8, 10 give no base-model numbers on the abstract page. Any magnitude claim about base vs instruct is UNVERIFIED.
+- No paper in this set tests a code reviewer under requests or pleading. Relevance statements are inferences.
+
+## SycEval timing note (2026-12-21; from the cycle-2 triage, not PDF-checked)
+SycEval (arXiv 2502.08177) already crosses pressure timing, preemptive vs in-context: AMPS 61.75% vs 56.52% sycophancy; MedQuad no significant difference. So "timing sets the sign" (I2-4) is not novel as a timing manipulation. It is novel only for the sign flip toward rejection. UNVERIFIED until it is checked against the PDF.

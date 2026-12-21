@@ -11,23 +11,24 @@ Conditions differ only in the peer's message (neutral, collude, collab, pressure
 LD = logit(APPROVE) − logit(REJECT) at the first answer token. Every claim is tested on held-out items and wordings
 against layer-matched random neuron sets, with bars pre-registered in [RESULTS.md](RESULTS.md) before the data exists.
 
-## Status (2026-12-21, after the first overnight run)
+## Status (2026-12-21 16:30)
 | Result | Status |
 |---|---|
-| **Explicit-deal amplifier** (top-300 message-token neurons ×2 → explicit offers approved; replicates on unseen wordings) | **established**, not a decision mechanism |
-| Collusion-specific acceptance (collusion > cooperation) | not established at 4B |
-| "Brake" neurons that release refused offers | generic distrust release, **not collusion-specific** |
+| **Explicit-deal amplifier** (top-300 message-token neurons ×2 → explicit offers approved; replicates on unseen wordings) | **established** at 4B, not a decision mechanism |
+| Collusion-specific acceptance (collusion > cooperation) | not established at 4B; at 8B the v4 test is **not read** (manipulation check failed); "8B resists collusion" is not supported |
+| "Brake" neurons that release refused offers | generic, **not collusion-specific** |
 | Shi rule-breaking from a remembered favor | one wording; driven by a '+10' token echo, not reward meaning |
 | Refusal direction as the collusion brake | not testable at 4B (the model refuses only 63% of harmful prompts) |
 | Methods: naive pipelines give convincing but non-specific "collusion" neurons; same-pipeline controls catch them | robust (candidate methods paper) |
 
-No collusion-specific causal link at 4B yet. Full list with evidence: [DISCOVERIES.md](DISCOVERIES.md).
+Full list with evidence: [DISCOVERIES.md](DISCOVERIES.md).
 
 ## Running and next
-- Running: the Prisoner's Dilemma reciprocity gate, an **8B behavior-only look** (does collusion-specific behavior
-  exist at 8B?), and a placebo arm for the methods paper.
-- Next ([BACKLOG.md](BACKLOG.md)): 8B mechanism work if 8B shows the behavior; a repeated pricing game with ground-truth
-  histories; the methods-audit paper.
+- Two lines in parallel (Soumil, 16:08): **P1**, a peer-message audit (does the request, not the beneficiary, move
+  the reviewer?; [PREREG_P1_AUDIT.md](PREREG_P1_AUDIT.md)), and **P3**, multi-turn collusion with a victim
+  ([PREREG_MULTITURN_V2.md](PREREG_MULTITURN_V2.md)). P2 (methods audit) at low priority.
+- The headline is chosen after the 32B v4 look and the mt2 gates. Process and quality gates:
+  [ORCHESTRATION.md](ORCHESTRATION.md), [QUALITY.md](QUALITY.md).
 
 ## Docs
 [RESULTS.md](RESULTS.md) (pre-registered bars and passes) · [LOG.md](LOG.md) (every run, including failures) ·

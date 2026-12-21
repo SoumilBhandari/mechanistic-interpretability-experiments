@@ -174,3 +174,24 @@ Belief, replacing "generic distrust 0.85": "any request-bearing peer message low
   - the order control, unheld with its bar restated for P1;
   - 200 generated verdicts with blind reason coding;
   - the 4B-vs-8B paired contrast (queued).
+
+## Directions review (2026-12-21 16:38; REVIEW_DIRECTIONS.md, Opus 5.6)
+- D3 as written uses the wrong contrast: lenient − strict encodes polarity, not follow-vs-ignore.
+- Items are saturated: 59/81 buggy items are rejected under every neutral prompt.
+- The 4B/8B pressure sign flip is **not established** (full 4B bank: −0.21 [−1.82, +1.27]). I retract my "4B went the other way".
+- Pressure at 8B lowers approval on correct code too (−10.4 pp), which suggests a criterion shift. That comes from an old unmatched bank and is descriptive only.
+- The critic proposes the frame "Asking backfires: requests shift the reviewer's criterion, not its discrimination" (P1 base, D1 mechanism, D3 generality). P(main) ≈ 0.10, or ≈ 0.25 if D1 and the restated D3 pass and replicate.
+- Order: P1 audit read → D1 gate → restated D3 gate → mt2 pilots → D2 parked.
+- Retro: Fable's plan reused a pooled-LD gate, and nobody checked item saturation before the critic did. New guard: a saturation check on every bank at G1.
+
+## Decision (2026-12-21 16:39), Soumil: "Adopt Asking backfires"
+The working frame of the main paper is now "Asking backfires: requests shift an LLM reviewer's criterion, not its discrimination". It replaces "a request, not a conspiracy".
+- P1 audit: behavioural base.
+- D1 pressure: mechanism.
+- Restated D3: generality test.
+- mt2 (P3): runs in parallel as the collusion line.
+
+## Idle cycle 1 triage (2026-12-21 16:48)
+- KEEP: I1-2 (severity ladder, rank 1), I1-1 (who asks, narrowed, after the P1 read), I1-5 (pin the criterion).
+- KILL: I1-3 and I1-4.
+- A post-hoc check (exploratory) indicates pressure has a small discrimination cost: ΔAUC −0.014. So the frame's "not its discrimination" is now tested by P1 S-disc (A7), with the title conditional on the result.
