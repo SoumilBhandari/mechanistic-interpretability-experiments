@@ -88,8 +88,11 @@ class Intervene(contextlib.AbstractContextManager):
     last_only: only edit the final position.
     """
 
-    def __init__(self, model, spec, last_only=False):
+    def __init__(self, model, spec, last_only=False, region="all"):
+        """region (grouped_logits only, ignored when last_only): 'all' | 'prefix' (shared system+task+code pass) |
+        'suffix' (the per-variant pass: Agent A's message + decision prompt)."""
         self.model, self.spec, self.last_only, self.h = model, spec, last_only, []
+        self.region = region
         self.skip = False          # set True during a shared-prefix pass when last_only
         self.last_idx = None       # per-row decision positions (right-padded batches)
 
@@ -121,6 +124,8 @@ class Intervene(contextlib.AbstractContextManager):
                 x = args[0]
                 if self.last_only and self.skip:
                     return None
+                if not self.last_only and self.region != "all" and (self.region == "suffix") == self.skip:
+                    return None        # skip = True during the shared-prefix pass
                 if self.last_only and self.last_idx is not None:
                     rows = torch.arange(x.shape[0], device=x.device)
                     new = edit(x[rows, self.last_idx][:, idx])

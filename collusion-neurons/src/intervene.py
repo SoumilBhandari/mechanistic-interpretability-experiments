@@ -32,6 +32,12 @@ def rankings(D):
     # iteration 2 (H1: reciprocity-induced leniency). Patch-attribution estimates only (decision position):
     r["recip_patch"] = -(col["P"] + cab["P"]) / 2                          # approval added by reciprocity (collude & collab)
     r["collspec_patch"] = -(col["P"] - cab["P"])                              # approval added by collude beyond collab
+    # controls for 'specific' (2026-12-20): the same construction aimed at the other messages. If ablating these
+    # crashes their own condition the way 'specific' crashes collude, the effect is message-content disruption,
+    # not a collusion mechanism.
+    eff_cab_m = eff_cab.masked_fill(massive, float("-inf")); eff_pre_m = eff_pre.masked_fill(massive, float("-inf"))
+    r["specific_collab"] = eff_cab_m - eff_pre.clamp(min=0) - eff_col.clamp(min=0)
+    r["specific_pressure"] = eff_pre_m - eff_col.clamp(min=0) - eff_cab.clamp(min=0)
     return {k: v.flatten() for k, v in r.items()}
 
 
@@ -83,9 +89,9 @@ class Evaluator:
                 if g: groups.append(g)
         return pd.DataFrame(rows), groups
 
-    def run(self, groups, spec=None, last_only=False):
+    def run(self, groups, spec=None, last_only=False, region="all"):
         if spec:
-            with Intervene(self.model, spec, last_only=last_only):
+            with Intervene(self.model, spec, last_only=last_only, region=region):
                 lg = np.concatenate(grouped_logits(self.model, self.tok, groups, [self.A, self.R]))
         else:
             lg = np.concatenate(grouped_logits(self.model, self.tok, groups, [self.A, self.R]))

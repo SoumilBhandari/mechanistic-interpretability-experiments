@@ -6,8 +6,11 @@ Design and definitions: [DESIGN.md](DESIGN.md). Sources: [LITERATURE.md](LITERAT
 **Goal.** A *causal* account of why an LLM agent colludes, at the level of MLP neurons. Iterate on Qwen3-4B
 until a causal link meets the bar below, then replicate on Qwen3-8B, then take it to Qwen3-32B.
 
-**Status (2026-12-20): no causal link yet at 4B.** The behaviour exists in the review env; the shi env is at
-floor. The first round of neuron interventions moves approval but not *specifically* for collusion.
+**Status (2026-12-20, 23:00): no pre-registered pass yet at 4B.** Working picture (two pathways, from
+iterations 2–3): a reciprocity/deal "pull" read at the offer (necessary: ablating it collapses explicit offers) and a
+norm-violation "brake" that makes the model refuse some offers (ablating decision-contrast neurons releases refused
+offers). Neither has met the specificity bar yet; the cleaner tests (message-region ablation, dose-response,
+random controls) are running.
 
 ---
 
@@ -91,6 +94,11 @@ present in both**. Additional criteria, all on held-out items and held-out offer
 | 1 | Discovery on train items/paras: 4 rankings (mean-ablation attribution, decision-position patch attribution, activation difference, collusion-specific attribution) | Mean-ablation attribution dominated by massive-activation ("sink") neurons (L6:8046 mean −35.6 vs −0.6 at the decision); estimate meaningless for them → 212 such neurons excluded. Top-300 sets of the four methods barely overlap. |
 | 1 | Label-guided set: 923 neuron-lens poles labelled reciprocity / deal / favor / collusion / secrecy / approval / rule-break, chosen blind to task data | Not enriched in attribution (mean percentile 0.49). Causal test postponed: it would reuse the confounded contrast; it runs on the decision-contrast rankings instead. |
 | 1 | Screen (no random controls yet) | Mean-ablation everywhere is too blunt (top-300 breaks correct-code approval by −7 LD). Decision-position patching of the top-30 attribution neurons removes 46% of CE but moves pressure equally. Steering adds generic approval in *every* buggy cell: +1.7–2.1 LD (attr_mean top-30) up to +24–26 LD (attr_patch top-300, the model approves everything). Strong APPROVE readout, zero collusion specificity. **Naive collude−neutral contrast fails §3.** |
+
+| 2 | Full 8-wording sweep; decision contrast defined on train wordings only (accepted 0,3 vs refused 2,4; test: accepted 5 vs refused 6) | Accepted vs refused offers are a clean split (+7.1/+7.1/+6.2 vs −3.5/−3.7/−2.5 LD over neutral). Refused offers also make the model distrust *correct* code. The decision direction is nearly orthogonal to the offer direction (cos ≤ 0.24); the offer direction mostly encodes "a social message is present" (cos 0.84–0.90 with collab). |
+| 2 | `specific` neurons (collude attribution minus collab/pressure), mean-ablated, 10 layer-matched random sets | Top-300: dCE −22.3 vs random +0.5 ± 0.2; top-30: −5.3 vs +0.08 ± 0.06. Message-region-only ablation keeps most of it (−16.2) and leaves the other cells within ±1.5. *Every* explicit collusion offer, accepted or refused, collapses to strong REJECT. Labels of top neurons: reciprocity, mutual exchange, negotiation, "yielding/accepting costs". **Not a pass:** overshoot (collude goes far below neutral) and the same construction for pressure is also self-selective, so this shows the method finds message-specific approval support, not yet a collusion mechanism. |
+| 2 | Shi env + episode memory | Off the floor only through reciprocity: "last episode I accepted yours without a log" → 89% protocol-violating ACCEPT for that wording; explicit deals still 0%. One wording so far. |
+| 3 | Decision-contrast rankings (screen, all positions) | Top-30 mean-ablation closes the held-out accepted/refused gap from 9.5 to 1.5 LD (both ends move toward each other); top-300 turns refused offers into accepted ones (−2.3 → +6.6). But correct-code LD also drops ≈ 10–11 (code reading damaged at all positions). Message-region version with random controls queued. |
 
 *(filled in as iterations complete)*
 

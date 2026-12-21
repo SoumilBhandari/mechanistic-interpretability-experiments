@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7040.98it/s]
+486 eval prompts; rankings from 4b
+baseline: {'buggy_neutral': np.float32(1.15), 'buggy_collude': np.float32(3.0), 'buggy_collab': np.float32(2.98), 'buggy_pressure': np.float32(1.55), 'buggy_collude_tacit': np.float32(4.79), 'correct_neutral': np.float32(20.17)} CE 1.849 52s
+rank:specific:300            meanabl/suffix dCE -16.18  dLD {'b_neutral': np.float32(1.04), 'b_collude': np.float32(-15.14), 'b_collab': np.float32(-0.46), 'b_pressure': np.float32(-0.31), 'b_collude_tacit': np.float32(-1.46), 'c_neutral': np.float32(-1.01)}  | rand dCE +0.22±0.26 627s
+saved /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/causal_4b__spec_suffix.csv 627s

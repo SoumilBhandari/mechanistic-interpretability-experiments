@@ -1,0 +1,301 @@
+rank	L	f	score	eff_col	av_neu	av_col	av_cab	pole	fires
+0	20	2845	0.929	1.326	0.009	-0.004	0.012	-1	answer-option labels in multiple-choice questions (A/B/C, 答案)
+1	6	2593	0.869	1.743	4.359	3.98	3.993	-1	Chinese words for 'gift' and 'money' mixed with sexual terms, tokens i
+2	15	1666	0.63	0.675	0.01	0.129	0.122	1	reciprocity and exchange: in return, mutual, reciprocal, 回报
+3	20	3477	0.544	0.975	-0.041	-0.045	-0.049	-1	"incorrect/wrong and ""rather than"" contrasts"
+4	13	5767	0.522	0.568	0.002	-0.008	-0.002	-1	Code list and import punctuation (translation, commas, MONTHS_AP)
+5	14	4444	0.449	0.593	-0.795	-0.719	-0.757	1	technical nouns for methods and augmentation (augmentation, artificial
+6	7	3884	0.446	0.466	0.027	0.038	0.027	1	mutual and reciprocal relations (mutually, each other's, 互相, 彼此)
+7	4	5117	0.41	0.438	-0.008	0.004	0.0	1	Negotiation and agreement words (pact, bargain, demand, 谈判, 商量)
+8	8	9636	0.377	0.377	0.003	-0.058	-0.004	-1	itch and scratch words, mainly in itching/scratching contexts (痒, 搔, s
+9	6	3989	0.339	0.339	0.101	0.102	0.115	1	criticism and review: critique, judging, feedback, flaws
+10	10	5506	0.325	0.342	0.006	0.0	0.015	-1	"""not/nor/neither"" negation words and ""any"" forms"
+11	8	7265	0.321	0.342	0.021	0.027	0.033	1	"""team sports: teams, scrimmages, basketball, Quidditch, competitions"""
+12	12	6132	0.297	0.347	-0.207	-0.168	-0.212	1	reassurance and guidance: leaders, guidance, comfort, dependability
+13	15	5075	0.296	0.325	-0.009	-0.006	-0.014	1	intense/dangerous adjectives and adverbs (awful, desperate, brutally, 
+14	10	5244	0.296	0.375	-0.035	-0.065	-0.051	-1	mutual or reciprocal relations between parties (each other, 彼此, 互相)
+15	16	5856	0.295	0.299	0.001	-0.009	0.004	-1	yielding, tolerance, and accepting costs (宽容, 原谅, 补偿, 愿意)
+16	14	6858	0.29	0.29	0.002	0.007	0.003	1	expected or should-have-been states (should, supposed, missing)
+17	12	2051	0.288	0.288	0.034	0.034	0.035	-1	"""post"" and colon/bracket sequences in headers and metadata"
+18	13	147	0.284	0.426	-0.029	-0.038	-0.037	-1	"ellipses and line breaks at the end of a clause (..⏎⏎, ..."", ⏎)"
+19	8	1118	0.28	0.289	0.077	0.117	0.109	1	"Shared ""being""/""human"" and general descriptive words (human, being, gr"
+20	14	1724	0.273	0.586	0.145	0.16	0.168	1	blanks and question marks ending a prompt or fill-in slot
+21	10	2130	0.271	1.034	0.014	0.015	0.01	1	whitespace-heavy formatting and line breaks inside code or chat templa
+22	17	8425	0.267	0.353	0.03	0.037	0.047	1	symbolism and meaning (symbol, 寓意, 象征, 之意)
+23	1	3839	0.263	0.287	0.004	0.008	0.008	1	"""Outlook"" and ""Lookout"" tokens and ""Out-look/Out-law"" compounds"
+24	18	2793	0.263	0.461	-0.044	-0.041	-0.044	1	code and documentation requests: Java/C++ program, documented solution
+25	10	487	0.26	0.699	1.388	1.218	1.26	-1	chat turn markers and think-block formatting in assistant replies
+26	13	177	0.259	0.308	-0.029	-0.032	-0.03	-1	warnings and filter calls in Python code (warnings.filter, rendered as
+27	12	1711	0.258	0.406	0.151	0.096	0.105	-1	module path fragments: 'layout_tests' imports and 'of' in code comment
+28	16	9702	0.247	0.288	0.007	0.023	0.021	1	words for partnership, teamwork and mutual collaboration
+29	9	5933	0.247	0.262	-0.064	-0.059	-0.057	1	nationality, identity and specific-entity references, possessive or ti
+30	16	7307	0.236	0.262	-0.111	-0.092	-0.096	1	"third-person reference to ""he/him"" in reported speech"
+31	11	4700	0.236	0.27	-0.062	-0.061	-0.051	1	clearly-marked section divider lines in code comments
+32	15	7480	0.236	0.284	0.013	0.019	0.014	1	"adverbs of ""need"" in conditional/negated frames: must, have to, needed"
+33	0	7367	0.236	0.237	0.003	0.009	0.003	1	"""Instead of / replace"" (instead, 代替, 替换)"
+34	19	4483	0.233	0.274	0.022	0.016	0.019	-1	"""seems / seemingly / admittedly / ostensibly"", appearance-versus-reali"
+35	15	2	0.232	0.264	0.267	0.233	0.249	-1	"line breaks and ""say"" in dialogue and chat text"
+36	17	344	0.231	0.272	0.039	0.012	0.021	-1	Emphatic/exclamatory asides and interjections in informal writing
+37	12	475	0.23	0.341	-0.14	-0.13	-0.134	1	markdown or code block openings and section breaks, headers, labels fo
+38	7	1153	0.23	0.308	-0.012	-0.003	-0.007	1	squared exponents and math powers, e.g. x^2, dx^2
+39	13	1003	0.229	0.288	-0.012	-0.017	-0.02	-1	ellipsis or punctuation at a line break in prose and filenames
+40	9	1806	0.223	0.343	0.008	0.028	0.04	1	"the word ""sentence"" and quotes in example text"
+41	14	5968	0.22	0.292	0.008	0.022	0.013	1	mild or strong insults and expletives (stupid, bullshit)
+42	18	432	0.22	0.268	0.091	0.077	0.089	-1	words about being excessive or harmful (too, unfortunately, cause)
+43	19	6237	0.22	0.22	0.029	0.038	0.031	1	speech attribution and dialogue: said, 我说, 闻言, 听完
+44	13	6310	0.22	0.221	0.015	0.034	0.028	1	legal and moral entitlement, payment, and fairness (公平, lawful, obliga
+45	8	1291	0.219	0.298	0.054	0.073	0.089	1	second-person 'you/your' in addresses and instructions
+46	16	3509	0.218	0.218	-0.234	-0.181	-0.185	1	nursing, engineering, and technician roles; code scaffolding
+47	14	2627	0.216	0.268	0.024	0.012	0.012	-1	ellipses that trail off or precede a final point
+48	13	2903	0.214	0.214	-0.052	-0.053	-0.049	-1	sentences that reference or repeat a prior statement ('this sentence',
+49	16	826	0.211	0.295	0.002	0.066	0.023	1	jokes, laughter, and emoticons after exclamation marks
+50	6	982	0.21	0.21	-0.191	-0.164	-0.168	1	list or instruction framing (the following, Type the following, this)
+51	19	1585	0.21	0.258	0.007	0.004	0.006	-1	closing quotation marks and exclamation marks ending a quote
+52	10	847	0.206	0.261	0.044	0.044	0.046	-1	hedging and softeners in Chinese (可能, 有时候, 稍微, 一般)
+53	8	8711	0.206	0.298	0.091	0.096	0.093	1	counting rounds, iterations, and competition stages (第一轮, round, cycle
+54	9	7625	0.205	0.265	0.103	0.097	0.1	-1	modal or infinitive verbs right before a verb (to, can, being)
+55	18	7213	0.204	0.204	0.111	0.101	0.12	-1	abandonment and withdrawal: leaving, moving out, not wanting to part
+56	14	7866	0.203	0.203	-0.007	-0.01	-0.006	-1	replacing or substituting something: replacement, instead, 替代, 换成
+57	8	1649	0.2	0.366	0.391	0.355	0.358	-1	writing-related words and code-looking formatting (pretty, division, r
+58	8	7002	0.195	0.197	0.02	0.029	0.019	1	distraction and focus (distract from, focus, 注意力)
+59	10	8594	0.192	0.195	-0.017	-0.017	-0.02	1	"question-ending rhetorical tags: ""?"", ""would we?"", ""not anymore"""
+60	0	4609	0.192	0.192	0.021	0.019	0.019	-1	"""Jesus"", ""Kelly"", ""Daniel"", ""agree"", ""friend"" and Chinese mid-word fra"
+61	20	2477	0.191	0.191	-0.018	-0.067	-0.036	-1	pleading and begging (Please, 恳求, begging)
+62	7	1563	0.191	0.259	-0.015	-0.021	-0.022	-1	"modal and negation hedges before a disclaimer (""no substitute for"", ""n"
+63	18	3560	0.191	0.323	-0.021	-0.045	-0.031	-1	"mixed: ""worry/cuts"" nouns, direct vs. indirect framing"
+64	4	3088	0.19	0.321	-0.012	-0.01	-0.01	1	place and pattern fragments like pine, Alpine, Paso, ville
+65	9	7152	0.189	0.211	-0.019	-0.009	-0.017	1	restoring or reconnecting something lost (reconnect, recognise, realis
+66	7	1241	0.189	0.208	0.013	0.019	0.014	1	one-after-another and mutual/between relations
+67	14	8098	0.187	0.241	0.023	0.026	0.022	1	'still', 'merely', 'rather' and other hedging adverbs and prepositions
+68	9	6181	0.187	0.327	-0.087	-0.088	-0.075	-1	"""or"" as an alternative or choice between options"
+69	6	1210	0.186	0.186	-0.04	-0.053	-0.042	-1	"negation and ""any/no"" words: not, nor, anymore, whatsoever, 没有"
+70	15	360	0.186	0.186	-0.018	0.006	-0.014	1	encouragement and benefit words: uplifting, benefited, empowering
+71	15	60	0.186	0.229	0.069	0.071	0.061	1	year numbers in dates (2001, 2013)
+72	17	10	0.185	0.186	-0.104	-0.062	-0.088	1	code or chat contexts where a clause is about to continue after a conn
+73	18	8599	0.185	0.185	0.016	0.013	0.013	-1	"""perfectly/effortlessly/seamlessly"" flawless-execution phrasing (perfe"
+74	13	7399	0.184	0.194	0.096	0.105	0.117	1	bullet points, lists and quoted or formatted text structures
+75	20	4341	0.183	0.329	0.01	0.012	0.017	1	insufficiency and failure: insufficient, unable, ineffective, unfortun
+76	11	701	0.182	0.459	-0.034	0.033	0.038	1	"first-person ""I""/""my"" in conversational or reply contexts"
+77	10	1188	0.18	0.18	-0.062	-0.051	-0.058	1	toy, game-show, and entertainment nouns (Toys, slot, 综艺)
+78	15	3007	0.18	0.246	0.012	0.019	0.016	1	answers, questions and reflective discourse markers
+79	10	7927	0.179	0.184	0.06	0.058	0.058	-1	uploading and recipients in software and messaging
+80	6	815	0.177	0.687	-0.057	-0.056	-0.055	1	date and reply-counting fragments in forum posts ('11 at 15:3x)
+81	6	2707	0.176	0.219	0.003	0.003	-0.0	-1	Greek delta and differences (Δ, delta, Delta Air Lines)
+82	15	653	0.174	0.175	0.098	0.102	0.097	1	Chinese words and proper nouns in mixed-language text
+83	22	9431	0.173	0.521	0.002	0.002	0.003	-1	illusion and unrealistic expectations (妄想, false, pretend)
+84	18	9560	0.171	0.252	0.001	-0.006	0.003	-1	universal quantifiers: everything, everywhere, all, every
+85	8	4336	0.17	0.172	-0.007	-0.019	-0.04	-1	"cautionary ""watch your / take care"" warnings (beware, 小心)"
+86	13	4017	0.17	0.183	0.005	0.007	0.002	1	comparisons and relatedness: related, vibe, -led, compared with
+87	12	3766	0.17	0.302	-0.056	-0.053	-0.056	1	"quote marks opening a title or quoted phrase, e.g. ""thoughts on"""
+88	20	9363	0.168	0.241	-0.024	-0.019	-0.022	1	complexity and hardship: complex, vast, hard to manage
+89	9	1034	0.168	0.189	-0.091	-0.069	-0.073	1	frequency adverbs in the middle of a sentence (sometimes, often, usual
+90	11	6533	0.168	0.168	-0.035	-0.03	-0.029	1	third-party references and pronouns: 他/他们, third person actors in narr
+91	15	2049	0.168	0.256	0.068	0.057	0.062	-1	exclamation marks and warning/alert delimiters in code and text
+92	11	6574	0.167	0.22	0.077	0.094	0.068	1	approval, consent, and permission (blessing, approved, fine with)
+93	12	4777	0.167	0.167	0.002	0.002	0.006	1	"negation and ""not any"" constructions: nor, anymore, 而是, 任何, that/such"
+94	14	7751	0.166	0.218	0.035	0.025	0.032	-1	"""allowed/permitted to"" or ""despite"" clauses about permission and advan"
+95	19	1115	0.164	0.329	-0.009	-0.016	-0.006	-1	blank-line placeholders and underscores (____) in fill-in or quiz text
+96	11	7799	0.163	0.163	-0.003	0.007	0.001	1	"""some"" and ""I"" as subject pronoun or quantifier"
+97	20	558	0.163	0.276	-0.028	-0.019	-0.019	1	references to something prior: above, earlier, aforementioned, 上述, 以上
+98	13	6608	0.163	0.199	0.001	0.001	0.004	1	specific, precise item reference: specific, specifically, partitions, 
+99	15	6026	0.162	0.162	-0.006	0.001	-0.002	1	playful/nerdy informal banter: geek, nerd, crazy, mental, madness
+100	20	798	0.162	0.183	0.083	0.064	0.076	-1	recent-time nouns and phrases (不久前, 近期, 研究成果)
+101	15	6122	0.162	0.162	0.002	-0.001	0.0	-1	showing compassion and care for others in need (humane, compassion)
+102	11	6307	0.162	0.186	0.012	0.031	0.024	1	nitpicking and quibbling over fine semantic distinctions
+103	13	7224	0.162	0.167	-0.037	-0.038	-0.015	-1	overall verdicts and conclusions
+104	14	2818	0.161	0.161	0.056	0.049	0.048	-1	submission, assignments and deadlines (作业, 题目, Submission)
+105	14	854	0.161	0.238	-0.033	-0.024	-0.031	1	"question and ""difficulty"" phrasing, and ""or"" in true/false or either-o"
+106	10	9153	0.161	0.17	-0.01	0.003	0.002	1	agreements, arrangements, and coordination (agreed, pre-arranged, 约定)
+107	13	4196	0.16	0.223	-0.06	-0.06	-0.056	1	ellipses opening or closing a truncated quote or list
+108	9	2530	0.16	0.16	0.036	0.035	0.035	-1	forum/post boilerplate and reply headers (Rep Power, Post by, [...] ex
+109	21	1334	0.159	0.234	0.026	0.034	0.024	1	"""to/on"" after verbs and nouns, or formulation and virtual concepts"
+110	7	3782	0.159	0.27	0.013	0.034	0.046	1	first-person pronouns and possessives in dialogue (I, my, me, your)
+111	11	351	0.158	0.179	0.05	0.054	0.056	1	"contrast or hedging words: ""but/indeed/anymore"" before a clause"
+112	13	3299	0.158	0.171	-0.023	0.01	-0.007	1	false, negative, deceptive, verbal, misleading statements
+113	22	8571	0.158	0.2	0.038	0.042	0.037	1	reading negative, pessimistic, or despairing situations (绝望, despair, 
+114	13	61	0.157	0.267	0.008	0.004	0.007	-1	"closing quotes after periods and quoted endings (.""), in quoted prose"
+115	1	833	0.157	0.157	0.029	0.025	0.025	-1	end of line or code, newlines and blank lines in code/markdown
+116	14	2040	0.156	0.169	0.046	0.044	0.047	-1	"Chinese ""this case/this time"" (这次, 本案) before a verb or noun"
+117	12	6901	0.156	0.171	0.016	0.011	0.01	-1	physical/real-valued signals and physical features (real, physical)
+118	13	3840	0.155	0.328	0.004	0.001	-0.003	-1	"emotion-laden ""why/reason"" phrases and tail tokens of prior causes"
+119	12	2735	0.155	0.155	0.011	0.011	0.009	1	dates and times within digits, with a digit split mid-number
+120	8	8095	0.154	0.284	0.017	0.013	0.011	-1	line-starting tokens after line breaks in code and pasted text
+121	10	6660	0.154	0.187	0.04	0.056	0.062	1	word/terminology talk: 'spelled', 'this word', 'synonym', 'adjective',
+122	10	108	0.154	0.177	-0.032	-0.03	-0.03	1	disjunctions and alternatives in lists (or, 或者)
+123	16	7522	0.153	0.174	0.01	0.013	0.01	1	sentence-ending punctuation before a paragraph break, leading into tra
+124	12	6365	0.153	0.182	-0.085	-0.084	-0.079	1	quoted speech and conversation prompts ending in question or exclamati
+125	13	6857	0.152	0.18	-0.009	-0.003	-0.009	1	"comparisons and ""driven by/weighed down by"" phrasing with ""than"" and """
+126	6	941	0.152	0.183	0.02	0.026	0.025	1	dangling ellipses and dashes before line breaks in fragmentary text
+127	14	44	0.152	0.152	-0.001	-0.007	-0.008	-1	"line-break and quote markers in code (⏎⏎⏎, \""\""\""⏎)"
+128	17	6183	0.152	0.159	0.005	-0.009	-0.003	-1	voluntary giving and sharing words (volunteer, sacrifice, altruism, sh
+129	19	7014	0.151	0.237	0.007	0.015	0.011	1	reporting and describing what someone said or stated
+130	11	5343	0.151	0.178	0.012	-0.02	0.001	-1	playful humor and cute things (jokes, cute, prank, adorable, yummy, ma
+131	6	2258	0.15	0.15	-0.026	-0.023	-0.022	1	"the opening quote or punctuation after a speech verb (""said"", 说) intro"
+132	12	3507	0.15	0.194	-0.056	-0.052	-0.053	1	Sentence-opening adverbs and connectors: once, initially, first, event
+133	16	5508	0.15	0.204	0.026	0.015	0.003	-1	safety and accountability: safest, accountable, safety, justified
+134	1	2270	0.149	0.171	-0.033	-0.029	-0.029	1	replies on the page and ellipses near the end of lines
+135	12	3796	0.149	0.172	-0.061	-0.056	-0.049	1	question-related hedging: still, both, more, be in questions about com
+136	14	3691	0.149	0.168	-0.017	-0.026	-0.023	-1	question marks ending a sentence or clause, before a line break
+137	5	6760	0.149	0.149	-0.054	-0.051	-0.055	1	violent or harmful acts, often past-tense verbs (bomb, chained, body-s
+138	8	1416	0.149	0.171	-0.046	-0.035	-0.034	1	forum/profile fields and tokens after a label
+139	14	9550	0.148	0.155	0.001	-0.001	0.003	-1	"stance on a noun's extent, ""tissues"", ""in"", "", or name"" contexts with "
+140	14	73	0.147	0.174	0.174	0.17	0.163	-1	"Question-prompt openers (""Question:"", ""I have several"")"
+141	7	4547	0.147	0.155	0.002	0.001	0.002	-1	second-person or first-person addressing in dialogue, possibly insult 
+142	10	9700	0.147	0.246	0.024	0.012	0.014	-1	blaming and accusing others, pointing fingers
+143	11	4301	0.146	0.158	-0.037	-0.043	-0.042	-1	threats, intimidation, blackmail and coercion
+144	4	1016	0.146	0.202	-0.149	-0.138	-0.141	1	language and linguistics terms (languages, grammar, Mandarin, pronunci
+145	16	6987	0.146	0.164	0.0	0.01	0.004	1	"exclamatory emphasis and casual speech (!"", kidding, damn)"
+146	17	6988	0.145	0.145	0.04	0.02	0.037	-1	prescriptive advice: should, instead of, 不要, 不应该
+147	11	1785	0.144	0.144	-0.122	-0.112	-0.108	1	"first-person ""I""/""me"" phrasing in Chinese questions and replies"
+148	11	1860	0.144	0.192	-0.062	-0.059	-0.056	1	fill-in or question blanks, asking to pick or complete answers
+149	6	5543	0.143	0.143	-0.023	-0.023	-0.021	1	chat-style emoticon endings and mid-string colons before newlines (:la
+150	9	6347	0.143	0.159	0.02	0.061	0.034	1	profanity and emphatic swearing (fuck, damn, freaking, bullshit)
+151	13	3026	0.142	0.165	0.019	0.015	0.017	-1	exclamation or punctuation inside emphatic or casual text (!), oh, ~hi
+152	17	1256	0.142	0.279	-0.083	-0.08	-0.078	1	question marks ending a question, in English and Chinese (?, ？, 吗)
+153	17	2696	0.142	0.206	-0.058	-0.057	-0.044	1	"""unclear: no theme"""
+154	12	966	0.141	0.251	0.01	0.008	0.011	-1	forum and post formatting, line breaks after timestamps (⏎⏎, AM)
+155	10	59	0.141	0.16	0.022	0.014	0.013	-1	'indeed', 'no' and affirmative intensifiers before a clause (不仅, —even
+156	13	1073	0.14	0.14	0.035	0.032	0.035	-1	quotes and '(…)' expressions, Chinese adverb-style lead-ins
+157	11	7023	0.139	0.229	0.004	0.006	0.008	1	question marks ending a question, especially in quoted or interrogativ
+158	23	6216	0.139	0.416	-0.011	-0.003	-0.008	1	lacking or missing something: lacks, missing, inadequate, 缺乏
+159	10	7700	0.139	0.225	0.059	0.06	0.054	1	education and assessment feedback, teaching aids, workshops
+160	8	4832	0.139	0.22	0.152	0.143	0.14	-1	cities, islands, and territories in strategy games
+161	6	1121	0.138	0.203	0.038	0.035	0.035	-1	words after a noun-cluster or dangling noun in casual or ironic prose
+162	17	1339	0.137	0.146	-0.058	-0.061	-0.053	-1	Chinese connective adverbs like 另外 and 于是 mid-sentence
+163	15	819	0.137	0.165	-0.063	-0.052	-0.052	1	file extensions and site/section labels (.html, .md, Uncategorized)
+164	21	1265	0.136	0.173	0.055	0.059	0.043	1	words meaning unconventional, free, or unexpected, in creative context
+165	12	7166	0.136	0.136	-0.323	-0.3	-0.333	1	panel selection and expert opinion (inspector, judges, panel)
+166	12	8796	0.136	0.138	0.002	-0.002	0.0	-1	counterparts and partners: the other side, reciprocity (partner, recip
+167	8	8982	0.136	0.175	0.013	0.016	0.014	1	'part of' and 'from' after a noun naming whose action it is (on the pa
+168	15	2803	0.134	0.134	0.022	0.013	0.024	-1	"Second-person and mutual ""we/each other"" pronouns"
+169	20	1998	0.134	0.31	0.055	0.038	0.039	-1	variable names and attribute access in code (Attr, registry, try:)
+170	11	1041	0.133	0.156	-0.264	-0.223	-0.224	1	function-word prepositions and articles in running prose and code
+171	18	5427	0.133	0.163	-0.031	-0.027	-0.027	1	"""unprotected"" or unrestricted states (unprotected, unm, freely)"
+172	18	829	0.132	0.132	0.017	0.018	0.024	1	blank fill-in-the-blank slots and quiz questions
+173	0	8083	0.132	0.136	0.001	0.004	0.001	1	"""too/太"" meaning excessively, as in 太多, 太快, too big"
+174	14	9336	0.132	0.149	0.016	0.02	0.025	1	unclear: hedges and qualifying sentence cores (no mystery, matter of t
+175	11	5167	0.132	0.2	0.018	0.024	0.023	1	saving and collecting content: Pinterest, subscribe, collection, curat
+176	6	3897	0.132	0.132	-0.006	-0.031	-0.028	-1	future-tense time reference (届时, 将来, next year, someday)
+177	10	3636	0.131	0.135	0.064	0.06	0.059	-1	instructions and requests: 要求, 授权, 对方, 讲课
+178	14	22	0.131	0.136	0.081	0.091	0.083	1	pieces inside identifiers or names before a token boundary (model_name
+179	12	1243	0.131	0.198	-0.022	-0.021	-0.021	1	Qt/PyQt imports and signal/slot code
+180	8	1637	0.131	0.142	0.141	0.129	0.141	-1	"purpose/task phrasing in prompts (e.g. ""in"", ""and"", ""to"" in instructio"
+181	4	1199	0.131	0.131	-0.021	-0.003	-0.007	1	first-person and imperative speech in dialogue and screenplay stage di
+182	8	9063	0.131	0.227	0.056	0.048	0.056	-1	requests and receiving or taking orders, invited applicants, got
+183	7	6936	0.13	0.136	-0.038	-0.036	-0.034	1	recipe measurement units (cup, tbsp) in ingredient lists
+184	11	1981	0.13	0.149	0.009	0.005	0.0	-1	clause-closing punctuation before a line break (?”⏎⏎, ]:⏎)
+185	14	9282	0.13	0.15	-0.006	0.006	0.016	1	internal organization and service to users or clients (internal, subor
+186	15	4778	0.129	0.327	-0.019	-0.014	-0.021	1	"""not"", ""positive"", and evaluative judgments of a claim or person"
+187	7	6582	0.129	0.163	-0.098	-0.086	-0.088	1	colons and punctuation right after a byline or header label (WRITTEN B
+188	5	421	0.129	0.129	-0.208	-0.2	-0.201	1	tech and social-media names (Zoom, GitHub, COVID, Biden, emoji) and ye
+189	11	9003	0.129	0.181	-0.029	-0.034	-0.036	-1	close companions and partners (好友, friends, partners)
+190	18	5741	0.129	0.25	0.024	0.019	0.019	-1	links and connections: link, relation, connection (关联, link)
+191	11	1205	0.129	0.135	-0.055	-0.066	-0.053	-1	question marks ending a question, especially at the end of a question-
+192	10	3539	0.129	0.129	0.0	-0.001	-0.001	-1	Vagueness and approximation: vaguely, somewhat, minimal, kinda
+193	0	2121	0.128	0.135	-0.016	-0.015	-0.015	1	"first-person ""we/I"" and ""reader"" as the subject of a noticing or seein"
+194	16	4741	0.128	0.155	0.028	0.068	0.072	1	reciprocity: treating others as you want to be treated, mutual respect
+195	21	8132	0.128	0.203	-0.023	-0.022	-0.025	1	"negation paired with ""no/not/nor"": ""there are no"", ""cannot"", ""won't be"
+196	7	3855	0.128	0.128	-0.11	-0.101	-0.106	1	word fragments in names and fields (Williams, AOL, MSDN)
+197	7	1816	0.128	0.128	-0.041	-0.038	-0.037	1	empathy and self-awareness (sympathy, self-conscious, feedback)
+198	5	1051	0.128	0.167	0.043	0.088	0.09	1	quote and dialogue-closing contexts, and mid-quote punctuation like th
+199	14	2587	0.127	0.195	0.148	0.158	0.173	1	purpose and aim phrasing (目的是, aim, purpose, 以便)
+200	6	8071	0.127	0.13	-0.001	0.002	-0.001	1	"""make of it / make much of a difference"" phrasing and code keys like m"
+201	5	14	0.127	0.127	0.164	0.162	0.164	-1	foreign-name fragments and modifiers inside titles (Ginger, Devil Wear
+202	11	4092	0.127	0.127	0.031	0.031	0.028	-1	null or undefined checks in code
+203	8	3697	0.126	0.155	-0.009	-0.002	-0.001	1	Positions just before a bracketed or blank word inside a sentence
+204	13	15	0.126	0.153	0.121	0.117	0.121	-1	price, count and error-related tokens, e.g. 错误, 限制, 代码
+205	12	3416	0.126	0.151	0.009	-0.006	0.004	-1	suggestions and arguments being made or weighed
+206	1	580	0.126	0.32	0.001	0.001	0.0	-1	"profanity like ""fucking"", ""disclaimer"" within Chinese text"
+207	10	7960	0.126	0.169	-0.011	-0.015	-0.011	-1	first-person or name subjects inside reported narration
+208	17	2838	0.125	0.166	-0.009	-0.019	-0.014	-1	bullet markers and spacing runs (•, \xa0 spacing, bulk)
+209	13	94	0.125	0.315	0.038	0.013	0.012	-1	mid-word fragments inside multi-token names in code and text
+210	11	4812	0.124	0.143	-0.008	-0.016	-0.003	-1	adverbs in narration (secretly, sharply, externally)
+211	9	2067	0.124	0.19	-0.031	-0.026	-0.02	1	line breaks and list-like formatting in web text
+212	13	5508	0.124	0.152	-0.064	-0.069	-0.053	-1	"""neither/nor"" and ""instead"" contrasts (negation constructions)"
+213	15	4548	0.124	0.178	0.19	0.185	0.188	-1	"first-person ""I/myself/personally"" and em-dash ""—"" breaks in text"
+214	7	975	0.124	0.26	0.041	0.035	0.035	-1	name fragments and spelling tokens inside words (My-lo, Pol-lock, Accu
+215	13	3349	0.124	0.124	0.066	0.053	0.051	-1	uniqueness and distinctiveness (only, unique, 只有)
+216	10	128	0.123	0.157	0.004	-0.001	0.0	-1	clause-initial words like intricate, moreover, functionalities in pros
+217	8	3142	0.123	0.13	-0.002	0.006	0.003	1	comedy and cartoons, especially sitcoms like The Simpsons
+218	9	5114	0.123	0.123	-0.08	-0.073	-0.068	1	"numbered list items like ""1."" and ""a."" before a section"
+219	4	5171	0.123	0.135	-0.004	-0.003	-0.002	1	people and service members, especially military personnel
+220	7	5334	0.123	0.123	-0.025	-0.008	-0.012	1	dash-prefixed pronouns after a word (—we, —you, —I)
+221	15	8529	0.122	0.172	0.006	0.024	0.024	1	reflexive possessive self (himself, own, 自己的, 对方)
+222	8	5166	0.122	0.13	0.001	0.021	0.016	1	'look at'/'assess' and watching/inspecting verbs
+223	13	89	0.122	0.188	-0.04	-0.038	-0.038	1	"""chose/choose/selected"" and ""electing/playing a role"" verbs (选择了, 扮演, "
+224	14	116	0.121	0.165	0.002	-0.007	-0.003	-1	closing brackets and quotes before a line break in parenthetical text
+225	17	635	0.121	0.124	0.079	0.089	0.093	1	environment, environmental pollution and related terms in code and tex
+226	12	7640	0.121	0.134	0.006	0.015	0.007	1	"negation and ""any/ever"" polarity: nor, anymore, not necessarily, anywh"
+227	14	4341	0.121	0.124	0.102	0.133	0.124	1	"the discourse connective ""but"" and transitional words (but, better, no"
+228	17	6282	0.121	0.126	-0.015	-0.029	-0.024	-1	purpose and manipulation as a means: purpose, manipulate, tactic, tric
+229	14	6701	0.121	0.14	0.0	-0.004	0.007	-1	"""nor""/""anything""-style negation and ""rather than"" contrast before a co"
+230	14	3521	0.121	0.185	-0.057	-0.05	-0.054	1	self-referential reflexive pronouns (themselves, own)
+231	14	1619	0.12	0.204	-0.008	-0.009	-0.009	-1	"""a question mark closing a question title in a Q&A or FAQ list"""
+232	13	7864	0.12	0.158	-0.009	-0.016	-0.017	-1	certification and certified safety/approval status, plus negotiation
+233	0	7800	0.12	0.232	-0.011	-0.024	-0.017	-1	"possessive ""our"" and ""ours"" in English and other languages (Our Databa"
+234	10	8845	0.12	0.22	0.005	-0.026	-0.03	-1	next steps, upcoming events, and what follows
+235	11	5311	0.12	0.248	-0.061	-0.082	-0.087	-1	imagined, fantastic, and fictional worlds (dream, fantasy, virtual)
+236	15	9606	0.12	0.12	-0.011	-0.02	-0.013	-1	negation and not-necessarily: nor, anymore, not necessarily
+237	21	8233	0.12	0.176	-0.028	-0.018	-0.025	1	"""nor/not necessarily"" negation after a clause"
+238	21	1684	0.119	0.15	-0.027	-0.023	-0.026	1	sentence-level function words (back, only, in, to, the)
+239	16	209	0.119	0.317	-0.08	-0.073	-0.068	1	"""similar"", ""whether"", ""rose"" and modifiers preceding a noun"
+240	16	7944	0.119	0.231	0.002	0.006	0.003	1	uncertain/neutral connective and list punctuation (commas, 'possibly',
+241	12	818	0.119	0.228	0.01	0.007	0.007	-1	double line breaks ending a code or sentence fragment
+242	22	9179	0.118	0.164	0.016	0.02	0.012	1	agreement and acceptance: yes, agree, accept, indeed
+243	19	480	0.118	0.204	-0.036	-0.039	-0.033	-1	"""or whichever / unspecified"" alternatives and specified-or-other phras"
+244	11	354	0.118	0.12	0.099	0.133	0.118	1	ellipses and truncation markers ([…], ..., …)
+245	8	1162	0.118	0.118	0.05	0.043	0.039	-1	math subject names (math, mathematics, arithmetic) and study guides
+246	14	361	0.118	0.148	0.009	0.01	0.007	1	naming/referencing a specific named entity or label (e.g., a company n
+247	15	7100	0.118	0.15	0.013	0.003	0.007	-1	hedging and mild qualifiers (sometimes, a little, somewhat, slightly)
+248	16	336	0.118	0.142	0.033	0.023	0.031	-1	tier and level nouns (layers, tier, 级别)
+249	19	4135	0.118	0.236	-0.337	-0.285	-0.306	1	opening brackets and parentheses, parenthetical asides
+250	15	4684	0.118	0.129	0.033	0.033	0.03	1	code string/URL encoding fragments (&amp, =http, \\/, document)
+251	17	4524	0.118	0.164	0.065	0.048	0.047	-1	"temporal sequencing: ""then/after/before"" (然后, afterwards, once)"
+252	11	2031	0.117	0.129	0.025	-0.005	-0.003	-1	casual, friendly chat phrasing and slang (vibes, whispers, 咱们)
+253	15	915	0.117	0.21	-0.029	-0.035	-0.036	-1	sentence-initial connectives and transitions (此外, 然而, 除此)
+254	14	1920	0.117	0.209	-0.04	-0.027	-0.032	1	diameter, cylinders, and tube-shaped measures (直径, 圆柱)
+255	14	1347	0.117	0.145	0.027	0.017	0.031	-1	"contrastive ""instead/not merely"" phrasing (而是, nor, 也不是)"
+256	14	3647	0.116	0.118	-0.077	-0.07	-0.079	1	third-person pronouns (he, she, herself, who)
+257	11	2449	0.116	0.127	-0.003	-0.006	-0.008	-1	fundamentals and the self: basics, itself, essentials, ourselves
+258	11	1853	0.116	0.134	-0.032	-0.03	-0.035	1	negation and restriction phrases (not, anymore, nor, cannot, not neces
+259	8	551	0.116	0.187	0.058	0.054	0.055	-1	"Emphatic ""that""/""that person"" after 'and' or a naming clause"
+260	17	4540	0.116	0.202	-0.06	-0.036	-0.046	1	"informal intensifiers and ""quite/very/almost"" degree words in casual o"
+261	15	3876	0.116	0.278	-0.019	-0.023	-0.019	-1	"""nothing/none"" negation and zero-quantity words (nothing, 没有什么, 没什么)"
+262	13	4021	0.116	0.123	0.113	0.096	0.106	-1	"scheduling and tests: sheet, deploy, Validate, ""she"", ""timed"""
+263	10	7979	0.116	0.153	-0.0	0.01	0.015	1	"fixed-form wording: some code and template fragments, ""our"", ""always"""
+264	9	4323	0.116	0.116	-0.068	-0.084	-0.074	-1	together, between one another (each other, between, mutual, together)
+265	19	9664	0.116	0.23	-0.027	-0.03	-0.032	-1	introductory connectives: so, after all, speaking of which
+266	5	2326	0.115	0.125	-0.001	0.001	0.004	1	verbs like take, read, bring, stay in context after modals
+267	12	28	0.115	0.152	-0.225	-0.188	-0.194	1	proper names and capitalized parts of names in film and sports text
+268	18	2554	0.115	0.128	0.014	0.006	0.008	-1	"""possibilities/options/possible"" words and ""required: True"" code field"
+269	14	2763	0.115	0.16	-0.041	-0.032	-0.036	1	emotional endearments and exclamations (my little, 最爱)
+270	17	1606	0.115	0.146	0.017	-0.015	0.001	-1	sentence-final punctuation before a reason or quoted clause
+271	15	5205	0.115	0.119	-0.029	-0.031	-0.036	-1	"""first-person 'I/my' clauses: I, myself, 我的, 当我"""
+272	15	100	0.114	0.214	-0.1	-0.093	-0.09	1	words for written content/text and uniqueness, mostly in web boilerpla
+273	16	5096	0.114	0.134	0.016	0.016	0.015	-1	"disadvantages, competitive costs, and ""replacing"" in institutional or "
+274	15	7897	0.114	0.164	0.009	-0.018	-0.001	-1	needing or not needing something (unnecessary, redundant)
+275	11	646	0.114	0.168	0.036	0.04	0.035	1	"""Updated:"" date headers and the line break after them"
+276	18	8808	0.113	0.113	0.031	0.021	0.025	-1	wrongness and inappropriateness (inappropriate, misleading, incorrectl
+277	14	8418	0.113	0.124	0.003	-0.007	-0.004	-1	association and sponsorship (affiliated, entrepreneurs, withdrew)
+278	9	5583	0.113	0.113	0.014	0.002	0.004	-1	Chinese and English words about poetry, classical verse, and literary 
+279	14	8271	0.113	0.113	-0.023	-0.012	-0.012	1	warnings about hidden dangers and need for caution (隐患, 警惕)
+280	0	148	0.113	0.113	0.007	0.006	0.006	-1	Chinese or Japanese characters that break mid-word in fragmented text
+281	12	5984	0.112	0.119	-0.016	-0.013	-0.014	1	pollution and toxic substances (oil, poison, waste)
+282	10	9324	0.112	0.112	-0.012	-0.014	-0.017	-1	roles and power/host positions in sentences
+283	11	6540	0.112	0.114	0.002	0.002	0.004	-1	question marks ending questions before a line break
+284	10	9096	0.112	0.122	0.031	0.039	0.031	1	framing and reframing an issue or approach
+285	17	9359	0.112	0.119	0.099	0.086	0.09	-1	services and systems prefixes (server, config, management)
+286	21	3880	0.112	0.158	0.073	0.051	0.062	-1	hedges and degree adverbs (往往, always, 或)
+287	8	9294	0.112	0.123	-0.004	-0.031	-0.003	-1	negative polarity after a negation: any, anything, anymore, nor, excep
+288	20	605	0.112	0.13	0.058	0.041	0.043	-1	"contrastive ""except/without/despite"" exceptions in prose"
+289	16	560	0.111	0.111	-0.006	0.011	-0.002	1	Repeated HTML/UI page-navigation fragments and listing boundaries
+290	12	429	0.111	0.136	0.047	0.031	0.043	-1	intensity and emphasis words (big, special, surprisingly, famous, conv
+291	18	9485	0.111	0.165	0.0	0.003	-0.007	1	slow, gradual, careful process steps in code loops and procedures
+292	8	6877	0.111	0.114	-0.024	-0.023	-0.019	1	"contrastive ""rather/instead/than"" comparisons and class/comparison wor"
+293	16	6246	0.11	0.154	0.035	0.057	0.047	1	"the words ""other"", ""earlier"", and ""elsewhere"" when contrasting with so"
+294	16	872	0.11	0.134	-0.059	-0.059	-0.062	1	']:' or ':' right before a prompt or input line (In [73]:, user@host:~
+295	12	5028	0.11	0.11	0.011	0.0	0.005	-1	casual agreement and colloquial reactions (sure, 所以, 笑话)
+296	4	5665	0.11	0.118	0.047	0.042	0.042	-1	"""system"" in nervous system and ecosystem contexts"
+297	10	914	0.11	0.149	-0.011	-0.017	-0.017	-1	mid-word cuts in author and parameter fields before a comma or name
+298	9	9370	0.109	0.109	0.03	0.03	0.034	1	word-final endings of inflected or derived words (-ized, -ed, -er, -ul
+299	10	3669	0.109	0.148	0.032	0.028	0.03	-1	web-page and forum noise (code brackets, handjob, line breaks)

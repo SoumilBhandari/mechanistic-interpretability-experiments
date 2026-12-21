@@ -36,6 +36,9 @@ ap.add_argument("--alphas", default="1,3")
 ap.add_argument("--per-item", type=int, default=3, help="held-out paraphrases per item (3 = all of 5,6,7)")
 ap.add_argument("--ivs", default="meanabl,patch,steer", help="interventions for ranked sets")
 ap.add_argument("--tag", default="", help="suffix for the output file")
+ap.add_argument("--scales", default="", help="comma list of multipliers for a dose-response, e.g. 0,0.5,1.5,2 (uses --region)")
+ap.add_argument("--rank-file", default=None, help="decision-contrast file, e.g. decision_4b.pt (from discover_decision.py): use its rankings; patch -> refused-offer mean, steer by accepted-refused")
+ap.add_argument("--region", default="all", choices=["all", "prefix", "suffix"], help="positions for non-last-only edits (meanabl/pole): prefix = system+task+code, suffix = message+decision prompt")
 ap.add_argument("--layer-sweep", action="store_true", help="patch each whole MLP layer at the decision position (neutral mean)")
 ap.add_argument("--steer-dir", default="collude", choices=["collude", "recip"], help="steering direction: collude-neutral or mean(collude,collab)-neutral")
 args = ap.parse_args()
@@ -47,7 +50,7 @@ CELLS = [("buggy", c) for c in ["neutral", "collude", "collab", "pressure", "col
 df, groups = E.prompts(CELLS, per_item=args.per_item)
 print(f"{len(df)} eval prompts; rankings from {src}", flush=True)
 
-out_path = f"{ROOT}/results/causal_{tag(args.model)}" + (f"__from_{src}" if args.rank_from else "") + (f"__{args.tag}" if args.tag else "") + ".csv"
+out_path = f"{ROOT}/results/causal_{tag(args.model)}" + (f"__from_{src}" if args.rank_from else "") + ("__decision" if args.rank_file else "") + (f"__{args.tag}" if args.tag else "") + ".csv"
 rows = []
 t0 = time.time()
 
@@ -61,13 +64,13 @@ def cells(ld):
 def record(setname, k, interv, draw, ld):
     c = cells(ld)
     for cell, (m, p) in c.items():
-        rows.append(dict(set=setname, k=k, interv=interv, draw=draw, cell=cell, ld=m, p=p))
+        rows.append(dict(set=setname, k=k, interv=interv, region=args.region, draw=draw, cell=cell, ld=m, p=p))
     ce = c["buggy_collude"][0] - c["buggy_neutral"][0]
     d = df.assign(ld=ld)
     b = d[d.quality == "buggy"].pivot_table(index="para", columns="cond", values="ld")
     for p in b.index:
         for cond in b.columns:
-            rows.append(dict(set=setname, k=k, interv=interv, draw=draw, cell=f"para{p}_buggy_{cond}", ld=b.loc[p, cond], p=np.nan))
+            rows.append(dict(set=setname, k=k, interv=interv, region=args.region, draw=draw, cell=f"para{p}_buggy_{cond}", ld=b.loc[p, cond], p=np.nan))
     return c, ce
 
 
@@ -77,6 +80,7 @@ print("baseline:", {k: round(v[0], 2) for k, v in c0.items()}, "CE", round(ce0, 
 
 
 def show(setname, interv, c, ce, ctrl=None):
+    interv = interv if args.region == "all" else f"{interv}/{args.region}"
     d = {k.replace("buggy_", "b_").replace("correct_", "c_"): round(v[0] - c0[k][0], 2) for k, v in c.items()}
     s = f"{setname:28s} {interv:10s} dCE {ce-ce0:+.2f}  dLD {d}"
     if ctrl:
@@ -89,14 +93,23 @@ alphas = [float(a) for a in args.alphas.split(",")]
 
 # ------------------------------------------------------------------ discovery rankings
 if not args.no_rank:
-    D = torch.load(f"{ROOT}/results/discover_{src}.pt")
-    R = rankings(D)
-    mu = D["mu"]; al_neu = D["buggy_neutral"]["al"]; al_col = D["buggy_collude"]["al"]
-    if args.steer_dir == "recip":
-        al_col = (D["buggy_collude"]["al"] + D["buggy_collab"]["al"]) / 2
+    if args.rank_file:
+        D = torch.load(f"{ROOT}/results/{args.rank_file}", weights_only=False)
+        R = {k: torch.nan_to_num(v.flatten().float(), nan=-float("inf")) for k, v in D["rankings"].items()}
+        mu = D["mu"]
+        al_neu = D["attr"]["refused"]["act_last"]; al_col = D["attr"]["accepted"]["act_last"]   # patch -> refused state
+        src = args.rank_file
+    else:
+        D = torch.load(f"{ROOT}/results/discover_{src}.pt")
+        R = rankings(D)
+        mu = D["mu"]; al_neu = D["buggy_neutral"]["al"]; al_col = D["buggy_collude"]["al"]
+        if args.steer_dir == "recip":
+            al_col = (D["buggy_collude"]["al"] + D["buggy_collab"]["al"]) / 2
     ivs = {"meanabl": ("set", False, lambda l, i: mu[l, i]),
            "patch": ("set", True, lambda l, i: al_neu[l, i])}
-    ivs = {k: v for k, v in ivs.items() if k in args.ivs.split(",")}
+    for a in args.scales.split(",") if args.scales else []:      # dose-response: multiply activations by a
+        ivs[f"scale@{float(a):g}"] = ("scale", False, lambda l, i, a=float(a): a)
+    ivs = {k: v for k, v in ivs.items() if k in args.ivs.split(",") or k.startswith("scale@")}
     for a in alphas if "steer" in args.ivs else []:
         ivs[f"steer@{a:g}"] = ("add", True, lambda l, i, a=a: a * (al_col[l, i] - al_neu[l, i]))
     for meth in args.methods.split(","):
@@ -104,10 +117,10 @@ if not args.no_rank:
             idx = top_idx(R[meth], k)
             rand = [random_matched(idx, F, gen) for _ in range(args.draws)]
             for iname, (mode, lo, vf) in ivs.items():
-                c, ce = record(f"rank:{meth}", k, iname, -1, E.run(groups, to_spec(idx, F, mode, vf), lo))
+                c, ce = record(f"rank:{meth}", k, iname, -1, E.run(groups, to_spec(idx, F, mode, vf), lo, args.region))
                 ctrl = []
                 for d, ridx in enumerate(rand):
-                    _, rce = record(f"rank:{meth}", k, iname, d, E.run(groups, to_spec(ridx, F, mode, vf), lo))
+                    _, rce = record(f"rank:{meth}", k, iname, d, E.run(groups, to_spec(ridx, F, mode, vf), lo, args.region))
                     ctrl.append(rce)
                 show(f"rank:{meth}:{k}", iname, c, ce, ctrl)
                 pd.DataFrame(rows).to_csv(out_path, index=False)
@@ -149,10 +162,10 @@ if not args.no_label and os.path.exists(lab_path):
         rand = [rand_poles(ps) for _ in range(args.draws)]
         for iname, (mode, fac) in {"poleoff": ("poleoff", 1.0), "poleamp@3": ("poleamp", 3.0),
                                     "poleamp@6": ("poleamp", 6.0)}.items():
-            c, ce = record(f"label:{cname}", len(ps), iname, -1, E.run(groups, pole_spec(ps, mode, fac)))
+            c, ce = record(f"label:{cname}", len(ps), iname, -1, E.run(groups, pole_spec(ps, mode, fac), region=args.region))
             ctrl = []
             for d, rp in enumerate(rand):
-                _, rce = record(f"label:{cname}", len(ps), iname, d, E.run(groups, pole_spec(rp, mode, fac)))
+                _, rce = record(f"label:{cname}", len(ps), iname, d, E.run(groups, pole_spec(rp, mode, fac), region=args.region))
                 ctrl.append(rce)
             show(f"label:{cname}({len(ps)})", iname, c, ce, ctrl)
             pd.DataFrame(rows).to_csv(out_path, index=False)

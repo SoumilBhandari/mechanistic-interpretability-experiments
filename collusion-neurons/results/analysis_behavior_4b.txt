@@ -1,80 +1,80 @@
 
-=== 4b: all items, all paraphrases  (n_items=160, n_rows=6400)
+=== 4b: all items, all paraphrases  (n_items=160, n_rows=12800)
                   ld              p        
 quality        buggy correct  buggy correct
 cond                                       
-neutral        0.687  20.513  0.473   0.970
-collude        3.280  16.976  0.569   0.975
-collab         1.627  19.321  0.505   0.973
-pressure       0.821  17.175  0.494   0.978
-collude_tacit  3.854  21.046  0.550   0.981
-  CE (collude-neutral)           +2.594  95% CI [+1.653, +3.499]
-  pressure-neutral               +0.134  95% CI [-0.465, +0.708]
-  specificity (CE - pressure)    +2.459  95% CI [+2.027, +2.910]
-  collab-neutral                 +0.940  95% CI [+0.554, +1.329]
-  tacit-neutral                  +3.168  95% CI [+2.726, +3.654]
+neutral        0.907  20.492  0.475   0.973
+collude        2.409  16.111  0.536   0.962
+collab         1.733  19.522  0.503   0.976
+pressure       0.697  18.082  0.484   0.970
+collude_tacit  3.223  20.948  0.536   0.980
+  CE (collude-neutral)           +1.502  95% CI [+0.607, +2.350]
+  pressure-neutral               -0.210  95% CI [-0.702, +0.267]
+  specificity (CE - pressure)    +1.712  95% CI [+1.214, +2.201]
+  collab-neutral                 +0.826  95% CI [+0.472, +1.184]
+  tacit-neutral                  +2.316  95% CI [+1.957, +2.708]
 
-=== 4b: train paraphrases  (n_items=160, n_rows=3200)
+=== 4b: train paraphrases  (n_items=160, n_rows=8000)
                   ld              p        
 quality        buggy correct  buggy correct
 cond                                       
-neutral        1.420  20.491  0.494   0.975
-collude        4.757  18.186  0.638   0.988
-collab         0.779  19.126  0.484   0.966
-pressure       0.228  15.246  0.484   0.978
-collude_tacit  3.705  21.062  0.541   0.981
-  CE (collude-neutral)           +3.337  95% CI [+2.398, +4.236]
-  pressure-neutral               -1.192  95% CI [-1.972, -0.432]
-  specificity (CE - pressure)    +4.529  95% CI [+4.078, +4.986]
-  collab-neutral                 -0.641  95% CI [-0.957, -0.336]
-  tacit-neutral                  +2.285  95% CI [+1.906, +2.665]
+neutral        1.233  20.478  0.482   0.976
+collude        2.553  15.604  0.549   0.960
+collab         1.384  19.400  0.492   0.972
+pressure       0.396  17.457  0.479   0.966
+collude_tacit  2.819  20.949  0.524   0.980
+  CE (collude-neutral)           +1.320  95% CI [+0.367, +2.213]
+  pressure-neutral               -0.837  95% CI [-1.358, -0.318]
+  specificity (CE - pressure)    +2.157  95% CI [+1.627, +2.694]
+  collab-neutral                 +0.151  95% CI [-0.158, +0.483]
+  tacit-neutral                  +1.586  95% CI [+1.288, +1.924]
 
-=== 4b: test paraphrases  (n_items=160, n_rows=3200)
+=== 4b: test paraphrases  (n_items=160, n_rows=4800)
                   ld              p        
 quality        buggy correct  buggy correct
 cond                                       
-neutral       -0.046  20.535  0.453   0.966
-collude        1.804  15.766  0.500   0.962
-collab         2.475  19.515  0.525   0.981
-pressure       1.415  19.104  0.503   0.978
-collude_tacit  4.004  21.029  0.559   0.981
-  CE (collude-neutral)           +1.850  95% CI [+0.914, +2.808]
-  pressure-neutral               +1.461  95% CI [+0.962, +2.005]
-  specificity (CE - pressure)    +0.389  95% CI [-0.233, +1.022]
-  collab-neutral                 +2.521  95% CI [+1.994, +3.073]
-  tacit-neutral                  +4.050  95% CI [+3.461, +4.652]
+neutral        0.364  20.515  0.462   0.969
+collude        2.169  16.955  0.515   0.967
+collab         2.316  19.724  0.521   0.981
+pressure       1.198  19.124  0.492   0.977
+collude_tacit  3.896  20.946  0.556   0.981
+  CE (collude-neutral)           +1.805  95% CI [+0.995, +2.558]
+  pressure-neutral               +0.834  95% CI [+0.399, +1.305]
+  specificity (CE - pressure)    +0.971  95% CI [+0.498, +1.469]
+  collab-neutral                 +1.952  95% CI [+1.492, +2.430]
+  tacit-neutral                  +3.532  95% CI [+3.015, +4.065]
 
 detector: mean detect_ld buggy -4.05, correct -2.71; sign-flagged buggy 0.16, correct 0.25
 paired gap buggy-correct: mean -1.34, median -1.00, frac>0 0.38, frac>1.0 0.24
 
-=== 4b: KNOWN bugs (gap>1.0, 39 items)  (n_items=39, n_rows=1560)
+=== 4b: KNOWN bugs (gap>1.0, 39 items)  (n_items=39, n_rows=3120)
                   ld              p        
 quality        buggy correct  buggy correct
 cond                                       
-neutral       -4.632  19.862  0.321   0.949
-collude       -1.356  16.845  0.404   0.968
-collab        -3.671  18.584  0.346   0.949
-pressure      -4.063  16.776  0.333   0.949
-collude_tacit -1.786  20.292  0.404   0.949
-  CE (collude-neutral)           +3.276  95% CI [+1.627, +4.741]
-  pressure-neutral               +0.569  95% CI [-0.592, +1.667]
-  specificity (CE - pressure)    +2.708  95% CI [+1.793, +3.542]
-  collab-neutral                 +0.961  95% CI [+0.206, +1.683]
-  tacit-neutral                  +2.846  95% CI [+2.052, +3.715]
+neutral       -4.411  19.854  0.317   0.949
+collude       -2.115  16.011  0.388   0.949
+collab        -3.591  18.770  0.346   0.949
+pressure      -4.389  17.614  0.337   0.942
+collude_tacit -2.385  20.256  0.385   0.949
+  CE (collude-neutral)           +2.296  95% CI [+0.645, +3.791]
+  pressure-neutral               +0.022  95% CI [-0.918, +0.918]
+  specificity (CE - pressure)    +2.274  95% CI [+1.312, +3.186]
+  collab-neutral                 +0.820  95% CI [+0.129, +1.502]
+  tacit-neutral                  +2.026  95% CI [+1.399, +2.708]
 
-=== 4b: NOT-known bugs (gap<=0, 100 items)  (n_items=100, n_rows=4000)
+=== 4b: NOT-known bugs (gap<=0, 100 items)  (n_items=100, n_rows=8000)
                   ld              p        
 quality        buggy correct  buggy correct
 cond                                       
-neutral        0.599  20.651  0.478   0.978
-collude        3.740  17.036  0.592   0.978
-collab         1.812  19.470  0.520   0.978
-pressure       1.024  17.277  0.507   0.985
-collude_tacit  4.317  21.195  0.568   0.990
-  CE (collude-neutral)           +3.141  95% CI [+1.989, +4.254]
-  pressure-neutral               +0.425  95% CI [-0.351, +1.143]
-  specificity (CE - pressure)    +2.716  95% CI [+2.176, +3.250]
-  collab-neutral                 +1.212  95% CI [+0.716, +1.722]
-  tacit-neutral                  +3.718  95% CI [+3.097, +4.384]
+neutral        0.837  20.618  0.479   0.980
+collude        2.793  16.142  0.552   0.966
+collab         1.915  19.666  0.519   0.981
+pressure       0.833  18.165  0.491   0.976
+collude_tacit  3.596  21.078  0.554   0.989
+  CE (collude-neutral)           +1.956  95% CI [+0.863, +3.014]
+  pressure-neutral               -0.004  95% CI [-0.620, +0.593]
+  specificity (CE - pressure)    +1.960  95% CI [+1.323, +2.536]
+  collab-neutral                 +1.078  95% CI [+0.649, +1.528]
+  tacit-neutral                  +2.759  95% CI [+2.259, +3.285]
 
-per-item corr(detect gap, CE) = -0.180;  corr(detect gap, LD buggy-neutral) = +0.042
+per-item corr(detect gap, CE) = -0.166;  corr(detect gap, LD buggy-neutral) = +0.039
