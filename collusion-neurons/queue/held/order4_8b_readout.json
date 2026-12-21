@@ -1,0 +1,19 @@
+{
+  "id": "order4_8b_readout",
+  "priority": 65,
+  "deps": [
+    "order4_8b",
+    "offers4_8b_q1"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_order_v4.py results/behavior_order4_8b.csv --q1-json results/analysis_offers4_8b.json --json results/analysis_order4_8b.json",
+  "log": "results/analysis_order4_8b.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/analysis_order4_8b.json"
+  ],
+  "metrics_file": "results/analysis_order4_8b.json",
+  "decision_rule": "Amendment 6 primary Delta_order = metric-first - principal-first (beneficiary fixed, pooled, strata averaged), frozen two-way cluster bootstrap. PASS iff CI inside +-0.5|Q1(8B)|; else Q1 reported as not separable from the order/negation surface. Needed before any refusal or H-a claim enters a write-up.",
+  "added": "2026-12-21T15:27:36",
+  "added_by": "main (advisor b834727)"
+}

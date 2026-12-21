@@ -13,5 +13,13 @@
   ],
   "decision_rule": "PREREG_OFFERS_V4 Amendment 3: sigma_hat 0.479 <= 1.3 and recheck power 0.965 (boot, size 0.050) >= 0.80 -> remaining 61 test items on the same 30 sets. Read only via offers4_8b_q1 on all 81 items.",
   "added": "2026-12-21T13:26:59",
-  "added_by": "main (advisor ~14:00 after offers4_8b_s1_power; verified against results/sigma_offers4_8b_s1.json + power_v4_sigmahat_items81.txt)"
+  "added_by": "main (advisor ~14:00 after offers4_8b_s1_power; verified against results/sigma_offers4_8b_s1.json + power_v4_sigmahat_items81.txt)",
+  "started": "2026-12-21T14:12:35",
+  "commit": "f828e28e9a0eae161052b02da70f29f835e45321",
+  "runner_pid": 51507,
+  "pid": 60919,
+  "finished": "2026-12-21T15:28:08",
+  "exit": 0,
+  "seconds": 4532.9,
+  "missing_outputs": []
 }

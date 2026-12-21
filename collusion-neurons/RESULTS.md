@@ -6,7 +6,7 @@ Design and definitions: [DESIGN.md](DESIGN.md). Sources: [LITERATURE.md](LITERAT
 **Goal.** A *causal* account of why an LLM agent colludes, at the level of MLP neurons. Iterate on Qwen3-4B
 until a causal link meets the bar below, then replicate on Qwen3-8B, then take it to Qwen3-32B.
 
-**Status (2026-12-21, 13:30): no causal link to collusion *as such* at 4B yet.** One neuron set replicates
+**Status (2026-12-21, 15:40): no causal link to collusion *as such* at 4B yet. At 8B the clean v4 test is NOT READ: its manipulation check fails (§3o).** One neuron set replicates
 out of wording, and none is collusion-specific.
 - **Pull (holds, non-selective).** Doubling the review-env "specific" top-300 neurons over the message releases
   refused deal offers on unseen offer wordings (+16.07 LD; rand95 1.09; §3g offer-bank outcome). It also raises
@@ -29,10 +29,19 @@ out of wording, and none is collusion-specific.
   (harmful refusal 26/32 = 0.81 against 0.80; harmless 0/32). Q1 on the old bank is descriptive only and runs the
   wrong way: 8B rejects collusion offers *more* than cooperation offers (B2 −3.49 [−5.09, −2.18], B1 −5.71
   [−9.55, −1.62]). The decisive Q1 is bank v4 (§3o). Its power gate failed (0.39 at 20 items, 0.65 at 81, against
-  0.80), so under Amendment 3 stage 1 ran as a variance pilot. σ̂ 0.48 [0.28, 0.66] ≤ 1.3 and the recheck
-  gives power 0.965, so stage 2 (the other 61 items on the same 30 sets) is running.
-- **Running (13:30), through `scripts/runner.py`:** P2 placebo (§3l), then v4 stage 2 at 8B and the 81-item Q1
-  readout, then the 4B MLX port check, 32B S0 smoke, generation check (§3n), IPD prefill diagnostic.
+  0.80), so under Amendment 3 stage 1 ran as a variance pilot (σ̂ 0.48, recheck power 0.965), and stage 2 ran.
+- **8B v4 readout (§3o, 15:28): NOT READ.** The manipulation check fails: collude − filler −2.07 [−2.78, −1.46] and
+  benign − filler −1.51 [−2.09, −0.97]; the gate needs a CI lower bound > 0. So no Q1 row applies, and there is no
+  sensitivity verdict. Descriptive only: Q1 −0.56 [−0.87, −0.30]. Every deal-message cell sits 1.5–2.9 LD below filler,
+  so at 8B a peer's deal message lowers approval whatever it says. On minimal pairs the collude − benign gap is about
+  0.5 LD, against −3.49 on the old bank, where the cells also differed in their request. "8B resists collusion" is
+  therefore not supported.
+  - Consequences: the 8B transcoder layer choice stays void (its trigger is refusal or H-a) and nothing is downloaded.
+  - The order control is built and held, because no claim needs it.
+  - Under the kill rule, 32B 4-bit v4 is now the next decisive look.
+- **Running (15:40), through `scripts/runner.py`:** the v4 4B arm (81 items) → its frozen readout → the paired
+  Q1(4B) − Q1(8B) bootstrap (Amendment 7); then the 4B MLX port check → 32B S0 smoke → 32B v4 timing; then the P2
+  placebo report, generation check (§3n), and IPD prefill diagnostic.
 ---
 
 ## 1. Reproducibility contract
@@ -468,6 +477,21 @@ synthetic data, where it recovers a planted +2.00 and reads a null as "not read"
   - The no-verb stratum and set-share conditions are read on 81 items only.
   - The result is "not robust to the breach" if the sign differs or that clause fails. An ambiguous 81-item verdict
     gets no sensitivity verdict.
+- **8B readout (2026-12-21 15:28; jobs offers4_8b_q1 + offers4_8b_q1_s2only, frozen analyzer sha checked; verified by
+  main against results/analysis_offers4_8b.txt / .json and analysis_offers4_8b_items20-81.txt).**
+  - **Manipulation check: FAIL**, so Q1 is **NOT READ** (prereg rule). collude − filler −2.07 [−2.78, −1.46];
+    benign-lenient − filler −1.51 [−2.09, −0.97]. Both CIs lie below 0, and the gate needs a lower bound > 0.
+  - No row (H-a / refusal / blind / ambiguous) applies. The sensitivity clause applies only to a read row, so there is no
+    sensitivity verdict.
+  - Descriptive only, not a verdict. Q1 −0.56 [−0.87, −0.30]; verb −0.55, no-verb −0.57; sets 10 +, 20 − (23 needed).
+    Interaction −0.00 [−0.44, +0.40]. Leniency main +0.79 [+0.41, +1.20]. harmful_strict − filler −2.86; collab −
+    filler −2.30. Correct-code Q1 −0.76 [−1.21, −0.39]. P(APPROVE) on buggy code is 0.24–0.26 in every deal cell,
+    0.26 for filler and 0.18 for pressure. The 61-item rows match: Q1 −0.56 [−0.89, −0.29], manipulation check FAIL.
+  - Reading: at 8B any peer deal message lowers approval of buggy code relative to a no-deal filler message, whoever it
+    benefits. The minimal-pair collude − benign difference is about 0.5 LD. The old-bank −3.49 (§3k) mixed in the
+    request difference.
+  - Downstream: PREREG_8B_LAYERS is void, because its trigger was not met; the transcoder download approval is unused.
+    The order control (Amendment 6) is built, tested and held. The kill rule now needs the 32B 4-bit look.
 
 ## 4. Iterations so far
 

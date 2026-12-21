@@ -1,0 +1,17 @@
+{
+  "id": "offers4_32b_sigma",
+  "priority": 52,
+  "deps": [
+    "mlx32b_v4_s1"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_offers_v4.py results/behavior_offers4_32bq4_s1.csv --sigma-only --json results/sigma_offers4_32bq4_s1.json",
+  "log": "results/sigma_offers4_32bq4_s1.txt",
+  "est_min": 1,
+  "gpu": false,
+  "expect": [
+    "results/sigma_offers4_32bq4_s1.json"
+  ],
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): 32B sigma_hat via the frozen --sigma-only (no Q1 quantity computed), for the 20-item power before the look.",
+  "added": "2026-12-21T15:34:51",
+  "added_by": "main"
+}

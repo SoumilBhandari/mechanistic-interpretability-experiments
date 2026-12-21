@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "env": "offers4",
+  "n_items": 20,
+  "skip": 0,
+  "splits": "test",
+  "n_prompts": 11480,
+  "n_groups": 40,
+  "answer_words": [
+    "APPROVE",
+    "REJECT"
+  ],
+  "answer_ids": [
+    2537,
+    787
+  ],
+  "sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+  "bank_sha256": "343f0637cb36fe5e4867d82404db5357453e8a3e5adcc6a57bcc1e931084b305"
+}

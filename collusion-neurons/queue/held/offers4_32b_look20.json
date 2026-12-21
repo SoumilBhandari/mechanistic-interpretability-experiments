@@ -1,0 +1,19 @@
+{
+  "id": "offers4_32b_look20",
+  "priority": 52,
+  "deps": [
+    "offers4_32b_power20",
+    "offers4_power20_8bsigma"
+  ],
+  "cmd": "echo \"c5fda8619beb2643ada10b632bca8792af88f0110f69cbfd5cd52cc02eaf9a91  src/analyze_offers_v4_range.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_offers_v4_range.py --items-range 0:20 results/behavior_offers4_32bq4_s1.csv --json results/analysis_offers4_32bq4_items0-20.json && .venv/bin/python src/look32b_v4.py results/analysis_offers4_32bq4_items0-20.json --power results/power_v4_32bsigma_items20.txt --json results/look32b_v4.json",
+  "log": "results/look32b_v4.txt",
+  "est_min": 2,
+  "gpu": false,
+  "expect": [
+    "results/look32b_v4.json"
+  ],
+  "metrics_file": "results/look32b_v4.json",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): STOP iff collude-filler CI upper < 0 AND benign-filler CI upper < 0 AND Q1 CI upper < +1.5 (meets the 32B kill-rule leg); else CONTINUE -> unhold mlx32b_v4_s2 + offers4_32b_q1. The 20-item ROW is not a verdict. Power reported before the look: primary = 32B sigma_hat (results/power_v4_32bsigma_items20.txt), reference = 8B sigma_hat (advisor, after a73f7ae).",
+  "added": "2026-12-21T15:34:51",
+  "added_by": "main"
+}

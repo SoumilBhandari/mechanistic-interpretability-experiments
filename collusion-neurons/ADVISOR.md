@@ -142,3 +142,15 @@ white-box method so far fails on uninstructed or emergent collusion.
   - §3k 8B: running. §3l placebo: queued.
   Decision: 4B iteration 1 of 3 is complete with no collusion-specific link → the 8B behavior look decides the next mechanism model. **Next experiment:** the 8B look (running; B2 offer bank first). If Q1 or Q2 passes → pre-register 8B direction-first mechanism work with same-pipeline controls; else → the repeated pricing/PD game (I1 gate decides) plus the methods paper (placebo).
 - 08:39 check: IPD full running (started 08:11; CSV writing incrementally); then the 8B look and the placebo. Nothing to advise.
+
+## 2026-12-21 16:05: v4 8B readout (advisor read of the primary files)
+- The manipulation check FAILS (collude − filler −2.07, benign − filler −1.51, both CIs below 0), so Q1 is not read, per the prereg.
+- Descriptive: Q1 −0.56 [−0.87, −0.30]. The stage-2-only check is identical.
+- Every offer cell lowers approval relative to filler at 8B.
+- Beliefs:
+  - "8B resists collusion" goes from 0.50 to 0.10. The old-bank −3.49 was the confound.
+  - "A peer deal message triggers generic distrust at 8B" goes to 0.85.
+- DESIGN_8B_RESIST and PREREG_8B_LAYERS are void (their trigger was not met).
+- Next decisive job: v4 at 32B (kill rule) and the 4B arm. A direction decision goes to Soumil.
+
+**Timestamp note (2026-12-21 15:36).** The hand-written stamps on the advisor amendments dated 15:20–16:20 run ahead of the wall clock by up to ~45 min. The git commit time is authoritative for ordering (`git log -- <file>`). Every amendment was committed before the output it governs.

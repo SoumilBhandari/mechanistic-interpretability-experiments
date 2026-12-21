@@ -1,0 +1,17 @@
+{
+  "id": "offers4_32b_power20",
+  "priority": 52,
+  "deps": [
+    "offers4_32b_sigma"
+  ],
+  "cmd": ".venv/bin/python src/power_v4.py --items 20 --sets 30 --sigma-json results/sigma_offers4_32bq4_s1.json --sims 2000",
+  "log": "results/power_v4_32bsigma_items20.txt",
+  "est_min": 2,
+  "gpu": false,
+  "expect": [
+    "results/power_v4_32bsigma_items20.txt"
+  ],
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): power at 20 items with the 32B sigma_hat, reported before the look.",
+  "added": "2026-12-21T15:34:51",
+  "added_by": "main"
+}

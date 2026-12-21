@@ -1,0 +1,20 @@
+{
+  "job_id": "offers4_8b_s2",
+  "commit": "f828e28e9a0eae161052b02da70f29f835e45321",
+  "exit": 0,
+  "ok": true,
+  "seconds": 4532.9,
+  "est_min": 80,
+  "missing_outputs": [],
+  "outputs": {
+    "results/behavior_offers4_8b_s2.csv": {
+      "bytes": 5023362,
+      "sha256": "7cc4b885f795c5040754147bbd0e45f6048df01896646e1b75acd7cbbc683791"
+    },
+    "results/behavior_offers4_8b_s2.log": {
+      "bytes": 1072,
+      "sha256": "b8a64e151bb2dfcd61d34f7e25e8704e3a9f01605a700383990c29dc834a66bd"
+    }
+  },
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 3: sigma_hat 0.479 <= 1.3 and recheck power 0.965 (boot, size 0.050) >= 0.80 -> remaining 61 test items on the same 30 sets. Read only via offers4_8b_q1 on all 81 items."
+}

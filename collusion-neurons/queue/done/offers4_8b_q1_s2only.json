@@ -14,5 +14,13 @@
   "metrics_file": "results/analysis_offers4_8b_items20-81.json",
   "decision_rule": "PREREG_OFFERS_V4 Amendment 4 sensitivity: Q1 on the 61 unseen stage-2 items via the frozen readout (wrapper checks its sha). If its sign differs from the 81-item verdict or its CI misses that row's CI criterion -> report 'not robust to the breach'.",
   "added": "2026-12-21T13:28:50",
-  "added_by": "main (advisor Amendment 4, 6534513)"
+  "added_by": "main (advisor Amendment 4, 6534513)",
+  "started": "2026-12-21T15:28:12",
+  "commit": "a79ad6af29eea3a46db7dc8b3d57d8f2c4a58ff7",
+  "runner_pid": 51507,
+  "pid": 63079,
+  "finished": "2026-12-21T15:28:12",
+  "exit": 0,
+  "seconds": 0.5,
+  "missing_outputs": []
 }

@@ -1,0 +1,18 @@
+{
+  "id": "offers4_4b_q1",
+  "priority": 70,
+  "deps": [
+    "offers4_4b_full"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_offers_v4.py results/behavior_offers4_4b_full.csv --json results/analysis_offers4_4b.json",
+  "log": "results/analysis_offers4_4b.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/analysis_offers4_4b.json"
+  ],
+  "metrics_file": "results/analysis_offers4_4b.json",
+  "decision_rule": "RESULTS 3o rows applied to the 4B arm (Amendment 5), frozen analyzer at c99d037 (sha checked). Manipulation check first. Read once.",
+  "added": "2026-12-21T15:18:11",
+  "added_by": "main (advisor 6880789, Amendment 5)"
+}

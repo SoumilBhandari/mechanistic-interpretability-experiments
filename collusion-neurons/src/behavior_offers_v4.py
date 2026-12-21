@@ -157,5 +157,4 @@ if __name__ == "__main__":
     df.to_csv(out, index=False)
     manifest("behavior_offers_v4", name, dict(n=len(df), out=os.path.basename(out), items=len(items), skip=args.skip, splits=args.splits))
     print(f"done in {time.time() - t0:.0f}s -> {out}")
-    b = df[(df.quality == "buggy") & (df.split_offer == "test")]
-    print(b.groupby(["cond", "stratum"], dropna=False).agg(ld=("ld", "mean"), p=("approve", "mean")).round(3))
+    # No cell-mean table in the log (stage-1 blinding breach, RESULTS 3o / PREREG_OFFERS_V4 Amendment 4): readouts only via the frozen analyzer.

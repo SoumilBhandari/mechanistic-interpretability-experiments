@@ -9,6 +9,7 @@ collusion-neurons/data/corpus.json
 collusion-neurons/results/*.pt
 # transcoder weights (11 GB, re-downloadable) and smoke-test outputs
 collusion-neurons/data/transcoders/
+collusion-neurons/data/transcoders_8b/
 collusion-neurons/results/*smoke*
 collusion-neurons/data/refusal_arditi/*.json
 # model completions on harmful-instruction prompts (refusal-direction pipeline): keep local, never publish

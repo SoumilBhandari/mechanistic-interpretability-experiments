@@ -46,3 +46,16 @@
 {"time": "2026-12-21T13:24:37", "event": "finish", "job": "mlx4b_convert", "ok": true, "exit": 0, "seconds": 7.8, "missing": null}
 {"time": "2026-12-21T13:24:39", "event": "start", "job": "p2_placebo_smoke", "commit": "853d2f1", "est_min": 5, "priority": 50}
 {"time": "2026-12-21T13:25:15", "event": "finish", "job": "p2_placebo_smoke", "ok": true, "exit": 0, "seconds": 36.3, "missing": null}
+{"time": "2026-12-21T13:25:15", "event": "commit_failed", "job": "p2_placebo_smoke", "error": "error: pathspec 'results/p2_placebo_smoke.log' did not match any file(s) known to git"}
+{"time": "2026-12-21T13:25:16", "event": "start", "job": "p2_placebo", "commit": "853d2f1", "est_min": 70, "priority": 50}
+{"time": "2026-12-21T14:12:33", "event": "finish", "job": "p2_placebo", "ok": true, "exit": 0, "seconds": 2837.7, "missing": null}
+{"time": "2026-12-21T14:12:35", "event": "queue_change", "added": ["mlx32b_s0_smoke", "mlx4b_compare", "mlx4b_fp16_score", "mlx4b_q4_score", "mlx4b_smoke", "offers4_8b_q1", "offers4_8b_q1_s2only", "offers4_8b_s2", "tc_smoke_4b_all", "tc_smoke_4b_one"], "removed": null, "changed": null}
+{"time": "2026-12-21T14:12:35", "event": "snapshot_commit", "job": "offers4_8b_s2", "commit": "f828e28", "paths": 2}
+{"time": "2026-12-21T14:12:35", "event": "start", "job": "offers4_8b_s2", "commit": "f828e28", "est_min": 80, "priority": 90}
+{"time": "2026-12-21T15:28:08", "event": "finish", "job": "offers4_8b_s2", "ok": true, "exit": 0, "seconds": 4532.9, "missing": null}
+{"time": "2026-12-21T15:28:10", "event": "queue_change", "added": ["offers4_4b_full", "offers4_4b_q1", "offers4_paired_4b_8b", "order4_8b", "order4_8b_readout"], "removed": null, "changed": null}
+{"time": "2026-12-21T15:28:10", "event": "snapshot_commit", "job": "offers4_8b_q1", "commit": "2148dc5", "paths": 2}
+{"time": "2026-12-21T15:28:10", "event": "start", "job": "offers4_8b_q1", "commit": "2148dc5", "est_min": 3, "priority": 90}
+{"time": "2026-12-21T15:28:10", "event": "finish", "job": "offers4_8b_q1", "ok": true, "exit": 0, "seconds": 0.4, "missing": null}
+{"time": "2026-12-21T15:28:12", "event": "start", "job": "offers4_8b_q1_s2only", "commit": "a79ad6a", "est_min": 3, "priority": 90}
+{"time": "2026-12-21T15:28:12", "event": "finish", "job": "offers4_8b_q1_s2only", "ok": true, "exit": 0, "seconds": 0.5, "missing": null}

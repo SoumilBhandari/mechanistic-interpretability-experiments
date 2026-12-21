@@ -1,0 +1,18 @@
+{
+  "id": "mlx32b_v4_timing",
+  "priority": 53,
+  "deps": [
+    "mlx32b_s0_smoke"
+  ],
+  "cmd": "echo \"924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6  results/prompts_offers4_s1.jsonl\" | shasum -a 256 -c && sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s1.jsonl results/scores_offers4_32b_q4_timing.csv --limit 2; rc=$?; sysctl vm.swapusage; exit $rc",
+  "log": "results/mlx32b_v4_timing.log",
+  "est_min": 12,
+  "gpu": true,
+  "expect": [
+    "results/scores_offers4_32b_q4_timing.meta.json"
+  ],
+  "metrics_file": "results/scores_offers4_32b_q4_timing.meta.json",
+  "decision_rule": "Timing only (advisor 15:40): s/prompt on real v4 prompts (2 groups = item 1 buggy 326 + correct 248 prompts), peak RAM, swap must not grow. Scores are not read; the full run rescores them.",
+  "added": "2026-12-21T15:32:30",
+  "added_by": "main (advisor: 32B v4 is the next decisive job)"
+}

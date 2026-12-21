@@ -1,0 +1,28 @@
+{
+  "job_id": "p2_placebo",
+  "commit": "853d2f1d0027d3708ce8c0c6e4689e4862652d3d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 2837.7,
+  "est_min": 70,
+  "missing_outputs": [],
+  "outputs": {
+    "results/causal_4b__decision__ctrl_brake_p2_collusion_perm.csv": {
+      "bytes": 9604,
+      "sha256": "fde9b448a0f10ab28f21b2791c3b4d112a84d6b4b1b7f48824b1807c45b0097c"
+    },
+    "results/causal_4b__decision__ctrl_brake_p2_neutral_matched.csv": {
+      "bytes": 9606,
+      "sha256": "0bb0f01f3929a96e769aa8d926f24c7d25175fbc72cecac70dc303d7869d59b8"
+    },
+    "results/causal_4b__decision__ctrl_brake_p2_neutral_rule.csv": {
+      "bytes": 9601,
+      "sha256": "2f52bf8c762cd35f70f31af139a05e6463d8c42544810640f2d6cec93909a075"
+    },
+    "results/p2_placebo.log": {
+      "bytes": 4084,
+      "sha256": "e560aa2c72770d2f98224889d4b833c8d84008c5be69342a3e0ce1419eedf757"
+    }
+  },
+  "decision_rule": "RESULTS \u00a73l: a placebo releases iff dLD(p6c) >= 3.31, clean iff < 1.47; case (c) stays a catch only if neutral_matched and collusion_perm are both < 3.31"
+}

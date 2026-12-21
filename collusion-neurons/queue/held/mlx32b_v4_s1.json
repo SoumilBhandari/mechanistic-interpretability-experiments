@@ -1,0 +1,18 @@
+{
+  "id": "mlx32b_v4_s1",
+  "priority": 52,
+  "deps": [
+    "mlx32b_v4_timing"
+  ],
+  "cmd": "echo \"924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6  results/prompts_offers4_s1.jsonl\" | shasum -a 256 -c && sysctl vm.swapusage; HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python src/mlx_score.py $HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-32B-4bit/snapshots/bcaaf7f538adf166c1080a2befdb4f6019f66639 results/prompts_offers4_s1.jsonl results/scores_offers4_32b_q4_s1.csv; rc=$?; sysctl vm.swapusage; [ $rc -eq 0 ] && ENV=offers4 .venv/bin/python src/mlx_v4_csv.py results/scores_offers4_32b_q4_s1.csv results/prompts_offers4_s1.jsonl results/behavior_offers4_32bq4_s1.csv --torch-ref results/behavior_offers4_8b_s1.csv",
+  "log": "results/mlx32b_v4_s1.log",
+  "est_min": null,
+  "gpu": true,
+  "expect": [
+    "results/behavior_offers4_32bq4_s1.csv",
+    "results/scores_offers4_32b_q4_s1.meta.json"
+  ],
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): unhold when mlx32b_v4_timing gives <= 1.2 s/prompt (<= ~4 h for 11,480 prompts) with no swap growth; slower -> tell the advisor (cloud bf16). Converted to the torch layout (round-trip verified on 8B s1). Then (unhold together) offers4_32b_sigma -> offers4_32b_power20 -> offers4_32b_look20.",
+  "added": "2026-12-21T15:32:30",
+  "added_by": "main; HELD pending advisor prereg + timing"
+}

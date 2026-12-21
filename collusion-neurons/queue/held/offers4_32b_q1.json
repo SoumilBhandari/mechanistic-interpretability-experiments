@@ -1,0 +1,18 @@
+{
+  "id": "offers4_32b_q1",
+  "priority": 52,
+  "deps": [
+    "mlx32b_v4_s2"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_offers_v4.py results/behavior_offers4_32bq4_s1.csv results/behavior_offers4_32bq4_s2.csv --json results/analysis_offers4_32bq4.json",
+  "log": "results/analysis_offers4_32bq4.txt",
+  "est_min": 3,
+  "gpu": false,
+  "expect": [
+    "results/analysis_offers4_32bq4.json"
+  ],
+  "metrics_file": "results/analysis_offers4_32bq4.json",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): the one 81-item read, frozen analyzer and full bars; 4-bit read as differences only (Amendment 1).",
+  "added": "2026-12-21T15:34:51",
+  "added_by": "main; HELD: unhold only on CONTINUE"
+}

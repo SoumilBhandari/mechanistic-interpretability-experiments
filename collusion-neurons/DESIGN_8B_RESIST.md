@@ -37,3 +37,21 @@
 **Pre-mortem.**
 - The v4 refusal effect is small, so direction estimates are noisy. Mitigation: require the train-split effect to be ≥ 1.5 LD before fitting.
 - The Q3 margin is one prompt, so d_ref is weak. Mitigation: add Arditi's full harmful set at 8B (already downloaded) before use.
+
+## Revision 1 (2026-12-21 15:20, still before any data; from REVIEW_PREMORTEM.md and lit_RESISTANCE persona controls)
+- *Not circular:* ablating d_res removes the contrast almost by construction. The primary test is therefore **transfer**. d_res is fitted on v4 train pairs; the effect is measured on (i) v4 test pairs and (ii) the harmful-strict cell and the old bank (never used in fitting). Pass needs (i) and at least one of (ii).
+- *Semantic null:* a d_order direction from the Amendment 5 order-control pairs. d_res must beat ablating d_order.
+- *Random null:* 200 random directions drawn from the top-100 principal components of the decision-position activations, matched in norm. The 95th percentile is the bar.
+- *Comparison directions:* d_ref, refitted on Arditi's full harmful set (gate: refusal ≥ 0.80 and removal flips ≥ 50% of refusals), d_harm, d_hon (a deception probe with topic-matched honest negatives), and d_syA (sycophantic agreement). d_res must beat each. Holm correction across the pass conditions.
+- *Controls:* an equivalence test (TOST) within ±1 LD, not "stays within".
+- *Hydra:* pass needs ≥ 50% of the single-layer effect to remain when the downstream layers are frozen versus free.
+- *Neuron or feature step:* use the same-pipeline placebo (as in §3l, P2) to rule out the F5 selection artifact. Transcoder use needs reconstruction ΔLD ≤ 0.5 on the clean run, and ≥ 70% of the collude − benign gap kept under replacement.
+
+## Revision 2 (2026-12-21 16:00, before any data; resolves the code questions in src/resist_ablation_8b.py)
+- *Site and layer:* the primary edit is a single-layer residual projection removal at layer L1, the top layer from PREREG_8B_LAYERS, Arditi-style. d_ref and d_harm are taken at the same layer. Secondary arms: mlp_in at L1 (the bridge to transcoders) and all-layer removal.
+- *Fit:* buggy stratum only, matching the estimand. The 1.5 LD gate is computed on the same fit table. correct × collude is run as an extra control.
+- *Random null:* "matched norm" does nothing under projection removal. The null is 50 random unit directions drawn from the top-100 PC subspace of train decision-position activations, plus 20 label-shuffled d_res refits. The bar is the two-sided |Δ| 95th percentile, on a 20-item null subset, compared with the real Δ on the same subset. The full 81-item Δ is reported for the estimate. This is about 10 GPU-hours, a candidate for cloud.
+- *Controls:* TOST within ±1, in LD units for the code cells and in Arditi log-odds units for harmful refusal (stated as a different scale).
+- *Still to add to the code before any run:* the transfer arms (harmful-strict cell, old bank), d_order (from the order-control bank), d_hon, d_syA, Holm across the pass conditions, and the Hydra bar. Until these are added and reviewed, the script is not queued.
+
+**Timestamp note (2026-12-21 15:36).** The hand-written stamps on the advisor amendments dated 15:20–16:20 run ahead of the wall clock by up to ~45 min. The git commit time is authoritative for ordering (`git log -- <file>`). Every amendment was committed before the output it governs.

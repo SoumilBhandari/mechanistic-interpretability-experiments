@@ -109,3 +109,47 @@ Searches covered: inverse scaling, emergent refusal, scale-dependent sycophancy,
 Also relevant: 2506.00653 (Linear Representation Transferability) shows steering vectors transfer across same-family sizes via an affine map (refusal experiments, Gemma-2 2B/9B), which is a tool for a cross-scale transfer test, not a finding about sign flips.
 
 Gap: no paper reports a same-family sign flip in refusal or collusion with a causal direction or neuron test. The 2611.39412 collusion result is a candidate but is non-monotonic in size and not a safety measure. "4B colludes, 8B resists" is not supported by the paper's own numbers.
+
+## Persona/honesty controls (2026-12-21)
+
+Scope: candidate controls for testing whether 8B collusion resistance is refusal reuse or a persona / honesty / principal-loyalty feature. Verified = arXiv abstract page fetched and key numbers read from the HTML full text unless marked. Numbers not in text are marked UNVERIFIED.
+
+### 1. Honesty / deception directions and probes
+
+1. **arXiv 2310.01405** - "Representation Engineering: A Top-Down Approach to AI Transparency" (Zou et al.). VERIFIED title/authors (abstract). Method: contrastive-pair population-level directions (reading vectors) for honesty, harmlessness, power-seeking. Key result: abstract claims honesty traction only; no numbers fetched (UNVERIFIED numerically). Control use: source of the honesty contrast-pair recipe; reuse its instructed honest/dishonest persona pairs to build d_hon.
+
+2. **arXiv 2502.03407** - "Detecting Strategic Deception Using Linear Probes" (Goldowsky-Dill et al.; ICML 2025 as "Detecting Strategic Deception with Linear Probes"). VERIFIED (HTML v1). Method: logistic regression (L2, lambda=10) on normalized residual stream, layer 22 of 80 in Llama-3.3-70B; training on Instructed-Pairs (Zou-style honest/deceptive personas). Key numbers: AUROC honest vs deceptive 0.964 (Roleplaying), 0.999 (Insider Trading Report), 0.974 (Insider Trading Confirmation), 0.983 (Sandbagging); recall at 1% FPR "95-99%" in abstract, ">96%" in Sec 5.1, and the text also says the threshold misses 4% on Roleplaying (inconsistent, flag). Failure: probe partly fires on "is scenario deception-related" (Appendix A.1) and on honest confessions of misdeeds, i.e. partly topic/morality, not pure deception. Control use: d_hon = logistic-probe direction at a mid layer of Qwen3-8B, trained on instructed pairs only (not on collusion data) to avoid leakage. Caveat: the paper itself says no deception-vs-topic control exists, so add topic-matched negatives.
+
+3. **Apollo deception probes** - the Apollo repo and the Goldowsky-Dill paper are the same line of work (github.com/ApolloResearch/deception-detection per search snippet; UNVERIFIED as a separate paper). Treat as the same control as item 2.
+
+### 2. Sycophancy mechanisms and directions, relation to refusal
+
+4. **arXiv 2509.21305** - "Sycophancy Is Not One Thing: Causal Separation of Sycophantic Behaviors in LLMs" (Vennemeyer et al.; listed EMNLP 2026). VERIFIED (HTML v2). Method: difference-in-means directions for sycophantic agreement (SyA), sycophantic praise (SyPr), genuine agreement (GA); activation addition and subspace projection-out. Models: Qwen3-30B main; LLaMA-3.1-8B and Qwen3-4B steering replication; GPT-OSS-20B and LLaMA-3.3-70B geometry. Key numbers (Qwen3-30B): SyA vs GA cosine about 0.99 in layers 2-10, about 0.6 at layer 20, about 0.07 at layer 25; SyPr vs SyA/GA below 0.2 at all layers. Removing SyA subspace drops SyA AUROC to about 0.44-0.55; removing SyPr has no effect on SyA. TruthfulQA steering (layer 46, Qwen3-30B): SyA alpha=-32 gives sycophancy -4.5 pp, GA -0.2 pp (selectivity 25.7). Selectivity table: Qwen 4B SyA 26.28 / GA 6.70; LLaMA 8B SyA 6.79 / GA 8.03. Refusal: NOT studied. Control use: d_syA at layer ~20-25 (cosine ~0.6 to 0.07 there, so the direction is distinct from GA); also projects out the GA axis for a clean agreement control.
+
+5. **Sycophancy / refusal relation** - no paper found that directly measures sycophancy-vs-refusal overlap in one model family. UNVERIFIED gap. Note the Vennemeyer paper explicitly does not test refusal, so the overlap question stays open.
+
+### 3. Persona vectors and assistant-axis / character directions
+
+6. **arXiv 2507.21509** - "Persona Vectors: Monitoring and Controlling Character Traits in Language Models" (Chen, Arditi, Sleight, Evans, Lindsey). VERIFIED (HTML v3). Method: trait named in natural language -> Claude 3.7 Sonnet generates 5 positive/negative system-prompt pairs, 40 questions; GPT-4.1-mini scores 0-100; persona vector = difference of mean residual-stream activations (response-token average) between exhibiting and non-exhibiting responses; layer chosen by steering effectiveness (layer number not given in text). Models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct only. Key numbers: prompt-projection vs later trait expression r = 0.75-0.83; finetuning shift vs trait expression r = 0.76-0.97 matched trait, cross-trait baselines 0.34-0.86. Per-model r and steering effect sizes: UNVERIFIED. Control use: a sycophancy / evil persona vector generated with the same recipe on Qwen3-8B, to test whether d_res aligns with persona vectors or only with refusal.
+
+7. **arXiv 2601.10387** - "The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models" (Lu, Gallagher, Michala, Fish, Lindsey; ICML 2026, PMLR v306). VERIFIED (HTML v1). Method: Assistant Axis = mean default-Assistant activation minus mean of role-playing role vectors, per layer, post-MLP residual; middle layer for most analyses; cosine with role PC1 above 0.60 all layers, above 0.71 at middle layer. Models: Gemma 2 27B, Qwen 3 32B, Llama 3.3 70B (Qwen at multiple sizes: UNVERIFIED, only 32B is a steering target). Key numbers: persona-prompt jailbreak success 65.3-88.5% vs baseline harmful 0.5-4.5%; activation capping (25th percentile cap, Qwen 3 32B layers 46-53 of 64) cuts harmful responses by nearly 60% with no benchmark loss; first-turn projection vs second-turn harmful rate r = 0.39-0.52. Refusal direction: NOT compared quantitatively. Control use: the Assistant Axis as the "default persona" control, to check whether resistance projects onto the assistant-vs-role axis rather than refusal. Only validated at 27-70B, so for 8B it needs recomputation (feasible with the same contrast recipe).
+
+### 4. Principal-agent / loyalty / reward-hacking directions in agents
+
+8. **arXiv 2604.01476** - "From Rebound to Remedy: Understanding and Mitigating Reward Hacking via Representation Engineering" (Wu and Tang). VERIFIED title/authors and method from abstract; models and layers not named in abstract. Method: RepE directions for shortcut, deception, evaluation awareness from contrastive pairs; shortcut direction best tracks hacking; advantage modification in GRPO beats generation-time steering. Numbers: none in abstract (UNVERIFIED). Control use: the "deception" direction from this paper is a second deception candidate; the "shortcut" direction is a task-gaming control distinct from refusal, relevant to collusion as a shortcut to reward.
+
+### 5. Safety-direction transfer across model sizes
+
+9. **arXiv 2506.00653** - "Linear Representation Transferability Hypothesis: Leveraging Small Models to Steer Large Models". VERIFIED (HTML v3). Method: affine map (A, p) fit by L2 from source to target hidden states, layer 20 for both models; mapped steering vectors used. Pair: Gemma-2-2B -> Gemma-2-9B only (Qwen not tested). Key result: transferred refusal-removal vector "has the same effect as one learned natively" (Figure 4; no success-rate numbers in text, UNVERIFIED numerically). Behavior-steering correlation between direct and transferred vectors: 0.728 (myopic-reward) to 0.981 (not-being-watched), narcissism 0.968, deontology 0.918. Control use: the cross-size mapping recipe to test whether d_res at 4B maps onto d_res at 8B, and whether a map-transferred persona/honesty vector preserves selectivity.
+
+10. **arXiv 2503.04429** - "Activation Space Interventions Can Be Transferred Between Large Language Models" (search snippet only; UNVERIFIED beyond the title and summary). Claims a mapper trained on raw activations transfers refusal and backdoor-removal interventions across Llama, Qwen and Gemma; not read in full.
+
+11. **arXiv 2507.11771** - scaling laws for activation steering (Llama-2 7B/13B/70B, refusal CAA). UNVERIFIED (search snippet only): CAA effect diminishes with size; negative steering beats positive for refusal.
+
+### Summary of implications for the control set
+
+- Current d_res is compared only against itself. Add two controls, in order:
+  1. **d_hon**: logistic honesty/deception probe (Goldowsky-Dill recipe) plus RepE honesty contrast pairs, at a mid layer of Qwen3-8B and 4B. Test with topic-matched deception-related but honest negatives, because the source paper's probe partly tracks "deception-related scenario".
+  2. **d_syA**: sycophantic agreement direction (Vennemeyer difference-in-means), taken at a layer where it separates from genuine agreement (around layer 20-25 in their Qwen3-30B; re-locate for Qwen3-8B).
+- Third, if budget allows: the Assistant Axis recomputed on Qwen3-8B with the Lu et al. contrast recipe.
+- Open gap: no paper tests sycophancy-vs-refusal or a sign flip of a safety direction across same-family sizes with a causal test. The 4B-accepts / 8B-resists pattern is not established by any paper found here.
