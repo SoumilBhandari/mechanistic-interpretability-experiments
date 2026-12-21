@@ -1,0 +1,12 @@
+fitted on 4B (buggy, 160 items): item x cell contrast SD tau = 3.38; item x wording residual rho = 2.87; wording SD collude 3.75 collab 1.38 (not used: set x cell SD is on the prereg grid)
+sigma grid: [0.4794815742682555] (from results/sigma_offers4_8b_s1.json)
+
+size at delta = 0 (2000 sims, items 20, strata 2); target [0.03, 0.07]
+ sets  sigma    boot    wild   wild2
+   30  0.479   0.073   0.660   0.061
+
+power at delta = 1.5 LD (rejection of delta = 0, two-sided; 2000 sims); boot / wild / wild2
+ sets sigma=0.479: boot  wild wild2 
+   30      0.499 0.935 0.454
+
+analytic SE of Q1 (sets only) = sqrt(2) sigma / sqrt(G): {(30, 0.4794815742682555): np.float64(0.12)}

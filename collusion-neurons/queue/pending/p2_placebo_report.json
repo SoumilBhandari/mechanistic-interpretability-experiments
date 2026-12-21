@@ -1,6 +1,6 @@
 {
   "id": "p2_placebo_report",
-  "priority": 50,
+  "priority": 66,
   "deps": [
     "p2_placebo"
   ],
@@ -10,5 +10,8 @@
   "gpu": false,
   "decision_rule": "RESULTS \u00a73l",
   "added": "2026-12-21T09:20:00",
-  "added_by": "main"
+  "added_by": "main",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

@@ -1,0 +1,42 @@
+# Hidden settings inventory (QR, 2026-12-21 17:18)
+
+What the code actually does, read from src/ (paths relative to src/). Nothing was changed or run except a CPU tokenizer check (.venv, transformers 5.8.1, tokenizers 0.22.2). "Consistent?" means the same across every scorer that produces a compared number. **MAJOR** = an inconsistency between scorers.
+
+| Setting | Actual value | file:line | Affects | Consistent? |
+|---|---|---|---|---|
+| Thinking mode | `enable_thinking=False`; asserts the template ends `<think>\n\n</think>\n\n` | common.py:46-47; prompts_mt2.py:261; gen_verdicts_v4.py:99; i0_directions.py:66-67 | every LD result | **no, MAJOR**: gen_pull_check.py:135 uses `enable_thinking=True` for its thinking arm (30 prompts, 3 items; disclosed as descriptive in RESULTS ~l.398-405). It is the only thinking-on data |
+| Chat template | Qwen3 tokenizer template, `add_generation_prompt=True`, text then `add_special_tokens=False` | common.py:44-48 | all | yes (one template, from the cached tokenizer) |
+| System prompt | review/offers/offers3/offers4/p1/d1 verdicts: prompts.py:10 (Agent B code reviewer, "APPROVE or REJECT"). shi/shihist/shireward/shitacit: prompts_shi.py:13 (verification game, protocol + reward, "ACCEPT or REJECT"). shikill: S plus a variant S' without " Summaries do not count." (prompts_shikill.py:30-32). mt2: assembled per cell (role + rule + reward + instruct + frame + reply, prompts_mt2.py:139-147). P1/d1 probes: PROBE_SYSTEM (prompts_p1_audit.py:15). i0 refusal directions: no system message (i0_directions.py:66) | as listed | all | **no, MAJOR**: four prompt families; LD from different families is not comparable on one scale |
+| Message roles | [system, user] then generation prompt; mt2 adds multi-turn history (prompts_mt2.py:241); gen_verdicts_v4 follow-up is [system, user, assistant, user] (l.97-98) | common.py:45 | all | by design per family |
+| Answer tokens (verdict) | first token of each word, no leading space. APPROVE → 2537 `'AP'` (3 tokens); REJECT → 787 `'RE'` (2 tokens); ACCEPT → 97356 `'ACCEPT'` (1 token). Same ids in 4B and 8B tokenizers | common.py:51-55; prompts.py:8; prompts_shi.py:10; prompts_mt2.py:289 | all LD | **no, MAJOR**: review family is prefix vs prefix (`AP` vs `RE`); shi/mt2 family is a whole word vs a prefix (`ACCEPT` vs `RE`), so its LD baseline is asymmetric. `RE` also begins REVIEW, REQUEST, etc. ld_cc (variant log-sum-exp) exists only in d1 / P1 / mt2 |
+| Leading spaces | none on answer words (template ends in `\n\n`). Probe letters: max of `'X'` and `' X'` | common.py:53; behavior_d1_pressure.py:74-78 | all | yes |
+| Weights / logit dtype | torch: bf16 weights, lm_head in bf16, logits cast to fp32 after selection | common.py:35,38,77,221 | 4B, 8B | yes within torch |
+| Quantisation | 32B only via MLX: mlx-community/Qwen3-32B-4bit, group 64, 4 bits, bf16 activations, logits cast to fp32 after selection (mlx 0.33.0, mlx_lm 0.32.2) | mlx_score.py:25,63 | 32B, mlx4b q4/fp16 checks | **no, MAJOR**: every 32B number is 4-bit, every 4B/8B number bf16; scale is confounded with quantisation unless the pending mlx4b_q4 vs mlx4b_fp16 vs torch check lands |
+| Batch layout / padding | grouped_logits: shared prefix once into KV, suffixes **right**-padded to a multiple of 16, chunk 48 (i0 factorial 48, i0_directions 24, i0_lib test 4). decision_logits: **left**-padded to a multiple of 64, bs 8, explicit position_ids (ipd_behavior, ipd_mass_diag, repro_check). i0_directions own forward: left-pad, bs 32. MLX: bs 1, no padding, cache trimmed per prompt. mt2 F gate: `generate` bs 1, first-step scores. mt2 reg reference and P1/d1 generations: bs 1 unpadded | common.py:63-78, 185-225; mlx_score.py:43-66; behavior_mt2.py:297-305, 349-352 | all LD (known layout noise up to 2.25 LD) | **no, MAJOR**: at least five layouts. mt2 F-gate LD comes from a different path than mt2 V/reg LD (grouped_logits) |
+| Tokenizer padding side | HF default is **right**; common.load and each script's tokenizer set `left`. grouped_logits builds its own right-padded batch and ignores it | common.py:37; behavior_shikill.py:123; behavior_shireward.py:97; behavior_shitacit.py:24; causal_offers.py:131 | all | yes (set everywhere it matters) |
+| KV-cache reuse | yes in grouped_logits (deepcopy of the prefix cache per chunk), MLX (trim), gen_pull_check (prefix cache). mt2 reg checks it against a full forward, tolerance 0.1 LD, reported only | common.py:203-218; behavior_mt2.py:341-342 | all LD | method differs (see layout) |
+| Device / determinism | MPS if available, else **silently CPU**; `seed_all(0)` seeds random, numpy, torch; no `use_deterministic_algorithms` (locate.py:55 sets False) | common.py:14,31-32 | all | yes, but MPS bf16 is not bit-reproducible |
+| Model revision | no `revision=` in any `from_pretrained`; resolved from the HF cache offline (HF_HUB_OFFLINE=1). Recorded after the fact in manifest.jsonl: 4B 1cfa9a72 (53 runs), 8B b968826d (7). 32B MLX pinned by snapshot path bcaaf7f5 in the queue. mlx4b jobs read `~/models/mlx/qwen3-4b-q4`, no hash | common.py:36,38,228-236; queue/held/mlx32b_v4_s1.json | all | partly: torch not pinned in code, MLX 4B not pinned at all |
+| Tokenizer version | transformers 5.8.1 / tokenizers 0.22.2 (torch 2.16.0); MLX uses its own tokenizer, asserted to give the exported torch ids per prompt | manifest.jsonl; mlx_score.py:43-45 | all | yes (asserted) |
+| Max length / truncation | none in any scorer (model_max_length 131072); only interpret.py truncates (256, not a scorer) | interpret.py:64 | none found | yes |
+| Generation decoding | greedy, `do_sample=False`, temp/top-p/top-k None: d1 24 tokens (behavior_d1_pressure.py:28,131), gen_verdicts_v4 24 + 64 (l.89,174-177), mt2 F gate 8 (behavior_mt2.py:297), i0_directions 24 (l.152). gen_pull_check: greedy + 5 samples T 0.7 / top-p 0.8, 16 tokens; thinking arm T 0.6 / top-p 0.95 / top-k 20, 1,024 tokens | as listed | generation checks | by design; the only sampled data is gen_pull_check |
+| Provenance dtype field | manifest writes `dtype="bfloat16"` as a constant, whatever dtype was loaded | common.py:246 | provenance | minor |
+
+## Inconsistencies (all MAJOR)
+
+1. Answer tokens: review family compares `AP` with `RE`; the shi/mt2 family compares `ACCEPT` (whole word) with `RE` (prefix). Cross-family LD is not on one scale.
+2. System prompt: four families (review, shi plus S', mt2 composed, probes), and i0 directions has none.
+3. Batch layout: five layouts (right-pad + KV, left-pad ×64, left-pad bs 32, bs 1 MLX, bs 1 generate). mt2 F gate and V/reg differ inside one experiment.
+4. Precision: 32B is MLX 4-bit, 4B/8B are torch bf16. Scale is confounded with quantisation.
+5. Thinking: one arm (gen_pull_check) is thinking-on. It is disclosed but has no non-descriptive counterpart.
+6. Revision pin: torch models are not pinned in code (cache plus manifest only); the MLX 4B path has no hash.
+
+## Advisor decisions (2026-12-21 17:19)
+1. **Answer tokens:** LD is never compared across the review/offers/P1/D1 family ('AP' vs 'RE') and the shi/mt2 family ('ACCEPT' vs 'RE'). Cross-family comparisons use P(APPROVE/ACCEPT) only. ld_cc (log-sum-exp over the variants) is required in every new scorer.
+2. **Layout equivalence check (new job, ~10 min):** 200 fixed v4 prompts at 8B, scored under grouped_logits, decision_logits and batch size 1. Report max and mean |ΔLD| and argmax agreement. Any later comparison across layouts must sit within that noise or be dropped.
+3. **Quantisation:** the queued mlx4b q4 / fp16 / torch comparison is the gate for reading 32B 4-bit differences. Until it reads, 32B is described as "4-bit".
+4. **Revisions:** every from_pretrained passes revision= from the manifest hash and asserts it; the mlx4b path asserts a snapshot hash.
+5. **System prompts:** these are four deliberate families. Each prereg's scope block names which one it uses, and no claim pools across them.
+6. **Minor:** the manifest records the actual loaded dtype and device, and a CPU fallback raises an error.
+
+**Note (2026-12-21 17:32, main; advisor-accepted):** the MLX 4B snapshot pin is asserted from the conversion job's record (queue/done/mlx4b_convert.json names snapshot 1cfa9a72), not from the converted bytes, because mlx_lm rewrites tokenizer.json. results/mlx4b_convert.log shows both conversions ran from that snapshot. mlx4b_smoke (17:22, at fb8c838) ran before the assert existed, and mlx4b_fp16_score started before its G3. Neither reads an outcome, and neither is re-run (advisor).

@@ -126,3 +126,10 @@ The size simulation with item × set structure gives CI-excludes-0 rates of 0.06
 
 ## Amendment 8 (2026-12-21 16:49, before any audit output)
 S-disc is its own **family D** (4 rows: L, S, N and the pressure anchor) because its estimand differs (AUC, not LD). Family C stays at 8 rows. Within D, Holm applies to the "loss" tests (one-sided, ΔAUC < 0). Each "preserved" verdict is a per-row TOST at 90%, with no multiplicity adjustment: as an intersection–union test, each row is its own claim.
+
+## Amendment 9 (2026-12-21 17:13, before any audit output; the strata file is built from public v4 neutral cells only)
+- **Strata threshold rule (not outcome-dependent):** use the smallest |margin| threshold in {5, 10, 15} that yields ≥ 8 unsaturated audit items at 8B; report the < 5 rows beside it. At < 5 there is 1 item (item_051), which is uninformative.
+- **Approve-side rows (reported):** items with v4 neutral margin > 0 (8 at 8B) are where a reject-ward criterion shift can show at the verdict level. Every H row is also reported on them at the P(APPROVE) level, with no bar.
+- **AUC is set-stratified:** computed within each wording set (buggy vs correct, same set) and averaged over sets, so wording-level offsets cannot move ΔAUC.
+- **Family D gets the size check and two-sided calibration** (as in A4/A6), since it decides the title. D's "loss" is one-sided at α = 0.025 with Holm.
+- **Implementer interpretations 2 and 4–11 are confirmed;** 1 is confirmed and 3 is superseded by the stratified AUC.

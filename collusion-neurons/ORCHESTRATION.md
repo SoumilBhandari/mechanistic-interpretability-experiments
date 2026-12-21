@@ -99,3 +99,6 @@ Superseded list (kept for history):
 
 ## Quality review (2026-12-21 16:29, Soumil)
 QUALITY.md defines the gates G1–G5, with G3 (code) and G4 (result) blocking, the fix authority, and the log. The quality reviewer is Opus 5.5. Haiku stays the research reader. ADVISOR_PLAYBOOK.md holds the advisor's checklists and improvement loop.
+
+## Cloud rule (2026-12-21 17:34, Soumil: "yes make the cloud role")
+The cloud (NCSA Delta) gets only what the Mac cannot do: ≥ 14B bf16, other families, and large parallel grids. It runs only after the matching Mac read passes. The exceptions, allowed early, are phase 0 (the port check) and the per-checkpoint template/tokenizer checks. Setup: cloud/delta/README.md.

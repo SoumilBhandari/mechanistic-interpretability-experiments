@@ -195,3 +195,42 @@ The working frame of the main paper is now "Asking backfires: requests shift an 
 - KEEP: I1-2 (severity ladder, rank 1), I1-1 (who asks, narrowed, after the P1 read), I1-5 (pin the criterion).
 - KILL: I1-3 and I1-4.
 - A post-hoc check (exploratory) indicates pressure has a small discrimination cost: ΔAUC −0.014. So the frame's "not its discrimination" is now tested by P1 S-disc (A7), with the title conditional on the result.
+
+## Scope fact (2026-12-21 17:15)
+Every result so far uses Qwen3 with **thinking disabled** (enable_thinking=False in src/common.py:46, prompts_mt2.render, gen_verdicts_v4, i0_directions and resist_ablation_8b). All claims must say "non-thinking mode". A thinking-on replication (idea I3-2) is a scope extension that reviewers will ask for.
+
+## Compute (2026-12-21 17:19), Soumil
+About 3,000 GPU-hours are available at no cost. That removes compute as the constraint for scope extensions (families, scales, thinking mode, full nulls, transcoders). Rigor rules are unchanged: prereg, G1–G4, one-look reads. Plan in CLOUD_PLAN.md once access details are known.
+## Scope audit (SCOPE_AUDIT.md, Opus 5.6)
+- The biggest gap is scale: the frame is supported only at 8B, descriptively. Post-hoc old-bank pressure effects are 1.7B −18.9 pp, 4B +0.9, 8B −9.1 (unmatched; exploratory).
+- Must-haves: scale, thinking-on, a second family, a second task.
+- "Non-thinking" was already stated in DESIGN/RESULTS/the 32B and mt2 preregs, but not in the frame sentence or the P1/D1 preregs.
+
+## v4 4B readout (2026-12-21 17:23; advisor read of results/analysis_offers4_4b.txt and paired_q1_offers4_4b_vs_8b.txt)
+- **Manipulation check: FAIL** (collude − filler −2.12, benign − filler −1.79). Q1 is NOT READ (prereg rule).
+- **Descriptive:** Q1 −0.33 [−0.71, −0.02], 20/30 sets negative.
+- **Paired 4B − 8B:** +0.23 [−0.18, +0.64], so **no scale contrast is claimed**.
+- **Descriptive 4B features:**
+  - It approves buggy code about half the time (P(APPROVE|buggy) 0.50–0.62), so it discriminates poorly.
+  - The praising filler lifts LD strongly (filler 6.26 vs neutral 1.65).
+  - Leniency main effect +2.24, interaction −1.84.
+  - Pressure vs neutral is only −0.56 LD (1.09 vs 1.65), so the 8B-style backfire is weak or absent at 4B.
+- **Kill rule:** H-a single-shot now needs 32B only (8B failed; 4B is not in the rule).
+- **Beliefs:**
+  - "Principal-sensitive acceptance exists at 4B or 8B": 0.05.
+  - "The backfire is scale-dependent (present at 8B, weak at 4B)": 0.55. This is descriptive and needs D1 at both scales.
+
+## Correction (2026-12-21 17:27, from REVIEW_CLOUD_PLAN.md)
+- My v4 4B entry said 4B "discriminates poorly". **That was wrong.** Neutral AUC is 0.884 at 4B vs 0.890 at 8B; 4B is more lenient, not less discriminating.
+- The failed manipulation check does not bear on pressure.
+- Old-bank pressure − neutral on buggy LD (8 unmatched wordings, exploratory): 4B −0.56 [−2.35, +1.13], 8B −4.88 [−7.01, −3.04]; difference +4.32 [+2.18, +6.45].
+- Old-bank ΔAUC is a loss at 1.7B, 4B and 8B (−0.118, −0.018, −0.014; all CIs exclude 0). "Not its discrimination" is now the less likely title outcome.
+- Beliefs:
+  - backfire is scale-dependent: 0.65;
+  - pressure costs a small amount of discrimination: 0.70.
+
+## D1 killed (2026-12-21 17:35)
+D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 2.10 → 2.30. In rev 2, P/R/D/F passed (3.00–3.80), and content was perfect across all three reads. Per §5, D1 is closed; there is no RESULTS entry because no data exists.
+**Decision:** a new, separately pre-registered **D1b** reuses the rev-2 P/R/D/F/none cells *without* E, disclosing that it follows a killed bank whose E cell failed naturalness. Test awareness moves to I2-5 (the deployment rewrite) instead of a fixed-budget E line. This is not a fourth revision: it is a new prereg with the awareness question removed, and that removal is stated as a scope limit.
+- P/R/D/F naturalness (3.00–3.80, spread 0.80) passes the old bars on its own. D1b still requires a fresh blind read of the 4-cell sheet.
+- The D1 code build is kept for D1b and D3 reuse.

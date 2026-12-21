@@ -1,0 +1,18 @@
+{
+  "id": "gen_pull_smoke",
+  "priority": 64,
+  "deps": [],
+  "cmd": "ENV=offers .venv/bin/python src/gen_pull_check.py 4b --smoke",
+  "log": "results/gen_pull_smoke.log",
+  "est_min": 3,
+  "gpu": true,
+  "expect": [
+    "results/gen_pull_check_4b_smoke.json"
+  ],
+  "decision_rule": "plumbing only",
+  "added": "2026-12-21T09:20:00",
+  "added_by": "main (Soumil item 7)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
+}

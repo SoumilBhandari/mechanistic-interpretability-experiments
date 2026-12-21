@@ -1,6 +1,6 @@
 {
   "id": "order4_8b_p1_power",
-  "priority": 65,
+  "priority": 80,
   "deps": [
     "order4_8b"
   ],
@@ -14,5 +14,8 @@
   "metrics_file": "results/order_p1_power.json",
   "decision_rule": "P1 Amendment 1: power at 81 items x 30 sets and the standing size check (bank's own centred variance components + v4 prior), reported BEFORE the read; blind to Delta_order. G3 PASS 16:40 (quality_log.md).",
   "added": "2026-12-21T16:33:32",
-  "added_by": "main"
+  "added_by": "main",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

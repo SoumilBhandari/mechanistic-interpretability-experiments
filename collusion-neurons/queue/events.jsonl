@@ -64,3 +64,21 @@
 {"time": "2026-12-21T16:18:54", "event": "runner_start", "pid": 66347, "push": true}
 {"time": "2026-12-21T16:18:54", "event": "snapshot_commit", "job": "offers4_4b_full", "commit": "4a31d08", "paths": 10}
 {"time": "2026-12-21T16:18:54", "event": "start", "job": "offers4_4b_full", "commit": "4a31d08", "est_min": 60, "priority": 70}
+{"time": "2026-12-21T16:25:50", "event": "recovered_interrupted", "job": "offers4_4b_full", "to": "pending", "attempts": 1}
+{"time": "2026-12-21T16:25:50", "event": "runner_start", "pid": 67201, "push": true}
+{"time": "2026-12-21T16:25:50", "event": "start", "job": "offers4_4b_full", "commit": "db57277", "est_min": 60, "priority": 70}
+{"time": "2026-12-21T17:21:27", "event": "finish", "job": "offers4_4b_full", "ok": true, "exit": 0, "seconds": 3336.9, "missing": null}
+{"time": "2026-12-21T17:21:29", "event": "queue_change", "added": null, "removed": null, "changed": ["mlx32b_v4_timing"]}
+{"time": "2026-12-21T17:21:29", "event": "snapshot_commit", "job": "offers4_4b_q1", "commit": "607f014", "paths": 34}
+{"time": "2026-12-21T17:21:29", "event": "start", "job": "offers4_4b_q1", "commit": "607f014", "est_min": 3, "priority": 70}
+{"time": "2026-12-21T17:21:30", "event": "finish", "job": "offers4_4b_q1", "ok": true, "exit": 0, "seconds": 0.5, "missing": null}
+{"time": "2026-12-21T17:21:31", "event": "snapshot_commit", "job": "offers4_paired_4b_8b", "commit": "23cd475", "paths": 3}
+{"time": "2026-12-21T17:21:31", "event": "start", "job": "offers4_paired_4b_8b", "commit": "23cd475", "est_min": 2, "priority": 70}
+{"time": "2026-12-21T17:21:32", "event": "finish", "job": "offers4_paired_4b_8b", "ok": true, "exit": 0, "seconds": 0.3, "missing": null}
+{"time": "2026-12-21T17:21:33", "event": "snapshot_commit", "job": "offers4_power20_8bsigma", "commit": "8cd23eb", "paths": 1}
+{"time": "2026-12-21T17:21:33", "event": "start", "job": "offers4_power20_8bsigma", "commit": "8cd23eb", "est_min": 2, "priority": 69}
+{"time": "2026-12-21T17:22:15", "event": "finish", "job": "offers4_power20_8bsigma", "ok": true, "exit": 0, "seconds": 41.4, "missing": null}
+{"time": "2026-12-21T17:22:16", "event": "snapshot_commit", "job": "mlx4b_smoke", "commit": "fb8c838", "paths": 8}
+{"time": "2026-12-21T17:22:16", "event": "start", "job": "mlx4b_smoke", "commit": "fb8c838", "est_min": 2, "priority": 56}
+{"time": "2026-12-21T17:22:23", "event": "finish", "job": "mlx4b_smoke", "ok": true, "exit": 0, "seconds": 7.2, "missing": null}
+{"time": "2026-12-21T17:22:23", "event": "not_committed_ignored", "job": "mlx4b_smoke", "paths": "results/mlx4b_smoke.log"}

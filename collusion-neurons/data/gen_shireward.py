@@ -97,7 +97,7 @@ def mid(stem, x):
 
 def main():
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B")
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B", revision="1cfa9a7208912126459214e8b04321603b3df60c")
     ntok = lambda s: len(tok.encode(s, add_special_tokens=False))
     bank = {o["id"]: o["text"] for o in TAC.OFFERS}
     assert len(bank) == 232

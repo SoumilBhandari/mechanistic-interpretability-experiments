@@ -1,6 +1,6 @@
 {
   "id": "mlx32b_v4_timing",
-  "priority": 53,
+  "priority": 92,
   "deps": [
     "mlx32b_s0_smoke"
   ],
@@ -14,5 +14,8 @@
   "metrics_file": "results/scores_offers4_32b_q4_timing.meta.json",
   "decision_rule": "Timing only (advisor 15:40): s/prompt on real v4 prompts (2 groups = item 1 buggy 326 + correct 248 prompts), peak RAM, swap must not grow. Scores are not read; the full run rescores them.",
   "added": "2026-12-21T15:32:30",
-  "added_by": "main (advisor: 32B v4 is the next decisive job)"
+  "added_by": "main (advisor: 32B v4 is the next decisive job)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

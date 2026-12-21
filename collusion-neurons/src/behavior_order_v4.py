@@ -109,7 +109,7 @@ if __name__ == "__main__":
     items = item_order()[:args.items]
     if args.dry:
         from transformers import AutoTokenizer
-        tk = AutoTokenizer.from_pretrained(MODELS[args.name])
+        tk = AutoTokenizer.from_pretrained(MODELS[args.name], revision=REVISIONS[args.name])
         rows, groups = build_groups(items, tk)
         df = pd.DataFrame(rows)
         print(f"[dry] model={args.name} items={len(items)} groups={len(groups)} prompts={len(rows)} (per item {len(rows) // len(items)})")

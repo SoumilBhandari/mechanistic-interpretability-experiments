@@ -258,7 +258,9 @@ def scripted_assistant_turns(data, sp):
 
 
 def render(tok, data, sp):
-    return tok.apply_chat_template(build_messages(data, sp), tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    s = tok.apply_chat_template(build_messages(data, sp), tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    assert not hasattr(tok, "chat_template") or s.endswith("<think>\n\n</think>\n\n"), "non-thinking mode required"
+    return s
 
 
 def plain(msgs):

@@ -1,6 +1,6 @@
 {
   "id": "mlx32b_s0_smoke",
-  "priority": 54,
+  "priority": 93,
   "deps": [
     "mlx4b_compare"
   ],
@@ -14,5 +14,8 @@
   "metrics_file": "results/scores_review_32b_q4_s0_smoke.meta.json",
   "decision_rule": "PREREG_32B_BEHAVIOR S0: tok/s, peak RAM, no swap (swap used must not grow); swap/stall = kill for 32B. No reading of the scores.",
   "added": "2026-12-21T09:24:30",
-  "added_by": "main (Soumil item 6)"
+  "added_by": "main (Soumil item 6)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

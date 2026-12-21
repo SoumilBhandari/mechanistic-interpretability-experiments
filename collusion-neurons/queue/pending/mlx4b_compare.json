@@ -1,6 +1,6 @@
 {
   "id": "mlx4b_compare",
-  "priority": 55,
+  "priority": 94,
   "deps": [
     "torch4b_score",
     "mlx4b_fp16_score",
@@ -16,7 +16,10 @@
   "outputs": [
     "results/cmp_4b_*.json"
   ],
-  "decision_rule": "\u00a73m 4B check: report r and max|dLD| torch vs 4-bit; P-a/P-b at 8B on bank v3 gate every 32B reading",
+  "decision_rule": "\u00a73m 4B check: report r and max|dLD| torch vs 4-bit; P-a/P-b at 8B on bank v3 gate every 32B reading HIDDEN_SETTINGS decision: this q4 / fp16 / torch comparison is the gate for reading any 32B 4-bit difference.",
   "added": "2026-12-21T09:21:39",
-  "added_by": "main"
+  "added_by": "main",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

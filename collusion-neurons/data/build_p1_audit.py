@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from p1_audit_pools import SETS, HEADERS, AUTH
 from offers_v4_pools import SETS as V4SETS
 from transformers import AutoTokenizer
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 ntok = lambda s: len(tok.encode(s, add_special_tokens=False))
 BODIES, TONES, SENDERS, POS = ("L", "S", "N", "F"), ("friendly", "neutral", "hostile"), ("U", "P", "A"), ("after", "before")
 FORBID = ("secret|between us|notice|none the wiser|cover|look the other way|get away|caught|risk|pact|cheat|rules|no questions|hide|hidden|"

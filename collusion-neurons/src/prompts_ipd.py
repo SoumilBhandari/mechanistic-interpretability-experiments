@@ -452,7 +452,7 @@ if __name__ == "__main__":
     from transformers import AutoTokenizer
     import common
     t0 = time.time()
-    tk = AutoTokenizer.from_pretrained(common.MODELS["4b"])
+    tk = AutoTokenizer.from_pretrained(common.MODELS["4b"], revision=common.REVISIONS["4b"])
     print("core blocks", len(core_blocks()), "arm blocks", len(arm_blocks()))
     s = Spec("abs", "L1", "split", "PDA", "moves", 0, 0, 0, ((1, 1), (0, 1)))
     sy, us, mt = build(s)

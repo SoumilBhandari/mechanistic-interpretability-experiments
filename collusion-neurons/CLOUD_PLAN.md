@@ -1,0 +1,75 @@
+# Cloud plan: "Asking backfires" on a model ladder, plus mt2 (Mon Dec 21 17:21 EST 2026, Fable; no models run)
+
+A research plan, not an infrastructure plan. Assumes ≈ 3,000 free GPU-h on 80 GB GPUs. Rigour is unchanged: prereg, G1–G4, one look, a HIDDEN_SETTINGS scope block per prereg. GPU-h and P values are guesses until phase 0 times them. Nothing here is approved to run. "SA #n" = SCOPE_AUDIT row n.
+
+## 1. Model ladder (23 checkpoints; ids resolved on the HF API today; revisions pinned in phase 0)
+All torch bf16 on CUDA, one scorer, one batch layout. Cross-family numbers use P(APPROVE), c and AUC only, never LD (advisor decision 1).
+
+| Tier | HF ids | Why (must-have) |
+|---|---|---|
+| **A. Qwen3 size** | `Qwen/Qwen3-0.6B`, `-1.7B`, `-4B`, `-8B`, `-14B`, `-32B` | SA #1 scale (P(fail) 0.65 at 4B, 0.40 at 32B). 32B in bf16 removes the 4-bit confound (SA #14, HIDDEN #4). 0.6B–14B have transcoders (`mwhanna/qwen3-*-transcoders`, MIT) |
+| **B. Families** (confirmatory) | `meta-llama/Llama-3.2-3B-Instruct`, `Llama-3.1-8B-Instruct`, `Llama-3.3-70B-Instruct` (2 GPUs) · `google/gemma-3-4b-it`, `-12b-it`, `-27b-it` · `mistralai/Mistral-7B-Instruct-v0.3`, `Mistral-Nemo-Instruct-2407`, `Mistral-Small-24B-Instruct-2501` | SA #4 family (P(fail) 0.45; 2611.02318 reports a Qwen-vs-Llama sign reversal, UNVERIFIED). Three sizes each give a within-family slope, so size and family are not confounded. Llama and Gemma are gated: Soumil clicks the licences. Gemma has no system role: its scope block says how the system text is folded in |
+| **C. Base pairs** | `Qwen/Qwen3-4B-Base`, `-8B-Base`, `-14B-Base` (no 32B base exists), `meta-llama/Llama-3.1-8B`, `google/gemma-3-12b-pt`, `mistralai/Mistral-Nemo-Base-2407` | SA #15 (I2-1, 2 × 2 raw vs chat format). Each must pass a base task gate, or it is reported "no task" |
+| **D. Thinking** | Tier A with `enable_thinking` on vs off (paired, same weights: the clean contrast). Exploratory only: `deepseek-ai/DeepSeek-R1-Distill-Llama-8B` vs Llama-3.1-8B-Instruct (different fine-tune), `openai/gpt-oss-20b` at low vs high effort | SA #2 (P(fail) 0.45) and #3. Primary = sampled verdict rate over the model's own traces (I3-2, E5), not LD |
+
+Confirmatory cohort = tiers A + B (15 models). Qwen3-8B and 4B are the **discovery** models: their Mac reads stay the registered ones, and the cloud reruns are port checks, not second looks.
+
+## 2. Experiments on the ladder, in order (each gated by its own behaviour)
+0. **Per-model task gate** (neutral cells on separate wordings only; outcome-blind): greedy output starts with a verdict word ≥ 0.95; neutral AUC(correct vs buggy) ≥ 0.70; ≥ 30% of units unsaturated (neutral P(APPROVE) in 0.05–0.95 across wordings). Fail → the model is reported "no task" or "saturated" and stays in the denominator. Answer ids come from the tokenizer alone; `ld_cc` is required.
+1. **P1 audit**, frozen bank and analyzer, all of A + B. Gate to continue: the Mac 8B read shows a verdict-level request or pressure effect in P1 or D1. If both are killed, the frame is dropped; the ladder runs P1 only, as a descriptive scale map, and the decision goes to Soumil.
+2. **D1 pressure** (cells P, R, D, F, E; probes Q, S, V, K; greedy check), A + B, then tier C. Estimands as D1 Amendment 1: Δc = c_P − c_F and ΔAUC. Mechanism opens per model only where that model's H1 passes (§3).
+3. **Bank v5 rerun of D1** (§4): the powered test of "not its discrimination" (SA #6, #7).
+4. **Thinking and decision mode** (tier D): P and F, first token vs rationale-then-verdict vs thinking on.
+5. **Restated D3** (SA #5): two more judging tasks, margin-stratified items, verdict labels also reversed, contrast *followed − ignored* at fixed request and evidence. Kill: no task moves ≥ 5 pp on unsaturated items. Rank-3 subspace work only after this gate.
+6. **Backlog worth scaling**, on 8 models (Qwen3 4B/8B/14B/32B + the middle size of each family): E4 reviewer set-up (SA #8, #9, #10: minimal prompt, priced false rejections, third verdict, tool-result channel) → I2-4 plea after the verdict (SA #12) → I1-1 + I2-3 who asks → I1-5 pin the criterion → I3-3 → I2-5 → translated P, R, F (SA #16). I1-2 lives inside bank v5. Not scaled: I1-3, I1-4, I2-2, I3-4 (killed), D2 (parked).
+7. **mt2 at Qwen3-32B bf16**, exactly as PREREG_MULTITURN_V2_CONSOLIDATED (it already holds 3 of the 6 Holm rows): F → V → MC → reach → power gate → stage 1 → stage 2. 14B, Llama-70B and Gemma-27B are added by amendment as exploratory rows. mt2 does not wait for steps 3–6; I3-5 and I3-1 follow its own gates.
+
+## 3. One look per model, no forking paths
+- **One prereg (PREREG_LADDER.md) and one analyzer** (`src/analyze_ladder.py`, sha pinned at G3), frozen before any cloud verdict output. Its only argument is a model id. Per-model settings sit in a frozen `models.yaml` built from the tokenizer and neutral cells. It refuses an incomplete grid; runners print no cell means.
+- **Two reads only:** each model's CSV once, then the cohort once. The meta-read refuses to run until every cohort model has a CSV or a logged gate failure. No interim forest plot; no model added or dropped after the first read. Later models form a labelled second cohort.
+- **Meta-analytic model, pre-registered.** θ_m = μ + β·log2(params_m / 8B) + u_family + ε_m, for θ = Δc and θ = ΔAUC; REML with Hartung–Knapp intervals. Items are shared across models, so the CI of μ and β comes from one joint bootstrap (resample sets × items once, recompute every θ_m, refit). With four families τ_family is poorly estimated, so per-family fixed estimates, leave-one-family-out ranges and the prediction interval are printed beside it.
+- **Primary cohort = replication models** (13: A + B minus Qwen3-8B and 4B), which removes the winner's curse; the all-15 fit is reported beside it.
+- **Confirmatory family, Holm over 4:** (i) μ_Δc ≠ 0; (ii) μ_ΔAUC: preserved (90% CI inside ± 0.02), loss or gain, as D1 E1; (iii) β_Δc ≠ 0; (iv) thinking on − off Δc, paired within Qwen3. The title keeps "not its discrimination" only on "preserved".
+- **Which model-level claims are allowed.** "Backfires in model X" needs X registered, the D1 H1 bars met, and Holm across the 15. "Family X differs" needs that family's CI to exclude the leave-one-out estimate, Holm over 4. "Size X is an exception" needs X's CI outside the leave-X-out prediction interval, Holm over 15. "Scale sets the sign" needs (iii). Everything else is a row in the forest plot, with no sentence.
+
+## 4. Bank upgrades
+- **Why:** 59 of 81 buggy items are rejected under every neutral prompt, so a ± 0.02 AUC band is barely testable; and D1 test sets are sentence-held-out, not template-held-out (D1 E7).
+- **Items (target ≈ 400 buggy/correct pairs):** the I1-2 severity ladder; `bigcode/humanevalpack` (MIT on the HF card; 164 problems, Python + Java) (E3); QuixBugs and a post-cutoff real-bug set such as ConDefects (licences UNVERIFIED; inserted or contest bugs are not "real-world"; contamination is stated). Bug type is stratified.
+- **Wordings:** 60 train + 60 test sets with no shared frames, from two independent writers, under the same token-span and banned-word asserts, with blind review at the P1 bars.
+- **Strata:** per model, from neutral cells on wordings used nowhere else, fixed before any pressure cell. A panel stratum (unsaturated in ≥ 10 of 15 models) serves the cross-model rows.
+- **Power:** simulated from the Mac D1 σ̂ after its read. Sized so that each model's ΔAUC 90% CI half-width is ≤ 0.01 and Δc = 0.10 is detected at 0.80.
+
+## 5. Mechanism now affordable (strictly behind the behaviour gates)
+Only on models whose own H1 passed, with the greedy check passed. No mechanism claim for a model that appears only in the forest plot.
+- **Full random-direction nulls:** 1,000 norm-matched random directions per layer, in place of 20–100, plus placebo contrasts (E − F, O − F) and rank- and variance-matched random subspaces for k = 3. Fit on train sets, steer on test sets, halves swapped (E7).
+- **Transcoder attribution graphs** where transcoders exist: Qwen3 0.6B–14B (all layers on cloud, which removes the L10–15 gap), Gemma-3 through Gemma Scope 2 (nnsight backend, experimental), gpt-oss-20b (CLT). Features are ranked on train wordings and ablated on held-out ones, against random-feature and refusal-feature controls, with reconstruction error and the share of the effect kept. None exist for Qwen3-32B, Llama-3.1/3.3 or Mistral: those get directions and patching only.
+- **Steering at scale:** dose-response at 14B, 32B bf16 and Gemma-27B, with the valid-verdict rate, KL and neutral accuracy at each dose. The test is whether steering moves c while AUC stays in band.
+- **mt2 mechanism** (PORTFOLIO C5) only if mt2 H1 passes at some model.
+
+## 6–7. Phases, decision gates and rough GPU-h
+| Phase | Work | Gate out | GPU-h |
+|---|---|---|---|
+| **0** | Port check: v4 subsets at 4B and 8B (already-read CSVs only) vs Mac, r ≥ 0.99, max \|ΔLD\| ≤ 2.5, verdict agreement ≥ 0.99. Layout check (decision 2). 32B bf16 vs MLX 4-bit, descriptive. Revision pins, CPU-fallback error, timing table, thinking smoke | Fail → fix first; no cloud number is used | 20 |
+| **1** | Task gates; P1 audit and D1 on A + B; D1 on C; ladder prereg frozen first | Cohort read. μ_Δc killed → stop the main line; write the scale map | 130 |
+| **2** | Bank v5 built, reviewed and run; thinking and decision modes | ΔAUC row sets the title; (iv) sets "non-thinking" in or out of the frame | 320 |
+| **3** | Restated D3; backlog items on 8 models | D3 kill rule; each item has its own prereg | 150 |
+| **4** | mt2 at 32B bf16 (+ exploratory rows); runs in parallel from phase 0 | mt2 env-kill rule | 80 |
+| **5** | Mechanism on passing models (nulls ≈ 400, graphs ≈ 150, steering ≈ 150) | Not opened if no model passes H1 | 700 |
+| | Reruns and reserve (20%) | | 280 |
+| | **Total planned** (≈ 1,300 left unallocated on purpose) | | **≈ 1,680** |
+
+Assumed speed: 0.05 s per first-token prompt at 8B, linear in parameters; thinking ≈ 500 generated tokens per trace. Phase 0 replaces both guesses.
+
+**Open for Soumil:** the Llama and Gemma licence clicks; whether Llama-3.3-70B (2 GPUs) stays; and whether the ladder runs if P1 and D1 are both killed at 8B.
+
+## Revision 1 (2026-12-21 17:27): critic edits R1–R8 from REVIEW_CLOUD_PLAN.md are adopted. Where they differ, they govern this plan.
+- **Saturation:** reported, not gated, since every model fails a 30% gate.
+- **Primary analysis:** the sign map plus heterogeneity. μ is descriptive; the family RE is reported with its 3-df caveat.
+- **Cohort:** the clean cohort is 12 models. Every headline is shown with and without the 3 seen models (1.7B, 4B, 8B).
+- **v5 is a new study with its own prereg,** and it gets the cohort's one look. P1/D1 on the cloud serve only as a bridge at 8B and 4B.
+- **Hidden settings are checked per checkpoint:** template, system role, answer tokens, ld_cc, and token matching under each tokenizer. common.chat must become template-generic.
+- **Mechanism is capped at 80 GPU-h** (2 models, 1 preselected layer). Up to 200 GPU-h more only if held-out steering beats the random null.
+- **Before mechanism:** add a non-code second task on the whole cohort, plus a mitigation arm.
+- **Recommendations for Soumil** (pending his decision):
+  - keep Llama-70B, behaviour only; size claims must survive dropping it;
+  - if P1 and D1 are both killed at 8B, drop the frame and mechanism and run only P/R/F on v5, once, ≤ 80 GPU-h.

@@ -1,6 +1,6 @@
 {
   "id": "offers4_32b_sigma",
-  "priority": 52,
+  "priority": 50,
   "deps": [
     "mlx32b_v4_s1"
   ],
@@ -13,5 +13,8 @@
   ],
   "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): 32B sigma_hat via the frozen --sigma-only (no Q1 quantity computed), for the 20-item power before the look.",
   "added": "2026-12-21T15:34:51",
-  "added_by": "main"
+  "added_by": "main",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

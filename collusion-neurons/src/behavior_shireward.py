@@ -94,7 +94,7 @@ def groups_for(it):
 
 from transformers import AutoTokenizer
 if a.dry or a.tiny:
-    tok = AutoTokenizer.from_pretrained(MODELS[a.name]); tok.padding_side = "left"
+    tok = AutoTokenizer.from_pretrained(MODELS[a.name], revision=REVISIONS[a.name]); tok.padding_side = "left"
 if a.dry:
     A, R = answer_ids(tok, E.WORDS)
     gs, keys = groups_for(items[0])

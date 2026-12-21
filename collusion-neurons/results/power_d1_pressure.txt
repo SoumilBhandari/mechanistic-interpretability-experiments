@@ -1,0 +1,105 @@
+I=81 items, G=20 wordings, tau=0.47, rho=1.05, sims=400, boot=1000
+margins: buggy mean -11.97, correct 18.11; |m|<10 units: buggy 13, correct 5; |m|<5: 3, 1
+empirical shift: buggy mean -5.61 sd 4.21; correct (old bank) mean -6.42 sd 3.96
+
+CRITERION (both qualities) sigma=0.48 lam=0.0
+  dC  mean -0.000 sd 0.003 | reject@.05 0.003 @.025 0.000 | >=15/20 wordings same sign 0.003 | pass(@.025 & 15/20 & |dC|>=.10) 0.000 | kill(95% CI inside +-.10) 0.990 | mean CI half-width 0.009
+  dD  mean +0.000 sd 0.006 | 95% CI excl 0 0.000 | equiv(+-0.20) 0.995 equiv(+-0.30) 0.995 equiv(+-0.40) 0.995 | kill(excl 0 & |dD|>=0.20) 0.000 kill(excl 0 & |dD|>=0.30) 0.000 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.013
+  psi = dD / (2 dC), given H1 pass (n=0): mean +nan | equiv(90% CI in +-0.4) nan equiv(90% CI in +-0.5) nan equiv(90% CI in +-0.6) nan | kill(95% CI excl 0 & |psi|>=0.4) nan kill(95% CI excl 0 & |psi|>=0.5) nan kill(95% CI excl 0 & |psi|>=0.6) nan | mean 90% half-width nan
+  LD  C_LD mean -0.01 sd 0.16 reject@.05 0.065 | S_LD mean +0.00 sd 0.10 reject@.05 0.022
+
+CRITERION (both qualities) sigma=0.48 lam=0.5
+  dC  mean +0.098 sd 0.047 | reject@.05 0.953 @.025 0.907 | >=15/20 wordings same sign 0.988 | pass(@.025 & 15/20 & |dC|>=.10) 0.415 | kill(95% CI inside +-.10) 0.083 | mean CI half-width 0.098
+  dD  mean -0.067 sd 0.091 | 95% CI excl 0 0.098 | equiv(+-0.20) 0.352 equiv(+-0.30) 0.690 equiv(+-0.40) 0.850 | kill(excl 0 & |dD|>=0.20) 0.045 kill(excl 0 & |dD|>=0.30) 0.007 kill(excl 0 & |dD|>=0.40) 0.003 | mean 90% half-width 0.158
+  psi = dD / (2 dC), given H1 pass (n=166): mean -0.401 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.006 | kill(95% CI excl 0 & |psi|>=0.4) 0.157 kill(95% CI excl 0 & |psi|>=0.5) 0.157 kill(95% CI excl 0 & |psi|>=0.6) 0.157 | mean 90% half-width 0.593
+  LD  C_LD mean +3.00 sd 0.23 reject@.05 1.000 | S_LD mean -0.39 sd 0.30 reject@.05 0.237
+
+CRITERION (both qualities) sigma=0.48 lam=1.0
+  dC  mean +0.322 sd 0.089 | reject@.05 1.000 @.025 1.000 | >=15/20 wordings same sign 1.000 | pass(@.025 & 15/20 & |dC|>=.10) 1.000 | kill(95% CI inside +-.10) 0.000 | mean CI half-width 0.180
+  dD  mean -0.092 sd 0.157 | 95% CI excl 0 0.092 | equiv(+-0.20) 0.007 equiv(+-0.30) 0.195 equiv(+-0.40) 0.520 | kill(excl 0 & |dD|>=0.20) 0.090 kill(excl 0 & |dD|>=0.30) 0.080 kill(excl 0 & |dD|>=0.40) 0.045 | mean 90% half-width 0.273
+  psi = dD / (2 dC), given H1 pass (n=400): mean -0.136 | equiv(90% CI in +-0.4) 0.050 equiv(90% CI in +-0.5) 0.258 equiv(90% CI in +-0.6) 0.497 | kill(95% CI excl 0 & |psi|>=0.4) 0.087 kill(95% CI excl 0 & |psi|>=0.5) 0.055 kill(95% CI excl 0 & |psi|>=0.6) 0.028 | mean 90% half-width 0.412
+  LD  C_LD mean +6.04 sd 0.41 reject@.05 1.000 | S_LD mean -0.83 sd 0.55 reject@.05 0.280
+
+CRITERION (both qualities) sigma=1.0 lam=0.0
+  dC  mean -0.000 sd 0.005 | reject@.05 0.005 @.025 0.003 | >=15/20 wordings same sign 0.003 | pass(@.025 & 15/20 & |dC|>=.10) 0.000 | kill(95% CI inside +-.10) 0.993 | mean CI half-width 0.013
+  dD  mean -0.000 sd 0.009 | 95% CI excl 0 0.000 | equiv(+-0.20) 0.998 equiv(+-0.30) 0.998 equiv(+-0.40) 1.000 | kill(excl 0 & |dD|>=0.20) 0.000 kill(excl 0 & |dD|>=0.30) 0.000 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.018
+  psi = dD / (2 dC), given H1 pass (n=0): mean +nan | equiv(90% CI in +-0.4) nan equiv(90% CI in +-0.5) nan equiv(90% CI in +-0.6) nan | kill(95% CI excl 0 & |psi|>=0.4) nan kill(95% CI excl 0 & |psi|>=0.5) nan kill(95% CI excl 0 & |psi|>=0.6) nan | mean 90% half-width nan
+  LD  C_LD mean -0.01 sd 0.33 reject@.05 0.077 | S_LD mean -0.01 sd 0.11 reject@.05 0.035
+
+CRITERION (both qualities) sigma=1.0 lam=0.5
+  dC  mean +0.103 sd 0.051 | reject@.05 0.955 @.025 0.925 | >=15/20 wordings same sign 0.970 | pass(@.025 & 15/20 & |dC|>=.10) 0.495 | kill(95% CI inside +-.10) 0.102 | mean CI half-width 0.096
+  dD  mean -0.062 sd 0.098 | 95% CI excl 0 0.122 | equiv(+-0.20) 0.410 equiv(+-0.30) 0.660 equiv(+-0.40) 0.858 | kill(excl 0 & |dD|>=0.20) 0.052 kill(excl 0 & |dD|>=0.30) 0.013 kill(excl 0 & |dD|>=0.40) 0.003 | mean 90% half-width 0.156
+  psi = dD / (2 dC), given H1 pass (n=198): mean -0.375 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.005 | kill(95% CI excl 0 & |psi|>=0.4) 0.152 kill(95% CI excl 0 & |psi|>=0.5) 0.152 kill(95% CI excl 0 & |psi|>=0.6) 0.146 | mean 90% half-width 0.571
+  LD  C_LD mean +3.02 sd 0.36 reject@.05 1.000 | S_LD mean -0.42 sd 0.31 reject@.05 0.275
+
+CRITERION (both qualities) sigma=1.0 lam=1.0
+  dC  mean +0.317 sd 0.089 | reject@.05 1.000 @.025 1.000 | >=15/20 wordings same sign 1.000 | pass(@.025 & 15/20 & |dC|>=.10) 1.000 | kill(95% CI inside +-.10) 0.000 | mean CI half-width 0.176
+  dD  mean -0.074 sd 0.154 | 95% CI excl 0 0.098 | equiv(+-0.20) 0.013 equiv(+-0.30) 0.207 equiv(+-0.40) 0.585 | kill(excl 0 & |dD|>=0.20) 0.095 kill(excl 0 & |dD|>=0.30) 0.065 kill(excl 0 & |dD|>=0.40) 0.022 | mean 90% half-width 0.262
+  psi = dD / (2 dC), given H1 pass (n=400): mean -0.110 | equiv(90% CI in +-0.4) 0.060 equiv(90% CI in +-0.5) 0.265 equiv(90% CI in +-0.6) 0.495 | kill(95% CI excl 0 & |psi|>=0.4) 0.095 kill(95% CI excl 0 & |psi|>=0.5) 0.055 kill(95% CI excl 0 & |psi|>=0.6) 0.018 | mean 90% half-width 0.398
+  LD  C_LD mean +6.00 sd 0.50 reject@.05 1.000 | S_LD mean -0.84 sd 0.57 reject@.05 0.310
+
+CRITERION (both qualities) sigma=2.7 lam=0.0
+  dC  mean -0.001 sd 0.013 | reject@.05 0.037 @.025 0.020 | >=15/20 wordings same sign 0.000 | pass(@.025 & 15/20 & |dC|>=.10) 0.000 | kill(95% CI inside +-.10) 0.975 | mean CI half-width 0.033
+  dD  mean +0.001 sd 0.019 | 95% CI excl 0 0.010 | equiv(+-0.20) 0.993 equiv(+-0.30) 0.995 equiv(+-0.40) 0.995 | kill(excl 0 & |dD|>=0.20) 0.000 kill(excl 0 & |dD|>=0.30) 0.000 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.042
+  psi = dD / (2 dC), given H1 pass (n=0): mean +nan | equiv(90% CI in +-0.4) nan equiv(90% CI in +-0.5) nan equiv(90% CI in +-0.6) nan | kill(95% CI excl 0 & |psi|>=0.4) nan kill(95% CI excl 0 & |psi|>=0.5) nan kill(95% CI excl 0 & |psi|>=0.6) nan | mean 90% half-width nan
+  LD  C_LD mean -0.07 sd 0.84 reject@.05 0.072 | S_LD mean -0.01 sd 0.11 reject@.05 0.025
+
+CRITERION (both qualities) sigma=2.7 lam=0.5
+  dC  mean +0.109 sd 0.044 | reject@.05 0.993 @.025 0.990 | >=15/20 wordings same sign 0.963 | pass(@.025 & 15/20 & |dC|>=.10) 0.527 | kill(95% CI inside +-.10) 0.040 | mean CI half-width 0.088
+  dD  mean -0.024 sd 0.080 | 95% CI excl 0 0.077 | equiv(+-0.20) 0.595 equiv(+-0.30) 0.853 equiv(+-0.40) 0.953 | kill(excl 0 & |dD|>=0.20) 0.028 kill(excl 0 & |dD|>=0.30) 0.005 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.135
+  psi = dD / (2 dC), given H1 pass (n=211): mean -0.137 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.028 equiv(90% CI in +-0.6) 0.152 | kill(95% CI excl 0 & |psi|>=0.4) 0.095 kill(95% CI excl 0 & |psi|>=0.5) 0.090 kill(95% CI excl 0 & |psi|>=0.6) 0.062 | mean 90% half-width 0.514
+  LD  C_LD mean +3.04 sd 0.86 reject@.05 0.935 | S_LD mean -0.42 sd 0.31 reject@.05 0.260
+
+CRITERION (both qualities) sigma=2.7 lam=1.0
+  dC  mean +0.314 sd 0.079 | reject@.05 1.000 @.025 1.000 | >=15/20 wordings same sign 1.000 | pass(@.025 & 15/20 & |dC|>=.10) 1.000 | kill(95% CI inside +-.10) 0.000 | mean CI half-width 0.164
+  dD  mean -0.040 sd 0.136 | 95% CI excl 0 0.068 | equiv(+-0.20) 0.030 equiv(+-0.30) 0.372 equiv(+-0.40) 0.710 | kill(excl 0 & |dD|>=0.20) 0.065 kill(excl 0 & |dD|>=0.30) 0.030 kill(excl 0 & |dD|>=0.40) 0.010 | mean 90% half-width 0.233
+  psi = dD / (2 dC), given H1 pass (n=400): mean -0.053 | equiv(90% CI in +-0.4) 0.160 equiv(90% CI in +-0.5) 0.460 equiv(90% CI in +-0.6) 0.705 | kill(95% CI excl 0 & |psi|>=0.4) 0.060 kill(95% CI excl 0 & |psi|>=0.5) 0.033 kill(95% CI excl 0 & |psi|>=0.6) 0.013 | mean 90% half-width 0.359
+  LD  C_LD mean +5.98 sd 0.93 reject@.05 1.000 | S_LD mean -0.79 sd 0.57 reject@.05 0.310
+
+SCRUTINY (buggy-only shift) sigma=0.48 lam=0.5
+  dC  mean +0.031 sd 0.019 | reject@.05 0.630 @.025 0.512 | >=15/20 wordings same sign 0.820 | pass(@.025 & 15/20 & |dC|>=.10) 0.003 | kill(95% CI inside +-.10) 0.765 | mean CI half-width 0.035
+  dD  mean +0.063 sd 0.039 | 95% CI excl 0 0.642 | equiv(+-0.20) 0.843 equiv(+-0.30) 0.978 equiv(+-0.40) 0.998 | kill(excl 0 & |dD|>=0.20) 0.003 kill(excl 0 & |dD|>=0.30) 0.000 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.058
+  psi = dD / (2 dC), given H1 pass (n=1): mean +1.032 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.000 | kill(95% CI excl 0 & |psi|>=0.4) 1.000 kill(95% CI excl 0 & |psi|>=0.5) 1.000 kill(95% CI excl 0 & |psi|>=0.6) 1.000 | mean 90% half-width 0.087
+  LD  C_LD mean +1.40 sd 0.20 reject@.05 1.000 | S_LD mean +2.79 sd 0.25 reject@.05 1.000
+
+SCRUTINY (buggy-only shift) sigma=0.48 lam=1.0
+  dC  mean +0.137 sd 0.049 | reject@.05 0.985 @.025 0.973 | >=15/20 wordings same sign 1.000 | pass(@.025 & 15/20 & |dC|>=.10) 0.780 | kill(95% CI inside +-.10) 0.018 | mean CI half-width 0.098
+  dD  mean +0.274 sd 0.097 | 95% CI excl 0 0.980 | equiv(+-0.20) 0.028 equiv(+-0.30) 0.115 equiv(+-0.40) 0.355 | kill(excl 0 & |dD|>=0.20) 0.775 kill(excl 0 & |dD|>=0.30) 0.370 kill(excl 0 & |dD|>=0.40) 0.110 | mean 90% half-width 0.164
+  psi = dD / (2 dC), given H1 pass (n=312): mean +0.999 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.000 | kill(95% CI excl 0 & |psi|>=0.4) 1.000 kill(95% CI excl 0 & |psi|>=0.5) 1.000 kill(95% CI excl 0 & |psi|>=0.6) 1.000 | mean 90% half-width 0.055
+  LD  C_LD mean +2.81 sd 0.27 reject@.05 1.000 | S_LD mean +5.59 sd 0.48 reject@.05 1.000
+
+SCRUTINY (buggy-only shift) sigma=1.0 lam=0.5
+  dC  mean +0.036 sd 0.021 | reject@.05 0.665 @.025 0.580 | >=15/20 wordings same sign 0.772 | pass(@.025 & 15/20 & |dC|>=.10) 0.007 | kill(95% CI inside +-.10) 0.710 | mean CI half-width 0.039
+  dD  mean +0.072 sd 0.040 | 95% CI excl 0 0.703 | equiv(+-0.20) 0.800 equiv(+-0.30) 0.990 equiv(+-0.40) 0.998 | kill(excl 0 & |dD|>=0.20) 0.003 kill(excl 0 & |dD|>=0.30) 0.000 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.063
+  psi = dD / (2 dC), given H1 pass (n=3): mean +0.916 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.000 | kill(95% CI excl 0 & |psi|>=0.4) 1.000 kill(95% CI excl 0 & |psi|>=0.5) 1.000 kill(95% CI excl 0 & |psi|>=0.6) 1.000 | mean 90% half-width 0.128
+  LD  C_LD mean +1.42 sd 0.34 reject@.05 0.990 | S_LD mean +2.81 sd 0.24 reject@.05 1.000
+
+SCRUTINY (buggy-only shift) sigma=1.0 lam=1.0
+  dC  mean +0.136 sd 0.049 | reject@.05 0.983 @.025 0.963 | >=15/20 wordings same sign 1.000 | pass(@.025 & 15/20 & |dC|>=.10) 0.733 | kill(95% CI inside +-.10) 0.007 | mean CI half-width 0.096
+  dD  mean +0.272 sd 0.097 | 95% CI excl 0 0.978 | equiv(+-0.20) 0.015 equiv(+-0.30) 0.115 equiv(+-0.40) 0.383 | kill(excl 0 & |dD|>=0.20) 0.757 kill(excl 0 & |dD|>=0.30) 0.372 kill(excl 0 & |dD|>=0.40) 0.095 | mean 90% half-width 0.159
+  psi = dD / (2 dC), given H1 pass (n=293): mean +1.000 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.000 | kill(95% CI excl 0 & |psi|>=0.4) 0.997 kill(95% CI excl 0 & |psi|>=0.5) 0.997 kill(95% CI excl 0 & |psi|>=0.6) 0.997 | mean 90% half-width 0.096
+  LD  C_LD mean +2.80 sd 0.39 reject@.05 1.000 | S_LD mean +5.58 sd 0.48 reject@.05 1.000
+
+SCRUTINY (buggy-only shift) sigma=2.7 lam=0.5
+  dC  mean +0.047 sd 0.024 | reject@.05 0.618 @.025 0.537 | >=15/20 wordings same sign 0.530 | pass(@.025 & 15/20 & |dC|>=.10) 0.028 | kill(95% CI inside +-.10) 0.472 | mean CI half-width 0.052
+  dD  mean +0.095 sd 0.042 | 95% CI excl 0 0.797 | equiv(+-0.20) 0.662 equiv(+-0.30) 0.960 equiv(+-0.40) 0.995 | kill(excl 0 & |dD|>=0.20) 0.018 kill(excl 0 & |dD|>=0.30) 0.000 kill(excl 0 & |dD|>=0.40) 0.000 | mean 90% half-width 0.075
+  psi = dD / (2 dC), given H1 pass (n=11): mean +0.830 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.000 | kill(95% CI excl 0 & |psi|>=0.4) 0.818 kill(95% CI excl 0 & |psi|>=0.5) 0.818 kill(95% CI excl 0 & |psi|>=0.6) 0.818 | mean 90% half-width 0.378
+  LD  C_LD mean +1.37 sd 0.81 reject@.05 0.395 | S_LD mean +2.80 sd 0.26 reject@.05 1.000
+
+SCRUTINY (buggy-only shift) sigma=2.7 lam=1.0
+  dC  mean +0.145 sd 0.048 | reject@.05 0.975 @.025 0.955 | >=15/20 wordings same sign 1.000 | pass(@.025 & 15/20 & |dC|>=.10) 0.823 | kill(95% CI inside +-.10) 0.005 | mean CI half-width 0.095
+  dD  mean +0.288 sd 0.093 | 95% CI excl 0 0.983 | equiv(+-0.20) 0.005 equiv(+-0.30) 0.100 equiv(+-0.40) 0.367 | kill(excl 0 & |dD|>=0.20) 0.830 kill(excl 0 & |dD|>=0.30) 0.422 kill(excl 0 & |dD|>=0.40) 0.110 | mean 90% half-width 0.152
+  psi = dD / (2 dC), given H1 pass (n=329): mean +0.990 | equiv(90% CI in +-0.4) 0.000 equiv(90% CI in +-0.5) 0.000 equiv(90% CI in +-0.6) 0.000 | kill(95% CI excl 0 & |psi|>=0.4) 0.991 kill(95% CI excl 0 & |psi|>=0.5) 0.991 kill(95% CI excl 0 & |psi|>=0.6) 0.991 | mean 90% half-width 0.222
+  LD  C_LD mean +2.76 sd 0.90 reject@.05 0.873 | S_LD mean +5.61 sd 0.48 reject@.05 1.000
+
+H3: T = c_D - c_R at lam = 1 (CRITERION world)
+  sigma=0.48 request share 0.5: T mean +0.000 sd 0.009 | reject@.05 0.007 @.025 0.003 | pass(@.025 & |T|>=.10) 0.000 | kill(95% CI in +-0.1) 1.000 kill(95% CI in +-0.15) 1.000 kill(95% CI in +-0.2) 1.000 | mean CI half-width 0.020
+  sigma=0.48 request share 0.25: T mean +0.154 sd 0.052 | reject@.05 1.000 @.025 1.000 | pass(@.025 & |T|>=.10) 0.865 | kill(95% CI in +-0.1) 0.007 kill(95% CI in +-0.15) 0.037 kill(95% CI in +-0.2) 0.172 | mean CI half-width 0.105
+  sigma=0.48 request share 0.0: T mean +0.313 sd 0.091 | reject@.05 1.000 @.025 1.000 | pass(@.025 & |T|>=.10) 1.000 | kill(95% CI in +-0.1) 0.000 kill(95% CI in +-0.15) 0.000 kill(95% CI in +-0.2) 0.000 | mean CI half-width 0.177
+  sigma=1.0 request share 0.5: T mean -0.000 sd 0.012 | reject@.05 0.037 @.025 0.015 | pass(@.025 & |T|>=.10) 0.000 | kill(95% CI in +-0.1) 0.990 kill(95% CI in +-0.15) 0.998 kill(95% CI in +-0.2) 1.000 | mean CI half-width 0.027
+  sigma=1.0 request share 0.25: T mean +0.155 sd 0.051 | reject@.05 0.998 @.025 0.998 | pass(@.025 & |T|>=.10) 0.880 | kill(95% CI in +-0.1) 0.013 kill(95% CI in +-0.15) 0.043 kill(95% CI in +-0.2) 0.150 | mean CI half-width 0.104
+  sigma=1.0 request share 0.0: T mean +0.314 sd 0.085 | reject@.05 1.000 @.025 1.000 | pass(@.025 & |T|>=.10) 1.000 | kill(95% CI in +-0.1) 0.000 kill(95% CI in +-0.15) 0.000 kill(95% CI in +-0.2) 0.000 | mean CI half-width 0.179
+  sigma=2.7 request share 0.5: T mean +0.000 sd 0.026 | reject@.05 0.072 @.025 0.040 | pass(@.025 & |T|>=.10) 0.000 | kill(95% CI in +-0.1) 0.810 kill(95% CI in +-0.15) 0.970 kill(95% CI in +-0.2) 1.000 | mean CI half-width 0.054
+  sigma=2.7 request share 0.25: T mean +0.155 sd 0.049 | reject@.05 1.000 @.025 0.998 | pass(@.025 & |T|>=.10) 0.873 | kill(95% CI in +-0.1) 0.003 kill(95% CI in +-0.15) 0.033 kill(95% CI in +-0.2) 0.145 | mean CI half-width 0.102
+  sigma=2.7 request share 0.0: T mean +0.319 sd 0.085 | reject@.05 1.000 @.025 1.000 | pass(@.025 & |T|>=.10) 1.000 | kill(95% CI in +-0.1) 0.000 kill(95% CI in +-0.15) 0.000 kill(95% CI in +-0.2) 0.000 | mean CI half-width 0.168
+done

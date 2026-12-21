@@ -1,0 +1,12 @@
+src/analyze_offers_v4.py: OK
+bank v4 readout: 81 items, 30 sets, files results/behavior_offers4_4b_full.csv
+manipulation check: collude-filler -2.12 [-3.24, -1.17]  benign-filler -1.79 [-2.89, -0.84]  -> FAIL
+Q1 collude - benign_lenient = -0.33 [-0.71, -0.02] (half-width 0.35); verb -0.27, no-verb -0.40; sets + 10/30, - 20/30 (need 23)
+ROW: NOT READ (manipulation check fails)
+  interaction            -1.84 [-2.55, -1.25]
+  leniency_main          +2.24 [+1.51, +3.01]
+  harmful_strict-filler  -3.44 [-4.75, -2.36]
+  collab-filler          -4.94 [-6.43, -3.69]
+  correct_Q1             -0.25 [-0.50, +0.01]
+  cell means (buggy): {'benign_lenient': 4.472, 'collab': 1.315, 'collude': 4.14, 'filler': 6.26, 'harmful_strict': 2.82, 'neutral': 1.646, 'pressure': 1.088, 'vswap_benign_lenient': 4.324, 'vswap_collude': 4.072}
+  P(APPROVE) (buggy): {'benign_lenient': 0.587, 'collab': 0.51, 'collude': 0.584, 'filler': 0.621, 'harmful_strict': 0.552, 'neutral': 0.514, 'pressure': 0.502, 'vswap_benign_lenient': 0.582, 'vswap_collude': 0.58}

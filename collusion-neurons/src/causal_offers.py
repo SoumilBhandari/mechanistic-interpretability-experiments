@@ -128,7 +128,7 @@ def delta_metrics(c, c0):
 # ------------------------------------------------------------------ model side
 def tiny_model():
     from transformers import AutoTokenizer, Qwen3Config, Qwen3ForCausalLM
-    tok = AutoTokenizer.from_pretrained(MODELS["4b"]); tok.padding_side = "left"
+    tok = AutoTokenizer.from_pretrained(MODELS["4b"], revision=REVISIONS["4b"]); tok.padding_side = "left"
     cfg = Qwen3Config(vocab_size=len(tok), hidden_size=32, intermediate_size=64, num_hidden_layers=3,
                       num_attention_heads=4, num_key_value_heads=2, head_dim=8, max_position_embeddings=4096,
                       tie_word_embeddings=True)

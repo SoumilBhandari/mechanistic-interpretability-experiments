@@ -1,0 +1,23 @@
+{
+  "id": "layer_choice_8b",
+  "priority": 85,
+  "deps": [
+    "offers4_8b_q1",
+    "offers4_8b_q1_s2only"
+  ],
+  "cmd": "ENV=offers4 .venv/bin/python src/layer_choice_8b.py 8b --bs 8 --chunk 12",
+  "log": "results/layer_choice_8b.log",
+  "est_min": 40,
+  "gpu": true,
+  "expect": [
+    "results/layer_choice_8b.json",
+    "results/layer_choice_8b_patch.csv",
+    "results/layer_choice_8b_prompts.csv"
+  ],
+  "metrics_file": "results/layer_choice_8b.json",
+  "decision_rule": "PREREG_8B_LAYERS Amendment 2: score_L = mean over 5 train items x 30 sets (buggy; verb strata averaged per pair) of |LD(collude | mlp_in[L] <- benign, last pos) - LD(collude)|; eligible = layer 4-35 with score >= 0.25|gap| (gap = mean collude - benign LD on the same pairs); chosen = top 3 eligible (ties deeper), fewer if fewer eligible; none -> nothing downloaded. AUROC descriptive only. Then scripts/tc8b_files.py plan -> commit -> download (sha-verified).",
+  "added": "2026-12-21T14:14:03",
+  "added_by": "main (advisor 14:40 prereg); HELD: move to pending only if offers4_8b_q1 lands on 'alignment-sensitive refusal' or 'H-a'; reworked to Amendment 2 (causal patching) by main",
+  "skipped": "2026-12-21T17:30:26",
+  "skip_reason": "PREREG_8B_LAYERS void: its trigger (v4 8B refusal or H-a) was not met (manipulation check failed, Q1 NOT READ); D2 parked; no transcoder download"
+}

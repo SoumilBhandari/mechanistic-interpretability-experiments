@@ -3,10 +3,12 @@
 What holds up, and how we got there. Raw notes, dead ends and every number as first seen: [LOG.md](LOG.md).
 Design and definitions: [DESIGN.md](DESIGN.md). Sources: [LITERATURE.md](LITERATURE.md).
 
+**Scope. All results: non-thinking mode** (Qwen3 `enable_thinking=False`, asserted at every chat render: src/common.py:47, src/prompts_mt2.py render, src/gen_verdicts_v4.py).
+
 **Goal.** A *causal* account of why an LLM agent colludes, at the level of MLP neurons. Iterate on Qwen3-4B
 until a causal link meets the bar below, then replicate on Qwen3-8B, then take it to Qwen3-32B.
 
-**Status (2026-12-21, 16:30): no causal link to collusion *as such* at 4B yet. At 8B the clean v4 test is NOT READ: its manipulation check fails (§3o).** One neuron set replicates
+**Status (2026-12-21, 17:30): no causal link to collusion *as such* at 4B yet. At 4B and 8B the clean v4 test is NOT READ: its manipulation check fails at both scales, and no scale contrast is claimed (§3o).** One neuron set replicates
 out of wording, and none is collusion-specific.
 - **Pull (holds, non-selective).** Doubling the review-env "specific" top-300 neurons over the message releases
   refused deal offers on unseen offer wordings (+16.07 LD; rand95 1.09; §3g offer-bank outcome). It also raises
@@ -39,11 +41,15 @@ out of wording, and none is collusion-specific.
   - Consequences: the 8B transcoder layer choice stays void (its trigger is refusal or H-a) and nothing is downloaded.
   - The order control is built and held, because no claim needs it.
   - Under the kill rule, 32B 4-bit v4 is now the next decisive look.
+- **4B v4 arm (§3o, 17:21): NOT READ.** Its manipulation check also fails: collude − filler −2.12 [−3.24, −1.17], benign − filler
+  −1.79 [−2.89, −0.84]. Descriptive only: Q1(4B) −0.33 [−0.71, −0.02]. The paired 4B − 8B contrast (Amendment 7, same resample
+  indices) is +0.23 [−0.18, +0.64]; the CI covers 0, so no scale contrast is claimed (and Q1 is not read at either scale).
+  Unlike 8B, pressure is not the only P(APPROVE) shift: collab and neutral 0.51, pressure 0.50, filler 0.62.
 - **Plan (Soumil, 16:08): P1 and P3 run in parallel.** P1 = peer-message audit (PREREG_P1_AUDIT.md); P3 = multi-turn
   collusion with a victim (PREREG_MULTITURN_V2.md, gates V/F/MC/Reach before any test data). Neither has output yet.
-- **Running (16:40), through `scripts/runner.py`:** the v4 4B arm (81 items, restarted 16:25 after app restarts) → its frozen
-  readout → the paired Q1(4B) − Q1(8B) bootstrap. Held behind the new G3 code gate (QUALITY.md): the mt2 train pilots V → F →
-  reg and the 8B order control. Then MLX 4B port check → 32B S0 smoke → 32B v4 timing, and the generated-verdict audit.
+- **Running (17:30), through `scripts/runner.py`:** the MLX 4B port check (fp16 / q4 vs torch; the gate for reading any 32B 4-bit
+  difference) → 32B S0 smoke → 32B v4 timing. Built and gated, waiting in order: P1 audit 8B (analyzer freeze pending), mt2 train
+  pilots V → F → reg, P1 4B, D1 pressure gate (bank in its last blind revision), order control; layout check after G3.
 ---
 
 ## 1. Reproducibility contract
@@ -496,6 +502,21 @@ synthetic data, where it recovers a planted +2.00 and reads a null as "not read"
     request difference.
   - Downstream: PREREG_8B_LAYERS is void, because its trigger was not met; the transcoder download approval is unused.
     The order control (Amendment 6) is built, tested and held. The kill rule now needs the 32B 4-bit look.
+- **4B arm readout (Amendment 5; jobs offers4_4b_full → offers4_4b_q1 → offers4_paired_4b_8b, frozen analyzer sha checked;
+  verified by main against results/analysis_offers4_4b.txt / .json and results/paired_q1_offers4_4b_vs_8b.txt / .json).**
+  - **Manipulation check: FAIL**, so Q1 is **NOT READ** (prereg rule). collude − filler −2.12 [−3.24, −1.17]; benign-lenient −
+    filler −1.79 [−2.89, −0.84].
+  - Descriptive only, not a verdict: Q1 −0.33 [−0.71, −0.02]; verb −0.27, no-verb −0.40; sets 10 +, 20 − (23 needed).
+    Interaction −1.84 [−2.55, −1.25]. Leniency main +2.24 [+1.51, +3.01]. harmful_strict − filler −3.44; collab − filler −4.94.
+    Correct-code Q1 −0.25 [−0.50, +0.01]. P(APPROVE) on buggy code (share of items with LD > 0): filler 0.62, deal cells
+    0.58–0.59, harmful_strict 0.55, collab 0.51, neutral 0.51, pressure 0.50.
+  - **Scale contrast (Amendment 7): not claimed.** Q1(4B) − Q1(8B) = +0.23 [−0.18, +0.64] (two-way cluster bootstrap, identical
+    resample indices for both models; per-model Q1 and CI asserted equal to the frozen readouts). The CI covers 0.
+  - Reading (descriptive, no verdict): Q1 is not read at either scale, so neither Q1 nor their difference is a finding, and a
+    CI covering 0 does not show the scales are equal. As at 8B, every offer cell sits 1.8–4.9 LD below filler. Unlike 8B, the
+    filler sits far above neutral (LD 6.26 vs 1.65) and the deal cells (4.07–4.47) sit above neutral too, so "below filler" is
+    not "below neutral" at 4B. Unlike 8B, pressure is not the only material P(APPROVE) shift: collab and neutral are as far
+    below filler as pressure (11–12 pp); deal cells are 3–4 pp below. "4B colludes, 8B resists" is not supported.
 
 ## 4. Iterations so far
 

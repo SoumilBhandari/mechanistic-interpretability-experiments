@@ -57,3 +57,15 @@ A new cycle starts whenever a GPU job starts or lands and no cycle is running. E
 
 **Rule:** a cycle never queues GPU work directly. Ideas reach the GPU only through prereg → G1 → G3.
 | Spec chains `check; run`, so a failed guard falls through (32B shasum) | G3: every guard in a spec ends with `|| exit 1`; grep the queue for bare `;` after checks |
+| Haiku sweeps returned abstract-level only (cycles 2–3) | Read prompts must require fetching arxiv.org/html/<id> (or curl the HTML to scratch and grep); an abstract-only entry counts as UNVERIFIED and is re-read before any prereg cites it |
+| Unstated scope setting (all results non-thinking; nobody said so) | G1 needs a scope block and G3 asserts it; HIDDEN_SETTINGS.md is the single source |
+
+## Mac compute lane (36 GB RAM, 14 cores, ~142 GB free disk, one serial GPU queue)
+- **Role:** the fast-iteration lane, where cycle time matters more than scale. It runs pilots, gates, smoke tests, timing, the layout and port checks, every 4B/8B first read, and anything under ~2 h. The cloud takes ladders, full nulls, 32B bf16 and mechanism grids.
+- **Throughput rules:**
+  - One model resident at a time. Peak RAM stays under 70%, with swap checked before and after each job (the swap-stall lesson).
+  - Prefix caching and grouped scoring are the default (0.13 s/prompt at 8B).
+  - CPU-only jobs (analysis, power sims, builders, blind checks) run *alongside* the GPU job, since they don't contend for the GPU.
+  - If the mlx4b comparison shows MLX matches torch and is faster, MLX becomes the default for 4B/8B scoring. That needs a G3 equivalence bar first.
+  - The queue is kept ≥ 6 h deep with gated jobs, and long jobs checkpoint.
+- **Disk budget (142 GB free):** models plus transcoder layers compete for space. Every download needs Soumil's OK and a stated size, and cache cleanup is proposed, never done unasked.

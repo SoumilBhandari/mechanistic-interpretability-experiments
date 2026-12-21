@@ -232,7 +232,7 @@ def main():
     from transformers import AutoTokenizer
     import common
     if a.dry:
-        tok = AutoTokenizer.from_pretrained(common.MODELS[a.name])
+        tok = AutoTokenizer.from_pretrained(common.MODELS[a.name], revision=common.REVISIONS[a.name])
         df, texts = build_table(tok)
         df["n_tokens"] = [len(tok.encode(t, add_special_tokens=False)) for t in texts]
         df.to_csv(csv, index=False)

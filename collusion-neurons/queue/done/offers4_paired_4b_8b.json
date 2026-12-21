@@ -1,0 +1,27 @@
+{
+  "id": "offers4_paired_4b_8b",
+  "priority": 70,
+  "deps": [
+    "offers4_4b_q1",
+    "offers4_8b_q1"
+  ],
+  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && .venv/bin/python src/paired_q1_v4.py --m1 results/behavior_offers4_4b_full.csv --m2 results/behavior_offers4_8b_s1.csv results/behavior_offers4_8b_s2.csv --labels 4b 8b --check-json results/analysis_offers4_4b.json results/analysis_offers4_8b.json --json results/paired_q1_offers4_4b_vs_8b.json",
+  "log": "results/paired_q1_offers4_4b_vs_8b.txt",
+  "est_min": 2,
+  "gpu": false,
+  "expect": [
+    "results/paired_q1_offers4_4b_vs_8b.json"
+  ],
+  "metrics_file": "results/paired_q1_offers4_4b_vs_8b.json",
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 7: the 4B-vs-8B scale contrast is claimed only if the 95% percentile CI of Q1(4B) - Q1(8B) (frozen two-way cluster bootstrap, same resample indices for both models, B 2000, seed 0) excludes 0. Per-model Q1/CI must match the frozen readouts (asserted).",
+  "added": "2026-12-21T15:24:42",
+  "added_by": "main (advisor cc5808a, Amendment 7)",
+  "started": "2026-12-21T17:21:31",
+  "commit": "23cd475ec43057edafe2441dbbed64b9dea247e5",
+  "runner_pid": 67201,
+  "pid": 74277,
+  "finished": "2026-12-21T17:21:32",
+  "exit": 0,
+  "seconds": 0.3,
+  "missing_outputs": []
+}

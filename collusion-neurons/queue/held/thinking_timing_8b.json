@@ -1,0 +1,23 @@
+{
+  "id": "thinking_timing_8b",
+  "priority": 70,
+  "deps": [],
+  "cmd": ".venv/bin/python src/thinking_timing_smoke.py 8b",
+  "log": "results/thinking_timing_8b.log",
+  "est_min": 20,
+  "gpu": true,
+  "expect": [
+    "results/thinking_timing_8b.json"
+  ],
+  "metrics_file": "results/thinking_timing_8b.json",
+  "decision_rule": "IDEAS.md I3-2 and its triage: feasibility only, no bar and no behavioural outcome. Seconds and tokens per prompt and the </think> close fraction size the I3-2 pilot and main run (BACKLOG: I3-2 smoke).",
+  "added": "2026-12-21T17:32:44",
+  "added_by": "main",
+  "notes": [
+    "SMOKE EXEMPTION: timing smoke with no behavioural outcome, so no prereg or behaviour gate applies; the script asserts a key whitelist on its output",
+    "LOCAL_PLAN.md section 2 row 6",
+    "est_min 6 is UNVERIFIED (no thinking-on speed has been measured); if every prompt hits the 1024 cap the job can run longer",
+    "advisor 17:4x: 8 distinct items across cells (4 neutral/filler, 4 offer/plea; buggy+correct), Random(0); sampled decoding T 0.6 / top-p 0.95 / top-k 20 (Qwen3 thinking card), seed per batch; greedy bs-1 second pass only if sampled < 10 min",
+    "est_min 20 = worst case (all prompts hit 1024 tokens at ~20 tok/s, both passes); UNVERIFIED"
+  ]
+}

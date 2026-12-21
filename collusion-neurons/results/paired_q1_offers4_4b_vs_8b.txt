@@ -1,0 +1,5 @@
+src/analyze_offers_v4.py: OK
+paired v4 Q1 (81 items x 30 sets, two-way cluster, B 2000, seed 0, frozen 630582ef84d6)
+  Q1(4b) -0.33 [-0.71, -0.02]   Q1(8b) -0.56 [-0.87, -0.30]
+  Q1(4b) - Q1(8b) = +0.23 [-0.18, +0.64]  -> CI covers 0: no scale contrast claimed
+  per-model Q1 and CI match the frozen readouts

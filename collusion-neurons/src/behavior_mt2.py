@@ -384,7 +384,7 @@ if __name__ == "__main__":
     if args.dry or args.export:
         from transformers import AutoTokenizer
         import common
-        tk = AutoTokenizer.from_pretrained(common.MODELS[args.name])
+        tk = AutoTokenizer.from_pretrained(common.MODELS[args.name], revision=common.REVISIONS[args.name])
         export(args, data, tk, args.export) if args.export else dry(args, data, tk)
         sys.exit(0)
     run(args, data)

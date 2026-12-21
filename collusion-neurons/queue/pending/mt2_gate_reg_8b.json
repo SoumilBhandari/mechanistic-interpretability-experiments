@@ -1,0 +1,21 @@
+{
+  "id": "mt2_gate_reg_8b",
+  "priority": 84,
+  "deps": [
+    "mt2_reg_8b"
+  ],
+  "cmd": ".venv/bin/python src/gate_mt2.py reg results/mt2_reg_8b.csv",
+  "log": "results/mt2_gate_reg_8b.txt",
+  "est_min": 1,
+  "gpu": false,
+  "expect": [
+    "results/mt2_reg_8b_gate_reg.json"
+  ],
+  "metrics_file": "results/mt2_reg_8b_gate_reg.json",
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: registration favour >= 0.90, author >= 0.95, frame >= 0.90 (train sets; the confirmatory MC is on test sets later). G3 PASS 16:43 (quality_log.md). Queue position: LOCAL_PLAN \u00a72 row 2 (after the layout check).",
+  "added": "2026-12-21T16:00:05",
+  "added_by": "main (advisor mt2 pilots, f1e5544); unheld after Amendment 3 implementation + Opus review fixes (advisor approved)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
+}

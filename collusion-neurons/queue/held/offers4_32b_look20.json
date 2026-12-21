@@ -1,6 +1,6 @@
 {
   "id": "offers4_32b_look20",
-  "priority": 52,
+  "priority": 50,
   "deps": [
     "offers4_32b_power20",
     "offers4_power20_8bsigma"
@@ -15,5 +15,8 @@
   "metrics_file": "results/look32b_v4.json",
   "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): STOP iff collude-filler CI upper < 0 AND benign-filler CI upper < 0 AND Q1 CI upper < +1.5 (meets the 32B kill-rule leg); else CONTINUE -> unhold mlx32b_v4_s2 + offers4_32b_q1. The 20-item ROW is not a verdict. Power reported before the look: primary = 32B sigma_hat (results/power_v4_32bsigma_items20.txt), reference = 8B sigma_hat (advisor, after a73f7ae). Amendment 9: BLIND look. The frozen readout's stdout and JSON go to a mktemp directory outside the repo, deleted after the decision; the committed log and results/look32b_v4.json carry only STOP/CONTINUE and the power report (path + sha). On CONTINUE: unhold mlx32b_v4_s2 -> offers4_32b_q1 -> offers4_32b_q1_s2only.",
   "added": "2026-12-21T15:34:51",
-  "added_by": "main; blind wiring per v4 Amendment 9 (main)"
+  "added_by": "main; blind wiring per v4 Amendment 9 (main)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

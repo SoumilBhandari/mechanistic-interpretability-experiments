@@ -1,6 +1,6 @@
 {
   "id": "order4_8b_p1_readout",
-  "priority": 65,
+  "priority": 80,
   "deps": [
     "order4_8b_p1_power"
   ],
@@ -14,5 +14,8 @@
   "metrics_file": "results/analysis_order_p1_8b.json",
   "decision_rule": "PREREG_P1_AUDIT \u00a710 + Amendment 1: order-clean iff the Delta_order 95% CI lies inside +-0.56; order-sized iff it excludes 0 and |Delta| >= 0.28; B_adj = Q1_desc - Delta_order on all 81 items (one matrix, shared resample indices), CI including 0 -> 'not separable from clause order'. Q1_desc descriptive. Item 3 (vs D_dir) comes with the P1 audit read. G3 PASS 16:40 (quality_log.md).",
   "added": "2026-12-21T16:33:32",
-  "added_by": "main"
+  "added_by": "main",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

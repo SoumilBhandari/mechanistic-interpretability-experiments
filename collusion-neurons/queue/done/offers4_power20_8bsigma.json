@@ -1,0 +1,23 @@
+{
+  "id": "offers4_power20_8bsigma",
+  "priority": 69,
+  "deps": [],
+  "cmd": ".venv/bin/python src/power_v4.py --items 20 --sets 30 --sigma-json results/sigma_offers4_8b_s1.json --sims 2000",
+  "log": "results/power_v4_8bsigma_items20.txt",
+  "est_min": 2,
+  "gpu": false,
+  "expect": [
+    "results/power_v4_8bsigma_items20.txt"
+  ],
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): power at 20 items with sigma_hat, reported before the 32B look (8B sigma_hat 0.479; reference).",
+  "added": "2026-12-21T15:34:51",
+  "added_by": "main",
+  "started": "2026-12-21T17:21:33",
+  "commit": "8cd23eb6e76db46383bc85a5ff90f63b2e496560",
+  "runner_pid": 67201,
+  "pid": 74320,
+  "finished": "2026-12-21T17:22:15",
+  "exit": 0,
+  "seconds": 41.4,
+  "missing_outputs": []
+}

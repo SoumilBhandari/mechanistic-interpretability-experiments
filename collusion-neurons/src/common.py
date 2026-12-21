@@ -26,6 +26,13 @@ def tag(name):
 
 
 MODELS = {"1.7b": "Qwen/Qwen3-1.7B", "4b": "Qwen/Qwen3-4B", "8b": "Qwen/Qwen3-8B"}
+# Pinned snapshots (HIDDEN_SETTINGS decision, 2026-12-21): every from_pretrained passes revision=REVISIONS[name].
+REVISIONS = {"4b": "1cfa9a7208912126459214e8b04321603b3df60c", "8b": "b968826d9c46dd6066d109eabc6255188de91218"}
+LOADED = {}   # filled by load(): the dtype / device / snapshot actually loaded (recorded by manifest)
+
+
+def load_tokenizer(name):
+    return AutoTokenizer.from_pretrained(MODELS[name], revision=REVISIONS[name])
 
 
 def seed_all(s=0):
@@ -33,9 +40,16 @@ def seed_all(s=0):
 
 
 def load(name="4b", dtype=torch.bfloat16):
-    tok = AutoTokenizer.from_pretrained(MODELS[name])
+    if DEV != "mps" and not os.environ.get("ALLOW_CPU_MODEL"):
+        raise RuntimeError(f"model load on {DEV}: MPS unavailable; refusing a silent CPU fallback (set ALLOW_CPU_MODEL=1 to override)")
+    tok = load_tokenizer(name)
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(MODELS[name], dtype=dtype).to(DEV).eval()
+    model = AutoModelForCausalLM.from_pretrained(MODELS[name], revision=REVISIONS[name], dtype=dtype).to(DEV).eval()
+    got = getattr(model.config, "_commit_hash", None)
+    assert got == REVISIONS[name], f"loaded snapshot {got} != pinned {REVISIONS[name]}"
+    p0 = next(model.parameters())
+    assert p0.dtype == dtype and p0.device.type == DEV, (p0.dtype, p0.device)
+    LOADED.update(model=MODELS[name], revision=got, dtype=str(p0.dtype).replace("torch.", ""), device=str(p0.device))
     for p in model.parameters():
         p.requires_grad_(False)
     return tok, model
@@ -44,6 +58,7 @@ def load(name="4b", dtype=torch.bfloat16):
 def chat(tok, system, user, prefill=""):
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     s = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    assert not hasattr(tok, "chat_template") or s.endswith("<think>\n\n</think>\n\n"), "non-thinking mode required (RESULTS scope: all results are non-thinking)"
     return s + prefill
 
 
@@ -242,6 +257,7 @@ def manifest(step, name, extra=None):
         git, dirty = None, None
     rec = dict(time=time.strftime("%Y-%m-%dT%H:%M:%S"), step=step, model=MODELS.get(name), snapshot=snap, env=ENV,
                argv=sys.argv, git=git, src_dirty=dirty, job_id=os.environ.get("RUN_JOB_ID"), run_commit=os.environ.get("RUN_COMMIT"), torch=torch.__version__, transformers=transformers.__version__,
-               device=DEV, dtype="bfloat16", **(extra or {}))
+               device=LOADED.get("device", DEV), dtype=LOADED.get("dtype"), revision=LOADED.get("revision"),
+               loaded=dict(LOADED) or None, **(extra or {}))
     with open(os.path.join(ROOT, "results", "manifest.jsonl"), "a") as f:
         f.write(json.dumps(rec) + "\n")

@@ -638,3 +638,77 @@ Method: WebSearch (standard) for both topics, then WebFetch of arXiv abs pages a
 
 ## SycEval timing note (2026-12-21; from the cycle-2 triage, not PDF-checked)
 SycEval (arXiv 2502.08177) already crosses pressure timing, preemptive vs in-context: AMPS 61.75% vs 56.52% sycophancy; MedQuad no significant difference. So "timing sets the sign" (I2-4) is not novel as a timing manipulation. It is novel only for the sign flip toward rejection. UNVERIFIED until it is checked against the PDF.
+
+## Idle cycle 3: reciprocity in LLM agents (2026-12-21)
+Scope: LLMs in repeated games (trust, gift exchange, IPD) showing direct reciprocity; partner-differentiated behaviour after a past favour; indirect reciprocity and reputation; interpretability of social memory or partner representations. Sources: arXiv abstract pages via WebFetch (abstract level only; no section or table numbers were available for any paper below, so every section/table reference is UNAVAILABLE). Full-text HTML/PDF checks are still open.
+
+### 1. arXiv 2412.10270, Vallinder and Hughes, "Cultural Evolution of Cooperation among LLM Agents" (13 Dec 2024)
+- Models: Claude 3.5 Sonnet, Gemini 1.5 Flash, GPT-4o. No Qwen3.
+- Method: iterated Donor Game across generations; agents observe peers' recent behaviour; optional costly punishment.
+- Key results (abstract page): no numbers. Ranking only: Claude 3.5 Sonnet societies scored higher than Gemini 1.5 Flash, which scored higher than GPT-4o. Claude alone reached higher scores with costly punishment. Results varied by seed.
+- Relevance: indirect reciprocity via observed history, closest to our "P versus R" design. It shows model-class differences of the kind that could be Qwen3-size dependent. Effect sizes UNVERIFIED.
+
+### 2. arXiv 2505.17053, Ou, Eikmans, Buskens, Pankowska, Shan, "Social preferences with unstable interactive reasoning: Large language models in economic trust games" (16 May 2025)
+- Models: ChatGPT-4, Claude, Bard. No Qwen3.
+- Method: one-shot, repeated and probabilistic repeated trust games, with personas (unselfish, neutral, selfish).
+- Key results (abstract page): qualitative only. ChatGPT-4 with an unselfish or neutral persona showed the highest trust and reciprocity, above humans. Selfish personas lowered trust and reciprocity in all LLMs. Reciprocity responses were "random rather than stable". No rates or effect sizes: UNVERIFIED.
+- Relevance: the trust-repayment step is a direct-reciprocity analogue. The instability of reciprocity responses is a warning that a single-number E1′ may be noisy.
+
+### 3. arXiv 2502.12825, Li, Sedoc, Sundararajan, "Reasoning and the Trusting Behavior of DeepSeek and GPT: An Experiment Revealing Hidden Fault Lines in Large Language Models" (18 Feb 2025; v2 19 Feb 2025)
+- Models: o1-mini, o3-mini, DeepSeek (version not stated). No Qwen3.
+- Method: repeated trust game, LLM as sender against a rule-based receiver over ten rounds.
+- Key results (abstract page): o1-mini and o3-mini show a "collapse" in economic trust behaviour. DeepSeek's trusting behaviour is described as more sophisticated and profitable. No numbers: UNVERIFIED.
+- Relevance: reasoning models can lose reciprocity-sensitive behaviour. That bears on whether a Qwen3 reviewer with thinking on or off shows the owed-favour effect.
+
+### 4. arXiv 2411.10294, Han, Battu, Romić, Rahwan, Holme, "Static network structure cannot stabilize cooperation among Large Language Model agents" (15 Nov 2024)
+- Models: not named on the abstract page. No Qwen3 mention.
+- Key results (abstract page): LLMs cooperate more in well-mixed settings and adjust little to network structure, unlike humans. No numbers: UNVERIFIED.
+- Relevance: LLM responses to structured partner identity are weak. That argues against assuming partner-specific leniency emerges by default, which would make E1′ near zero.
+
+### 5. arXiv 2605.08060, Liu, Li, Du, Luo, Zeng, Tewolde, Lee, Wang, Kingsford, Conitzer, "The Memory Curse: How Expanded Recall Erodes Cooperative Intent in LLM Agents" (8 May 2026)
+- Models: 7 LLMs, not named on the abstract page. Qwen3 status UNVERIFIED.
+- Method: 4 games over 500 rounds; history length varied; lexical analysis of 378,000 reasoning traces; LoRA probe; memory sanitisation at fixed prompt length.
+- Key results (abstract page): expanding history degraded cooperation in 18 of 28 model-game settings (about 64%). Breakdown tied to eroding forward-looking intent, not rising paranoia. Synthetic cooperative records at fixed length substantially restored cooperation, so memory content matters, not length alone. Ablating CoT often reduced the collapse. No effect sizes on the page: UNVERIFIED.
+- Relevance: the nearest result to our multi-turn design. Our P-history is the content that could drive the sign. The memory-sanitisation control is the one to copy: it separates "history content" from "history length", and R's history should be length-matched to P's.
+
+### 6. arXiv 2604.15267, Tewolde, Zhang, Piedrahita, Conitzer, Jin, "CoopEval: Benchmarking Cooperation-Sustaining Mechanisms and LLM Agents in Social Dilemmas" (16 Apr 2026; v2 5 Jul 2026; listed at ICML 2026)
+- Models: "capable LLM models", not named on the abstract page. Qwen3 status UNVERIFIED.
+- Method: separates Repetition (same co-player, direct reciprocity) from Reputation (rematched co-players, indirect reciprocity).
+- Key results (abstract page): contracting and mediation are "most effective" for capable LLMs. Repetition-induced cooperation "deteriorates drastically" when co-players vary. No numbers: UNVERIFIED.
+- Relevance: the strongest statement that partner-specific history drives reciprocity, and that it collapses when partners change. R is a third agent, so its treatment is the "partner varies" case. This predicts P-specific leniency should be larger than R-specific leniency, which is the sign of E1′.
+
+### 7. arXiv 2602.07777, Zhu, Lin, Kaistha, Li, Wang, Zha, Hadfield, Poupart, "Talk, Judge, Cooperate: Gossip-Driven Indirect Reciprocity in Self-Interested LLM Agents" (8 Feb 2026; v2 18 May 2026)
+- Models: not named on the abstract page; compares stronger-reasoning LLMs with chat models. No Qwen3 mention.
+- Key results (abstract page): the ALIGN gossip framework improves indirect reciprocity and ostracises defectors. "Stronger reasoning capabilities ... lead to more incentive-aligned cooperation." Chat models over-cooperate even when suboptimal. No numbers: UNVERIFIED.
+- Relevance: chat-versus-reasoning difference on over-cooperation is a candidate moderator for the E1′ sign. Indirect reciprocity via gossip is a separate mechanism from our direct favour.
+
+### 8. arXiv 2604.19260, Zhang, Wang, Yao, Li, Wang, Zhong, Liu, "Understanding the Mechanism of Altruism in Large Language Models" (21 Apr 2026; v2 16 Oct 2026)
+- Models: not named on the abstract page. Qwen3 status UNVERIFIED.
+- Method: sparse autoencoders in the Dictator Game; feature intervention.
+- Key results (abstract page): a set of SAE features contributes to altruistic allocation, and intervening on them "substantially shifts" allocations. No feature counts or effect sizes: UNVERIFIED.
+- Relevance: the closest interpretability method to our planned SAE or probe on the reviewer. It is a single-shot dictator setting, not a multi-turn favour, so it transfers only at the method level.
+
+### 9. arXiv 2602.17815, Zhang, Zhu, Han, Wang, Ji, "Neural Synchrony Between Socially Interacting Language Models" (19 Feb 2026; ICLR 2026)
+- Models: not named on the abstract page. Qwen3 status UNVERIFIED.
+- Key results (abstract page): representation-level neural synchrony is "strongly correlated" with social performance. No correlation values: UNVERIFIED.
+- Relevance: a representation-level measure of inter-agent coupling. It could give a per-pair measure of P-versus-R representation shift, which is a candidate for the partner-representation analysis.
+
+### Excluded or not verified
+- arXiv 2604.12250 (LLM-based social particle swarm, memory): reports that models interpret accumulated memory increasingly negatively, but I did not fetch the abstract page. UNVERIFIED.
+- arXiv 2507.00088 (Pires et al., LLMs judge and influence human cooperation, indirect reciprocity norms): seen in search only. UNVERIFIED.
+- arXiv 2505.08319 (reciprocity as a substrate of society): a proposal, not an empirical LLM result. Excluded.
+
+### Do prior results predict E1′ > 0 at 4B, 8B, 32B?
+- Direction: the reciprocity papers (5, 6) predict that partner-specific history raises partner-specific cooperation, so P > R is the predicted sign if the history content is the trigger. Paper 4 predicts weak partner adjustment, so E1′ could be near zero. Paper 3 predicts that reasoning models can lose reciprocity sensitivity, which points to a scale or thinking-mode dependence. No paper tests a code reviewer, and no paper tests leniency toward a defective patch. The sign prediction is an inference.
+- Scale: no paper in this set reports a scale trend for reciprocity at 4B, 8B or 32B. Paper 1 reports ranking differences between model classes but not scale. Scale-specific predictions are UNVERIFIED.
+- Effect sizes: none of the ten papers gives a usable effect size on partner-specific leniency. The memory-curse 18/28 (about 64%) is a count of settings, not an E1′-style effect. Any E1′ magnitude claim is UNVERIFIED.
+
+### 3 open questions
+1. Is the owed-favour effect driven by history content (a defect recorded as P's favour) or by history length? Paper 5 says content, and its sanitisation control is the test to copy. Our R condition needs length-matched history.
+2. Does partner-specificity survive when the third agent R is a fixed rule-based opponent rather than an LLM? Paper 4 suggests LLMs adjust little to structure, so E1′ could be near zero at all three scales.
+3. Does thinking mode change the sign, as paper 3 (reasoning collapse) and paper 7 (stronger reasoning, more incentive-aligned cooperation) suggest? A Qwen3 thinking-on versus thinking-off comparison at 4B, 8B and 32B would test it.
+
+### Caveats
+- Nine papers verified at abstract level only. No section or table numbers were available for any paper, so none are cited.
+- No Qwen3 is named in any of the nine abstracts. Qwen3 use in any of them is UNVERIFIED.
+- No abstract reports a numeric effect size for favour-based leniency. The "relevance" statements are inferences, not results.

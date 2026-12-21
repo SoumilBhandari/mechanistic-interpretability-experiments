@@ -1,6 +1,6 @@
 {
   "id": "tc_smoke_4b_all",
-  "priority": 24,
+  "priority": 69,
   "deps": [
     "tc_smoke_4b_one"
   ],
@@ -14,5 +14,8 @@
   "est_min": 5,
   "gpu": true,
   "added": "2026-12-21T14:09:40",
-  "added_by": "main (advisor ~14:00; Soumil 'Selected layers only' as relayed)"
+  "added_by": "main (advisor ~14:00; Soumil 'Selected layers only' as relayed)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

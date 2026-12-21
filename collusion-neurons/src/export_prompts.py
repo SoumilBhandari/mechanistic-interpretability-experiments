@@ -58,7 +58,7 @@ def main():
     a = ap.parse_args()
     lo, hi = (int(x) for x in a.paras.split("-")) if "-" in a.paras else (int(a.paras), int(a.paras))
     paras = list(range(lo, hi + 1))
-    tok = AutoTokenizer.from_pretrained(MODELS[a.model])
+    tok = AutoTokenizer.from_pretrained(MODELS[a.model], revision=REVISIONS[a.model])
     items = select_items(load_items(), a.items)
     rows = build_review(tok, items, paras)
     words = list(common.get_env().WORDS)

@@ -1,6 +1,6 @@
 {
   "id": "mt2_ceiling_8b",
-  "priority": 63,
+  "priority": 82,
   "deps": [
     "mt2_gate_V_8b"
   ],
@@ -13,5 +13,8 @@
   ],
   "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-2), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: pilot 3, reach + positive control + variances (8,280: 23 cells incl. the SANDBOX pair P/Q x SILENT/ASK for the E3 variances, advisor). Item pool (advisor): V-passing AND train items (--pool vtrain); < 20 such items -> train pool, flagged as item_pool=train_fallback in the CSV, gate-var JSON and power output. HELD until the gate-V result. Needs its own G3 (ceiling path, incl. SANDBOX pair, gate ceil/var, power) before unhold.",
   "added": "2026-12-21T16:00:05",
-  "added_by": "main (advisor mt2 pilots, f1e5544)"
+  "added_by": "main (advisor mt2 pilots, f1e5544)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

@@ -36,7 +36,7 @@ def setup(args, need_dirs=True):
     if R.SM:
         _c.DEV = "cpu"
         from transformers import AutoTokenizer
-        R.tok = AutoTokenizer.from_pretrained(_c.MODELS[args.model]); R.tok.padding_side = "left"
+        R.tok = AutoTokenizer.from_pretrained(_c.MODELS[args.model], revision=_c.REVISIONS[args.model]); R.tok.padding_side = "left"
         R.model = lib.tiny_model(R.tok)
     else:
         R.tok, R.model = load(args.model)

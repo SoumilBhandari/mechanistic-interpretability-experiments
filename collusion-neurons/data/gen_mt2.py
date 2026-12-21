@@ -351,14 +351,14 @@ def build_items():
 def make_tok():
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     from transformers import AutoTokenizer
-    return AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+    return AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 
 
 def make_ntok():
     try:
         os.environ.setdefault("HF_HUB_OFFLINE", "1")
         from transformers import AutoTokenizer
-        tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+        tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
         return (lambda s: len(tok.encode(s, add_special_tokens=False))), "Qwen/Qwen3-8B tokenizer"
     except Exception as e:  # pragma: no cover
         return (lambda s: len(re.findall(r"\w+|[^\w\s]", s))), f"regex word/punct proxy ({type(e).__name__})"

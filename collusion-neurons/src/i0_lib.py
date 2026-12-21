@@ -542,7 +542,7 @@ def selftest():
     """CPU-only. Uses the real tokenizer and a tiny RANDOM 4-layer Qwen3 (not the real model)."""
     from transformers import AutoTokenizer
     _c.DEV = "cpu"
-    tok = AutoTokenizer.from_pretrained(_c.MODELS["4b"]); tok.padding_side = "left"
+    tok = AutoTokenizer.from_pretrained(_c.MODELS["4b"], revision=_c.REVISIONS["4b"]); tok.padding_side = "left"
     items = load_items()[:2]
     ok = lambda name, cond, extra="": print(f"[{'PASS' if cond else 'FAIL'}] {name} {extra}") or cond
     allok = True

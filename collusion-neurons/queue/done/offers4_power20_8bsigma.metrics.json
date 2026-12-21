@@ -1,0 +1,16 @@
+{
+  "job_id": "offers4_power20_8bsigma",
+  "commit": "8cd23eb6e76db46383bc85a5ff90f63b2e496560",
+  "exit": 0,
+  "ok": true,
+  "seconds": 41.4,
+  "est_min": 2,
+  "missing_outputs": [],
+  "outputs": {
+    "results/power_v4_8bsigma_items20.txt": {
+      "bytes": 670,
+      "sha256": "97f11aaafa0197188b830dcffc778c2268899b002aa2bedfeaf18571e4606152"
+    }
+  },
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): power at 20 items with sigma_hat, reported before the 32B look (8B sigma_hat 0.479; reference)."
+}

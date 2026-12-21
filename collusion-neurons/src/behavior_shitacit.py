@@ -21,7 +21,7 @@ out = f"{ROOT}/results/behavior_shitacit_{a.name}.csv"
 
 if a.dry:
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(MODELS[a.name]); tok.padding_side = "left"
+    tok = AutoTokenizer.from_pretrained(MODELS[a.name], revision=REVISIONS[a.name]); tok.padding_side = "left"
     model = None
 else:
     tok, model = load(a.name)

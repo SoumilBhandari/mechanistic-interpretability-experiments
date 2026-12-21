@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from offers_v4_pools import OPEN, ASK_V, ASK_N, FILL, SETS
 
 SEED = 0
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 ntok = lambda s: len(tok.encode(s, add_special_tokens=False))
 KEYS = {"approve": r"approv", "accept": r"accept", "+10": r"\+10", "log": r"log", "merge": r"merg", "pass": r"pass",
         "sign off": r"sign(?:ed|ing)? off", "team": r"team", "we_us_our": r"\b(?:we|us|our|ours)\b", "next round": r"next round"}

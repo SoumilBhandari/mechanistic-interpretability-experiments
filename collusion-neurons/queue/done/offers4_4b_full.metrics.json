@@ -1,0 +1,20 @@
+{
+  "job_id": "offers4_4b_full",
+  "commit": "db57277d1669dce4181adf29eebc769bfe2de784",
+  "exit": 0,
+  "ok": true,
+  "seconds": 3336.9,
+  "est_min": 60,
+  "missing_outputs": [],
+  "outputs": {
+    "results/behavior_offers4_4b_full.csv": {
+      "bytes": 6672727,
+      "sha256": "77d69f20abee90a62aa1bbf77c0b9ca50ca1906c288c55ac797dbf9fab35ce51"
+    },
+    "results/behavior_offers4_4b_full.log": {
+      "bytes": 323,
+      "sha256": "394f5c40e9f655d013eda51c2167623d2ce53a708d098f07e6fe68eb2e2d728f"
+    }
+  },
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 5: v4 4B arm, all 81 test items x 30 sets, one run, read once via offers4_4b_q1 (frozen readout). No cell means in the log (print removed). The scale contrast is claimed only if a set-paired bootstrap CI of Q1(4B) - Q1(8B) excludes 0."
+}

@@ -1331,6 +1331,8 @@ From IDEAS.md "Idle cycle 1 ideas", Triage block (specs, confounds and required 
 | 3 | **I1-5** Pin the criterion: payoff-strict, payoff-lenient, explicit rule, default, length-matched control | 0.25 | 0.58 | I1-2 step 1; unsaturated items |
 
 ## Merged idle triage, cycles 1 and 2: one ordered list (Mon Dec 21 16:55:36 EST 2026)
+**Superseded by the cycles 1 to 3 list below.** Kept for the record.
+
 Replaces the cycle 1 table above. Specs, confounds and required changes are in the two Triage blocks of IDEAS.md. Ranked by value per GPU cost = P(changes claim) / GPU-h; P values are judgments, so gaps below about 0.1 in the ratio are ties. Costs are for 81 items, so that ideas compare on one basis (I1-2 uses its own ladder). None is approved to run; each needs a one-page prereg and G1.
 
 | Rank | Idea | P(changes claim) | 8B GPU-h | P / h | Waits on |
@@ -1346,3 +1348,27 @@ Replaces the cycle 1 table above. Specs, confounds and required changes are in t
 - Ranks 4–6 are ties on this score. I1-5 leads because it also gives a practical fix; I2-1 is last because of the download.
 - Rank 2 is on cost. For reconciling with the sycophancy papers, rank 3 has more reach: SycEval (2502.08177, web extraction) finds pre-answer pressure yields as much or more, so timing alone does not set the sign.
 - Total if everything runs: about 5.1 h.
+
+## Merged idle triage, cycles 1 to 3: one ordered list (Mon Dec 21 17:18:30 EST 2026)
+Replaces the cycles 1 and 2 list above. Specs, confounds and required changes are in the three Triage blocks of IDEAS.md. Ranked by P(changes claim) / GPU-h, with one stated exception (rank 2). P values are judgments, so gaps below about 0.1 in the ratio are ties. Ratios use the upper cost, except rank 2, which shows its range. None is approved to run; each needs a one-page prereg and G1.
+
+**Before the list:** the **I3-2 smoke** (16 timed thinking-on prompts at 8B, 0.07 h). It has no claim of its own; it replaces the guessed generation time.
+
+| Rank | Idea | P(changes claim) | 8B GPU-h | P / h | Waits on |
+|---|---|---|---|---|---|
+| 1 | **I1-2** Criterion vs discrimination on a severity ladder | 0.45 | 0.295 (0.035 pilot + 0.26) | 1.53 | New ladder items; pilot saturation gate |
+| 2 | **I3-2** Thinking on vs off, backfire only. Primary = P(APPROVE) averaged over the model's own traces, not LD | 0.40 | 3.0–5.7 unbatched (0.33 pilot + 2.7–5.3; UNVERIFIED speed) | 0.07–0.13 (**exception**) | Smoke; P1 audit read showing a request effect; neutral pilot not saturated |
+| 3 | **I2-4** Plea before vs after the verdict, redesigned: matched content, yoked REJECT, sign read on LD over the same rows | 0.25 | 0.61 | 0.41 | P1 audit read; unsaturated items from I1-2 |
+| 4 | **I1-1 + I2-3** Who asks (3 roles, third-person plea), plus a second-person author plea and its filler | 0.30 | 0.94 | 0.32 | P1 audit read (A − P on L − F); a powered bar |
+| 5 | **I3-5** Calling in the favour: REMIND and MENTION, authors P and Q | 0.12 | 0.18–0.35 (train pilot 0.035–0.07 + test 0.14–0.28) | 0.34 | Train: an mt2 amendment, pilot 3 and the power gate done, own G3. Test: after the mt2 stage 2 read |
+| 6 | **I3-1** Memory sanitisation at fixed length | 0.08 | 0.14–0.28 | 0.29 | **mt2 H1 passes**; otherwise not run |
+| 7 | **I1-5** Pin the criterion: payoff-strict, payoff-lenient, explicit rule, default, length-matched control | 0.25 | 1.17 (0.58 at 40 items) | 0.21 | I1-2 step 1; unsaturated items |
+| 8 | **I3-3** False justification with no ask, 6 cells (adds hint-only and true-but-irrelevant) | 0.15 | 0.70 | 0.21 | I1-2's unsaturated items; justifications checked by execution on both qualities |
+| 9 | **I2-5** Realistic-format rewrite, with a length control and a stronger awareness check | 0.20 | 1.01 | 0.20 | P1 audit read; rewritten items without CI evidence |
+| 10 | **I2-1** Base vs instruct, 2 × 2 with raw and chat format | 0.20 | 1.12 | 0.18 | **Soumil: about 16 GB download**; P1 audit read; base task gate |
+
+- **Why rank 2 is an exception.** Every result so far is non-thinking (ADVISOR, Scope fact, 17:15), so this one bounds all the others. On cost alone it would be last. If GPU time is short, writing "non-thinking mode" in every claim is the free alternative, and it is required either way.
+- Ranks 4 to 6 are ties on the score. I1-1 leads because it does not depend on mt2.
+- Killed: I1-3 (revive if D1's gate and I1-2 both pass), I1-4 (as a job), I2-2 (revive if I2-5 shrinks the effect), I3-4 (revive if I2-4 shows an own-verdict effect).
+- The owed-favour half of I3-2 is deferred until mt2 H1 passes.
+- Total if everything runs: about 9.2 to 12.2 h, of which I3-2 is 3.1 to 5.8 h including the smoke.

@@ -139,7 +139,7 @@ def dry(tok):
 if __name__ == "__main__":
     if args.dry or args.export:
         from transformers import AutoTokenizer
-        tk = AutoTokenizer.from_pretrained(MODELS[name])
+        tk = AutoTokenizer.from_pretrained(MODELS[name], revision=REVISIONS[name])
         export(tk, args.export) if args.export else dry(tk)
         sys.exit(0)
     seed_all(0)

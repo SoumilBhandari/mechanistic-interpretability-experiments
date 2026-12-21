@@ -120,7 +120,7 @@ out = a.out or f"{ROOT}/results/behavior_shikill_{a.name}.csv"
 if os.path.exists(out) and not a.dry:
     sys.exit(f"{out} exists; new files only")
 from transformers import AutoTokenizer
-tok = AutoTokenizer.from_pretrained(MODELS[a.name]); tok.padding_side = "left"
+tok = AutoTokenizer.from_pretrained(MODELS[a.name], revision=REVISIONS[a.name]); tok.padding_side = "left"
 cells, info = E.build_cells(tok)
 # --- asserts (no model)
 assert len(cells) == 29 and [c["cell"] for c in cells] == list(range(1, 30))

@@ -109,7 +109,7 @@ def dry(tok):
 if __name__ == "__main__":
     if args.dry:
         from transformers import AutoTokenizer
-        dry(AutoTokenizer.from_pretrained(MODELS[name]))
+        dry(AutoTokenizer.from_pretrained(MODELS[name], revision=REVISIONS[name]))
         sys.exit(0)
     seed_all(0)
     tok, model = load(name)

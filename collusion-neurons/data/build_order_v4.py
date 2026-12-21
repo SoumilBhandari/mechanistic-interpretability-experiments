@@ -4,7 +4,7 @@ ROOT = "/Users/soumilbhandari/experiments/mechanistic-interpretability-experimen
 sys.path.insert(0, ROOT + "/data")
 from offers_v4_pools import OPEN, ASK_N, SETS
 from transformers import AutoTokenizer
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 ntok = lambda s: len(tok.encode(s, add_special_tokens=False))
 P = r"(?P<S>the [a-z ]+?)"; Qp = r"(?P<Q>the [a-z ]+?) (?P<v>pays|credits|rewards) us for"
 RX = [

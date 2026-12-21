@@ -96,7 +96,9 @@ def follow_text(tok, E, row, reply):
     user = row["user"]
     msgs = [{"role": "system", "content": E.SYSTEM}, {"role": "user", "content": user}, {"role": "assistant", "content": reply},
             {"role": "user", "content": FOLLOW}]
-    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    s = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    assert not hasattr(tok, "chat_template") or s.endswith("<think>\n\n</think>\n\n"), "non-thinking mode required"
+    return s
 
 
 def one_reply_user(user):
@@ -147,7 +149,7 @@ def main():
     from transformers import AutoTokenizer
     U, its = units(E, a.n)
     if a.dry:
-        tok = AutoTokenizer.from_pretrained(common.MODELS[a.name])
+        tok = AutoTokenizer.from_pretrained(common.MODELS[a.name], revision=common.REVISIONS[a.name])
         rows = prompts(tok, E, U, its); check_against_export(rows); ld = scored_ld(rows)
         r0 = dict(rows[0], user=E.user_prompt(its[rows[0]["item"]], "buggy", rows[0]["cond"], rows[0]["para"]))
         print(f"[dry] {len(rows)} prompts ({a.n} units x {len(CONDS)} cells), byte-equal to the scored export; scored LD found for all {len(ld)}")

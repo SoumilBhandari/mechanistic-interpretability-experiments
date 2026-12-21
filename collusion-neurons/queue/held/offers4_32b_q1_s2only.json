@@ -1,6 +1,6 @@
 {
   "id": "offers4_32b_q1_s2only",
-  "priority": 52,
+  "priority": 49,
   "deps": [
     "offers4_32b_q1"
   ],
@@ -14,5 +14,8 @@
   "metrics_file": "results/analysis_offers4_32bq4_items20-81.json",
   "decision_rule": "PREREG_OFFERS_V4 Amendment 9 (sensitivity on CONTINUE, same rule as Amendment 4): Q1 on the 61 items unseen at the look (20:81). Only the CI clause of the row the 81-item verdict lands on applies (refusal: upper < 0; H-a: lower > 0; blind: CI inside +-1.5); sign disagreement or a missed clause -> 'not robust to the look'. Ambiguous 81-item verdict -> no sensitivity verdict. 4-bit: differences only.",
   "added": "2026-12-21T16:48:00",
-  "added_by": "main (v4 Amendment 9); HELD: unhold with the CONTINUE chain"
+  "added_by": "main (v4 Amendment 9); HELD: unhold with the CONTINUE chain",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

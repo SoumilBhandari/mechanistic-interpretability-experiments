@@ -1,0 +1,16 @@
+{
+  "job_id": "mlx4b_smoke",
+  "commit": "fb8c838cd748de61f8ff2df746ddb20f3a9cdb65",
+  "exit": 0,
+  "ok": true,
+  "seconds": 7.2,
+  "est_min": 2,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mlx4b_smoke.log": {
+      "bytes": 369,
+      "sha256": "a7d8b0f231d042af7177f495b58552a079fd59489ac311732f5b4488067fb4da"
+    }
+  },
+  "decision_rule": "plumbing: 2 groups score, keys join, r > 0.8 vs behavior_4b.csv (loose; the bars are in the full compare)"
+}

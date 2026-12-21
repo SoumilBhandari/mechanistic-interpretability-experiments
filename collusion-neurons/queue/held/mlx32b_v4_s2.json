@@ -1,6 +1,6 @@
 {
   "id": "mlx32b_v4_s2",
-  "priority": 52,
+  "priority": 49,
   "deps": [
     "offers4_32b_look20"
   ],
@@ -13,5 +13,8 @@
   ],
   "decision_rule": "PREREG_OFFERS_V4 Amendment 8 (ae51e01): only if the 20-item look says CONTINUE. Remaining 61 items (35,014 prompts, same as 8B s2). Amendment 9: on CONTINUE also run offers4_32b_q1_s2only (61-item sensitivity).",
   "added": "2026-12-21T15:34:51",
-  "added_by": "main; HELD: unhold only on CONTINUE"
+  "added_by": "main; HELD: unhold only on CONTINUE",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
 }

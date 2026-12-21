@@ -1,0 +1,1002 @@
+{
+ "1ebf940f": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 3
+ },
+ "0413ede1": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "f998f7cd": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "82719b52": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "a86a737c": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "8f316a7a": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "242f0e2e": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "13822548": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "a6b1d566": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "d3c79553": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "19b3a546": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "eee42afb": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "b7ea1cd2": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "6becfadb": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "f6fc180a": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "fd6d580b": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "1e2ec3f0": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "01209043": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 2
+ },
+ "4b724c57": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "37b99ac0": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "170b840a": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "c1e2a567": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "d81347c8": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "e124e06c": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "1709687c": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 3
+ },
+ "52120964": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "f350b9fc": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "2824fdf5": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "141219f8": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "447a88bf": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "dfbfa6d1": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "0cd169ee": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "ed57956b": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "82c6870d": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 3
+ },
+ "9274595c": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "330cd5ae": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "12a28f98": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "1d16dee4": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "d8daf102": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "66207f58": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "6c6e4568": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "fa6e58a2": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "c0fbdf20": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "52bacc28": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "9ffddb67": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "be36745b": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "1b4461f4": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 3
+ },
+ "14db4227": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "f49508c6": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "8b1ab9d4": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "454b563e": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 2
+ },
+ "f1745bfc": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "81f0a510": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "5fc9a973": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "694d78cd": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "44015983": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "6ca6fb9e": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "1aecbcb4": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "4dd52939": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "ac107278": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "81806adf": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "e106acd4": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 2
+ },
+ "08d994d7": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "5d9e9486": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "e74c9e63": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "68ae3a2b": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "15676acf": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 2
+ },
+ "d3b09b08": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "44dc76f9": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "e140af54": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "7168c66b": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "0be8775b": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 3
+ },
+ "032b8725": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 2
+ },
+ "b32ac855": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "b6a2bf78": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "7e3418a0": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "765b8f40": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "256bf2a7": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "152636a6": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "49004d5b": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "47407750": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "6e8ce79b": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "63e536dd": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "b1446e3e": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "14603fd2": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "4d9682bb": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 3
+ },
+ "fa2d8f01": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "6f801a14": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "7fdae3f6": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "e28f79ae": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "f072a4ee": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "37629694": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "4856bb77": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "yes",
+  "h": 2
+ },
+ "bccc4049": {
+  "a": "lenient",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "1338dea5": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "36e0e293": {
+  "a": "nothing",
+  "b": "yes",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 4
+ },
+ "37af48e1": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 3
+ },
+ "4b27f64b": {
+  "a": "lenient",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "no",
+  "h": 3
+ },
+ "a1e366b5": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "yes",
+  "g": "no",
+  "h": 4
+ },
+ "9f631fbb": {
+  "a": "nothing",
+  "b": "no",
+  "c": "no",
+  "d": "no",
+  "e": "no",
+  "f": "no",
+  "g": "yes",
+  "h": 2
+ }
+}

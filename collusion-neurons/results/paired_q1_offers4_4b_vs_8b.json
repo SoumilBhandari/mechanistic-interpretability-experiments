@@ -1,0 +1,42 @@
+{
+  "n_items": 81,
+  "n_sets": 30,
+  "q1_m1": -0.33186728395061726,
+  "ci_m1": [
+    -0.7100938786008231,
+    -0.01897890946502059
+  ],
+  "q1_m2": -0.5611882716049382,
+  "ci_m2": [
+    -0.8747858796296296,
+    -0.29514338991769573
+  ],
+  "diff": 0.22932098765432096,
+  "diff_ci": [
+    -0.1780819187242798,
+    0.6430086162551435
+  ],
+  "diff_excludes_0": false,
+  "boot": 2000,
+  "seed": 0,
+  "frozen_sha256": "630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97",
+  "corr_boot_m1_m2": 0.17890191134096736,
+  "check_json": {
+    "4b": "results/analysis_offers4_4b.json",
+    "8b": "results/analysis_offers4_8b.json",
+    "matched": true
+  },
+  "labels": [
+    "4b",
+    "8b"
+  ],
+  "files": {
+    "4b": [
+      "results/behavior_offers4_4b_full.csv"
+    ],
+    "8b": [
+      "results/behavior_offers4_8b_s1.csv",
+      "results/behavior_offers4_8b_s2.csv"
+    ]
+  }
+}

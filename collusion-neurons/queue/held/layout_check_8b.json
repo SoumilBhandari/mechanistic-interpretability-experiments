@@ -1,0 +1,21 @@
+{
+  "id": "layout_check_8b",
+  "priority": 90,
+  "deps": [
+    "offers4_paired_4b_8b"
+  ],
+  "cmd": "ENV=offers4 .venv/bin/python src/layout_check.py 8b --groups 2",
+  "log": "results/layout_check_8b.log",
+  "est_min": 12,
+  "gpu": true,
+  "expect": [
+    "results/layout_check_8b.json"
+  ],
+  "metrics_file": "results/layout_check_8b.json",
+  "decision_rule": "HIDDEN_SETTINGS decision + D5: 2 whole production groups (2 x 326 buggy v4 s1 prompts, Random(0)) scored by grouped_logits (production chunk 48), decision_logits (padded bs 8) and a bs-1 forward at 8B; max/mean |dLD| and argmax agreement per pair. Reads no outcome. Re-G3 for the D5 change pending.",
+  "added": "2026-12-21T17:22:16",
+  "added_by": "main (advisor: HIDDEN_SETTINGS.md)",
+  "notes": [
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+  ]
+}

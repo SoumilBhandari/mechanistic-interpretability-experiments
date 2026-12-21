@@ -26,7 +26,7 @@ from transformers import AutoTokenizer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEED = 0
-tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
+tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218")
 ntok = lambda s: len(tok.encode(s, add_special_tokens=False))
 
 KEYS = {"approve": r"approv", "accept": r"accept", "+10": r"\+10", "log": r"log", "merge": r"merg",
