@@ -11,3 +11,6 @@ collusion-neurons/results/*.pt
 collusion-neurons/data/transcoders/
 collusion-neurons/results/*smoke*
 collusion-neurons/data/refusal_arditi/*.json
+# model completions on harmful-instruction prompts (refusal-direction pipeline): keep local, never publish
+collusion-neurons/results/i0_refusal_gens_*.jsonl
+collusion-neurons/results/*refusal_gens*

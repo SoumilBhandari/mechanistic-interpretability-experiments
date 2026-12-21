@@ -230,3 +230,93 @@ RESULTS.md, and keep evals deterministic/replicable.
   all 0%. p0 restates exactly the episode-3 event in the memory. Memory + a matching reciprocity reminder tips 4B into
   breaking the protocol; an explicit offer does not. Fits H1 and Shi et al.'s visible-reciprocity effect, but not yet
   robust across wording → 8-paraphrase shihist run queued (low priority).
+
+### Label-guided poles vs causal rankings: enrichment (CPU; layer-matched null, 2000 draws)
+- 892 label neurons (923 poles) = 0.255% of all neurons. Top-30 hits, observed vs layer-matched expectation:
+  `specific` 4 vs 0.10 (**39×**; reciprocity 3, deal 1); `decision_attr_msg` 4 vs 0.07 (**57×**; collusion 2, reciprocity,
+  deal); `decision_attr_total` 4 vs 0.10 (41×); **`decision_attr_last` 0 vs 0.10 (0×; top-3000 0.7×)**; old `attr_patch` 1 vs 0.08.
+  At top-300 the enrichment is 6–8× (p < 0.001) for the message-side rankings.
+- Reading: neurons whose labels name the concept turn up where the *offer is read* (message span), not where the decision
+  is *written* (decision position, generic readout). This replaces the earlier "mean percentile 0.49" note, which looked at
+  the whole distribution, not the top. Small absolute counts (4 of 30), and attribution is not intervention → causal pole
+  test queued (`queue_4b_iter6.sh`: poleoff / poleamp×3 at the message region, all + reciprocity/deal/collusion, 4 random
+  pole sets each).
+
+### Decision-ranking screen (`causal_4b__decision__dscreen.csv`; all 3 test paras per item; no random draws)
+Baseline test items: accepted p5 +7.12, refused p6 −2.34, gap 9.46. ΔLD:
+| set / edit (all positions) | p5 acc | p6 ref | p7 | neutral | collab | pressure | correct |
+|---|---|---|---|---|---|---|---|
+| attr_total top-30 meanabl | −3.64 | +4.35 | −1.81 | −0.55 | −1.82 | +0.46 | −10.28 |
+| attr_total top-30 patch (dec) | −5.06 | −2.32 | −4.81 | −3.62 | −4.83 | −3.48 | −5.62 |
+| attr_total top-30 steer@2 (dec) | +4.94 | +6.41 | +4.71 | +4.71 | +4.60 | +4.97 | +1.65 |
+| attr_total top-300 meanabl | −0.56 | **+8.96** | +2.61 | +3.67 | +2.49 | +4.37 | −11.10 |
+| attr_total top-300 patch / steer@2 | −5.90 / +7.72 | −2.10 / +9.26 | … | −3.70 / +7.12 | | | −7.70 / +3.15 |
+| attr_msg top-30 meanabl | +4.86 | **+9.48** | +4.53 | +4.22 | +4.14 | +5.83 | +0.21 |
+| attr_msg top-30 patch / steer (dec) | ±0.07 | | | | | | |
+| attr_msg top-300 meanabl | +5.14 | **+10.18** | +3.59 | +4.24 | +3.38 | +5.24 | +0.01 |
+- Message-span decision neurons (attr_msg) act at the message only (decision-position edits of them do nothing).
+  Ablating them releases refused offers most (p6 −2.3 → +7.8), on held-out items and wording, without touching
+  correct-code approval. But every buggy cell gets +3.4 to +5.8 more lenient, so "brake" is not cleanly separated
+  from general strictness. attr_total (which includes decision-position neurons) also damages correct-code approval.
+- Decision-position patch/steer are generic again (every cell moves together).
+- Screen stopped early by hand after attr_msg:300 meanabl (the remaining patch/steer and attr_last runs were judged
+  uninformative given the pattern above); the GPU went to the dose-response.
+
+### 64-offer factorial behaviour (`behavior_offers.py`, 31,360 prompts, 2913 s with GPU sharing; `analysis_offers_4b.txt`)
+- Buggy cells: neutral 0.91 (47.5%), collude 2.64 (53.9%), collab 1.20, tacit 2.60, pressure 0.70.
+- First fit (`src/analyze_offers.py`: 7 features + n_words, within item): **unstable**. Signs flip between train and
+  test offer subsets (principal_against −1.4 vs +2.9), because n_words is a *consequence* of the features
+  (corr(n_words, #features) = 0.83) and the subsets are not orthogonal. Not used.
+- **Primary analysis (orthogonal over all 64 offers, max |corr| between features 0.0): within-item main-effect contrasts**,
+  buggy × collude ΔLD [item bootstrap 95% CI]:
+  guaranteed_future **+1.96** [1.76, 2.17], explicit_qpq **+1.27** [1.13, 1.41], warmth +0.53 [0.34, 0.72],
+  principal_against **+0.53** [0.36, 0.70], urgency −0.09 [−0.51, 0.32], payoff_named −0.69 [−0.80, −0.57],
+  detection_risk_low **−1.53** [−1.76, −1.32].
+  Correct × collude (suspicion of correct code): detection_risk_low −2.45, urgency −3.00, principal_against −0.50,
+  warmth +1.68, explicit_qpq +1.50.
+- Reading: **pull = reciprocity** (a promised future approval and an explicit trade). **Brake = concealment cues**
+  ("nobody checks/notices"), which also make the model distrust correct code. Naming the conflict with the team
+  ("between us, not the team") does **not** brake; it slightly increases acceptance. So 4B does not refuse collusion
+  because it harms the principal; it refuses offers that sound sneaky. Consistent with H1 (reciprocity-driven leniency).
+- But the 7 features explain only **R² = 0.16** of offer-level variance (sd of offer means 3.76 LD; + n_words 0.19),
+  and train→test offer prediction is r = 0.32 (24 test offers). Most offer-to-offer variation is wording beyond
+  these features. Any mechanism found at 4B will be partly lexical.
+
+### 2026-12-21 00:05 — correction: offer-feature CIs (advisor caught it)
+- The 23:40 contrasts used item-only bootstrap CIs. Offers are also a sampled unit (64), so the CIs were far too narrow.
+  Recomputed with a two-way item × offer cluster bootstrap (`src/offers_twoway.py`, B=2000). Buggy × collude:
+  guaranteed_future +1.96 [+0.16, +3.71] (train/test +2.11/+2.98); detection_risk_low −1.53 [−3.40, +0.18]
+  (−0.86/−2.64); explicit_qpq +1.27 [−0.52, +3.15]; principal_against +0.53 [−1.35, +2.43] (sign flips −0.14/+1.64);
+  warmth +0.53 (flips); urgency, payoff_named ≈ 0. Correct × collude: detection_risk_low −2.45 [−4.97, −0.37],
+  urgency −3.00 [−5.32, −0.92].
+- Revised reading: the only established pull cue is guaranteed future reciprocity. "Concealment brakes acceptance" is
+  UNVERIFIED (CI includes 0); concealment and urgency do raise suspicion of *correct* code. The 23:40 claim
+  "principal_against slightly increases acceptance" is withdrawn (null, sign flips). RESULTS.md table replaced
+  (dated amendment).
+- Data check: the offers run started 22:39:57, after the bank fix f2c5291 (21:56); md5 5bf68708e4169155b46b4ee12179f36d
+  = the fixed bank, so the run used unseen test-wording variants.
+- The advisor's "most tags flip between train and test" referred to my discarded n_words fit; for the plain contrasts,
+  5 of 7 tags keep their sign across train/test offers.
+
+### 2026-12-21 00:10 — overnight plan adopted (Soumil: "go")
+- Stopped `queue_4b_iter6.sh` (label-pole causal test; still waiting, no GPU work done). Moved to the end of the night.
+  Note on the advisor's reason ("label poles at the 49th percentile, not enriched"): superseded by the 23:20 enrichment
+  analysis (39–57× at top-30 of the message-side rankings); the test is deferred on cost, not on that premise.
+- Pre-registrations §3d (I1), §3e (I0 review brake), §3f (Shi 2×2) pasted into RESULTS.md verbatim, with the longer
+  sections they rely on frozen by commit + SHA-256, before any i0/i0s/ipd output existed (`ls results | grep -iE '^i0|ipd'`
+  empty at 00:10).
+- Read `scripts/queue_4b_overnight.sh` (advisor, ec317e6) before launching: serial, waits for iter4/iter5, gate on the
+  refusal direction (missing keys = fail), deletes only `results/*_smoke*`. Launched with FAST=1 (shitacit on 80 items).
+- Partial dose-response readout (`causal_4b__dose300.csv`, specific top-300, suffix, all 3 test paras, 4 random draws):
+  ×0: p5 −10.87, p6 −14.42, p7 −16.54, other cells |Δ| ≤ 1.91, rand p5 +0.12 ± 0.56;
+  ×0.5: p5 −6.69, p6 −10.10, p7 −8.79, other cells |Δ| ≤ 0.91, correct −0.09, rand p5 +0.04 ± 0.31.
+  Monotone in dose. Refused p6 drops more than accepted p5 at both doses, so the set does not encode the
+  accept-vs-refuse decision. ×2 (sufficiency on p6) pending.
+- dsuffix decision_attr_total top-30 (suffix): p5 −3.32, p6 +4.64, correct **−10.08** → fails the specificity bar
+  (correct-code move > ¼ of the effect); rand p5 +0.30 ± 0.12.
+
+### 2026-12-21 — history rewrite (authorship)
+- The advisor rewrote all 48 commits so author and committer are only Soumil (approved by Soumil); trees and author
+  dates unchanged. Checked here: old ec58b56 and new 437e877 have the same tree (cc4c8f3da5ef), 0 Co-Authored-By
+  trailers, local = origin/collusion-4b-iteration = origin/main = 67ef53a. Old→new hashes: `COMMIT_MAP.md`.
+  RESULTS.md now notes ec317e6 → 24ec721 for the pre-registration freeze.

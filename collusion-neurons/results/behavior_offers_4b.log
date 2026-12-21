@@ -1,2 +1,11 @@
 Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 7044.61it/s]
 31360 prompts in 320 groups
+done in 2913s -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/behavior_offers_4b.csv
+                  ld      p
+cond                       
+collab         1.200  0.480
+collude        2.638  0.539
+collude_pair   2.295  0.526
+collude_tacit  2.603  0.517
+neutral        0.907  0.475
+pressure       0.697  0.484

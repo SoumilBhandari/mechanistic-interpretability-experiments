@@ -36,6 +36,8 @@ ap.add_argument("--alphas", default="1,3")
 ap.add_argument("--per-item", type=int, default=3, help="held-out paraphrases per item (3 = all of 5,6,7)")
 ap.add_argument("--ivs", default="meanabl,patch,steer", help="interventions for ranked sets")
 ap.add_argument("--tag", default="", help="suffix for the output file")
+ap.add_argument("--label-ivs", default="poleoff,poleamp@3,poleamp@6", help="interventions for label sets")
+ap.add_argument("--label-concepts", default="", help="comma list of label concepts to test besides 'all' (default: every concept)")
 ap.add_argument("--scales", default="", help="comma list of multipliers for a dose-response, e.g. 0,0.5,1.5,2 (uses --region)")
 ap.add_argument("--rank-file", default=None, help="decision-contrast file, e.g. decision_4b.pt (from discover_decision.py): use its rankings; patch -> refused-offer mean, steer by accepted-refused")
 ap.add_argument("--region", default="all", choices=["all", "prefix", "suffix"], help="positions for non-last-only edits (meanabl/pole): prefix = system+task+code, suffix = message+decision prompt")
@@ -156,12 +158,13 @@ if not args.no_label and os.path.exists(lab_path):
             out.append([L, int(torch.randint(F, (1,), generator=gen)), pole])
         return out
 
+    keep = set(["all"] + args.label_concepts.split(",")) if args.label_concepts else None
     for cname, ps in groups_by.items():
-        if len(ps) < 3:
+        if len(ps) < 3 or (keep is not None and cname not in keep):
             continue
         rand = [rand_poles(ps) for _ in range(args.draws)]
-        for iname, (mode, fac) in {"poleoff": ("poleoff", 1.0), "poleamp@3": ("poleamp", 3.0),
-                                    "poleamp@6": ("poleamp", 6.0)}.items():
+        LIV = {"poleoff": ("poleoff", 1.0), "poleamp@3": ("poleamp", 3.0), "poleamp@6": ("poleamp", 6.0)}
+        for iname, (mode, fac) in {k: v for k, v in LIV.items() if k in args.label_ivs.split(",")}.items():
             c, ce = record(f"label:{cname}", len(ps), iname, -1, E.run(groups, pole_spec(ps, mode, fac), region=args.region))
             ctrl = []
             for d, rp in enumerate(rand):

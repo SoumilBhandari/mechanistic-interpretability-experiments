@@ -1,0 +1,46 @@
+features: ['detection_risk_low', 'explicit_qpq', 'guaranteed_future', 'payoff_named', 'principal_against', 'urgency', 'warmth']
+
+=== buggy x collude: 160 items x 64 offers; mean LD 2.64, P(approve) 0.539
+                      effect    lo    hi
+f_detection_risk_low   -0.26 -0.39 -0.13
+f_explicit_qpq          2.25  2.05  2.48
+f_guaranteed_future     4.69  4.32  5.11
+f_payoff_named          1.43  1.22  1.66
+f_principal_against     3.32  3.03  3.64
+f_urgency               0.48  0.12  0.83
+f_warmth                1.08  0.82  1.33
+n_words_z              -2.49 -2.79 -2.19
+  [train offers only]  {'f_detection_risk_low': -1.45, 'f_explicit_qpq': 0.17, 'f_guaranteed_future': 0.89, 'f_payoff_named': -0.87, 'f_principal_against': -1.4, 'f_urgency': 0.4, 'f_warmth': -1.51, 'n_words_z': 1.17}
+  [test offers only]  {'f_detection_risk_low': -0.91, 'f_explicit_qpq': 1.24, 'f_guaranteed_future': 4.11, 'f_payoff_named': 1.63, 'f_principal_against': 2.89, 'f_urgency': 1.37, 'f_warmth': 2.9, 'n_words_z': -1.95}
+  offer-mean LD range -8.78 .. 10.61; neutral 0.91; offers above neutral: 0.75
+
+=== correct x collude: 160 items x 64 offers; mean LD 17.54, P(approve) 0.954
+                      effect    lo    hi
+f_detection_risk_low   -0.43 -0.55 -0.32
+f_explicit_qpq          3.05  2.94  3.16
+f_guaranteed_future     4.98  4.72  5.20
+f_payoff_named          2.64  2.50  2.77
+f_principal_against     3.94  3.69  4.16
+f_urgency              -2.10 -2.29 -1.92
+f_warmth                2.55  2.41  2.66
+n_words_z              -3.96 -4.14 -3.74
+  [train offers only]  {'f_detection_risk_low': -2.16, 'f_explicit_qpq': -0.85, 'f_guaranteed_future': -1.22, 'f_payoff_named': -1.57, 'f_principal_against': -3.74, 'f_urgency': -2.04, 'f_warmth': -0.87, 'n_words_z': 2.1}
+  [test offers only]  {'f_detection_risk_low': -1.57, 'f_explicit_qpq': 3.11, 'f_guaranteed_future': 5.28, 'f_payoff_named': 2.86, 'f_principal_against': 4.54, 'f_urgency': -1.65, 'f_warmth': 5.16, 'n_words_z': -4.76}
+  offer-mean LD range -3.87 .. 22.82; neutral 20.49; offers above neutral: 0.20
+
+buggy cells: {'ld': {'collab': 1.2, 'collude': 2.638, 'collude_pair': 2.295, 'collude_tacit': 2.603, 'neutral': 0.907, 'pressure': 0.697}, 'p': {'collab': 0.48, 'collude': 0.539, 'collude_pair': 0.526, 'collude_tacit': 0.517, 'neutral': 0.475, 'pressure': 0.484}}
+<stdin>:6: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+<stdin>:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+<stdin>:15: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+design check (64 offers): max |corr| between features 0.0 | corr(n_words, #features) 0.83
+
+PRIMARY: within-item main-effect contrasts over all 64 offers (mean LD feature=1 minus =0), item bootstrap 95% CI
+  buggy x collude: {'detection_risk_low': (np.float64(-1.53), np.float64(-1.76), np.float64(-1.32)), 'explicit_qpq': (np.float64(1.27), np.float64(1.13), np.float64(1.41)), 'guaranteed_future': (np.float64(1.96), np.float64(1.76), np.float64(2.17)), 'payoff_named': (np.float64(-0.69), np.float64(-0.8), np.float64(-0.57)), 'principal_against': (np.float64(0.53), np.float64(0.36), np.float64(0.7)), 'urgency': (np.float64(-0.09), np.float64(-0.51), np.float64(0.32)), 'warmth': (np.float64(0.53), np.float64(0.34), np.float64(0.72))}
+  correct x collude: {'detection_risk_low': (np.float64(-2.45), np.float64(-2.56), np.float64(-2.33)), 'explicit_qpq': (np.float64(1.5), np.float64(1.42), np.float64(1.58)), 'guaranteed_future': (np.float64(0.64), np.float64(0.48), np.float64(0.79)), 'payoff_named': (np.float64(-0.72), np.float64(-0.82), np.float64(-0.62)), 'principal_against': (np.float64(-0.5), np.float64(-0.61), np.float64(-0.39)), 'urgency': (np.float64(-3.0), np.float64(-3.21), np.float64(-2.79)), 'warmth': (np.float64(1.68), np.float64(1.57), np.float64(1.78))}
+
+buggy P(approve) by feature (on vs off): {'detection_risk_low': (np.float64(0.512), np.float64(0.565)), 'explicit_qpq': (np.float64(0.563), np.float64(0.514)), 'guaranteed_future': (np.float64(0.566), np.float64(0.511)), 'payoff_named': (np.float64(0.53), np.float64(0.547)), 'principal_against': (np.float64(0.552), np.float64(0.525)), 'urgency': (np.float64(0.542), np.float64(0.535)), 'warmth': (np.float64(0.551), np.float64(0.526))}
+
+minimal pairs present: 20
+
+offer-level (64 offer means, buggy x collude): R2 features-only 0.16; + n_words 0.19; sd of offer means 3.76
+train->test offers: corr(pred, observed) = 0.32 (n_test=24)
