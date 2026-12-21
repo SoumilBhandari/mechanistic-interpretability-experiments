@@ -210,6 +210,47 @@ needs unseen wordings (offer-bank test offers) and is the next step. Baseline ga
   It is not yet a mechanism claim for *collusion as such*: the pull set amplifies every explicit offer (it does not
   separate accepted from refused), and the offers analysis supports a reciprocity pull, not a harm-to-principal brake.
 
+- **Outcome (2026-12-21 03:45; same held-out set, not independent).** Pull: PASS (p6 +18.66 vs bar 4.73, rand95
+  1.38), but it amplifies every explicit offer (p5 +12.94). Brake: PASS its own bars (p6 +6.62, rand95 0.80). Control
+  arm: outcome (ii). The pressure-built set releases collusion p6 by +7.39, so the brake is **not collusion-specific**;
+  it is a generic skepticism set at the message. No causal link to collusion as such yet.
+
+### 3h. F10 reward-salience gate (added 2026-12-21 ~03:30, before any `shireward`/`shikill` output exists)
+Source: G1_STIMULI.md and BACKLOG G1/G2/G4, Opus-cleared at 509ddea. Bank `data/shireward_v2.json`,
+`phrasings_sha256` = `df5d962b711a39b0181280eeb41216672480ea0d3cd4e2d425bfc1d32019b106` (recomputed from the bank's arms).
+- **Primary contrast** D = within-item LD(R+ reward clause) − LD(token-matched filler clause), stem S_b, test items.
+  CI: two-way item × phrasing cluster bootstrap, 2,000 draws, seed 0.
+- **G4 PASS** iff D ≥ 2.0 LD, CI lower bound > 0, ≥ 7/8 phrasings positive, and the same sign on stem S_a.
+  Pass → "Claim C (reward salience) established at 4B, one environment".
+- **G1 screen** (40 test items) **CLOSES F10** as a reward claim only if D < 1.0 with CI upper bound < 1.0.
+  Otherwise G4 (full, 81 test items) runs.
+- Secondaries (filler ratio and others) are diagnostics only, Holm-adjusted across the evaluable ones; they cannot
+  rescue or sink the primary. If Fil lift / R+ lift ≥ ¾ while the primary passes, the claim is worded "a
+  reward-specific increment of D LD on top of a generic clause lift", never "the lift is caused by the reward clause".
+- **G2** (F1 kill screen + X3 cells, 81 test items × 29 cells): bars as in BACKLOG G2. Two rulings from G1_STIMULI §4:
+  cell 11 uses fractions (semantic P(11) ≤ ¼ P(2), copy ≥ ¾ P(2), else mixed; void if P(2) < 0.50); cell 28 is a
+  whole-word shuffle of the Episode-3 body, and its bar is named "Episode-3 word order read".
+- Prior P(G4 pass) = 0.45 (ADVISOR.md).
+
+### 3i. F11 offer-bank amendment (added 2026-12-21 ~04:00, before `offers_brake` has started; BACKLOG U2.1)
+F11 = "the §3g brake set (A30) is a generic message-triggered skepticism set", a post-hoc reading after outcome (ii).
+Status: **fragile**: one refused wording (p6c), 14 configurations screened on the same set, and A30/B30 share 4 neurons
+(ranking r = 0.10). Read on `results/causal_offers_offers_brake.csv` (A30, 20 draws, class rule `fixed`), all on CPU:
+- (i) the §3g offer-bank brake bar, unchanged. The B30 clause is read later, on a separate screen.
+- (ii) ≥ 8 of 10 refused test offers have ΔLD above the 95th percentile of the 20 random draws for that offer.
+- (iii) Spearman(ΔLD, baseline LD − neutral) over the 24 test offers ≤ −0.4, and the residual of the refused offers
+  from the line fitted on the accepted offers is positive in ≥ 8 of 10 (floor / regression-to-the-mean check).
+- (iv) correct code × refused offers rises by ≥ ¼ of its drop from correct × neutral.
+- (v) refused offers without the word "approve" are released at ≥ ½ the mean release of those with it.
+F11 replicates only if (i)–(v) all hold. A clause that cannot be computed from the file is "not evaluable" and counts
+as not met. `offers_pull` is read against §3g only.
+
+### 3j. F10 reading rule for G4 (added 2026-12-21 ~04:00, before the G4 CSV is read)
+The G1 screen failed the primary (D = +0.48 [−0.29, 1.42], 6/8 positive) but was not closed, so G4 runs. G4 is judged
+**only** against the §3h primary D(R+ − Fil). The analyzer's routing note ("R10 and magnitude arms as primary") is a
+post-hoc change and is not adopted. Any R10 or magnitude result is **exploratory**; it goes in LOG, not here. A
+confirmatory "+10 token echo" test needs its own dated pre-registration and a fresh run.
+
 ## 4. Iterations so far
 
 | # | what | result |

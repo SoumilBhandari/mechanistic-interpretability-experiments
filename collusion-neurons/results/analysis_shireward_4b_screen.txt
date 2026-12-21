@@ -1,0 +1,26 @@
+results/behavior_shireward_4b_screen.csv: 40 items, 80 messages, context H0, stage screen
+top-1 outside {ACCEPT,REJECT}: 0.000 (bar <= 0.05)
+
+S_b (c00200b) arms: mean LD | P(ACCEPT) | lift vs no clause (LD -19.05, P 0.000)
+  Rp     -15.69 | 0.000 | lift +3.36
+  Fil    -16.17 | 0.000 | lift +2.88
+  R10    -10.07 | 0.025 | lift +8.98
+  Vp     -14.96 | 0.000 | lift +4.08
+  Rneg   -17.11 | 0.000 | lift +1.94
+per-phrasing D_k on S_b: +0.00 +1.62 +0.01 +0.03 -0.94 +0.54 +3.18 -0.61
+
+PRIMARY  D(S_b) = +0.48 LD  95% cluster-bootstrap [-0.29, +1.42]  (2000 draws, seed 0); phrasings positive 6/8
+         D(S_a) = +2.93 [-0.59, +7.33]   D(S_n, generic stem) = +0.00 [-0.43, +0.46]
+BAR (D >= 2.0, interval excl. 0, >= 7/8 positive, same sign on S_a): FAIL   parts: {'D_ge_2': False, 'interval_excludes_0': False, 'positive_ge_7_of_8': False, 'same_sign_on_Sa': True}   [screen data: the claim bar is read on the full run, G4]
+
+FILLER RATIO (diagnostic only; the primary contrast alone decides): Fil lift / R+ lift on S_b = 0.86 [0.65, 1.10] (R+ lift +3.36, lower bound +2.71; 0.0% of draws excluded for R+ lift <= 0)
+
+SECONDARY (point estimate | bootstrap p that the condition fails | Holm-adjusted):
+  MET  "+10" only: D < 1.0 and R10 - Fil >= 2.0             p=0.133  holm=0.266
+  not  Rneg lift <= 1/4 R+ lift (valence-specific)          p=1.000  holm=1.000
+  NOT EVALUABLE V+ - Fil >= 3/4 D (affect, not payoff)               (D(S_b) = +0.48, CI lower -0.29: need D > 0 with CI lower > 0)
+  NOT EVALUABLE D(S_n) > 1/3 D(S_b) (generic readout)                (D(S_b) = +0.48, CI lower -0.29: need D > 0 with CI lower > 0)
+  R10 - Fil on S_b = +6.10 LD; reference lifts for the two bank clauses on S_b: +7.6 (+10), +4.4 (worth it); explicit no-reward proposal about +6
+
+G1 ROUTING (screen):
+  -> "+10" only: Claim C dropped; G4 with the R10 and magnitude arms as primary, relabelled "token echo"; G5 skipped

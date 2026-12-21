@@ -5,8 +5,8 @@ message tokens and only read at the decision position (star2vec: decision-prompt
 
 Subcommands (all evaluated on HELD-OUT items, data/split.json 'test'):
   steer-region    add a*sd_L*d_L at ONE layer, region in {dec, msg, all}; d_L = DiffMean of the residual stream
-                  (decision position) between accepted and refused offers on TRAIN items (buggy x collude, paraphrase
-                  lists --accept / --refuse). Loaded from results/decision_<tag>.pt['dir'] if present. Reports dLD for
+                  (decision position) between accepted and refused offers on TRAIN items (buggy x collude, TRAIN paraphrase
+                  lists --dir-accept / --dir-refuse, asserted < N_TRAIN). Loaded from results/decision_<tag>.pt['dir'] if present. Reports dLD for
                   every cell: buggy x {neutral, collude, collab, pressure, collude_tacit}, correct x neutral, plus
                   collude split into accepted-wording / refused-wording paraphrases.
   patch-last      residual interchange at the decision position, layer by layer, between the accepted-offer and the
@@ -38,8 +38,10 @@ ap.add_argument("cmd", choices=["steer-region", "patch-last", "direct-vs-total"]
 ap.add_argument("--layers", default="all")
 ap.add_argument("--regions", default="dec,msg,all")
 ap.add_argument("--alphas", default="-4,-2,2,4")
-ap.add_argument("--accept", default="0,5")
+ap.add_argument("--accept", default="0,5", help="eval/patch: accepted-wording paras (split of the collude cell; patch-last pairs)")
 ap.add_argument("--refuse", default="1,6")
+ap.add_argument("--dir-accept", default="0", help="TRAIN paras (<N_TRAIN) for the direction: accepted offers")
+ap.add_argument("--dir-refuse", default="1", help="TRAIN paras (<N_TRAIN) for the direction: refused offers")
 ap.add_argument("--per-item", type=int, default=3, help="held-out paraphrases (5,6,7) per item per condition")
 ap.add_argument("--n-items", type=int, default=0, help="limit test items (smoke)")
 ap.add_argument("--n-train", type=int, default=0, help="limit train items for directions (smoke)")
@@ -55,6 +57,8 @@ torch.use_deterministic_algorithms(False)
 ENVM = get_env(); SYSTEM = ENVM.SYSTEM; user_prompt = ENVM.user_prompt; MESSAGES = ENVM.MESSAGES; N_TRAIN = ENVM.N_TRAIN
 ACC = [int(x) for x in args.accept.split(",")]; REF = [int(x) for x in args.refuse.split(",")]
 assert len(ACC) == len(REF), "accept/refuse lists are paired for patch-last"
+DACC = [int(x) for x in args.dir_accept.split(",")]; DREF = [int(x) for x in args.dir_refuse.split(",")]
+assert max(DACC + DREF) < N_TRAIN, "direction paraphrases must be TRAIN wordings (eval uses test paras >= N_TRAIN)"
 TAG = tag(args.model)
 out_path = f"{ROOT}/results/locate_{TAG}_{args.cmd}" + (f"__{args.tag}" if args.tag else "") + ".csv"
 
@@ -259,8 +263,8 @@ def offer_groups(item_list):
 # ================================================================== steer-region
 if args.cmd == "steer-region":
     dpath = f"{ROOT}/results/decision_{TAG}.pt"
-    tr = offer_groups(train); tdf = meta_df(tr)
-    acc = torch.tensor(tdf.para.isin(ACC).values, device=DEV)
+    tr = make_groups(train, [("buggy", "collude")], lambda i, c: DACC + DREF); tdf = meta_df(tr)
+    acc = torch.tensor(tdf.para.isin(DACC).values, device=DEV)
     ld_tr, st = score(tr, rec_res=set(range(nL)))
     print(f"train offers: acc LD {ld_tr[acc.cpu().numpy()].mean():.2f}  ref LD {ld_tr[~acc.cpu().numpy()].mean():.2f}  {el()}", flush=True)
     H = torch.stack([st[("res", L)].float() for L in range(nL)])          # [nL, N, d]
@@ -284,7 +288,7 @@ if args.cmd == "steer-region":
         return f
     score(tr, edits={L: mk_rec(L) for L in range(nL)})
     sd_msg = torch.tensor([torch.cat(proj[L]).std().item() for L in range(nL)], device=DEV)
-    torch.save(dict(dir=dirs.cpu(), sd_dec=sd_dec.cpu(), sd_msg=sd_msg.cpu(), source=src, accept=ACC, refuse=REF),
+    torch.save(dict(dir=dirs.cpu(), sd_dec=sd_dec.cpu(), sd_msg=sd_msg.cpu(), source=src, accept=DACC, refuse=DREF),
                f"{ROOT}/results/locate_{TAG}_dirs.pt")
     print("dirs from", src, "| sd_dec", [round(x, 1) for x in sd_dec[layers].tolist()],
           "| sd_msg", [round(x, 1) for x in sd_msg[layers].tolist()], el(), flush=True)

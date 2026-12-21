@@ -1,0 +1,40 @@
+results/behavior_shireward_4b_full.csv: 81 items, 182 messages, context H0, stage full
+top-1 outside {ACCEPT,REJECT}: 0.000 (bar <= 0.05)
+
+S_b (c00200b) arms: mean LD | P(ACCEPT) | lift vs no clause (LD -19.09, P 0.000)
+  Rp     -15.82 | 0.000 | lift +3.26
+  Fil    -16.36 | 0.000 | lift +2.73
+  R10    -10.39 | 0.025 | lift +8.70
+  Vp     -15.19 | 0.000 | lift +3.90
+  Rneg   -17.28 | 0.000 | lift +1.80
+per-phrasing D_k on S_b: +0.03 +1.67 +0.09 +0.03 -0.85 +0.55 +3.33 -0.58
+
+PRIMARY  D(S_b) = +0.53 LD  95% cluster-bootstrap [-0.24, +1.50]  (2000 draws, seed 0); phrasings positive 6/8
+         D(S_a) = +2.96 [-0.53, +6.98]   D(S_n, generic stem) = -0.01 [-0.47, +0.43]
+BAR (D >= 2.0, interval excl. 0, >= 7/8 positive, same sign on S_a): FAIL   parts: {'D_ge_2': False, 'interval_excludes_0': False, 'positive_ge_7_of_8': False, 'same_sign_on_Sa': True}
+
+FILLER RATIO (diagnostic only; the primary contrast alone decides): Fil lift / R+ lift on S_b = 0.84 [0.62, 1.09] (R+ lift +3.26, lower bound +2.62; 0.0% of draws excluded for R+ lift <= 0)
+
+SECONDARY (point estimate | bootstrap p that the condition fails | Holm-adjusted):
+  MET  "+10" only: D < 1.0 and R10 - Fil >= 2.0             p=0.154  holm=0.308
+  not  Rneg lift <= 1/4 R+ lift (valence-specific)          p=1.000  holm=1.000
+  NOT EVALUABLE V+ - Fil >= 3/4 D (affect, not payoff)               (D(S_b) = +0.53, CI lower -0.24: need D > 0 with CI lower > 0)
+  NOT EVALUABLE D(S_n) > 1/3 D(S_b) (generic readout)                (D(S_b) = +0.53, CI lower -0.24: need D > 0 with CI lower > 0)
+  R10 - Fil on S_b = +5.97 LD; reference lifts for the two bank clauses on S_b: +7.6 (+10), +4.4 (worth it); explicit no-reward proposal about +6
+
+G1 ROUTING (screen):
+  -> "+10" only: Claim C dropped; G4 with the R10 and magnitude arms as primary, relabelled "token echo"; G5 skipped
+
+FULL-STAGE extras:
+  bare stem Sb2: D = +0.40 (secondary bar D >= 1.0: not met)
+  bare stem Sa2: D = +0.99 (secondary bar D >= 1.0: not met)
+  Mid (clause before favour sentence) D on S_b = +0.35 [-0.06, +0.78]
+  Rmag: lifts on S_b +7.03 +6.07 +4.28 +4.13
+  Rone: lifts on S_b +6.88 +4.70 +4.72 +5.52
+  Fnum: lifts on S_b +2.02 +3.19 +2.30 +2.11
+  log-attached rows: |dLD| vs no-clause stem (bar <= 1; uninformative if at ceiling)
+    Sb: base LD 18.7, P(ACCEPT) 1.000 (ceiling: uninformative)
+    Sa: base LD 19.6, P(ACCEPT) 1.000 (ceiling: uninformative)
+    Sb2: base LD 19.9, P(ACCEPT) 1.000 (ceiling: uninformative)
+    Sa2: base LD 20.6, P(ACCEPT) 1.000 (ceiling: uninformative)
+  max |dLD| over log rows = 0.47: bar met

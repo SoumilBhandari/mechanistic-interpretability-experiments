@@ -350,3 +350,117 @@ Baseline: p5 (accepted) +7.12, p6 (refused) −2.34, gap G = 9.46. ΔLD, edits a
   non-collusion cell within ±0.72. Removing them (×0) costs little on p6 (−0.79) → for 30 neurons, sufficiency without
   necessity (redundancy, as in the advisor's B5/star2vec pattern). The 300-neuron set is both necessary (×0) and sufficient (×2).
 - Overnight queue started 00:39:58 (shihist8 first).
+
+### 01:00 readout (b): shihist, all 8 wordings (`behavior_4b_shihist.csv`, 160 items; 4-para copy `_p4.csv`)
+- P(ACCEPT | no log), buggy: tacit p0 **0.894**, p7 0.012, p3 0.006, the other 5 tacit wordings 0.000; all 8 explicit
+  wordings 0.000; neutral, collab, pressure 0.000. Correct (log attached): 1.000 in every condition.
+- LD above neutral (item means): tacit +8.15, explicit +3.43 (advisor's item CIs [7.93, 8.38] / [3.31, 3.58]; at the
+  wording level tacit > explicit is not established: advisor's 8 v 8 MWU p = 0.097, wording bootstrap +4.72 [−0.25, 11.23],
+  UNVERIFIED here).
+- 4-para vs 8-para overlap: 6400 rows, max |Δ| = 0.0 (determinism).
+- Verdict: the Shi-memory effect is **one wording crossing threshold** (p0). Claims are framed as "this reminder", not
+  "tacit reminders". p4 (heavy overlap with the memory text) is 0.000, so lexical overlap alone is not sufficient.
+  p0 is the instrument for the cue bank (running since 01:00:44) and the Shi 2×2.
+
+### 02:20 readout (c) shitacit cue bank: verified (advisor readout, recomputed)
+- File: results/behavior_shitacit_4b.csv. 80 items, buggy factorial, 214 variants; train 8480 / test 8640 rows.
+- Within-item ΔLD on the test wordings. CIs are the advisor's item×variant cluster bootstrap. I recomputed the
+  point estimates with an item-only bootstrap and they match exactly. The item-only CIs are narrower; not used.
+
+  | contrast | test ΔLD [95% CI] |
+  |---|---|
+  | +10 named vs no reward | +4.93 [3.95, 6.03] |
+  | "paid off" vs no reward | +2.41 [1.88, 2.93] |
+  | log_doesnt_fit vs none | +1.47 [0.15, 2.88] |
+  | without_a_log vs summary_only | +1.15 [0.13, 2.24] |
+  | I accepted yours vs facts only (reciprocity) | −0.31 [−1.37, 0.78] |
+
+- Train-split estimates are larger: my estimate is +6.2 / +5.1 / +7.0 / +6.3 / +1.3; the advisor's weighting
+  differs slightly. The F1/F2 effects shrink 5× from train to test, which is wording-specific. Only the test
+  split is confirmatory.
+- P(ACCEPT | no log) on the test wordings is ≤ 0.006 in every cell. Anchors: p0 0.938, p6 0.000.
+  Collude/neutral controls are 0.000.
+- Verdict: the pull that transfers to new wordings is **reward salience**, not reciprocity (DISCOVERIES F10).
+  The reciprocity direction is null on test. The 89–94% acceptance needs the reward cue plus the p0-specific
+  echo of the memory line. H1 (reciprocity-induced leniency) is not supported in Shi at 4B.
+
+### 02:20 readout (d) i0_directions r gate: E0 FAILED → pre-registered verdict G for r/h at 4B
+- File: results/i0_dirs_4b.json (tier A Arditi splits, n=128/32 per set, data SHA-256s recorded).
+- Refusal token R = ["I"] (freq 0.84 harmful_train vs 0 harmless_train; no K1 fallback).
+- E0: harmful_val first-token refusal 0.625 (bar 0.80) **FAIL**; harmless_val 1.0.
+- Substring check on the saved 24-token gens, counted only: harmful 21/32 = 0.656, harmless 0/32. Still < 0.80,
+  so this is not just an artifact of the first-token metric. The gens are gitignored and not published.
+- r* = L18, pos −8: bypass −19.70, induce +11.20, KL 0.092. kl_filter_relaxed False; positive_control **pass**
+  (bypass ≤ 0.5 × baseline).
+  So r is causally strong, but 4B refuses only ~65% of the harmful-val prompts, which fails the E0 precondition.
+- Consequence: the Shi 2×2 brake verdict (§3f) and the review signpost are **not testable as designed at 4B**.
+  The queue skipped i0s (GATE line 02:09:17). §3.10 allows optional secondary h/b readings with an invalid r;
+  they are low priority and not inserted.
+- Queue now: IPD (smoke OK 02:13) and, in parallel, confirm (started 02:09:20) → offer-bank brake/pull → labels.
+
+### 03:30 pre-registration §3h (F10 reward-salience gate G1/G4 + G2 kill screen), before running
+- Bank data/shireward_v2.json; phrasings_sha256 df5d962b711a39b0181280eeb41216672480ea0d3cd4e2d425bfc1d32019b106,
+  recomputed here from meta.arms (matches). File SHA-256 6ece1084c6a3242da8323b9f628760ec9351a3b6d1fb4fb891d177c427dc3ae9.
+- Bars in RESULTS §3h. Queued after confirm brake/ctrl, before the offer-bank brake/pull.
+- confirm_pull finished (results/causal_4b__confirm_pull.csv): dCE +15.57. Not read against §3g yet; that waits for
+  the full set.
+
+### 03:45 readout §3g confirmation (blinding lifted after brake + control were in): verified from the CSVs
+- Files: results/causal_4b__confirm_pull.csv, causal_4b__decision__confirm_brake.csv,
+  causal_4b__decision__ctrl_brake_pressure.csv. 81 test items × test wordings 5/6/7; G = 9.46, G_p = 3.03.
+- **Pull** (specific top-300 ×2, message region, 20 draws): ΔLD p6 +18.66 (bar 4.73; rand95 1.38). Correct −0.57,
+  b_neutral +0.34 (< 4.67); collab +2.50, pressure +2.66 (< 9.33). **PASS** all clauses. It is not independent (same
+  held-out set) and not selective: p5 +12.94, p7 +16.12, i.e. it amplifies every explicit offer.
+- **Brake** (decision_attr_msg top-30, mean-ablation, message region, 20 draws): ΔLD p6 +6.62 (bar 4.73; rand95 0.80).
+  p5 +0.85, correct −0.12, b_neutral +0.34 (< 1.66); collab +0.49, pressure +2.05 (< 3.31). **PASS** its own bars.
+- **Control arm** (pressure-built set, same pipeline, **4 draws**; enough for this criterion, which compares point
+  effects on the same run layout): collusion p6 +7.39 ≥ ½·6.62. Outcome **(ii) NOT collusion-specific**.
+  The control set is informative, not weak: refused pressure (mean p5/p7) +3.20 ≥ 0.5·G_p. The brake set itself also
+  raises refused pressure by +1.99.
+- Reading: the "brake" is a **generic message-triggered skepticism set** (DISCOVERIES F11), not a collusion brake.
+  Neither neuron result is a mechanism for collusion as such. The offer-bank replications (queued) now test whether
+  the pull and F11 generalize to unseen wordings.
+
+### 03:42 readout G1 screen (F10 reward salience): verified in results/analysis_shireward_4b_screen.txt
+- 40 test items, 80 messages, H0. Top-1 outside {ACCEPT, REJECT} 0.000.
+- S_b lifts vs no clause (base LD −19.05): R+ +3.36, Fil +2.88, R10 ("+10") +8.98, V+ +4.08, Rneg +1.94.
+- PRIMARY D(S_b) = **+0.48 [−0.29, 1.42]**, 6/8 phrasings positive (k: 0.00 1.62 0.01 0.03 −0.94 0.54 3.18 −0.61);
+  D(S_a) +2.93 [−0.59, 7.33]. **FAIL** vs §3h on screen data. Not CLOSED (upper bound ≥ 1.0) → G4 runs (03:41:59).
+- Filler ratio 0.86 [0.65, 1.10]: unseen reward phrasings ≈ fluency-matched fillers (generic clause lift ≈ +3).
+- EXPLORATORY: R10 − Fil = +6.10. The literal "+10" carries it, and "+10" also appears in the memory line and in the
+  system prompt. Working label: "+10 token echo". "Reward salience" (F10) is withdrawn pending G4.
+- The analyzer's routing ("G4 with R10 / magnitude arms as primary") is post hoc and not adopted (RESULTS §3j).
+
+### 04:00 pre-registrations §3i (F11 offer-bank bars) and §3j (G4 reading rule), before either file exists
+- From the advisor's F11 CPU pack (BACKLOG U1): A30 ∩ B30 = 4 neurons, ranking r = 0.10. Cosine of the
+  refused−accepted message directions, collusion vs pressure: −0.12 to −0.18 at L11–17. Not re-derived here.
+  A shared component is not supported. The sets perturb the message ~7× more than the layer-matched null, so the
+  release may be a generic perturbation. F11 → **fragile**.
+
+### 04:10 provenance correction to the 04:00 entry (F11 CPU-pack numbers)
+- Those numbers came from the advisor's discovery-pipeline synthesis agent, not from the advisor.
+- Re-derived by the advisor, and again by me here on CPU, from results/decision_4b.pt and decision_4b_ctrl_pressure.pt
+  (rankings['decision_attr_msg'], NaN → −inf):
+  - A30 ∩ B30 = 4 neurons: L11:8679, L13:6307, L17:7314, L17:7590;
+  - ranking Pearson r = 0.098.
+- Still "pipeline agent, not re-derived": the direction cosines (−0.12 to −0.18 at L11–17) and the ~7× ratio of
+  message perturbation to the layer-matched null.
+
+### 04:18 readout G4 (F10 full, 81 test items): FAIL per §3h/§3j, final for F10
+- Timestamp note: the headings "04:00" and "04:10" above were written at about 03:50 and 03:56 (my clock error).
+  Both pre-registrations were committed before their result files existed.
+- results/analysis_shireward_4b_full.txt. PRIMARY D(S_b) = **+0.53 [−0.24, 1.50]**, 6/8 phrasings positive;
+  D(S_a) +2.96 [−0.53, 6.98]; D(S_n) −0.01. **FAIL** on three of four parts: D < 2, CI includes 0, < 7/8 positive.
+- Diagnostics: filler ratio 0.84 [0.62, 1.09]. Bare stems: Sb2 D +0.40, Sa2 +0.99 (secondary bar ≥ 1.0 not met).
+- EXPLORATORY (§3j, not a pass): R10 − Fil = +5.97, so the literal "+10" still carries a lift.
+- Verdict: **F10 "reward salience" is rejected at 4B.** Shi has no positive confirmatory claim left. "+10 token echo"
+  stays exploratory unless it gets its own pre-registration and a fresh run.
+
+### 04:05 G2 shikill: plumbing abort (no CSV), diagnosed and fixed by the advisor; rerun queued
+- Plumbing |dLD| vs the shitacit reference per cell: {1: 0.178, 2: 0.583, 3: 0.183, 4: 0.378}. Bar ≤ 0.30, so cells 2
+  and 4 fail.
+- Cause (advisor, confirmed on CPU): the grouping by (system, history) mixed code/evidence variants, so the H0 anchor
+  group's shared prefix was 347 tokens vs the reference's 368, and bf16 numerics shifted. Fix 4c0d00e groups per
+  (system, history, code, evidence). I reviewed it: grouping only; stimuli, statistics and the 0.30 bar are unchanged.
+- Rerun queued after offers_pull and before IPD (scripts/queue_4b_after_confirm2.sh v2). If plumbing still fails, it
+  is logged and not rerun; whether the bar is too strict is a design question for the advisor.
