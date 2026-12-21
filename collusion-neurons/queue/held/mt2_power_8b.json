@@ -1,0 +1,18 @@
+{
+  "id": "mt2_power_8b",
+  "priority": 63,
+  "deps": [
+    "mt2_gate_var_8b"
+  ],
+  "cmd": ".venv/bin/python src/power_mt2.py --var results/mt2_ceiling_8b_gate_var.json --block E1prime_rounds3 --out results/mt2_power_8b.json",
+  "log": "results/mt2_power_8b.txt",
+  "est_min": 10,
+  "gpu": false,
+  "expect": [
+    "results/mt2_power_8b.json"
+  ],
+  "decision_rule": "PREREG_MULTITURN_V2 Amendment 2: the gate reads results/mt2_power_8b.json gate (power_amendment2_row = Holm-level E1' round-3 LD CI lower > 0 AND rate point > 0 AND point |Delta_order|, |Delta_neg| < 0.5 E1'), at E1' = 1.0 LD under pilot-3 variances: >= 0.80 at G 32 -> 32 sets; else G 64; else the test does not run at 8B. Full conjunction and strata-reported-only are reported. Item-pool flag carried through. Decision goes to the advisor.",
+  "added": "2026-12-21T16:00:05",
+  "added_by": "main (advisor mt2 pilots, f1e5544)",
+  "metrics_file": "results/mt2_power_8b.json"
+}

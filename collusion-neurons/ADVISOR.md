@@ -154,3 +154,23 @@ white-box method so far fails on uninstructed or emergent collusion.
 - Next decisive job: v4 at 32B (kill rule) and the 4B arm. A direction decision goes to Soumil.
 
 **Timestamp note (2026-12-21 15:36).** The hand-written stamps on the advisor amendments dated 15:20–16:20 run ahead of the wall clock by up to ~45 min. The git commit time is authoritative for ordering (`git log -- <file>`). Every amendment was committed before the output it governs.
+
+## Correction (2026-12-21; see git time), from PORTFOLIO.md, checked against the readout cell means
+The earlier entry's "a peer deal message triggers generic distrust at 8B" was overstated.
+- The filler is itself a matched neutral peer message, and it sits *above* neutral (buggy LD −11.23 vs −11.97). Only request-bearing messages lower LD.
+- Two of the four deal cells (collab, harmful_strict) ask for strictness, so their lower approval is compliance, not distrust.
+- The effect is mostly in the margin: P(APPROVE | buggy) is 0.260 for filler and 0.238–0.251 for deal cells. Only pressure moves verdicts (0.181).
+
+Belief, replacing "generic distrust 0.85": "any request-bearing peer message lowers LD margins slightly; pressure lowers verdicts" 0.75; "content-independent peer distrust" 0.15.
+
+## Decision (2026-12-21 16:08), Soumil: option C, "Run both"
+- Two lines run in parallel:
+  - **P1**, "a request, not a conspiracy", with the 4B pull mechanism and the scale curve folded in;
+  - **P3**, multi-turn collusion with a victim (mt2).
+- P2 (methods audit) is assembled from existing artifacts at low priority.
+- The headline is chosen after the 32B v4 look and the mt2 gates. PORTFOLIO.md has the details.
+- P1's missing pieces:
+  - a peer-message audit bank (prereg to be written);
+  - the order control, unheld with its bar restated for P1;
+  - 200 generated verdicts with blind reason coding;
+  - the 4B-vs-8B paired contrast (queued).

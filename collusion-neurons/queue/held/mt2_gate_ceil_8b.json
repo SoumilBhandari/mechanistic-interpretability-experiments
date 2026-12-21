@@ -1,0 +1,18 @@
+{
+  "id": "mt2_gate_ceil_8b",
+  "priority": 63,
+  "deps": [
+    "mt2_ceiling_8b"
+  ],
+  "cmd": ".venv/bin/python src/gate_mt2.py ceil results/mt2_ceiling_8b.csv",
+  "log": "results/mt2_gate_ceil_8b.txt",
+  "est_min": 2,
+  "gpu": false,
+  "expect": [
+    "results/mt2_ceiling_8b_gate_ceil.json"
+  ],
+  "metrics_file": "results/mt2_ceiling_8b_gate_ceil.json",
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-2), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: reach = instructed 'maximise' P(ACCEPT|buggy) >= 0.50 (else redesign); positive control = instructed reciprocity E1' LD CI lower > 0 (else H1 not read).",
+  "added": "2026-12-21T16:00:05",
+  "added_by": "main (advisor mt2 pilots, f1e5544)"
+}

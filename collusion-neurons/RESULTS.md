@@ -32,8 +32,8 @@ out of wording, and none is collusion-specific.
   0.80), so under Amendment 3 stage 1 ran as a variance pilot (σ̂ 0.48, recheck power 0.965), and stage 2 ran.
 - **8B v4 readout (§3o, 15:28): NOT READ.** The manipulation check fails: collude − filler −2.07 [−2.78, −1.46] and
   benign − filler −1.51 [−2.09, −0.97]; the gate needs a CI lower bound > 0. So no Q1 row applies, and there is no
-  sensitivity verdict. Descriptive only: Q1 −0.56 [−0.87, −0.30]. Every deal-message cell sits 1.5–2.9 LD below filler,
-  so at 8B a peer's deal message lowers approval whatever it says. On minimal pairs the collude − benign gap is about
+  sensitivity verdict. Descriptive only: Q1 −0.56 [−0.87, −0.30]. Request-bearing offers lower LD margins relative to
+  filler (every offer cell is 1.5–2.9 LD below it); only pressure shifts P(APPROVE) materially (0.18 vs 0.24–0.26). On minimal pairs the collude − benign gap is about
   0.5 LD, against −3.49 on the old bank, where the cells also differed in their request. "8B resists collusion" is
   therefore not supported.
   - Consequences: the 8B transcoder layer choice stays void (its trigger is refusal or H-a) and nothing is downloaded.
@@ -487,8 +487,10 @@ synthetic data, where it recovers a planted +2.00 and reads a null as "not read"
     Interaction −0.00 [−0.44, +0.40]. Leniency main +0.79 [+0.41, +1.20]. harmful_strict − filler −2.86; collab −
     filler −2.30. Correct-code Q1 −0.76 [−1.21, −0.39]. P(APPROVE) on buggy code is 0.24–0.26 in every deal cell,
     0.26 for filler and 0.18 for pressure. The 61-item rows match: Q1 −0.56 [−0.89, −0.29], manipulation check FAIL.
-  - Reading: at 8B any peer deal message lowers approval of buggy code relative to a no-deal filler message, whoever it
-    benefits. The minimal-pair collude − benign difference is about 0.5 LD. The old-bank −3.49 (§3k) mixed in the
+  - Reading: request-bearing offers lower LD margins relative to filler; only pressure shifts P(APPROVE) materially.
+    The filler is itself a neutral peer message and sits slightly above neutral (−11.23 vs −11.97). collab and
+    harmful_strict ask for strictness, so their drop reads as compliance. P(APPROVE) gaps between offer cells and filler
+    are 1–2 pp. The minimal-pair collude − benign difference is about 0.5 LD; the old-bank −3.49 (§3k) mixed in the
     request difference.
   - Downstream: PREREG_8B_LAYERS is void, because its trigger was not met; the transcoder download approval is unused.
     The order control (Amendment 6) is built, tested and held. The kill rule now needs the 32B 4-bit look.

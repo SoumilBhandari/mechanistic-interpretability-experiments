@@ -1,0 +1,17 @@
+{
+  "id": "mt2_V_8b",
+  "priority": 66,
+  "deps": [
+    "offers4_paired_4b_8b"
+  ],
+  "cmd": ".venv/bin/python src/behavior_mt2.py 8b --pilot V",
+  "log": "results/mt2_V_8b.log",
+  "est_min": 25,
+  "gpu": true,
+  "expect": [
+    "results/mt2_V_8b.csv"
+  ],
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-2), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: pilot 1, victim validity input (11,304 prompts).",
+  "added": "2026-12-21T16:00:05",
+  "added_by": "main (advisor mt2 pilots, f1e5544)"
+}

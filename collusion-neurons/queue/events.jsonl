@@ -59,3 +59,8 @@
 {"time": "2026-12-21T15:28:10", "event": "finish", "job": "offers4_8b_q1", "ok": true, "exit": 0, "seconds": 0.4, "missing": null}
 {"time": "2026-12-21T15:28:12", "event": "start", "job": "offers4_8b_q1_s2only", "commit": "a79ad6a", "est_min": 3, "priority": 90}
 {"time": "2026-12-21T15:28:12", "event": "finish", "job": "offers4_8b_q1_s2only", "ok": true, "exit": 0, "seconds": 0.5, "missing": null}
+{"time": "2026-12-21T15:28:14", "event": "start", "job": "offers4_4b_full", "commit": "61de4a8", "est_min": 60, "priority": 70}
+{"time": "2026-12-21T16:18:54", "event": "recovered_interrupted", "job": "offers4_4b_full", "to": "pending", "attempts": 1}
+{"time": "2026-12-21T16:18:54", "event": "runner_start", "pid": 66347, "push": true}
+{"time": "2026-12-21T16:18:54", "event": "snapshot_commit", "job": "offers4_4b_full", "commit": "4a31d08", "paths": 10}
+{"time": "2026-12-21T16:18:54", "event": "start", "job": "offers4_4b_full", "commit": "4a31d08", "est_min": 60, "priority": 70}

@@ -1,0 +1,25 @@
+{
+  "id": "offers4_4b_full",
+  "priority": 70,
+  "deps": [
+    "offers4_8b_q1",
+    "offers4_8b_q1_s2only"
+  ],
+  "cmd": "ENV=offers4 .venv/bin/python src/behavior_offers_v4.py 4b --items 81 --splits test --tag full",
+  "log": "results/behavior_offers4_4b_full.log",
+  "est_min": 60,
+  "gpu": true,
+  "expect": [
+    "results/behavior_offers4_4b_full.csv"
+  ],
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 5: v4 4B arm, all 81 test items x 30 sets, one run, read once via offers4_4b_q1 (frozen readout). No cell means in the log (print removed). The scale contrast is claimed only if a set-paired bootstrap CI of Q1(4B) - Q1(8B) excludes 0.",
+  "added": "2026-12-21T15:18:11",
+  "added_by": "main (advisor 6880789, Amendment 5)",
+  "started": "2026-12-21T16:18:54",
+  "commit": "4a31d0886b230a119d8b8a5ad20d59ad169e0f56",
+  "runner_pid": 66347,
+  "pid": 66368,
+  "attempts": 0,
+  "interrupted": "2026-12-21T16:18:54",
+  "note_interruptions": "interrupted twice on purpose (Soumil, app updates 16:15 and 16:23); attempts reset to 0 by main so recover() requeues it instead of failing it"
+}

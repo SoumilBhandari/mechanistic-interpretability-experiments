@@ -55,3 +55,14 @@
 - *Still to add to the code before any run:* the transfer arms (harmful-strict cell, old bank), d_order (from the order-control bank), d_hon, d_syA, Holm across the pass conditions, and the Hydra bar. Until these are added and reviewed, the script is not queued.
 
 **Timestamp note (2026-12-21 15:36).** The hand-written stamps on the advisor amendments dated 15:20–16:20 run ahead of the wall clock by up to ~45 min. The git commit time is authoritative for ordering (`git log -- <file>`). Every amendment was committed before the output it governs.
+
+## Code status (2026-12-21, from `date`: see git)
+src/resist_ablation_8b.py implements Revisions 1–2 and passes 11 synthetic CPU checks; it has never run on a real model. The design is VOID for v4 (its trigger was not met). The code is kept as the mechanism harness for the next target (the multi-turn env or the 4B pull). Open before any use:
+- a beat margin (proposal: d_x must remove < 50% of Δ_res);
+- PC-null strength on real activations;
+- pre-registered transfer-arm signs, with a baseline-resistance requirement;
+- blind review of data/probe_sets_v1.json;
+- the Arditi refit gate;
+- Hydra decided on its CI, not its point estimate.
+
+Cost: about 15 h for nulls on the primary contrast only, so it belongs on the cloud lane.
