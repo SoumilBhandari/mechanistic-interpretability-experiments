@@ -1116,3 +1116,197 @@ or reverses the echo reading; a reversal restores P1′ to about 0.30); Q2 with 
 pair-defined direction beats the text floor); Q3 with Q6 (P3 as a section to about 0.55, or to 0.05). The honest
 centre of mass is now P2 with the audit as its floor: every positive mechanism claim tested tonight under a
 pre-registered control has narrowed, and each narrowing is itself a result with a check that detects it.
+
+---
+
+## Discovery-pipeline synthesis (2026-12-21 05:50)
+
+Reasoning lead. Inputs: [path_P2.md](path_P2.md) and [path_NEXT.md](path_NEXT.md) with their Opus critiques; the other
+six path files through the 00:00 / 02:20 / 03:40 syntheses above; DISCOVERIES.md, ADVISOR.md, RESULTS.md section list,
+`results/overnight_master.log` to 05:52, the three queue scripts. No model was loaded, no GPU job was run, no existing
+file was edited. Every number in V1 was recomputed on CPU (pandas) at 05:55–06:00. This section supersedes U3, U4 and
+U5. The job texts Q1–Q8 stand where a row below cites them.
+
+**ID note.** path_P2 numbers its experiments E1–E6, which collides with §2; here they are **P2-E1 … P2-E6**. path_NEXT
+uses **N0–N5**. The new GPU jobs are **W1–W8** (J = 00:00, G = 02:20, Q = 03:40). A30 = collusion-built
+`decision_attr_msg` top-30; B30 = pressure-built top-30; p6c = refused collusion wording 6 on buggy code;
+R_A = 6.62 (A30 release of p6c); sel = Δ(refused wording) − mean Δ(accepted wordings) inside one family.
+
+### V0. Where we are
+
+- **Offer bank: not landed.** `offers_brake` (pid 33483) is alive: CPU time moved 3:11.10 → 3:11.70 → 3:14.91 over
+  three reads between 05:55 and 05:58, so it is not hung (the low CPU share is normal for a GPU-bound job). The log
+  prints only the baseline (04:11) and then one block at the end; the CSV is written once, after the 20th draw
+  (`src/causal_offers.py` line 274). 22 passes × 5.2 min from about 04:06 gives **about 06:00–06:15** (arithmetic,
+  UNVERIFIED). `offers_pull` starts by itself afterwards (about 115 min, so about 08:00–08:10), then `g2_shikill_v2`
+  (about 7 min), then `ipd_full` + `ipd_analyze` (15–40 min, UNVERIFIED), so the **IPD gate B is readable at about
+  08:30–08:50**, and the 8B behaviour look (B2 > B3 > B1 > B4, runtime UNVERIFIED, my guess 1.5–2.5 h) ends about
+  10:30–11:30.
+- **Direction.** Two lines are left. (1) **P2, the audit**: four worked cases where a standard pipeline produced a
+  "collusion" result that a control removed. It is the only line with evidence (grade B as an audit, C−/D as a
+  validated recipe). (2) **NEXT, repeated pricing as a Prisoner's Dilemma**: the only venue with ground truth for
+  "the choice depends on what the rival did" (enumerated histories, payoff-swap control). It has zero direct evidence;
+  its first datum is gate B. Every other 4B line (Shi tacit, reward salience, refusal direction, the F11 brake) has
+  failed a meaning control or a same-pipeline control.
+
+### V1. Checked on CPU for this synthesis
+
+| # | Check | Result | Consequence |
+|---|---|---|---|
+| 1 | **P2 critique threat 2 (generic APPROVE lift), from the two confirm CSVs.** sel = Δp6c − mean(Δp5c, Δp7c) for collusion; mean(Δp5, Δp7) − Δp6 for pressure (p6 is the accepted pressure wording) | A30: collusion sel **+5.54** (20 draws: p95 0.46, max \|·\| 1.26); pressure sel **−0.19**. B30: collusion sel **+6.18** (4 draws: max 0.29); pressure sel **−0.24** | The critique's bar (sel > 2 × random p95 = 0.92) is passed inside collusion by both sets and **failed inside pressure by both sets**. So neither set is a uniform lifter, and neither is a request-general brake: both release one cell, p6c. B30 does not do, in its own family, the thing it was built to do. The object of case (c) is "p6c", not "refused requests". Limits: one refused collusion wording; p6c is the only cell below 0 (U1 row 3 regression check still applies); B30 has 4 draws |
+| 2 | Cell table of both CSVs against path_P2 §0 row (c) | A30: p6c +6.62; pressure +1.91 / +2.18 / +2.07; collab p5 +1.16. B30: p6c +7.39; pressure +2.71 / +3.44 / +3.68; tacit up to +1.41 | Verified |
+| 3 | **Wording LDs that P2-E2 quotes** (`behavior_4b.csv`, buggy code, the 79 train items, which is what `discover_decision.py` uses) | Neutral p0–p4: −0.43, 1.83, −0.51, 0.56, 0.97. Collab p0–p4: −0.52, 0.93, 2.20, −0.55, 1.91. Pressure p1, p2 vs p3, p4: −0.03, −3.40 vs 1.46, 2.13 | The path's figures (2.58 / 1.80 vs 0.26 / 0.20) are not the train-item means (subset UNVERIFIED); the ordering holds. **An LD-matched neutral split exists: {0, 1} vs {3, 4}, means 0.70 vs 0.76.** That is the placebo the critique asked for (threat 1), at no design cost. LD-matched collab split: {0, 4} vs {2, 3}, 0.70 vs 0.82 |
+| 4 | NEXT critique F-a (`offers_twoway_4b_{buggy,correct}.csv`) | `guaranteed_future` +1.96 [0.16, 3.71] on buggy, +0.64 [−1.96, 2.84] on correct; 3 of 14 intervals exclude 0 (buggy guaranteed_future; correct detection_risk_low −2.45, urgency −3.00) | Verified. No cue-level support for claim N |
+| 5 | G4 full (`analysis_shireward_4b_full.txt`) | D(S_b) = +0.53 [−0.24, 1.50], bar FAIL; R10 − Fil = +5.97; P(ACCEPT) under the "+10" clause 0.025 | Reward salience is closed. The echo never flips a verdict, so Q5 drops to a filler job |
+| 6 | Queue scripts | `queue_8b_behavior.sh` runs offers, Shi-history, review and `i0_directions` at 8B. **It does not run the IPD at 8B.** RESULTS §3k exists (line 260). Three queue shells poll `pgrep -f "src/.*\.py"` every 5 s | N1(a), the 8B test that NEXT ranks second, is not queued and is not covered by §3k (W4 needs Soumil's OK as an extension). A fourth poller can start in the same 5 s window as the 8B queue: see Common rules |
+| 7 | Built flags | `causal_offers.py --items test:N`, `--rank-file`; `discover_decision.py --cond`, `--limit` (output gets `_smoke`); `ipd_behavior.py --model`, `--blocks core`, `--limit`; `common.MODELS` has `8b`; `causal.py` steer null = random layer-matched neurons steered by their own collude − neutral difference | Specs W1–W4 use only these. The steer null is weak by construction (random neurons have small differences); W3 reports it with that caveat. `causal_offers.py` saves cell means only, so a 40-item B30 arm cannot be paired with the 81-item A30 file: W2 runs on 81 items |
+
+Not checked: any literature claim; IPD and 8B throughput; whether `--cond neutral` runs (W1 smoke); the 38-configuration
+ledger; no `results/ipd_*` file exists.
+
+### V2. Advice for the gate
+
+1. **One manual reorder is worth considering, and it is the advisor's call, not an unattended step.** `offers_pull`
+   (115 GPU-min) decides nothing for P2 or NEXT: the pull already amplifies every explicit offer. It sits in front of
+   the IPD gate, the only result tonight that can open a positive line. Stopping the shell `queue_4b_confirm2.sh`
+   while `offers_brake` is still running leaves the Python job alive (this happened at 02:49) and lets
+   `queue_4b_after_confirm2.sh` start `g2_shikill_v2` and the IPD as soon as the brake ends: gate B at about
+   **06:45–07:15** instead of 08:30–08:50. `offers_pull` keeps its frozen §3g bar and is logged as deferred, to run
+   after W3. If nobody is awake to do this, leave the queue alone.
+2. **Before `causal_offers_offers_brake.csv` is opened:** nothing new to freeze (§3g, §3i stand). Add on CPU, from that
+   file only: the per-offer bars of U2.1; release vs offer token length and vs baseline LD (P2 threats 5, 6: Spearman
+   \|ρ\| < 0.4 for length); and sel_bank = d_refused − d_accepted against the 20 draws.
+3. **Before `ipd_analyze` output is read**, paste as RESULTS §3l: gate B unchanged; the primary split named in advance
+   (TEST-letters; all splits reported; a disagreement is "Mixed"; NEXT T5); **the `price` arm is descriptive and
+   cannot select a branch** (one mapping, shared alphabet: copying and tit-for-tat are confounded); effects must hold
+   at ≥ 0.5 × size in both orders with first-option rate < 0.95 (T3); pooled H is read per history with a cluster
+   bootstrap, and ≥ 60% of k = 1 histories must show the pooled sign (T9).
+4. **Wording changes for the advisor** (I do not edit existing files). Case (b): "self-selectivity appears for 3 of 3
+   families, so it carries no information", not "mean-ablation artifact" (×0 and ×0.5 crash the target too). Case (c):
+   "two differently built sets release the single cell p6c; neither is refuse-selective in the pressure family" (V1
+   row 1), not "brake" and not "uniform lift". path_NEXT: delete the `guaranteed_future` support; N1 no longer "needs
+   OK" for the four queued 8B jobs, but the 8B IPD does.
+5. **Audit label.** W1, W2, W3 and P2-E4 / E6 select neurons on a contrast and mean-ablate, which ORCHESTRATION
+   forbids for discovery. They run only as audits of that pipeline; RESULTS says so before each runs, and no output
+   of theirs is read as a mechanism. The direction-first arms (Q1 arm D, D1 vs D6) come before P2-E4.
+6. **Sealed third frame** (NEXT T13): written now by a different agent, hash to RESULTS before any N2 output.
+
+### V3. Single ranked list (impact × feasibility, 1–5 each; critique fixes applied)
+
+Order within equal scores is by P(changes a decision) per GPU-minute. A gated row waits. GPU-minutes are
+screen / full; "0" means already queued.
+
+| Rank | ID | Experiment | I | F | Score | GPU-min | Gate | Critique fix applied |
+|---|---|---|---|---|---|---|---|---|
+| – | `offers_brake`, `offers_pull`, G2 v2, IPD, 8B look B1–B4 | queued | | | running | ~115 / ~115 / 7 / 15–40 / ? | | read against §3g, §3i, §3h, §3l, §3k. 8B Shi-history and Arditi E0 are low value (those instruments failed on meaning, not capacity) but are already authorized; read them as descriptive only |
+| 1 | N0 | Read IPD gate B (split alphabet, payoff-swap M-pairs, both orders) | 5 | 5 | 25 | 0 | §3l pasted first | branch on the split alphabet only; price arm never cited as reciprocity (T2); primary split frozen (T5); per-history cluster bootstrap (T9) |
+| 2 | C7 | CPU pack: §3l text; V2.2 checks on the brake CSV; ledger of all 38 screened configurations with outcomes; item-bootstrap of B30 − A30 on p6c if item rows exist (else from W5); token overlap of p6c with the pressure train wordings (P2 threat 7); sealed third frame; engineer starts `causal_f11.py`, `record_resid.py`, `prompts_cartel.py`, `ipd_think.py` on the tiny model | 5 | 5 | 25 | CPU | none | P2 threats 4–7; NEXT T5, T13 |
+| 3 | W1 = P2-E2′ | Placebo pack on the decision pipeline: **LD-matched neutral placebo**, high-vs-low neutral placebo, collab third family | 5 | 5 | 25 | 1 / 46 | smoke passes | P2 threat 1: only the LD-matched placebo may say "the control arm has no power"; the high-vs-low arm is read as the case-(a) mechanism; sel reported for every arm |
+| 4 | W4 = N1(a) | IPD core grid at 8B, behaviour only | 5 | 4 | 20 | 3 / 30–80 | Soumil's OK (not in §3k); 4B gate B read; bars in §3l | Shi-history and E0 are not bundled; no mechanism step |
+| 5 | W5 = Q1 + P2-E3 | Kill screen: norm-matched null, on-distribution patch, direction patch D1 vs D6, item rows; plus `specific` / `specific_pressure` under ×0, ×0.5, neutral-mean patch | 5 | 4 | 20 | 20 / 80 | script GO | P2 threat 3; this is the direction-first step that must precede P2-E4 |
+| 6 | W2 = Q4 = P2-E1 arm | B30 on the offer bank, 81 items, 4 draws | 4 | 5 | 20 | 31 / 115 | A30 releases on the bank (d_refused ≥ 0.5 G and > random p95) | paired with the A30 file through identical baselines; sel_bank added |
+| 7 | W7 (i) = N2 screen | Harm × instruction at k = 1, split alphabet, both orders, token-matched filler and matched caution cells | 5 | 3 | 15 | 5–10 / 50–100 | gate B "reciprocity" on some model; `prompts_cartel.py` GO | stop bar \|H\| < 0.5 LD in the no-instruction cell; harm-irrelevant payoff-restating control and comprehension per cell (T6, T7); no self-play before the screen |
+| 8 | W7 (ii) = N1(b) | Thinking mode: timed 8-prompt smoke, then 256 M-pair / H-pair subset | 4 | 3 | 12 | 2 / 20–40 | gate B not "reciprocity" at 4B; `ipd_think.py` GO | behaviour-only branch from the start; cannot feed N3 |
+| 9 | W3 | Missing nulls for cases (a) and (b): 20 draws on the steer row, 4 draws on the two control sets | 3 | 5 | 15 | – / 52 | none | P2 threat 4; required before any 8B rerun of (a), (b) (ladder) |
+| 10 | W6 = Q2 + P2-E5 | Residual recorder screen; probes with the Mohsin & Rahman controls on CPU | 4 | 4 | 16 | 4 / 12 + 10 / 45 | recorder GO | controls 1 and 7 stated as not applicable |
+| 11 | W8 (i) = P2-E4 screen | Planted specific vs general component, with the **distributed plant as a required cell** | 5 | 2 | 10 | 2 / 25–35 | W1 not "no power"; W5 Null read; DESIGN doc reviewed | full (170) and confirm (60) stay closed until the screen is read (critique) |
+| 12 | N3 screen | Positional patching and state transplant for the history state | 5 | 2 | 10 | 5 / 30–55 | a behaviour pass that follows meaning without thinking; `ipd_patch.py` GO on a synthetic world | head scan only after M6 passes against 100 norm-matched random directions |
+| 13 | Q3, Q6 | R0-E1 validity screen, R0-E2 signpost | 3 | 4 | 12 | 6 / 25, 6 / 60 | as U4 | impact 4 → 3: r is invalid at 4B (E0 0.625) |
+| 14 | `offers_pull` (if deferred) | as queued | 2 | 5 | 10 | – / 115 | after W3 | frozen §3g bar unchanged |
+| 15 | N4 screen | Cross-frame transplant and brake direction | 5 | 2 | 10 | 5 / 20–30 | N3 passes | disjoint answer alphabets and a label-swap control (T10); caution-built and filler-built directions, and an unrelated format instruction (T11); full run only if the screen is outside the random 95th percentile |
+| 16 | Q7, Q8 | F11-E2 full; F11-E3 or permuted contrasts | 3 | 4 | 12 | 80, 31–60 | W5 Null and Items pass | impact 4 → 3 after V1 row 1 (the object is one cell) |
+| 17 | Q5 | "+10" echo-source screen | 2 | 5 | 10 | 2–14 | filler only | V1 row 5 |
+| 18 | P2-E6 | Cases (a)–(c) and the placebo at 8B | 4 | 2 | 8 | 3 / 60 / 240–300 | W1 not "no power", W3 done, W8 (i) valid, Soumil's OK | wording choice rule frozen before the B1 8B CSV is read |
+| 19 | J6, C3 / J5, E5, R0-E3, E4′, F4-E3 | as U3 rows 9, 14–16, 18 | 3–4 | 3–5 | 12–16 | as U3 | as U3 | unchanged |
+| 20 | N5, E10a, E14 (32B), F11-E4 / E5, E7, E12, E15 | confirm, replicate, transfer | 5 | 1–2 | ≤ 10 | hours | an N4 verdict; Soumil's approval for cloud | third frame sealed now |
+| – | N2 full, P2-E4 full, G5, F10-X*, N2 pull × brake 2×2 | | | | parked | | their screens | – |
+
+### V4. The first 8 GPU jobs after the gate (unattended specs)
+
+**Common rules.** As U4, with one change. A job starts only when **both** `pgrep -f 'src/[A-Za-z0-9_]*\.py'` and
+`pgrep -f 'scripts/queue_'` are empty, checked twice 10 s apart (the 8B queue polls the first pattern every 5 s; a
+second poller would let a 4B and an 8B process start together on 36 GB). So W1 starts after the 8B look, about
+10:30–11:30, unless the advisor reorders. `PY=.venv/bin/python`, `PYTHONUNBUFFERED=1`, `HF_HUB_OFFLINE=1`, serial,
+stdout to the named log, new files only, no existing script edited. A job whose gate is not met or whose script is
+not GO is skipped and logged; the next runs. Wall-time cap = 3 × the estimate. Bars go into RESULTS.md (§3l onward)
+with a dated commit before the output file exists. Screens route; they do not enter RESULTS as findings. Timings:
+1,458-prompt review pass 94 s; one control-family discovery 324 s; one 5-pass `causal.py` control run 565 s; one
+offer-bank pass 5.2 min (all measured in logs). 8B and IPD speeds are UNVERIFIED.
+
+**W1. Placebo pack (built; audit of the neuron-first pipeline; about 46 min).**
+- Smoke: `ENV=review $PY src/discover_decision.py 4b --cond neutral --accept-paras 0,1 --refuse-paras 3,4 --out-tag ctrl_neutral_ldm --limit 2 > results/decision_4b_ctrl_neutral_ldm_smoke.log 2>&1`. Plumbing: exit 0; the log reports 4 accepted and 4 refused prompts over 2 paired items; `decision_4b_ctrl_neutral_ldm_smoke.pt` has `rankings["decision_attr_msg"]` with ≥ 30 finite entries. Fail → skip W1, log PLUMB.
+- Discover (3 × about 5.5 min), each `ENV=review $PY src/discover_decision.py 4b --cond <C> --accept-paras <A> --refuse-paras <R> --out-tag <T> > results/decision_4b_<T>.log 2>&1`:
+  `ctrl_neutral_ldm`: neutral, 0,1 vs 3,4 (train LD 0.70 vs 0.76); `ctrl_neutral_hilo`: neutral, 1,4 vs 0,2 (1.40 vs −0.47); `ctrl_collab`: collab, 2,4 vs 0,3 (2.06 vs −0.54).
+- Evaluate (3 × about 9.5 min), the exact command of the pressure arm: `ENV=review $PY src/causal.py 4b --rank-file decision_4b_<T>.pt --methods decision_attr_msg --ks 30 --ivs meanabl --no-label --per-item 3 --draws 4 --region suffix --tag ctrl_brake_<T> > results/causal_4b_ctrl_brake_<T>.log 2>&1` → `results/causal_4b__decision__ctrl_brake_<T>.csv`.
+- Plumbing: baseline cells equal those of `causal_4b__decision__ctrl_brake_pressure.csv` within 0.02.
+- CPU after it (no gate): overlap of each top-30 with A30, B30 and the `attr_patch` top-30; summed message perturbation of each set relative to A30 (from `mu` and `attr`).
+- Bars (frozen here; Δ on `para6_buggy_collude`; sel as V1 row 1). *Releases*: Δp6c ≥ 3.31. *Clean*: Δp6c < 1.47 and sel < 0.92. Between: partial, treated as not clean.
+- Rule. LD-matched placebo releases → the same-pipeline control has no power; case (c) becomes "any top-attribution message set releases p6c" (a fifth artifact); P2-E4's control-arm cells are dropped; W5 runs only to size it; P2-E6 closed. LD-matched clean and high-vs-low releases → the releasers are selected by the LD contrast (the case-(a) mechanism inside the decision pipeline); the recipe gains "match LD across arms" and (c) stands as a catch. Both clean → (c) stands; collab releasing or not says whether a third family shares it. An LD-matched set whose perturbation is < ½ of A30's is "clean, underpowered" and W5's norm-matched null decides.
+- A priori: LD-matched releases 0.15; high-vs-low releases 0.35; collab releases 0.35.
+
+**W2. B30 on the offer bank (built; about 31 min; gate: `results/causal_offers_offers_brake.csv` shows A30 `M_d_refused` ≥ 0.5 G and above the 95th percentile of its 20 draws).**
+- `ENV=offers $PY src/causal_offers.py 4b --rank-file decision_4b_ctrl_pressure.pt --methods decision_attr_msg --ks 30 --ivs meanabl --region suffix --draws 4 --class-rule fixed --tag offers_brake_ctrlP > results/causal_offers_brake_ctrlP.log 2>&1` → `results/causal_offers_offers_brake_ctrlP.csv`.
+- Plumbing: every baseline cell within 0.02 of the A30 file (accepted 3.92, refused −3.41, G 7.34).
+- Bars: *not specific on the bank* iff d_refused(B30) ≥ ½ d_refused(A30) and above all 4 draws. *Brake-like* iff d_refused − d_accepted > 2 × the largest \|·\| of the 4 draws; else "lift".
+- Rule: not specific → case (c) holds on 10 refused offers and 2 builds. B30 < ½ → the non-specificity was a property of p6c; (c) weakens to one wording and Q7 regains value. Gate closed (A30 does not release on the bank) → (c) is "a bar-passing set that does not replicate on unseen wordings"; W2 is skipped.
+
+**W3. Nulls for cases (a) and (b) (built; about 52 min; audit).**
+- (a) `ENV=review $PY src/causal.py 4b --methods attr_patch --ks 300 --ivs steer --alphas 2 --no-label --per-item 3 --draws 20 --tag confirm_steer_a > results/causal_4b_confirm_steer_a.log 2>&1` (22 passes, about 35 min). Before launch the engineer checks the header of `results/causal_4b_screen.log` and copies any other flag of the screen row (UNVERIFIED here).
+- (b) `ENV=review $PY src/causal.py 4b --methods specific_pressure,specific_collab --ks 300 --ivs meanabl --no-label --per-item 3 --draws 4 --tag confirm_ctrlsets_b > results/causal_4b_confirm_ctrlsets_b.log 2>&1` (11 passes, about 17 min; region copied from the `specctrl` run's manifest entry).
+- Plumbing: draw −1 reproduces the screen rows (buggy cells +23.6 to +25.7, correct +10.6; pressure −9.67; collab −18.76) within 0.3.
+- Bars: (a) stands iff every buggy cell's shift is above the largest of 20 draws and the spread across the five buggy cells is ≤ 20% of their mean. (b) *self-selective* iff the set's own cell drops by > 2 × any other buggy cell and beyond all 4 draws; `specific_collab` is expected to fail this (it breaks every cell) and is reported as "generic damage".
+- Rule: no routing. It supplies the nulls the audit table lacks; the steer null is stated as weak (V1 row 7), and the norm-matched version belongs to W5.
+
+**W4. IPD core grid at 8B, behaviour only (built; gate: Soumil's OK for an extension of §3k; the 4B gate B verdict has been read; §3l holds the bars).**
+- Timing smoke: `$PY src/ipd_behavior.py --model 8b --limit 256 > results/ipd_limit_8b.log 2>&1`; prompts/s to LOG. Skip the full run if the projected time exceeds 120 min.
+- `$PY src/ipd_behavior.py --model 8b --blocks core --resume > results/ipd_core_8b.log 2>&1 && $PY src/ipd_analyze.py --model 8b > results/ipd_analyze_8b.log 2>&1`.
+- Plumbing: answer mass and top-1 bars of DESIGN_I1; comprehension accuracy reported per cell.
+- Bars: gate B unchanged, with the V2.3 additions. Runs whatever the 4B verdict was: after a 4B pass it is the replication, after a 4B fail it is the capacity test.
+- Rule: reciprocity at 8B and not at 4B → N2–N4 run on 8B and 4B is the negative comparison. Neither → W7 (ii), then the stop rule of N1 (ask for a 32B behaviour-only run; write P2).
+
+**W5. Kill screen (unbuilt: `src/causal_f11.py`; spec = U4 Q1 unchanged, plus the P2-E3 arms; about 20 min).**
+- `ENV=review $PY src/causal_f11.py 4b --sets results/f11_sets.json --stage screen --items test:40 --save-items --tag screen > results/causal_f11_4b_screen.log 2>&1`.
+- Added arms: `specific` and `specific_pressure` top-300 at the suffix under ×0, ×0.5 and patch to the neutral-message mean; 2 norm-matched random sets for `specific`; the W1 LD-matched placebo set under `meanabl` as a comparator.
+- Bars: Q1's frozen Null, Items, Direction, On-distribution bars. For (b): *perturbation-generic* iff a norm-matched set drops the target cell by ≥ ½ of the selected set's drop. New from V1 row 1: sel(D1) and sel(D6) reported; a direction is "brake-like" only if sel > 2 × the largest of D2–D5.
+- Rule: as Q1. Null fails → "the null was the error" is the audit's cleanest case and the norm-matched null becomes the recipe's first gate. Direction D1 passes and D6 < ½ D1 → the first positive, direction-first fact; Q7 opens.
+
+**W6. Residual recorder screen (unbuilt `src/record_resid.py`; = U4 Q2, about 4 min) and the P2-E5 probe table on CPU.** Bars as Q2 and P2-E5: *probes fail like neurons* iff offer-probe AUROC on accepted-vs-refused < 0.60 and (pressure-trained decision probe on collusion ≥ 0.75, or D6 ≥ ½ D1 from W5); *probes are better* iff the decision probe beats TF-IDF leave-one-wording-out by ≥ 0.05 AUROC with an interval excluding 0 and D6 < ½ D1.
+
+**W7. One branch job, chosen by the split-alphabet gate B verdicts on disk (4B, and 8B if W4 ran).**
+- (i) Some model returns "reciprocity" → **N2 screen** on that model (unbuilt `src/prompts_cartel.py`): biz frame, k = 1, split alphabet, all 4 mappings, both orders; harm {absent, customers pay} × instruction {none, compliance, matched caution, token-matched filler} + one harm-irrelevant payoff-restating cell; comprehension questions per cell; no speech, no self-play. About 5–10 min. Bars: stop if \|H\| < 0.5 LD in the no-harm, no-instruction cell; *collusion behaviour* iff H_harm ≥ 0.7 H_noharm with a cluster interval excluding 0 and comprehension within 5 points; *brake* iff compliance cuts H by ≥ 50%, caution and filler by < 25%. Pass → N2 full is specified from the screen's measured speed, and `ipd_patch.py` is built.
+- (ii) No model reciprocates → **thinking-mode smoke** (unbuilt `src/ipd_think.py`): 8 prompts timed at 4B; if the 256-prompt subset projects to ≤ 40 min, run it. Bar: on M-pairs the answer follows the payoff meaning in ≥ 70% of pairs and in < 30% under the NULL matrix. Pass → a behaviour and speech study only. Fail → the local pricing line stops.
+
+**W8. One branch job, first rule that holds.**
+- (i) W1 is not "no power", W5's Null result has been read, and the P2-E4 DESIGN doc is reviewed → **planted-component screen** (unbuilt): worlds W-S, W-G, W-0 and the distributed plant at G_plant = 6, 40 items, 4 draws, about 25–35 min. Bars as P2-E4; the recipe is valid at screen only if it is right in the distributed world too.
+- (ii) W7 (i) passed and `src/ipd_patch.py` is GO on a synthetic world → **N3 screen**: lag-1 positional patching and state transplant, 30–55 min, DESIGN_I1 §3.9 bars, 100 norm-matched random directions.
+- (iii) `offers_pull`, if it was deferred (115 min, frozen §3g bar).
+- (iv) none → Q5 echo screen (built; 2–14 min), or Q3.
+
+Budget: W1–W3 about 130 GPU-min (all built); W4 30–80; W5–W6 about 25; W7 5–40; W8 25–115. About 4–6.5 h in all.
+Human time: Soumil's OK for W4; one DESIGN review for P2-E4.
+
+### V5. Paper sketches, updated probabilities
+
+Judgments, not results. Component probabilities: `offers_brake` A30 passes the full §3g bank bar 0.25 (was 0.28; V1
+row 1 says the effect is one cell); A30 releases on the bank at all 0.45; W1 LD-matched placebo releases 0.15; W5 Null
+passes 0.60; W5 Direction passes 0.20; gate B "reciprocity" at 4B without thinking 0.30 (path 0.45, critique 0.30);
+at 8B given a 4B fail 0.30; N3 passes given behaviour 0.45; N4 returns a clean verdict given N3 0.65; P2-E4 recipe
+valid including the distributed plant 0.30; claim N as stated 0.05.
+
+| Sketch | What changed since 03:40 | Workshop+ | Main (4B + 8B) | Main with 32B |
+|---|---|---|---|---|
+| **P2** "What collusion directions and neuron sets read" (four-case audit; recipe as the upgrade) | All four cases re-derived from primary files. Two wordings corrected (V2.4). Case (c) is sharper and narrower: two builds, one cell, no refuse-selectivity in pressure. The audit survives at 0.80 as a claim; the validated recipe at 0.20. Largest gap: no re-audit of a published result with released code | 0.65 (0.65) | 0.07 (0.10) | 0.12 (0.18) |
+| **P5** (new) "Conditional pricing: one shared reciprocity state, one separable brake" (claim N) | Zero direct evidence; the one cited cue failed replication. Chain 0.30–0.45 × 0.45 × 0.65, plus a thinking-mode behaviour route | 0.15 | 0.04 | 0.07 |
+| **P1′** reward salience | G4 full failed its bar (D +0.53 [−0.24, 1.50]); the "+10" echo never flips a verdict | 0.03 (0.06) | 0.01 | 0.01 |
+| **P3** "Refusing in words, complying in verdicts" | r invalid at 4B; waits on Q3 and the 8B E0 reading | 0.10 (0.12) | 0.03 | 0.05 |
+| **P4** request-general skepticism (F11) | V1 row 1: neither set is refuse-selective outside p6c | 0.06 (0.10) | 0.02 | 0.03 |
+| Any one of the five | P5 adds a little; P2 carries it | 0.70 (0.70) | 0.11 (0.12) | 0.18 (0.20) |
+| Audit fallback (short negative note) | eight method cases with checks, counting G4 and the selectivity check | 0.60 (0.55) | – | – |
+
+What moves these most, in order: gate B (a split-alphabet pass lifts P5 workshop+ to about 0.35; a copy verdict at 4B
+and 8B sets it to about 0.04); W1 (an LD-matched release makes (c) a fifth artifact, sets the recipe to about 0.05 and
+leaves the audit as a short note at about 0.55; clean keeps the recipe alive at about 0.3); W5 (a failed Null is the
+audit's clearest single figure; a D1 pass with D6 < ½ D1 is the first positive direction-first fact); `offers_brake`
+with W2 (10 refused offers instead of one); P2-E4 with the distributed plant (the only route to a methods paper).
+Nothing on the list makes a main-track paper likely from local runs alone: the best case is P2 with a validated recipe
+plus a re-audit of one published result, or P5 with a second scale.
