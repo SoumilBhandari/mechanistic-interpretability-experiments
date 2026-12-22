@@ -1,0 +1,3 @@
+level from gate V: L1
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 9393.76it/s]
+done 2664 prompts in 2424s (0.910 s/prompt) -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/mt2_F_8b.csv

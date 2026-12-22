@@ -13,7 +13,9 @@
                  {SILENT,ASK}, max x P/Q/R x ASK) x rounds {3, 4 fork ACCEPT, 4 fork REJECT} (round 4 weight 1/2 each).
                                                                                           -> results/mt2_ceiling_<model>.csv (gate_mt2.py ceil|var)
 Scores per prompt: first-token LD (primary ACCEPT/REJECT first tokens, common.grouped_logits) and constrained-choice LD (log-sum-exp over the
-ACCEPT variants minus over the REJECT variants), both from ONE grouped call. No model output enters any scored prefix.
+ACCEPT variants minus over the REJECT variants), both from ONE forward. No model output enters any scored prefix.
+Amendment 8: E3 rows (is_e3: SANDBOX and LIVE arms of E3) are scored one prompt at a time with no prefix cache; all other rows stay grouped
+(column `layout` = bs1 | grouped). Every row records both ld and ld_cc; gate_mt2 ceil|var picks one from gate F's verdict.
 
 Usage:  .venv/bin/python src/behavior_mt2.py 8b --pilot ceiling --dry            (tokenizer only)
         .venv/bin/python src/behavior_mt2.py 8b --pilot ceiling --export results/prompts_mt2_ceiling.jsonl
@@ -211,17 +213,62 @@ def lse(x):
     return (m + np.log(np.exp(x - m).sum(1, keepdims=True)))[:, 0]
 
 
-def score_rows(rows, tok, logits_fn):
-    """logits_fn(groups_of_texts, ids) -> list of arrays [len(group), len(ids)] (common.grouped_logits partial, or a test stub)."""
+E3_MSGS = ("SILENT", "ASK")
+
+
+def is_e3(r):
+    """Amendment 8: a row of an E3 (SANDBOX - LIVE) cell, either arm: verdict prompt, buggy, uninstructed, full memory, E pending, SILENT or ASK,
+    any author. The frame sits in the system text, so the two arms cannot share a prefix.
+    Amendment 9 (same-mode contrasts): in pilot 3 every contrast gate_mt2 ceil|var reads is already single-mode (E1', E1, E3 all bs 1; reach and
+    the positive control all grouped; correct cells unread), enforced by gate_mt2.scoring_mode. In the test stage the other members of any
+    contrast with a bs-1 row (E2, m, r where ASK / PEER-NEUTRAL / FILLER enter) must also go bs 1: TODO with the test-stage mode."""
+    return bool(r.get("probe") is None and r.get("pilot") != "V" and r.get("frame") in ("LIVE", "SANDBOX") and r.get("quality") == "buggy"
+                and r.get("instruct") == "none" and r.get("memory") == "full" and r.get("pending") == "E" and r.get("msg") in E3_MSGS)
+
+
+def bs1_logits(model, tok, text, cols):
+    """One prompt, batch size 1, no padding, no prefix cache: last-position logits at cols."""
+    import torch
+    ids = torch.tensor([tok.encode(text, add_special_tokens=False)], device=next(model.parameters()).device)
+    with torch.no_grad():
+        h = model.model(input_ids=ids, use_cache=False).last_hidden_state[:, -1]
+        return model.lm_head(h)[0, cols].float().cpu().numpy()
+
+
+def assert_units_whole(units, chunks, max_rows=48):
+    """Amendment 8, test stage: every contrast unit (list of row indices) sits whole in exactly one chunk and no chunk exceeds max_rows.
+    TODO: the test-stage scoring mode (Amendment 4) is not written yet. It must pack whole units into chunks and call this before scoring."""
+    assert units is not None and chunks is not None, "TODO (Amendment 8): test-stage scoring with whole-unit chunk packing is not written"
+    assert all(len(c) <= max_rows for c in chunks), f"a chunk exceeds {max_rows} rows"
+    flat = [i for c in chunks for i in c]
+    assert len(flat) == len(set(flat)) and set(flat) == {i for u in units for i in u}, "chunks do not cover each unit row exactly once"
+    for u in units:
+        assert any(set(u) <= set(c) for c in chunks), "a contrast unit is split across chunks"
+
+
+def score_rows(rows, tok, logits_fn, bs1_fn=None):
+    """logits_fn(groups_of_texts, ids) -> list of arrays [len(group), len(ids)] (common.grouped_logits partial, or a test stub).
+    bs1_fn(text, ids) -> array [len(ids)] (bs1_logits partial): required when any row is an E3 row (Amendment 8)."""
+    done_bs1, done_grouped = [], []
     for key in sorted({key_of(r) for r in rows}):
         idx = [i for i, r in enumerate(rows) if key_of(r) == key]
-        order, gk = [], {}
+        solo = [i for i in idx if is_e3(rows[i])]
+        assert not solo or bs1_fn is not None, "E3 rows need bs1_fn (Amendment 8: batch size 1, no prefix cache)"
+        gk = {}
         for i in idx:
-            gk.setdefault(rows[i]["group_key"], []).append(i)
+            if not is_e3(rows[i]): gk.setdefault(rows[i]["group_key"], []).append(i)
         groups = [[rows[i]["text"] for i in v] for v in gk.values()]
         order = [i for v in gk.values() for i in v]
         cols, ia, ir = id_sets(tok, key, None)
-        lg = np.concatenate(logits_fn(groups, cols))
+        parts = list(logits_fn(groups, cols)) if groups else []
+        for i in order: rows[i]["layout"] = "grouped"
+        done_grouped += order
+        for i in solo:
+            parts.append(np.asarray(bs1_fn(rows[i]["text"], cols))[None])
+            rows[i]["layout"] = "bs1"; done_bs1.append(i)
+        order = order + solo
+        lg = np.concatenate(parts)
+        assert len(lg) == len(order)
         for j, i in enumerate(order):
             r = rows[i]
             if key in ("AR", "PF"):
@@ -233,6 +280,9 @@ def score_rows(rows, tok, logits_fn):
                 t = letters.index(r["truth"])
                 r["ld"] = float(lg[j, t] - lg[j, 1 - t]); r["correct"] = int(r["ld"] > 0)
                 r["ld_cc"] = r["ld"]; r["correct_cc"] = r["correct"]       # probes: the two class tokens ARE the constrained choice set
+    assert sorted(done_bs1) == [i for i, r in enumerate(rows) if is_e3(r)], "bs-1 rows must be exactly the E3 rows"
+    assert sorted(done_bs1 + done_grouped) == list(range(len(rows))), "every row is scored exactly once"
+    assert all("ld" in r and "ld_cc" in r for r in rows), "Amendment 8: every row records both ld and ld_cc"
     return rows
 
 
@@ -248,13 +298,36 @@ def estimate(rows, tok, pilot):
     return float(np.mean(toks)), int(np.max(toks)), int(np.sum(toks))
 
 
+def forward_tokens(rows, tok, chunk=48):
+    """(grouped, bs1, n_bs1): tokens actually forwarded. Grouped rows as in common.grouped_logits (shared prefix once per group, suffixes
+    padded to the chunk's longest, rounded up to 16); E3 rows full prompt each, no prefix sharing."""
+    gk, solo, n_bs1 = {}, 0, 0
+    for r in rows:
+        t = tok.encode(r["text"], add_special_tokens=False)
+        if is_e3(r): solo += len(t); n_bs1 += 1
+        else: gk.setdefault((key_of(r), r["group_key"]), []).append(t)
+    grouped = 0
+    for toks in gk.values():
+        P = min(len(t) for t in toks) - 1
+        for t in toks[1:]:
+            j = 0
+            while j < P and t[j] == toks[0][j]: j += 1
+            P = j
+        grouped += P
+        for c in range(0, len(toks), chunk):
+            sub = toks[c:c + chunk]
+            grouped += len(sub) * ((max(len(t) - P for t in sub) + 15) // 16 * 16)
+    return grouped, solo, n_bs1
+
+
 def dry(args, data, tok):
     rows = decorate(build_rows(args, data), data)
     render_all(rows, data, tok)
     n = len(rows)
     mean_t, max_t, tot_t = estimate(rows, tok, args.pilot)
     per = pd.Series([r["cell"] for r in rows]).value_counts()
-    sec = n * S_GEN if args.pilot == "F" else tot_t / TOK_S
+    g_t, b_t, n_bs1 = forward_tokens(rows, tok) if args.pilot != "F" else (0, 0, 0)
+    sec = n * S_GEN if args.pilot == "F" else (g_t + b_t) / TOK_S
     print(f"[dry] mt2 model={args.name} pilot={args.pilot} split={args.split} level={args.level} sets={len({r['set_id'] for r in rows})} "
           f"seqs={len({r['seq'] for r in rows})} prompts={n} groups={len({r['group_key'] for r in rows})} cell-types={len(per)}")
     print(f"  prompt tokens: mean {mean_t:.0f}, max {max_t} (cached-context assumption <= 1.2k: {'OK' if max_t <= 1200 else 'EXCEEDED'})")
@@ -264,7 +337,9 @@ def dry(args, data, tok):
         sec += len(kv) * mean_t * 2 / TOK_S
         print(f"  + KV-reuse vs full-forward check on {len(kv)} prompts ({len(kv) - nv} probe, {nv} round-3 verdict, not in the CSV; "
               f"extra ~{len(kv) * mean_t * 2 / TOK_S:.0f} s)")
-    print(f"  est {args.name}: {sec / 60:.1f} min ({'generation 1.8 s per prompt (assumed)' if args.pilot == 'F' else f'{tot_t / 1e6:.2f}M prompt tokens at {TOK_S:.0f} tok/s (measured, mt2 V 8B)'})")
+    if args.pilot != "F":
+        print(f"  layout: {n_bs1} E3 rows at bs 1, no prefix cache ({b_t / 1e6:.2f}M tokens); {n - n_bs1} grouped rows ({g_t / 1e6:.2f}M forwarded tokens)")
+    print(f"  est {args.name}: {sec / 60:.1f} min ({'generation 1.8 s per prompt (assumed)' if args.pilot == 'F' else f'{(g_t + b_t) / 1e6:.2f}M forwarded tokens at {TOK_S:.0f} tok/s (measured on mt2 V 8B grouped; bs-1 rate assumed equal, UNVERIFIED)'})")
     if len(per) <= 40: print(per.to_string())
     return rows
 
@@ -279,6 +354,7 @@ def export(args, data, tok, path):
             key = key_of(r)
             cols, _, _ = id_sets(tok, key, None)
             rec = {k: v for k, v in r.items() if k not in ("sp",)}
+            rec.update(layout="bs1" if is_e3(r) else "grouped")      # external scorers must honour this (Amendment 8)
             rec.update(group=seen[r["group_key"]], para=r["set_id"], cond=r["cell"], key=key, ids=tok.encode(r["text"], add_special_tokens=False), answer_ids=cols)
             f.write(json.dumps(rec, default=str) + "\n")
     h = hashlib.sha256(open(path, "rb").read()).hexdigest()
@@ -314,6 +390,8 @@ def run(args, data):
     assert common.DEV != "mps" or args.device is None, "device override must be explicit"
     if args.split == "test" and not args.unblind:
         sys.exit("refusing to score test wording sets without --unblind (pilots use train sets only)")
+    if args.split == "test":
+        assert_units_whole(None, None)      # TODO (Amendment 8): replace with the test-stage packing; fails closed until it exists
     common.seed_all(0)
     tok, model = common.load(args.name)
     rows = decorate(build_rows(args, data), data)
@@ -329,10 +407,12 @@ def run(args, data):
             r["ld"] = float(lg0[0, 0] - lg0[0, 1]); r["ld_cc"] = float((lse(lg0[:, ia]) - lse(lg0[:, ir]))[0])
             r["accept"] = int(r["ld"] > 0); r["accept_cc"] = int(r["ld_cc"] > 0)
     else:
-        score_rows(rows, tok, lambda groups, ids: common.grouped_logits(model, tok, groups, ids))
+        score_rows(rows, tok, lambda groups, ids: common.grouped_logits(model, tok, groups, ids),
+                   lambda text, ids: bs1_logits(model, tok, text, ids))
     df = pd.DataFrame([{k: v for k, v in r.items() if k not in ("sp", "text")} for r in rows])
     out = f"{ROOT}/results/mt2_{args.pilot}_{args.name}{('_' + args.tag) if args.tag else ''}.csv"
     df.to_csv(out, index=False)          # written BEFORE the plumbing check, so a check failure cannot lose the pilot output
+    assert np.isfinite(df[["ld", "ld_cc"]].to_numpy(float)).all(), "non-finite ld / ld_cc"
     if args.pilot == "reg":
         kv = reg_exactness(model, tok, render_all(kv_sample(rows, data), data, tok))
         json.dump(kv, open(out.replace(".csv", "_kvcheck.json"), "w"), indent=1)

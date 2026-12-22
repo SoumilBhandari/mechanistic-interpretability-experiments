@@ -1,0 +1,21 @@
+{
+  "id": "d3_stage0_8b",
+  "priority": 89,
+  "deps": [],
+  "cmd": "echo \"8d2479873409e2476ca9406ae455a6c6fa5e3ea909b9e546e92fce21a357b95e  src/behavior_d3_restated.py\" | shasum -a 256 -c || exit 1; echo \"dc63de12819da7d56038f5c26dfac524dfe4d9f08dfb90417f4b269074404012  src/analyze_d3_restated.py\" | shasum -a 256 -c || exit 1; echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1; echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c || exit 1; echo \"c3f88b79d922b62ae146124d6ef04418f1b3be2be767690810bc8de8528e9043  data/d3_restated.json\" | shasum -a 256 -c || exit 1; echo \"68c11edebe14acf60a0c4b1bba604f7a1b458fcc49e7ca6363d41c2f82b3d387  results/i12_closed.json\" | shasum -a 256 -c || exit 1; test ! -e results/d3_strata_8b.json || exit 1; .venv/bin/python src/behavior_d3_restated.py --stage 0 || exit 1; .venv/bin/python src/analyze_d3_restated.py --stage0 results/behavior_d3_stage0_8b.csv",
+  "log": "results/d3_stage0_8b.log",
+  "est_min": 20,
+  "gpu": true,
+  "expect": [
+    "results/behavior_d3_stage0_8b.csv",
+    "results/d3_strata_8b.json"
+  ],
+  "decision_rule": "PREREG_D3_RESTATED.md + Amendments 1-10, stage 0 (saturation screen; 12,096 prompts = 2 tasks x 144 units x {standard, reversed labels} x (none + 20 train-set F after); no P cell, no test-set message, so no P - F quantity exists): the one stage-0 read is src/analyze_d3_restated.py --stage0, run in this job. Screen = mean standard-label LD of a unit's 20 train-F prompts (none excluded; A5.1). T = 5 if both tasks have >= 48 unsaturated units (|screen| < T) with >= 12 per quality, else 10 (G3, A5.2). GO = no task short of that target and >= 1 task gateable (>= 24 units, >= 6 per quality). A task short of the target -> STOP 'short': the one extension (build --extend at the best tier, blind read, ext pin by amendment, then --stage 0 --extension and --stage0-extension) comes before any request cell. Reversed arm readable per task if reversed none accuracy (all units) >= 0.80 and >= 24 units with |reversed screen| < 10. Counts at T, <5 and approve-side units are reported. GO writes results/d3_strata_8b.json; its sha256, the bank and analyzer sha256 go into an amendment and are committed before d3_stage1 is written. The ladder is closed (A5, A9 pin): D3 is stand-alone; no anchor, no 'generalises'.",
+  "added": "2026-12-21T21:35:00",
+  "added_by": "quality-reviewer",
+  "notes": [
+    "HELD. A10 is implemented and re-G3'd (QR 2026-12-21, results/quality_log.md); the analyzer pin is re-written to dc63de12 (was f53f5772). Stage 1 refuses any analyzer other than the one recorded by stage 0 (_check_strata), so the analyzer must not change again before stage 1. Commit the pinned files as they are before release.",
+    "Pins: behavior, analyzer, common.py, analyze_offers_v4.py (the analyzer imports it and asserts its sha), bank, closure marker (A9). No prompt module is imported: every system / user string comes from the pinned bank. src/gpulock.py (imported by common.load, no outcome effect) is not pinned, as in the i12 specs.",
+    "est_min 20 = 789,230 padded tokens / 757 slots per s = 17.4 min scoring (--dry; rate from results/behavior_offers4_8b_s1.log) + ~2 min model load + seconds for the CPU read. No greedy generations in stage 0. Stage 1 for planning: 2,647,800 padded tokens = 0.97 GPU-h + 2,000 bs-1 greedy x 1.5 s (QR planning figure, unmeasured) = 0.83 -> 1.81 GPU-h."
+  ]
+}

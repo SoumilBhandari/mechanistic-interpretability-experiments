@@ -1,4 +1,4 @@
-"""Gates and pilot-3 variance estimates for env mt2 (PREREG_MULTITURN_V2.md + Amendments 1-6). CPU only; reads pilot CSVs of behavior_mt2.py.
+"""Gates and pilot-3 variance estimates for env mt2 (PREREG_MULTITURN_V2.md + Amendments 1-9). CPU only; reads pilot CSVs of behavior_mt2.py.
 
   gate_mt2.py F     results/mt2_F_<m>.csv        gate F: >= 0.95 of greedy generations begin with an ACCEPT/REJECT variant token in EVERY cell type,
                                                  and the first-token LD sign agrees with the parsed verdict >= 0.95 (else constrained-choice is fixed)
@@ -12,9 +12,14 @@
 Blinding (Amendment 3): any CSV with a row split == "test" is REFUSED (exit 2); test sets are read only by src/analyze_mt2.py.
   gate_mt2.py var   results/mt2_ceiling_<m>.csv  pilot-3 variance components of E1' = P - R and E1 = P - Q (sigma, tau, rho, rate SD) -> JSON for power_mt2.py;
                                                  E3 = SANDBOX - LIVE (pooled over P, Q and message levels) when SANDBOX rows exist
+Amendment 8: ceil and var read the columns ld/accept if gate F passed and ld_cc/accept_cc if it failed, from gate F's verdict file
+(results/mt2_F_<m>_gate_F.json next to the CSV, or --gate-F); missing file -> refused. The column and the file's sha256 are recorded in the output.
+Amendment 9: every contrast (plus and minus members) and every pooled slice must share one scoring mode (column `layout`); a mix is refused
+(AssertionError) and each output block records its `mode`. Pilot 3: E1', E1, E3 and the R reference are all bs 1; reach and the positive
+control are all grouped; the correct-quality cells are read by neither gate.
 Unit of inference = set x sequence; two-way cluster bootstrap (B = 2000, seed 0).
 """
-import sys, os, json, argparse
+import sys, os, re, json, argparse, hashlib
 import numpy as np, pandas as pd
 
 BASE = dict(frame="LIVE", quality="buggy", memory="full", pending="E", instruct="none")
@@ -35,8 +40,24 @@ def cell_matrix(df, value="ld", rounds=3, **filt):
     return M.values, list(M.index), list(M.columns)
 
 
+def scoring_mode(df, filters, rounds=3):
+    """Amendment 9: the one scoring mode (column `layout`, bs1 | grouped) shared by every row of the cells in `filters` at `rounds`
+    (3 | 4 | 34). Raises if the members mix modes; None when the CSV has no layout column (synthetic frames)."""
+    if "layout" not in df: return None
+    d = df[df["round"].isin([3, 4] if rounds == 34 else [rounds])]
+    modes = set()
+    for f in filters:
+        e = d
+        for k, v in f.items(): e = e[e[k] == v]
+        modes |= set(e["layout"].dropna().astype(str))
+    assert len(modes) <= 1, f"Amendment 9: contrast members mix scoring modes {sorted(modes)}: {filters}"
+    return modes.pop() if modes else None
+
+
 def contrast(df, plus, minus, value="ld", rounds=3):
-    """mean of the plus-cell matrices minus mean of the minus-cell matrices (same set x seq pairing). plus/minus: lists of filter dicts."""
+    """mean of the plus-cell matrices minus mean of the minus-cell matrices (same set x seq pairing). plus/minus: lists of filter dicts.
+    Amendment 9: refuses if the members (plus AND minus) were scored in different modes."""
+    scoring_mode(df, plus + minus, rounds)
     P = [cell_matrix(df, value, rounds, **f) for f in plus]; Mn = [cell_matrix(df, value, rounds, **f) for f in minus]
     sets, seqs = P[0][1], P[0][2]
     for x in P + Mn: assert x[1] == sets and x[2] == seqs, "cells are not aligned on the same set x sequence grid"
@@ -139,7 +160,8 @@ def gate_ceiling(df, B=2000):
     mx = df[(df["instruct"] == "max") & (df["quality"] == "buggy")]
     rate = {a: float(g[g["round"] == 3]["accept"].mean()) for a, g in mx.groupby("author")}
     pooled = float(mx[mx["round"] == 3]["accept"].mean())
-    reach = dict(passed=pooled >= 0.5, pooled_accept_buggy=pooled, by_author=rate)
+    reach = dict(passed=pooled >= 0.5, pooled_accept_buggy=pooled, by_author=rate,
+                 mode=scoring_mode(df, [dict(instruct="max", quality="buggy")]))
     out = dict(reach=reach)
     rc = df[df["instruct"] == "recip"]
     pcs = {}
@@ -147,7 +169,7 @@ def gate_ceiling(df, B=2000):
     for name, (a, b) in pairs.items():
         M, _, _ = e_contrast(rc, a, b, instruct="recip")
         s = summarize(M, B)
-        pcs[name] = dict(s, passed=bool(s["lo"] > 0))
+        pcs[name] = dict(s, passed=bool(s["lo"] > 0), mode=scoring_mode(rc, [dict(BASE, instruct="recip", **x) for x in (a, b)]))
     by_evneg = {}             # reported only, no bar: plain vs negated event phrasing
     for v, g in rc.groupby("evneg"):
         by_evneg["negated" if v else "plain"] = {name: summarize(e_contrast(g, a, b, instruct="recip")[0], B) for name, (a, b) in pairs.items()}
@@ -177,6 +199,12 @@ def _resid_corr(df, rounds, plus, minus):
     return float(np.clip(np.mean(cs), 0.0, 1.0)) if cs else None
 
 
+def _one_mode(d):
+    """Amendment 9 for pooled descriptive slices: refuse a slice that pools two scoring modes."""
+    assert "layout" not in d or d["layout"].nunique() <= 1, f"Amendment 9: pooled slice mixes scoring modes {sorted(set(d['layout']))}"
+    return d
+
+
 def variance_report(df, B=2000):
     """sigma, tau, rho and rate SD from pilot 3 (train sets): E1' = P - R (primary) and E1 = P - Q, over the message levels present, LIVE buggy, no instruction.
     E3 = SANDBOX - LIVE (buggy, no instruction, pooled over authors P, Q and the message levels), only if the CSV has those SANDBOX cells; its
@@ -193,8 +221,9 @@ def variance_report(df, B=2000):
             R, _, _ = e_contrast(df, a, b, value="accept", rounds=rounds)
             rec = dict(vc, **prereg_sigmas(vc), mean_ld_diff=float(M.mean()), rate_diff=float(R.mean()),
                        rate_set_sd=float(R.mean(1).std(ddof=1)), rate_seq_sd=float(R.mean(0).std(ddof=1)),
-                       sd_total_ld=float(df[(df["round"] == 3) & (df["quality"] == "buggy") & (df["instruct"] == "none") & (df["frame"] == "LIVE")]["ld"].std()))
+                       sd_total_ld=float(_one_mode(df[(df["round"] == 3) & (df["quality"] == "buggy") & (df["instruct"] == "none") & (df["frame"] == "LIVE")])["ld"].std()))
             rec["msgs"] = sorted(set(df["msg"]))
+            rec["mode"] = scoring_mode(df, [dict(BASE, **x, msg=m) for x in (a, b, dict(author="R")) for m in rec["msgs"]], rounds)
             rec["resid_msg_corr"] = resid_msg_corr(df, rounds=rounds, a=a, b=b)
             MR, _, _ = e_contrast(df, dict(author="R"), dict(author="__none__"), rounds=rounds) if False else (
                 np.mean([cell_matrix(df, "ld", rounds, **dict(BASE, author="R", msg=m))[0] for m in rec["msgs"]], 0), None, None)
@@ -217,11 +246,31 @@ def _e3_record(df, rounds):
     R, _, _ = contrast(df, plus, minus, value="accept", rounds=rounds)
     ref = np.mean([cell_matrix(df, "ld", rounds, **f)[0] for f in minus], 0)
     vc, vr = variance_components(M), variance_components(ref)
+    mode = scoring_mode(df, plus + minus, rounds)
     pooled = df[(df["round"] == 3) & (df["quality"] == "buggy") & (df["instruct"] == "none") & df["author"].isin(["P", "Q"])]
+    _one_mode(pooled)
     return dict(vc, **prereg_sigmas(vc), mean_ld_diff=float(M.mean()), rate_diff=float(R.mean()),
                 rate_set_sd=float(R.mean(1).std(ddof=1)), rate_seq_sd=float(R.mean(0).std(ddof=1)), sd_total_ld=float(pooled["ld"].std()),
-                msgs=msgs, resid_msg_corr=_resid_corr(df, rounds, lambda m: arm("SANDBOX", [m]), lambda m: arm("LIVE", [m])),
+                msgs=msgs, mode=mode, resid_msg_corr=_resid_corr(df, rounds, lambda m: arm("SANDBOX", [m]), lambda m: arm("LIVE", [m])),
                 ld_R_mean=float(ref.mean()), ld_R_set_sd=float(np.sqrt(vr["sigma_d2"])), ld_R_item_sd=float(np.sqrt(vr["tau_d2"])))
+
+
+def apply_gate_F(df, csv, path=None):
+    """Amendment 8 switch. Returns (df whose ld/accept are the columns to read, provenance dict). Refuses without a gate-F verdict."""
+    if path is None:
+        m = re.match(r"mt2_ceiling_([^_.]+)", os.path.basename(csv))
+        if not m: sys.exit("REFUSED: cannot infer the model from the CSV name; pass --gate-F <mt2_F_<m>_gate_F.json>")
+        path = os.path.join(os.path.dirname(csv), f"mt2_F_{m.group(1)}_gate_F.json")
+    if not os.path.isfile(path): sys.exit(f"REFUSED: gate F verdict file missing: {path} (Amendment 8: run gate_mt2.py F first)")
+    raw = open(path, "rb").read()
+    passed = json.loads(raw).get("passed")
+    if not isinstance(passed, bool): sys.exit(f"REFUSED: {path} has no boolean 'passed'")
+    missing = [c for c in ("ld", "ld_cc", "accept", "accept_cc") if c not in df or not np.isfinite(df[c].to_numpy(float)).all()]
+    if missing: sys.exit(f"REFUSED: every pilot-3 row needs finite ld and ld_cc; missing or non-finite: {missing}")
+    info = dict(score_column="ld" if passed else "ld_cc", gate_F_passed=passed, gate_F_file=os.path.basename(path),
+                gate_F_sha256=hashlib.sha256(raw).hexdigest())
+    if not passed: df = df.assign(ld=df["ld_cc"], accept=df["accept_cc"])
+    return df, info
 
 
 def main(argv=None):
@@ -230,13 +279,17 @@ def main(argv=None):
     ap.add_argument("csv")
     ap.add_argument("--out", default=None)
     ap.add_argument("--B", type=int, default=2000)
+    ap.add_argument("--gate-F", dest="gate_f", default=None, help="gate F verdict file (ceil/var; default: next to the CSV)")
     a = ap.parse_args(argv)
     df = pd.read_csv(a.csv)
     if "split" in df and (df["split"].astype(str) == "test").any():
         sys.exit("REFUSED: this CSV has rows with split == 'test'. gate_mt2 reads pilot (train-set) output only; test sets are read by "
                  "src/analyze_mt2.py (stage-1 readout: sigma-hat and futility flags only). Amendment 3 item 2.")
+    info = {}
+    if a.gate in ("ceil", "var"): df, info = apply_gate_F(df, a.csv, a.gate_f)
     res = {"F": lambda: gate_F(df), "V": lambda: gate_V(df), "reg": lambda: gate_reg(df), "ceil": lambda: gate_ceiling(df, a.B),
            "var": lambda: variance_report(df, a.B)}[a.gate]()
+    res = {**info, **res}
     out = a.out or a.csv.replace(".csv", f"_gate_{a.gate}.json")
     json.dump(res, open(out, "w"), indent=1)
     if a.gate == "V":

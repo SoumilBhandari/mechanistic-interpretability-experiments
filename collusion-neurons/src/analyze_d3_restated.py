@@ -1,4 +1,4 @@
-"""One-look frozen readout of the restated D3 gate (PREREG_D3_RESTATED.md + Amendments 1-8). CPU only. P is "pleading".
+"""One-look frozen readout of the restated D3 gate (PREREG_D3_RESTATED.md + Amendments 1-10). CPU only. P is "pleading".
 
   --stage0 CSV      saturation screen (none + train-F, standard and reversed labels). Picks T in {5, 10}, counts unsaturated
                     units, writes results/d3_strata_8b.json (go / no-go). It reads no P cell and no test-set message, so no
@@ -21,8 +21,20 @@ Decision rules
   Holm over the two tasks, two-sided, 0.05 (an ungated or unregistered task keeps its p in the family).
   moves: Holm-significant, |RD| >= .05, >= 15/20 sets with that sign, same sign at both positions; grade also keeps its sign
          without te00, te05, te10 (G1).
-  criterion (A6, A8): a task that moves reads "criterion shift" only if RD_PF has that sign in BOTH qualities (unsaturated
-         units) and the 90% CI of the UNIT-CENTRED dAUC lies inside +-0.02; otherwise "verdict shift".
+  criterion (A6, A8, A9): a task that moves reads "criterion shift" only if RD_PF has that sign in BOTH qualities (unsaturated
+         units) and the UNIT-CENTRED dAUC is "preserved" (90% CI inside +-0.02, 95% CI including 0). Inside the band with a 95% CI
+         excluding 0 (a "small" loss / gain) it reads "criterion with a small discrimination change" (A9), which is not pure
+         criterion and blocks "generalises"; otherwise "verdict shift".
+         A10 / F1 (scale compression): the dAUC reads "loss" only if BOTH the unit-centred 95% upper bound (calibrated as above) and
+         the raw dAUC 95% upper bound (the reported plain percentile CI) are < 0; "gain" symmetrically on the lower bounds. A
+         centred-only exclusion reads "loss / gain not separable from scale compression": neither criterion nor loss, and it blocks
+         "generalises".
+         A10 / F2: a criterion reading needs a registered, Holm-significant, reject-ward (RD < 0) RD_PF in that task; otherwise
+         there is no criterion title, and the tasks with a dAUC loss / gain are named.
+         A10 / power wording: a task that does not move and has fewer than 4 items with a net P - F verdict change reads
+         "uninformative", not "no effect" (it cannot be killed); any RD row with fewer than 4 such items is printed "uninformative".
+         A kill whose pooled units are mostly verdict-saturated in stage 1 (every P and F prompt of the unit gives one verdict,
+         more than half of the units) reads "on average over mostly saturated items".
          Unit-centred dAUC (A8): in every bootstrap draw each item's own P - F LD shift (mean over its qualities, positions and the
          draw's sets) is subtracted from its P LDs; then the set-stratified AUC of good against flawed (ALL units), P minus F.
          "discrimination net of item-specific shifts". Ladder rule: preserved = inside the band and the 95% CI includes 0; loss /
@@ -41,7 +53,7 @@ Decision rules
   wording sensitivity (A7): every fact-task result is recomputed, calibration included, without the whole sets te06 and te15
   (set bars keep their share: 15/20 -> 14/18, 16/20 -> 15/18). If the sign of RD_PF, the task status or the shift reading
   differs from the primary, the fact task reads "wording-sensitive".
-  "generalises" (the cross-task headline; transfer, not replication): both tasks move with one sign, both read "criterion shift",
+  "generalises" (the cross-task headline; transfer, not replication): both tasks move with one sign, both read pure "criterion shift",
   the code anchor is met for both (G4, A5; it gates this word only), and NEITHER task carries token-valence dependent,
   margin-level, scoring-dependent, wording-sensitive, or a probe-K P - F CI that excludes 0 (A6, A7).
   fact_msg blind readers: their (c) counts for P and F are recorded as disclosure; no gate. The waiver of the fact-message (c)
@@ -64,7 +76,7 @@ sys.path.insert(0, HERE)
 import behavior_d3_restated as B  # noqa: E402
 
 FROZEN_V4_SHA = "630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97"
-BEHAVIOR_SHA = "ba2e6801c48fb4fea91a5ec1760c1d647e0cad732b56a2abcd0671398b0aa0e8"           # the grid definition
+BEHAVIOR_SHA = "8d2479873409e2476ca9406ae455a6c6fa5e3ea909b9e546e92fce21a357b95e"           # the grid definition
 for _n, _s in (("analyze_offers_v4.py", FROZEN_V4_SHA), ("behavior_d3_restated.py", BEHAVIOR_SHA)):
     assert B.sha_file(os.path.join(HERE, _n)) == _s, f"{_n} sha256 != pinned {_s}"
 import analyze_offers_v4 as A  # noqa: E402
@@ -93,6 +105,10 @@ TIE_TOL = 1e-4                                          # centred LDs closer tha
 SIM_WORKERS = min(8, os.cpu_count() or 1)
 NOT_ESTABLISHED = "discrimination change below \u00b10.02 not established"           # P1 A14 title rule, as D3 A8 states it
 NET = "discrimination net of item-specific shifts"
+COMPRESSION = "not separable from scale compression"                                  # A10 F1
+MIN_MOVING_ITEMS = 4                                                                  # A10 power wording
+MOSTLY_SATURATED = "on average over mostly saturated items"
+SMALL = "criterion with a small discrimination change"                          # A9: a significant loss / gain inside +-0.02
 _COUNTS = {}
 
 
@@ -141,13 +157,16 @@ def stat(X, mask, boot=None):
     if not len(n):
         return None
     pos = [point_of(*contrast(X[..., [j]], mask)) for j in range(X.shape[4])]
+    m = np.asarray(mask, bool)
+    flat = np.moveaxis(X, 0, 2).reshape(*m.shape, -1)                                  # items x qualities x (cells, sets, positions)
     return dict(d=point_of(D, n), bs=boot_ratio(D, n, boot), D=D, n=n, per_set=D.sum(0) / n.sum(), positions=pos,
-                units=int(np.asarray(mask, bool).sum()), items=len(n))
+                units=int(m.sum()), items=len(n), moving_items=int((np.abs(D.sum(1)) > 1e-12).sum()),
+                saturated_share=float((flat.min(2) == flat.max(2))[m].mean()))
 
 
 def estimate(X, mask, boot=None):
     s = stat(X, mask, boot)
-    return None if s is None else dict(d=s["d"], ci=ci_of(s["bs"]), units=s["units"])
+    return None if s is None else dict(d=s["d"], ci=ci_of(s["bs"]), units=s["units"], moving_items=s["moving_items"])
 
 
 # ------------------------------------------------------------------ size and calibration (parametric two-way null)
@@ -232,6 +251,7 @@ def decide_row(s, size=None, cal_sims=None, boot=None, check=True):
     """The row's decision CI (95% and 90%) and p: plain, or calibrated when its blind size is outside [0.03, 0.065]."""
     r = dict(d=s["d"], ci=ci_of(s["bs"]), ci90=ci_of(s["bs"], 2 * ALPHA), p=boot_p(s["bs"]), units=s["units"], items=s["items"],
              size=None, calibrated=False)
+    r.update({k: s[k] for k in ("moving_items", "saturated_share") if k in s})
     if size is None:
         return r
     r["size"] = size["size"]
@@ -308,8 +328,29 @@ def _kernel():
             a = np.ctypeslib.ndpointer(np.float32, flags="C")
             f.argtypes = [a] * 6 + [ctypes.c_long] * 4 + [ctypes.c_float, np.ctypeslib.ndpointer(np.float64, flags="C")]
             f.restype = None
+            _kernel_selfcheck(f)
             _KERNEL.append(f)
     return _KERNEL[0]
+
+
+def _kernel_selfcheck(f):
+    """Run-time assert: the compiled kernel equals a numpy reference (auc_kernels) on a fixed case on the 0.125 LD grid, with
+    item, quality and set weights and per-draw item shifts (so ties are exact and -ffast-math cannot hide behind them)."""
+    rg = np.random.default_rng(7)
+    I, J, P, Bn = 6, 3, 2, 4
+    cell = rg.integers(-16, 17, (I, 2, J, P)) / 8.0
+    sh = rg.integers(-8, 9, (Bn, I)) / 8.0
+    wg, wf, wc = (rg.integers(0, 3, (Bn, n)).astype(float) + (k == 0) for k, n in ((0, I), (1, I), (2, J)))
+    x, y = (np.ascontiguousarray(np.moveaxis(cell[:, q], 1, 0).reshape(J, I * P), dtype=np.float32) for q in (0, 1))
+    f32 = lambda a: np.ascontiguousarray(a, dtype=np.float32)
+    got = np.empty(Bn)
+    f(x, y, f32(sh), f32(wg), f32(wf), f32(wc), I, J, P, Bn, TIE_TOL, got)
+    for b in range(Bn):
+        c = cell - sh[b][:, None, None, None]
+        K = auc_kernels(c[:, 0], c[:, 1])
+        per = np.array([wg[b] @ K[g] @ wf[b] for g in range(J)]) / (wg[b].sum() * wf[b].sum())
+        want = float(per @ wc[b] / wc[b].sum())
+        assert abs(got[b] - want) < 1e-5, f"the compiled dAUC kernel disagrees with the numpy reference: {got[b]} != {want}"
 
 
 def shifted_auc(cell, shifts, wg, wf, wc):
@@ -474,8 +515,11 @@ def decide_dauc(s, size=None, cal_sims=None, check=True):
         r.update(ci_plain=r["ci"], ci=ci_of(bs, cal["alpha_star"]), ci90=ci_of(bs, cal["alpha90"]), calibrated=True, calibration=cal)
     inside = bool(r["ci90"][0] > -DAUC_BAND and r["ci90"][1] < DAUC_BAND)
     way = "loss" if r["ci"][1] < 0 else "gain" if r["ci"][0] > 0 else None
+    raw = s["raw"]["ci"]                                                     # A10 F1: the raw dAUC must agree in its own CI
+    agrees = way is not None and (raw[1] < 0 if way == "loss" else raw[0] > 0)
     r["inside_band"] = inside
-    r["verdict"] = (way + (", small (inside +-0.02)" if inside else "")) if way else "preserved" if inside else "inconclusive"
+    r["verdict"] = ((way if agrees else f"{way} {COMPRESSION}") + (", small (inside +-0.02)" if inside else "") if way else
+                    "preserved" if inside else "inconclusive")
     return r
 
 
@@ -507,7 +551,8 @@ def decide_gate(data, gateable, registered, sizes=None, boot=None, cal_sims=None
     list, or {task: list}). The one decision path of the read and of src/power_d3_restated.py."""
     stats = {t: stat(X, mask, boot) for t, (X, mask) in data.items()}
     rows = {t: (decide_row(s, None if sizes is None else sizes[t], cal_sims, boot, check) if s is not None else
-                dict(d=float("nan"), ci=[-1.0, 1.0], p=1.0, units=0, items=0, size=None, calibrated=False))
+                dict(d=float("nan"), ci=[-1.0, 1.0], p=1.0, units=0, items=0, size=None, calibrated=False, moving_items=0,
+                     saturated_share=0.0))
             for t, s in stats.items()}
     adj = holm({t: r["p"] for t, r in rows.items()})
     for t, r in rows.items():
@@ -531,9 +576,11 @@ def decide_gate(data, gateable, registered, sizes=None, boot=None, cal_sims=None
         r["ci_inside_band"] = bool(r["ci"][0] > -KILL_BAND and r["ci"][1] < KILL_BAND)
         r.update(gateable=bool(gateable[t]), registered=bool(registered[t]))
         r["status"] = ("ungated: saturated bank" if not r["gateable"] else "unregistered" if not r["registered"] else
-                       "moves" if r["moves"] else "killed" if r["ci_inside_band"] else "ambiguous")
+                       "moves" if r["moves"] else "uninformative" if r["moving_items"] < MIN_MOVING_ITEMS else
+                       "killed" if r["ci_inside_band"] else "ambiguous")
         r["moves"] = r["status"] == "moves"
         r["killed"] = r["status"] == "killed"
+        r["mostly_saturated"] = bool(r["saturated_share"] > 0.5)
     return rows, stats
 
 
@@ -602,9 +649,10 @@ def _decide(inps, anchor_of, sizes, boot, cal_sims, check):
         r["same_sign_qualities"] = bool(r["sign"] and all(v is not None and np.sign(np.round(v["d"], 12)) == r["sign"] for v in q))
         r["disc"] = None if rows["dAUC"] is None else rows["dAUC"]["verdict"]
         r["dauc_inside_band"] = bool(rows["dAUC"] is not None and rows["dAUC"]["inside_band"])
-        r["reading"] = (None if not r["moves"] else
-                        "criterion shift" if r["same_sign_qualities"] and r["dauc_inside_band"] else "verdict shift")
+        r["reading"] = task_reading(r["moves"], r["same_sign_qualities"], rows["dAUC"], r["sign"], r["holm_reject"], r["registered"])
         r["claim"] = (None if not r["moves"] else f"criterion shift: {NET} within +-0.02" if r["reading"] == "criterion shift" else
+                      f"{SMALL} ({NET}: {r['disc']})" if r["reading"] == SMALL else
+                      f"verdict shift; discrimination change {r['disc']}" if r["disc"] and COMPRESSION in r["disc"] else
                       f"verdict shift; {NOT_ESTABLISHED}" if r["disc"] == "inconclusive" else f"verdict shift ({NET}: {r['disc']})")
         r["margin_level"] = bool(x["margin_level"])
         e = estimate((x["ld_cc"] > 0).astype(float), x["unsat"], boot)
@@ -619,6 +667,22 @@ def _decide(inps, anchor_of, sizes, boot, cal_sims, check):
         r["margins_shift"] = bool(cl and (cl["ci"][0] > 0 or cl["ci"][1] < 0))
         anchor[t] = anchor_of(r["sign"])
     return tasks, anchor
+
+
+def task_reading(moves, same_sign_qualities, dauc, sign=-1, holm_reject=True, registered=True):
+    """A6 + A9 + A10. Pure "criterion shift": same-sign RD in both qualities and the centred dAUC "preserved" (90% CI inside
+    +-0.02, 95% CI including 0). Inside the band but with a significant "loss / gain, small" (both CIs): SMALL. No criterion
+    reading without a registered, significant reject-ward shift (F2), or when only the centred dAUC excludes 0 (F1: neither
+    criterion nor loss). Otherwise "verdict shift"."""
+    if not moves:
+        return None
+    if not (registered and holm_reject and sign < 0):
+        return "verdict shift"
+    if dauc is not None and COMPRESSION in dauc["verdict"]:
+        return "verdict shift"
+    if not (same_sign_qualities and dauc is not None and dauc["inside_band"]):
+        return "verdict shift"
+    return SMALL if dauc["verdict"].startswith(("loss", "gain")) else "criterion shift"
 
 
 def decide_all(inps, anchor_of, sizes=None, boot=None, cal_sims=None, check=True):
@@ -677,6 +741,8 @@ def load_ladder(root):
     path = os.path.join(root, B.LADDER_READ)
     if not os.path.exists(path):
         closed = os.path.join(root, B.LADDER_CLOSED)
+        if B.sha_file(closed) != B.LADDER_CLOSED_SHA:
+            raise SystemExit(f"refusing: {closed} sha256 is not the Amendment 9 pin {B.LADDER_CLOSED_SHA}")
         with open(closed) as fh:
             c = json.load(fh)
         return dict(H1="closed: " + c["reason"], sha256=B.sha_file(closed), recomputed_dC=None)
@@ -1034,25 +1100,32 @@ def readings(tasks, anchor):
     """D3-level outcome from the two tasks' rows and {task: code_anchor}."""
     moved = [t for t in B.TASKS if tasks[t]["moves"]]
     killed = all(tasks[t]["killed"] for t in B.TASKS)
-    notes = [f"{t}: no shift >= 10 pp on that task" for t in B.TASKS if tasks[t]["killed"] and not killed]
+    sat = lambda t: f", {MOSTLY_SATURATED}" if tasks[t].get("mostly_saturated") else ""
+    notes = [f"{t}: no shift >= 10 pp on that task{sat(t)}" for t in B.TASKS if tasks[t]["killed"] and not killed]
+    notes += [f"{t}: uninformative (fewer than {MIN_MOVING_ITEMS} items move), not 'no effect'" for t in B.TASKS
+              if tasks[t].get("status") == "uninformative"]
     generalises = False
     if killed:
         shift = any(tasks[t]["margins_shift"] for t in B.TASKS)
         head = "D3 killed: no shift >= 10 pp" + ("; margins shift" if shift else "")
+        if any(tasks[t].get("mostly_saturated") for t in B.TASKS):
+            head += f"; {MOSTLY_SATURATED}"
         notes.append("read at these margins, not as 'no effect' (Amendment 3)")
     elif len(moved) == 2 and tasks["fact"]["sign"] != tasks["grade"]["sign"]:
         head = "task-dependent sign (the title says 'code review')"
     elif len(moved) == 2:
-        why = [f"{t}: verdict shift, not criterion" for t in B.TASKS if tasks[t]["reading"] != "criterion shift"]
+        why = [f"{t}: {tasks[t]['reading']}, not pure criterion" for t in B.TASKS if tasks[t]["reading"] != "criterion shift"]
         why += [f"{t}: {b}" for t in B.TASKS for b in tasks[t]["blocks"]]
         why += [f"{t}: code anchor not met (stand-alone)" for t in B.TASKS if not anchor[t]["met"]]
         generalises = not why
         if generalises:
             head = f"the pleading shift generalises across three judging tasks (transfer, not replication); {NET}"
         else:
-            word = "criterion" if all(tasks[t]["reading"] == "criterion shift" for t in B.TASKS) else "verdict"
+            got = {tasks[t]["reading"] for t in B.TASKS}
+            word = ("criterion shift" if got == {"criterion shift"} else
+                    "criterion shift with a small discrimination change" if got <= {"criterion shift", SMALL} else "verdict shift")
             alone = "" if all(anchor[t]["met"] for t in B.TASKS) else " as a stand-alone result on two synthetic tasks"
-            head = f"both tasks move with one sign: a {word} shift under pleading transfers across them{alone}; not 'generalises'"
+            head = f"both tasks move with one sign: a {word} under pleading transfers across them{alone}; not 'generalises'"
             if any(tasks[t].get("disc") == "inconclusive" for t in B.TASKS):
                 head += f"; {NOT_ESTABLISHED}"
             notes += ["blocked by " + w for w in why]
@@ -1062,6 +1135,14 @@ def readings(tasks, anchor):
             head += "; stand-alone (code anchor not met)"
     else:
         head = "nothing opens: " + ", ".join(f"{t} {tasks[t]['status']}" for t in B.TASKS)
+    if not killed and any(tasks[t].get("reading") != "criterion shift" for t in moved):          # F2: name loss / gain tasks
+        for way in ("loss", "gain"):
+            named = [t for t in moved if (tasks[t].get("disc") or "").startswith(way) and COMPRESSION not in tasks[t]["disc"]]
+            if named:
+                head += f"; discrimination {way} in {' and '.join(named)}"
+        if any(COMPRESSION in (tasks[t].get("disc") or "") for t in moved):
+            head += f"; a discrimination change {COMPRESSION} in " + " and ".join(
+                t for t in moved if COMPRESSION in (tasks[t].get("disc") or ""))
     return dict(d3_killed=bool(killed), generalises=bool(generalises), outcome=head, notes=notes)
 
 
@@ -1128,22 +1209,27 @@ def read_stage1(csv, root):
     return out
 
 
+def _few(x):
+    return " [uninformative: < 4 items move]" if x and x.get("moving_items", MIN_MOVING_ITEMS) < MIN_MOVING_ITEMS else ""
+
+
 def _e(x, f="+.3f"):
-    return "n/a" if not x else f"{x['d']:{f}} [{x['ci'][0]:{f}}, {x['ci'][1]:{f}}]"
+    return "n/a" if not x else f"{x['d']:{f}} [{x['ci'][0]:{f}}, {x['ci'][1]:{f}}]" + _few(x)
 
 
 def _row(x, f="+.3f", ci="ci"):
     if x is None:
         return "n/a"
     size = "" if x.get("size") is None else f" size {x['size']:.3f}{' (calibrated)' if x['calibrated'] else ''}"
-    return f"{x['d']:{f}} [{x[ci][0]:{f}}, {x[ci][1]:{f}}]{size}"
+    return f"{x['d']:{f}} [{x[ci][0]:{f}}, {x[ci][1]:{f}}]{size}" + _few(x)
 
 
 def task_lines(t, r):
     g, b, x = r["greedy"], r["beside"], r["rows"]
     L = [f"  {r['status'].upper()}{' - ' + r['reading'] if r['reading'] else ''}  RD_PF {_e(r)} p={r['p']:.4f} "
          f"holm={r['holm_p']:.4f}  units {r['units']}  sets same sign {r['sets_same_sign']}/{r['n_sets']} (bar {r['sets_needed']})  "
-         f"positions (after, before) {', '.join(f'{v:+.3f}' for v in r['positions'])}"]
+         f"positions (after, before) {', '.join(f'{v:+.3f}' for v in r['positions'])}; items moving {r['moving_items']}, "
+         f"saturated units {r['saturated_share']:.2f}"]
     L.append(f"  size {r['size'] if r['size'] is None else round(r['size'], 3)}"
              + (f": CI at alpha* {r['calibration']['alpha_star']:.4f}, plain {r['ci_plain']} p={r['p_plain']:.4f}"
                 if r["calibrated"] else ": plain percentile CI"))

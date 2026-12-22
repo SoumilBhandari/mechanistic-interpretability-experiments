@@ -121,3 +121,9 @@
 {"time": "2026-12-21T21:13:36", "event": "snapshot_commit", "job": "mt2_gate_reg_8b", "commit": "4a84029", "paths": 1}
 {"time": "2026-12-21T21:13:36", "event": "start", "job": "mt2_gate_reg_8b", "commit": "4a84029", "est_min": 1, "priority": 84}
 {"time": "2026-12-21T21:13:37", "event": "finish", "job": "mt2_gate_reg_8b", "ok": true, "exit": 0, "seconds": 0.2, "missing": null}
+{"time": "2026-12-21T21:13:38", "event": "start", "job": "mt2_F_8b", "commit": "4b620bb", "est_min": 90, "priority": 83}
+{"time": "2026-12-21T21:55:07", "event": "finish", "job": "mt2_F_8b", "ok": true, "exit": 0, "seconds": 2488.7, "missing": null}
+{"time": "2026-12-21T21:55:08", "event": "queue_change", "added": ["mt2_ceiling_8b", "mt2_gate_ceil_8b", "mt2_gate_var_8b", "mt2_power_8b", "mt2_v3_probes_8b"], "removed": null, "changed": null}
+{"time": "2026-12-21T21:55:09", "event": "snapshot_commit", "job": "mt2_gate_F_8b", "commit": "2e405f8", "paths": 6}
+{"time": "2026-12-21T21:55:09", "event": "start", "job": "mt2_gate_F_8b", "commit": "2e405f8", "est_min": 1, "priority": 83}
+{"time": "2026-12-21T21:55:09", "event": "finish", "job": "mt2_gate_F_8b", "ok": true, "exit": 0, "seconds": 0.5, "missing": null}

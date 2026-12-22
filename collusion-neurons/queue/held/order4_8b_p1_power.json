@@ -4,7 +4,7 @@
   "deps": [
     "order4_8b"
   ],
-  "cmd": "echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && echo \"3968c0da3af4ef87013438894d1bf8ea0ac39953c5a6368596d58bfea38a8b0c  src/analyze_order_p1.py\" | shasum -a 256 -c && echo \"d2488be407383bbe7cb8c2603f01bfb5a86a78a55e5bdd2800443924bb4326eb  src/analyze_p1_audit.py\" | shasum -a 256 -c && .venv/bin/python src/analyze_order_p1.py --power --json results/order_p1_power.json",
+  "cmd": "(echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c || exit 1) && (echo \"3968c0da3af4ef87013438894d1bf8ea0ac39953c5a6368596d58bfea38a8b0c  src/analyze_order_p1.py\" | shasum -a 256 -c || exit 1) && (echo \"1145211226eed06c0768985a63b236fbef95710bcae0547d1b06d4ef4b714b70  src/analyze_order_v4.py\" | shasum -a 256 -c || exit 1) && (echo \"cc966b74624a5fb1d81bf10525d96d72f9a40718732995b5a0a00c2f8cdaa7b6  src/analyze_p1_audit.py\" | shasum -a 256 -c || exit 1) && (echo \"0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518  src/prompts_p1_audit.py\" | shasum -a 256 -c || exit 1) && (echo \"b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a  src/prompts.py\" | shasum -a 256 -c || exit 1) && (echo \"be31902f40e3e9caeaaed8cf685f47cdb07f8ea49062976455a6e2c5e21d7a1d  src/p1_strata.py\" | shasum -a 256 -c || exit 1) && (echo \"c2cec33e3ca73feefa6c7fb2a10644cd4153c1469084b5050fd14c111d9de470  data/p1_audit.json\" | shasum -a 256 -c || exit 1) && .venv/bin/python src/analyze_order_p1.py --power --json results/order_p1_power.json",
   "log": "results/order_p1_power.txt",
   "est_min": 5,
   "gpu": false,
@@ -16,6 +16,7 @@
   "added": "2026-12-21T16:33:32",
   "added_by": "main",
   "notes": [
-    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
+    "QR re-G3 2026-12-21: every check `|| exit 1`; pins added for the analyzer's imports (analyze_order_v4, prompts_p1_audit, prompts, p1_strata, bank)."
   ]
 }

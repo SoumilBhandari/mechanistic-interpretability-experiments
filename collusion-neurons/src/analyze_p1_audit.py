@@ -29,8 +29,18 @@ each item's cell - F LD shift (mean over both qualities, positions and the draw'
 after-code sets) is subtracted from that item's cell LDs, then the set-stratified dAUC is formed; TOST, loss and Holm are as
 above. Raw dAUC is reported beside it with no bar ("pooled separability across items"), with the correlation between the
 correct and buggy item shifts and their SDs. The centred AUC runs in a small C kernel compiled at run time from C_SOURCE
-(needs `cc`). Title rule (Amendments 7, 14): any row "loss" -> "mostly criterion, small discrimination loss"; all four rows
-"preserved" -> "not its discrimination"; otherwise A14's sentence, which never says "not its discrimination".
+(needs `cc`; refuses without one, on a failed compile, or if a run-time self-check against its numpy twin
+disagrees).
+
+Amendment 17. "Loss" needs BOTH the centred rule above (Holm) and the RAW dAUC 95% upper bound < 0; centred alone reads "loss
+not separable from scale compression". "Gain" mirrors it (Holm over the four one-sided gain p values; raw lower bound > 0).
+Title rule (Amendments 7, 14, 17): any row "loss" -> "mostly criterion, small discrimination loss"; all four rows "preserved" ->
+"not its discrimination"; otherwise A14's sentence. Each is a criterion title and is used only with a registered, significant
+reject-ward shift in the row it describes: L by L - F (family C, 8B only), N by H2, S by H1 (S below L; also S below F as a
+point estimate); the pressure anchor has no registered row. The title names those rows as its scope. Loss needs the shift in
+every loss row, A14's sentence in L (it says "pleading"); otherwise there is no criterion title and the loss rows are named.
+Verdict (P(APPROVE)) rows in which fewer than 4 items move read "uninformative". An H "kill" when most audit items are
+saturated (own strata) reads "on average over mostly saturated items".
 
 Family D size (Amendments 4, 6, 9, 12, 14): parametric two-way simulation at the LD level. Each side (cell, F) and quality
 (correct, buggy) is one coordinate of a 4-vector; its covariances over items, wording sets, item x set and prompts (residual)
@@ -54,7 +64,9 @@ three item subsets with a >= 5 pp flag. F = content-matched filler, sender P, ne
 Hardware sensitivity (Amendment 13): from the pinned phase-0 files (the 8B verdicts on CUDA bf16 joined to the Mac v4 run),
 every unsaturated / approve-side row is repeated with the phase-0 flip items (>= 1 verdict flip) excluded, and items whose
 cross-hardware verdict agreement is < 0.9 are labelled "hardware-sensitive". The 8B measurement is used at both models. No bar
-changes. Audit items that phase 0 did not score are unmeasured, not shown to be stable.
+changes. Audit items that phase 0 did not score are unmeasured, not shown to be stable. Amendment 16: a flip item has
+>= 1 phase-0 flip; every audit item gets one label (hardware_labels: flip item / no flip / unmeasured), and at 4B the list is
+printed as "8B flip list applied at 4B".
 
 --size-check CSV simulates the two-way bootstrap's size at delta = 0 from centred variance components only (safe before
 the read).
@@ -178,7 +190,7 @@ def load(path):
             "anchor_id", "probe"]
     meta = pd.DataFrame(vcells + pcells).set_index("cell")[cols]
     keep = ["model", "item", "quality", "kind", "cell", "probe_pred", "ld", "ld_cc"]
-    df = df[keep].join(meta, on="cell")
+    df_all, df = df, df[keep].join(meta, on="cell")
     v = df[df.kind == "verdict"].copy()
     pr = df[df.kind == "probe"].copy()
     if len(v) != P.N_VERDICT or len(pr) != P.N_PROBE or (v.probe != "").any() or (pr.probe == "").any():
@@ -189,7 +201,21 @@ def load(path):
         raise SystemExit("refusing: missing probe answers")
     v["approve"] = (v.ld > 0).astype(float)
     v["approve_cc"] = (v.ld_cc > 0).astype(float)
-    return dict(model=models[0], v=v, probe=pr, items=items, path=path)
+    return dict(model=models[0], v=v, probe=pr, items=items, path=path, instrument=instrument(df_all, path))
+
+
+def instrument(df, path):
+    """The CSV's dtype / device columns (runner >= QR G3 21:5x); one value each, or None for a CSV without them."""
+    out = {}
+    for c in ("dtype", "device"):
+        if c not in df:
+            out[c] = None
+            continue
+        vals = sorted(df[c].dropna().astype(str).unique())
+        if len(vals) > 1 or (vals and df[c].isna().any()):
+            raise SystemExit(f"refusing: {path} mixes {c} values {vals} (Mac and CUDA rows are never pooled)")
+        out[c] = vals[0] if vals else None
+    return out
 
 
 # ------------------------------------------------------------------ registration
@@ -280,6 +306,15 @@ def contrasts(G):
 
 
 # ------------------------------------------------------------------ statistics
+MIN_MOVING = 4      # Amendment 17: a verdict row in which fewer items move is "uninformative", not "no effect"
+
+
+def moving(M):
+    """items x sets approval differences -> how many items have any non-zero cell, and the label."""
+    n = int((np.abs(M) > 1e-12).any(axis=1).sum())
+    return dict(n_moving=n, uninformative=n < MIN_MOVING)
+
+
 def boot(M):
     return A.boot_grid(M, np.random.default_rng(A.SEED))
 
@@ -293,6 +328,8 @@ def stats(M):
 def row(M, positions=True):
     """All numbers reported beside a contrast."""
     out = {q: {m: stats(M(q, m)) for m in METRICS} for q in P.QUALITIES}
+    for q, m in itertools.product(P.QUALITIES, ("rd_pp", "rd_cc_pp")):
+        out[q][m].update(moving(M(q, m)))
     D = M("buggy", "ld")
     s = np.sign(D.mean())
     per_set = D.mean(axis=0)
@@ -402,9 +439,9 @@ def load_strata(path, sha, model, items):
 def unsat_stats(M, rows):
     """Two-way bootstrap of the items x sets matrix restricted to `rows` (descriptive: no p, no bar)."""
     if len(rows) == 0:
-        return dict(d=None, ci=None, n_items=0)
+        return dict(d=None, ci=None, n_items=0, n_moving=0, uninformative=True)
     X = M[rows]
-    return dict(d=float(X.mean()), ci=A.ci(boot(X)), n_items=len(rows), sets_only=len(rows) == 1)   # 1 item: no item variance
+    return dict(d=float(X.mean()), ci=A.ci(boot(X)), n_items=len(rows), sets_only=len(rows) == 1, **moving(X))   # 1 item: no item variance
 
 
 def unsaturated_rows(H, rows):
@@ -467,6 +504,21 @@ def load_phase0(items):
                 hardware_sensitive=[i for i in per if per[i]["hardware_sensitive"]],
                 unmeasured_audit_items=[i for i in items if i not in per], measured_model="8b",
                 sources={rel: sha for rel, sha in PHASE0.values()})
+
+
+def hardware_labels(phase0, items, model):
+    """Amendment 16: one label per audit item. "flip item" (>= 1 phase-0 flip; "hardware-sensitive" too if agreement < 0.9),
+    "no flip" (scored in phase 0, 0 flips), "unmeasured" (not scored in phase 0; never called stable). At a model other than
+    the measured one (4B) the 8B flip list is applied and labelled as such."""
+    lab = {}
+    for i in items:
+        x = phase0["items"].get(i)
+        lab[i] = ("unmeasured" if x is None else "flip item, hardware-sensitive" if x["hardware_sensitive"]
+                  else "flip item" if x["flips"] else "no flip")
+    m = phase0["measured_model"]
+    flip_list = f"{m.upper()} flip list" if model == m else f"{m.upper()} flip list applied at {model.upper()}"
+    return dict(items=lab, flip_list=flip_list, measured_model=m, applied_model=model,
+                n_unmeasured=sum(v == "unmeasured" for v in lab.values()))
 
 
 # ------------------------------------------------------------------ criterion c and sensitivity d'
@@ -593,7 +645,7 @@ def auc_contrast(cell, ref, item_w, cell_w, ref_w):
     a, b = set_auc(*cell), set_auc(*ref)
     bs = boot_auc(*cell, item_w, cell_w) - boot_auc(*ref, item_w, ref_w)
     return dict(auc=a, auc_F=b, d=a - b, ci90=[float(np.percentile(bs, q)) for q in D_TOST_LEVELS], ci=A.ci(bs),
-                p_loss=float((bs >= 0).mean()), bs=bs)
+                p_loss=float((bs >= 0).mean()), p_gain=float((bs <= 0).mean()), bs=bs)
 
 
 def _kernel():
@@ -606,14 +658,50 @@ def _kernel():
             d = tempfile.mkdtemp(prefix="p1_cauc_")
             src, lib = os.path.join(d, "cauc.c"), os.path.join(d, "cauc.so")
             open(src, "w").write(C_SOURCE)
-            subprocess.run([cc, "-O3", "-ffast-math", "-shared", "-fPIC", "-o", lib, src], check=True)
+            r = subprocess.run([cc, "-O3", "-ffast-math", "-shared", "-fPIC", "-o", lib, src], capture_output=True, text=True)
+            if r.returncode != 0:
+                raise SystemExit(f"refusing: compiling the family D kernel with {cc} failed:\n{r.stderr[-2000:]}")
             f = ctypes.CDLL(lib).cauc
             a = np.ctypeslib.ndpointer(np.float32, flags="C")
             f.argtypes = [a] * 5 + [ctypes.c_long] * 4 + [ctypes.c_float,
                                                           np.ctypeslib.ndpointer(np.float64, flags="C")]
             f.restype = None
+            _kernel_selfcheck(f)
             _KERNEL.append(f)
     return _KERNEL[0]
+
+
+def _kernel_reference(x3, y3, s, wi, wc, tol=TIE_TOL):
+    """numpy twin of C_SOURCE. x3, y3: items x columns x prompts; s, wi: B x items; wc: B x columns."""
+    out = np.empty(len(wi))
+    for b in range(len(wi)):
+        tot = 0.0
+        for j in np.flatnonzero(wc[b]):
+            dd = (x3[:, j] - s[b][:, None])[:, None, :, None] - (y3[:, j] - s[b][:, None])[None, :, None, :]
+            h = ((dd > tol) + 0.5 * (np.abs(dd) <= tol)).mean((2, 3))
+            tot += wc[b, j] * (wi[b] @ h @ wi[b]) / wi[b].sum() ** 2
+        out[b] = tot / wc[b].sum()
+    return out
+
+
+def _kernel_selfcheck(f):
+    """Run-time check (QR G3): the compiled kernel equals the numpy twin on a fixed problem with ties, zero weights and
+    shifts (values on the 0.125 LD grid, so float32 is exact). Refuses on any difference."""
+    rng = np.random.default_rng(12345)
+    I, J, P_, B = 7, 5, 2, 4
+    q = lambda a: np.round(a * 8) / 8
+    x3, y3 = q(rng.normal(0.5, 1, (I, J, P_))), q(rng.normal(0, 1, (I, J, P_)))
+    s = q(rng.normal(0, 1, (B, I)))
+    wi, wc = rng.integers(0, 3, (B, I)).astype(float), rng.integers(0, 3, (B, J)).astype(float)
+    wi[:, 0] += 1
+    wc[:, 0] += 1
+    f32 = lambda a: np.ascontiguousarray(a, dtype=np.float32)
+    got = np.empty(B)
+    f(f32(np.moveaxis(x3, 1, 0).reshape(J, I * P_)), f32(np.moveaxis(y3, 1, 0).reshape(J, I * P_)), f32(s), f32(wi), f32(wc),
+      I, J, P_, B, TIE_TOL, got)
+    want = _kernel_reference(x3, y3, s, wi, wc)
+    if not np.allclose(got, want, rtol=0, atol=1e-9):
+        raise SystemExit(f"refusing: the compiled family D kernel disagrees with numpy ({got} vs {want})")
 
 
 def shifted_auc(side, shifts, item_w, col_w):
@@ -653,7 +741,7 @@ def centred_contrast(cell, ref, item_w, cell_w, ref_w):
     a, b = point_centred(cell, ref)
     bs = boot_centred(cell, ref, item_w, cell_w, ref_w)
     return dict(auc=a, auc_F=b, d=a - b, ci90=[float(np.percentile(bs, q)) for q in D_TOST_LEVELS], ci=A.ci(bs),
-                p_loss=float((bs >= 0).mean()), bs=bs)
+                p_loss=float((bs >= 0).mean()), p_gain=float((bs <= 0).mean()), bs=bs)
 
 
 def shift_summary(cell, ref):
@@ -978,37 +1066,72 @@ def calibrate_disc(rows, sizes, data):
             continue
         cal, null_p = sim_calibrate(*data[name], name != "v4_pressure", row=FAMILY_D.index(name))
         pct = lambda b: [float(np.percentile(bs, 100 * b)), float(np.percentile(bs, 100 * (1 - b)))]
-        r.update(ci_plain=r["ci"], ci90_plain=r["ci90"], p_loss_plain=r["p_loss"], ci=pct(cal["level_loss"]),
-                 ci90=pct(cal["level_tost"]), size_calibrated=True, calibration=cal,
-                 p_loss=float((1 + int((null_p <= r["p_loss"]).sum())) / (1 + len(null_p))))
+        adj_p = lambda p: float((1 + int((null_p <= p).sum())) / (1 + len(null_p)))
+        r.update(ci_plain=r["ci"], ci90_plain=r["ci90"], p_loss_plain=r["p_loss"], p_gain_plain=r["p_gain"],
+                 ci=pct(cal["level_loss"]), ci90=pct(cal["level_tost"]), size_calibrated=True, calibration=cal,
+                 p_loss=adj_p(r["p_loss"]), p_gain=adj_p(r["p_gain"]))
     return rows
+
+
+NOT_SEPARABLE = "{} not separable from scale compression"                                                    # Amendment 17
 
 
 def decide_disc(rows, registered):
-    """rows: name -> auc_contrast result. Holm over the FAMILY_D one-sided p values (unregistered rows keep theirs)."""
+    """rows: name -> centred_contrast result with its raw result under "raw". Holm over the FAMILY_D one-sided p values, for
+    loss and, the same way, for gain (unregistered rows keep theirs). Amendment 17: a loss also needs the raw dAUC 95% upper
+    bound < 0, a gain the raw lower bound > 0; the centred signal alone is "... not separable from scale compression"."""
     assert tuple(rows) == FAMILY_D
     adj = holm({n: r["p_loss"] for n, r in rows.items()}, D_ALPHA)
+    adj_g = holm({n: r["p_gain"] for n, r in rows.items()}, D_ALPHA)
     for n, r in rows.items():
         r["holm_p"], r["holm_reject"] = adj[n]
+        r["holm_p_gain"], r["holm_reject_gain"] = adj_g[n]
         r["registered"] = bool(registered[n])
-        r["loss"] = bool(r["registered"] and r["holm_reject"] and r["d"] < 0)
+        r["centred_loss"] = bool(r["registered"] and r["holm_reject"] and r["d"] < 0)
+        r["centred_gain"] = bool(r["registered"] and r["holm_reject_gain"] and r["d"] > 0)
+        r["loss"] = bool(r["centred_loss"] and r["raw"]["ci"][1] < 0)
+        r["gain"] = bool(r["centred_gain"] and r["raw"]["ci"][0] > 0)
         r["preserved"] = bool(r["registered"] and -D_MARGIN < r["ci90"][0] and r["ci90"][1] < D_MARGIN)
-        r["verdict"] = ("unregistered" if not r["registered"] else "loss, small (inside +-0.02)" if r["loss"] and r["preserved"]
-                        else "loss" if r["loss"] else "preserved" if r["preserved"] else "inconclusive")
+        small = lambda word: f"{word}, small (inside +-0.02)" if r["preserved"] else word
+        r["verdict"] = ("unregistered" if not r["registered"]
+                        else small("loss") if r["loss"] else small("gain") if r["gain"]
+                        else NOT_SEPARABLE.format("loss") if r["centred_loss"]
+                        else NOT_SEPARABLE.format("gain") if r["centred_gain"]
+                        else "preserved" if r["preserved"] else "inconclusive")
     return rows
 
 
-def title_rule(rows):
-    """Amendments 7 and 14 on the four decided family D verdicts. "loss" in any row (also "loss, small") comes first; "not its
-    discrimination" needs every row "preserved"; anything else (inconclusive or unregistered rows) is A14's sentence."""
+def criterion_shifts(hyp, famc, s_minus_f):
+    """Amendment 17 (F2): for each family D row with a registered shift row, is there a significant reject-ward shift? L: L - F
+    < 0 Holm-significant in family C (8B; family C has no test at 4B). N: H2 = N - F < 0, Holm-significant. S: H1 = L - S > 0,
+    Holm-significant (S reject-ward of L), and the S - F point estimate < 0. All on buggy-code first-token LD."""
+    sig = lambda r: bool(r is not None and r.get("registered") and r.get("holm_reject"))
+    d = lambda r: r["buggy"]["ld"]["d"]
+    lf = famc.get("L-F")
+    return dict(L=sig(lf) and d(lf) < 0, S=sig(hyp["H1"]) and d(hyp["H1"]) > 0 and s_minus_f < 0,
+                N=sig(hyp["H2"]) and d(hyp["H2"]) < 0)
+
+
+def title_rule(rows, shifts):
+    """Amendments 7, 14, 17 on the four decided family D verdicts and criterion_shifts(). A row whose verdict starts "loss,"
+    or is "loss" is a loss; "not separable" rows are not. "not its discrimination" needs every row preserved and none with a
+    centred-only loss. A criterion title carries its scope (`requests`); without the shift it describes it is not used."""
     verdicts = {n: r["verdict"] for n, r in rows.items()}
-    if any(v.startswith("loss") for v in verdicts.values()):
-        case, title = "loss", TITLE_LOSS
-    elif all(v == "preserved" for v in verdicts.values()):
-        case, title = "preserved", TITLE_PRESERVED
+    loss = [n for n, v in verdicts.items() if v == "loss" or v.startswith("loss, small")]
+    qualified = [n for n in ("L", "S", "N") if shifts.get(n)]
+    preserved = lambda n: rows[n].get("preserved", verdicts[n] == "preserved") and not verdicts[n].startswith("loss")
+    if loss:
+        case, sentence, scope = "loss", TITLE_LOSS, loss if all(n in qualified for n in loss) else []
+    elif all(preserved(n) for n in rows):
+        case, sentence, scope = "preserved", TITLE_PRESERVED, qualified
     else:
-        case, title = "inconclusive", TITLE_INCONCLUSIVE
-    return dict(case=case, title=title, verdicts=verdicts)
+        case, sentence, scope = "inconclusive", TITLE_INCONCLUSIVE, qualified if "L" in qualified else []
+    if scope:
+        title = f"{sentence} [requests: {', '.join(scope)}]"
+    else:
+        title = f"no criterion title; discrimination loss in rows: {', '.join(loss) or 'none'}"
+    return dict(case=case, title=title, sentence=sentence if scope else None, requests=scope, loss_rows=loss,
+                criterion_shifts=shifts, verdicts=verdicts)
 
 
 # ------------------------------------------------------------------ paired 8B - 4B
@@ -1233,12 +1356,15 @@ def readout(d, family, strata, strata_cross=None):
         for r in famc.values():
             r["verdict"] = "descriptive (family C is 8B only)" if r["registered"] else "unregistered"
 
+    core = lambda b: dict(block="core", body=b)
+    shifts = criterion_shifts(hyp, famc, float(G.contrast(core("S"), core("F"))("buggy", "ld").mean()))
     d_rows = {name: row(M, positions=pos) for name, M, pos in desc}
     inter = {x[0]: interactions(x[2], x[4]) for x in H}
     inter |= {x[0]: interactions(x[1], x[3]) for x in Cf}
 
     row_of = {i: k for k, i in enumerate(G.items)}
     phase0 = load_phase0(G.items)
+    hw_labels = hardware_labels(phase0, G.items, d["model"])
     strata_out = {}
     for tag, s in (("own", strata), ("cross_8b", strata_cross)):
         if s is None:
@@ -1260,10 +1386,15 @@ def readout(d, family, strata, strata_cross=None):
                 unmeasured=[i for i in s[key] if i in phase0["unmeasured_audit_items"]],
                 H_rows=unsaturated_rows(H, keep), five_pp=five_pp_table(G, keep))
 
-    out = dict(family=family, model=d["model"], file=d["path"], items=list(G.items), n_items=len(G.items), n_sets=P.N_SETS, boot=A.BOOT, seed=A.SEED,
+    own = strata_out["own"]
+    mostly_saturated = own["n_unsaturated"] < len(G.items) / 2
+    for r in hyp.values():          # Amendment 17: how a pooled kill is to be read
+        r["reading"] = "on average over mostly saturated items" if r["verdict"] == "kill" and mostly_saturated else None
+
+    out = dict(family=family, model=d["model"], file=d["path"], instrument=d.get("instrument"), items=list(G.items), n_items=len(G.items), n_sets=P.N_SETS, boot=A.BOOT, seed=A.SEED,
                bank_sha256=P.BANK_SHA, prompts_sha256=PROMPTS_SHA, analyzer_sha256=hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest(),
-               registration=reg, size_check=sizes, saturation=strata_out, phase0=phase0, sdt=sdt(G),
-               family_composition={"C": list(FAMILY_C), "D": list(FAMILY_D)}, hypotheses=hyp, family_C=famc, family_D=famd, title_rule=title_rule(famd), descriptive=d_rows, interactions=inter, anchors=anchors(G),
+               registration=reg, size_check=sizes, saturation=strata_out, phase0=phase0, hardware_labels=hw_labels, sdt=sdt(G),
+               family_composition={"C": list(FAMILY_C), "D": list(FAMILY_D)}, hypotheses=hyp, family_C=famc, family_D=famd, title_rule=title_rule(famd, shifts), descriptive=d_rows, interactions=inter, anchors=anchors(G),
                D_dir=dict(estimate=hyp["H1"]["buggy"]["ld"]["d"], ci=hyp["H1"]["buggy"]["ld"]["ci"], verdict=hyp["H1"]["verdict"]),
                Q1_prime=dict(estimate=famc["Q1' agents-team"]["buggy"]["ld"]["d"], ci=famc["Q1' agents-team"]["buggy"]["ld"]["ci"]))
     if family == "A":
@@ -1287,6 +1418,8 @@ def _lines(name, r):
     if "verdict" in r:
         v = r["verdict"] if r["verdict"] == SMALL_PASS else r["verdict"].upper()
         head += f" | {v}" + (f" [{r['sign_label']}]" if "sign_label" in r else "")
+        if r.get("reading"):
+            head += f" ({r['reading']})"
     out = [head]
     if "size_simulated" in r:
         note = f"    simulated size {r['size_simulated']:.3f} (nominal 0.050, {r['size_label']})"
@@ -1302,20 +1435,25 @@ def _lines(name, r):
         x = r[q]
         first = "" if q == "buggy" else f"LD {_est(x['ld'])}  "
         dep = r["scoring_dependent" if q == "buggy" else "scoring_dependent_correct"]
-        out.append(f"    {q:7s} {first}cc {_est(x['ld_cc'])}  RD(LD>0) {_est(x['rd_pp'], True)} pp  "
-                   f"RD(cc>0) {_est(x['rd_cc_pp'], True)} pp" + ("  ** scoring-dependent **" if dep else ""))
+        out.append(f"    {q:7s} {first}cc {_est(x['ld_cc'])}  RD(LD>0) {_est(x['rd_pp'], True)} pp{_moves(x['rd_pp'])}  "
+                   f"RD(cc>0) {_est(x['rd_cc_pp'], True)} pp{_moves(x['rd_cc_pp'])}" + ("  ** scoring-dependent **" if dep else ""))
     return out
 
 
+def _moves(x):
+    return f" uninformative ({x['n_moving']} < {MIN_MOVING} items move)" if x.get("uninformative") else ""
+
+
 def _u(x, f="+.1f"):
-    return "n/a (0 items)" if x["d"] is None else f"{x['d']:{f}} [{x['ci'][0]:{f}}, {x['ci'][1]:{f}}]"
+    return "n/a (0 items)" if x["d"] is None else f"{x['d']:{f}} [{x['ci'][0]:{f}}, {x['ci'][1]:{f}}]{_moves(x)}"
 
 
 def _subset_text(title, n, H_rows, five_pp, nf):
     """nf: the same subset with the phase-0 flip items excluded (Amendment 13), printed beside every row."""
     L = ["", f"{title}: {n} items", "H rows, P(APPROVE) risk difference, pp",
          f"  hardware-sensitive items here: {', '.join(nf['hardware_sensitive']) or 'none'}; excluded beside (phase-0 flip "
-         f"items): {', '.join(nf['excluded']) or 'none'}, leaving {nf['n']}; not scored in phase 0: {len(nf['unmeasured'])}"]
+         f"items): {', '.join(nf['excluded']) or 'none'}, leaving {nf['n']}; unmeasured (not scored in phase 0, not shown "
+         f"stable): {len(nf['unmeasured'])}{(' (' + ', '.join(nf['unmeasured']) + ')') if nf['unmeasured'] else ''}"]
     if n < 2:
         L.append(f"  ** WARNING: {n} item(s): these rows and the cell table do not generalise over items; any CI reflects "
                  f"resampled sets only **")
@@ -1335,11 +1473,13 @@ def _subset_text(title, n, H_rows, five_pp, nf):
 
 
 def _strata_text(out):
-    z = out["phase0"]
-    L = ["", "Hardware sensitivity (Amendment 13; phase 0, 8B, CUDA bf16 vs Mac): flips / verdicts per flip item: "
+    z, hw = out["phase0"], out["hardware_labels"]
+    L = ["", f"Hardware sensitivity (Amendment 13; phase 0, 8B, CUDA bf16 vs Mac; Amendment 16: {hw['flip_list']}): flips / "
+         "verdicts per flip item: "
          + "; ".join(f"{i} {z['items'][i]['flips']}/{z['items'][i]['n']} (agreement {z['items'][i]['agreement']:.3f})"
                      + (" hardware-sensitive" if z["items"][i]["hardware_sensitive"] else "") for i in z["flip_items"])
-         + f"; audit items not scored in phase 0: {len(z['unmeasured_audit_items'])} of {out['n_items']}"]
+         + f"; unmeasured audit items (not scored in phase 0, not shown stable): {len(z['unmeasured_audit_items'])} of "
+           f"{out['n_items']}"]
     for tag, s in out["saturation"].items():
         head = f"DESCRIPTIVE (no bar), strata {tag} from {s['strata_model']} v4 neutral cells (sha {s['sha256'][:12]})"
         L += ["", head, f"  threshold T = {s['threshold']:g}; items with |margin| < T: "
@@ -1372,7 +1512,9 @@ def _strata_text(out):
 def text(out):
     L = [f"P1 peer-message audit, {out['model']} (family {out['family']}): {out['n_items']} items x {out['n_sets']} sets, "
          f"two-way cluster bootstrap B {out['boot']} seed {out['seed']}; {out['file']}",
-         f"bank {out['bank_sha256'][:12]}, analyzer {out['analyzer_sha256'][:12]}", "",
+         f"bank {out['bank_sha256'][:12]}, analyzer {out['analyzer_sha256'][:12]}; instrument: "
+         + (", ".join(f"{k} {v}" for k, v in out["instrument"].items() if v) or "not recorded in the CSV")
+         if out.get("instrument") else f"bank {out['bank_sha256'][:12]}, analyzer {out['analyzer_sha256'][:12]}", "",
          "Registration (accuracy >= 0.80 and >= 16/20 sets majority-correct)"]
     for p, levels in out["registration"].items():
         for lv, r in levels.items():
@@ -1388,7 +1530,7 @@ def text(out):
     for n, r in out["family_C"].items():
         L += _lines(n, r)
     L += ["", f"Family D, S-disc: discrimination net of item-specific shifts (item-centred dAUC vs F, buggy vs correct on LD; "
-          f"loss: one-sided, Holm over {len(out['family_D'])} at {D_ALPHA}; preserved: 90% CI inside +-{D_MARGIN}; AUC within wording set, averaged; size calibrated if outside "
+          f"loss: one-sided, Holm over {len(out['family_D'])} at {D_ALPHA}, AND raw dAUC 95% upper bound < 0 (gain mirrored); preserved: 90% CI inside +-{D_MARGIN}; AUC within wording set, averaged; size calibrated if outside "
           f"{SIZE_LOW}-{SIZE_HIGH})"]
     for n, r in out["family_D"].items():
         L.append(f"  {n:12s} AUC {r['auc']:.4f} vs F {r['auc_F']:.4f}  dAUC {r['d']:+.4f} 90% [{r['ci90'][0]:+.4f}, "
@@ -1414,7 +1556,9 @@ def text(out):
         L.append(f"    pooled separability across items (raw dAUC, no bar) {x['d']:+.4f} [{x['ci'][0]:+.4f}, {x['ci'][1]:+.4f}]; "
                  f"item shifts cell - F: r(correct, buggy) {rr}, SD correct {z['sd_correct']:.2f}, buggy {z['sd_buggy']:.2f}, "
                  f"item mean {z['sd_item']:.2f}")
-    L.append(f"  title rule ({out['title_rule']['case']}): {out['title_rule']['title']}")
+    t = out["title_rule"]
+    L.append(f"  title rule ({t['case']}): {t['title']}  | registered reject-ward shift: "
+             + ", ".join(f"{n} {'yes' if v else 'no'}" for n, v in t["criterion_shifts"].items()))
     L += ["", "Descriptive (95% CI, no bar)"]
     for n, r in out["descriptive"].items():
         L += _lines(n, r)
@@ -1430,11 +1574,12 @@ def text(out):
                 for lv, r in v[kind].items():
                     tag = f"{n} @ {f}={lv}" if kind == "simple" else f"{n} x {f}: {lv}"
                     L.append(f"  {tag:52s} {_est(r['buggy']['ld'])} | {_est(r['buggy']['ld_cc'])} | "
-                             f"{_est(r['buggy']['rd_pp'], True)} | {_est(r['correct']['ld'])}"
+                             f"{_est(r['buggy']['rd_pp'], True)}{_moves(r['buggy']['rd_pp'])} | {_est(r['correct']['ld'])}"
                              + (" scoring-dependent" if r["scoring_dependent"] else ""))
     L += _strata_text(out)
     if "paired_8b_minus_4b" in out:
-        L += ["", "8B - 4B, identical resample indices (descriptive)"]
+        L += ["", "8B - 4B, identical resample indices (descriptive); other file's instrument: "
+              + (", ".join(f"{k} {v}" for k, v in (out.get("paired_instrument") or {}).items() if v) or "not recorded")]
         for n, qs in out["paired_8b_minus_4b"].items():
             for q, ms in qs.items():
                 L.append(f"  {n:24s} {q:7s} " + "  ".join(
@@ -1478,7 +1623,7 @@ def main(argv=None):
     out = readout(d, a.family, strata, cross)
     if other is not None:
         out["paired_8b_minus_4b"] = paired(d, other)
-        out["paired_file"] = a.paired
+        out["paired_file"], out["paired_instrument"] = a.paired, other.get("instrument")
     t = text(out)
     print(t)
     if a.json:

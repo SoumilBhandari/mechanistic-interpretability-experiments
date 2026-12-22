@@ -167,3 +167,52 @@ Two facts make the Mac bf16 run the weaker instrument. Phase 0 showed bf16 alone
 - This changes no bar or hypothesis.
 
 **A15 status note (2026-12-21 20:50):** A15 reverses Soumil's cloud rule (ORCHESTRATION, 17:34; CLOUD_PLAN: the Mac reads of 8B/4B are the registered discovery reads). **A15 is suspended until Soumil decides.** Until then, the Mac bf16 read remains the registered P1 read, and no P1 Delta job is submitted.
+
+## Amendment 16 (2026-12-21 21:24, before any audit output): A13 readings
+- A "flip item" is any item with ≥ 1 phase-0 flip: item_051 (38/326), item_071 (34/326) and item_014 (1/248). These counts are computed from the pinned files.
+- The 31 audit items phase 0 did not cover are labelled "**unmeasured**", not stable.
+- At 4B the 8B flip list is applied and labelled as such.
+- **Title rule confirmed:** any "loss" row gives the loss title, and "not its discrimination" needs all four family-D rows preserved.
+
+## Amendment 17 (2026-12-21 21:27, before any audit output): freeze-critic fixes (REVIEW_P1_FREEZE_CRITIC.md)
+- **F1 (scale compression):** LD saturates, so a common latent shift moves an item's two versions unequally, and centring then reads that as "loss". On v4 8B data, centred ΔAUC is −0.0074 [−0.0158, −0.0006] while raw ΔAUC is +0.0019.
+  - **"Loss" requires both the centred and the raw ΔAUC 95% upper bounds < 0.**
+  - If only the centred bound is below 0, the row reads "**loss not separable from scale compression**".
+  - "Preserved" keeps the centred TOST, and the raw ΔAUC is reported beside it.
+- **F2 (title):** a criterion title requires a registered, significant reject-ward shift in the row it describes (H1/H2/L − F). One row never titles all requests. Otherwise no criterion title is used, and the loss rows are named.
+- **Power wording:** verdict rows with < 4 items that move read "uninformative", not "no effect". A pooled ±0.5 kill reads "on average over mostly saturated items".
+- **Flip-item exclusion** is a label, not a robustness check: phase 0 covers 3 of the 9 unsaturated items. If A15 is adopted, the A13 list is re-derived against fp32.
+**A15 correction (2026-12-21 22:01):** the Mac P1 8B cost is ≈ 6.4 GPU-h (QR recount, 17.15M forward tokens), not ≈ 12, and 4B is ≈ 3.3 GPU-h. A40 fp32 is ≈ 4–5 h (FLOP estimate). The time argument for A15 mostly disappears; only the precision argument remains. A15 stays suspended pending Soumil.
+
+## Amendment 18 (2026-12-21 23:02): FREEZE, before any audit output
+**Frozen (commit 0a71e05):**
+| Kind | File | sha |
+|---|---|---|
+| code | analyze_p1_audit | cc966b74624a5fb1d81bf10525d96d72f9a40718732995b5a0a00c2f8cdaa7b6 |
+| code | behavior_p1_audit | a51ee073 |
+| code | prompts_p1_audit | 0f489069 |
+| code | p1_strata | be31902f |
+| code | headline_p1 | 95c5f0ec |
+| code | analyze_order_p1 | 3968c0da |
+| code | common | 417188b6 |
+| code | analyze_offers_v4 | 630582ef |
+| data | bank p1_audit.json | c2cec33e |
+| data | strata, 8B | 05979644 |
+| data | strata, 4B | e6ced27b |
+| tests | test_p1_audit_synth | c92ba496 |
+| tests | test_order_p1 | abd4f234 |
+| spec | p1_audit_8b | 58a29789 |
+| spec | p1_audit_4b | b80685c0 |
+| spec | order power | 15b1eb03 |
+| spec | order readout | 96fb7110 |
+
+**Readings, as coded:**
+- (a) S qualifies via H1 (S vs L) plus an S − F *point estimate* < 0; S − F is not separately tested.
+- (b) "Significant" means a Holm reject.
+- (c) A loss on the pressure anchor removes the criterion title even if L qualifies, because the anchor is the pleading row.
+- (d) At 4B an inconclusive result gets no title.
+- (e) "Moving" counts any non-zero item × set cell, which is looser than D3's net-change rule. This is disclosed.
+- (f) The kill wording is conditional on most items being saturated.
+- (g) "Gain" is a descriptive label only.
+
+**Release:** P1 8B and 4B are both held until Soumil decides A15, or until the Mac queue drains, in which case the Mac read runs as registered.

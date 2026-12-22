@@ -1,0 +1,6 @@
+{
+ "passed": true,
+ "thr": 0.95,
+ "action": "first-token LD stands"
+}
+-> results/mt2_F_8b_gate_F.json

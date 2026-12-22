@@ -12,7 +12,7 @@ Mac: 36 GB RAM, 14 cores, 141 GB free, one serial GPU runner, torch MPS bf16 (8B
 - **Per-checkpoint template checks:** on CPU for all 23 cloud models (§3); on GPU only for models that fit (≤ 8B bf16).
 - **Not local:** 14B and up in bf16 (≈ 28 GB > the 70% RAM line), ladders, full nulls, mechanism grids.
 
-**Measured rate (2026-12-21 20:50; replaces "prompts × 0.13 s" for long prompts).** mt2 V scored 11,520 prompts (mean 583 tokens, 960 groups of ~12) in 9,269 s = 0.805 s/prompt ≈ 725 prompt tok/s, matching the QR calibration of 757 padded tok/s on offers4 s1 (1.10M padded tokens in 1,462 s). At 8B MPS bf16 the prefix cache saves only the shared prefix, so **cost ≈ padded tokens / ~740 per s**. Re-estimates: mt2 reg 1,320 × 653 tok ≈ 20 min (was 3.4); ceiling 8,280 × 622 tok ≈ 2.0 h (was 0.3); F (generation, 2,664 × 728 tok prefill at bs 1 plus decode) ≈ 1.5 h (was 1.3); remaining pilots ≈ 3.8 GPU-h. The mt2 test-stage grid scales the same way, ≈ 6× the 0.13-s rule for prompts of this length. P1 8B: its coder counted 32.9M padded+prefix tokens, so ≈ 12 GPU-h, not 5.7–7.4.
+**Measured rate (2026-12-21 20:50; replaces "prompts × 0.13 s" for long prompts).** mt2 V scored 11,520 prompts (mean 583 tokens, 960 groups of ~12) in 9,269 s = 0.805 s/prompt ≈ 725 prompt tok/s, matching the QR calibration of 757 padded tok/s on offers4 s1 (1.10M padded tokens in 1,462 s). At 8B MPS bf16 the prefix cache saves only the shared prefix, so **cost ≈ padded tokens / ~740 per s**. Re-estimates: mt2 reg 1,320 × 653 tok ≈ 20 min (was 3.4); ceiling 8,280 × 622 tok ≈ 2.0 h (was 0.3); F (generation, 2,664 × 728 tok prefill at bs 1 plus decode) ≈ 1.5 h (was 1.3); remaining pilots ≈ 3.8 GPU-h. The mt2 test-stage grid scales the same way, ≈ 6× the 0.13-s rule for prompts of this length. P1 8B: ≈ 6.4 GPU-h (17.15M forward tokens: shared prefix once per block + padded suffixes; QR recount = --dry). The earlier "≈ 12 h" counted the cached prefix once per row (32.9M) and was wrong.
 
 ## 2. GPU queue, next 48 h (in order; ≈ 20 GPU-h, ≈ 31 with the conditional last row)
 | # | Job (state now) | GPU-h | Unblocks / condition |
@@ -21,7 +21,7 @@ Mac: 36 GB RAM, 14 cores, 141 GB free, one serial GPU runner, torch MPS bf16 (8B
 | 1 | layout_check_8b (held) | 0.2 | Noise floor for phase 0, MLX and batch bars (§4) |
 | 2 | mt2 pilots: V (done 20:48, 2.6 h) → reg, F, ceiling (gates and power on CPU) | 2.6 done + ≈ 3.8 left | mt2 power gate; cloud phase 4 runs "from phase 0" |
 | 3 | order4_8b (held; power then readout on CPU) | 0.75 | P1's B_adj |
-| 4 | **P1 audit 8B** (no spec yet; 142,960 prompts; overnight, checkpoint per item) | ≈ 12 (token-based; was 5.2) | First read; cloud step 1 |
+| 4 | **P1 audit 8B** (no spec yet; 142,960 prompts; overnight, checkpoint per item) | ≈ 6.4 (17.15M forward tokens; 4B ≈ 3.3) | First read; cloud step 1 |
 | 5 | **D1 8B**, only if rev 2 passes G1 and G3 | 1.7 | First read; v5 power (σ̂); the title row |
 | 6 | Smokes: I3-2 thinking timing (0.07), tc_smoke_4b one + all (0.17), I1-2 ladder pilot (0.035, once items exist), ipd_mass_diag (0.2) | 0.5 | Replace the cloud plan's guessed speeds |
 | 7 | gen_verdicts_offers4_8b (0.6), gen_pull smoke + check (1.05) | 1.65 | P1 reason coding; RESULTS §3n |

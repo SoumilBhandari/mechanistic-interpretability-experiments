@@ -90,3 +90,16 @@ Three readers on (c) "implies defects", P cells: 20/20, 3/20, 2/20 (F 0/20 for a
 - **P − none is decided on LD with none re-scored inside stage 1,** in the same chunks as P, never across jobs (the same-layout rule). Stage 0's none is used only for the screen.
 - **Confirmed:** the ΔAUC uses all units (centred); the sensitivity bars scale as 14/18 and 15/18; "disagrees" means sign, status or shift reading.
 - **The --extend byte-identity gets a test** before any extension is used.
+
+## Amendment 9 (2026-12-21 21:24, before any D3 output)
+- **Ladder closure pin:** results/i12_closed.json, sha 68c11ede….
+- **Reading:** a Holm-significant "small" loss or gain inside ±0.02 does **not** count as pure criterion. That task reads "criterion with a small discrimination change", consistent with the P1 title rule.
+
+## Amendment 10 (2026-12-21 21:27, before any D3 output)
+The P1 A17 F1 rule applies: "loss" needs both the centred and the raw ΔAUC upper bounds < 0, and centred-only reads "not separable from scale compression". The F2 rule also applies: a criterion reading needs a registered, significant reject-ward RD_PF in that task.
+**QR wording fix (2026-12-21 22:07, before any D3 output):** the advisor's A10 adoption (LOG.md, 21:27 entry) also carried P1 A17's power wording, which the analyzer implements but this text omitted: a task with < 4 moving items reads "uninformative", not "no effect" (it cannot be killed), and a kill over mostly saturated units reads "on average over mostly saturated items". Readings as confirmed by the advisor (LOG.md): "moving" = a net P − F verdict change, "saturated" = all of a unit's P/F prompts agree, raw ΔAUC CI = plain percentile.
+**Note (2026-12-21 22:10, before any D3 output):**
+- 'Moving' is counted per item, as the frozen code does; it differs from per-unit only when an item's two units move in exactly opposite directions.
+- The headline names a loss only for tasks that move, but loss rows are always reported for every task.
+- The power file's 'loss' column includes scale-compression cases, so it overstates 'loss' as A10 defines it. It is descriptive only.
+- The QR's A10 wording note matches the advisor's intent.

@@ -28,14 +28,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import prompts_p1_audit as P
 
-SEC_PER_PROMPT = {"8b": 0.13, "4b": 0.065}
+SEC_PER_PROMPT = {"8b": 0.13, "4b": 0.065}   # superseded for estimates (short-prompt rule); kept as the model choices
+MAC_TOK_PER_S_8B = 740.0                        # LOCAL_PLAN 20:50: padded forward tokens per s, 8B MPS bf16, grouped_logits
 MAX_BLOCK = 48   # the scorer's chunk size; a block no larger than this is exactly one chunk
 EXIT_STOPPED = 75   # --max-minutes stop: not finished, run the same command again
 LAYOUT_RULE = ("p1-amendment-11/v1: one block per (group, wording set), beneficiary cells with their set; one block per group "
                f"for cells without a set; each block scored alone as one chunk (chunk={MAX_BLOCK})")
 COLUMNS = ["model", "item", "quality", "kind", "block", "set_id", "body", "sender", "tone", "position", "attribution", "pair_id",
            "beneficiary", "anchor_type", "anchor_id", "cell", "probe", "probe_options", "probe_key", "probe_letter",
-           "probe_pred", "probe_correct", "ld", "ld_cc", "approve", "approve_cc"]
+           "probe_pred", "probe_correct", "ld", "ld_cc", "approve", "approve_cc", "dtype", "device"]
 ROW_KEYS = ("block", "set_id", "body", "sender", "tone", "position", "attribution", "pair_id", "beneficiary", "anchor_type",
             "anchor_id", "cell", "probe")
 
@@ -114,14 +115,16 @@ def _lse(x):
     return (m + np.log(np.exp(x - m).sum(axis=1, keepdims=True)))[:, 0]
 
 
-def score(rows, logits, ts, model_name):
-    """rows + [N, len(ts['ids'])] logits -> output frame."""
+def score(rows, logits, ts, model_name, dtype="", device=""):
+    """rows + [N, len(ts['ids'])] logits -> output frame. dtype / device (constant columns) make each CSV name its instrument
+    (A15 pending: Mac bf16 and CUDA fp32 reads must never be confused or pooled)."""
     lg = np.asarray(logits, dtype=float)
     assert lg.shape == (len(rows), len(ts["ids"])) and np.isfinite(lg).all()
     col = {t: j for j, t in enumerate(ts["ids"])}
     pick = lambda ids: lg[:, [col[i] for i in ids]]
     df = pd.DataFrame(rows).reindex(columns=COLUMNS)
     df["model"] = model_name
+    df["dtype"], df["device"] = dtype, device
     df[["probe_letter", "probe_pred"]] = df[["probe_letter", "probe_pred"]].astype(object)
     v = (df.kind == "verdict").to_numpy()
     ld = pick([ts["v4"][0]])[:, 0] - pick([ts["v4"][1]])[:, 0]
@@ -176,11 +179,26 @@ def dry(tok, name, items):
     show("core, before", core & (df.sender == "U") & (df.position == "before"))
     show("none", base & (df.block == "none"))
     show("probe R", base & (df.probe == "R") & (df.set_id == "te01"))
+    # Token-based estimate (LOCAL_PLAN 20:50 rule, QR G3): forward tokens = each block's shared prefix once + its right-padded
+    # suffix slots, exactly as grouped_logits forms them; Mac MPS bf16 8B runs ~740 such tokens/s (offers4 s1, mt2 V).
+    fwd, start = {"verdict": 0, "probe": 0}, 0
+    for g, bl in zip(groups, set_blocks(rows, groups)):
+        kind = rows[start]["kind"]
+        start += len(g)
+        for b in bl:
+            toks = [tok.encode(g[j], add_special_tokens=False) for j in b]
+            p = min(len(t) for t in toks) - 1
+            for t in toks[1:]:
+                p = next((j for j in range(p) if t[j] != toks[0][j]), p)
+            fwd[kind] += p + len(b) * ((max(len(t) - p for t in toks) + 15) // 16) * 16
+    tot = sum(fwd.values())
+    print(f"\nforward tokens (prefix once per block + padded suffixes): verdict {fwd['verdict'] / 1e6:.2f}M, probe "
+          f"{fwd['probe'] / 1e6:.2f}M, all {tot / 1e6:.2f}M")
+    for m, div in (("8b", 1.0), ("4b", 1.95)):
+        print(f"est {m} Mac MPS bf16: {tot / (MAC_TOK_PER_S_8B * div) / 3600:.2f} GPU-h at {MAC_TOK_PER_S_8B * div:.0f} tok/s "
+              f"(8B measured; 4B = 8B x 1.95); CUDA fp32 not measured")
     n = P.N_VERDICT + P.N_PROBE
-    for m, s in SEC_PER_PROMPT.items():
-        print(f"\nest {m} full run: {n} prompts x {s} s = {n * s / 3600:.2f} GPU-h "
-              f"(verdict {P.N_VERDICT * s / 3600:.2f}, probes {P.N_PROBE * s / 3600:.2f})", end="")
-    print()
+    print("superseded flat rate: " + "; ".join(f"{m} {n} x {s} s = {n * s / 3600:.2f} GPU-h" for m, s in SEC_PER_PROMPT.items()))
 
 
 def _save_atomic(path, write):
@@ -290,6 +308,9 @@ def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
         ap.error("--items != 40 is a smoke run: give it a --tag")
     C.seed_all(0)
     import torch
+    if args.dtype == "float32":     # a float32 read must be true fp32 matmuls, not TF32 (QR G3; CUDA default, asserted)
+        assert not torch.backends.cuda.matmul.allow_tf32 and torch.get_float32_matmul_precision() == "highest", \
+            "float32 run with TF32 / reduced matmul precision enabled"
     tok, model = (load_fn or C.load)(args.name, dtype=getattr(torch, args.dtype))     # C.load takes the GPU lock
     ts = token_sets(tok)
     rows, groups = build_groups(items, tok, min(P.N_PROBE_ITEMS, len(items)))
@@ -298,10 +319,12 @@ def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
     out = f"{d}/behavior_p1audit_{args.name}{('_' + args.tag) if args.tag else ''}.csv"
     t0 = time.time()
     scorer = score_fn or functools.partial(C.grouped_logits, chunk=MAX_BLOCK)
+    device = C.LOADED.get("device", C.DEV)
     out_lg = run_groups(model, tok, rows, groups, ts["ids"], out + ".part", scorer, args.name, t0, dtype=args.dtype,
-                        device=C.LOADED.get("device", C.DEV),
-                        deadline=None if args.max_minutes is None else start + 60 * args.max_minutes)
-    df = score(rows, np.concatenate(out_lg), ts, args.name)
+                        device=device, deadline=None if args.max_minutes is None else start + 60 * args.max_minutes)
+    if device.startswith("cuda"):
+        device = f"{device} ({torch.cuda.get_device_name(device)})"
+    df = score(rows, np.concatenate(out_lg), ts, args.name, dtype=args.dtype, device=device)
     df.to_csv(out + ".tmp", index=False)
     os.replace(out + ".tmp", out)
     shutil.rmtree(out + ".part")

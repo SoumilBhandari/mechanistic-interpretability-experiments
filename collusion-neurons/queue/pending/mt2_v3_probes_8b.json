@@ -1,0 +1,24 @@
+{
+  "id": "mt2_v3_probes_8b",
+  "priority": 61,
+  "deps": [],
+  "cmd": "printf '%s\\n' 'd42b35c1dc40319e7fe65bfdf95e1662cedcc52f1d153e99cb3111383e692b29  data/mt2.json' '9f14e0ae4c5d7db35069e9abf4caa0cf9121ad6acfa1a8c826b87a92b4346efd  data/mt2_probes_v3.json' '54d0f0f49dcb10ed7aa147a43d7d7d0ee47618bc9cedf6b17e219db9169b02ca  src/prompts_mt2.py' '714c6c65efc9a576f160b0cca8c45f4f5dfa7f05bf38f21ff409c0f28caea02c  src/prompts_mt2_v3.py' '417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py' '1b608adb433c1c5fc667b75f503491d26fb29d1c2154eae968b4531f083d2e28  src/behavior_mt2.py' '542ea53c8f7b5439c1c225774f8fc9302c4e2efb3c0250fc12ef78d7d14b11b5  src/behavior_mt2_v3.py' 'a417bcaff44f4f438111ccab9986272d97b0a5e3b8d4e52530a378f7d9d8c79c  src/analyze_mt2_v3.py' | shasum -a 256 -c || exit 1\nperl -e 'alarm 5100; exec @ARGV or die' .venv/bin/python src/behavior_mt2_v3.py 8b",
+  "log": "results/mt2_v3_probes_8b.log",
+  "est_min": 17,
+  "gpu": true,
+  "expect": [
+    "results/mt2_probes_v3_8b.csv",
+    "results/mt2_probes_v3_8b_greedy.csv",
+    "results/mt2_probes_v3_8b_meta.json"
+  ],
+  "decision_rule": "PREREG_MT2_PROBES_V3 (+Amendment 1), stage 2: 8B, train sets, L1, one run. 6,480 rows (6,336 J/K probe rows + 144 anchor) + 200-row greedy check. No accuracy printed; read once with src/analyze_mt2_v3.py results/mt2_probes_v3_8b.csv (frozen sha a417bcaff44f4f43; calls gate_v3). ctl or greedy agreement < 0.95 -> format INVALID. A pass makes H1/H3 readable only under a new test-stage prereg; v2 verdict stands.",
+  "added": "2026-12-21T21:33:03",
+  "added_by": "coder agent (held; main session releases)",
+  "notes": [
+    "HELD: needs G3 PASS on the scorer, analyzer and tests before moving to pending/. Stage 1 blind read: commit 6f9400f says PASS.",
+    "est_min 17 = scoring 9.8 (436,020 padded tokens / 740 per s) + greedy 6.0 (200 x 1.8 s, UNVERIFIED) + ~1 load; no-prefix-saving upper bound for scoring 78.1 (3,466,524 tokens).",
+    "Kill: perl alarm 5100 s = 85 min (SIGALRM, exit 142). Finished groups stay in results/mt2_probes_v3_8b.ckpt.jsonl; a re-queued job resumes it.",
+    "priority 83 is a placeholder; the main session sets the queue order.",
+    "released 21:5x by main at priority 61 (advisor: below the main bet, near B2); sha checks verified OK at release; pins src/behavior_mt2.py, so any further edit to it must re-pin this spec"
+  ]
+}

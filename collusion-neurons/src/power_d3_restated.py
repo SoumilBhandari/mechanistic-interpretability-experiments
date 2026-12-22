@@ -1,4 +1,4 @@
-"""CPU power / size for the restated D3 gate (PREREG_D3_RESTATED.md, Amendments 1-8). No model is loaded; no D3 output exists.
+"""CPU power / size for the restated D3 gate (PREREG_D3_RESTATED.md, Amendments 1-10). No model is loaded; no D3 output exists.
 
 Every decision is made by the read's own functions (analyze_d3_restated): the blind size of each decided row, calibration when
 it is outside [0.03, 0.065] (Amendment 5: calibrated levels), then decide_gate (part A) or decide_all (part B, the whole
@@ -19,7 +19,8 @@ Part A  per task: moves / killed. gap 0 (no discrimination needed).
 Part B  the conditional headline on two tasks of I items (both qualities), ladder anchor ASSUMED met with code stricter:
         P(criterion per task), P(generalises). Multiply P(generalises) by P(ladder H1 passes with that sign).
 Part C  the centred dAUC row alone.
-Usage: .venv/bin/python src/power_d3_restated.py > results/power_d3_restated_centred.txt
+"GENERALISES" assumes the ladder anchor; the ladder closed at stage 0, so the column reads as "both tasks pure criterion and no
+block". Usage: .venv/bin/python src/power_d3_restated.py --parts AB > results/power_d3_restated_a10.txt
 (results/power_d3_restated.txt, pinned by Amendment 3, was made by the first stand-alone version of this file.)
 """
 import argparse, os, sys
@@ -85,7 +86,7 @@ def world_a(job):
     rows, _ = R.decide_gate(data, yes, yes, sizes, a.boot, a.cal_sims, check=False)
     f, g = rows["fact"], rows["grade"]
     return (f["d"], (f["ci"][1] - f["ci"][0]) / 2, f["calibrated"], f["moves"], g["moves"], f["moves"] or g["moves"], f["killed"],
-            g["killed"], f["killed"] and g["killed"])
+            g["killed"], f["killed"] and g["killed"], f["status"] == "uninformative")
 
 
 def world_b(job):
@@ -95,9 +96,10 @@ def world_b(job):
     tasks, _, head = headline(inps, a.size_sims, a.cal_sims, a.boot)
     f, g = tasks["fact"], tasks["grade"]
     crit = lambda r: r["reading"] == "criterion shift"
+    small = lambda r: r["reading"] == R.SMALL
     return (f["auc_F"], f["moves"], g["moves"], crit(f), crit(g), g["disc"] == "preserved", g["disc"].startswith("loss"),
             g["disc"].startswith("gain"), g["disc"] == "inconclusive", g["rows"]["dAUC"]["raw"]["d"],
-            bool(f["blocks"] or g["blocks"]), head["generalises"], head["d3_killed"])
+            bool(f["blocks"] or g["blocks"]), head["generalises"], head["d3_killed"], small(g), R.COMPRESSION in g["disc"])
 
 
 def world_c(job):
@@ -153,7 +155,7 @@ def main(argv=None):
     ap.add_argument("--boot", type=int, default=500)
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args(argv)
-    print(f"D3 gate power, calibrated levels, unit-centred dAUC (Amendments 1-8; decisions by analyze_d3_restated). size sims {a.size_sims}, "
+    print(f"D3 gate power, calibrated levels, unit-centred dAUC (Amendments 1-10; decisions by analyze_d3_restated). size sims {a.size_sims}, "
           f"calibration sims {a.cal_sims}, B {a.boot} per world")
     with Pool(a.jobs) as pool:
       if "A" in a.parts:
@@ -165,7 +167,8 @@ def main(argv=None):
                     for mu in (0.0, -1.0, -2.0, -3.0, -5.6):
                         w = np.array(pool.map(world_a, [(U, mu, sigma, shape, k, a) for k in range(a.sims)], 4), float).mean(0)
                         print(f"  U={U:2d} mu={mu:+.1f}: RD {w[0]:+.3f} half-width {w[1]:.3f} calibrated {w[2]:.2f} | moves fact "
-                              f"{w[3]:.3f} grade {w[4]:.3f} any {w[5]:.3f} | killed fact {w[6]:.3f} grade {w[7]:.3f} D3 {w[8]:.3f}",
+                              f"{w[3]:.3f} grade {w[4]:.3f} any {w[5]:.3f} | killed fact {w[6]:.3f} grade {w[7]:.3f} D3 {w[8]:.3f} | "
+                              f"uninformative fact {w[9]:.3f}",
                               flush=True)
       if "B" in a.parts:
         print(f"\nPART B: the conditional headline (anchor assumed met). sims {a.headline_sims}; SE <= {0.5 / a.headline_sims ** 0.5:.3f}")
@@ -173,11 +176,11 @@ def main(argv=None):
             for gap in (6.0, 12.0):
                 print(f"\nitems per task {I}, good-flawed margin gap {gap:g} LD")
                 print(f"  {'scenario':26s} {'AUC_F':>6s} {'moves f/g':>11s} {'criterion f/g':>13s} {'pres':>5s} {'loss':>5s} {'gain':>5s} "
-                      f"{'incon':>5s} {'raw dAUC':>8s} {'blocked':>7s} {'GENERALISES':>11s} {'D3 kill':>7s}")
+                      f"{'incon':>5s} {'small':>5s} {'compr':>5s} {'raw dAUC':>8s} {'blocked':>7s} {'GENERALISES':>11s} {'D3 kill':>7s}")
                 for name, kw in SCENARIOS:
                     w = np.array(pool.map(world_b, [(I, gap, name, kw, k, a) for k in range(a.headline_sims)], 2), float).mean(0)
                     print(f"  {name:26s} {w[0]:6.3f} {w[1]:5.2f}/{w[2]:.2f} {w[3]:7.2f}/{w[4]:.2f} {w[5]:5.2f} {w[6]:5.2f} {w[7]:5.2f} "
-                          f"{w[8]:5.2f} {w[9]:+8.3f} {w[10]:7.3f} {w[11]:11.3f} {w[12]:7.3f}", flush=True)
+                          f"{w[8]:5.2f} {w[13]:5.2f} {w[14]:5.2f} {w[9]:+8.3f} {w[10]:7.3f} {w[11]:11.3f} {w[12]:7.3f}", flush=True)
       if "C" in a.parts:
         print(f"\nPART C: unit-centred dAUC row alone, I = {a.c_items}, gap 6, B {a.boot}. plain: {a.c_sims} worlds. plain vs "
               f"calibrated on the first {a.c_cal_worlds} (size {a.c_size_sims}, calibration {a.c_cal_sims} sims). Nominal: CI "

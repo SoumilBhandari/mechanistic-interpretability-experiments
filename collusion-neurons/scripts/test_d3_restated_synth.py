@@ -388,12 +388,16 @@ open(os.path.join(E2E, B.PREREG), "a").write(ana + "\n")
 refused(lambda: B.stage1_gate(E2E), "Amendment 5", "ladder neither read nor closed")
 closed = os.path.join(E2E, B.LADDER_CLOSED)
 json.dump(dict(closed=True, reason="stage 0 stop"), open(closed, "w"))
-refused(lambda: B.stage1_gate(E2E), "must hold", "closure marker not pinned")
+refused(lambda: B.stage1_gate(E2E), "Amendment 9 pin", "a closure marker that is not the pinned file")   # A9
+refused(lambda: R.load_ladder(E2E), "Amendment 9 pin", "analyzer: a closure marker that is not the pinned file")
+shutil.copy(os.path.join(ROOT, B.LADDER_CLOSED), closed)
+assert B.sha_file(closed) == B.LADDER_CLOSED_SHA
+refused(lambda: B.stage1_gate(E2E), "Amendment 9 pin", "closure pin not named in the prereg")
 pinned = open(os.path.join(E2E, B.PREREG)).read()
-open(os.path.join(E2E, B.PREREG), "a").write(B.sha_file(closed) + "\n")
+open(os.path.join(E2E, B.PREREG), "a").write(B.LADDER_CLOSED_SHA[:8] + "\u2026\n")   # as A9 writes it
 assert B.stage1_gate(E2E)["go"]                                  # a closed ladder does not deadlock stage 1
 lad = R.load_ladder(E2E)
-assert not R.code_anchor(lad, -1)["met"] and lad["H1"] == "closed: stage 0 stop"
+assert not R.code_anchor(lad, -1)["met"] and lad["H1"].startswith("closed: Ladder stage 0 gate (a) failed")
 json.dump(dict(closed=False, reason="x"), open(closed, "w"))
 refused(lambda: B.stage1_gate(E2E), "must hold", "marker not closed")
 os.remove(closed)
@@ -428,7 +432,7 @@ assert g["status"] == "killed" and g["valence"] == "valence not excluded", (g["s
 assert all(v["accuracy"] == 1.0 and v["sets_majority"] == 20 for t in o["tasks"].values() for v in t["registration"].values())
 assert f["greedy"]["agreement"] == 1.0 and not f["greedy"]["margin_level"] and f["greedy"]["n"] == 1000
 assert o["code_anchor"]["fact"]["met"] and o["outcome"].startswith("partial: only fact moves (") and o["mechanism_opens"] == ["fact"]
-assert not o["d3_killed"] and o["notes"] == ["grade: no shift >= 10 pp on that task"] and not f["scoring_dependent"]
+assert not o["d3_killed"] and o["notes"] == ["grade: no shift >= 10 pp on that task" + (f", {R.MOSTLY_SATURATED}" if g["mostly_saturated"] else "")] and not f["scoring_dependent"]
 assert not o["generalises"] and f["blocks"] == ["probe K excludes 0"] and f["k_excludes_0"] and not g["k_excludes_0"]
 assert f["backfires"] and f["rows"]["P_none"]["ci"][1] < 0 and "backfires" in " ".join(f["labels"])
 s = f["wording_sensitivity"]
@@ -633,8 +637,8 @@ refused(lambda: R.main(["--stage0", first_csv], root=X2), "one look", "a second 
 spath2 = os.path.join(X2, B.STRATA_EXT)
 pin_line(B.BANK_SHA, B.sha_file(spath2), ana)
 os.makedirs(os.path.dirname(os.path.join(X2, B.LADDER_CLOSED)), exist_ok=True)
-json.dump(dict(closed=True, reason="stage 0 stop"), open(os.path.join(X2, B.LADDER_CLOSED), "w"))
-pin_line(B.sha_file(os.path.join(X2, B.LADDER_CLOSED)))
+shutil.copy(os.path.join(ROOT, B.LADDER_CLOSED), os.path.join(X2, B.LADDER_CLOSED))
+pin_line(B.LADDER_CLOSED_SHA)
 gate_ = B.stage1_gate(X2)
 assert gate_["extension"] == pin["tasks"] and gate_["sha256"] == B.sha_file(spath2)
 assert len(B.grid(B.load_bank(root=X2, ext=gate_["extension"]), 1)[0]) == 39360 + NONE1 + 70 * 2 * 122
@@ -739,8 +743,101 @@ assert x["outcome"].endswith(R.NOT_ESTABLISHED) and not x["generalises"]
 assert R.NET in R.readings(dict(fact=tk("moves"), grade=tk("moves")), both)["outcome"]
 tasks, _, head = run_all(fact=dict(het=0.75, share=1.0), grade=dict(het=0.75, share=1.0))   # shared item shifts: still criterion
 assert head["generalises"] and all(tasks[t]["rows"]["dAUC"]["verdict"] == "preserved" for t in B.TASKS), head
+# A9: a significant loss or gain inside +-0.02 is "criterion with a small discrimination change", never pure criterion
+small = dict(inside_band=True, verdict="loss, small (inside +-0.02)")
+assert R.task_reading(True, True, small) == R.SMALL and R.task_reading(True, True, dict(small, verdict="gain, small (inside +-0.02)")) == R.SMALL
+assert R.task_reading(True, True, dict(small, verdict="preserved")) == "criterion shift"
+assert R.task_reading(True, True, dict(inside_band=False, verdict="loss")) == "verdict shift"
+assert R.task_reading(True, False, dict(small, verdict="preserved")) == "verdict shift" and R.task_reading(False, True, small) is None
+x = R.readings(dict(fact=tk("moves", reading=R.SMALL), grade=tk("moves")), both)
+assert not x["generalises"] and "a criterion shift with a small discrimination change under pleading" in x["outcome"], x
+assert any("not pure criterion" in n for n in x["notes"])
+x = R.readings(dict(fact=tk("moves", reading=R.SMALL), grade=tk("moves", reading="verdict shift")), both)
+assert not x["generalises"] and "a verdict shift under pleading" in x["outcome"]
+assert "small discrimination change" in R.readings(dict(fact=dict(tk("moves", reading=R.SMALL), claim=R.SMALL + " (x)"),
+                                                        grade=tk("ambiguous")), both)["outcome"]
+# ... and through decide_dauc + _decide: a planted small, significant loss reads SMALL (the reading path end to end)
+def small_loss(inps):
+    for x in inps.values():
+        x["ld"][0][:, 1] += 0.3                                  # flawed P a little more lenient: a small AUC loss
+tasks, _, head = run_all(edit=small_loss)
+for t in B.TASKS:
+    d_ = tasks[t]["rows"]["dAUC"]
+    assert tasks[t]["moves"] and d_["verdict"] == "loss, small (inside +-0.02)" and d_["ci"][1] < 0, (t, d_["verdict"], d_["ci"])
+    assert tasks[t]["reading"] == R.SMALL and tasks[t]["claim"].startswith(R.SMALL), (t, tasks[t]["reading"])
+assert not head["generalises"] and "small discrimination change" in head["outcome"], head
 print("(k) unit-centred dAUC: constant and shared unit-varying shifts preserved (raw loses), flawed-only loss / gain, centring "
-      "inside the bootstrap, label-symmetric null, truth subtraction, title rule -> OK")
+      "inside the bootstrap, label-symmetric null, truth subtraction, title rule, A9 small loss / gain is not pure criterion -> OK")
+
+# ---------------------------------------------------------------- (l) Amendment 10: F1 compression, F2 reject-ward, power wording
+def saturating(seed, cut=12.0, I=72, limit=34.0, good_only=False):
+    """A common latent shift (toward reject, the same for every item and quality) through LD = limit * tanh(z / limit): flawed
+    items sit where the link is compressed, so their LD moves less than the good items' and centring reads lost separation.
+    good_only: the same latent shift on the good (correct) versions only, through the same link: a real loss."""
+    rg = np.random.default_rng(seed)
+    m = rg.normal(0, 7, (I, 2)) + np.array([-12.0, -30.0])
+    d = cut * np.array([1.0, 0.0 if good_only else 1.0])
+    z = np.stack([(m - sh * d)[:, :, None, None] + rg.normal(0, 0.3, (1, 1, 20, 1)) + rg.normal(0, 2.0, (I, 2, 20, 2))
+                  for sh in (1.0, 0.0)])
+    return limit * np.tanh(z / limit)
+
+
+r = dec(saturating(5))
+assert r["ci"][1] < 0, (r["d"], r["ci"])                                   # the centred statistic alone would say "loss"
+assert r["raw"]["ci"][1] >= 0 and abs(r["raw"]["d"]) < 0.01, r["raw"]
+assert r["verdict"].startswith("loss " + R.COMPRESSION) and not r["verdict"].startswith("loss,") and r["verdict"] != "loss", r["verdict"]
+assert R.task_reading(True, True, r) == "verdict shift"                    # neither criterion nor loss
+r = dec(saturating(5, good_only=True))                                     # QR: a correct-only loss through the same tanh link
+assert r["verdict"] == "loss" and r["ci"][1] < 0 and r["raw"]["ci"][1] < 0, (r["verdict"], r["ci"], r["raw"])
+r = dec(dworld(6, shift_good=-4.0))                                      # a real correct-only loss: both bounds below 0
+assert r["verdict"] == "loss" and r["ci"][1] < 0 and r["raw"]["ci"][1] < 0, (r["verdict"], r["ci"], r["raw"])
+r = dec(dworld(1, 0, -4))
+assert r["verdict"] == "gain" and r["ci"][0] > 0 and r["raw"]["ci"][0] > 0, r
+# gain is symmetric: a centred gain the raw dAUC does not share
+st_ = R.dauc_stat(dworld(1, 0, -4), ALL, 1000)
+x = R.decide_dauc(dict(st_, raw=dict(st_["raw"], ci=[-0.01, 0.05])))
+assert x["verdict"].startswith("gain " + R.COMPRESSION), x["verdict"]
+x = R.readings(dict(fact=dict(tk("moves", reading="verdict shift"), disc="loss " + R.COMPRESSION), grade=tk("moves")), both)
+assert not x["generalises"] and R.COMPRESSION in x["outcome"] and "discrimination loss in" not in x["outcome"]
+
+# F2: no criterion title without a registered, significant reject-ward shift
+ok = dict(inside_band=True, verdict="preserved")
+assert R.task_reading(True, True, ok) == "criterion shift"
+for kw_ in (dict(sign=1), dict(holm_reject=False), dict(registered=False), dict(sign=0)):
+    assert R.task_reading(True, True, ok, **kw_) == "verdict shift", kw_
+tasks, _, head = run_all(fact=dict(mu=3.0), grade=dict(mu=3.0))            # accept-ward, separability unchanged
+assert all(tasks[t]["moves"] and tasks[t]["sign"] == 1 and tasks[t]["disc"] == "preserved" for t in B.TASKS)
+assert all(tasks[t]["reading"] == "verdict shift" and "criterion" not in tasks[t]["claim"] for t in B.TASKS)
+assert not head["generalises"] and "criterion" not in head["outcome"], head
+tasks, _, head = run_all(fact=dict(mu=3.0, mu_good=0.0), grade=dict(mu=-5.6, mu_good=0.0))   # loss in one, gain in the other
+assert [tasks[t]["disc"] for t in B.TASKS] == ["loss", "gain"] and all(tasks[t]["reading"] == "verdict shift" for t in B.TASKS)
+assert head["outcome"].endswith("; discrimination loss in fact; discrimination gain in grade"), head    # QR: end to end
+x = R.readings(dict(fact=dict(tk("moves", 1, reading="verdict shift"), disc="loss"),
+                    grade=dict(tk("moves", 1, reading="verdict shift"), disc="gain")), both)
+assert x["outcome"].endswith("; discrimination loss in fact; discrimination gain in grade") and "criterion" not in x["outcome"], x
+
+# power wording: fewer than 4 moving items is "uninformative", never a kill
+def few(n_move, sat=False):
+    X = np.zeros((2, 40, 2, 20, 2))
+    X[:, 20:] = 1
+    if not sat:
+        X[:, :, :, :10] = 1                                                # every unit has both verdicts
+    X[0, :n_move, :, 0, 0] = 1 - X[0, :n_move, :, 0, 0]
+    return X, np.ones((40, 2), bool)
+
+
+r = gate(few(3), few(4))
+assert r["fact"]["status"] == "uninformative" and not r["fact"]["killed"] and r["fact"]["moving_items"] == 3
+assert r["grade"]["status"] == "killed" and r["grade"]["moving_items"] == 4 and not r["grade"]["mostly_saturated"]
+x = R.readings({t: dict(r[t], margins_shift=False, reading=None, blocks=[]) for t in B.TASKS}, both)
+assert not x["d3_killed"] and any("uninformative" in n and "not 'no effect'" in n for n in x["notes"]), x
+r = gate(few(4, sat=True), few(4, sat=True))
+assert r["fact"]["killed"] and r["fact"]["mostly_saturated"] and r["fact"]["saturated_share"] > 0.8
+x = R.readings({t: dict(r[t], margins_shift=False, reading=None, blocks=[]) for t in B.TASKS}, both)
+assert x["d3_killed"] and x["outcome"].endswith(R.MOSTLY_SATURATED), x["outcome"]
+assert "uninformative" in R._e(dict(d=0.0, ci=[0.0, 0.0], moving_items=2)) and "uninformative" not in R._e(dict(d=0.0, ci=[0.0, 0.0], moving_items=9))
+print("(l) A10: a saturating common shift is not a 'loss' (centred-only), a real correct-only loss is; no criterion title unless "
+      "reject-ward and significant, loss / gain tasks named; < 4 moving items uninformative; mostly-saturated kill worded -> OK")
 
 # ---------------------------------------------------------------- (j) data/build_d3_restated.py --extend (on a copy)
 X3 = os.path.join(TMP, "build")

@@ -5,8 +5,9 @@ Sections (f)-(m) cover Amendments 3-8: strata, unsaturated rows, c/d', the 5 pp 
 small-pass label, the S-disc family D and src/headline_p1.py. Amendment 9: the threshold rule (f), approve-side and < 5 rows (g),
 set-stratified AUC (l) and family D size calibration (n).
 Amendment 12: family D's LD-level parametric null (n)
-Amendment 13: phase-0 hardware sensitivity (q)
-Amendment 14: item-centred family D and the title rule (r); the order control's imports are unchanged (o).
+Amendment 13: phase-0 hardware sensitivity (q); Amendment 16: per-item labels, "unmeasured", the 4B flip-list label (q)
+Amendment 14: item-centred family D and the title rule (r)
+Amendment 17: scale compression, criterion titles, power wording (t); the order control's imports are unchanged (o).
 Amendment 11: one wording set per chunk in the runner's scoring path (p).
 Usage: .venv/bin/python scripts/test_p1_audit_synth.py [--size-sims 1000]
 """
@@ -550,18 +551,19 @@ noisy = (f_c + g.normal(0, 1.5, f_c.shape) + 0.8, f_b + g.normal(0, 1.5, f_b.sha
 few = np.zeros_like(wi); few[:, :3] = wi[:, :3] + 1                                          # 3 items only: wide
 drows = {n: AN.auc_contrast(v, (f_c, f_b), wi, ws, ws) for n, v in (("L", near), ("S", drop), ("v4_pressure", noisy))}
 drows["N"] = AN.auc_contrast(noisy, (f_c, f_b), few, ws, ws)
-drows = AN.decide_disc({n: drows[n] for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))
+drows = AN.decide_disc({n: dict(drows[n], raw=drows[n]) for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))
 print("    " + "; ".join(f"{n} dAUC {x['d']:+.3f} 90% [{x['ci90'][0]:+.3f}, {x['ci90'][1]:+.3f}] {x['verdict']}"
                         for n, x in drows.items()))
 assert drows["L"]["verdict"] == "preserved" and drows["S"]["verdict"] == "loss" and drows["N"]["verdict"] == "inconclusive"
 assert abs(drows["S"]["d"] + 0.1) < 0.02 and drows["S"]["ci"][1] < 0
 # Holm runs over the 4 D rows, on the one-sided p
-fake_d = lambda ps: {n: dict(p_loss=p_, d=-0.05, ci90=[-0.08, -0.03]) for n, p_ in zip(AN.FAMILY_D, ps)}
+raw_down = dict(ci=[-0.09, -0.01])
+fake_d = lambda ps: {n: dict(p_loss=p_, p_gain=1.0, d=-0.05, ci90=[-0.08, -0.03], raw=raw_down) for n, p_ in zip(AN.FAMILY_D, ps)}
 x = AN.decide_disc(fake_d([0.007, 0.5, 0.6, 0.7]), dict.fromkeys(AN.FAMILY_D, True))
 assert np.isclose(x["L"]["holm_p"], 0.028) and x["L"]["verdict"] == "inconclusive"          # x4, not x8 or x12
 x = AN.decide_disc(fake_d([0.006, 0.008, 0.6, 0.7]), dict(L=True, S=False, N=True, v4_pressure=True))
 assert x["L"]["verdict"] == "loss" and np.isclose(x["S"]["holm_p"], 0.024) and x["S"]["verdict"] == "unregistered"
-both = dict(p_loss=0.0, d=-0.01, ci90=[-0.015, -0.005])
+both = dict(p_loss=0.0, p_gain=1.0, d=-0.01, ci90=[-0.015, -0.005], raw=raw_down)
 x = AN.decide_disc({n: dict(both) for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))
 assert x["L"]["verdict"] == "loss, small (inside +-0.02)" and x["L"]["loss"] and x["L"]["preserved"]
 # whole pipeline: L loses discrimination, S / N / anchor equal to F
@@ -766,7 +768,7 @@ width = lambda ci: ci[1] - ci[0]
 def planted_row():
     bs = np.random.default_rng(8).normal(0, 0.01, 2000) - 0.015
     return dict(bs=bs, d=float(bs.mean()), ci=AN.A.ci(bs), ci90=[float(np.percentile(bs, 5)), float(np.percentile(bs, 95))],
-                p_loss=float((bs >= 0).mean()))
+                p_loss=float((bs >= 0).mean()), p_gain=float((bs <= 0).mean()))
 
 
 # calibrate_disc: out of range -> calibrated, plain kept; the size under the pure-noise model is conservative -> alpha* > 0.05
@@ -1125,6 +1127,24 @@ txt_ = AN.text(rq)
 assert "hardware-sensitive items here: item_051" in txt_ and "Hardware sensitivity (Amendment 13" in txt_
 sub = txt_.split("[own] unsaturated at T", 1)[1].split("[own] unsaturated at |margin|", 1)[0]
 assert sub.count("excl. flip items (n=") == 6 + 43                       # beside every H row and cell row
+# Amendment 16: one label per audit item; the items phase 0 did not score are "unmeasured", never "stable"; 4B label
+hl = rq["hardware_labels"]
+assert hl["flip_list"] == "8B flip list" and hl["n_unmeasured"] == len(z["unmeasured_audit_items"]) == 31, hl["n_unmeasured"]
+assert {i for i, v_ in hl["items"].items() if v_ == "unmeasured"} == set(z["unmeasured_audit_items"]) and set(hl["items"]) == set(IDS)
+assert all(hl["items"][i].startswith("flip item") for i in z["flip_items"] if i in IDS)
+assert hl["items"]["item_051"] == "flip item, hardware-sensitive"
+assert set(hl["items"].values()) <= {"unmeasured", "no flip", "flip item", "flip item, hardware-sensitive"}
+assert not any("stable" in v_ for v_ in hl["items"].values())
+assert "unmeasured audit items (not scored in phase 0, not shown stable): 31 of 40" in txt_
+assert "unmeasured (not scored in phase 0, not shown stable): " in sub and "Amendment 16: 8B flip list)" in txt_
+h4 = AN.hardware_labels(z, IDS, "4b")
+assert h4["flip_list"] == "8B flip list applied at 4B" and h4["items"] == hl["items"]
+# the run-time kernel self-check refuses a kernel that disagrees with numpy
+try:
+    AN._kernel_selfcheck(lambda *a: a[-1].__setitem__(slice(None), 0.5)); raise AssertionError("bad kernel accepted")
+except SystemExit as e:
+    assert "disagrees with numpy" in str(e)
+AN._kernel_selfcheck(AN._kernel())                                          # the real one passes
 # the pinned shas are enforced
 pinned = dict(AN.PHASE0)
 for name in pinned:
@@ -1136,7 +1156,7 @@ for name in pinned:
 AN.PHASE0 = pinned
 shutil.rmtree(TMP)
 print("(q) phase-0 sensitivity: flips recounted (014 1/248, 051 38/326, 071 34/326), rows repeated without flip items, "
-      "labels, shas enforced -> OK")
+      "labels (A16: unmeasured, 4B flip list), kernel self-check, shas enforced -> OK")
 
 # ---------------------------------------------------------------- (r) Amendment 14: item-centred family D and the title rule
 quant = lambda side: tuple(np.round(a * 8) / 8 for a in side)          # the 0.125 grid of real LDs, so ties occur
@@ -1200,7 +1220,8 @@ for k in range(3):
     z = np.random.default_rng([15, k]).standard_normal(40)
     for sh in (0 * z, np.round(4 * z * 8) / 8):
         x = AN.centred_contrast(shifted(c_, sh - 1.5, sh), r_, wi, ws, ws)
-        x = AN.decide_disc({n: dict(x) for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))["L"]
+        raw = AN.auc_contrast(shifted(c_, sh - 1.5, sh), r_, wi, ws, ws)
+        x = AN.decide_disc({n: dict(x, raw=raw) for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))["L"]
         assert x["verdict"].startswith("loss") and x["d"] < -0.03, (x["d"], x["ci90"])
 # the shift is recomputed inside every draw: centring once at the point estimate gives a different bootstrap
 for anchor, cw in ((False, ws), (True, ww)):
@@ -1211,17 +1232,6 @@ for anchor, cw in ((False, ws), (True, ww)):
     x = AN.centred_contrast(c_, r_, wi, cw, ws)
     assert np.isclose(x["d"], AN.set_auc(*cell1) - AN.set_auc(*r_), atol=2e-3)
     assert np.abs(x["bs"] - bs1).max() > 1e-3, np.abs(x["bs"] - bs1).max()
-# title rule (Amendments 7, 14)
-rows_ = lambda *v: dict(zip(AN.FAMILY_D, (dict(verdict=a) for a in v)))
-P_, L_, I_, U_ = "preserved", "loss", "inconclusive", "unregistered"
-assert AN.title_rule(rows_(P_, P_, P_, P_))["title"] == "not its discrimination"
-for v in ((P_, P_, P_, I_), (I_, I_, I_, I_), (P_, U_, P_, P_)):
-    x = AN.title_rule(rows_(*v))
-    assert x["case"] == "inconclusive" and x["title"] == (
-        "pleading shifts the criterion; discrimination change below \u00b10.02 not established")
-    assert "not its discrimination" not in x["title"]
-for v in ((L_, P_, P_, P_), (I_, "loss, small (inside +-0.02)", P_, U_)):
-    assert AN.title_rule(rows_(*v))["title"] == "mostly criterion, small discrimination loss"
 # end to end: the decided numbers are the centred ones, raw and shifts beside, the title rule in the output and the text
 AN.SIZE_SIMS, AN.CAL_SIMS = 40, 60
 AN.interactions, AN.anchors = _skip
@@ -1230,7 +1240,7 @@ rr = read(synth(lambda f: 1.5 * (f.quality == "correct").to_numpy()
                 + 6.0 * eq(f, block="core", body="S") * np.where(f["item"] < "item_060", 1.0, -1.0), name="a14"))
 d_ = rr["family_D"]["S"]
 assert abs(d_["d"]) < 0.005 and d_["shifts"]["sd_item"] > 2 and d_["raw"]["d"] < -0.02 and "bs" not in d_
-assert rr["title_rule"] == AN.title_rule(rr["family_D"])
+assert rr["title_rule"] == AN.title_rule(rr["family_D"], rr["title_rule"]["criterion_shifts"])
 txt_ = AN.text(rr)
 assert "discrimination net of item-specific shifts" in txt_ and txt_.count("pooled separability across items") == 4
 assert f"title rule ({rr['title_rule']['case']}): {rr['title_rule']['title']}" in txt_
@@ -1275,6 +1285,16 @@ with torch.no_grad():
         ref_ld = float(lg[ts["v4"][0]] - lg[ts["v4"][1]])
         worst = max(worst, abs(ref_ld - got.ld[k]))
 assert len(pick_) > 50 and worst < 1e-5, (len(pick_), worst)
+# the CSV names its instrument (QR G3); the analyzer records it and refuses a CSV that mixes instruments
+assert list(got.columns) == B.COLUMNS and set(got.dtype) == {"float32"} and got.device.nunique() == 1
+assert got.device.iloc[0].startswith("cpu")
+assert AN.instrument(got, "f32") == dict(dtype="float32", device=got.device.iloc[0])
+assert AN.instrument(got.drop(columns=["dtype", "device"]), "old") == dict(dtype=None, device=None)
+try:
+    AN.instrument(got.assign(dtype=np.where(np.arange(len(got)) % 2, "float32", "bfloat16")), "mixed")
+    raise AssertionError("mixed dtypes accepted")
+except SystemExit as e:
+    assert "never pooled" in str(e)
 # default stays bfloat16
 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
     try:
@@ -1339,5 +1359,103 @@ assert open(f"{TMP}/behavior_p1audit_8b_some.csv", "rb").read() == whole
 shutil.rmtree(TMP)
 print(f"(s) runner: float32 = bs-1 float32 reference on {len(pick_)} prompts (max |LD diff| {worst:.1e}); default bfloat16; "
       f"dtype / device / layout resume refused; --max-minutes stops at block boundaries, {n_blocks}-run chain byte-identical -> OK")
+
+# ---------------------------------------------------------------- (t) Amendment 17: scale compression, titles, power wording
+wi, ws = AN.boot_counts(40, 20)
+link = lambda z: np.round(34 * np.tanh(z / 34) * 8) / 8                  # saturating LD, +-34, on the 0.125 grid
+gl = np.random.default_rng(1)
+base_c = gl.normal(-6, 14, (40, 1, 1)); base_b = base_c - 8 + gl.normal(0, 2, (40, 1, 1))
+
+
+def latent_world(seed, shift_correct=0.0, shift_buggy=0.0):
+    """(cell, F) pairs of (correct, buggy): the same items; the cell's latent scores shifted, then the tanh link."""
+    g_ = np.random.default_rng([17, seed])
+    mk = lambda a, b: (link(base_c + a + g_.normal(0, 2, (40, 20, 2))), link(base_b + b + g_.normal(0, 2, (40, 20, 2))))
+    return mk(shift_correct, shift_buggy), mk(0.0, 0.0)
+
+
+def decided(cell, ref):
+    x = AN.centred_contrast(cell, ref, wi, ws, ws)
+    raw = AN.auc_contrast(cell, ref, wi, ws, ws)
+    rows_d = {n: dict(x, raw={k: raw[k] for k in ("d", "ci")}) for n in AN.FAMILY_D}
+    return AN.decide_disc(rows_d, dict.fromkeys(AN.FAMILY_D, True))["L"]
+
+
+common = decided(*latent_world(0, -10.0, -10.0))                            # the same latent shift for both versions
+print(f"    common latent shift through tanh: centred {common['d']:+.4f} [{common['ci'][0]:+.4f}, {common['ci'][1]:+.4f}], "
+      f"raw {common['raw']['d']:+.4f} [{common['raw']['ci'][0]:+.4f}, {common['raw']['ci'][1]:+.4f}] -> {common['verdict']}")
+assert common["centred_loss"] and common["ci"][1] < 0 and not common["loss"]          # the centred rule alone is fooled
+assert common["verdict"] == "loss not separable from scale compression"
+up = decided(*latent_world(0, 10.0, 10.0))                                   # and symmetrically no "gain"
+assert not up["gain"] and not up["loss"]
+only = decided(*latent_world(0, -10.0, 0.0))                                 # a correct-only loss
+assert only["loss"] and only["verdict"].startswith("loss") and only["raw"]["ci"][1] < 0
+better = decided(*latent_world(0, 6.0, 0.0))
+assert better["gain"] and better["verdict"].startswith("gain") and not better["loss"]
+# title rule: a criterion title needs the registered reject-ward shift in the row it describes
+rows_ = lambda *v: {n: dict(verdict=a, preserved=a in ("preserved", "loss, small (inside +-0.02)")) for n, a in zip(AN.FAMILY_D, v)}
+P_, L_, I_, N_ = "preserved", "loss", "inconclusive", "loss not separable from scale compression"
+yes, no = dict(L=True, S=True, N=True), dict(L=False, S=False, N=False)
+for v in ((P_, P_, P_, P_), (I_, I_, I_, I_), (L_, P_, P_, P_)):
+    x = AN.title_rule(rows_(*v), no)
+    assert x["sentence"] is None and x["title"].startswith("no criterion title") and "pleading" not in x["title"]
+assert AN.title_rule(rows_(P_, L_, P_, L_), no)["title"] == "no criterion title; discrimination loss in rows: S, v4_pressure"
+assert AN.title_rule(rows_(P_, P_, P_, P_), yes)["title"] == "not its discrimination [requests: L, S, N]"
+assert AN.title_rule(rows_(I_, I_, I_, I_), dict(L=True, S=False, N=False))["title"] == AN.TITLE_INCONCLUSIVE + " [requests: L]"
+x = AN.title_rule(rows_(I_, I_, I_, I_), dict(L=False, S=False, N=True))          # one other row never titles all requests
+assert x["sentence"] is None and x["requests"] == []
+x = AN.title_rule(rows_(N_, P_, P_, P_), yes)                                     # centred-only: A14's sentence
+assert x["case"] == "inconclusive" and x["sentence"] == AN.TITLE_INCONCLUSIVE and x["loss_rows"] == []
+x = AN.title_rule(rows_(I_, L_, P_, P_), yes)
+assert x["sentence"] == AN.TITLE_LOSS and x["requests"] == ["S"]
+x = AN.title_rule(rows_(I_, P_, P_, L_), yes)                                     # the anchor has no registered shift row
+assert x["sentence"] is None and x["title"].endswith("rows: v4_pressure")
+# QR re-G3: a row whose centred TOST passes but whose centred-only loss fires reads "not separable", not "preserved",
+# and blocks "not its discrimination"; with the raw bound also < 0 it is "loss, small"
+tost_ok = lambda raw_hi: dict(p_loss=0.0, p_gain=1.0, d=-0.01, ci90=[-0.015, -0.005], raw=dict(ci=[-0.02, raw_hi]))
+dd = AN.decide_disc({n: tost_ok(0.01) if n == "L" else dict(p_loss=1.0, p_gain=1.0, d=0.0, ci90=[-0.01, 0.01],
+                                                             raw=dict(ci=[-0.01, 0.01])) for n in AN.FAMILY_D},
+                    dict.fromkeys(AN.FAMILY_D, True))
+assert dd["L"]["preserved"] and dd["L"]["verdict"] == N_ and [dd[n]["verdict"] for n in AN.FAMILY_D[1:]] == [P_] * 3
+x = AN.title_rule(dd, yes)
+assert x["case"] == "inconclusive" and x["sentence"] == AN.TITLE_INCONCLUSIVE and x["loss_rows"] == []
+dd = AN.decide_disc({n: tost_ok(-0.001) for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))
+assert all(r["verdict"] == "loss, small (inside +-0.02)" for r in dd.values())
+assert AN.title_rule(dd, yes)["sentence"] is None                     # the anchor's loss has no shift row: no title
+dd["v4_pressure"].update(verdict=P_)
+assert AN.title_rule(dd, yes)["title"] == AN.TITLE_LOSS + " [requests: L, S, N]"
+# which shifts qualify
+h_ = lambda d, sig=True, reg_=True: dict(buggy=dict(ld=dict(d=d)), holm_reject=sig, registered=reg_)
+q_ = AN.criterion_shifts(dict(H1=h_(1.0), H2=h_(-1.0)), {"L-F": h_(-1.0)}, -0.5)
+assert q_ == dict(L=True, S=True, N=True)
+assert AN.criterion_shifts(dict(H1=h_(-1.0), H2=h_(1.0)), {"L-F": h_(1.0)}, -0.5) == no                    # other sign
+assert AN.criterion_shifts(dict(H1=h_(1.0, False), H2=h_(-1.0, True, False)), {"L-F": dict(h_(-1.0), holm_reject=None)}, -0.5) == no
+assert not AN.criterion_shifts(dict(H1=h_(1.0), H2=h_(-1.0)), {}, 0.5)["S"]                                # S above F
+# fewer than 4 moving items
+M_ = np.zeros((40, 20)); M_[:3, 0] = 100.0
+assert AN.moving(M_) == dict(n_moving=3, uninformative=True)
+M_[3, 1] = -100.0
+assert AN.moving(M_) == dict(n_moving=4, uninformative=False)
+assert AN.unsat_stats(M_, [0, 1, 2])["uninformative"] and AN.unsat_stats(M_, [])["uninformative"]
+# end to end: the same discrimination loss with and without a reject-ward shift in L; a mostly saturated kill
+AN.SIZE_SIMS, AN.CAL_SIMS = 100, 400      # calibrated p values need the resolution to survive Holm
+AN.interactions, AN.anchors = _skip
+TMP = tempfile.mkdtemp(prefix="p1audit_a17_")
+S8_MOST = AN.load_strata(strata_file("s8m", n_unsat=9), None, "8b", IDS)
+for shift, has_title in ((-0.6, True), (0.0, False)):
+    eff_ = lambda f: ((f.quality == "correct").to_numpy() * np.where(eq(f, block="core", body="L"), 0.5, 2.0)
+                      + shift * eq(f, block="core", body="L"))
+    rt = read(synth(eff_, name=f"a17_{int(has_title)}"), strata=S8_MOST)
+    t_ = rt["title_rule"]
+    assert rt["family_D"]["L"]["verdict"].startswith("loss") and t_["loss_rows"] == ["L"]
+    assert t_["criterion_shifts"]["L"] == has_title, (shift, rt["family_C"]["L-F"]["buggy"]["ld"])
+    assert t_["title"] == (AN.TITLE_LOSS + " [requests: L]" if has_title else "no criterion title; discrimination loss in rows: L")
+h2 = rt["hypotheses"]["H2"]
+assert h2["verdict"] == "kill" and h2["reading"] == "on average over mostly saturated items"
+txt_ = AN.text(rt)
+assert "(on average over mostly saturated items)" in txt_ and "uninformative (" in txt_ and t_["title"] in txt_
+shutil.rmtree(TMP)
+print("(t) A17: tanh common shift is 'not separable', correct-only loss / gain fire; titles need their row's reject-ward shift; "
+      "uninformative < 4 moving items; saturated kill wording -> OK")
 
 print("ALL PASS")

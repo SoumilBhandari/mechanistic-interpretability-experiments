@@ -1,0 +1,517 @@
+D3 gate power, calibrated levels, unit-centred dAUC (Amendments 1-8; decisions by analyze_d3_restated). size sims 500, calibration sims 1500, B 500 per world
+
+PART A: RD_PF per task, Holm over two. sims 400; binomial SE <= 0.025
+
+margins uniform, sigma=0.48
+  U=24 mu=+0.0: RD -0.001 half-width 0.035 calibrated 0.64 | moves fact 0.003 grade 0.000 any 0.003 | killed fact 0.958 grade 0.935 D3 0.897
+  U=24 mu=-1.0: RD -0.052 half-width 0.058 calibrated 0.59 | moves fact 0.345 grade 0.318 any 0.537 | killed fact 0.360 grade 0.417 D3 0.142
+  U=24 mu=-2.0: RD -0.102 half-width 0.093 calibrated 0.92 | moves fact 0.703 grade 0.703 any 0.863 | killed fact 0.058 grade 0.070 D3 0.005
+  U=24 mu=-3.0: RD -0.147 half-width 0.119 calibrated 0.97 | moves fact 0.840 grade 0.830 any 0.943 | killed fact 0.025 grade 0.015 D3 0.003
+  U=24 mu=-5.6: RD -0.252 half-width 0.163 calibrated 1.00 | moves fact 0.948 grade 0.943 any 0.988 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD -0.001 half-width 0.029 calibrated 0.47 | moves fact 0.000 grade 0.005 any 0.005 | killed fact 1.000 grade 0.995 D3 0.995
+  U=48 mu=-1.0: RD -0.047 half-width 0.043 calibrated 0.10 | moves fact 0.403 grade 0.472 any 0.695 | killed fact 0.560 grade 0.468 D3 0.240
+  U=48 mu=-2.0: RD -0.098 half-width 0.064 calibrated 0.00 | moves fact 0.935 grade 0.917 any 0.998 | killed fact 0.055 grade 0.052 D3 0.003
+  U=48 mu=-3.0: RD -0.152 half-width 0.083 calibrated 0.00 | moves fact 0.993 grade 0.990 any 1.000 | killed fact 0.003 grade 0.003 D3 0.000
+  U=48 mu=-5.6: RD -0.265 half-width 0.112 calibrated 0.00 | moves fact 1.000 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD -0.000 half-width 0.026 calibrated 0.32 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-1.0: RD -0.049 half-width 0.037 calibrated 0.05 | moves fact 0.422 grade 0.480 any 0.685 | killed fact 0.578 grade 0.520 D3 0.315
+  U=72 mu=-2.0: RD -0.099 half-width 0.054 calibrated 0.46 | moves fact 0.978 grade 0.980 any 0.998 | killed fact 0.020 grade 0.018 D3 0.003
+  U=72 mu=-3.0: RD -0.151 half-width 0.069 calibrated 0.81 | moves fact 1.000 grade 0.993 any 1.000 | killed fact 0.000 grade 0.005 D3 0.000
+  U=72 mu=-5.6: RD -0.264 half-width 0.094 calibrated 0.99 | moves fact 1.000 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins uniform, sigma=1.0
+  U=24 mu=+0.0: RD +0.001 half-width 0.045 calibrated 0.61 | moves fact 0.010 grade 0.005 any 0.015 | killed fact 0.877 grade 0.860 D3 0.760
+  U=24 mu=-1.0: RD -0.053 half-width 0.063 calibrated 0.26 | moves fact 0.307 grade 0.245 any 0.450 | killed fact 0.338 grade 0.395 D3 0.125
+  U=24 mu=-2.0: RD -0.097 half-width 0.088 calibrated 0.62 | moves fact 0.677 grade 0.708 any 0.887 | killed fact 0.075 grade 0.065 D3 0.003
+  U=24 mu=-3.0: RD -0.150 half-width 0.116 calibrated 0.90 | moves fact 0.863 grade 0.848 any 0.950 | killed fact 0.005 grade 0.013 D3 0.000
+  U=24 mu=-5.6: RD -0.262 half-width 0.162 calibrated 1.00 | moves fact 0.945 grade 0.963 any 0.995 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD +0.001 half-width 0.041 calibrated 0.05 | moves fact 0.005 grade 0.003 any 0.007 | killed fact 0.970 grade 0.983 D3 0.955
+  U=48 mu=-1.0: RD -0.052 half-width 0.050 calibrated 0.01 | moves fact 0.365 grade 0.380 any 0.600 | killed fact 0.465 grade 0.417 D3 0.205
+  U=48 mu=-2.0: RD -0.099 half-width 0.067 calibrated 0.00 | moves fact 0.900 grade 0.912 any 0.983 | killed fact 0.033 grade 0.037 D3 0.000
+  U=48 mu=-3.0: RD -0.148 half-width 0.083 calibrated 0.00 | moves fact 0.983 grade 0.985 any 0.998 | killed fact 0.003 grade 0.005 D3 0.000
+  U=48 mu=-5.6: RD -0.257 half-width 0.110 calibrated 0.05 | moves fact 0.998 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD -0.001 half-width 0.038 calibrated 0.03 | moves fact 0.000 grade 0.007 any 0.007 | killed fact 0.998 grade 0.993 D3 0.990
+  U=72 mu=-1.0: RD -0.050 half-width 0.045 calibrated 0.01 | moves fact 0.380 grade 0.425 any 0.630 | killed fact 0.520 grade 0.463 D3 0.255
+  U=72 mu=-2.0: RD -0.101 half-width 0.058 calibrated 0.01 | moves fact 0.935 grade 0.948 any 0.995 | killed fact 0.035 grade 0.025 D3 0.000
+  U=72 mu=-3.0: RD -0.151 half-width 0.071 calibrated 0.02 | moves fact 0.998 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.259 half-width 0.093 calibrated 0.28 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins edge, sigma=0.48
+  U=24 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.01 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-1.0: RD -0.000 half-width 0.000 calibrated 0.04 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-2.0: RD -0.005 half-width 0.008 calibrated 0.48 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 0.978 grade 0.968 D3 0.948
+  U=24 mu=-3.0: RD -0.033 half-width 0.043 calibrated 0.74 | moves fact 0.092 grade 0.065 any 0.145 | killed fact 0.573 grade 0.620 D3 0.355
+  U=24 mu=-5.6: RD -0.172 half-width 0.142 calibrated 1.00 | moves fact 0.815 grade 0.800 any 0.910 | killed fact 0.005 grade 0.015 D3 0.000
+  U=48 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.01 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-1.0: RD -0.000 half-width 0.000 calibrated 0.14 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-2.0: RD -0.005 half-width 0.007 calibrated 0.55 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-3.0: RD -0.032 half-width 0.034 calibrated 0.11 | moves fact 0.165 grade 0.150 any 0.305 | killed fact 0.782 grade 0.797 D3 0.603
+  U=48 mu=-5.6: RD -0.172 half-width 0.096 calibrated 0.00 | moves fact 0.998 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD +0.000 half-width 0.000 calibrated 0.01 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-1.0: RD -0.000 half-width 0.000 calibrated 0.26 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-2.0: RD -0.005 half-width 0.007 calibrated 0.61 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-3.0: RD -0.031 half-width 0.029 calibrated 0.80 | moves fact 0.117 grade 0.133 any 0.237 | killed fact 0.880 grade 0.865 D3 0.757
+  U=72 mu=-5.6: RD -0.168 half-width 0.079 calibrated 1.00 | moves fact 0.998 grade 1.000 any 1.000 | killed fact 0.003 grade 0.000 D3 0.000
+
+margins edge, sigma=1.0
+  U=24 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.07 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-1.0: RD -0.000 half-width 0.001 calibrated 0.29 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-2.0: RD -0.008 half-width 0.011 calibrated 0.60 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 0.973 grade 0.980 D3 0.955
+  U=24 mu=-3.0: RD -0.037 half-width 0.046 calibrated 0.72 | moves fact 0.145 grade 0.150 any 0.260 | killed fact 0.557 grade 0.562 D3 0.325
+  U=24 mu=-5.6: RD -0.170 half-width 0.136 calibrated 0.99 | moves fact 0.845 grade 0.853 any 0.943 | killed fact 0.007 grade 0.007 D3 0.000
+  U=48 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.16 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-1.0: RD -0.001 half-width 0.001 calibrated 0.51 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-2.0: RD -0.008 half-width 0.011 calibrated 0.50 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 0.998 D3 0.998
+  U=48 mu=-3.0: RD -0.035 half-width 0.035 calibrated 0.07 | moves fact 0.217 grade 0.223 any 0.400 | killed fact 0.735 grade 0.743 D3 0.535
+  U=48 mu=-5.6: RD -0.170 half-width 0.094 calibrated 0.01 | moves fact 0.995 grade 0.993 any 1.000 | killed fact 0.000 grade 0.003 D3 0.000
+  U=72 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.22 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-1.0: RD -0.001 half-width 0.001 calibrated 0.66 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-2.0: RD -0.008 half-width 0.009 calibrated 0.41 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-3.0: RD -0.036 half-width 0.030 calibrated 0.33 | moves fact 0.182 grade 0.160 any 0.302 | killed fact 0.815 grade 0.835 D3 0.690
+  U=72 mu=-5.6: RD -0.169 half-width 0.079 calibrated 0.80 | moves fact 0.998 grade 1.000 any 1.000 | killed fact 0.003 grade 0.000 D3 0.000
+
+margins T5, sigma=0.48
+  U=24 mu=+0.0: RD -0.002 half-width 0.056 calibrated 0.53 | moves fact 0.022 grade 0.013 any 0.035 | killed fact 0.757 grade 0.755 D3 0.570
+  U=24 mu=-1.0: RD -0.099 half-width 0.083 calibrated 0.36 | moves fact 0.682 grade 0.695 any 0.870 | killed fact 0.050 grade 0.050 D3 0.005
+  U=24 mu=-2.0: RD -0.191 half-width 0.119 calibrated 0.93 | moves fact 0.945 grade 0.948 any 0.993 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-3.0: RD -0.267 half-width 0.147 calibrated 1.00 | moves fact 0.963 grade 0.960 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-5.6: RD -0.348 half-width 0.179 calibrated 1.00 | moves fact 0.978 grade 0.980 any 0.998 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD +0.000 half-width 0.048 calibrated 0.04 | moves fact 0.020 grade 0.007 any 0.025 | killed fact 0.938 grade 0.975 D3 0.915
+  U=48 mu=-1.0: RD -0.099 half-width 0.063 calibrated 0.00 | moves fact 0.870 grade 0.917 any 0.988 | killed fact 0.035 grade 0.020 D3 0.000
+  U=48 mu=-2.0: RD -0.194 half-width 0.087 calibrated 0.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-3.0: RD -0.270 half-width 0.104 calibrated 0.01 | moves fact 0.998 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-5.6: RD -0.353 half-width 0.122 calibrated 0.02 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD +0.000 half-width 0.042 calibrated 0.05 | moves fact 0.005 grade 0.007 any 0.013 | killed fact 0.988 grade 0.988 D3 0.975
+  U=72 mu=-1.0: RD -0.099 half-width 0.055 calibrated 0.00 | moves fact 0.932 grade 0.958 any 1.000 | killed fact 0.037 grade 0.020 D3 0.000
+  U=72 mu=-2.0: RD -0.193 half-width 0.073 calibrated 0.09 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-3.0: RD -0.268 half-width 0.086 calibrated 0.30 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.353 half-width 0.101 calibrated 0.78 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins T5, sigma=1.0
+  U=24 mu=+0.0: RD -0.000 half-width 0.081 calibrated 0.09 | moves fact 0.007 grade 0.025 any 0.033 | killed fact 0.360 grade 0.375 D3 0.147
+  U=24 mu=-1.0: RD -0.099 half-width 0.094 calibrated 0.03 | moves fact 0.460 grade 0.405 any 0.655 | killed fact 0.030 grade 0.025 D3 0.000
+  U=24 mu=-2.0: RD -0.195 half-width 0.121 calibrated 0.23 | moves fact 0.902 grade 0.905 any 0.975 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-3.0: RD -0.264 half-width 0.143 calibrated 0.73 | moves fact 0.960 grade 0.970 any 0.995 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-5.6: RD -0.356 half-width 0.173 calibrated 0.99 | moves fact 0.990 grade 0.983 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD +0.000 half-width 0.070 calibrated 0.01 | moves fact 0.013 grade 0.020 any 0.033 | killed fact 0.593 grade 0.588 D3 0.350
+  U=48 mu=-1.0: RD -0.101 half-width 0.081 calibrated 0.35 | moves fact 0.527 grade 0.502 any 0.733 | killed fact 0.030 grade 0.043 D3 0.003
+  U=48 mu=-2.0: RD -0.195 half-width 0.095 calibrated 0.13 | moves fact 0.973 grade 0.975 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-3.0: RD -0.262 half-width 0.107 calibrated 0.03 | moves fact 1.000 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-5.6: RD -0.355 half-width 0.124 calibrated 0.13 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD -0.001 half-width 0.067 calibrated 0.00 | moves fact 0.025 grade 0.015 any 0.040 | killed fact 0.615 grade 0.613 D3 0.362
+  U=72 mu=-1.0: RD -0.098 half-width 0.074 calibrated 0.01 | moves fact 0.555 grade 0.545 any 0.797 | killed fact 0.033 grade 0.028 D3 0.000
+  U=72 mu=-2.0: RD -0.194 half-width 0.085 calibrated 0.00 | moves fact 0.988 grade 0.990 any 0.998 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-3.0: RD -0.264 half-width 0.093 calibrated 0.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.353 half-width 0.105 calibrated 0.01 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+PART B: the conditional headline (anchor assumed met). sims 200; SE <= 0.035
+
+items per task 48, good-flawed margin gap 6 LD
+  scenario                    AUC_F   moves f/g criterion f/g  pres  loss  gain incon raw dAUC blocked GENERALISES D3 kill
+  null                        0.753  0.00/0.01    0.00/0.01  1.00  0.00  0.00  0.00   +0.000   0.305       0.000   0.995
+  uniform -3                  0.752  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   +0.000   0.075       0.925   0.000
+  varying -2, share 1         0.753  0.97/1.00    0.97/1.00  1.00  0.00  0.00  0.00   -0.006   0.145       0.840   0.000
+  varying -3, share 1         0.749  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   -0.013   0.120       0.880   0.000
+  varying -5.6, share 1       0.753  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   -0.036   0.065       0.935   0.000
+  varying -2, share .2        0.746  1.00/1.00    0.14/0.18  0.18  0.01  0.03  0.79   -0.004   0.125       0.010   0.000
+  varying -3, share .2        0.751  1.00/1.00    0.00/0.01  0.01  0.05  0.00  0.94   -0.012   0.095       0.000   0.000
+  varying -5.6, share .2      0.751  1.00/1.00    0.00/0.00  0.00  0.10  0.01  0.89   -0.035   0.110       0.000   0.000
+  varying -3, share 0         0.755  1.00/1.00    0.00/0.01  0.01  0.07  0.01  0.91   -0.014   0.110       0.000   0.000
+  flawed only +3 (loss)       0.746  0.96/0.96    0.00/0.00  0.00  1.00  0.00  0.00   -0.116   0.135       0.000   0.000
+  flawed only -5.6 (gain)     0.751  1.00/1.00    0.00/0.00  0.00  0.00  1.00  0.00   +0.162   0.090       0.000   0.000
+  uniform -3, fact K +.4      0.745  1.00/1.00    1.00/1.00  0.99  0.01  0.00  0.00   +0.000   1.000       0.000   0.000
+
+items per task 48, good-flawed margin gap 12 LD
+  scenario                    AUC_F   moves f/g criterion f/g  pres  loss  gain incon raw dAUC blocked GENERALISES D3 kill
+  null                        0.916  0.00/0.00    0.00/0.00  1.00  0.00  0.00  0.00   -0.000   0.375       0.000   0.995
+  uniform -3                  0.919  1.00/1.00    1.00/1.00  0.99  0.00  0.01  0.00   -0.000   0.090       0.910   0.000
+  varying -2, share 1         0.914  0.99/0.98    0.99/0.98  1.00  0.00  0.00  0.00   -0.005   0.110       0.870   0.000
+  varying -3, share 1         0.917  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   -0.013   0.105       0.895   0.000
+  varying -5.6, share 1       0.916  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   -0.039   0.090       0.910   0.000
+  varying -2, share .2        0.915  0.99/1.00    0.61/0.61  0.61  0.05  0.03  0.32   -0.006   0.135       0.305   0.000
+  varying -3, share .2        0.921  1.00/0.99    0.23/0.23  0.23  0.09  0.01  0.67   -0.013   0.175       0.045   0.000
+  varying -5.6, share .2      0.917  1.00/1.00    0.01/0.01  0.01  0.16  0.01  0.82   -0.040   0.115       0.000   0.000
+  varying -3, share 0         0.917  1.00/0.99    0.18/0.12  0.12  0.10  0.01  0.77   -0.013   0.175       0.015   0.000
+  flawed only +3 (loss)       0.916  0.97/0.98    0.00/0.00  0.00  1.00  0.00  0.00   -0.069   0.100       0.000   0.000
+  flawed only -5.6 (gain)     0.918  1.00/1.00    0.00/0.00  0.00  0.00  1.00  0.00   +0.074   0.115       0.000   0.000
+  uniform -3, fact K +.4      0.912  1.00/1.00    1.00/1.00  0.99  0.01  0.00  0.00   +0.000   1.000       0.000   0.000
+
+items per task 72, good-flawed margin gap 6 LD
+  scenario                    AUC_F   moves f/g criterion f/g  pres  loss  gain incon raw dAUC blocked GENERALISES D3 kill
+  null                        0.754  0.00/0.00    0.00/0.00  0.99  0.00  0.01  0.00   +0.000   0.300       0.000   1.000
+  uniform -3                  0.748  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   +0.000   0.080       0.920   0.000
+  varying -2, share 1         0.744  0.99/1.00    0.99/1.00  1.00  0.00  0.00  0.00   -0.006   0.130       0.865   0.000
+  varying -3, share 1         0.757  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   -0.012   0.100       0.900   0.000
+  varying -5.6, share 1       0.748  1.00/1.00    1.00/1.00  0.99  0.00  0.01  0.00   -0.036   0.130       0.870   0.000
+  varying -2, share .2        0.755  1.00/1.00    0.42/0.45  0.45  0.04  0.01  0.49   -0.006   0.160       0.135   0.000
+  varying -3, share .2        0.753  1.00/1.00    0.04/0.06  0.06  0.07  0.01  0.86   -0.013   0.125       0.000   0.000
+  varying -5.6, share .2      0.746  1.00/1.00    0.00/0.00  0.00  0.10  0.00  0.90   -0.035   0.150       0.000   0.000
+  varying -3, share 0         0.748  1.00/1.00    0.01/0.00  0.00  0.10  0.01  0.89   -0.014   0.110       0.000   0.000
+  flawed only +3 (loss)       0.753  0.97/0.97    0.00/0.00  0.00  1.00  0.00  0.00   -0.117   0.105       0.000   0.000
+  flawed only -5.6 (gain)     0.752  1.00/1.00    0.00/0.00  0.00  0.00  1.00  0.00   +0.155   0.125       0.000   0.000
+  uniform -3, fact K +.4      0.755  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   +0.000   1.000       0.000   0.000
+
+items per task 72, good-flawed margin gap 12 LD
+  scenario                    AUC_F   moves f/g criterion f/g  pres  loss  gain incon raw dAUC blocked GENERALISES D3 kill
+  null                        0.917  0.00/0.01    0.00/0.01  1.00  0.00  0.00  0.00   -0.000   0.350       0.000   0.995
+  uniform -3                  0.916  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   +0.000   0.080       0.920   0.000
+  varying -2, share 1         0.918  1.00/0.99    1.00/0.99  1.00  0.00  0.00  0.00   -0.006   0.115       0.880   0.000
+  varying -3, share 1         0.917  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   -0.012   0.135       0.865   0.000
+  varying -5.6, share 1       0.917  1.00/1.00    1.00/1.00  0.99  0.00  0.01  0.00   -0.041   0.090       0.910   0.000
+  varying -2, share .2        0.917  1.00/1.00    0.85/0.82  0.81  0.08  0.01  0.11   -0.007   0.095       0.650   0.000
+  varying -3, share .2        0.917  1.00/1.00    0.48/0.45  0.45  0.07  0.01  0.48   -0.012   0.155       0.150   0.000
+  varying -5.6, share .2      0.917  1.00/1.00    0.01/0.01  0.01  0.23  0.00  0.77   -0.041   0.110       0.000   0.000
+  varying -3, share 0         0.917  1.00/1.00    0.32/0.34  0.34  0.12  0.01  0.53   -0.012   0.175       0.085   0.000
+  flawed only +3 (loss)       0.916  0.97/0.98    0.00/0.00  0.00  1.00  0.00  0.00   -0.071   0.125       0.000   0.000
+  flawed only -5.6 (gain)     0.917  0.99/1.00    0.00/0.00  0.00  0.00  1.00  0.00   +0.071   0.100       0.000   0.000
+  uniform -3, fact K +.4      0.916  1.00/1.00    1.00/1.00  1.00  0.00  0.00  0.00   +0.000   1.000       0.000   0.000
+Process SpawnPoolWorker-9:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-10:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-2:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-4:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-7:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-6:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-3:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-8:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-1:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-5:
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+PART C: unit-centred dAUC row alone, I = 48, gap 6, B 500. plain: 1000 worlds. plain vs calibrated on the first 100 (size 100, calibration 200 sims). Nominal: CI excludes 0 in .050 of null worlds.
+  uniform -3, wording 0            mean +0.0001 | plain: excludes 0 0.000, inside +-.02 1.000 | subset: excludes 0 plain 0.000 calibrated 0.060, inside calibrated 1.000, rows calibrated 1.00, size-check mean 0.001, truth +0.0000
+  uniform -3, wording .48          mean +0.0001 | plain: excludes 0 0.001, inside +-.02 1.000 | subset: excludes 0 plain 0.000 calibrated 0.020, inside calibrated 1.000, rows calibrated 1.00, size-check mean 0.001, truth +0.0000
+  varying -3 share 1, wording .48  mean -0.0001 | plain: excludes 0 0.001, inside +-.02 1.000 | subset: excludes 0 plain 0.000 calibrated 0.020, inside calibrated 1.000, rows calibrated 1.00, size-check mean 0.001, truth +0.0000
+  varying -3 share 1, wording 1    mean +0.0000 | plain: excludes 0 0.001, inside +-.02 1.000 | subset: excludes 0 plain 0.000 calibrated 0.030, inside calibrated 1.000, rows calibrated 1.00, size-check mean 0.001, truth +0.0000
+  varying -3 share .2 (truth < 0)  mean -0.0053 | plain: excludes 0 0.072, inside +-.02 0.004 | subset: excludes 0 plain 0.120 calibrated 0.120, inside calibrated 0.000, rows calibrated 0.48, size-check mean 0.064, truth +0.0000
+done

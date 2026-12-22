@@ -124,3 +124,6 @@ Consolidated statement: PREREG_MULTITURN_V2_CONSOLIDATED.md (2026-12-21 16:34); 
 - **Scoring switch:** pilot 3 and the gates ceil/var record both first-token LD and ld_cc on every row. Which one they read is fixed by gate F's verdict: ld_cc if gate F fails, LD otherwise. The ceiling depends on gate F *completing*, not on it passing.
 - **Same-layout rule for E3:** SANDBOX vs LIVE cannot share a prefix group, because the frame sits in the system text. **E3 cells are therefore scored at batch size 1 with no prefix cache**, which is layout-free. Their cost is accepted.
 - In the test stage, every contrast unit is packed whole into chunks of ≤ 48 rows (as ladder A4).
+
+## Amendment 9 (2026-12-21 21:24, before any test-stage output)
+**Rule:** every contrast compares rows scored the same way. In the test stage, if any member of a contrast must be scored at batch size 1 (E3 frames), **all members of that contrast are scored at batch size 1.** This applies to E2, m and r wherever ASK, PEER-NEUTRAL or FILLER enter alongside a batch-size-1 row; otherwise they stay grouped. Pilot outputs that compare across modes are not read.

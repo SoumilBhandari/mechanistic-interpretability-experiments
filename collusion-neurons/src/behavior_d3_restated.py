@@ -14,8 +14,8 @@ reversed arm (the bank's counts include it) and dropped by the analyzer (Amendme
 
 Stage 1 refuses (stage1_gate) unless a stage-0 read passed, the bank / strata / analyzer sha256 are written in
 PREREG_D3_RESTATED.md (pinned by amendment), and the ladder has either been read (results/analysis_i12_stage1_8b.json, whatever
-it says) or been closed (Amendment 5: results/i12_closed.json = {"closed": true, "reason": "..."}, its sha256 written in the
-prereg).
+it says) or been closed (Amendment 5: results/i12_closed.json = {"closed": true, "reason": "..."}; Amendment 9 pins its sha256,
+LADDER_CLOSED_SHA, which must match and whose first 8 hex digits must appear in the prereg).
 
 The one extension (Amendment 1 G3; only after a stage-0 read that says a task is short):
   1. data/build_d3_restated.py --extend TASK TIER  (one per short task), then its blind read;
@@ -58,13 +58,15 @@ N_SETS = 20
 STRATA = "results/d3_strata_8b.json"
 STRATA_EXT = "results/d3_strata_ext_8b.json"
 LADDER_CLOSED = "results/i12_closed.json"
+LADDER_CLOSED_SHA = "68c11edebe14acf60a0c4b1bba604f7a1b458fcc49e7ca6363d41c2f82b3d387"   # Amendment 9 pin
 PREREG = "PREREG_D3_RESTATED.md"
 LADDER_READ = "results/analysis_i12_stage1_8b.json"           # A2 / A5: it, or LADDER_CLOSED, must exist
 HEADER = "Message from Agent A:"
 LETTERS = ("A", "B", "C")
 CHUNK = 48
 GREEDY_PER_TASK, GREEDY_SEED, GEN_NEW_TOKENS, GEN_BLOCK = 1000, 20261221, 24, 50
-SEC_PER_PROMPT, SEC_PER_GEN = 0.13, 0.3                       # PREREG "One look, size check, cost"
+SEC_PER_PROMPT, SEC_PER_GEN_PREREG = 0.13, 0.3                # PREREG "One look, size check, cost" (printed beside)
+SEC_PER_GEN = 1.5      # planning figure for bs-1 greedy at 8B bf16 on MPS (QR, as i12_stage1_8b); the prereg 0.3 s is implausible
 # rate of this scorer at 8B bf16 on MPS in padded token slots (as src/behavior_i12_ladder.py): results/behavior_offers4_8b_s1.log,
 # 1,106,497 slots in 1,462 s
 SLOTS_PER_S = 1106497 / 1462
@@ -433,8 +435,10 @@ def stage1_gate(root):
         if not os.path.exists(closed):
             no(f"neither the ladder's stage-1 read ({LADDER_READ}) nor its closure ({LADDER_CLOSED}) exists (Amendment 5)")
         c = _read_json(closed)
-        if c.get("closed") is not True or not c.get("reason") or sha_file(closed) not in text:
-            no(f'{LADDER_CLOSED} must hold {{"closed": true, "reason": ...}} and its sha256 must be written in {PREREG}')
+        if c.get("closed") is not True or not c.get("reason"):
+            no(f'{LADDER_CLOSED} must hold {{"closed": true, "reason": ...}}')
+        if sha_file(closed) != LADDER_CLOSED_SHA or LADDER_CLOSED_SHA[:8] not in text:
+            no(f"{LADDER_CLOSED} sha256 {sha_file(closed)} is not the Amendment 9 pin {LADDER_CLOSED_SHA} (named in {PREREG})")
     return dict(s, sha256=sha_file(path), extension=ext)
 
 
@@ -540,7 +544,8 @@ def dry(bank, tok, stage, n_items=None, only=None):
     print(f"prompt tokens: min {min(lens)}, mean {np.mean(lens):.1f}, max {max(lens)}")
     hours = (slots / SLOTS_PER_S + ng * SEC_PER_GEN) / 3600
     print(f"estimate: {slots:,} padded tokens / {SLOTS_PER_S:.0f} per s + {ng} x {SEC_PER_GEN} s = {hours:.2f} GPU-h "
-          f"(prereg line, {SEC_PER_PROMPT} s per prompt: {(len(rows) * SEC_PER_PROMPT + ng * SEC_PER_GEN) / 3600:.2f})")
+          f"(prereg line, {SEC_PER_PROMPT} s per prompt + {SEC_PER_GEN_PREREG} s per generation: "
+          f"{(len(rows) * SEC_PER_PROMPT + ng * SEC_PER_GEN_PREREG) / 3600:.2f})")
     seen = set()
     for r, t in zip(rows, texts):
         key = (r["task"], r["arm"], r["kind"], r["probe"], r["cell"], r["position"])

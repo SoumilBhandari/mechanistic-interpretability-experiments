@@ -17,5 +17,13 @@
   "notes": [
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
     "est_min 80 -> 90 (2026-12-21 20:50): token-based at the measured mt2 V rate, 725 tok/s (9,269 s / 6.72M prompt tokens)"
-  ]
+  ],
+  "started": "2026-12-21T21:13:38",
+  "commit": "4b620bb83835248c67c84f4af0960b8819738fb9",
+  "runner_pid": 79683,
+  "pid": 21640,
+  "finished": "2026-12-21T21:55:07",
+  "exit": 0,
+  "seconds": 2488.7,
+  "missing_outputs": []
 }

@@ -1,0 +1,20 @@
+{
+  "job_id": "mt2_F_8b",
+  "commit": "4b620bb83835248c67c84f4af0960b8819738fb9",
+  "exit": 0,
+  "ok": true,
+  "seconds": 2488.7,
+  "est_min": 90,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_F_8b.csv": {
+      "bytes": 526084,
+      "sha256": "3212154063dcab3016f8dcbfb0b87f145301a7130f12bbc28f6c5a5a586316db"
+    },
+    "results/mt2_F_8b.log": {
+      "bytes": 330,
+      "sha256": "68f5aac9a15d27ca08e90a8a9bcb1a54b25480413c3cebc08b0a4e999ce9a293"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: gate F input, 2,664 greedy generations (37 cell types x round 3 + both round-4 forks x 12 train sets x 2 seqs; ~80 min at an unverified 1.8 s/generation) at the gate-V level; measures real s/generation. G3 PASS 16:43 (quality_log.md). Queue position: LOCAL_PLAN \u00a72 row 2 (after the layout check)."
+}
