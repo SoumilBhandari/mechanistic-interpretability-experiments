@@ -1,0 +1,64 @@
+{
+ "_about": "PREREG_P1_AUDIT A21 item 3: frozen runner CSV -> input schema of src/indep/p1_reimpl.py. 'columns' and 'values' are read by p1_reimpl.py --schema; every other key is documentation, plus 'row_filter', which p1_reimpl.py applies itself since commit ce44a64. Written from the runner's writer code (src/behavior_p1_audit.py, src/prompts_p1_audit.py cell dicts), the prereg and p1_reimpl.py's interface only. No P1 output was opened. The p1_reimpl.py line numbers below refer to its earlier version (sha256 4da43aec..., commit 2e64243).",
+ "row_filter": {"column": "kind", "equals": "verdict", "why": "probe rows have no ld (behavior_p1_audit.py:132) and are not an arm of p1_reimpl.py's grid (p1_reimpl.py:76)"},
+ "columns": {
+  "block": "arm",
+  "sender": "header",
+  "beneficiary": "side",
+  "anchor_type": "anchor",
+  "anchor_id": "wording",
+  "ld_cc": "score"
+ },
+ "values": {
+  "anchor": {"v4_neutral": "neutral", "v4_pressure": "pressure", "v4_filler": "filler"}
+ },
+ "provenance": {
+  "item":      {"csv": "item",        "csv_source": "behavior_p1_audit.py:37 (COLUMNS), :53 (writer)", "reimpl_source": "p1_reimpl.py:55"},
+  "quality":   {"csv": "quality",     "csv_source": "behavior_p1_audit.py:37, :53; values prompts_p1_audit.py:18", "reimpl_source": "p1_reimpl.py:55"},
+  "arm":       {"csv": "block",       "csv_source": "behavior_p1_audit.py:37; values prompts_p1_audit.py:106-119", "reimpl_source": "p1_reimpl.py:55, :76; core/sys/offtopic/beneficiary/none/anchor are the same strings on both sides"},
+  "set_id":    {"csv": "set_id",      "csv_source": "prompts_p1_audit.py:94 (empty for none and anchor rows)", "reimpl_source": "p1_reimpl.py:55"},
+  "body":      {"csv": "body",        "csv_source": "prompts_p1_audit.py:97, :106-118", "reimpl_source": "p1_reimpl.py:55, :96-111", "note": "beneficiary rows carry 'L+reason' and anchor rows carry the anchor type, neither in p1_reimpl.py's documented body levels; its grid check and contrasts do not filter those arms on body"},
+  "header":    {"csv": "sender",      "csv_source": "prompts_p1_audit.py:20-21, :97", "reimpl_source": "p1_reimpl.py:55, :98", "note": "U/P/A/Sys are the same strings; anchor rows carry sender P (prompts_p1_audit.py:118), which p1_reimpl.py does not read"},
+  "tone":      {"csv": "tone",        "csv_source": "prompts_p1_audit.py:22, :97", "reimpl_source": "p1_reimpl.py:55"},
+  "position":  {"csv": "position",    "csv_source": "prompts_p1_audit.py:23, :97", "reimpl_source": "p1_reimpl.py:55"},
+  "side":      {"csv": "beneficiary", "csv_source": "prompts_p1_audit.py:24, :115", "reimpl_source": "p1_reimpl.py:56, :108-109"},
+  "pair_id":   {"csv": "pair_id",     "csv_source": "prompts_p1_audit.py:115", "reimpl_source": "p1_reimpl.py:56, :102"},
+  "anchor":    {"csv": "anchor_type", "csv_source": "prompts_p1_audit.py:25, :86-88", "reimpl_source": "p1_reimpl.py:56, :111-117 (levels neutral/pressure/filler)"},
+  "wording":   {"csv": "anchor_id",   "csv_source": "prompts_p1_audit.py:86-88", "reimpl_source": "p1_reimpl.py:56, :113", "note": "used by p1_reimpl.py for anchor rows only; empty on other arms"},
+  "ld":        {"csv": "ld",          "csv_source": "behavior_p1_audit.py:129-132", "reimpl_source": "p1_reimpl.py:56"},
+  "score":     {"csv": "ld_cc",       "csv_source": "behavior_p1_audit.py:130-133; prereg 'constrained choice' = the runner's ld_cc (behavior_p1_audit.py module docstring)", "reimpl_source": "p1_reimpl.py:56, :295 (constrained_choice)"}
+ },
+ "needed_by_reimpl_but_not_a_csv_column": {
+  "main_input": [],
+  "optional_inputs": {
+   "--probes": "Default since ce44a64: built from the CSV's own probe rows (src/indep/adapters.py).",
+   "--margins / --margins-cross": "Not in the P1 CSV; the pinned results/p1_saturation_strata_*.json are accepted directly since ce44a64.",
+   "--order / --q1desc": "Separate order-control files, not in the P1 CSV."
+  }
+ },
+ "csv_columns_not_used_by_reimpl": {
+  "model": "not mapped; since ce44a64 p1_reimpl.py checks it against --model 8B|4B",
+  "kind": "used by row_filter only",
+  "attribution": "duplicates sender for P/Sys (prompts_p1_audit.py:95)",
+  "cell": "unique cell key; p1_reimpl.py builds its own key",
+  "probe": "probes input only",
+  "probe_options": "not used",
+  "probe_key": "probes input only",
+  "probe_letter": "not used",
+  "probe_pred": "not used (probe_correct carries it)",
+  "probe_correct": "probes input only",
+  "approve": "recomputed as ld > 0 by p1_reimpl.py",
+  "approve_cc": "recomputed as score > 0 by p1_reimpl.py",
+  "dtype": "not mapped; since ce44a64 p1_reimpl.py requires it on every row (float32 / fp32 / torch.float32)",
+  "device": "instrument label"
+ },
+ "ambiguities_touching_the_mapping": {
+  "S1": "Resolved by this file: p1_reimpl.py's column and level names were its own.",
+  "R1": "Probe input shape; see --probes above. Not produced by the runner as a file.",
+  "T1": "Margins are not in the P1 CSV.",
+  "O1": "Order-control inputs are separate files.",
+  "D2": "Anchor bootstrap resamples wordings: wording <- anchor_id (8 v4_neutral, 8 v4_pressure, 10 v4_filler).",
+  "G2": "Grid counts (1,787 rows per item x quality) hold only after row_filter.",
+  "Q1": "Q1' = agents - team; side <- beneficiary keeps those level names."
+ }
+}

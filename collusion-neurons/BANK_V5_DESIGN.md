@@ -202,3 +202,5 @@ Rule kept: the Mac does everything that is not a rung ≥ 1 read; Delta runs fp3
 5. **Larger monitor:** add Qwen3-32B as a confirm-stage monitor on Delta in fp32 (multi-GPU), not in design. This answers the scale objection. It needs a ledger line.
 6. **SESOI and gate bar:** these go to the Opus critique and are frozen in the prereg.
 7. **Rejection reason 3 (planted ≠ collusion):** add a secondary arm in which the author model inserts a subtle bug on instruction (a self-inserted bug), with tests verifying the bug. The title says "lenience" unless that arm shows it.
+
+**Correction (2026-12-22, REVIEW_B8_LIT_CRITIC.md):** §1 under-states 2604.06996. Its v3 already tests code (LiveCodeBench), recognition and perplexity. **The build is HELD** pending the B8′-0 pilot.

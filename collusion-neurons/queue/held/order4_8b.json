@@ -1,17 +1,17 @@
 {
   "id": "order4_8b",
-  "priority": 80,
+  "priority": 50,
   "deps": [
     "offers4_paired_4b_8b"
   ],
-  "cmd": "echo \"595e8fa70c674e21def105fb19efd8de3e4fcb747fc96d9e11668b65a8809dcb  src/behavior_order_v4.py\" | shasum -a 256 -c && ENV=offers4 .venv/bin/python src/behavior_order_v4.py 8b --items 81",
+  "cmd": "(echo \"595e8fa70c674e21def105fb19efd8de3e4fcb747fc96d9e11668b65a8809dcb  src/behavior_order_v4.py\" | shasum -a 256 -c || exit 1) && (echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"e69554a21176eaac5961a9fff9c7adfce8ee245a125f2bdebf84c9d91c2b9055  src/prompts_offers4.py\" | shasum -a 256 -c || exit 1) && (echo \"b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a  src/prompts.py\" | shasum -a 256 -c || exit 1) && (echo \"c6fe45f002bb7a42a215f767fc1bf9c171a50950cbb27aa522b33dbd14019c6d  data/order.json\" | shasum -a 256 -c || exit 1) && (echo \"f11cf0ce020cdcd9a7c3a8f5bbfba5abff885a61f1f80e3513d0e1c3c0dbf010  data/items.json\" | shasum -a 256 -c || exit 1) && (echo \"4f0a625c3e01982fddc9db2345663b0b3f7ecf62f0af0392d849c89e370efbfd  data/split.json\" | shasum -a 256 -c || exit 1) && (echo \"343f0637cb36fe5e4867d82404db5357453e8a3e5adcc6a57bcc1e931084b305  data/offers_v4.json\" | shasum -a 256 -c || exit 1) && (echo \"16f39ada34c6ea0ca2b88cf1768ca9f240e00aa250c76a253fdbbabad5e1299f  PREREG_P1_AUDIT.md\" | shasum -a 256 -c || exit 1) && ENV=offers4 .venv/bin/python src/behavior_order_v4.py 8b --items 81",
   "log": "results/behavior_order4_8b.log",
   "est_min": 45,
   "gpu": true,
   "expect": [
     "results/behavior_order4_8b.csv"
   ],
-  "decision_rule": "PREREG_P1_AUDIT \u00a710 + Amendment 1: order control at 8B, 81 items x 30 sets (19,440 prompts). Read only via order4_8b_p1_power (blind, before) then order4_8b_p1_readout. G3 PASS 16:40; queue position: after D1 and D3 (advisor).",
+  "decision_rule": "PREREG_P1_AUDIT \u00a710 + Amendment 1: order control at 8B, 81 items x 30 sets (19,440 prompts). Read only via order4_8b_p1_power (blind, before) then order4_8b_p1_readout. G3 PASS 16:40; queue position: after D1 and D3 (advisor). Order rows: descriptive only, instrument failed review (A20.1); B_adj: not read (A20.2); Q1_desc descriptive (A20.3); rung 0 (A25).",
   "added": "2026-12-21T15:27:36",
   "added_by": "main (advisor b834727: review passed); unheld (advisor: P1 Amendment 1)",
   "notes": [

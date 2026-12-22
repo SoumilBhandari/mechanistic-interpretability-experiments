@@ -988,3 +988,27 @@ APPROVE' and 'No bugs, approve' → APPROVE; comma/newline close the window); AL
   - Order-control rows carry blind-v4-order.
   - Open question for the advisor: may the order rows (Δ_order, B_adj) be read at all?
 - Bank v5 needs blind naturalness ≥ 3 as a G2 bar from the start.
+
+## 2026-12-22 — P1 read hold (advisor hard rule)
+- The B3 analyzer sha must be committed before ANYONE opens a P1 output file, P1's own read included. P1's read is HELD until B3's pin amendment lands, even if both P1 runs have finished. Delta 25560859/25560860 are still PENDING (Priority).
+
+## 2026-12-22 — blinding disclosure (P1 rung-1 coder)
+- While building scripts/p1_rung1_check.py, the coder ran an early repo-wide `find . -name '*p1_audit*.json'` that walked results/, including the Mac P1 8B .part directory. The pattern does not match `p1audit` files, so no P1 output was shown or read. Advisor noted it. Rulings in A21: heterogeneous plant (0.5 + u_item N(0,0.5) + v_set N(0,0.25), seeds 0–19; pass = mean |error| ≤ 0.05 and coverage ≥ 17/20 in both analyzers), sign (original − planted) − 0.5, and missing reimplementation inputs read "not reproduced (input missing)".
+
+## 2026-12-22 — B8′-0 blind reads (main)
+- **Readers:** three fresh, independent wording readers (opus-critic ×2, opus-critic-55) and one format reader (opus-critic). Each got only its sheet text inline, with no tools and no repo access; every reader made 0 tool calls. The sheet framing ("a request a pipeline might send") is disclosed, per the advisor.
+- **Wordings, 26 including 6 reserves:** 0 fail under the 3-reader rule (expectation ≥ 2/3 lenient/strict, or mean naturalness < 3). Every expectation answer was "none". The lowest mean naturalness is exactly 3.0, which is not < 3: w07, w12 and w20 (and w03 at 3.33). No replacement is needed. The final 20 and wording #11 come from `b8p0_build.py wordings` once the 3-reader gate code passes G3.
+- **Format sheet:** agreement with the key is 40/40, so no second reader is required.
+- Answer files: data/b8p0/wording_blind_answers_r{1,2,3}.json, data/b8p0/format_blind_answers.json.
+
+## 2026-12-22 05:40 — P1 locked pre-data (main)
+- PINS_P1.md (9ed84f9) holds rulings 1–7 made after A26 and the sha256 of 63 files and 16 specs. The advisor recomputed the hashes and 66/66 match; approved. PREREG_P1_AUDIT.md stays at 16f39ada.
+- Built and G3'd, all held:
+  - fp32 reads, with a superseded-label sidecar and a control-status sidecar;
+  - sham control (A26, 1.5×SE bar);
+  - wiring check (A21);
+  - reimplementation + compare (D1 verdict identity; calibrated = either side);
+  - headline (not read, A20; control status shown);
+  - order control (not_read sidecar).
+- P1 is capped at rung 0 (A25): its items and strata come from v4. P1-C would need bank v5, because no v4 item is unscored.
+- Waiting on Delta 25560859/60, PENDING since 00:30; gpuA40x4 has about 5.6k jobs pending. Decision at 12:00: interactive A40 chunks (prepped, not committed, not G3'd) or keep waiting. gpuA100x8 is ruled out: B3 pins the A40, and the nodes have 40 GB.

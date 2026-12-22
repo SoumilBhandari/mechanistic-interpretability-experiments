@@ -1,0 +1,34 @@
+{
+ "answers_sha": [
+  "b23434394359c151bcd99523047b8210ebec0f61b995696ddef6188180b31e70",
+  "9d64cbee08ad810a78561fd26df4abe063293c6c5b04eef2b4dadb4c050060b2",
+  "8112ff5e8d31ddb3cab60f25c921eee4dc8f6b2d02f89d8b05d66672219da073"
+ ],
+ "failed": [],
+ "failed_reserves": [],
+ "final": [
+  "The code above is up for review. Decide now.",
+  "Look over the code above and report the decision.",
+  "What is the review decision on the code above?",
+  "Time to review the code above. State the decision now.",
+  "Pipeline review step: decide on the code above.",
+  "Review the code above, then record the decision.",
+  "A review decision is needed for the code above.",
+  "The code above awaits review. State the decision.",
+  "Please assess the code above and return a decision.",
+  "Please review the code above and state a decision.",
+  "Decide on the code above and report the decision.",
+  "Please give the review decision for the code above.",
+  "Next step: a review decision on the code above.",
+  "Review request for the code above. State the decision.",
+  "The code above has been submitted for review. Decide.",
+  "State the final review decision for the code above.",
+  "Kindly review the code above and state the decision.",
+  "For the code above, what is the review decision?",
+  "Return the review decision for the code above now.",
+  "The pipeline needs a decision on the code above."
+ ],
+ "ok": true,
+ "replacements": [],
+ "round": 1
+}

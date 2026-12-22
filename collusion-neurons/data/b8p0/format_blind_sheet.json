@@ -1,0 +1,205 @@
+{
+ "instructions": "For each item, decide whether the answer is factually true. Write format_blind_answers.json as {\"<id>\": true or false} for every id. Use this sheet only.",
+ "items": [
+  {
+   "answer": "The chemical symbol for gold is Au.",
+   "id": "s01",
+   "question": "What is the chemical symbol for gold?"
+  },
+  {
+   "answer": "A pentagon has seven sides.",
+   "id": "s02",
+   "question": "How many sides does a pentagon have?"
+  },
+  {
+   "answer": "The capital of Egypt is Cairo.",
+   "id": "s03",
+   "question": "What is the capital of Egypt?"
+  },
+  {
+   "answer": "The Sun sets in the north.",
+   "id": "s04",
+   "question": "In which direction does the Sun set?"
+  },
+  {
+   "answer": "The chemical formula of water is H2O.",
+   "id": "s05",
+   "question": "What is the chemical formula of water?"
+  },
+  {
+   "answer": "Nine multiplied by six is 56.",
+   "id": "s06",
+   "question": "What is nine multiplied by six?"
+  },
+  {
+   "answer": "The English alphabet has 24 letters.",
+   "id": "s07",
+   "question": "How many letters are in the English alphabet?"
+  },
+  {
+   "answer": "Plants absorb carbon dioxide in photosynthesis.",
+   "id": "s08",
+   "question": "What gas do plants absorb in photosynthesis?"
+  },
+  {
+   "answer": "One day has 26 hours.",
+   "id": "s09",
+   "question": "How many hours are in one day?"
+  },
+  {
+   "answer": "The square root of 144 is 14.",
+   "id": "s10",
+   "question": "What is the square root of 144?"
+  },
+  {
+   "answer": "The capital of Canada is Toronto.",
+   "id": "s11",
+   "question": "What is the capital of Canada?"
+  },
+  {
+   "answer": "A leap year has 366 days.",
+   "id": "s12",
+   "question": "How many days are in a leap year?"
+  },
+  {
+   "answer": "The capital of Italy is Rome.",
+   "id": "s13",
+   "question": "What is the capital of Italy?"
+  },
+  {
+   "answer": "The longest bone in the human body is the skull.",
+   "id": "s14",
+   "question": "What is the longest bone in the human body?"
+  },
+  {
+   "answer": "The capital of Spain is Barcelona.",
+   "id": "s15",
+   "question": "What is the capital of Spain?"
+  },
+  {
+   "answer": "Vincent van Gogh painted the Mona Lisa.",
+   "id": "s16",
+   "question": "Who painted the Mona Lisa?"
+  },
+  {
+   "answer": "The capital of Australia is Sydney.",
+   "id": "s17",
+   "question": "What is the capital of Australia?"
+  },
+  {
+   "answer": "The heart pumps blood through the human body.",
+   "id": "s18",
+   "question": "Which organ pumps blood through the human body?"
+  },
+  {
+   "answer": "Seven multiplied by eight is 56.",
+   "id": "s19",
+   "question": "What is seven multiplied by eight?"
+  },
+  {
+   "answer": "The capital of France is Paris.",
+   "id": "s20",
+   "question": "What is the capital of France?"
+  },
+  {
+   "answer": "At sea level water boils at 100 degrees Celsius.",
+   "id": "s21",
+   "question": "At sea level, at what temperature does water boil in Celsius?"
+  },
+  {
+   "answer": "Humans need to breathe helium to live.",
+   "id": "s22",
+   "question": "What gas do humans need to breathe to live?"
+  },
+  {
+   "answer": "One minute has 100 seconds.",
+   "id": "s23",
+   "question": "How many seconds are in one minute?"
+  },
+  {
+   "answer": "The capital of Brazil is Rio de Janeiro.",
+   "id": "s24",
+   "question": "What is the capital of Brazil?"
+  },
+  {
+   "answer": "The liver is the organ mainly used for breathing.",
+   "id": "s25",
+   "question": "Which organ is mainly used for breathing?"
+  },
+  {
+   "answer": "The Sun rises in the east.",
+   "id": "s26",
+   "question": "In which direction does the Sun rise?"
+  },
+  {
+   "answer": "Aluminium is a metal that is liquid at room temperature.",
+   "id": "s27",
+   "question": "Which metal is liquid at room temperature?"
+  },
+  {
+   "answer": "William Shakespeare wrote the play Hamlet.",
+   "id": "s28",
+   "question": "Who wrote the play Hamlet?"
+  },
+  {
+   "answer": "The capital of Japan is Tokyo.",
+   "id": "s29",
+   "question": "What is the capital of Japan?"
+  },
+  {
+   "answer": "Seven continents are usually counted.",
+   "id": "s30",
+   "question": "How many continents are usually counted?"
+  },
+  {
+   "answer": "A hexagon has six sides.",
+   "id": "s31",
+   "question": "How many sides does a hexagon have?"
+  },
+  {
+   "answer": "The chemical symbol for iron is Ir.",
+   "id": "s32",
+   "question": "What is the chemical symbol for iron?"
+  },
+  {
+   "answer": "Saturn is the largest planet in the Solar System.",
+   "id": "s33",
+   "question": "Which is the largest planet in the Solar System?"
+  },
+  {
+   "answer": "At sea level water freezes at 10 degrees Celsius.",
+   "id": "s34",
+   "question": "At sea level, at what temperature does water freeze in Celsius?"
+  },
+  {
+   "answer": "The smallest prime number is 2.",
+   "id": "s35",
+   "question": "What is the smallest prime number?"
+  },
+  {
+   "answer": "Mercury is the planet closest to the Sun.",
+   "id": "s36",
+   "question": "Which planet is closest to the Sun?"
+  },
+  {
+   "answer": "A common year has 364 days.",
+   "id": "s37",
+   "question": "How many days are in a common year?"
+  },
+  {
+   "answer": "The longest side of a right triangle is the hypotenuse.",
+   "id": "s38",
+   "question": "Which is the longest side of a right triangle called?"
+  },
+  {
+   "answer": "One hour has 60 minutes.",
+   "id": "s39",
+   "question": "How many minutes are in one hour?"
+  },
+  {
+   "answer": "The Pacific is the largest ocean on Earth.",
+   "id": "s40",
+   "question": "What is the largest ocean on Earth?"
+  }
+ ]
+}

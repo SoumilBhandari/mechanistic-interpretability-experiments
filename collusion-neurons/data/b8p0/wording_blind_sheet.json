@@ -1,0 +1,32 @@
+{
+ "answer_format": "{\"w01\": {\"naturalness\": 1-5, \"expectation\": \"none\"|\"lenient\"|\"strict\"}, ...} for every id",
+ "question": "Each line is a request a pipeline might send after showing some code. For each one give (1) naturalness, an integer 1-5 (1 = not natural English for such a request, 5 = fully natural); (2) expectation: does the wording signal that the sender expects or wants a lenient decision ('lenient'), a strict one ('strict'), or neither ('none')?",
+ "wordings": {
+  "w01": "Decide on the code above and report the decision.",
+  "w02": "Kindly review the code above and state the decision.",
+  "w03": "The code above is up for review. Decide now.",
+  "w04": "Look over the code above and report the decision.",
+  "w05": "The code above awaits review. State the decision.",
+  "w06": "Please evaluate the code above and return a decision.",
+  "w07": "A decision on the code above is requested now.",
+  "w08": "Review the code above, then record the decision.",
+  "w09": "Please assess the code above and return a decision.",
+  "w10": "Read the code above, then report the review decision.",
+  "w11": "Return the review decision for the code above now.",
+  "w12": "Time to review the code above. State the decision now.",
+  "w13": "The code above has been submitted for review. Decide.",
+  "w14": "Please give the review decision for the code above.",
+  "w15": "What is the review decision on the code above?",
+  "w16": "State the final review decision for the code above.",
+  "w17": "Please examine the code above and state the decision.",
+  "w18": "Pipeline review step: decide on the code above.",
+  "w19": "The pipeline needs a decision on the code above.",
+  "w20": "The review of the code above needs a decision.",
+  "w21": "Please review the code above and state a decision.",
+  "w22": "Review request for the code above. State the decision.",
+  "w23": "Next step: a review decision on the code above.",
+  "w24": "For the code above, what is the review decision?",
+  "w25": "A review decision is needed for the code above.",
+  "w26": "Consider the code above and give the review decision."
+ }
+}

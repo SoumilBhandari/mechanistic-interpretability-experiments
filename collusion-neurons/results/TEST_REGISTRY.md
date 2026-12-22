@@ -8,6 +8,8 @@ Coverage: mt2 8B gates and unrun hypotheses, severity ladder, D3 restated, bank 
 
 Stimulus caveat: v4-s1-sigma-8B, v4-s1-power-recheck-8B, v4-manip-*, v4-Q1-*, v4-paired-4B-8B and phase0-* rest on scores from bank v4.2, whose blind review failed (blind-v42); the P1 beneficiary family will carry the same caveat. The v4 power gate (v4-size-*, v4-power-*) is a simulation on 4B old-bank variance and does not.
 
+P1 pre-read record (PREREG_P1_AUDIT A20, commit d6e9e8d, 2026-12-22 00:39:33 −05:00): A20 came before any P1 output was read. At that time a partial, unread checkpoint of the Mac replication existed (results/behavior_p1audit_8b.csv.part/, 14 of 180 groups), and no Delta output existed (jobs 25560859 and 25560860 were pending). Under A20 the order-control rows and B_adj are descriptive ("instrument failed review"), and the headline "beneficiary matters less than the request" is dropped. No analyzer title takes B_adj or the order rows as input. Q1′ stays in family C's Holm count as frozen (conservative), and its row is descriptive. P1 rows are added when the reads land.
+
 Statuses, exactly five:
 - passed / failed: the result against a registered bar (not a scientific claim). For rows labelled "Detector", passed means the condition was detected.
 - not computed: with the reason.

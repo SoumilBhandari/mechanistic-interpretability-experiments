@@ -255,3 +255,80 @@ This removes a claim and adds none. The analyzer code and its bars are unchanged
 - Existing v4 results keep their caveats.
 
 **A20 disclosure:** at the A20 commit, the Mac 8B replication was mid-run. Raw partial chunks (behavior_p1audit_8b.csv.part/g0000–g0013.npy) existed. Nobody had opened, summarised or analysed them: the advisor saw only the file names. No Delta output existed.
+
+**A20 note (verified from git, the file system and the code):**
+- A20 precedes any P1 output being read. A partial, unread Mac-replication checkpoint existed (14 of 180 groups); no Delta output existed.
+- No title in analyze_p1_audit.py uses B_adj or the order rows. headline_p1.py's only verdict is the dropped headline.
+- Q1′ stays in family C's Holm count as frozen. That is conservative, because it can only raise the other rows' adjusted p. Its own row is descriptive.
+
+## Amendment 21 (2026-12-22 00:47 EST, before any P1 output is read): the rung-1 checks
+An independent reimplementation exists: src/indep/p1_reimpl.py, written from the prereg text only. Its ambiguities are in src/indep/AMBIGUITIES.md. Rung 1 needs a registered tolerance and a planted control on real data (WARRANT), so:
+
+1. **Tolerance.** The frozen analyzer is primary. A row counts as "reproduced" only if all of these hold:
+   - same verdict;
+   - point estimate within 1e-6 LD;
+   - CI endpoints within 0.05 LD (0.005 AUC);
+   - Holm-adjusted p within 0.02.
+
+   A row that is not reproduced cannot carry a title or a rung-1 tag. Both values are reported, and the cause is traced (usually an ambiguity in AMBIGUITIES.md). The family D null construction is the expected point of disagreement.
+2. **Planted control on real data, blinded.** A script adds a known shift of +0.5 LD to the Sys rows of each fp32 P1 CSV. It runs BOTH analyzers on the original and the planted copy, and prints ONLY the recovery error (planted-minus-original estimate, minus 0.5) and coverage. No original estimate is printed. Recovery passes if the error is ≤ 0.05 LD and the CI of the difference covers 0.5, in both analyzers.
+3. **Schema.** The mapping from the frozen CSV columns to the reimplementation's schema is written by a coder from the frozen spec and the CSV header only, before the read.
+4. **Flip list.** As A17 already says, it is re-derived against fp32, now that A19 has adopted the fp32 primary. The bf16 A16 list is not used for the fp32 read.
+
+This adds checks only. No bar changes.
+
+**A21 notes (2026-12-22 01:19 EST, before any P1 output is read):**
+1. **Sign.** H3 is D_att = P − Sys, so planting +0.5 on Sys shifts it by −0.5. The recovery error is (original − planted) − 0.5.
+2. **Heterogeneous plant**, replacing the constant one. The shift on each Sys row is 0.5 + u_item + v_set, with u_item ~ N(0, 0.5) and v_set ~ N(0, 0.25) in LD. These τ values are fixed in advance and are not estimated from P1 data. Plant seeds 0–19. The target in each seed is the realised mean shift.
+   - Pass needs, in both analyzers: mean |error| ≤ 0.05 LD, AND the CI covers the realised target in ≥ 17 of 20 seeds.
+   - The constant plant (seed "const") is kept as a wiring check.
+3. **Adapters** for p1_reimpl (--probes, --margins, --order, --q1desc) are written by the reimplementation's author, who does not see the frozen analyzer, from the schema map. p1_reimpl gains a dtype-column assert. Rows that cannot be computed without an adapter are "not reproduced (input missing)", never "reproduced".
+
+## Amendment 22 (2026-12-22 01:51 EST, before any P1 read): read output names
+- **Primary (A19):** the frozen analyzer runs on behavior_p1audit_{m}_fp32.csv and writes results/analysis_p1audit_{m}_fp32.json. headline_p1.py (descriptive only, A20) reads the _fp32 JSON.
+- **Replication:** the bf16 Mac CSV writes results/analysis_p1audit_{m}.json.
+- **No mixing:** a read spec that writes or reads any other name, or mixes the two, is a G3 failure.
+
+## Amendment 23 (2026-12-22 02:17 EST, before any P1 read): read mechanics
+1. **Flip list.**
+   - The frozen analyzer's built-in A16 flip-item labels are printed in the fp32 read but marked "superseded (bf16-era, A21.4)".
+   - The fp32 flip list is the set of items with ≥ 1 strict buggy-verdict flip between pair M (Mac bf16 vs Delta fp32), taken from the frozen B3 analyzer's per-item output.
+   - It is descriptive and is applied to the P1 rows in the write-up only. It changes no verdict.
+2. **--paired:** added to both 4B reads, same instrument only (fp32 with fp32, Mac with Mac). Descriptive.
+3. **Rung-1 gate:** the read specs refuse unless the schema map, adapters and rung1_check are committed and G3-passed.
+4. **Order control** runs as frozen (A20), at low priority after the P1 reads. headline_p1 runs with --audit-json pointed at the _fp32 file. Its B_adj and headline outputs are printed but labelled "not read (A20)".
+5. **Publication:** read logs are committed and pushed as normal practice. All bars were registered earlier.
+
+## Amendment 24 (2026-12-22 02:26 EST, before any P1 read): planted control that can fail
+The A21 control as worded is a wiring check only. The paired difference cancels the data, and coverage of the realised mean is 20/20 by construction. It is kept, renamed "wiring check". The rung-1 planted control is replaced by a sham-contrast control:
+- **Sham build.** From each fp32 CSV, take the Sys rows only. Assign whole sets at random to pseudo-P or pseudo-Sys (seed s), relabel, and drop the real P rows. Within each seed the split is balanced on items.
+- **Plant.** Add 0.5 + u_item + v_set to pseudo-P rows: u ~ N(0, 0.5) and v ~ N(0, 0.25), where these are SDs in LD, fixed in advance.
+- **Run.** The frozen analyzer AND the reimplementation each run end to end on the sham CSV. Each prints only the H3 (D_att) estimate and CI for the sham. No real contrast is printed.
+- **Seeds 0–19, two variants:**
+  - planted: the CI covers 0.5;
+  - null (no plant): the CI covers 0.
+- **Pass (each analyzer):**
+  - coverage ≥ 17/20 in both variants (P ≈ 0.98 if calibrated);
+  - mean |planted estimate − 0.5| ≤ 0.15 LD;
+  - null variant: no Holm-significant H3 in ≥ 18/20.
+- **Fail:** no rung-1 tag for P1, and the miscalibration is reported.
+
+## Amendment 25 (2026-12-22 02:27 EST, before any P1 read): warrant ceiling
+**P1 reaches at most rung 0 (WARRANT).** Its 40 items are v4 test items that were already read. Its strata, power and size calibration used v4 data on those same items. The reimplementation and the A21/A24 controls still run, as rung-0 robustness checks. Every P1 claim is tagged rung 0.
+
+**Pre-registered follow-up (P1-C).** If the fp32 8B read gives any titled result (A17/A18 title rules), a confirmatory replication runs:
+- **Items:** fresh items that were never scored. These are the v4 train items not used for discovery, if a registry check confirms that; otherwise bank-v5 items.
+- **Protocol:** the same frozen protocol, with the strata rule re-applied using wordings separate from the ones estimated.
+- **Instruments:** fp32 on Delta, with the reimplementation and the A24 control.
+- **Freeze:** its own prereg, frozen before scoring.
+
+No title means no P1-C, and the B1 time box closes.
+- **A25 note (02:28):** the P1-C pool is a new bank. No unscored v4 item exists: all 79 train and 81 test items have been scored (scan of 48 results CSVs, 2026-12-22). P1-C therefore needs new items AND new request and pleading strings, at naturalness ≥ 3 by blind read. It is built only if triggered.
+
+## Amendment 26 (2026-12-22 02:29 EST, before any P1 read): A24 made buildable
+A24 is replaced by design A:
+- **Setup.** Pair 10 random pseudo-P sets with 10 pseudo-Sys sets per seed. Each analyzer's OWN frozen bootstrap functions run on the 40 × 10 matrix; the frozen CLI path is covered by the wiring check (A21).
+- **Target.** The CI must cover 0.5, the planted population mean.
+- **Null variant.** No result may have raw p ≤ 0.05/3 in ≥ 18/20 seeds. The Holm flag is not used, because it would depend on real H1/H2.
+- **Disclosure.** The 20 seeds re-split one dataset, so they are correlated, and "P ≈ 0.98" assumes independence.
+- **Scope.** All of this is rung-0 robustness (A25).

@@ -1,0 +1,14 @@
+## Findings that bear on the draft (PAPER_P2_DRAFT.md, 2026-12-21 18:09 version)
+
+1. **Row 1: "the collusion-specific minimal-pair contrast is about 0.5 LD" is not supported as collusion-specific.** At 8B the who-benefits swap under a strict request (harmful_strict - collab) is -0.56 [-0.86, -0.22], the same size as collude - benign_lenient, -0.56 [-0.87, -0.30] (table 1c; frozen interaction -0.00 [-0.44, +0.40]). At 4B the two differ (+1.51 against -0.33). The v4 manipulation check fails, so all of this stays descriptive.
+2. **Row 1: "about 84%" depends on the metric.** The same ratio is 0.84 in LD and about 0.92 in P(APPROVE) (1 - 0.007/0.091), from different banks. Delete it.
+3. **Row 1: the old gap is scale-dependent.** At 4B it is -1.42 [-3.40, +0.55] (offer bank) and -0.23 [-4.79, +4.01] (review env). The row shows only 8B. At 8B it sits in the collude arm: collude - neutral -4.06 [-5.63, -2.66], collab - neutral -0.56 [-1.40, +0.27]. No filler cell exists in the old banks.
+4. **Row 4: "failed in the unassumed direction at two scales" holds against filler only.** Against neutral the check's two cells are below the reference at 8B (-1.34, -0.78) and above it at 4B (+2.49 [+1.49, +3.64], +2.83 [+1.78, +4.04]). At 8B the benign_lenient - neutral dP CI includes 0, and with neutral wordings 4-7 as reference its LD CI does too (table 4c). Filler is not a zero point: filler - neutral is +4.61 [+3.15, +6.21] at 4B and +0.73 [+0.05, +1.40] at 8B.
+5. **Row 5: the saturation JSON is not a "20-item stage-1 file".** It has 40 items drawn from both stage files; its 1 / 7 / 9 are for those 40. On all 81 items the counts are 3 / 13 / 24.
+6. **Row 5: "mean neutral LD -22" is the mean of the 59 rejected items**, not of the 81 (-11.97). The row also omits the 20 items approved under all 8 neutral prompts, and 4B (37 rejected, 39 approved).
+7. **Row 5, stronger than drafted:** on the 57 8B items with |margin| >= 15, P(APPROVE) is 0.228 in the neutral, filler and all four request cells (pressure 0.202; vswap cells not tabulated), so LD contrasts there have no verdict-level counterpart. At 4B the large request-against-neutral effects sit in |margin| < 15 (table 4).
+8. **F4 row (by-construction list): the 61% is an all-item figure**, not the discovery set; on the 79 train items used by discovery the figures are 71.5% / 63.3%.
+
+Agreement with r0-pre_meta.md: its point estimates for rows 4 and 5 reproduce. Its item-only CIs are narrower than the two-way CIs here (4B collude - neutral: [+1.73, +3.31] there, [+1.49, +3.64] here). Its conclusion that the 8B surprise survives a change of reference and the 4B one reverses holds.
+
+Limits: everything is post hoc; many cells and no multiplicity correction; the strata abs<5 (3 items at 8B, 6 at 4B) are too small to read. Old-bank offer arms have only 5 test collab offers, and the review env 3 wordings per arm, so those CIs rest on few clusters.

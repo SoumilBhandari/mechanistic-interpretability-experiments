@@ -79,6 +79,7 @@ Assumed speed: 0.05 s per first-token prompt at 8B, linear in parameters; thinki
 ## Revision 2 (2026-12-21 18:08; from LIT_REVIEW_DEEP "Idle cycle 4", 5 full-text + 3 partial)
 - **The sign map stays primary, with I² reported.** Pooled effects can sit near 0 under high heterogeneity (persuasion meta-analysis g 0.02, I² 76%, 2512.01431).
 - **Task enters as a random effect once D3 adds tasks.** Task explains far more variance than model in LLM-judge bias (partial η² 0.35–0.44 vs 0.015–0.021, 2611.28854; the model list there is UNVERIFIED).
+  - **Correction note (2026-12-22 01:07 EST, from REVIEW_B3_PRECISION_CRITIC.md; the line above is left as written):** 2611.28854 is about LLM *social simulation*, not LLM-judge bias. The η² figures therefore describe simulation outcomes and are not evidence about judges. The paper was not re-read for this note. The task-as-random-effect rule itself is unchanged.
 - **Decoding is fixed:** logit scoring plus greedy verdict checks everywhere. Any sampled arm fixes its temperature in the prereg, because temperature inflates and flips effects (2503.10671).
 - **Mechanism phase:** every steering or patching claim reports two metrics (behavioural effect plus an interchange-style accuracy) and a nullspace or rowspace control against illusory subspaces (2311.17030), plus a per-input steerability spread. Steering reliability varies within and across models (2407.12404 cross-model ρ 0.59 OOD; 2504.04635 threshold met in 20% of cells by default).
 

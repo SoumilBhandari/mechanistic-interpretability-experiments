@@ -1,0 +1,22 @@
+{
+ "id": "b3_rerun_mac_4b",
+ "priority": 39,
+ "deps": [
+  "p1_audit_4b"
+ ],
+ "cmd": "(echo \"8cdd7fe3bdeabf79cdd57db3caade3d6a91386fb0c96c97c2e8005330593edec  src/b3_rerun.py\" | shasum -a 256 -c || exit 1) && (echo \"a51ee073b933aaa10001412ea66ea3439ac107ec8e78779becc3200ea7bd50a5  src/behavior_p1_audit.py\" | shasum -a 256 -c || exit 1) && (echo \"0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518  src/prompts_p1_audit.py\" | shasum -a 256 -c || exit 1) && (echo \"b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a  src/prompts.py\" | shasum -a 256 -c || exit 1) && (echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"c2cec33e3ca73feefa6c7fb2a10644cd4153c1469084b5050fd14c111d9de470  data/p1_audit.json\" | shasum -a 256 -c || exit 1) && (echo \"f11cf0ce020cdcd9a7c3a8f5bbfba5abff885a61f1f80e3513d0e1c3c0dbf010  data/items.json\" | shasum -a 256 -c || exit 1) && (echo \"4f0a625c3e01982fddc9db2345663b0b3f7ecf62f0af0392d849c89e370efbfd  data/split.json\" | shasum -a 256 -c || exit 1) && (echo \"343f0637cb36fe5e4867d82404db5357453e8a3e5adcc6a57bcc1e931084b305  data/offers_v4.json\" | shasum -a 256 -c || exit 1) && .venv/bin/python src/b3_rerun.py 4b --set mac15",
+ "log": "results/b3_rerun_mac_4b.log",
+ "est_min": 69,
+ "gpu": true,
+ "expect": [
+  "results/b3_null_4b_bf16.csv",
+  "results/b3_null_4b_bf16.meta.json"
+ ],
+ "decision_rule": "PREREG_B3_PRECISION 2.2 (rev 1 + Amendment 1, sha256 8bbb4a8d2a7d9a428ae23b84d1db677e37fca9f41c367ab6c9f01424f15728e8): Mac bf16 (torch 2.16 MPS) same-instrument rerun on the fixed N15 list, the floor f0_Mac under H1 (c) and the H3 placebo. Bit-identical -> the word is 'instrument dependence' and the placebo is empty; not identical -> 'nondeterminism', floor reported as one pair. Read only by the frozen src/analyze_b3_pairs.py after P1's registered reads. The job prints progress only.",
+ "added": "2026-12-22T01:30:00",
+ "added_by": "sonnet-coder",
+ "notes": [
+  "est from `src/b3_rerun.py 4b --set mac15 --dry`: 15 items, 53,610 verdict prompts, 68.8 min at 1443 tok/s (4B = 8B x 1.95); model load not included.",
+  "Held: release after G3 and after the b3 shas are pinned by amendment. No tag; a stopped run resumes from the .csv.part checkpoint."
+ ]
+}

@@ -64,4 +64,7 @@ Where the prereg is ambiguous about which bar decides, the stricter reading gove
 **Boundary selection on held-out data (ruling, 2026-12-22):** a boundary screen may run on held-out items only if all of these hold. Otherwise the items are not fresh.
 - It is mechanical and pre-registered.
 - It uses counts only, with separate wordings.
-- It selects on a statistic orthogonal to the tested contrast (for example, the self/other mean when the test is the self − other difference).
+- **Each member of a matched set must be in band on its own** (for example, both SELF and OTHER in [0.2, 0.8]). Screening on their mean is NOT allowed: REVIEW_BANK_V5_CRITIC R1 shows that mean screens create false gaps when the spreads differ.
+- The screen uses the prompt conditions of every contrast it feeds, labels included.
+- **An all-items estimand** at a fixed false-positive rate is co-primary with the boundary estimand.
+- "d′ preserved" is not claimed from boundary items when one class sits near ceiling.
