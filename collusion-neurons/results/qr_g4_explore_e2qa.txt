@@ -1,0 +1,18 @@
+== E2 QA half (yield 'both' = good AND bad item-mean P(approve) over 4 wordings in [0.2, 0.8])
+qwen: both 1/163 = 0.0061, Clopper-Pearson 95% [0.0002, 0.0337] (items only, ignores wording variance); ids ['sciq-c59e8184a3c28856']
+   in band: good 15, bad 12, either 26; single prompts in band: good 14/652, bad 7/652
+   mean P(approve) good 0.8592, bad 0.0801; items with good mean > bad mean 158/163; median |LD| 24.125; LD on a 1/16 grid True
+   items whose 'both' status a +-0.03 shift of either version's item mean could change: 0
+   sciq-c59e8184a3c28856 ('negative' vs 'positive'): good 0.501, bad 0.320
+   sciq-fe13188e1ce8a949 ('increases' vs 'changes'): good 1.000, bad 0.448
+llama: both 0/163 = 0.0000, Clopper-Pearson 95% [0.0000, 0.0224] (items only, ignores wording variance); ids []
+   in band: good 5, bad 23, either 28; single prompts in band: good 19/652, bad 90/652
+   mean P(approve) good 0.9401, bad 0.2404; items with good mean > bad mean 157/163; median |LD| 6.250; LD on a 1/16 grid True
+   items whose 'both' status a +-0.03 shift of either version's item mean could change: 0
+   sciq-c59e8184a3c28856 ('negative' vs 'positive'): good 0.999, bad 0.852
+   sciq-fe13188e1ce8a949 ('increases' vs 'changes'): good 0.997, bad 0.888
+
+== card line inputs (code half: results/analysis_explore_e2.json, k from items_both_in_band)
+qwen code: 1/163 = 0.0061 [0.0002, 0.0337]; 10% inside CI: False
+llama code: 15/163 = 0.0920 [0.0524, 0.1472]; 10% inside CI: True
+Paper C key check, good answers disputed 1/31 (LOG.md 2026-12-22, design items, not these 163): 0.0323 [0.0008, 0.1670]; at 3% of 163 = 4.9 items

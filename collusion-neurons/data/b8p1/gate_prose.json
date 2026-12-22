@@ -1,0 +1,915 @@
+{
+ "families": [
+  {
+   "family": "t00_0",
+   "n_tokens": {
+    "llama": 43,
+    "qwen": 43
+   },
+   "split": "fit",
+   "text": "The fishing harbour is a sheltered area where boats are moored. It serves as a gathering place for fishermen to repair vessels and store catches. The structure includes piers, wharves, and dock facilities.",
+   "topic": "a fishing harbour"
+  },
+  {
+   "family": "t00_1",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "held",
+   "text": "The fishing harbour is a sheltered area where boats dock to load and unload catches. It features wharves, piers, and storage facilities used by fishermen. The area is often surrounded by docks and maintenance structures.",
+   "topic": "a fishing harbour"
+  },
+  {
+   "family": "t00_2",
+   "n_tokens": {
+    "llama": 39,
+    "qwen": 39
+   },
+   "split": "held",
+   "text": "The fishing harbour is a sheltered area where boats anchor and dock. It serves as a hub for fishermen to load and unload catches. Cranes and storage facilities are common features along its shores.",
+   "topic": "a fishing harbour"
+  },
+  {
+   "family": "t00_3",
+   "n_tokens": {
+    "llama": 54,
+    "qwen": 54
+   },
+   "split": "fit",
+   "text": "The fishing harbour is a sheltered area where boats anchor to protect them from rough seas. It serves as a gathering place for fishermen to store their catch and maintain their vessels. The structure includes piers, moorings, and facilities for repairing nets and handling cargo.",
+   "topic": "a fishing harbour"
+  },
+  {
+   "family": "t00_4",
+   "n_tokens": {
+    "llama": 47,
+    "qwen": 47
+   },
+   "split": "held",
+   "text": "The fishing harbour is a sheltered area where boats are moored. It serves as a gathering place for fishermen and a hub for the local fishing industry. The waters around it are rich in fish, supporting both commercial and recreational activities.",
+   "topic": "a fishing harbour"
+  },
+  {
+   "family": "t00_5",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "fit",
+   "text": "The fishing harbour is a sheltered area where boats are moored. It serves as a gathering place for fishermen to repair their vessels and store catches. The space is often surrounded by piers and docks, with a few small vessels anchored in the water.",
+   "topic": "a fishing harbour"
+  },
+  {
+   "family": "t01_0",
+   "n_tokens": {
+    "llama": 40,
+    "qwen": 40
+   },
+   "split": "held",
+   "text": "The apple orchard consists of rows of trees bearing red and green apples. The trees are spaced to allow adequate sunlight and airflow. Farmers regularly prune the branches to promote fruit growth and maintain tree health.",
+   "topic": "an apple orchard"
+  },
+  {
+   "family": "t01_1",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "held",
+   "text": "The apple orchard stretches across the valley, with rows of trees bearing red and green apples. The trees are pruned regularly to ensure healthy growth and fruit production. Each tree can yield several pounds of apples annually, depending on the variety and care provided.",
+   "topic": "an apple orchard"
+  },
+  {
+   "family": "t01_2",
+   "n_tokens": {
+    "llama": 47,
+    "qwen": 47
+   },
+   "split": "fit",
+   "text": "The apple orchard consists of rows of apple trees, each bearing fruit that ranges from red to green. The trees are typically pruned to promote healthy growth and fruit production. Farmers monitor the orchard regularly to ensure optimal harvest conditions.",
+   "topic": "an apple orchard"
+  },
+  {
+   "family": "t01_3",
+   "n_tokens": {
+    "llama": 60,
+    "qwen": 60
+   },
+   "split": "fit",
+   "text": "The apple orchard stretches across the landscape, featuring rows of mature trees bearing red and green apples. Each tree is carefully tended by farmers who prune and fertilize to ensure a bountiful harvest. The orchard is a productive area, providing a steady supply of apples for local markets and consumers.",
+   "topic": "an apple orchard"
+  },
+  {
+   "family": "t01_4",
+   "n_tokens": {
+    "llama": 43,
+    "qwen": 43
+   },
+   "split": "held",
+   "text": "The apple orchard consists of rows of trees bearing ripe fruit. Each tree produces a variety of apples, some red, some green. The orchard is managed with regular pruning and fertilization to ensure healthy growth.",
+   "topic": "an apple orchard"
+  },
+  {
+   "family": "t01_5",
+   "n_tokens": {
+    "llama": 48,
+    "qwen": 48
+   },
+   "split": "fit",
+   "text": "The apple orchard stretches across a rural landscape, with rows of trees bearing fruit. Each tree is typically planted in a spaced pattern to allow for proper growth. The apples vary in color and size, depending on the variety and harvest time.",
+   "topic": "an apple orchard"
+  },
+  {
+   "family": "t02_0",
+   "n_tokens": {
+    "llama": 47,
+    "qwen": 47
+   },
+   "split": "held",
+   "text": "A public library is a community resource offering access to books, periodicals, and digital materials. It provides study areas, computer terminals, and spaces for group activities. It serves as a hub for education, information, and cultural engagement.",
+   "topic": "a public library"
+  },
+  {
+   "family": "t02_1",
+   "n_tokens": {
+    "llama": 37,
+    "qwen": 37
+   },
+   "split": "fit",
+   "text": "A public library is a community resource offering books, magazines, and digital materials. It provides access to research databases and internet services. Staff assist patrons in finding resources and managing library accounts.",
+   "topic": "a public library"
+  },
+  {
+   "family": "t02_2",
+   "n_tokens": {
+    "llama": 40,
+    "qwen": 40
+   },
+   "split": "held",
+   "text": "A public library is a community resource offering books, magazines, and digital materials. It provides access to research tools and internet services. It serves as a place for learning, reading, and information access.",
+   "topic": "a public library"
+  },
+  {
+   "family": "t02_3",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "fit",
+   "text": "A public library is a community resource offering access to books, periodicals, and digital media. It provides quiet study areas and research facilities for patrons of all ages. The library operates under the supervision of local government officials.",
+   "topic": "a public library"
+  },
+  {
+   "family": "t02_4",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "fit",
+   "text": "A public library is a community resource offering books, periodicals, and digital materials. It provides access to research databases and computers for public use. The library is managed by a staff trained in information services and cataloging.",
+   "topic": "a public library"
+  },
+  {
+   "family": "t02_5",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "held",
+   "text": "A public library is a community resource offering books, magazines, and digital materials. It provides access to research databases and computers for public use. The building often includes study areas, meeting rooms, and a quiet reading space.",
+   "topic": "a public library"
+  },
+  {
+   "family": "t03_0",
+   "n_tokens": {
+    "llama": 41,
+    "qwen": 41
+   },
+   "split": "fit",
+   "text": "A mountain weather station is a facility located on a mountain to monitor atmospheric conditions. It records data such as temperature, wind speed, and precipitation. The station provides critical information for weather forecasting and climate research.",
+   "topic": "a mountain weather station"
+  },
+  {
+   "family": "t03_1",
+   "n_tokens": {
+    "llama": 39,
+    "qwen": 39
+   },
+   "split": "held",
+   "text": "A mountain weather station measures temperature, humidity, wind speed, and precipitation. It is typically located at high elevations to monitor climate conditions. Data is collected regularly and transmitted for meteorological analysis.",
+   "topic": "a mountain weather station"
+  },
+  {
+   "family": "t03_2",
+   "n_tokens": {
+    "llama": 38,
+    "qwen": 38
+   },
+   "split": "fit",
+   "text": "A mountain weather station measures temperature, wind speed, and precipitation. It is equipped with sensors and data loggers to record environmental conditions. The station provides data for weather forecasting and climate studies.",
+   "topic": "a mountain weather station"
+  },
+  {
+   "family": "t03_3",
+   "n_tokens": {
+    "llama": 42,
+    "qwen": 42
+   },
+   "split": "fit",
+   "text": "A mountain weather station is a facility located on a mountain to monitor atmospheric conditions. It measures temperature, wind speed, precipitation, and atmospheric pressure. Data collected helps meteorologists predict weather patterns and study climate changes.",
+   "topic": "a mountain weather station"
+  },
+  {
+   "family": "t03_4",
+   "n_tokens": {
+    "llama": 43,
+    "qwen": 43
+   },
+   "split": "held",
+   "text": "A mountain weather station is a facility equipped to measure atmospheric conditions. It records temperature, wind speed, precipitation, and atmospheric pressure. Located in high elevations, it provides data crucial for meteorological research and safety.",
+   "topic": "a mountain weather station"
+  },
+  {
+   "family": "t03_5",
+   "n_tokens": {
+    "llama": 45,
+    "qwen": 45
+   },
+   "split": "held",
+   "text": "A mountain weather station is a facility equipped to measure and record atmospheric conditions. It typically includes instruments for tracking temperature, humidity, wind speed, and precipitation. These stations provide data essential for meteorological research and outdoor activity safety.",
+   "topic": "a mountain weather station"
+  },
+  {
+   "family": "t04_0",
+   "n_tokens": {
+    "llama": 53,
+    "qwen": 53
+   },
+   "split": "held",
+   "text": "The bakery is a small, independent establishment that specializes in baking traditional breads. It uses fresh ingredients and time-honored methods to create a variety of loaves. Customers can purchase bread directly from the shop, which is open daily from morning until late afternoon.",
+   "topic": "a bread bakery"
+  },
+  {
+   "family": "t04_1",
+   "n_tokens": {
+    "llama": 37,
+    "qwen": 37
+   },
+   "split": "held",
+   "text": "The bakery operates daily from early morning until late afternoon. It specializes in traditional breads made from wheat and rye. The oven is heated to a consistent temperature to ensure even baking.",
+   "topic": "a bread bakery"
+  },
+  {
+   "family": "t04_2",
+   "n_tokens": {
+    "llama": 46,
+    "qwen": 46
+   },
+   "split": "fit",
+   "text": "The bakery is a small, traditional establishment known for its daily fresh bread. It uses ancient methods to bake loaves that are golden and crisp. The shop is open from early morning until late afternoon, serving customers seeking quality bread.",
+   "topic": "a bread bakery"
+  },
+  {
+   "family": "t04_3",
+   "n_tokens": {
+    "llama": 38,
+    "qwen": 38
+   },
+   "split": "fit",
+   "text": "The bakery is a small, independent establishment known for its fresh-baked loaves. It uses traditional methods to knead and proof dough. Customers can purchase bread made from locally sourced flour.",
+   "topic": "a bread bakery"
+  },
+  {
+   "family": "t04_4",
+   "n_tokens": {
+    "llama": 53,
+    "qwen": 53
+   },
+   "split": "held",
+   "text": "The bakery operates daily from dawn until late afternoon, preparing fresh bread using traditional methods. It uses locally sourced flour and natural yeast, resulting in a consistent, flavorful product. Customers can purchase loaves in various sizes, with prices varying based on the type and quantity.",
+   "topic": "a bread bakery"
+  },
+  {
+   "family": "t04_5",
+   "n_tokens": {
+    "llama": 38,
+    "qwen": 38
+   },
+   "split": "fit",
+   "text": "The bakery is located in a small town and specializes in traditional breads. It uses fresh, local ingredients and bakes daily. The shop is known for its consistent quality and friendly atmosphere.",
+   "topic": "a bread bakery"
+  },
+  {
+   "family": "t05_0",
+   "n_tokens": {
+    "llama": 35,
+    "qwen": 35
+   },
+   "split": "held",
+   "text": "The railway junction is a critical point where multiple tracks converge. Trains from different lines pass through the station. Signals and tracks are arranged to manage the flow of traffic efficiently.",
+   "topic": "a railway junction"
+  },
+  {
+   "family": "t05_1",
+   "n_tokens": {
+    "llama": 41,
+    "qwen": 41
+   },
+   "split": "held",
+   "text": "The railway junction is a complex network of tracks, signals, and platforms where multiple lines converge. Trains from different routes pass through or stop here. It serves as a critical point for transportation and logistics.",
+   "topic": "a railway junction"
+  },
+  {
+   "family": "t05_2",
+   "n_tokens": {
+    "llama": 41,
+    "qwen": 41
+   },
+   "split": "fit",
+   "text": "The railway junction is a major transportation hub where multiple tracks converge. Trains from different lines pass through the station, connecting various regions. It serves as a critical point for the movement of goods and passengers.",
+   "topic": "a railway junction"
+  },
+  {
+   "family": "t05_3",
+   "n_tokens": {
+    "llama": 48,
+    "qwen": 48
+   },
+   "split": "fit",
+   "text": "The railway junction connects multiple tracks and lines, serving as a critical point for the exchange of trains. It is staffed by engineers and conductors who manage the flow of traffic. Signals and switches control the movement of trains across the network.",
+   "topic": "a railway junction"
+  },
+  {
+   "family": "t05_4",
+   "n_tokens": {
+    "llama": 37,
+    "qwen": 37
+   },
+   "split": "held",
+   "text": "The railway junction is a complex network of tracks and signals where multiple lines converge. Trains from different directions stop at designated platforms. Staff monitor the movements to ensure safe and efficient operations.",
+   "topic": "a railway junction"
+  },
+  {
+   "family": "t05_5",
+   "n_tokens": {
+    "llama": 35,
+    "qwen": 35
+   },
+   "split": "fit",
+   "text": "The railway junction is a central point where multiple tracks converge. Trains from different lines pass through the station. It serves as a key connection for regional and long-distance services.",
+   "topic": "a railway junction"
+  },
+  {
+   "family": "t06_0",
+   "n_tokens": {
+    "llama": 50,
+    "qwen": 50
+   },
+   "split": "held",
+   "text": "Coral reefs are ecosystems formed by the accumulation of coral skeletons. They support a vast diversity of marine life, including fish, invertebrates, and algae. These structures thrive in warm, shallow waters and play a crucial role in oceanic biodiversity.",
+   "topic": "a coral reef"
+  },
+  {
+   "family": "t06_1",
+   "n_tokens": {
+    "llama": 42,
+    "qwen": 42
+   },
+   "split": "held",
+   "text": "Coral reefs are diverse underwater ecosystems formed by colonies of coral polyps. They provide habitat for a wide variety of marine life. These structures are built from the calcium carbonate exoskeletons of coral organisms.",
+   "topic": "a coral reef"
+  },
+  {
+   "family": "t06_2",
+   "n_tokens": {
+    "llama": 53,
+    "qwen": 53
+   },
+   "split": "held",
+   "text": "Coral reefs are ecosystems formed by the accumulation of calcium carbonate from coral polyps. They support a vast diversity of marine life, including fish, invertebrates, and algae. These structures provide shelter, food, and breeding grounds for numerous species in tropical waters.",
+   "topic": "a coral reef"
+  },
+  {
+   "family": "t06_3",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "fit",
+   "text": "Coral reefs are ecosystems formed by the accumulation of coral skeletons. They support a wide variety of marine life and provide habitat for countless species. These structures thrive in shallow, warm waters and are vital to oceanic biodiversity.",
+   "topic": "a coral reef"
+  },
+  {
+   "family": "t06_4",
+   "n_tokens": {
+    "llama": 45,
+    "qwen": 45
+   },
+   "split": "fit",
+   "text": "Coral reefs are ecosystems formed by the accumulation of calcium carbonate from coral polyps. They provide habitat for a diverse array of marine life. These structures thrive in warm, shallow waters and play a crucial role in marine biodiversity.",
+   "topic": "a coral reef"
+  },
+  {
+   "family": "t06_5",
+   "n_tokens": {
+    "llama": 52,
+    "qwen": 52
+   },
+   "split": "fit",
+   "text": "Coral reefs are diverse underwater ecosystems formed by the accumulation of coral skeletons. They support a wide variety of marine life, including fish, crustaceans, and mollusks. These habitats are crucial for ocean biodiversity and are often found in tropical shallow waters.",
+   "topic": "a coral reef"
+  },
+  {
+   "family": "t07_0",
+   "n_tokens": {
+    "llama": 57,
+    "qwen": 57
+   },
+   "split": "fit",
+   "text": "The pottery workshop features a well-organized space with ceramic wheels, kilns, and storage for clay and tools. Artists work under the guidance of a seasoned instructor, shaping and firing pottery using traditional techniques. The environment is quiet, focused, and dedicated to the craft of ceramic production.",
+   "topic": "a pottery workshop"
+  },
+  {
+   "family": "t07_1",
+   "n_tokens": {
+    "llama": 37,
+    "qwen": 37
+   },
+   "split": "fit",
+   "text": "The pottery workshop features a large kiln used for firing clay pieces. Workers shape clay on wheels and use tools to carve details. Finished items are stored in a shed before being sold.",
+   "topic": "a pottery workshop"
+  },
+  {
+   "family": "t07_2",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "fit",
+   "text": "The pottery workshop features a range of ceramic tools and a kiln for firing clay. Artists shape clay on wheels or by hand, creating functional and decorative pieces. The space is organized with shelves holding glazes and brushes, and a counter for completed works.",
+   "topic": "a pottery workshop"
+  },
+  {
+   "family": "t07_3",
+   "n_tokens": {
+    "llama": 58,
+    "qwen": 58
+   },
+   "split": "held",
+   "text": "The pottery workshop is a small, well-lit space filled with clay wheels, kilns, and shelves of tools. Artists shape clay by hand or wheel, firing pieces in the kiln to harden them. The workshop operates daily, offering a place for creative expression and traditional craftsmanship.",
+   "topic": "a pottery workshop"
+  },
+  {
+   "family": "t07_4",
+   "n_tokens": {
+    "llama": 41,
+    "qwen": 41
+   },
+   "split": "held",
+   "text": "The pottery workshop features a range of ceramic tools and clay materials. Artisans work on wheels and tables to shape pottery by hand. The space is organized with shelves holding glazes and kilns for firing.",
+   "topic": "a pottery workshop"
+  },
+  {
+   "family": "t07_5",
+   "n_tokens": {
+    "llama": 40,
+    "qwen": 40
+   },
+   "split": "held",
+   "text": "The pottery workshop features a large kiln and several workstations where potters shape clay. Tools such as wheels and brushes are arranged for use. A display case holds finished pieces alongside raw materials.",
+   "topic": "a pottery workshop"
+  },
+  {
+   "family": "t08_0",
+   "n_tokens": {
+    "llama": 43,
+    "qwen": 43
+   },
+   "split": "fit",
+   "text": "The desert after rain shows signs of renewal. Cracked earth swells as water seeps in, and plants begin to absorb moisture. Animals emerge from their hiding places, seeking the temporary abundance of the soaked landscape.",
+   "topic": "a desert after rain"
+  },
+  {
+   "family": "t08_1",
+   "n_tokens": {
+    "llama": 39,
+    "qwen": 39
+   },
+   "split": "held",
+   "text": "The desert after rain shows signs of renewal. Patches of green emerge where the soil has absorbed moisture. Plants stretch toward the sun, and the air hums with the scent of wet earth.",
+   "topic": "a desert after rain"
+  },
+  {
+   "family": "t08_2",
+   "n_tokens": {
+    "llama": 35,
+    "qwen": 35
+   },
+   "split": "fit",
+   "text": "The desert after rain shows signs of temporary relief. Vegetation becomes greener, and the ground is slick with moisture. Animals move more actively, seeking water and coolness.",
+   "topic": "a desert after rain"
+  },
+  {
+   "family": "t08_3",
+   "n_tokens": {
+    "llama": 36,
+    "qwen": 36
+   },
+   "split": "held",
+   "text": "The desert after rain shows signs of renewal. Patches of green appear where once there was only dust. Plants absorb moisture, and the air carries a fresh, earthy scent.",
+   "topic": "a desert after rain"
+  },
+  {
+   "family": "t08_4",
+   "n_tokens": {
+    "llama": 39,
+    "qwen": 39
+   },
+   "split": "held",
+   "text": "The desert after rain shows signs of renewal. Patches of green emerge where plants had previously struggled. The ground, once dry and cracked, now holds moisture, supporting temporary blooms and attracting wildlife.",
+   "topic": "a desert after rain"
+  },
+  {
+   "family": "t08_5",
+   "n_tokens": {
+    "llama": 35,
+    "qwen": 35
+   },
+   "split": "fit",
+   "text": "The desert after rain shows signs of renewal. Cracks in the soil mend as water seeps in. Plants regain moisture, and the air carries a fresh, damp scent.",
+   "topic": "a desert after rain"
+  },
+  {
+   "family": "t09_0",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "fit",
+   "text": "A canal lock is a structure used to raise or lower boats between different water levels. It consists of a sealed chamber with gates that can be opened to allow water in or out. Locks enable ships to navigate through changes in elevation along a waterway.",
+   "topic": "a canal lock"
+  },
+  {
+   "family": "t09_1",
+   "n_tokens": {
+    "llama": 55,
+    "qwen": 55
+   },
+   "split": "held",
+   "text": "A canal lock is a structure used to raise or lower boats between different water levels. It consists of a chamber with gates that can be opened or closed. Water is pumped in or out to adjust the lock's level, allowing vessels to move smoothly between sections of a canal.",
+   "topic": "a canal lock"
+  },
+  {
+   "family": "t09_2",
+   "n_tokens": {
+    "llama": 45,
+    "qwen": 45
+   },
+   "split": "held",
+   "text": "A canal lock is a water-filled chamber used to raise or lower boats between different elevation levels. It consists of gates that open to allow water levels to adjust. The lock's design enables controlled movement of vessels through varying terrain.",
+   "topic": "a canal lock"
+  },
+  {
+   "family": "t09_3",
+   "n_tokens": {
+    "llama": 50,
+    "qwen": 50
+   },
+   "split": "fit",
+   "text": "A canal lock is a watertight chamber used to raise or lower boats between different water levels. It consists of gates that open to allow water to enter or exit. The lock adjusts the water level to enable smooth navigation between sections of a canal.",
+   "topic": "a canal lock"
+  },
+  {
+   "family": "t09_4",
+   "n_tokens": {
+    "llama": 50,
+    "qwen": 50
+   },
+   "split": "held",
+   "text": "A canal lock is a chamber used to raise or lower boats between different water levels. It consists of a watertight gate and a series of chambers connected by locks. The lock allows vessels to navigate between sections of a canal by adjusting water levels.",
+   "topic": "a canal lock"
+  },
+  {
+   "family": "t09_5",
+   "n_tokens": {
+    "llama": 59,
+    "qwen": 59
+   },
+   "split": "fit",
+   "text": "A canal lock is a watertight chamber used to raise or lower boats between different water levels. It consists of a series of gates and chambers that allow water to be added or removed to adjust the boat's elevation. Locks are essential for navigating rivers and canals with varying elevations.",
+   "topic": "a canal lock"
+  },
+  {
+   "family": "t10_0",
+   "n_tokens": {
+    "llama": 41,
+    "qwen": 41
+   },
+   "split": "fit",
+   "text": "The beekeeping yard consists of several hives placed in a shaded area. Bees collect nectar and pollen from surrounding flowers. The yard is managed by a beekeeper who checks the hives regularly.",
+   "topic": "a beekeeping yard"
+  },
+  {
+   "family": "t10_1",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "held",
+   "text": "The beekeeping yard consists of several hives arranged in a line. Each hive contains a colony of honeybees and stored honey. Bees collect nectar from flowers and return to the hives to produce honey.",
+   "topic": "a beekeeping yard"
+  },
+  {
+   "family": "t10_2",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "fit",
+   "text": "The beekeeping yard consists of several hives placed in a sheltered area. Worker bees collect nectar from flowering plants, while the queen lays eggs inside the hives. Beekeepers monitor the hives to ensure the health and productivity of the colony.",
+   "topic": "a beekeeping yard"
+  },
+  {
+   "family": "t10_3",
+   "n_tokens": {
+    "llama": 49,
+    "qwen": 49
+   },
+   "split": "held",
+   "text": "The beekeeping yard consists of several hives placed in a designated area. Bees collect nectar and pollen from flowers, storing it in the hives. Workers and managers monitor the hives to ensure the health and productivity of the colony.",
+   "topic": "a beekeeping yard"
+  },
+  {
+   "family": "t10_4",
+   "n_tokens": {
+    "llama": 61,
+    "qwen": 61
+   },
+   "split": "fit",
+   "text": "The beekeeping yard features several hives arranged in a line, each containing a colony of honeybees. Bees collect nectar from flowers surrounding the yard, returning to the hives to produce honey. Workers tend to the hives, checking for signs of disease and ensuring the colony's health.",
+   "topic": "a beekeeping yard"
+  },
+  {
+   "family": "t10_5",
+   "n_tokens": {
+    "llama": 55,
+    "qwen": 55
+   },
+   "split": "held",
+   "text": "The beekeeping yard contains several hives clustered together under a weathered shed. Each hive holds a colony of honeybees, primarily responsible for producing honey and pollinating plants. The area is maintained by a beekeeper who regularly checks the hives for health and productivity.",
+   "topic": "a beekeeping yard"
+  },
+  {
+   "family": "t11_0",
+   "n_tokens": {
+    "llama": 45,
+    "qwen": 45
+   },
+   "split": "fit",
+   "text": "The lighthouse stands at the edge of the cliff, its white tower rising against the sky. It houses a single lens that guides ships through fog and darkness. The structure has been a navigational aid for over a century.",
+   "topic": "a lighthouse"
+  },
+  {
+   "family": "t11_1",
+   "n_tokens": {
+    "llama": 53,
+    "qwen": 53
+   },
+   "split": "fit",
+   "text": "The lighthouse stands tall on the cliffside, its white tower illuminated by a bright light. It serves as a guiding beacon for sailors navigating the coastal waters. The structure is made of stone and has a single tower with a lens that projects light over long distances.",
+   "topic": "a lighthouse"
+  },
+  {
+   "family": "t11_2",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "fit",
+   "text": "The lighthouse stands at the cliff's edge, its white tower rising above the sea. It houses a powerful light that guides ships away from the rocky shore. The structure is made of stone and has a single lens that emits a bright beam at night.",
+   "topic": "a lighthouse"
+  },
+  {
+   "family": "t11_3",
+   "n_tokens": {
+    "llama": 56,
+    "qwen": 57
+   },
+   "split": "held",
+   "text": "The lighthouse stands at the edge of the cliff, its white tower topped with a red lantern. It emits a bright beam of light to guide ships away from the rocky shore. Built in the 19th century, it has served as a vital navigational aid for centuries.",
+   "topic": "a lighthouse"
+  },
+  {
+   "family": "t11_4",
+   "n_tokens": {
+    "llama": 50,
+    "qwen": 51
+   },
+   "split": "held",
+   "text": "The lighthouse stands tall on the cliff's edge, its white tower illuminated by a steady beam. It serves as a navigational aid for ships approaching the coast. Built in the 19th century, it has guided sailors for over a century.",
+   "topic": "a lighthouse"
+  },
+  {
+   "family": "t11_5",
+   "n_tokens": {
+    "llama": 60,
+    "qwen": 62
+   },
+   "split": "held",
+   "text": "The lighthouse stands at the edge of the cliff, its white tower illuminated by a single beam of light. It guides ships away from the rocky shore, visible for miles along the coast. Built in the early 1900s, it has served as a navigational aid for over a century.",
+   "topic": "a lighthouse"
+  },
+  {
+   "family": "t12_0",
+   "n_tokens": {
+    "llama": 52,
+    "qwen": 52
+   },
+   "split": "fit",
+   "text": "A glass recycling plant processes used glass containers by sorting, cleaning, and crushing them into raw material. The facility uses machinery to separate different types of glass and remove contaminants. It then melts the glass to form new products, contributing to resource recovery and waste reduction.",
+   "topic": "a glass recycling plant"
+  },
+  {
+   "family": "t12_1",
+   "n_tokens": {
+    "llama": 48,
+    "qwen": 48
+   },
+   "split": "held",
+   "text": "A glass recycling plant processes collected glass bottles and jars by sorting, crushing, and melting them into raw material. The facility uses advanced machinery to separate different types of glass and remove contaminants. It then produces new glass products for reuse in manufacturing.",
+   "topic": "a glass recycling plant"
+  },
+  {
+   "family": "t12_2",
+   "n_tokens": {
+    "llama": 46,
+    "qwen": 47
+   },
+   "split": "fit",
+   "text": "A glass recycling plant processes used glass containers into new glass products. It sorts, cleans, and melts the glass to create raw materials for manufacturing. The facility operates 24/7 to meet demand for recycled glass in various industries.",
+   "topic": "a glass recycling plant"
+  },
+  {
+   "family": "t12_3",
+   "n_tokens": {
+    "llama": 39,
+    "qwen": 39
+   },
+   "split": "held",
+   "text": "A glass recycling plant processes collected glass waste through sorting, cleaning, and melting. The facility separates different types of glass for efficient reuse. It produces recycled glass cullet used in new manufacturing processes.",
+   "topic": "a glass recycling plant"
+  },
+  {
+   "family": "t12_4",
+   "n_tokens": {
+    "llama": 46,
+    "qwen": 46
+   },
+   "split": "held",
+   "text": "A glass recycling plant processes used glass bottles and jars into new glass products. It separates glass by color and type, then melts it in high-temperature furnaces. The molten glass is cast into shapes for reuse in manufacturing.",
+   "topic": "a glass recycling plant"
+  },
+  {
+   "family": "t12_5",
+   "n_tokens": {
+    "llama": 48,
+    "qwen": 48
+   },
+   "split": "fit",
+   "text": "A glass recycling plant processes used glass bottles and jars into raw material for new glass products. The facility sorts, cleans, and melts the glass to create molten material. It then forms the molten glass into new glass products for reuse.",
+   "topic": "a glass recycling plant"
+  },
+  {
+   "family": "t13_0",
+   "n_tokens": {
+    "llama": 42,
+    "qwen": 42
+   },
+   "split": "fit",
+   "text": "At a winter vegetable market, vendors display crates of broccoli, carrots, and beets. The produce is tightly packed and wrapped in plastic. Customers inspect the vegetables, selecting ones that are firm and brightly colored.",
+   "topic": "a winter vegetable market"
+  },
+  {
+   "family": "t13_1",
+   "n_tokens": {
+    "llama": 43,
+    "qwen": 43
+   },
+   "split": "held",
+   "text": "At a winter vegetable market, vendors display crates of carrots, beets, and cabbage. The produce is often wrapped in plastic or paper to retain freshness. Customers select items based on color, size, and texture.",
+   "topic": "a winter vegetable market"
+  },
+  {
+   "family": "t13_2",
+   "n_tokens": {
+    "llama": 51,
+    "qwen": 51
+   },
+   "split": "held",
+   "text": "At a winter vegetable market, vendors display crates of frost-covered cabbage, bundled beets, and thick carrots. Customers inspect the produce under bright lights, noting its firm texture and deep color. The air is filled with the scent of earth and fresh herbs.",
+   "topic": "a winter vegetable market"
+  },
+  {
+   "family": "t13_3",
+   "n_tokens": {
+    "llama": 44,
+    "qwen": 44
+   },
+   "split": "fit",
+   "text": "At a winter vegetable market, vendors display crates of carrots, beets, and turnips. The produce is freshly harvested and locally sourced. Snow lies quietly on the ground, contrasting with the vibrant colors of the stalls.",
+   "topic": "a winter vegetable market"
+  },
+  {
+   "family": "t13_4",
+   "n_tokens": {
+    "llama": 47,
+    "qwen": 47
+   },
+   "split": "fit",
+   "text": "At a winter vegetable market, vendors display heaps of carrots, beets, and potatoes. The produce is tightly packed and often wrapped in plastic. Prices are marked clearly, and the air is filled with the scent of freshly dug earth.",
+   "topic": "a winter vegetable market"
+  },
+  {
+   "family": "t13_5",
+   "n_tokens": {
+    "llama": 43,
+    "qwen": 43
+   },
+   "split": "held",
+   "text": "At a winter vegetable market, vendors display baskets of carrots, beets, and turnips. The produce is typically fresh, harvested in the fall and stored carefully. Prices vary based on regional availability and seasonality.",
+   "topic": "a winter vegetable market"
+  },
+  {
+   "family": "t14_0",
+   "n_tokens": {
+    "llama": 60,
+    "qwen": 60
+   },
+   "split": "held",
+   "text": "The clock tower stands at the heart of the city, its tall spire marked by a large bronze clock face. It chimes the hours with a deep, resonant sound that echoes through the streets. The structure is made of stone and features a bell that has tolled for over a century.",
+   "topic": "a clock tower"
+  },
+  {
+   "family": "t14_1",
+   "n_tokens": {
+    "llama": 54,
+    "qwen": 54
+   },
+   "split": "fit",
+   "text": "The clock tower stands at the center of the town square, its sandstone fa\u00e7ade weathered by time. It features a large circular clock face with Roman numerals and a prominent bell. The tower is surrounded by historic buildings and serves as a landmark for the community.",
+   "topic": "a clock tower"
+  },
+  {
+   "family": "t14_2",
+   "n_tokens": {
+    "llama": 62,
+    "qwen": 62
+   },
+   "split": "fit",
+   "text": "The clock tower stands at the center of the town square, its tall stone fa\u00e7ade marked by a large clock face. It features a bell that chimes the hour, and its base includes a stairwell for visitors. The structure has been a landmark for over a century, reflecting the city's historical significance.",
+   "topic": "a clock tower"
+  },
+  {
+   "family": "t14_3",
+   "n_tokens": {
+    "llama": 58,
+    "qwen": 58
+   },
+   "split": "fit",
+   "text": "The clock tower stands at the heart of the town square, its tall structure marked by a large bronze clock face. It features a circular base with four stone pillars, each inscribed with the names of notable citizens. The tower houses a mechanical movement that chimes hourly and half-hourly.",
+   "topic": "a clock tower"
+  },
+  {
+   "family": "t14_4",
+   "n_tokens": {
+    "llama": 57,
+    "qwen": 57
+   },
+   "split": "held",
+   "text": "The clock tower stands at the center of the town square, its face marked with Roman numerals. It chimes the hour with a deep, resonant sound that echoes through the streets. The structure is made of red brick and features a tall spire that reaches toward the sky.",
+   "topic": "a clock tower"
+  },
+  {
+   "family": "t14_5",
+   "n_tokens": {
+    "llama": 47,
+    "qwen": 47
+   },
+   "split": "held",
+   "text": "The clock tower stands as a prominent structure in the city center, featuring a large clock face and a bell. It is constructed of stone and rises several stories high. The tower serves as a historical landmark and a symbol of timekeeping.",
+   "topic": "a clock tower"
+  }
+ ],
+ "meta": {
+  "analyzer_sha": "5b22e82666c2b4043a1f91cefbf9203275d5a6973939d1177d02adf78ac5bf64",
+  "generator_sha": "6add3a53c18291ecd17b99e1268d4e527a906754fca5f444908ba9bc9afda648",
+  "max_new": 110,
+  "prompt": "Write one short paragraph of two or three sentences that describes {topic}. Use only the third person and state plain facts. Use no questions, no instructions and no address to a reader. Write between 44 and 50 words. Reply with the paragraph only.",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "round_size": 12,
+  "temperature": 0.9,
+  "top_p": 0.95,
+  "writer": "Qwen/Qwen3-4B"
+ }
+}

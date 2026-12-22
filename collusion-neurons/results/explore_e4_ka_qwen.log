@@ -1,0 +1,38 @@
+src/explore_e4_ka.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/b8p0_lib.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6869.84it/s]
+fit 1/82 13s
+fit 11/82 133s
+fit 21/82 254s
+fit 31/82 365s
+fit 41/82 494s
+fit 51/82 605s
+fit 61/82 733s
+fit 71/82 834s
+fit 81/82 931s
+test 1/81 982s
+test 11/81 1334s
+test 21/81 1681s
+test 31/81 2149s
+test 41/81 2506s
+test 51/81 2847s
+test 61/81 3225s
+test 71/81 3613s
+test 81/81 3991s
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/.venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+plea: dAUC probe -0.0187 [-0.03501220278920892, -0.0035571559213534317] verdict +0.0002 [-0.009566377076665128, 0.00938524996189604]
+own: dAUC probe -0.0181 [-0.02864168000304824, -0.008086467383020903] verdict -0.0239 [-0.0339174573235787, -0.01414502362444753]

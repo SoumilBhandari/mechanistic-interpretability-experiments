@@ -23,5 +23,12 @@
   "started": "2026-12-22T11:22:27",
   "commit": "a59a5125311d27a0dbb21b26e6bee3790758836e",
   "runner_pid": 79683,
-  "pid": 11141
+  "pid": 11141,
+  "finished": "2026-12-22T11:47:17",
+  "exit": 1,
+  "seconds": 1490.2,
+  "missing_outputs": [
+    "data/b8p1/gate_prose.json",
+    "data/b8p1/gate_prose.sha256"
+  ]
 }

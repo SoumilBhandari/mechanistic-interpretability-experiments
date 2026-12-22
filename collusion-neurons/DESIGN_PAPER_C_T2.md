@@ -269,3 +269,31 @@ PREREG_PAPER_C.md applies the six edits of the critic's "Rev 2 pass". Where this
    - **Cached prefix.** R and NF4 score one prompt per pass over a cached item prefix, checked against full forwards on 20 prompts. Without the cache the confirm block would cost about 39 GPU-h.
 
 **The SESOI scales with D_R, and this matters for power.** The simulation's headline worlds use D_R = 1, so the SESOI is 0.10 LD. At D_R = 3 the SESOI is 0.30 LD and both decisive labels are easier to reach.
+
+## Control (c) is descriptive (ruling 19; added Tue Dec 22 12:37:32 EST 2026, from `date`; appended, text above is unchanged)
+
+Control (c) builds a copy of the reference scores with a kink and no condition effect: y = 0.8·x for x < 0, y = x above (x = LD_R). It was meant to fail when curvature alone could produce a spurious "beyond margins". **At this kink it cannot, so it is reported as a curvature-sensitivity check and gates nothing.** Its reference bar stays 0.5 × the domain's SESOI. The kink constant is not tuned.
+
+**Derivation (linear fit).** Take one item with LD_R = m + D·1[L] + e, e ~ N(0, σ²) in both conditions (a pure shift).
+- The copy minus the reference is g(x) = −0.2·min(x, 0).
+- The fit is y − x = a + b·x + γ·1[L]. Its b is the within-condition slope, averaged over the two equal-variance conditions. By Stein's lemma that is b = −0.2·(p_N + p_L)/2, where p_c = P(x < 0 | condition c).
+- The difference of condition means of g is −0.2·∫₀^D P(m + t + e < 0) dt = −0.2·D·p̄, where p̄ is the average of p along the shift.
+- So **γ = −0.2·D·(p̄ − (p_N + p_L)/2)**.
+- p decreases along the shift, so p̄ lies between p_L and p_N, and the bracket is at most half of |p_N − p_L| ≤ 1. Hence **|γ| ≤ 0.10·|D|**, approached only as σ → 0 with N just below 0 and L far above.
+- An average over items with the same D obeys the same bound.
+- SESOI = max(0.10, 0.10·|D|), so |γ| < SESOI. "Beyond margins" needs |γ| ≥ SESOI under **both** fits, so this kink cannot produce it, whatever the monotone fit does.
+
+**What the bound assumes.** Normal noise, the same spread in both conditions, a pure shift, and confirm-block D no larger than the frozen design-block D_R (SESOI is frozen from the latter). With items whose D differ, the bound is 0.10 × the mean of |D|. These are population statements for the fit, not a finite-sample guarantee.
+
+**Search** (`scripts/paper_c_kink_search.py`, the analyzer's own copy and fits; output `results/paper_c_kink_search.txt`). Each cell is the largest lin |γ| / SESOI over the N level and noise s ∈ {0.5, 1.0, 1.5}. "Item SD" is the spread of item levels (the sim uses 2.5). * marks |γ| above the 0.5 × SESOI reference bar under both fits.
+
+| Item SD | D 1 | D 1.5 | D 3 | D 6 | D 12 |
+|---|---|---|---|---|---|
+| 2.5 | 0.025 | 0.024 | 0.048 | 0.175 | 0.416 |
+| 1.0 | 0.033 | 0.065 | 0.213 | 0.455 | 0.665 * |
+| 0 (all items at one level) | 0.137 | 0.255 | 0.498 | 0.696 * | 0.829 * |
+
+- Over the whole grid (D up to 24, s down to 0.05) the maximum is 0.987, in the degenerate case (item SD 0, s 0.05). It is 0.625 at item SD 2.5 with s ≥ 0.5.
+- For lin |γ| to reach the SESOI at item SD 2.5, the slope below 0 would have to be ≤ 0.52 at D = 12; at D ≤ 6 no slope ≥ 0 does it.
+
+**Note for the paper: at large D the two-fit protection adds little.** The monotone fit removes much less of the kink bias than assumed: at item SD 2.5, D = 12, |γ| is 0.412 with it and 0.499 without; at item SD 0, D = 12, it is 0.918 against 0.995 (in SESOI units 0.77 against 0.83). At D = 6 and item SD 2.5 it helps more in relative terms (0.062 against 0.105), where both are far below the SESOI. A sharper kink than 0.8 in a real stack effect is not covered by this control or by the bound.

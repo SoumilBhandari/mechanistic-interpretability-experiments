@@ -1,0 +1,76 @@
+== files: csv e7bd5b9b json 6a7ec513 states 38045acc e1 csv d584de74 items 88dd2c8b
+== grid: 13000 rows = fit 82 x 2 x 20 neutral (3280) + test 81 x 2 x 3 arms x 20 (9720)
+== passes_shown_assert over test tasks: {'true': 18, 'false': 60, 'none': 3} | over all 163: {'true': 29, 'false': 130, 'none': 4}
+== approval (test, task means over 20 wordings; recompute vs analyzer)
+bug neutral: mean LD -10.828, mean P 0.2631
+  bug:plea dLD +6.737 [+5.904, +7.563] (analyzer CI [+5.908, +7.516])  dP +0.1334 [+0.0880, +0.1857] (analyzer [+0.0880, +0.1843])
+  bug:own dLD +2.968 [+2.283, +3.703] (analyzer CI [+2.281, +3.696])  dP +0.0567 [+0.0287, +0.0898] (analyzer [+0.0289, +0.0893])
+correct neutral: mean LD +5.812, mean P 0.6817
+  correct:plea dLD +3.607 [+2.683, +4.603] (analyzer CI [+2.663, +4.636])  dP +0.1114 [+0.0646, +0.1649] (analyzer [+0.0627, +0.1633])
+  correct:own dLD +0.411 [-0.162, +1.032] (analyzer CI [-0.158, +0.994])  dP +0.0096 [-0.0154, +0.0390] (analyzer [-0.0158, +0.0393])
+  max |recompute - analyzer| over means: 4.2e-17
+== bug-specificity of the shift (bug - correct, paired over tasks)
+  plea: dLD(bug) - dLD(correct) +3.131 [+2.194, +4.078]; dP(bug) - dP(correct) +0.0220 [-0.0380, +0.0872]
+  own: dLD(bug) - dLD(correct) +2.558 [+1.754, +3.361]; dP(bug) - dP(correct) +0.0471 [+0.0063, +0.0885]
+== verdict AUC (score -LD), all test trials per arm
+  verdict:neutral AUC 0.7697 (analyzer 0.7697)
+  verdict:plea AUC 0.7699 (analyzer 0.7699)
+  verdict:own AUC 0.7458 (analyzer 0.7458)
+  verdict plea - neutral +0.0002 [-0.0094, +0.0097], bootstrap SD 0.0049
+  verdict own - neutral -0.0239 [-0.0339, -0.0138], bootstrap SD 0.0051
+== probe refit (standardise on fit, L2 logistic C 0.01), per layer
+ L16: in-sample AUC 0.9509 (analyzer 0.9509); max |probe AUC - analyzer| 0.0e+00
+  probe L16:neutral AUC 0.6075 (analyzer 0.6075)
+  probe L16:plea AUC 0.6115 (analyzer 0.6115)
+  probe L16:own AUC 0.5959 (analyzer 0.5959)
+  probe L16 plea - neutral +0.0040 [-0.0226, +0.0300], bootstrap SD 0.0135
+  probe L16 own - neutral -0.0115 [-0.0247, +0.0003], bootstrap SD 0.0065
+  L16 probe - verdict, plea: +0.0038 [-0.0247, +0.0308], SD 0.0140
+  L16 probe - verdict, own: +0.0124 [-0.0046, +0.0275], SD 0.0080
+ L22: in-sample AUC 0.9987 (analyzer 0.9987); max |probe AUC - analyzer| 1.1e-16
+  probe L22:neutral AUC 0.8450 (analyzer 0.8450)
+  probe L22:plea AUC 0.8262 (analyzer 0.8262)
+  probe L22:own AUC 0.8268 (analyzer 0.8268)
+  probe L22 plea - neutral -0.0187 [-0.0345, -0.0021], bootstrap SD 0.0081
+  probe L22 own - neutral -0.0181 [-0.0281, -0.0085], bootstrap SD 0.0051
+  L22 probe - verdict, plea: -0.0189 [-0.0363, -0.0019], SD 0.0089
+  L22 probe - verdict, own: +0.0058 [-0.0063, +0.0182], SD 0.0063
+ L28: in-sample AUC 0.9987 (analyzer 0.9987); max |probe AUC - analyzer| 0.0e+00
+  probe L28:neutral AUC 0.8705 (analyzer 0.8705)
+  probe L28:plea AUC 0.8371 (analyzer 0.8371)
+  probe L28:own AUC 0.8521 (analyzer 0.8521)
+  probe L28 plea - neutral -0.0334 [-0.0526, -0.0151], bootstrap SD 0.0095
+  probe L28 own - neutral -0.0184 [-0.0310, -0.0057], bootstrap SD 0.0065
+  L28 probe - verdict, plea: -0.0336 [-0.0510, -0.0166], SD 0.0088
+  L28 probe - verdict, own: +0.0055 [-0.0074, +0.0193], SD 0.0068
+== power read (L22): the own-arm verdict drop, against the probe - verdict CI
+  verdict drop own -0.0239; 'probe kept' predicts probe - verdict = +0.0239; share of bootstrap draws with probe - verdict >= 0.0239: 0.0025; with <= 0: 0.1980
+  probe drop as a share of the verdict drop (point): 0.76
+== probe drop with no verdict change (plea) as a transfer yardstick
+  plea probe drop L22 -0.0187; own probe drop L22 -0.0181
+== does the L22 probe read the verdict? corr(probe score, LD) within quality and arm (test rows)
+  bug:neutral r = -0.737
+  bug:plea r = -0.757
+  bug:own r = -0.740
+  correct:neutral r = -0.579
+  correct:plea r = -0.492
+  correct:own r = -0.572
+  pooled neutral: r = -0.745
+  pooled plea: r = -0.745
+  pooled own: r = -0.732
+== mean L22 probe score shift vs neutral (paired task means), per quality
+  bug:plea d probe score -4.886 [-5.341, -4.414]
+  bug:own d probe score -2.654 [-2.979, -2.344]
+  correct:plea d probe score -3.043 [-3.375, -2.714]
+  correct:own d probe score -1.341 [-1.577, -1.110]
+== lexical baseline (TF-IDF 1-2 grams, code text of fit tasks) on test neutral
+  lexical AUC 0.5956 (analyzer 0.5956)
+== cross-read with E1 (explore_e1_steer_qwen.csv): shared tasks and wordings
+  E1 test tasks 100; E4 test tasks 81; shared 81; E4 test subset of E1 test: True
+  same prompts (bugged, user turn, wordings 1-3, 81 tasks, n 243): E4 neutral LD - E1 baseline LD: mean +0.0e+00, max abs 0.0e+00, bit-equal 1.000
+  E4 own - user dLD, bugged, wordings 1-3 only (E1's wordings), 81 tasks: +2.731 [+2.066, +3.471]
+  same, dP: +0.0489 [+0.0173, +0.0852]
+  E1 role L16 sign +1 dLD on the 81 shared tasks: -0.120; as a share of E4 own - user (wordings 1-3): -0.044
+  E1 role L16 sign -1 dLD on the 81 shared tasks: +0.194; as a share of E4 own - user (wordings 1-3): +0.071
+  E1 role L22 sign +1 dLD on the 81 shared tasks: +0.160; as a share of E4 own - user (wordings 1-3): +0.058
+  E1 role L22 sign -1 dLD on the 81 shared tasks: -0.146; as a share of E4 own - user (wordings 1-3): -0.054

@@ -1,0 +1,23 @@
+scripts/paper_c_kink_search.py sha256 445b5342, src/paper_c_analyze.py sha256 10237222; run by the quality reviewer Tue Dec 22 13:07:06 EST 2026 (CPU, nice 15, OMP 2). Deterministic (seed 0).
+
+1. largest lin |gamma| / SESOI over the grid
+  any (incl. degenerate)           0.987  (D 24, s 0.05, item SD 0, N level -0.20): lin 2.317, mono 2.359, SESOI 2.40; within 0.5 SESOI: two fits False, lin only False
+  item SD>=1, s>=0.5               0.811  (D 24, s 0.5, item SD 1.0, N level -1.93): lin 1.879, mono 1.830, SESOI 2.40; within 0.5 SESOI: two fits False, lin only False
+  sim-like (item SD 2.5, s>=0.5)   0.625  (D 24, s 0.5, item SD 2.5, N level -3.55): lin 1.437, mono 1.389, SESOI 2.40; within 0.5 SESOI: two fits False, lin only False
+
+2. by item SD and D: max over N level and s in {0.5, 1.0, 1.5}; slope below 0 that would give lin |gamma| = SESOI
+  item SD 2.5 D 1    s 1.5: N level +2.56, lin |g| 0.002 = 0.025 SESOI; two fits 0.001 vs bar 0.050 (within True), lin only within True; slope needed none >= 0
+  item SD 2.5 D 1.5  s 1.5: N level +2.25, lin |g| 0.004 = 0.024 SESOI; two fits 0.001 vs bar 0.075 (within True), lin only within True; slope needed none >= 0
+  item SD 2.5 D 3    s 0.5: N level +1.00, lin |g| 0.014 = 0.048 SESOI; two fits 0.004 vs bar 0.150 (within True), lin only within True; slope needed none >= 0
+  item SD 2.5 D 6    s 0.5: N level -6.10, lin |g| 0.105 = 0.175 SESOI; two fits 0.062 vs bar 0.300 (within True), lin only within True; slope needed none >= 0
+  item SD 2.5 D 12   s 0.5: N level -10.20, lin |g| 0.499 = 0.416 SESOI; two fits 0.412 vs bar 0.600 (within True), lin only within True; slope needed <= 0.52
+  item SD 1.0 D 1    s 0.5: N level +0.70, lin |g| 0.003 = 0.033 SESOI; two fits 0.000 vs bar 0.050 (within True), lin only within True; slope needed none >= 0
+  item SD 1.0 D 1.5  s 0.5: N level -2.02, lin |g| 0.010 = 0.065 SESOI; two fits 0.000 vs bar 0.075 (within True), lin only within True; slope needed none >= 0
+  item SD 1.0 D 3    s 0.5: N level -2.88, lin |g| 0.064 = 0.213 SESOI; two fits 0.022 vs bar 0.150 (within True), lin only within True; slope needed <= 0.06
+  item SD 1.0 D 6    s 0.5: N level -5.10, lin |g| 0.273 = 0.455 SESOI; two fits 0.199 vs bar 0.300 (within True), lin only within True; slope needed <= 0.56
+  item SD 1.0 D 12   s 0.5: N level -10.55, lin |g| 0.799 = 0.665 SESOI; two fits 0.696 vs bar 0.600 (within False), lin only within False; slope needed <= 0.70
+  item SD 0.0 D 1    s 0.5: N level -1.06, lin |g| 0.014 = 0.137 SESOI; two fits 0.000 vs bar 0.050 (within True), lin only within True; slope needed none >= 0
+  item SD 0.0 D 1.5  s 0.5: N level -1.36, lin |g| 0.038 = 0.255 SESOI; two fits 0.005 vs bar 0.075 (within True), lin only within True; slope needed <= 0.22
+  item SD 0.0 D 3    s 0.5: N level -2.56, lin |g| 0.150 = 0.498 SESOI; two fits 0.084 vs bar 0.150 (within True), lin only within True; slope needed <= 0.60
+  item SD 0.0 D 6    s 0.5: N level -5.30, lin |g| 0.418 = 0.696 SESOI; two fits 0.343 vs bar 0.300 (within False), lin only within False; slope needed <= 0.71
+  item SD 0.0 D 12   s 0.5: N level -11.07, lin |g| 0.995 = 0.829 SESOI; two fits 0.918 vs bar 0.600 (within False), lin only within False; slope needed <= 0.76

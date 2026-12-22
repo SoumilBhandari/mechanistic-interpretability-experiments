@@ -1,0 +1,108 @@
+Paper C fresh-coder comparison: 14 worlds x 10 seeds, 3 models x 3 scopes x 2 arms; tolerance gamma/CI 0.02 LD, p 0.002
+
+Labels per scope, counted over 3 models x 2 arms x seeds. 'agree' = same label, or neither side reads (frozen
+refused / reimpl uninformative or absent). 'split' = agreement if the frozen file were split per model.
+Labels: beyond / suffice (margins suffice) / ambig / notsep (not separable) / uninf / refused / absent.
+
+world                  scope      agree   split  frozen | reimpl
+null                   code     60/60    60/60   ambig:2, suffice:58 | ambig:2, suffice:58
+null                   qa       60/60    60/60   ambig:6, suffice:54 | ambig:6, suffice:54
+null                   pooled   60/60    60/60   suffice:60 | suffice:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto 0/0
+planted_both           code     60/60    60/60   ambig:1, beyond:58, notsep:1 | ambig:1, beyond:58, notsep:1
+planted_both           qa       60/60    60/60   ambig:1, beyond:59 | ambig:1, beyond:59
+planted_both           pooled   60/60    60/60   ambig:2, beyond:58 | ambig:2, beyond:58
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto 0/0
+planted_code_only      code     60/60    60/60   beyond:59, notsep:1 | beyond:59, notsep:1
+planted_code_only      qa       60/60    60/60   ambig:4, suffice:55, notsep:1 | ambig:4, suffice:55, notsep:1
+planted_code_only      pooled   60/60    60/60   ambig:60 | ambig:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 2/2; R-rerun veto 0/0; arm-rerun veto 0/0
+opposite_signs         code     60/60    60/60   beyond:60 | beyond:60
+opposite_signs         qa       60/60    60/60   beyond:59, notsep:1 | beyond:59, notsep:1
+opposite_signs         pooled   60/60    60/60   ambig:60 | ambig:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto 0/0
+gate_verdict_confirm   code     60/60    60/60   beyond:40, uninf:20 | beyond:40, uninf:20
+gate_verdict_confirm   qa       60/60    60/60   ambig:2, beyond:58 | ambig:2, beyond:58
+gate_verdict_confirm   pooled   60/60    60/60   ambig:1, beyond:39, uninf:20 | ambig:1, beyond:39, uninf:20
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto 0/0
+gate_verdict_design    code     60/60    60/60   beyond:40, refused:20 | beyond:40, uninf:20
+gate_verdict_design    qa       60/60    60/60   beyond:59, notsep:1 | beyond:59, notsep:1
+gate_verdict_design    pooled   40/60    40/60   beyond:60 | beyond:40, uninf:20
+                       of 100 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto 0/0
+veto_placebo           code     60/60    60/60   notsep:60 | notsep:60
+veto_placebo           qa       60/60    60/60   notsep:60 | notsep:60
+veto_placebo           pooled   60/60    60/60   notsep:60 | notsep:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 120/120; R-rerun veto 0/0; arm-rerun veto 0/0
+veto_rerun_R           code     60/60    60/60   notsep:60 | notsep:60
+veto_rerun_R           qa       60/60    60/60   notsep:60 | notsep:60
+veto_rerun_R           pooled   60/60    60/60   notsep:60 | notsep:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 120/120; arm-rerun veto 0/0
+veto_rerun_bf16        code     60/60    60/60   ambig:2, beyond:27, notsep:31 | ambig:2, beyond:27, notsep:31
+veto_rerun_bf16        qa       60/60    60/60   beyond:30, notsep:30 | beyond:30, notsep:30
+veto_rerun_bf16        pooled   59/60    59/60   ambig:1, beyond:29, notsep:30 | ambig:2, beyond:28, notsep:30
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto 60/60
+control_fail_kink      code      6/60     6/60   beyond:60 | ambig:54, beyond:6
+control_fail_kink      qa        4/60     4/60   beyond:60 | ambig:56, beyond:4
+control_fail_kink      pooled    2/60     2/60   beyond:60 | ambig:58, beyond:2
+                       of 120 single-domain rows: controls fail F/R 0/110; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto 0/0
+qa_dropped             code     60/60    60/60   ambig:1, beyond:59 | ambig:1, beyond:59
+qa_dropped             qa       60/60    60/60   refused:60 | absent:60
+qa_dropped             pooled   60/60    60/60   ambig:1, beyond:59 | ambig:1, beyond:59
+                       of 60 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto 0/0
+                       note x10: refused file: AssertionError: a design-block gate failed in every model of the file: no confirm read
+                       reimpl qa_dropped: {True: 10}
+qa_design_fail_one     code     60/60    60/60   beyond:60 | beyond:60
+qa_design_fail_one     qa       40/60    40/60   beyond:39, notsep:1, refused:20 | ambig:1, beyond:58, notsep:1
+qa_design_fail_one     pooled   59/60    59/60   beyond:60 | ambig:1, beyond:59
+                       of 100 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto 0/0
+gate_auc_borderline    code     24/60    24/60   beyond:6, refused:22, uninf:32 | beyond:42, uninf:18
+gate_auc_borderline    qa       36/60    36/60   beyond:2, refused:46, uninf:12 | absent:24, beyond:26, uninf:10
+gate_auc_borderline    pooled   30/60    30/60   beyond:6, refused:16, uninf:38 | beyond:36, uninf:24
+                       of 52 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto 0/0
+                       note x7: refused file: AssertionError: a design-block gate failed in every model of the file: no confirm read
+                       reimpl qa_dropped: {True: 4, False: 6}
+code_first_then_qa     code     60/60    60/60   ambig:5, beyond:55 | ambig:5, beyond:55
+code_first_then_qa     qa       60/60    60/60   suffice:60 | suffice:60
+code_first_then_qa     pooled   10/60    10/60   ambig:5, suffice:55 | ambig:55, suffice:5
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto 0/0
+                       code result unchanged after the QA freeze: frozen True, reimpl True
+
+Disagreements (world, scope, frozen -> reimpl, traced cause): count
+  (QA-drop and refusal rows where neither side reads count as agreement and are not listed)
+  code_first_then_qa     pooled 'margins suffice'            -> 'ambiguous'                  A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 50
+  control_fail_kink      code   'beyond margins'             -> 'ambiguous'                  A12/A14/A15 (controls differ): 54
+  control_fail_kink      pooled 'beyond margins'             -> 'ambiguous'                  A12/A14/A15 (controls differ); A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 58
+  control_fail_kink      qa     'beyond margins'             -> 'ambiguous'                  A12/A14/A15 (controls differ): 56
+  gate_auc_borderline    code   'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 16
+  gate_auc_borderline    code   'uninformative'              -> 'beyond margins'             A5 (Holm: frozen max-p over fits, reimpl Holm per fit): 20
+  gate_auc_borderline    pooled 'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 4
+  gate_auc_borderline    pooled 'refused'                    -> 'beyond margins'             A9/A22 (QA dropped: reimpl's pooled row = code; frozen refuses the combination): 6
+  gate_auc_borderline    pooled 'uninformative'              -> 'beyond margins'             A5 (Holm: frozen max-p over fits, reimpl Holm per fit): 8
+  gate_auc_borderline    pooled 'uninformative'              -> 'beyond margins'             A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 6
+  gate_auc_borderline    pooled 'uninformative'              -> 'beyond margins'             A9/A22 (pooled holds ['code'] in frozen, ['code', 'qa'] in reimpl): 2
+  gate_auc_borderline    pooled 'uninformative'              -> 'beyond margins'             A9/A22 (pooled holds ['qa'] in frozen, ['code', 'qa'] in reimpl): 4
+  gate_auc_borderline    qa     'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 14
+  gate_auc_borderline    qa     'uninformative'              -> 'beyond margins'             A5 (Holm: frozen max-p over fits, reimpl Holm per fit): 10
+  gate_verdict_design    pooled 'beyond margins'             -> 'uninformative'              A9/A22 (pooled holds ['qa'] in frozen, ['code', 'qa'] in reimpl): 20
+  qa_design_fail_one     pooled 'beyond margins'             -> 'ambiguous'                  A9/A22 (pooled holds ['code'] in frozen, ['code', 'qa'] in reimpl): 1
+  qa_design_fail_one     qa     'refused'                    -> 'ambiguous'                  A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 1
+  qa_design_fail_one     qa     'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 19
+  veto_rerun_bf16        pooled 'beyond margins'             -> 'ambiguous'                  A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 1
+
+Largest numeric differences where both produced a row (labels of record = code, qa; pooled separate):
+  lin          dci  2.29e-13  within tolerance 0.02
+  lin          dg   5.37e-14  within tolerance 0.02
+  lin          dp   2.70e-14  within tolerance 0.002
+  mono         dci  1.22e-09  within tolerance 0.02
+  mono         dg   9.63e-10  within tolerance 0.02
+  mono         dp   2.57e-10  within tolerance 0.002
+  pooled lin   dci  8.62e-14  within tolerance 0.02
+  pooled lin   dg   4.77e-14  within tolerance 0.02
+  pooled lin   dp   1.27e-14  within tolerance 0.002
+  pooled mono  dci  1.01e-09  within tolerance 0.02
+  pooled mono  dg   8.62e-10  within tolerance 0.02
+  pooled mono  dp   3.34e-10  within tolerance 0.002
+
+A2 isolation (12 items, D = 6, s = 0.5; delete-one-wording monotone gammas): frozen vs reimpl (ruling 16c edit) max |diff| 2.79e-09; vs a copy of its refit with knots held at the full-item quartiles 2.79e-09
+
+4703 s; per-row detail in /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/paper_c_fresh_coder_r2.json

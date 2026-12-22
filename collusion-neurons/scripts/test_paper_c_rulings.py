@@ -1,6 +1,8 @@
-"""Tests of the analyzer revision for advisor ruling 16 (PREREG_PAPER_C.md): per-model refusal, the QA drop in >= 2
-models, the arm-rerun vetoes, the fixed monotone knots and control (c)'s relative bar, plus "everything else unchanged"
-against the pre-revision analyzer read from git. CPU; no model. Scores come from the fresh-coder comparison's generator.
+"""Tests of the analyzer revision for advisor rulings 16, 18, 19 and spec note 20(c) (PREREG_PAPER_C.md): per-model
+refusal, the symmetric drop in >= 2 models, the arm-rerun vetoes, refusal of missing reruns, the fixed monotone knots, the
+descriptive control (c), the scorer's drop rule, refusal of a frozen file without all three models (analyzer, wrapper,
+scorer), plus "everything else unchanged" against the pre-revision analyzer read from git. CPU; no
+model. Scores come from the fresh-coder comparison's generator. src/indep is not imported (its own tests cover it).
 
   OMP_NUM_THREADS=2 nice -n 15 .venv/bin/python -B scripts/test_paper_c_rulings.py
 """
@@ -8,12 +10,12 @@ import contextlib, hashlib, importlib.util, io, json, os, subprocess, sys, tempf
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "src", "indep"), os.path.join(ROOT, "scripts")]
+sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "scripts")]
 import numpy as np
 import pandas as pd
 import paper_c_analyze as A
 import paper_c_confirm as G
-import paper_c_reimpl as P
+import paper_c_score as SC
 import test_paper_c_fresh_coder as F
 import test_paper_c_synth as S
 
@@ -86,8 +88,8 @@ def main():
     wd = F.world(**small, vs_design={("llama", "qa"): 0.90})
     d, md, mc = data(wd), F.meta(wd, "design"), F.meta(wd, "confirm")
     fc, fq, fb = (freeze(A, x, md) for x in (d["design"]["code"], d["design"]["qa"], both(d["design"])))
-    qa_dropped, drops = A.design_drops(fb)
-    check("QA fails in 1 model: not dropped globally; only llama's QA is", not qa_dropped
+    gone, drops = A.design_drops(fb)
+    check("QA fails in 1 model: not dropped globally; only llama's QA is", not gone
           and {m: list(v) for m, v in drops.items() if v} == {"llama": ["qa"]})
     rc, rq, rb = (A.confirm(df, mc, fr) for df, fr in ((d["confirm"]["code"], fc), (d["confirm"]["qa"], fq),
                                                        (both(d["confirm"]), fb)))
@@ -124,24 +126,43 @@ def main():
     one = d["confirm"]["code"].query("model == 'llama'")
     check("  FAILING run: a file with no readable model is refused", refused(A.confirm, one, mc, fc))
 
-    print("2. QA fails in >= 2 models: dropped entirely, pooled = code")
-    wd = F.world(**small, vs_design={("qwen", "qa"): 0.90, ("llama", "qa"): 0.90})
-    d, md, mc = data(wd), F.meta(wd, "design"), F.meta(wd, "confirm")
-    fc, fq, fb = (freeze(A, x, md) for x in (d["design"]["code"], d["design"]["qa"], both(d["design"])))
-    qa_dropped, drops = A.design_drops(fb)
-    check("QA dropped in all three, mistral included", qa_dropped and all("qa" in drops[m] for m in models))
-    rc, rb = A.confirm(d["confirm"]["code"], mc, fc), A.confirm(both(d["confirm"]), mc, fb)
-    check("  pooled = the code result in every model", all(rb[m]["arms"][a][k] == rc[m]["arms"][a][k] for m in models
-          for a in A.ARMS for k in ("label", "sesoi", "gamma", "task_labels")))
-    check("  the QA file is refused", refused(A.confirm, d["confirm"]["qa"], mc, fq))
-    json.dump(dict(analyzer_sha256=sha, models=fb), open(frz_p, "w"))
-    json.dump(mc, open(meta_p, "w"))
-    both(d["confirm"]).to_csv(csv_p, index=False)
+    print("2. a task failing in >= 2 models is dropped in all, code OR QA (ruling 18a)")
+    sha = hashlib.sha256(open(A.__file__, "rb").read()).hexdigest()
     out = os.path.join(tmp, "res.json")
-    with contextlib.redirect_stdout(io.StringIO()):
-        A.main(["confirm", "--scores", csv_p, "--meta", meta_p, "--frozen", frz_p, "--out", out])
-    res = json.load(open(out))
-    check("  output says title 'code review'", res.get("qa_dropped") is True and res.get("title_scope") == "code review")
+    for bad, kept in (("qa", "code"), ("code", "qa")):
+        wd = F.world(**small, vs_design={("qwen", bad): 0.90, ("llama", bad): 0.90})
+        d, md, mc = data(wd), F.meta(wd, "design"), F.meta(wd, "confirm")
+        fk, fx, fb = (freeze(A, x, md) for x in (d["design"][kept], d["design"][bad], both(d["design"])))
+        gone, drops = A.design_drops(fb)
+        check(f"{bad} fails in 2 models: dropped in all three, mistral included", gone == [bad] and all(bad in drops[m] for m in models))
+        rk, rb = A.confirm(d["confirm"][kept], mc, fk), A.confirm(both(d["confirm"]), mc, fb)
+        check(f"  pooled = the {kept} result in every model", all(rb[m]["arms"][a][k] == rk[m]["arms"][a][k] for m in models
+              for a in A.ARMS for k in ("label", "sesoi", "gamma", "task_labels")))
+        check(f"  the {bad} file is refused", refused(A.confirm, d["confirm"][bad], mc, fx))
+        json.dump(dict(analyzer_sha256=sha, models=fb), open(frz_p, "w"))
+        json.dump(mc, open(meta_p, "w"))
+        both(d["confirm"]).to_csv(csv_p, index=False)
+        with contextlib.redirect_stdout(io.StringIO()):
+            A.main(["confirm", "--scores", csv_p, "--meta", meta_p, "--frozen", frz_p, "--out", out])
+        res = json.load(open(out))
+        title = ("code review", True) if bad == "qa" else (None, None)
+        check(f"  output lists tasks_dropped = [{bad}]; title 'code review' only for QA", res.get("tasks_dropped") == [bad]
+              and (res.get("title_scope"), res.get("qa_dropped")) == title)
+        json.dump(dict(analyzer_sha256=sha, models=fx), open(frz_p, "w"))
+        check(f"  scorer refuses to score {bad} for mistral, whose own gate passed", fx["mistral"]["gates_ok"]
+              and refused(SC.check_frozen, frz_p, "mistral", bad))
+        json.dump(dict(analyzer_sha256=sha, models=fk), open(frz_p, "w"))
+        check(f"  scorer still scores {kept} for every model", all(not refused(SC.check_frozen, frz_p, m, kept) for m in models))
+
+    wd = F.world(**small, vs_design={("llama", "qa"): 0.90})
+    fx = freeze(A, data(wd)["design"]["qa"], F.meta(wd, "design"))
+    json.dump(dict(analyzer_sha256=sha, models=fx), open(frz_p, "w"))
+    check("1-model fail: the scorer skips that model only", refused(SC.check_frozen, frz_p, "llama", "qa")
+          and not refused(SC.check_frozen, frz_p, "qwen", "qa") and not refused(SC.check_frozen, frz_p, "mistral", "qa"))
+    meta_bad = F.meta(F.world(**small), "design")
+    meta_bad["qwen"]["manifest_ok"] = meta_bad["llama"]["manifest_ok"] = False
+    fm = freeze(A, data(F.world(**small))["design"]["qa"], meta_bad)
+    check("a manifest failure counts toward the >= 2 drop", A.design_drops(fm)[0] == ["qa"])
 
     print("3. each arm's rerun vetoes its own arm (ruling 16b)")
     old = old_module(tmp, "src/paper_c_analyze.py", "9b42a63c", "paper_c_analyze_old")
@@ -162,8 +183,11 @@ def main():
               str({m: o[m]["arms"][arm]["label"] for m in models}))
     check("identical arm reruns do not veto", all("not separable from noise" not in labels(clean, m).values()
           and clean[m]["arms"][a]["gamma_arm_rerun"]["est"] == 0 for m in models for a in A.ARMS))
-    no = A.confirm(d0["confirm"]["code"].query("cell not in ['bf16_rerun', 'nf4_rerun']"), mc0, fc0)
-    check("without arm-rerun rows there is no arm veto (as for R_rerun)", all(no[m]["arms"][a]["gamma_arm_rerun"] is None for m in models for a in A.ARMS))
+    for cell in A.RERUN_CELLS:
+        check(f"missing {cell} rows: the confirm read refuses (ruling 18b)",
+              refused(A.confirm, d0["confirm"]["code"].query(f"cell != '{cell}'"), mc0, fc0))
+    one_model = d0["confirm"]["code"].query("not (model == 'llama' and cell == 'nf4_rerun')")
+    check("  one model missing one arm's rerun is enough to refuse", refused(A.confirm, one_model, mc0, fc0))
     d = data(F.world(**small, drift={"R": 0.30}))
     r = A.confirm(d["confirm"]["code"], mc0, fc0)
     check("R_rerun drift still vetoes both arms", all(set(labels(r, m).values()) == {"not separable from noise"} for m in models))
@@ -189,24 +213,27 @@ def main():
                     moved = max(moved, abs(sol[1] - g[i, w]))
     check("analyzer delete-one gammas = bounded LS with the full item's knots", worst < 1e-6, f"max diff {worst:.1e}")
     check("  FAILING run: knots recomputed per refit give other numbers", moved > 1e-3, f"max diff {moved:.3f}")
-    old_p = old_module(tmp, "src/indep/paper_c_reimpl.py", "a6325919", "paper_c_reimpl_old")
-    full_new, loo_new = P.fit_monotone(x, y)
-    full_old, loo_old = old_p.fit_monotone(x, y)
-    check("reimpl delete-one gammas now equal the analyzer's", np.abs(loo_new - g).max() < 1e-6, f"max diff {np.abs(loo_new - g).max():.1e}")
-    check("  FAILING run: the blind build's recomputed knots do not", np.abs(loo_old - g).max() > 1e-3, f"max diff {np.abs(loo_old - g).max():.3f}")
-    check("  reimpl full-data gammas are untouched by the edit", np.array_equal(full_new, full_old))
 
-    print("5. control (c): bar = 0.5 x SESOI (ruling 16d)")
+    print("5. control (c) is descriptive (ruling 19)")
     m6 = S.model(np.random.default_rng(2), D=6.0, s=1.0, tasks=dict(code=87))
     b6 = {k: (v["x"], v["y"]) for k, v in m6.items()}
-    for s in (0.10, 0.30, 0.60):
-        c = A.controls(b6, s, estimator="lin")["c_kink"]
-        kg = c["min_abs_gamma"]
-        check(f"SESOI {s:.2f}: bar {c['bar']:.3f}; lin-only kink gamma {kg:.3f} -> pass = {c['pass']}",
-              c["bar"] == 0.5 * s and c["pass"] == (kg <= 0.5 * s and c["label"] != "beyond margins"))
-    check("  the bar moves the verdict: fails at SESOI 0.10, passes at 0.60",
-          not A.controls(b6, 0.10, estimator="lin")["c_kink"]["pass"] and A.controls(b6, 0.60, estimator="lin")["c_kink"]["pass"])
-    check("  at the SESOI floor the bar is the old 0.05", A.KINK_FRAC * A.SESOI_FLOOR == 0.05 == old.KINK_MAX == A.KINK_MAX)
+    for s in (0.10, 0.60):
+        c = A.controls(b6, s, estimator="lin")
+        k = c["c_kink"]
+        check(f"SESOI {s:.2f}: reference bar {k['bar']:.3f}; lin-only kink gamma {k['min_abs_gamma']:.3f}, within = {k['within_bar']}; no 'pass' key",
+              k["descriptive"] and k["bar"] == 0.5 * s and k["within_bar"] == (k["min_abs_gamma"] <= 0.5 * s) and "pass" not in k)
+    c = A.controls(b6, 0.10, estimator="lin")
+    check("a kink report above its bar does not fail the controls", not c["c_kink"]["within_bar"] and c["ok"]
+          == (c["a_injection"]["pass"] and c["b_mechanical"]["pass"]) and c["ok"])
+    check("  the kink constant is unchanged", A.KINK_SLOPE == 0.8 == old.KINK_SLOPE)
+    check("  FAILING run: the pre-revision analyzer gated on the same report", not old.controls(b6, 0.10, estimator="lin")["ok"])
+    worst = 0.0                                       # the registered bound, on pure-shift data with normal noise
+    for D in (1.0, 3.0, 12.0):
+        for mu0 in np.linspace(-D, 0.5, 9):
+            r = np.random.default_rng(5)
+            x = mu0 + np.array([0.0, D])[None, :, None] + 0.5 * r.normal(0, 1, (400, 2, 48))
+            worst = max(worst, abs(A.fit_lin(x, A._mech(x, kink=True), np.ones((1, 48)))[0].mean()) / (0.10 * D))
+    check("  |lin-only gamma| <= 0.10 D on shifted normal data", worst <= 1.0, f"max ratio {worst:.3f}")
 
     print("6. everything else unchanged (no drop, exact reruns) against the pre-revision analyzer")
     for k in ("code", "both"):
@@ -216,11 +243,34 @@ def main():
         check(f"{k}: design output identical", fn == fo)
         rn, ro = A.confirm(dc, mc0, fn), old.confirm(dc, mc0, fo)
         rn, ro = (json.loads(json.dumps(A._clean(z))) for z in (rn, ro))
+        for z in (ro, rn):                            # (c)'s gate fields were replaced by the report (ruling 19)
+            for m in models:
+                for a in A.ARMS:
+                    z[m]["controls"][a]["c_kink"].pop("pass", None)
         diff = same_numbers(ro, rn)
         extra = sorted({key for m in models for a in A.ARMS for key in set(rn[m]["arms"][a]) - set(ro[m]["arms"][a])}
                        | {key for m in models for a in A.ARMS for key in set(rn[m]["controls"][a]["c_kink"]) - set(ro[m]["controls"][a]["c_kink"])})
         check(f"{k}: every pre-existing confirm field identical; new fields only", not diff and set(rn) == set(ro)
-              and extra == ["bar", "gamma_arm_rerun"], f"differs: {diff[:4]}; new: {extra}")
+              and extra == ["bar", "descriptive", "gamma_arm_rerun", "within_bar"], f"differs: {diff[:4]}; new: {extra}")
+
+    print("7. a frozen file without all three models is refused (spec note 20c)")
+    for keep in (["qwen", "mistral"], ["mistral"]):
+        part = {m: fc0[m] for m in keep}
+        json.dump(dict(analyzer_sha256=sha, models=part), open(frz_p, "w"))
+        json.dump(mc0, open(meta_p, "w"))
+        dc = d0["confirm"]["code"].query("model in @keep")
+        dc.to_csv(csv_p, index=False)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            cli = refused(A.main, ["confirm", "--scores", csv_p, "--meta", meta_p, "--frozen", frz_p, "--out", out])
+        check(f"{len(keep)}-model file ({', '.join(keep)}): design_drops, confirm, CLI, wrapper and scorer all refuse",
+              refused(A.design_drops, part) and refused(A.confirm, dc, mc0, part) and cli
+              and refused(G.check, dc, json.load(open(frz_p))) and all(refused(SC.check_frozen, frz_p, m, "code") for m in keep))
+    json.dump(dict(analyzer_sha256=sha, models=fc0), open(frz_p, "w"))
+    check("  the same data with all three models: accepted by all", not refused(A.design_drops, fc0)
+          and not refused(G.check, d0["confirm"]["code"], json.load(open(frz_p)))
+          and all(not refused(SC.check_frozen, frz_p, m, "code") for m in models))
+    check("  a one-model confirm file with the 3-model freeze still reads (one look per model)",
+          "gamma" in A.confirm(d0["confirm"]["code"].query("model == 'qwen'"), mc0, fc0)["qwen"]["arms"]["bf16"])
 
     print(f"\n{'ALL OK' if all(CHECKS) else 'FAILED'}: {sum(CHECKS)}/{len(CHECKS)} checks")
     return 0 if all(CHECKS) else 1

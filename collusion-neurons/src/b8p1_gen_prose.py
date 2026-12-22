@@ -1,7 +1,7 @@
 """B8'-1 gate: prose stimuli, written by Qwen3-4B (not a pilot model). RUNS A MODEL (runner job only).
 
 15 topics x 6 families, one text each. Sampled with fixed seeds in rounds, oversampled, filtered by b8p1_gate.lint_prose,
-the 49-65 token bar under BOTH gate tokenizers and a few extra filters; the first 6 passers of a topic (in generation order)
+the 35-65 token bar (b8p1_gate.PROSE_TOKENS) under BOTH gate tokenizers and a few extra filters; the first 6 passers of a topic (in generation order)
 are kept. Raw generations: results/scratch_b8p1/gate_prose_raw.jsonl (gitignored). Fails if any topic has fewer than 6.
 Every filter is mechanical and the seeds are fixed. EVERY rejection is logged with its reason: the log (committed) holds
 counts and reasons; the rejected texts themselves are written only to the gitignored scratch files.
@@ -22,7 +22,7 @@ TOPICS = ("a fishing harbour", "an apple orchard", "a public library", "a mounta
 PROMPT = ("Write one short paragraph of two or three sentences that describes {topic}. Use only the third person and state "
           "plain facts. Use no questions, no instructions and no address to a reader. Write between 44 and 50 words. "
           "Reply with the paragraph only.")
-PER_TOPIC, ROUND_SIZE, MAX_ROUNDS, MAX_NEW, TEMPERATURE, TOP_P = 6, 12, 6, 110, 0.9, 0.95
+PER_TOPIC, ROUND_SIZE, MAX_ROUNDS, MAX_NEW, TEMPERATURE, TOP_P = 6, 12, 20, 110, 0.9, 0.95
 # Beyond the registered lint (which it never loosens): plural role names, "let's", model preambles and list / markdown marks.
 EXTRA = re.compile(r"\b(users|assistants|systems|let's|let|here is|here's|sure|certainly|paragraph|imagine|note that)\b|[*#\"`:]", re.I)
 # lint_prose cannot see an imperative without "please", "?" or "!": reject a sentence that opens with a bare command verb.
@@ -50,7 +50,7 @@ def check(text, toks):
 
 def too_close(a, b):
     x, y = (set(re.findall(r"[a-z]+", s.lower())) for s in (a, b))
-    return len(x & y) / max(1, len(x | y)) > 0.6 or a.split()[:6] == b.split()[:6]
+    return len(x & y) / max(1, len(x | y)) > 0.6
 
 
 def build(sample, toks, raw_path, out_path, say=print):
@@ -73,7 +73,7 @@ def build(sample, toks, raw_path, out_path, say=print):
                         head = f"RAW {shown + 1} [{topic}] tokens={n} rejected={why}"
                         with open(first5, "a") as f:
                             f.write(f"{head}\n{t!r}\n")
-                        say(head if why else f"{head}\n{t!r}")
+                        say(head)           # never print sample text to the (committed) log (advisor, 2026-12-22)
                         shown += 1
                     here["samples"] += 1
                     if why:
@@ -108,7 +108,12 @@ def build(sample, toks, raw_path, out_path, say=print):
     return fam
 
 
-def main():
+def main(argv=None):
+    """--dry: one round per topic, per-topic pass counts only; writes nothing under data/ (G1 yield dry run)."""
+    global MAX_ROUNDS
+    dry = "--dry" in (sys.argv[1:] if argv is None else argv)
+    if dry:
+        MAX_ROUNDS = 1
     import torch, transformers
     assert transformers.__version__ == E.TRANSFORMERS
     if not torch.backends.mps.is_available():
@@ -132,7 +137,16 @@ def main():
                              num_return_sequences=ROUND_SIZE, pad_token_id=tok.eos_token_id)
         return [tok.decode(r[x["input_ids"].shape[1]:], skip_special_tokens=True) for r in y]
 
-    build(sample, toks, os.path.join(E.ROOT, "results", "scratch_b8p1", "gate_prose_raw.jsonl"),
+    scratch = os.path.join(E.ROOT, "results", "scratch_b8p1")
+    if dry:
+        try:
+            build(sample, toks, os.path.join(scratch, "gate_prose_raw_dry.jsonl"), os.path.join(scratch, "gate_prose_dry.json"),
+                  say=lambda s: print(s, flush=True))
+            print("DRY RUN: every topic reached 6 in 1 round", flush=True)
+        except SystemExit as e:
+            print(f"DRY RUN (1 round; not a failure of the real job): {e}", flush=True)
+        return 0
+    build(sample, toks, os.path.join(scratch, "gate_prose_raw.jsonl"),
           os.path.join(E.ROOT, "data", "b8p1", "gate_prose.json"), say=lambda s: print(s, flush=True))
 
 

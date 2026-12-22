@@ -1,0 +1,43 @@
+src/explore_e1_steer.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/b8p0_lib.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6686.91it/s]
+fit 1/63
+fit 11/63
+fit 21/63
+fit 31/63
+fit 41/63
+fit 51/63
+fit 61/63
+test 1/100 44s
+test 6/100 218s
+test 11/100 374s
+test 16/100 556s
+test 21/100 720s
+test 26/100 931s
+test 31/100 1130s
+test 36/100 1329s
+test 41/100 1493s
+test 46/100 1690s
+test 51/100 2018s
+test 56/100 2205s
+test 61/100 2390s
+test 66/100 2595s
+test 71/100 2767s
+test 76/100 2976s
+test 81/100 3188s
+test 86/100 3427s
+test 91/100 3610s
+test 96/100 3829s
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e1_steer.py:117: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  x = df[df.direction != "baseline"].join(base, on=key, rsuffix="_base")
+L16 sign -1: role dLD +0.1769 dP +0.0061 | random max|dLD| 0.8259 sd 0.3402
+L16 sign +1: role dLD -0.0867 dP -0.0079 | random max|dLD| 0.7185 sd 0.3021
+L22 sign -1: role dLD -0.1610 dP -0.0050 | random max|dLD| 0.2310 sd 0.1101
+L22 sign +1: role dLD +0.1695 dP +0.0053 | random max|dLD| 0.2505 sd 0.1163

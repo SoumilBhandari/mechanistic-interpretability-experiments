@@ -9,7 +9,7 @@ RULE = ("PREREG_B8P1_GATE.md (rung 0; the registered rule is src/b8p1_gate.py): 
         "REJECT logit; no gate result changes any B8'-0 grid, bar, N, S or redesign. ")
 HELD = ("HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, "
         "read 55.4; below the whole B8' grid (57 and 56), above the P2C3 deciding pair (55 and 54).")
-PRIORITY = {"b8p1_gen_prose_4b": 55.5, "b8p1_gate_qwen": 55.5, "b8p1_gate_llama": 55.5, "b8p1_gate_read": 55.4}
+PRIORITY = {"b8p1_gen_prose_dry_4b": 59.06, "b8p1_gen_prose_4b": 59.05, "b8p1_gate_qwen": 55.5, "b8p1_gate_llama": 55.5, "b8p1_gate_read": 55.4}
 
 
 def pin(rel):
@@ -47,10 +47,18 @@ def main():
         print(jid, est)
 
     spec("b8p1_gen_prose_4b", [], [pin(p) for p in base + ["src/b8p1_gen_prose.py", "src/gpulock.py"]],
-         ".venv/bin/python src/b8p1_gen_prose.py", 20, True, [PROSE, "data/b8p1/gate_prose.sha256"],
+         ".venv/bin/python src/b8p1_gen_prose.py", 60, True, [PROSE, "data/b8p1/gate_prose.sha256"],
          "THIS JOB: stimuli only; fails if any topic has fewer than 6 passing texts.",
-         ["est 20 min is a guess (no measured 4B generation rate): at most 15 topics x 6 rounds x 12 samples x 110 tokens.",
-          "Raw generations: results/scratch_b8p1/gate_prose_raw.jsonl (gitignored); the log starts with 5 raw samples."])
+         ["est 60 min: the first run (6 rounds, 76 batches of 12) took 1490 s, about 19.6 s a batch with load. A topic stops "
+          "at 6 texts; the cap is 15 topics x 20 rounds = 300 batches, about 98 min. Rounds 0-5 reuse the first run's seeds.",
+          "Raw generations: results/scratch_b8p1/gate_prose_raw.jsonl (gitignored). The log prints 5 raw-sample headers "
+          "(tokens, reasons) and never any sample text (advisor 2026-12-22)."])
+    spec("b8p1_gen_prose_dry_4b", [], [pin(p) for p in base + ["src/b8p1_gen_prose.py", "src/gpulock.py"]],
+         ".venv/bin/python src/b8p1_gen_prose.py --dry", 6, True, [],
+         "THIS JOB: G1 yield dry run, 1 round per topic, per-topic pass counts only; writes nothing under data/.",
+         ["Advisor 2026-12-22: dry run before the full job after the prompt fix (c'). Main reads the per-topic counts and releases "
+          "b8p1_gen_prose_4b only if the counts make 6 per topic plausible within 20 rounds; otherwise back to the advisor.",
+          "est: 15 batches x about 19.6 s + load, about 6 min."])
     for m, est in (("qwen", 15), ("llama", 12)):
         spec(f"b8p1_gate_{m}", ["b8p1_gen_prose_4b"], gate_pins, f".venv/bin/python src/b8p1_gate_extract.py extract --model {m}",
              est, True, [f"results/b8p1_gate_label_{m}.json"],

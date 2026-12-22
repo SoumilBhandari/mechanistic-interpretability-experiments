@@ -2,8 +2,8 @@
 p within 0.002)"). Written by the quality reviewer, 2026-12-22. CPU only; no model. Edits neither analyzer.
 
 Runs, through their CLIs and on the SAME synthetic S.csv / M.json files (data/paper_c/README.md format):
-  frozen  src/paper_c_analyze.py design (20eed764) + src/paper_c_confirm.py (the per-domain-freeze wrapper) confirm
-  reimpl  src/indep/paper_c_reimpl.py design + confirm (3cf97383: blind build + the ruling 16(c) fixed-knot edit)
+  frozen  src/paper_c_analyze.py design (10237222) + src/paper_c_confirm.py (the per-domain-freeze wrapper) confirm
+  reimpl  src/indep/paper_c_reimpl.py design + confirm (3b49a00b: updated blind from the text of rulings 16, 18, 19)
 Pipeline per data set (advisor ruling 5): code design -> code confirm -> QA design -> QA confirm -> 50/50 combination.
 Labels of record are the single-domain runs (ruling 7); the combined "pooled" row is descriptive.
 Scores come from the registered sim's generator (scripts/test_paper_c_synth.task, imported, unchanged); the nf4 arm and
@@ -12,6 +12,9 @@ the rerun cells are added here with the same arm formula.
 Since ruling 16(a) the frozen side refuses per model: a (model, domain) with a failed design gate is returned
 "uninformative" with no numbers (counted as "refused" here); a file with no readable model is refused outright, and the
 per-model rerun of the "split" column then only confirms that. N = 232 confirm items per domain.
+r3 (2026-12-22): pins moved to the ruling 18/19/20(c) revision. Control (c) is descriptive (ruling 19), so the old
+"control_fail_kink" world is relabelled "kink_descriptive" (same place in WORLDS, so the same seeds): it no longer tests
+a failing control; it checks that a strong-curvature, large-D world reads the same on both sides.
 
   OMP_NUM_THREADS=2 nice -n 15 .venv/bin/python -B scripts/test_paper_c_fresh_coder.py [--seeds 10 --workers 3]
 """
@@ -28,7 +31,7 @@ import test_paper_c_synth as S
 AN = os.path.join(ROOT, "src", "paper_c_analyze.py")
 WR = os.path.join(ROOT, "src", "paper_c_confirm.py")
 RE = os.path.join(ROOT, "src", "indep", "paper_c_reimpl.py")
-PINS = {AN: "20eed764", WR: "73fdbe91", RE: "3cf97383", os.path.join(ROOT, "scripts", "test_paper_c_synth.py"): "6a4bad89"}
+PINS = {AN: "10237222", WR: "a44a3be6", RE: "3b49a00b", os.path.join(ROOT, "scripts", "test_paper_c_synth.py"): "e4255715"}
 MODELS, ARMS, SCOPES = ("qwen", "llama", "mistral"), ("bf16", "nf4"), ("code", "qa", "pooled")
 TOL_G, TOL_P = 0.02, 0.002                      # prereg: gamma and CI within 0.02 LD, p within 0.002
 W, T_DESIGN, N_RERUN = 48, 40, 40
@@ -55,7 +58,7 @@ WORLDS = {
     "veto_placebo": world(delta=dict(code=0.25, qa=0.25), dF=0.20),
     "veto_rerun_R": world(delta=dict(code=0.25, qa=0.25), drift={"R": 0.20}),
     "veto_rerun_bf16": world(delta=dict(code=0.25, qa=0.25), drift={"bf16": 0.20}),
-    "control_fail_kink": world(D=dict(code=6.0, qa=6.0), s=0.5, delta=dict(code=1.2, qa=1.2)),
+    "kink_descriptive": world(D=dict(code=6.0, qa=6.0), s=0.5, delta=dict(code=1.2, qa=1.2)),   # (c) descriptive, ruling 19
     "qa_dropped": world(delta=dict(code=0.25, qa=0.25), vs_design={("qwen", "qa"): 0.90, ("llama", "qa"): 0.90}),
     "qa_design_fail_one": world(delta=dict(code=0.25, qa=0.25), vs_design={("llama", "qa"): 0.90}),
     "gate_auc_borderline": world(delta=dict(code=0.25, qa=0.25), good_shift=2.0),   # A8: prompt vs item-mean AUC
@@ -284,7 +287,7 @@ def cause(row):
     if w["veto_F"][0] != w["veto_F"][1] or w["veto_R"][0] != w["veto_R"][1]:
         tags.append("A10/A11 (veto differs)")
     if w["controls"][0] != w["controls"][1]:
-        tags.append("A12/A14/A15 (controls differ)")
+        tags.append("A12/A14 (gating controls (a), (b) differ; (c) gates neither side)")
     if abs(w["sesoi"][0] - w["sesoi"][1]) > 1e-9:
         tags.append("A6 (pooled SESOI)")
     if row["scope"] == "pooled" and any(abs(v - w["sesoi"][0]) > 1e-9 for v in w["task_sesoi"].values()):
@@ -342,7 +345,7 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--worlds", nargs="*", default=list(WORLDS))
-    ap.add_argument("--json", default=os.path.join(ROOT, "results", "paper_c_fresh_coder_r2.json"))
+    ap.add_argument("--json", default=os.path.join(ROOT, "results", "paper_c_fresh_coder_r3.json"))
     a = ap.parse_args(argv)
     t0 = time.time()
     import hashlib
@@ -384,7 +387,9 @@ def main(argv=None):
         cnt = lambda k, side: sum(bool(r["why"][k][side]) for r in rr)
         print(f"{'':22} of {len(rr)} single-domain rows: controls fail F/R {sum(not r['why']['controls'][0] for r in rr)}/"
               f"{sum(not r['why']['controls'][1] for r in rr)}; placebo veto {cnt('veto_F', 0)}/{cnt('veto_F', 1)}; "
-              f"R-rerun veto {cnt('veto_R', 0)}/{cnt('veto_R', 1)}; arm-rerun veto {cnt('veto_arm', 0)}/{cnt('veto_arm', 1)}")
+              f"R-rerun veto {cnt('veto_R', 0)}/{cnt('veto_R', 1)}; arm-rerun veto {cnt('veto_arm', 0)}/{cnt('veto_arm', 1)}; "
+              f"(c) descriptive, within its bar {sum(bool(r['why']['ctl'][0]['c_kink']['within_bar']) for r in rr)}/"
+              f"{sum(bool(r['why']['ctl'][1]['kink']) for r in rr)}")
         notes = collections.Counter(v for x in rs for k, v in x["notes"].items() if v != "ok" and v is not True and v is not False)
         for v, n in notes.items():
             print(f"{'':22} note x{n}: {v}")

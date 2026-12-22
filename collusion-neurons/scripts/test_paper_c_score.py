@@ -266,7 +266,7 @@ def stage_tests(tmp, toks, pr_, rs_):
 def main():
     tmp = tempfile.mkdtemp(prefix="paper_c_test_")
     print("1. registered files unchanged")
-    for p, h in (("src/paper_c_analyze.py", "20eed764"), ("scripts/test_paper_c_synth.py", "6a4bad89")):
+    for p, h in (("src/paper_c_analyze.py", "10237222"), ("scripts/test_paper_c_synth.py", "e4255715")):
         check(f"{p} sha {h}", C.sha_file(os.path.join(ROOT, p)).startswith(h))
 
     print("2. tokenizers, templates, answer ids")
@@ -394,8 +394,10 @@ def main():
         df = df.drop(columns="ld").merge(base, on=key, how="left")
         df["ld"] += np.where(df.cell == "R", 0.0, rng.normal(0, 0.05, len(df)))
         df["ld_cc"] = df.ld
-        df[S.COLS].to_csv(f"{dirs[block]}/syn.csv", index=False)
-    meta = dict(mistral=dict(manifest_ok=True, verdict_start=dict(code=1.0), planned_T=dict(code=87)))
+        df[S.COLS].to_csv(f"{dirs[block]}/solo.csv", index=False)
+        pd.concat([df.assign(model=m) for m in C.PINS], ignore_index=True)[S.COLS].to_csv(f"{dirs[block]}/syn.csv", index=False)
+    # the same rows under all three model names: a frozen file needs all three (ruling 20c)
+    meta = {m: dict(manifest_ok=True, verdict_start=dict(code=1.0), planned_T=dict(code=87)) for m in C.PINS}
     S.write_json(f"{tmp}/meta.json", meta)
     o1 = run("design", "--scores", f"{dirs['design']}/syn.csv", "--meta", f"{tmp}/meta.json", "--out", f"{tmp}/frozen.json")
     check("analyzer design on planted scorer rows: gates pass", o1.returncode == 0 and json.load(open(f"{tmp}/frozen.json"))["models"]["mistral"]["gates_ok"])
@@ -407,6 +409,11 @@ def main():
     S.write_json(f"{tmp}/frozen_bad.json", fr)
     check("FAILING run: frozen file of another analyzer refused", raises(S.check_frozen, f"{tmp}/frozen_bad.json", "mistral", "code"))
     check("FAILING run: a code freeze refused for a QA confirm", raises(S.check_frozen, f"{tmp}/frozen.json", "mistral", "qa"))
+    o3 = run("design", "--scores", f"{dirs['design']}/solo.csv", "--meta", f"{tmp}/meta.json", "--out", f"{tmp}/frozen_solo.json")
+    o4 = run("confirm", "--scores", f"{dirs['confirm']}/solo.csv", "--meta", f"{tmp}/meta.json", "--frozen", f"{tmp}/frozen_solo.json", "--out", f"{tmp}/res_solo.json")
+    check("FAILING run (ruling 20c): a mistral-only frozen file is refused by the scorer and the analyzer "
+          + o4.stderr.strip().splitlines()[-1][-120:], o3.returncode == 0 and o4.returncode != 0 and "not all 3" in o4.stderr
+          and raises(S.check_frozen, f"{tmp}/frozen_solo.json", "mistral", "code"))
     hdr = ",".join(S.COLS)
     check("README documents the CSV header", hdr in open(os.path.join(C.DATA, "README.md")).read())
 

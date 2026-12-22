@@ -25,8 +25,9 @@ def check(name, ok, detail=""):
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}{'  ' + detail if detail else ''}", flush=True)
 
 
-def scores(jtask, block, seed, T, D, delta, W=48, models=("m1",)):
-    """Scorer-format rows for one domain and block from the sim's task(). Design and confirm use different items."""
+def scores(jtask, block, seed, T, D, delta, W=48, models=("m1", "m2", "m3")):
+    """Scorer-format rows for one domain and block from the sim's task(). Design and confirm use different items.
+    Three models (ruling 20c refuses a frozen file with fewer); the checks read m1, whose rows are unchanged."""
     rows = []
     for mi, m in enumerate(models):
         v = S.task(np.random.default_rng(seed + mi), T, D=D, delta=delta, W=W, **{k: x for k, x in S.BF.items()})
@@ -43,6 +44,9 @@ def scores(jtask, block, seed, T, D, delta, W=48, models=("m1",)):
                 if w < 6:
                     rows.append((m, jtask, i, "good", "N", w + 1, "R", v["xN_good"][i, w]))
     df = pd.DataFrame(rows, columns=KEY)
+    if block == "confirm":                                   # fixture (ruling 18b): exact reruns of 40 bad items, all cells
+        sub = df[(df.quality == "bad") & (df.item < 40) & (df.cond != "F")]
+        df = pd.concat([df, sub.assign(cell=sub.cell + "_rerun")], ignore_index=True)
     df["ld_cc"] = df.ld
     return df
 
@@ -55,12 +59,12 @@ def main():
     run = lambda script, *a: subprocess.run([sys.executable, "-B", script, *a], capture_output=True, text=True)
     load = lambda n: json.load(open(p(n)))
     print("0. registered files unchanged")
-    for f, h in (("src/paper_c_analyze.py", "20eed764"), ("scripts/test_paper_c_synth.py", "6a4bad89")):
+    for f, h in (("src/paper_c_analyze.py", "10237222"), ("scripts/test_paper_c_synth.py", "e4255715")):
         check(f"{f} sha {h}", C.sha_file(os.path.join(ROOT, f)).startswith(h))
 
     def meta(name, *ks):
-        json.dump({"m1": dict(manifest_ok=True, verdict_start={k: 0.99 for k in ks}, planned_T=dict(code=87, qa=150))},
-                  open(p(name), "w"))
+        json.dump({m: dict(manifest_ok=True, verdict_start={k: 0.99 for k in ks}, planned_T=dict(code=87, qa=150))
+                   for m in ("m1", "m2", "m3")}, open(p(name), "w"))
 
     def stage(name, df):
         df.to_csv(p(name), index=False)

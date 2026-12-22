@@ -1,0 +1,24 @@
+{
+  "job_id": "explore_e4_ka_qwen",
+  "commit": "cf4c41831fef5ed50d120621fcfea958034b8411",
+  "exit": 0,
+  "ok": true,
+  "seconds": 4072.0,
+  "est_min": 73,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e4_ka_qwen.json": {
+      "bytes": 13452,
+      "sha256": "6a7ec513510eb7b79125015d1bc2d4e70479314120d202dc6881ea18d99d956d"
+    },
+    "results/explore_e4_ka_qwen.csv": {
+      "bytes": 749911,
+      "sha256": "e7bd5b9bf4a42f8a74358a19f9a030b40cbf7f74c33ff44d394017d7f46f7956"
+    },
+    "results/explore_e4_ka_qwen.log": {
+      "bytes": 2776,
+      "sha256": "85de3eca0c69843d2473837b87c2538719225f39cd5ee446755ff392f2fd3c61"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md E4 (3-line card; rung 0, no bar beyond the card). Output: registry row at rung 0 and a HIGHLIGHTS.md line, checked against the raw files."
+}

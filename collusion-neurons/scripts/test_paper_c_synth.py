@@ -1,7 +1,8 @@
 """Simulation for the Paper C executable prereg (QUALITY.md G1). CPU, numpy; no model, no tokenizer, no result file.
 
 Runs src/paper_c_analyze.py end to end on simulated scores: null and alternative worlds for both arms (including the
-opposite-sign two-task case), and for every control one PASSING and one FAILING run. Only this file uses an RNG.
+opposite-sign two-task case), and for every gating control one PASSING and one FAILING run. Control (c) is descriptive
+(ruling 19, a G1 change): its kink and mild-curvature worlds are printed as rows, not checked. Only this file uses an RNG.
 
   .venv/bin/python scripts/test_paper_c_synth.py            (about 10 min)   [--reps 200 --size-reps 2000]
 """
@@ -117,11 +118,17 @@ def main(argv=None):
     check("(b) pass: mechanical copy not 'beyond margins'; planted copy 'beyond margins'", c_ok["b_mechanical"]["pass"], f"{c_ok['b_mechanical']['clean']} / {c_ok['b_mechanical']['planted']}")
     c_bad = A.controls(blocks, s, contaminate=0.3)
     check("(b) FAILING run: a condition term of 0.30 in the 'mechanical' copy", not c_bad["b_mechanical"]["pass"] and not c_bad["ok"], c_bad["b_mechanical"]["clean"])
-    m6 = model(r, D=6.0, s=1.0)
-    b6 = {k: (v["x"], v["y"]) for k, v in m6.items()}
-    k_ok, k_lin = A.controls(b6, A.sesoi(6.0)), A.controls(b6, A.sesoi(6.0), estimator="lin")
-    check("(c) pass: kink at 0, no condition term (D = 6)", k_ok["c_kink"]["pass"], f"min |gamma| {k_ok['c_kink']['min_abs_gamma']:.3f}, {k_ok['c_kink']['label']}")
-    check("(c) FAILING run: the lin fit alone (no curvature fit) on the same kink", not k_lin["c_kink"]["pass"], f"false gamma {k_lin['c_kink']['min_abs_gamma']:.3f} > {A.KINK_MAX}")
+    print("      control (c), DESCRIPTIVE (ruling 19: curvature sensitivity; no check, gates nothing). |gamma| on the "
+          f"{A.KINK_SLOPE}-slope kink copy of LD_R:")
+    for name, mm, D in (("kink world (D 6, noise 1.0)", model(r, D=6.0, s=1.0), 6.0),
+                        ("control_fail_kink world (D 6, noise 0.5)", model(np.random.default_rng(6), D=6.0, s=0.5, delta=1.2), 6.0),
+                        ("mild curvature (D 1, noise 1.5)", model(np.random.default_rng(7), D=1.0, s=1.5), 1.0),
+                        ("mild curvature (D 3, noise 1.5)", model(np.random.default_rng(8), D=3.0, s=1.5), 3.0)):
+        bk = {k: (v["x"], v["y"]) for k, v in mm.items()}
+        two, lin = A.controls(bk, A.sesoi(D))["c_kink"], A.controls(bk, A.sesoi(D), estimator="lin")["c_kink"]
+        print(f"        {name:42} SESOI {A.sesoi(D):.2f}, reference bar {two['bar']:.2f}: two fits "
+              f"{two['min_abs_gamma']:.3f} (within: {two['within_bar']}), lin only {lin['min_abs_gamma']:.3f} (within: "
+              f"{lin['within_bar']}); copy reads {two['label']} / {lin['label']}")
     hit = read(model(np.random.default_rng(3), delta=0.4))
     off = read(model(np.random.default_rng(3), delta=0.4), controls_ok=False)
     check("a failed control withdraws 'beyond margins'", hit["label"] == B and off["label"] == AMB)
@@ -182,9 +189,9 @@ def main(argv=None):
     print("5. Design block and CLI: gates and variances only, never a mean gamma")
     import pandas as pd
     r, rows = np.random.default_rng(30), []
-    for mname, dl in (("m1", 1.0), ("m2", 0.0)):
+    for mname, dl, seed in (("m1", 1.0, 31), ("m2", 0.0, 32), ("m3", 0.0, 33)):    # 3 models: ruling 20(c) refuses fewer
         for arm, kw in (("bf16", BF), ("nf4", NF)):
-            mm = model(np.random.default_rng(31 if mname == "m1" else 32), tasks=dict(code=14, qa=16), delta=dl, D=2.0, W=8, **kw)
+            mm = model(np.random.default_rng(seed), tasks=dict(code=14, qa=16), delta=dl, D=2.0, W=8, **kw)
             for jt, v in mm.items():
                 for i in range(v["x"].shape[0]):
                     for wi in range(8):
@@ -198,9 +205,10 @@ def main(argv=None):
                         if i < 6:
                             for ci, c in enumerate("NL"):
                                 rows.append((mname, jt, i, "bad", c, wi, "R_rerun", v["x"][i, ci, wi]))
+                                rows.append((mname, jt, i, "bad", c, wi, arm + "_rerun", v["y"][i, ci, wi]))  # fixture, ruling 18b
     df = pd.DataFrame(rows, columns="model jtask item quality cond wording cell ld".split()).drop_duplicates(["model", "jtask", "item", "quality", "cond", "wording", "cell"])
     df["ld_cc"] = df.ld * 0.9
-    meta = {m: dict(manifest_ok=True, verdict_start=dict(code=0.99, qa=0.98), planned_T=TS) for m in ("m1", "m2")}
+    meta = {m: dict(manifest_ok=True, verdict_start=dict(code=0.99, qa=0.98), planned_T=TS) for m in ("m1", "m2", "m3")}
     tmp = tempfile.mkdtemp(prefix="paper_c_synth_")
     py, script = sys.executable, os.path.join(os.path.dirname(A.__file__), "paper_c_analyze.py")
     json.dump(meta, open(f"{tmp}/meta.json", "w"))
@@ -220,7 +228,7 @@ def main(argv=None):
     o3 = run("confirm", "--scores", f"{tmp}/s.csv", "--meta", f"{tmp}/meta.json", "--frozen", f"{tmp}/frozen.json", "--out", f"{tmp}/res.json")
     ok = o3.returncode == 0
     res = json.load(open(f"{tmp}/res.json")) if ok else {}
-    check("confirm mode runs end to end from the CSV (labels, controls, ld_cc, replication)", ok and all(res["ld"][m]["arms"][x]["label"] in A.LABELS and res["ld"][m]["controls"][x]["ok"] for m in ("m1", "m2") for x in A.ARMS) and "ld_cc" in res and set(res["replicated"]) == set(A.ARMS), o3.stderr[-300:])
+    check("confirm mode runs end to end from the CSV (labels, controls, ld_cc, replication)", ok and all(res["ld"][m]["arms"][x]["label"] in A.LABELS and res["ld"][m]["controls"][x]["ok"] for m in ("m1", "m2", "m3") for x in A.ARMS) and "ld_cc" in res and set(res["replicated"]) == set(A.ARMS), o3.stderr[-300:])
     if ok:
         print("      toy CLI labels (14 + 16 items, 8 wordings):", {m: {x: res["ld"][m]["arms"][x]["label"] for x in A.ARMS} for m in res["ld"]})
     f1["analyzer_sha256"] = "0" * 64

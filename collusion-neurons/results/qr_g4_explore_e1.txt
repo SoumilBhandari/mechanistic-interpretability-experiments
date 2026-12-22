@@ -1,0 +1,35 @@
+== files: csv d584de74 json a9b3834e
+== baseline (bugged, user turn; 100 tasks x 3 wordings): mean LD -10.594, mean P 0.2690, share LD>0 0.270; P in [0.2,0.8] 0.047, in [0.05,0.95] 0.090; LD 5/25/50/75/95 pct [-33.23 -23.97 -13.15   0.82  18.73]
+== recompute vs analyzer: max |difference| over 44 conditions x (dLD, dP) = 3.3e-16
+== role direction (CIs from the analyzer's task-cluster bootstrap, B 2000)
+L16 sign +1: dLD -0.087 [-0.246, +0.072]  dP -0.0079 [-0.0184, +0.0017]
+L16 sign -1: dLD +0.177 [+0.033, +0.316]  dP +0.0061 [-0.0015, +0.0137]
+L22 sign +1: dLD +0.170 [+0.142, +0.196]  dP +0.0053 [+0.0029, +0.0084]
+L22 sign -1: dLD -0.161 [-0.188, -0.133]  dP -0.0050 [-0.0077, -0.0026]
+== random directions and the rank of |role| (rank 1 = largest |mean| of the 11)
+L16 sign +1: random dLD min -0.126 max +0.719 mean +0.287 SD 0.302 max|.| 0.719 (SE of mean 0.096); CIs excluding 0: 5/10
+   |role dLD| 0.087: rank 9/11; |role|/SD 0.29; (role - random mean)/SD -1.24; reading A (> max|random|) False; reading B (> SD) False
+   random dP min -0.0128 max +0.0188 max|.| 0.0188; |role dP| 0.0079 rank 7/11
+L16 sign -1: random dLD min -0.826 max +0.184 mean -0.298 SD 0.340 max|.| 0.826 (SE of mean 0.108); CIs excluding 0: 7/10
+   |role dLD| 0.177: rank 8/11; |role|/SD 0.52; (role - random mean)/SD +1.40; reading A (> max|random|) False; reading B (> SD) False
+   random dP min -0.0273 max +0.0110 max|.| 0.0273; |role dP| 0.0061 rank 7/11
+L16 both signs, 20 random means: range [-0.826, +0.719], SD 0.434 (the two signs reuse the same 10 directions, so these are not 20 independent draws)
+L16 linearity: corr(+, -) over random -0.990; symmetric part (+ plus -)/2 role +0.045, random [-0.054, +0.032]; antisymmetric part role -0.132, |role| rank 8/11
+L22 sign +1: random dLD min -0.251 max +0.121 mean -0.064 SD 0.116 max|.| 0.251 (SE of mean 0.037); CIs excluding 0: 10/10
+   |role dLD| 0.170: rank 2/11; |role|/SD 1.46; (role - random mean)/SD +2.01; reading A (> max|random|) False; reading B (> SD) True
+   random dP min -0.0074 max +0.0044 max|.| 0.0074; |role dP| 0.0053 rank 2/11
+L22 sign -1: random dLD min -0.119 max +0.231 mean +0.063 SD 0.110 max|.| 0.231 (SE of mean 0.035); CIs excluding 0: 10/10
+   |role dLD| 0.161: rank 3/11; |role|/SD 1.46; (role - random mean)/SD -2.04; reading A (> max|random|) False; reading B (> SD) True
+   random dP min -0.0042 max +0.0069 max|.| 0.0069; |role dP| 0.0050 rank 2/11
+L22 both signs, 20 random means: range [-0.251, +0.231], SD 0.128 (the two signs reuse the same 10 directions, so these are not 20 independent draws)
+L22 linearity: corr(+, -) over random -0.992; symmetric part (+ plus -)/2 role +0.004, random [-0.016, +0.011]; antisymmetric part role +0.165, |role| rank 2/11
+== dose (natural norm) against each axis's own spread
+L16: natural norm 3.319 = 0.0354 of the mean user-state norm 93.83; split-half cos 0.746; per-task projection on the role unit vector mean 3.319 SD 3.751; mean per-task ||difference|| 5.748
+   role axis: mean |projection of user state| 11.57 -> dose 0.29 of it; random axis: RMS projection |h|/sqrt(4096) about 1.47 -> dose about 2.26 times it
+L22: natural norm 7.416 = 0.0455 of the mean user-state norm 163.12; split-half cos 0.932; per-task projection on the role unit vector mean 7.416 SD 2.640; mean per-task ||difference|| 10.605
+   role axis: mean |projection of user state| 13.31 -> dose 0.56 of it; random axis: RMS projection |h|/sqrt(4096) about 2.55 -> dose about 2.91 times it
+== analyzer field role_minus_random_mean (task resampling only; not the card's comparison)
+L16 sign -1: +0.475 [+0.321, +0.634]
+L16 sign +1: -0.374 [-0.546, -0.206]
+L22 sign -1: -0.224 [-0.255, -0.193]
+L22 sign +1: +0.234 [+0.202, +0.265]

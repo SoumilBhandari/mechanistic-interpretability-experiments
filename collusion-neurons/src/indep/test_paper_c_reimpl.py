@@ -19,7 +19,7 @@ META = {m: {"verdict_start": {"code": 0.99, "qa": 0.99}, "manifest_ok": True,
 
 
 def make_rows(model, jtask, block, gamma=(0.0, 0.0), seed=1, noise=0.08, gamma_f=0.0,
-              rerun_drift=0.0, good_shift=4.0):
+              rerun_drift=0.0, good_shift=4.0, drift_cells=P.ARMS, skip_cells=()):
     """gamma = (bf16, nf4) condition term on L rows. L adds 2.0 LD in R (D_R)."""
     rng = np.random.default_rng([seed, P.MODELS.index(model), P.JTASKS.index(jtask),
                                  block == "confirm"])
@@ -47,9 +47,11 @@ def make_rows(model, jtask, block, gamma=(0.0, 0.0), seed=1, noise=0.08, gamma_f
             if block == "confirm" and k < N_RERUN:
                 for cell in ("R",) + P.ARMS:
                     cells[cell + "_rerun"] = {c: cells[cell][c]
-                                              + (rerun_drift if c == "L" and cell != "R" else 0.0)
+                                              + (rerun_drift if c == "L" and cell in drift_cells else 0.0)
                                               for c in conds}
             for cell, by in cells.items():
+                if cell in skip_cells:
+                    continue
                 for c, v in by.items():
                     rows += [[model, jtask, item, quality, c, w + 1, cell, repr(float(x)),
                               repr(float(x))] for w, x in enumerate(v)]
@@ -152,6 +154,67 @@ class Freeze(Base):
         with self.assertRaises(P.InputError):
             self.confirm({"qa": (0, 0)})
 
+    def freeze(self, bad, models=P.MODELS):
+        """Freeze both domains for all models; (model, domain) in `bad` fails its AUC gate."""
+        for m in models:
+            for t in P.JTASKS:
+                self.design((t,), (m,), name=f"d_{m}_{t}",
+                            good_shift=0.0 if (m, t) in bad else 4.0)
+
+    def test_one_model_fail_drops_that_model_only(self):
+        for t, keep in (("qa", "code"), ("code", "qa")):
+            with self.subTest(dropped=t):
+                if os.path.exists(self.path("frozen.json")):
+                    os.remove(self.path("frozen.json"))
+                self.freeze({("llama", t)})
+                res = self.confirm({"code": (0, 0), "qa": (0, 0)}, models=("qwen", "llama"))
+                self.assertFalse(any(res["domains_dropped"].values()))
+                self.assertEqual(set(res["models"]["qwen"]["scopes"]), {"code", "qa", "pooled"})
+                sc = res["models"]["llama"]["scopes"]
+                self.assertEqual(set(sc), {keep, "pooled"})
+                for arm in P.ARMS:
+                    a, b = dict(sc[keep][arm]), dict(sc["pooled"][arm])
+                    self.assertEqual((a.pop("status"), b.pop("status")), ("of record", "descriptive"))
+                    self.assertEqual(a, b)
+
+    def test_two_model_fail_drops_everywhere(self):
+        for t, keep in (("qa", "code"), ("code", "qa")):
+            with self.subTest(dropped=t):
+                if os.path.exists(self.path("frozen.json")):
+                    os.remove(self.path("frozen.json"))
+                self.freeze({("llama", t), ("mistral", t)})
+                res = self.confirm({"code": (0, 0), "qa": (0, 0)})       # qwen itself passed
+                self.assertTrue(res["domains_dropped"][t])
+                self.assertEqual(set(res["models"]["qwen"]["scopes"]), {keep, "pooled"})
+                self.assertEqual(res["qa_dropped"], t == "qa")
+
+    def test_model_with_nothing_left_is_refused(self):
+        self.freeze({("llama", "qa"), ("llama", "code")})
+        res = self.confirm({"code": (0, 0), "qa": (0, 0)}, models=("qwen", "llama"))
+        self.assertTrue(res["models"]["llama"]["refused"])
+        self.assertEqual({r["model"] for r in res["outcome_table"]}, {"qwen"})
+        with self.assertRaises(P.InputError):
+            self.confirm({"code": (0, 0)}, models=("llama",))
+
+    def test_manifest_failure_counts_toward_two(self):
+        meta = json.loads(json.dumps(META))
+        meta["llama"]["manifest_ok"] = False
+        with open(self.meta, "w") as fh:
+            json.dump(meta, fh)
+        self.freeze({("mistral", "qa")})
+        res = self.confirm({"code": (0, 0), "qa": (0, 0)})
+        self.assertEqual(res["design_gate_fails"], {"code": ["llama"], "qa": ["llama", "mistral"]})
+        self.assertEqual(res["domains_dropped"], {"code": False, "qa": True})
+
+    def test_refreeze_with_other_gates_refused(self):
+        self.design(("code",))
+        meta = json.loads(json.dumps(META))
+        meta["qwen"]["verdict_start"]["code"] = 0.5
+        with open(self.meta, "w") as fh:
+            json.dump(meta, fh)
+        with self.assertRaises(P.InputError):
+            self.design(("code",))
+
     def test_qa_dropped(self):
         self.design(("code",), models=P.MODELS, name="d1")
         self.design(("qa",), models=P.MODELS, name="d2", good_shift=0.0)
@@ -171,6 +234,69 @@ class GatesVetoesInput(Base):
         self.design(("code",))
         res = self.confirm({"code": (0, 0)}, rerun_drift=0.4)
         self.assertEqual(set(self.labels(res, "code").values()), {"not separable from noise"})
+
+    def test_each_rerun_vetoes_its_own_arm(self):
+        self.design(("code",))
+        noise = "not separable from noise"
+        for cells, hit in ((("bf16",), {"bf16"}), (("nf4",), {"nf4"}), (("R",), set(P.ARMS))):
+            res = self.confirm({"code": (0, 0)}, rerun_drift=0.4, drift_cells=cells)
+            got = {a for a, lab in self.labels(res, "code").items() if lab == noise}
+            self.assertEqual(got, hit, cells)
+
+    def test_missing_rerun_cell_refuses(self):
+        self.design(("code",))
+        reruns = tuple(c + "_rerun" for c in ("R",) + P.ARMS)
+        for skip in [(c,) for c in reruns] + [reruns]:
+            with self.assertRaisesRegex(P.InputError, "rerun"):
+                self.confirm({"code": (0, 0)}, skip_cells=skip)
+
+    def test_kink_bar_is_half_the_domain_sesoi(self):
+        self.design(("code",))
+        res = self.confirm({"code": (0.6, 0.6)})
+        sc = res["models"]["qwen"]["scopes"]["code"]["bf16"]
+        k = sc["controls"]["kink_by_domain"]["code"]
+        self.assertAlmostEqual(k["bar"], 0.5 * sc["SESOI"], places=12)
+        # same data: only the domain's own SESOI decides, also inside the two-domain pool
+        with open(self.path("c.csv")) as fh:
+            d = P.load_scores(fh.name)[("qwen", "code")]
+        with open(self.path("frozen.json")) as fh:
+            fe = json.load(fh)["models"]["qwen"]["code"]
+        b = P.task_block(d, META["qwen"], "code", fe, "x")
+        small = k["min_abs_gamma"]
+        self.assertGreater(small, 0)
+        for factor, ok in ((1.98, False), (2.02, True)):
+            b1 = dict(b, SESOI=factor * small)
+            self.assertEqual(P.scope_controls({"code": b1}, ("code",), "bf16", 0.2)["checks"]["kink"], ok)
+            both = {"code": b1, "qa": dict(b, SESOI=10.0)}
+            self.assertEqual(P.scope_controls(both, P.JTASKS, "bf16", 5.0)["checks"]["kink"], ok)
+
+    def test_kink_never_changes_a_label(self):
+        """Ruling 19: a kink above its reference bar is reported but withdraws nothing."""
+        self.design(("code",))
+        self.confirm({"code": (0.6, 0.6)})
+        d = P.load_scores(self.path("c.csv"))[("qwen", "code")]
+        with open(self.path("frozen.json")) as fh:
+            fe = json.load(fh)["models"]["qwen"]["code"]
+        b = P.task_block(d, META["qwen"], "code", fe, "x")
+        for arm in P.ARMS:
+            b["arms"][arm]["kink"] = {f: dict(b["arms"][arm]["kink"][f], est=9.0) for f in P.FITS}
+        for arm, r in P.label_scope({"code": b}, ("code",)).items():
+            self.assertFalse(r["controls"]["checks"]["kink"])
+            self.assertTrue(r["controls"]["pass"])
+            self.assertEqual(r["label"], "beyond margins", arm)
+        # a gating control still withdraws
+        b["arms"]["bf16"]["injection"] = {0.15: dict.fromkeys(P.FITS, 0.2), 0.30: dict.fromkeys(P.FITS, 0.3)}
+        for r in P.label_scope({"code": b}, ("code",)).values():
+            self.assertEqual(r["label"], "ambiguous")
+
+    def test_auc_is_prompt_level(self):
+        rows = [r for r in make_rows("qwen", "code", "design")]
+        # item means separate perfectly; half of the good prompts fall below every bad prompt
+        for r in rows:
+            if r[4] == "N":
+                r[7] = repr((3.0 if r[5] <= 3 else -1.0) if r[3] == "good" else 0.0)
+        f = P.run_design(self.write("a.csv", rows), self.meta, self.path("fa.json"), False)
+        self.assertEqual(f["models"]["qwen"]["code"]["gates"]["neutral_auc"], 0.5)
 
     def test_gate_failure(self):
         self.design(("code",))
@@ -208,6 +334,24 @@ class Estimator(unittest.TestCase):
     def test_holm(self):
         self.assertEqual(P.holm({"a": 0.04, "b": 0.01}), {"b": 0.02, "a": 0.04})
         self.assertEqual(P.holm({"a": 0.03, "b": 0.04}), {"a": 0.06, "b": 0.06})
+
+    def test_holm_uses_the_larger_p(self):
+        s = lambda p: {"gamma": 0.5, "p": p}
+        a = {"linear": s(0.03), "monotone": s(0.001)}
+        b = {"linear": s(0.001), "monotone": s(0.03)}
+        ph = P.holm({"a": P.larger_p(a), "b": P.larger_p(b)})
+        self.assertEqual(ph, {"a": 0.06, "b": 0.06})                # per-fit Holm would give 0.03
+        self.assertFalse(P.beyond_core(a, {}, 0.1, {}, ph["a"]))
+        self.assertTrue(P.beyond_core(a, {}, 0.1, {}, 0.04))
+
+    def test_monotone_jackknife_keeps_full_item_knots(self):
+        rng = np.random.default_rng(5)
+        ref = rng.normal(0, 2, (1, 2, NW))
+        arm = np.where(ref > 0, ref, 0.5 * ref) + rng.normal(0, 0.2, ref.shape)
+        _, loo = P.fit_monotone(ref, arm)
+        kn = np.quantile(ref[0].ravel(), [0.25, 0.5, 0.75])
+        x, y = (np.delete(v[0], 7, axis=1).ravel() for v in (ref, arm))
+        self.assertAlmostEqual(loo[0, 7], P._mono_one(x, y, np.repeat([0., 1.], NW - 1), kn), places=10)
 
     def test_size_of_two_way_jackknife(self):
         """Control (d), linear fit: rejection at nominal 0.025 with a wording effect of SD 0.1."""

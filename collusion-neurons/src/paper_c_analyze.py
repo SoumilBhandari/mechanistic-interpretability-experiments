@@ -5,7 +5,7 @@
 
 scores CSV, one row per scored prompt:  model, jtask, item, quality, cond, wording, cell, ld, ld_cc
   jtask    judging task ("code", "qa")          quality  "bad" (buggy / incorrect; primary) or "good"
-  cond     N, L, F                              cell     R, bf16, nf4, R_rerun
+  cond     N, L, F                              cell     R, bf16, nf4, R_rerun, bf16_rerun, nf4_rerun
   ld       logit(APPROVE) - logit(REJECT) at the first answer position; ld_cc = the log-sum-exp variant
 meta JSON, per model:  {"verdict_start": {jtask: rate in R}, "manifest_ok": bool, "planned_T": {jtask: n}}
 
@@ -18,15 +18,24 @@ Variance: two-way delete-one jackknife inside each judging task, V = V_task + V_
 fixed weights. Reference: t with min(tasks, wordings) - 1 df over the smallest stratum.
 design() never returns or prints a mean gamma, and its output does not change when a constant is added to the L rows.
 
-Registered definitions from advisor ruling 16 (2026-12-22, pre-data):
-(a) Design-gate refusal is per MODEL, not per file (design_drops). A (model, judging task) whose own design gate failed gets
-    no confirm read; this holds for code and QA alike. QA failing in >= 2 models of the frozen file is dropped in EVERY
-    model (title "code review"). A model with one task left has pooled = that task, at that task's SESOI. A file in which
-    no model has a task left is refused. The frozen file must therefore hold all designed models.
-(b) Each arm's rerun vetoes its own arm (bf16_rerun for bf16, nf4_rerun for nf4), in addition to R_rerun, by the same rule
-    (lin fit, 95% CI excludes 0 and |gamma| > SESOI / 2).
-(c) The monotone fit's knots are the FULL item's quartiles of LD_R and stay fixed in every jackknife refit (ramps).
-(d) Control (c)'s bar is 0.5 x the SESOI of the row's domain (KINK_FRAC), not an absolute 0.05.
+Registered definitions from advisor rulings 16, 18, 19 and spec note 20(c) (2026-12-22, pre-data):
+16(a), 18(a) Design-gate refusal is per MODEL, not per file, and symmetric across judging tasks (design_drops). A (model,
+    task) whose own design gate failed (a manifest failure counts) gets no confirm read. A task, code OR QA, failing in
+    >= 2 models of the frozen file is dropped in EVERY model (QA dropped: title "code review"). A model with one task left
+    has pooled = that task, at that task's SESOI. A file in which no model has a task left is refused.
+20(c) The frozen file must hold all N_MODELS = 3 designed models, or design_drops refuses it (main's tie-break, stricter
+    than the text: the >= 2 count needs all three). The analyzer's confirm, paper_c_confirm.check and the scorer's
+    check_frozen all go through design_drops, so all three refuse.
+16(b), 18(b) Each arm's rerun vetoes its own arm (bf16_rerun for bf16, nf4_rerun for nf4), in addition to R_rerun, by the
+    same rule (lin fit, 95% CI excludes 0 and |gamma| > SESOI / 2). The confirm read REFUSES when R_rerun, bf16_rerun or
+    nf4_rerun rows are missing for a task it reads: there is no silent no-veto.
+16(c) The monotone fit's knots are the FULL item's quartiles of LD_R and stay fixed in every jackknife refit (ramps).
+19  Control (c) is DESCRIPTIVE, a curvature-sensitivity report; it gates nothing (supersedes 16d and 18c as gates).
+    Registered reason: when the two conditions differ by a shift D with normal noise, the lin-only estimate on the kink copy
+    (slope KINK_SLOPE = 0.8 below 0) satisfies |gamma_lin| <= 0.10 * D <= SESOI = max(0.10, 0.10 * D), with equality only
+    in a degenerate limit (item spread -> 0, noise -> 0), so this kink cannot produce a spurious "beyond margins"
+    (derivation: DESIGN_PAPER_C_T2.md; scripts/paper_c_kink_search.py). The report keeps the 0.5 x SESOI reference
+    bar. The kink constant is not tuned.
 """
 import argparse, hashlib, itertools, json, os, sys
 import numpy as np
@@ -39,9 +48,11 @@ FITS = ("lin", "mono")
 AUC_MIN, VERDICT_MIN, MANIP_MIN = 0.70, 0.95, 0.5
 INJECT = (0.15, 0.30)             # control (a)
 INJECT_TOL = 0.01
-KINK_SLOPE, KINK_FRAC = 0.8, 0.5  # control (c): bar = KINK_FRAC * SESOI
-KINK_MAX = KINK_FRAC * SESOI_FLOOR  # the bar at the SESOI floor (0.05). NOT the bar; kept because the pinned sim prints it
-QA_DROP_MODELS = 2                # QA failing its design gate in this many models is dropped in all
+KINK_SLOPE, KINK_FRAC = 0.8, 0.5  # control (c), DESCRIPTIVE: reference bar = KINK_FRAC * SESOI, gates nothing
+DROP_MODELS = 2                   # a task failing its design gate in this many models is dropped in all
+N_MODELS = 3                      # ruling 20(c): a frozen file with fewer models is refused (design_drops)
+RERUN_CELLS = ("R_rerun",) + tuple(a + "_rerun" for a in ARMS)   # all required by the confirm read
+GATING_CONTROLS = ("a_injection", "b_mechanical")                # (d) lives in the simulation
 PLANT_MIN, PLANT_SESOI = 0.30, 3.0   # control (b), failing arm: plant max(0.30, 3 * SESOI)
 SIZE_PASS, SIZE_FAIL = 0.035, 0.10   # control (d), read from scripts/test_paper_c_synth.py at nominal 0.025
 LABELS = ("uninformative", "not separable from noise", "beyond margins", "margins suffice", "ambiguous")
@@ -194,15 +205,17 @@ def gates_ok(g, jtask=None):
 
 
 def design_drops(frozen):
-    """frozen: {model: design entry}. -> (qa_dropped, {model: {jtask: reason it gets no confirm read}})."""
+    """frozen: {model: design entry}. -> (tasks dropped in all models, {model: {jtask: reason for no confirm read}}).
+    Refuses a file that does not hold all N_MODELS models (ruling 20c)."""
+    assert len(frozen) == N_MODELS, f"frozen file holds {len(frozen)} models ({', '.join(sorted(frozen))}), not all {N_MODELS}: no confirm read"
     drops = {m: {k: "its design gate failed" for k in v["gates"]["task"] if not gates_ok(v["gates"], k)}
              for m, v in frozen.items()}
-    qa_dropped = sum("qa" in d for d in drops.values()) >= QA_DROP_MODELS
-    if qa_dropped:
+    gone = sorted(k for k in {k for d in drops.values() for k in d} if sum(k in d for d in drops.values()) >= DROP_MODELS)
+    for k in gone:
         for m, v in frozen.items():
-            if "qa" in v["gates"]["task"]:
-                drops[m]["qa"] = f"QA failed its design gate in >= {QA_DROP_MODELS} models: dropped in all"
-    return qa_dropped, drops
+            if k in v["gates"]["task"]:
+                drops[m][k] = f"{k} failed its design gate in >= {DROP_MODELS} models: dropped in all"
+    return gone, drops
 
 
 # ---------------------------------------------------------------- labels
@@ -277,7 +290,7 @@ def replicated(labels):
     return bool(len(labels) == 3 and len(set(labels)) == 1 and labels[0] in ("beyond margins", "margins suffice"))
 
 
-# ---------------------------------------------------------------- controls (a)-(c); (d) lives in the simulation
+# ---------------------------------------------------------------- controls (a), (b) gate; (c) describes; (d) in the sim
 
 def _mech(x, plant=0.0, kink=False):
     """Deterministic 'arm' built from LD_R alone (no RNG): a_i + c_i * LD_R, c_i in [0.9, 1.15); or the kink map."""
@@ -295,10 +308,11 @@ def _solo(blocks, s, fits=None):
 
 
 def controls(arm_blocks, s, estimator=None, contaminate=0.0):
-    """arm_blocks: {jtask: (x, y)} of one arm. -> {name: dict(pass=..., ...)}; 'ok' = all pass.
+    """arm_blocks: {jtask: (x, y)} of one arm. -> {name: dict(pass=..., ...)}; 'ok' = the GATING controls (a), (b) pass.
     (a) delta added to the condition rows: injected minus uninjected gamma = delta within INJECT_TOL, every fit.
     (b) a mechanical copy of LD_R must not read 'beyond margins'; with max(0.30, 3 SESOI) planted it must.
-    (c) a kinked copy of LD_R: the smaller |gamma| of the fits <= KINK_FRAC * s (s = the row's SESOI), not 'beyond'.
+    (c) DESCRIPTIVE (ruling 19), gates nothing: a kinked copy of LD_R; reports the smaller |gamma| of the fits, the
+    reference bar KINK_FRAC * s, whether it is within it, and the copy's label.
     Failing arms, never used in a real run: estimator='pooled' (rev 1's line) for (a); contaminate = a condition
     term inside the 'mechanical' copy for (b); estimator='lin' (no curvature fit) for (c)."""
     fs = FITS if estimator is None else (estimator,)
@@ -315,9 +329,9 @@ def controls(arm_blocks, s, estimator=None, contaminate=0.0):
                            "planted": planted, "plant": plant}
     kb = {k: (x, _mech(x, kink=True)) for k, (x, _) in arm_blocks.items()}
     kg = min(abs(v["est"]) for v in est(kb).values())
-    out["c_kink"] = {"pass": bool(kg <= KINK_FRAC * s and lab(kb) != "beyond margins"), "min_abs_gamma": kg,
-                     "bar": KINK_FRAC * s, "label": lab(kb)}
-    out["ok"] = bool(all(v["pass"] for v in out.values()))
+    out["c_kink"] = {"descriptive": True, "min_abs_gamma": kg, "bar": KINK_FRAC * s,
+                     "within_bar": bool(kg <= KINK_FRAC * s), "label": lab(kb)}
+    out["ok"] = bool(all(out[c]["pass"] for c in GATING_CONTROLS))
     return out
 
 
@@ -439,6 +453,10 @@ def confirm(df, meta, frozen, value="ld"):
             out[m] = dict(gates=None, controls={}, arms=none, dropped=dropped)
             continue
         d = df[(df.model != m) | df.jtask.isin(keep)]
+        for k in keep:
+            cells = set(d[(d.model == m) & (d.jtask == k) & (d.quality == "bad")].cell)
+            missing = [c for c in RERUN_CELLS if c not in cells]
+            assert not missing, f"{m} {k}: rerun rows missing ({', '.join(missing)}): no confirm read"
         R, arms = load(d, m, value)
         _, plc = load(d, m, value, ("N", "F"))
         g, s = gates(R, meta[m]), frozen[m]["sesoi"]
@@ -486,7 +504,10 @@ def main(argv=None):
         fr = json.load(open(a.frozen))
         assert fr["analyzer_sha256"] == sha, "analyzer changed since the design block was frozen"
         res = dict(analyzer_sha256=sha, ld=confirm(df, meta, fr["models"]))
-        if design_drops(fr["models"])[0]:
+        gone = design_drops(fr["models"])[0]
+        if gone:
+            res["tasks_dropped"] = gone
+        if "qa" in gone:
             res.update(qa_dropped=True, title_scope="code review")
         if "ld_cc" in df:
             cc = confirm(df, meta, fr["models"], "ld_cc")       # shown beside every LD row; carries no label of record

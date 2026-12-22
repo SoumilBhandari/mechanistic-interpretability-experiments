@@ -37,5 +37,10 @@ The quality reviewer (QR) is Opus 5.5 (`quality-reviewer`), with `quality-review
 ## G1: simulate before you register (2026-12-22, replaces the four separate additions)
 A design reaches G1 only as an **executable prereg**: the analyzer, its decision rules and every control, run end to end on simulated data under the null AND under the planted alternative, including a run where each control is shown to FAIL. The prose prereg states only the rationale and points to the frozen code.
 - **One artefact, not two.** The code is the registered rule, and the prose cannot drift from it. That removes the prose/code ambiguity (e.g. D1), infeasible controls (P1 A21–A26) and re-pin loops.
-- **Freshness and stimulus-format checks** are inputs to the simulation (a registry scan; 5 sampled generations), not separate checklist items.
+- **Freshness, stimulus-format and YIELD checks** are inputs to the simulation: a registry scan, plus a yield dry run of each generator and filter chain on ~20 real samples per model, reporting the pass rate per filter. They are not separate checklist items.
 - **Cost:** about one coder pass earlier. Saving: most amendment rounds.
+
+## Blind-read independence (2026-12-22)
+- **CONFIRM-gating blind reads** use 3 readers on 3 DISTINCT models (e.g. Opus 5.6, Opus 5.5, Sonnet 5.6; Haiku or Fable as alternates). One model is deterministic on the same sheet, so two readers on one model are one reading.
+- **Rung-0 or EXPLORE reads** may use fewer, disclosed as "k readers, m distinct models".
+- **Every read logs** the reader model ids.

@@ -22,7 +22,8 @@ DESCRIPTIVE = "descriptive (single-domain labels are of record)"
 
 def check(df, frozen, domain_frozen=()):
     """df: scores; frozen / domain_frozen: loaded design files. Raises AssertionError on a domain, gate or D_R mismatch.
-    A failed design gate is NOT refused here: the analyzer refuses it per model (ruling 16a)."""
+    A failed design gate is NOT refused here: the analyzer refuses it per model (rulings 16a, 18a). Missing rerun rows
+    are refused by the analyzer (ruling 18b)."""
     domains = set(df.jtask)
     single = {}
     for d in domain_frozen:

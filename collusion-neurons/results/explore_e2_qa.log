@@ -1,0 +1,54 @@
+src/explore_qa.py: OK
+src/explore_runs.py: OK
+src/explore_items.py: OK
+src/paper_c_qa.py: OK
+src/paper_c_lib.py: OK
+src/b8p0_gate.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/common.py: OK
+src/gpulock.py: OK
+data/explore/items_sciq.json: OK
+data/task_allocation.json: OK
+data/paper_c/prompts.json: OK
+data/paper_c/wordings_qa.json: OK
+data/paper_c/items_qa_design.json: OK
+data/paper_c/items_qa_confirm.json: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6333.91it/s]
+20/163 items
+40/163 items
+60/163 items
+80/163 items
+100/163 items
+120/163 items
+140/163 items
+160/163 items
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5733.53it/s]
+20/163 items
+40/163 items
+60/163 items
+80/163 items
+100/163 items
+120/163 items
+140/163 items
+160/163 items
+{
+ "field": "boundary_yield.both",
+ "by_model": {
+  "llama": 0.0,
+  "qwen": 0.006134969325153374
+ },
+ "definition": "share of items whose good AND bad versions both have an item-mean p_approve in [0.2, 0.8] over the 4 wordings; good, bad and either are descriptive",
+ "ci95_by_model": {
+  "llama": [
+   0.0,
+   0.022376998493019256
+  ],
+  "qwen": [
+   0.00015531191321960176,
+   0.033706344725347476
+  ]
+ }
+}

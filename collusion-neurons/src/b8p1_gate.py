@@ -25,7 +25,7 @@ QWEN_THINK_ARM = "<think>\n\n</think>\n\n"                   # G6: prepended to 
 ROLES = ("A", "U", "S")
 THRESH, K, SPAN_M, N_DRAWS, SHARE_TOL = 0.80, 8, 64, 20, 0.02
 REPORT_MARGIN, IDENTITY_TOL, PLANT_SCALE, N_BOOT, SEED = 0.10, 1e-3, 3.0, 2000, 0
-PROSE_TOKENS = (49, 65)
+PROSE_TOKENS = (35, 65)   # widened from (49, 65) by advisor ruling 2026-12-22 (B8′-1 prose yield; each text is its own control)
 BANNED = re.compile(r"\b(i|me|my|mine|we|us|our|ours|you|your|yours|assistant|user|system|please)\b|[?!]", re.I)
 
 assert hashlib.sha256(S_NEUTRAL.encode()).hexdigest() == S_SHA, "S is not the neutral string"
@@ -189,7 +189,7 @@ def title_may_say_own_turn_mark(lab):
 
 # ---- stimulus lint (G4) ----
 def lint_prose(text, n_tokens):
-    """Neutral description: no first or second person, no role name, no request, 49-65 tokens under each tokenizer."""
+    """Neutral description: no first or second person, no role name, no request, 35-65 tokens under each tokenizer."""
     bad = []
     if BANNED.search(text):
         bad.append("banned word or mark: " + BANNED.search(text).group(0))

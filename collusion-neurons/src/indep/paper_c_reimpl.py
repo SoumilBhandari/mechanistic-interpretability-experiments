@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Blind reimplementation of the Paper C analyzer.
 
-Written from PREREG_PAPER_C.md and data/paper_c/README.md only.
+Written from PREREG_PAPER_C.md (through ruling 19) and data/paper_c/README.md only.
 Readings of ambiguous points are tagged [A<n>] and listed in PAPER_C_AMBIGUITIES.md.
 
     paper_c_reimpl.py design  --scores S.csv --meta M.json --out frozen.json
@@ -28,6 +28,7 @@ CONFIRM_CELLS = ("R", "bf16", "nf4", "R_rerun", "bf16_rerun", "nf4_rerun")
 CONDS = ("N", "L", "F")
 NW = 48
 FITS = ("linear", "monotone")
+GATING_CONTROLS = ("injection", "mechanical_copy")     # ruling 19: the kink, control (c), does not gate
 DECISIVE = ("beyond margins", "margins suffice")
 TINY = 1e-9
 
@@ -209,10 +210,11 @@ def auc(good, bad):
 
 
 def gates(d, bad_items, good_items, meta_m, jtask, good_nw, label):
-    """Gates in cell R. AUC uses the wordings available for good items, matched on both. [A8]"""
+    """Gates in cell R. AUC: one unit per neutral prompt (item x wording), on the wordings
+    available for good items, matched on both qualities. [A8, A25]"""
     bad = grid(d, bad_items, "bad", ("N", "L"), "R", NW, label)
     good = grid(d, good_items, "good", ("N",), "R", good_nw, label)
-    a = auc(good[:, 0].mean(1), bad[:, 0, :good_nw].mean(1))
+    a = auc(good[:, 0].ravel(), bad[:, 0, :good_nw].ravel())
     diff = bad[:, 1] - bad[:, 0]
     n = len(bad_items)
     loo = (diff.sum(1)[:, None] - diff) / (NW - 1)
@@ -223,6 +225,7 @@ def gates(d, bad_items, good_items, meta_m, jtask, good_nw, label):
               "D_R_lower_bound": e["ci95"][0] > 0.5,
               "manifest": meta_m.get("manifest_ok") is True}
     return {"pass": all(checks.values()), "checks": checks, "neutral_auc": a, "verdict_start": vs,
+            "neutral_auc_all_bad_wordings": auc(good[:, 0].ravel(), bad[:, 0].ravel()),
             "D_R": e["gamma"], "D_R_ci95": e["ci95"], "D_R_se": e["se"], "n_bad": n,
             "n_good": len(good_items)}
 
@@ -264,7 +267,8 @@ def run_design(scores_path, meta_path, out_path, verbose=True):
                  "design_items": bad_items, "variance": var}
         old = frozen["models"].get(model, {}).get(jtask)
         if old is not None and (abs(old["D_R"] - entry["D_R"]) > 1e-9
-                                or old["design_items"] != bad_items):
+                                or old["design_items"] != bad_items
+                                or old["gates"]["checks"] != g["checks"]):
             raise InputError(f"{label} is already frozen with different values; refusing")
         if old is None:
             entry["scores_sha256"] = sha(scores_path)
@@ -292,8 +296,9 @@ def task_block(d, meta_m, jtask, frozen_entry, label):
     if not bad_items or not good_items:
         raise InputError(f"{label}: confirm needs bad and good items")
     rr = {q: items_of(d, q, tuple(c + "_rerun" for c in ("R",) + ARMS)) for q in ("bad", "good")}
-    if not rr["bad"]:
-        raise InputError(f"{label}: no rerun rows")
+    for c in ("R",) + ARMS:                                       # ruling 18(b) [A28]
+        if not items_of(d, "bad", (c + "_rerun",)):
+            raise InputError(f"{label}: no {c}_rerun rows; the confirm read refuses")
     cube = {}
     for cell in CONFIRM_CELLS:
         rerun = cell.endswith("_rerun")
@@ -306,6 +311,8 @@ def task_block(d, meta_m, jtask, frozen_entry, label):
         else:
             grid(d, good_items, "good", CONDS, cell, NW, label)
     warnings = []
+    if not rr["good"]:
+        warnings.append("no rerun rows for good items (no estimand uses them)")
     n_rr = len(rr["bad"]) + len(rr["good"])
     if len(rr["bad"]) != 40 and n_rr != 40:
         warnings.append(f"rerun subset has {len(rr['bad'])} bad / {len(rr['good'])} good items, not 40")
@@ -355,12 +362,17 @@ def veto(e, sesoi):
             "fires": bool((lo > TINY or hi < -TINY) and abs(s["gamma"]) > sesoi / 2)}
 
 
+def larger_p(pooled):
+    """The arm's p for Holm: the larger of the two fits' p. [A5]"""
+    return max(pooled[f]["p"] for f in FITS)
+
+
 def beyond_core(pooled, tasks, sesoi, task_sesoi, p_holm):
-    """Holm p, size and sign conditions of the 'beyond margins' row, under both fits. [A5]"""
+    """Holm p (on the larger p), size and sign conditions of the 'beyond margins' row. [A5]"""
     sign = np.sign(pooled["linear"]["gamma"])
-    ok = sign != 0
+    ok = sign != 0 and p_holm < 0.05
     for f in FITS:
-        ok &= p_holm[f] < 0.05 and abs(pooled[f]["gamma"]) >= sesoi - TINY
+        ok &= abs(pooled[f]["gamma"]) >= sesoi - TINY
         ok &= np.sign(pooled[f]["gamma"]) == sign
         for t, s in tasks.items():
             ok &= abs(s[f]["gamma"]) >= task_sesoi[t] - TINY and np.sign(s[f]["gamma"]) == sign
@@ -385,15 +397,23 @@ def scope_controls(blocks, scope_tasks, arm, sesoi):
             y[:, 1] += add
             per[t] = {f: stats(estimate(a["ref"], y, f)) for f in FITS}
         pooled = {f: stats(combine([_raw(per[t][f]) for t in scope_tasks])) for f in FITS}
-        p2 = {f: min(1.0, 2 * pooled[f]["p"]) for f in FITS}
+        p2 = min(1.0, 2 * larger_p(pooled))
         res[name] = {"beyond": beyond_core(pooled, per, sesoi, task_sesoi, p2),
                      "gamma": {f: pooled[f]["gamma"] for f in FITS}}
     k = {f: stats(combine([a["kink"][f] for a in arms]))["gamma"] for f in FITS}
+    # (c), DESCRIPTIVE (ruling 19): curvature sensitivity of each domain, against the
+    # reference bar 0.5 x its own SESOI; reported in `checks`, never in `pass` [A15, A29]
+    kink = {}
+    for t, a in zip(scope_tasks, arms):
+        small = min(abs(a["kink"][f]["est"]) for f in FITS)
+        kink[t] = {"min_abs_gamma": small, "bar": 0.5 * task_sesoi[t],
+                   "pass": bool(small <= 0.5 * task_sesoi[t])}
     checks = {"injection": bool(ok_a),
               "mechanical_copy": not res["copy"]["beyond"] and res["copy_planted"]["beyond"],
-              "kink": min(abs(v) for v in k.values()) <= 0.05}
-    return {"pass": all(checks.values()), "checks": checks, "injection": inj,
-            "copy": res, "kink_gamma": k}
+              "kink": all(v["pass"] for v in kink.values())}
+    return {"pass": all(checks[c] for c in GATING_CONTROLS), "gating": list(GATING_CONTROLS),
+            "checks": checks, "injection": inj,
+            "copy": res, "kink_gamma": k, "kink_by_domain": kink}
 
 
 def _raw(s):
@@ -406,7 +426,7 @@ def label_scope(blocks, scope_tasks):
     k = len(scope_tasks)
     task_sesoi = {t: blocks[t]["SESOI"] for t in scope_tasks}
     d_r = sum(blocks[t]["D_R_frozen"] for t in scope_tasks) / k
-    sesoi = sesoi_of(d_r)                                                          # [A6]
+    sesoi = task_sesoi[scope_tasks[0]] if k == 1 else sesoi_of(d_r)                # [A6]
     gate_ok = all(blocks[t]["gates"]["pass"] for t in scope_tasks)
     res = {}
     for arm in ARMS:
@@ -417,14 +437,14 @@ def label_scope(blocks, scope_tasks):
                   for n in ("placebo", "rerun_R", "rerun_arm")}
         res[arm] = {"pooled": pooled, "per": per, "vetoes": vetoes,
                     "controls": scope_controls(blocks, scope_tasks, arm, sesoi)}
-    ph = {f: holm({arm: res[arm]["pooled"][f]["p"] for arm in ARMS}) for f in FITS}
+    ph = holm({arm: larger_p(res[arm]["pooled"]) for arm in ARMS})                 # [A5]
+    ph_fit = {f: holm({arm: res[arm]["pooled"][f]["p"] for arm in ARMS}) for f in FITS}
     controls_ok = all(res[arm]["controls"]["pass"] for arm in ARMS)                 # [A14]
     out = {}
     for arm in ARMS:
         r = res[arm]
         pooled, per = r["pooled"], r["per"]
-        p_holm = {f: ph[f][arm] for f in FITS}
-        core = beyond_core(pooled, per, sesoi, task_sesoi, p_holm)
+        core = beyond_core(pooled, per, sesoi, task_sesoi, ph[arm])
         suffice = all(pooled[f]["ci90"][0] > -sesoi and pooled[f]["ci90"][1] < sesoi for f in FITS) \
             and all(abs(per[t][f]["gamma"]) < task_sesoi[t] for t in scope_tasks for f in FITS)
         if not gate_ok:
@@ -441,7 +461,9 @@ def label_scope(blocks, scope_tasks):
                     "gamma": pooled["linear"]["gamma"], "ci95": pooled["linear"]["ci95"],
                     "ci90": pooled["linear"]["ci90"], "se": pooled["linear"]["se"],
                     "df": pooled["linear"]["df"], "p": pooled["linear"]["p"],
-                    "p_holm": p_holm["linear"], "p_holm_monotone": p_holm["monotone"],
+                    "p_larger": larger_p(pooled), "p_holm": ph[arm],
+                    "p_holm_linear": ph_fit["linear"][arm],
+                    "p_holm_monotone": ph_fit["monotone"][arm],
                     "fits": pooled, "task_gammas": {t: {f: per[t][f]["gamma"] for f in FITS}
                                                     for t in scope_tasks},
                     "gates_pass": gate_ok, "vetoes": r["vetoes"], "controls": r["controls"],
@@ -449,10 +471,24 @@ def label_scope(blocks, scope_tasks):
     return out
 
 
-def qa_dropped(frozen):
-    """QA failing its design-block gates in two models. [A9]"""
-    bad = [m for m, v in frozen["models"].items() if "qa" in v and not v["qa"]["gates"]["pass"]]
-    return len(bad) >= 2
+def design_drops(frozen):
+    """Rulings 16(a), 18(a). Returns (fails, everywhere, by_model). [A7, A9, A26]
+
+    fails: {domain: models whose design gate failed (a manifest failure is one of the gates)};
+    everywhere: {domain: dropped in all models, i.e. >= 2 fails};
+    by_model: {model: {dropped domain: reason}}."""
+    fr = frozen.get("models", {})
+    fails = {t: [m for m in MODELS if t in fr.get(m, {}) and not fr[m][t]["gates"]["pass"]]
+             for t in JTASKS}
+    everywhere = {t: len(fails[t]) >= 2 for t in JTASKS}
+    by_model = {m: {} for m in MODELS}
+    for m in MODELS:
+        for t in JTASKS:
+            if everywhere[t]:
+                by_model[m][t] = "design gate failed in >= 2 models: " + ", ".join(fails[t])
+            elif m in fails[t]:
+                by_model[m][t] = "design gate failed in this model only"
+    return fails, everywhere, by_model
 
 
 def run_confirm(scores_path, meta_path, frozen_path, out_path, verbose=True):
@@ -463,24 +499,37 @@ def run_confirm(scores_path, meta_path, frozen_path, out_path, verbose=True):
     data = load_scores(scores_path)
     with open(meta_path) as fh:
         meta = json.load(fh)
-    dropped = qa_dropped(frozen)
+    fails, everywhere, drops = design_drops(frozen)
     for (model, jtask) in data:
         if jtask not in frozen.get("models", {}).get(model, {}):
             raise InputError(f"{model}/{jtask} is not frozen; run design first")
         if model not in meta:
             raise InputError(f"meta has no entry for {model}")
-    result = {"qa_dropped": dropped, "title_scope": "code review" if dropped else None,
+    if all(t in drops[m] for m, t in data):
+        raise InputError("confirm refuses: every domain in the scores file is dropped by its "
+                         f"design gate ({fails})")                                 # [A27]
+    warnings = [f"{t}: design gate frozen for {n} of 3 models; the >= 2-model count is incomplete"
+                for t in JTASKS if any(k[1] == t for k in data)
+                for n in [sum(t in v for v in frozen["models"].values())] if n < 3]
+    result = {"qa_dropped": everywhere["qa"],
+              "title_scope": "code review" if everywhere["qa"] else None,
+              "domains_dropped": everywhere, "design_gate_fails": fails, "warnings": warnings,
               "labels_of_record": "code and qa rows; the pooled row is descriptive",
               "frozen_sha256": sha(frozen_path), "scores_sha256": sha(scores_path), "models": {}}
     for model in MODELS:
-        tasks = [t for t in JTASKS if (model, t) in data and not (dropped and t == "qa")]
-        if not tasks:
+        present = [t for t in JTASKS if (model, t) in data]
+        tasks = [t for t in present if t not in drops[model]]
+        if not present:
+            continue
+        if not tasks:                                              # refused, no label [A27]
+            result["models"][model] = {"refused": True, "dropped": drops[model], "scopes": {},
+                                       "sentence_scope": {}, "gates": {}, "warnings": []}
             continue
         blocks = {t: task_block(data[(model, t)], meta[model], t, frozen["models"][model][t],
                                 f"{model}/{t}") for t in tasks}
         scopes = {t: label_scope(blocks, (t,)) for t in tasks}
-        if dropped and "code" in scopes:
-            scopes["pooled"] = scopes["code"]
+        if len(tasks) == 1 and drops[model]:                       # ruling 18(a) [A22]
+            scopes["pooled"] = scopes[tasks[0]]
         elif len(tasks) == 2:
             scopes["pooled"] = label_scope(blocks, JTASKS)
         # ruling 7: single-domain labels are of record; the 50/50 row is descriptive
@@ -492,6 +541,7 @@ def run_confirm(scores_path, meta_path, frozen_path, out_path, verbose=True):
             named = [t for t in tasks if scopes[t][arm]["label"] in DECISIVE]
             sentence[arm] = "name task(s): " + ", ".join(named) if named else "no decisive label"
         result["models"][model] = {
+            "refused": False, "dropped": drops[model],
             "scopes": scopes, "sentence_scope": sentence,
             "gates": {t: blocks[t]["gates"] for t in tasks},
             "warnings": [f"{t}: {w}" for t in tasks for w in blocks[t]["warnings"]]}
@@ -526,6 +576,9 @@ def run_confirm(scores_path, meta_path, frozen_path, out_path, verbose=True):
                   f"{r['SESOI']:.3f}  {r['label']}"
                   + ("" if r["status"] == "of record" else " (descriptive)"))
         print("replicated:", replicated)
+        print("dropped by design gate:", {m: v for m, v in drops.items() if v} or "none")
+        for w in warnings + [f"{m}/{w}" for m, v in result["models"].items() for w in v["warnings"]]:
+            print("warning:", w)
     return result
 
 

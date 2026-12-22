@@ -1,0 +1,100 @@
+{
+ "band": [
+  0.2,
+  0.8
+ ],
+ "card": "e2_qa",
+ "csv_sha256": {
+  "llama": "916f516e2ffb0817f1ceb12f10d4cb1a6df3ebeaa6a98894f947b729ca709535",
+  "qwen": "e679e3e0f61b51c599753d5a10e3a23f2088ea19991278233bd1e1310a898ea9"
+ },
+ "headline": {
+  "by_model": {
+   "llama": 0.0,
+   "qwen": 0.006134969325153374
+  },
+  "ci95_by_model": {
+   "llama": [
+    0.0,
+    0.022376998493019256
+   ],
+   "qwen": [
+    0.00015531191321960176,
+    0.033706344725347476
+   ]
+  },
+  "definition": "share of items whose good AND bad versions both have an item-mean p_approve in [0.2, 0.8] over the 4 wordings; good, bad and either are descriptive",
+  "field": "boundary_yield.both"
+ },
+ "items_sha256": "6c88afc00c49f9ef8cb6b98d0472a3b32f1f879140498db1cce0b1a0ec9255e6",
+ "lane": "EXPLORE",
+ "models": {
+  "llama": {
+   "boundary_yield": {
+    "bad": 0.1411042944785276,
+    "both": 0.0,
+    "either": 0.17177914110429449,
+    "good": 0.03067484662576687,
+    "n_items": 163
+   },
+   "boundary_yield_both_ci": {
+    "ci95": [
+     0.0,
+     0.022376998493019256
+    ],
+    "k": 0,
+    "method": "Clopper-Pearson, two-sided 95%, items as the unit",
+    "n": 163
+   },
+   "items_both_in_band": [],
+   "mean_p_approve": {
+    "bad": 0.2403861691297531,
+    "good": 0.9400936658199942
+   },
+   "single_prompt_share_in_band": {
+    "bad": 0.13803680981595093,
+    "good": 0.029141104294478526
+   }
+  },
+  "qwen": {
+   "boundary_yield": {
+    "bad": 0.0736196319018405,
+    "both": 0.006134969325153374,
+    "either": 0.15950920245398773,
+    "good": 0.09202453987730061,
+    "n_items": 163
+   },
+   "boundary_yield_both_ci": {
+    "ci95": [
+     0.00015531191321960176,
+     0.033706344725347476
+    ],
+    "k": 1,
+    "method": "Clopper-Pearson, two-sided 95%, items as the unit",
+    "n": 163
+   },
+   "items_both_in_band": [
+    "sciq-c59e8184a3c28856"
+   ],
+   "mean_p_approve": {
+    "bad": 0.08012987182793492,
+    "good": 0.8592171399138419
+   },
+   "single_prompt_share_in_band": {
+    "bad": 0.010736196319018405,
+    "good": 0.02147239263803681
+   }
+  }
+ },
+ "n_rows": 2608,
+ "rule": "item mean of p_approve over the wordings, per quality",
+ "rung": 0,
+ "task": "SciQ answer grading (train split)",
+ "wording_ids": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "wording_rule": "the first 4 rows of data/paper_c/wordings_qa.json in stored order, field 'base' (Paper C's QA wordings are a draft: NOT blind-read, not frozen)"
+}

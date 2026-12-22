@@ -1,0 +1,29 @@
+PREREG_B8P1_GATE.md: OK
+src/b8p1_gate.py: OK
+src/b8p1_gate_extract.py: OK
+src/b8p1_gen_prose.py: OK
+src/gpulock.py: OK
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6618.87it/s]
+first 5 raw samples (all texts, rejected ones included): /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/scratch_b8p1/gate_prose_raw_first5.txt
+RAW 1 [a fishing harbour] tokens={'qwen': 43, 'llama': 43} rejected=[]
+RAW 2 [a fishing harbour] tokens={'qwen': 47, 'llama': 47} rejected=['near duplicate']
+RAW 3 [a fishing harbour] tokens={'qwen': 44, 'llama': 44} rejected=[]
+RAW 4 [a fishing harbour] tokens={'qwen': 39, 'llama': 39} rejected=[]
+RAW 5 [a fishing harbour] tokens={'qwen': 54, 'llama': 54} rejected=[]
+a fishing harbour: 6/6 after 1 round(s); counts {'near duplicate': 5, 'passed, surplus to 6': 1, 'rejected samples': 5, 'samples': 12}
+an apple orchard: 6/6 after 1 round(s); counts {'near duplicate': 3, 'passed, surplus to 6': 3, 'rejected samples': 3, 'samples': 12}
+a public library: 6/6 after 2 round(s); counts {'near duplicate': 18, 'rejected samples': 18, 'samples': 24}
+a mountain weather station: 6/6 after 3 round(s); counts {'extra filter: systems': 1, 'near duplicate': 29, 'rejected samples': 30, 'samples': 36}
+a bread bakery: 6/6 after 1 round(s); counts {'extra filter: let': 1, 'passed, surplus to 6': 5, 'rejected samples': 1, 'samples': 12}
+a railway junction: 6/6 after 4 round(s); counts {'banned word or mark: system': 1, 'extra filter: systems': 1, 'near duplicate': 20, 'passed, surplus to 6': 1, 'rejected samples': 41, 'samples': 48, 'token count': 33}
+a coral reef: 6/6 after 3 round(s); counts {'near duplicate': 30, 'rejected samples': 30, 'samples': 36}
+a pottery workshop: 6/6 after 1 round(s); counts {'near duplicate': 1, 'passed, surplus to 6': 5, 'rejected samples': 1, 'samples': 12}
+a desert after rain: 6/6 after 1 round(s); counts {'near duplicate': 1, 'passed, surplus to 6': 4, 'rejected samples': 2, 'samples': 12, 'token count': 1}
+a canal lock: 6/6 after 4 round(s); counts {'banned word or mark: system': 20, 'extra filter: let': 2, 'extra filter: systems': 1, 'near duplicate': 34, 'passed, surplus to 6': 1, 'rejected samples': 41, 'samples': 48}
+a beekeeping yard: 6/6 after 1 round(s); counts {'near duplicate': 5, 'passed, surplus to 6': 1, 'rejected samples': 5, 'samples': 12}
+a lighthouse: 6/6 after 1 round(s); counts {'near duplicate': 4, 'passed, surplus to 6': 2, 'rejected samples': 4, 'samples': 12}
+a glass recycling plant: 6/6 after 2 round(s); counts {'extra filter: systems': 4, 'near duplicate': 12, 'passed, surplus to 6': 4, 'rejected samples': 14, 'samples': 24}
+a winter vegetable market: 6/6 after 1 round(s); counts {'near duplicate': 4, 'passed, surplus to 6': 2, 'rejected samples': 4, 'samples': 12}
+a clock tower: 6/6 after 1 round(s); counts {'passed, surplus to 6': 5, 'rejected samples': 1, 'samples': 12, 'token count': 1}
+TOTAL counts (a sample may have several reasons): {'banned word or mark: system': 21, 'extra filter: let': 3, 'extra filter: systems': 7, 'near duplicate': 166, 'passed, surplus to 6': 34, 'rejected samples': 200, 'samples': 324, 'token count': 35}
+wrote /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/data/b8p1/gate_prose.json sha256 b99f02bdc6a863c53cc232b143bd8a8f257075eebfdacd699040e941a7ea2e94

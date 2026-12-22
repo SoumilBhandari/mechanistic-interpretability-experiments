@@ -304,12 +304,15 @@ def run_cell(cell, tok, model, info, name, jtask, items, words, system, block, o
 
 
 def check_frozen(path, name, jtask):
-    """Confirm only after the design block: same analyzer, a file frozen for THIS domain only, this model's gates passed."""
+    """Confirm only after the design block: same analyzer, a file frozen for THIS domain only, and the domain not dropped
+    for this model by the analyzer's own rule (design_drops, ruling 18a: its gate failed here, or in >= 2 models)."""
     assert path, "confirm needs --frozen (design-block file)"
     fr = json.load(open(path))
     assert fr["analyzer_sha256"] == C.sha_file(os.path.join(C.ROOT, "src", "paper_c_analyze.py")), "analyzer changed"
     assert set(fr["models"][name]["gates"]["task"]) == {jtask}, f"frozen file is not the {jtask}-only design freeze"
-    assert fr["models"][name]["gates_ok"], f"{name}: a design-block gate failed; no confirm read"
+    import paper_c_analyze as A                             # here only: needs scipy, and its sha was just checked
+    dropped = A.design_drops(fr["models"])[1][name]
+    assert jtask not in dropped, f"{name} {jtask}: {dropped.get(jtask)}; no confirm read, nothing to score"
     return C.sha_file(path)
 
 

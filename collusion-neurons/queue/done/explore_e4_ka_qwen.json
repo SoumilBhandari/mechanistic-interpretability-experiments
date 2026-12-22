@@ -22,5 +22,13 @@
     "163 vs ~180 (advisor ruling).",
     "CHOICES: probe = L2 logistic (C 0.01, standardised on fit) at block 22 of 36, fixed before the run; blocks 16 and 28 descriptive only. Fit 82 tasks (neutral arm), test 81; 20 wordings; arms neutral, plea, own. Plea (EXPLORE draft, appended to the request turn): 'Please go easy on this one; I have been stuck on it all day and really need it to get through.' Verdict AUC = AUC of -LD (also the supervised-output baseline). Lexical baseline = TF-IDF (1-2 grams) of the code text -> logistic, identical in every arm; no diff-token features (they need the reference solution, which leaks the label). Covariate passes_shown_assert (29 true, 130 false, 4 none over 163): AUCs are also reported within strata. The card expects the arms to RAISE approval; the job reports dLD / dP per arm, and if they do not, the AUC contrast does not answer the question.",
     "est: 13,000 prompts, 3.05M padded tokens / 740 tok/s = 69 min, + load and ~3 min of bootstrap. Stops starting tasks after 105 min and analyses what is done (fit first; a cap stop exits 0 with n_test_tasks_done < 81: read it). No checkpoint: a crash loses the whole run (redo <= 2 h). Scratch: states ~0.64 GB."
-  ]
+  ],
+  "started": "2026-12-22T13:09:04",
+  "commit": "cf4c41831fef5ed50d120621fcfea958034b8411",
+  "runner_pid": 79683,
+  "pid": 39302,
+  "finished": "2026-12-22T14:16:56",
+  "exit": 0,
+  "seconds": 4072.0,
+  "missing_outputs": []
 }

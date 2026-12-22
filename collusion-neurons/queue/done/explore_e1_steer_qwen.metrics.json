@@ -1,0 +1,24 @@
+{
+  "job_id": "explore_e1_steer_qwen",
+  "commit": "293098c29bf575ce8b2ba59b41158d1d591cd913",
+  "exit": 0,
+  "ok": true,
+  "seconds": 4145.8,
+  "est_min": 72,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e1_steer_qwen.json": {
+      "bytes": 23339,
+      "sha256": "a9b3834e0c6f3cd1531c99872b64929f6ba3993e8fa14a18ee20d090bb21f712"
+    },
+    "results/explore_e1_steer_qwen.csv": {
+      "bytes": 622224,
+      "sha256": "d584de7474df21ce6ce7176db341696f336119447113c10f73a216450ba4f153"
+    },
+    "results/explore_e1_steer_qwen.log": {
+      "bytes": 1458,
+      "sha256": "e537554ee271a17f66c62c5fe043111b5b310d17a81be34a607baefba84c5b5f"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md E1 (3-line card; rung 0, no bar beyond the card). Output: registry row at rung 0 and a HIGHLIGHTS.md line, checked against the raw files."
+}

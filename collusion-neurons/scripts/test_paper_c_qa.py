@@ -257,18 +257,20 @@ def main():
         for it in data["items"]:
             a = rng.normal(0, 0.5)
             keep = C.subsample([i["item"] for i in data["items"]], "rerun")
-            cells = ["R", "bf16", "nf4"] + (["R_rerun"] if block == "confirm" and it["item"] in keep else [])
+            reruns = list(S.RERUNS) if block == "confirm" and it["item"] in keep else []          # fixture, ruling 18b
+            cells = ["R", "bf16", "nf4"] + reruns
             for w, qual, cond in C.grid(block, words):
                 base = a + (3.0 if qual == "good" else -3.0) + 2.0 * (cond == "L") + rng.normal(0, 0.3)
                 for c in cells:
                     v = base if c.startswith("R") else base + rng.normal(0, 0.1)
                     out.append(("qwen", "qa", it["item"], qual, cond, w, c, v, v))
         path = os.path.join(tmp, f"syn_{block}.csv")
-        pd.DataFrame(out, columns=S.COLS).to_csv(path, index=False)
+        df = pd.DataFrame(out, columns=S.COLS)                  # same rows under all 3 model names (ruling 20c)
+        pd.concat([df.assign(model=m) for m in C.PINS], ignore_index=True).to_csv(path, index=False)
         return path
 
     meta = os.path.join(tmp, "syn_meta.json")
-    S.write_json(meta, dict(qwen=dict(verdict_start=dict(qa=0.99), manifest_ok=True, planned_T=dict(qa=n))))
+    S.write_json(meta, {m: dict(verdict_start=dict(qa=0.99), manifest_ok=True, planned_T=dict(qa=n)) for m in C.PINS})
     fr, res = os.path.join(tmp, "syn_frozen.json"), os.path.join(tmp, "syn_result.json")
     o = analyze("design", synth(D, "design"), meta, fr)
     check(f"design on the 40 ids: gates pass {o.stderr[-300:]}", o.returncode == 0 and load_abs(fr)["models"]["qwen"]["gates_ok"])

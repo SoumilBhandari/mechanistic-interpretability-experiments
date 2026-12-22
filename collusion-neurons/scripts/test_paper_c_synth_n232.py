@@ -1,8 +1,8 @@
 """The registered Paper C sim (scripts/test_paper_c_synth.py, imported, unchanged) at the actual confirm N = 232 per domain
 (prereg, 10:20 ruling and ruling 16). CPU; no model. Part 1 runs the registered sim's own main() with its planning
 yields set to 232 / 232 (its code-only (87) literals stay as written). Part 2 adds what the sim does not have at 232:
-the single-domain reads (the labels of record, ruling 7) for code and QA alone, their size, and how often controls
-(a)-(c) pass (the sim's worlds take controls_ok=True).
+the single-domain reads (the labels of record, ruling 7) for code and QA alone, their size, how often the gating
+controls (a), (b) pass (the sim's worlds take controls_ok=True), and the descriptive (c) report (ruling 19).
 
   OMP_NUM_THREADS=2 nice -n 15 .venv/bin/python -B scripts/test_paper_c_synth_n232.py
 """
@@ -43,17 +43,18 @@ def main():
             rej += A.estimate(b, "lin")["p"] < 0.025
         print(f"  {dom:4}: {rej / SIZE_REPS:.4f}", flush=True)
 
-    print(f"\n  controls (a)-(c), single domain of {N} items, {CTL_REPS} data sets per row (share passing)")
+    print(f"\n  gating controls (a), (b): share passing; (c) descriptive: share within its reference bar. Single domain, {N} items, {CTL_REPS} data sets per row")
     for name, D, s, d in (("D 1, gamma 0.25", 1.0, 1.5, 0.25), ("D 6, gamma 0", 6.0, 1.0, 0.0), ("D 6, s 0.5, gamma 1.2", 6.0, 0.5, 1.2)):
         r, got, kinks = np.random.default_rng(1300), {}, {f: [] for f in ("both", "lin")}
         for _ in range(CTL_REPS):
             b = {k: (v["x"], v["y"]) for k, v in S.model(r, tasks=dict(code=N), D=D, delta=d, **dict(S.BF, s=s)).items()}
             c = A.controls(b, A.sesoi(D))
-            for k in ("a_injection", "b_mechanical", "c_kink", "ok"):
-                got[k] = got.get(k, 0) + bool(c[k] if k == "ok" else c[k]["pass"])
+            for k, v in (("a_injection", c["a_injection"]["pass"]), ("b_mechanical", c["b_mechanical"]["pass"]),
+                         ("ok (gating)", c["ok"]), ("(c) within bar", c["c_kink"]["within_bar"])):
+                got[k] = got.get(k, 0) + bool(v)
             kinks["both"].append(c["c_kink"]["min_abs_gamma"])
             kinks["lin"].append(A.controls(b, A.sesoi(D), estimator="lin")["c_kink"]["min_abs_gamma"])
-        print(f"  {name:22} SESOI {A.sesoi(D):.2f}, (c) bar {A.KINK_FRAC * A.sesoi(D):.2f}: "
+        print(f"  {name:22} SESOI {A.sesoi(D):.2f}, (c) reference bar {A.KINK_FRAC * A.sesoi(D):.2f}: "
               + ", ".join(f"{k} {v / CTL_REPS:.2f}" for k, v in got.items())
               + f"; kink |gamma| max, two fits {max(kinks['both']):.3f}, lin alone {max(kinks['lin']):.3f}", flush=True)
     print(f"\nregistered sim exit code {rc}; total {time.time() - t0:.0f} s")

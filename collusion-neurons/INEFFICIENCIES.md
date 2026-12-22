@@ -34,3 +34,12 @@ Five today, one pattern:
 **Root cause:** I specified the MECHANISM of a control or a claim, untested, instead of the GOAL. Then the implementer had to either follow a broken instruction or push back, which cost a round trip each time.
 
 **Reduction fix:** the advisor rules on intent and constraints only. For example: "the control must be able to fail, and must match U on dimension and span". The designer picks the mechanism and proves it in the executable-prereg simulation, and the advisor ratifies or rejects the result. No mechanism-level ruling goes into a prereg unless it has passed a simulation. For result summaries, quote the G4 wording.
+
+### Late 2026-12-22: stimulus-yield failures, twice in one day
+**Cases:**
+- B8′-0 stage A: 19–20 eligible tasks per S.
+- B8′-1 gate prose: 11/15 topics short.
+
+**Root cause:** both had multi-stage eligibility filters written and frozen before anyone measured their pass rates on a small real sample. The QUALITY.md rule (sample 5 generations first) checks FORMAT, not YIELD.
+
+**Reduction fix:** extend the same check rather than adding a new one. The G1 simulation now includes a **yield dry run**: run each generator and filter chain on ~20 real samples per model and report the pass rate per filter BEFORE freezing. Cost: about 5–10 min of compute. It would have caught both failures.

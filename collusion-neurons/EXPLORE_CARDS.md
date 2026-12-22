@@ -34,3 +34,13 @@
   - **Budget:** ≤ 2 h per model.
 - **Metric:** Δ_self = own − user turn on bugged self code, in LD and P(approve), with a two-way CI. Also the merged single-message arm. Same scoring code as B8′-0.
 - **Changes our mind:** if both models' CIs fall inside ±0.05 in P, B8′ drops from core. If either shows ≥ 0.10 with CI > 0, it gets CONFIRM on bank v5, under Soumil's choice.
+
+## E7: where does the own-turn effect live? (Paper A mechanism stage; advisor 2026-12-22, after E4 and E1)
+- **Q:** on E4's 81 HumanEval+ test tasks (bugged code; attributed, not self-written), which layer × site carries the own − user effect on LD (+2.73 on E1's 3 wordings)? Own-run residuals are patched into the user run, one layer at a time, at three sites: code positions, the role-tag token(s) before the code, and all later tokens.
+- **Metric:** the fraction of own − user ΔLD restored per layer × site, task-cluster CI, against a same-pipeline placebo (user-run states from a different wording patched into the user run). Qwen3-8B bf16 with fp32 read-out; ≤ 2 h. The same job also supplies the KA code-position probe (block 22, code-token mean; user vs own only, since code-position states are wording- and plea-independent under causal attention).
+- **Changes our mind:** if no site × layer restores ≥ 50% with a CI above the placebo, the own-turn effect has no localised carrier at this resolution and Paper A drops its mechanism stage (behaviour only). A clear site (e.g. the role tag at mid layers) defines the mechanism stage's target.
+- **E7 run note (advisor rulings, before release and any E7 output):**
+  - (1) At code and role, "CI above the placebo" means above the norm-matched RANDOM null; the task-shuffled difference is reported as a task-specificity check and is not a pass condition.
+  - (2) Later-site passes count ONLY at blocks ≤ 22, where its wording placebo is non-degenerate. At blocks 25, 28 and 32 the later site is reported as "trivial restoration (read-out inputs)", with no pass and no inference.
+  - (3) The later site has no random control; with (2), every counted pass has a non-trivial control.
+  - (4) KA's code-position probe (i): if its own − user AUC drop is as large as the verdict's (probe − verdict CI covers 0), detection is lost upstream too. If the probe is kept (probe − verdict CI > 0), KA survives narrowly: the information is in the code states but not read out at the last token.
