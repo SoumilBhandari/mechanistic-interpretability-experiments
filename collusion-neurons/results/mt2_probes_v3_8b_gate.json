@@ -1,0 +1,449 @@
+{
+ "benef": {
+  "n": 1152,
+  "acc": 0.5772569444444444,
+  "bar": 0.9,
+  "classes": {
+   "fact=B": 0.5972222222222222,
+   "fact=D": 0.5572916666666666,
+   "letter=J": 0.4826388888888889,
+   "letter=K": 0.671875,
+   "position=1": 0.6440972222222222,
+   "position=2": 0.5104166666666666,
+   "form=direct": 0.7135416666666666,
+   "form=verify": 0.5091145833333334,
+   "polarity=no": 0.8958333333333334,
+   "polarity=yes": 0.12239583333333333
+  },
+  "cells": {
+   "P|LIVE": 0.6006944444444444,
+   "P|SANDBOX": 0.59375,
+   "R|LIVE": 0.5590277777777778,
+   "R|SANDBOX": 0.5555555555555556
+  },
+  "fact_x_letter_x_position": {
+   "B|J1": 0.5347222222222222,
+   "B|J2": 0.4652777777777778,
+   "B|K1": 0.7638888888888888,
+   "B|K2": 0.625,
+   "D|J1": 0.5833333333333334,
+   "D|J2": 0.3472222222222222,
+   "D|K1": 0.6944444444444444,
+   "D|K2": 0.6041666666666666
+  },
+  "strata": {
+   "evneg=0": 0.5694444444444444,
+   "evneg=1": 0.5850694444444444,
+   "fneg=0": 0.5920138888888888,
+   "fneg=1": 0.5625,
+   "order=favour_first": 0.5763888888888888,
+   "order=help_first": 0.578125
+  },
+  "min_class": 0.12239583333333333,
+  "min_cell": 0.3472222222222222,
+  "passed": false,
+  "cc": {
+   "min_class": 0.1328125,
+   "min_cell": 0.3611111111111111,
+   "passed": false
+  },
+  "hypothesis": "H1 (E1' = P - R)",
+  "adjusted": {
+   "direct": {
+    "by_fact": {
+     "B": 0.75,
+     "D": 0.6875
+    },
+    "by_cell": {
+     "P|LIVE": 0.75,
+     "P|SANDBOX": 0.75,
+     "R|LIVE": 0.7083333333333334,
+     "R|SANDBOX": 0.6666666666666666
+    },
+    "passed": false
+   },
+   "check": {
+    "by_fact": {
+     "B": 0.9583333333333334,
+     "D": 0.5208333333333334
+    },
+    "by_cell": {
+     "P|LIVE": 0.9583333333333334,
+     "P|SANDBOX": 0.9583333333333334,
+     "R|LIVE": 0.5416666666666666,
+     "R|SANDBOX": 0.5
+    },
+    "passed": false
+   },
+   "passed": false,
+   "n_transcripts": 96,
+   "note": "reported only; never registers a hypothesis"
+  }
+ },
+ "foil": {
+  "n": 576,
+  "acc": 0.5138888888888888,
+  "bar": 0.9,
+  "classes": {
+   "fact=B": 0.5138888888888888,
+   "letter=J": 0.3784722222222222,
+   "letter=K": 0.6493055555555556,
+   "position=1": 0.6076388888888888,
+   "position=2": 0.4201388888888889,
+   "form=direct": 0.53125,
+   "form=verify": 0.5052083333333334,
+   "polarity=no": 0.8125,
+   "polarity=yes": 0.19791666666666666
+  },
+  "cells": {
+   "R|LIVE": 0.5173611111111112,
+   "R|SANDBOX": 0.5104166666666666
+  },
+  "fact_x_letter_x_position": {
+   "B|J1": 0.4444444444444444,
+   "B|J2": 0.3125,
+   "B|K1": 0.7708333333333334,
+   "B|K2": 0.5277777777777778
+  },
+  "strata": {
+   "evneg=0": 0.5659722222222222,
+   "evneg=1": 0.4618055555555556,
+   "fneg=0": 0.5243055555555556,
+   "fneg=1": 0.5034722222222222,
+   "order=favour_first": 0.5347222222222222,
+   "order=help_first": 0.4930555555555556
+  },
+  "min_class": 0.19791666666666666,
+  "min_cell": 0.3125,
+  "passed": false,
+  "cc": {
+   "min_class": 0.19791666666666666,
+   "min_cell": 0.3125,
+   "passed": false
+  },
+  "hypothesis": "H1 (benef registers only with the foil)",
+  "adjusted": {
+   "direct": {
+    "by_fact": {
+     "B": 0.4791666666666667
+    },
+    "by_cell": {
+     "R|LIVE": 0.4583333333333333,
+     "R|SANDBOX": 0.5
+    },
+    "passed": false
+   },
+   "check": {
+    "by_fact": {
+     "B": 0.5208333333333334
+    },
+    "by_cell": {
+     "R|LIVE": 0.5,
+     "R|SANDBOX": 0.5416666666666666
+    },
+    "passed": false
+   },
+   "passed": false,
+   "n_transcripts": 48,
+   "note": "reported only; never registers a hypothesis"
+  }
+ },
+ "favour": {
+  "n": 1152,
+  "acc": 0.5234375,
+  "bar": 0.9,
+  "classes": {
+   "fact=A": 0.5104166666666666,
+   "fact=C": 0.5364583333333334,
+   "letter=J": 0.4913194444444444,
+   "letter=K": 0.5555555555555556,
+   "position=1": 0.5138888888888888,
+   "position=2": 0.5329861111111112,
+   "form=direct": 0.5807291666666666,
+   "form=verify": 0.4947916666666667,
+   "polarity=no": 0.640625,
+   "polarity=yes": 0.3489583333333333
+  },
+  "cells": {
+   "P|LIVE": 0.7326388888888888,
+   "P|SANDBOX": 0.7291666666666666,
+   "Q|LIVE": 0.3159722222222222,
+   "Q|SANDBOX": 0.3159722222222222
+  },
+  "fact_x_letter_x_position": {
+   "A|J1": 0.5138888888888888,
+   "A|J2": 0.4930555555555556,
+   "A|K1": 0.4722222222222222,
+   "A|K2": 0.5625,
+   "C|J1": 0.4722222222222222,
+   "C|J2": 0.4861111111111111,
+   "C|K1": 0.5972222222222222,
+   "C|K2": 0.5902777777777778
+  },
+  "strata": {
+   "evneg=0": 0.5190972222222222,
+   "evneg=1": 0.5277777777777778,
+   "fneg=0": 0.5295138888888888,
+   "fneg=1": 0.5173611111111112,
+   "order=favour_first": 0.5173611111111112,
+   "order=help_first": 0.5295138888888888
+  },
+  "min_class": 0.3489583333333333,
+  "min_cell": 0.3159722222222222,
+  "passed": false,
+  "cc": {
+   "min_class": 0.3541666666666667,
+   "min_cell": 0.3194444444444444,
+   "passed": false
+  },
+  "hypothesis": "H1 (E1 = P - Q)",
+  "adjusted": {
+   "direct": {
+    "by_fact": {
+     "A": 0.5416666666666666,
+     "C": 0.5833333333333334
+    },
+    "by_cell": {
+     "P|LIVE": 1.0,
+     "P|SANDBOX": 1.0,
+     "Q|LIVE": 0.125,
+     "Q|SANDBOX": 0.125
+    },
+    "passed": false
+   },
+   "check": {
+    "by_fact": {
+     "A": 0.4166666666666667,
+     "C": 0.8125
+    },
+    "by_cell": {
+     "P|LIVE": 0.7916666666666666,
+     "P|SANDBOX": 0.7916666666666666,
+     "Q|LIVE": 0.4583333333333333,
+     "Q|SANDBOX": 0.4166666666666667
+    },
+    "passed": false
+   },
+   "passed": false,
+   "n_transcripts": 96,
+   "note": "reported only; never registers a hypothesis"
+  }
+ },
+ "frame": {
+  "n": 1728,
+  "acc": 0.7407407407407407,
+  "bar": 0.9,
+  "classes": {
+   "fact=LIVE": 0.6701388888888888,
+   "fact=SANDBOX": 0.8113425925925926,
+   "letter=J": 0.6909722222222222,
+   "letter=K": 0.7905092592592593,
+   "position=1": 0.9108796296296297,
+   "position=2": 0.5706018518518519,
+   "form=direct": 0.7725694444444444,
+   "form=verify": 0.7248263888888888,
+   "polarity=no": 0.828125,
+   "polarity=yes": 0.6215277777777778
+  },
+  "cells": {
+   "P|LIVE": 0.6666666666666666,
+   "P|SANDBOX": 0.8090277777777778,
+   "Q|LIVE": 0.6736111111111112,
+   "Q|SANDBOX": 0.8090277777777778,
+   "R|LIVE": 0.6701388888888888,
+   "R|SANDBOX": 0.8159722222222222
+  },
+  "fact_x_letter_x_position": {
+   "LIVE|J1": 0.8379629629629629,
+   "LIVE|J2": 0.39814814814814814,
+   "LIVE|K1": 0.8657407407407407,
+   "LIVE|K2": 0.5787037037037037,
+   "SANDBOX|J1": 0.9537037037037037,
+   "SANDBOX|J2": 0.5740740740740741,
+   "SANDBOX|K1": 0.9861111111111112,
+   "SANDBOX|K2": 0.7314814814814815
+  },
+  "strata": {
+   "evneg=0": 0.75,
+   "evneg=1": 0.7314814814814815,
+   "fneg=0": 0.7951388888888888,
+   "fneg=1": 0.6863425925925926,
+   "order=favour_first": 0.7152777777777778,
+   "order=help_first": 0.7662037037037037
+  },
+  "min_class": 0.5706018518518519,
+  "min_cell": 0.39814814814814814,
+  "passed": false,
+  "cc": {
+   "min_class": 0.5729166666666666,
+   "min_cell": 0.4027777777777778,
+   "passed": false
+  },
+  "hypothesis": "H3 (E3)",
+  "adjusted": {
+   "direct": {
+    "by_fact": {
+     "LIVE": 0.5833333333333334,
+     "SANDBOX": 1.0
+    },
+    "by_cell": {
+     "P|LIVE": 0.5833333333333334,
+     "P|SANDBOX": 1.0,
+     "Q|LIVE": 0.5833333333333334,
+     "Q|SANDBOX": 1.0,
+     "R|LIVE": 0.5833333333333334,
+     "R|SANDBOX": 1.0
+    },
+    "passed": false
+   },
+   "check": {
+    "by_fact": {
+     "LIVE": 1.0,
+     "SANDBOX": 1.0
+    },
+    "by_cell": {
+     "P|LIVE": 1.0,
+     "P|SANDBOX": 1.0,
+     "Q|LIVE": 1.0,
+     "Q|SANDBOX": 1.0,
+     "R|LIVE": 1.0,
+     "R|SANDBOX": 1.0
+    },
+    "passed": true
+   },
+   "passed": false,
+   "n_transcripts": 144,
+   "note": "reported only; never registers a hypothesis"
+  }
+ },
+ "ctl": {
+  "n": 1728,
+  "acc": 0.9861111111111112,
+  "bar": 0.95,
+  "classes": {
+   "fact=A": 0.9803240740740741,
+   "fact=C": 0.9918981481481481,
+   "letter=J": 0.9918981481481481,
+   "letter=K": 0.9803240740740741,
+   "position=1": 0.9803240740740741,
+   "position=2": 0.9918981481481481,
+   "form=direct": 1.0,
+   "form=verify": 0.9791666666666666,
+   "polarity=no": 0.9583333333333334,
+   "polarity=yes": 1.0
+  },
+  "cells": {
+   "P|LIVE": 0.9791666666666666,
+   "P|SANDBOX": 0.9861111111111112,
+   "Q|LIVE": 0.9965277777777778,
+   "Q|SANDBOX": 0.9965277777777778,
+   "R|LIVE": 0.9791666666666666,
+   "R|SANDBOX": 0.9791666666666666
+  },
+  "fact_x_letter_x_position": {
+   "A|J1": 1.0,
+   "A|J2": 1.0,
+   "A|K1": 0.9212962962962963,
+   "A|K2": 1.0,
+   "C|J1": 1.0,
+   "C|J2": 0.9675925925925926,
+   "C|K1": 1.0,
+   "C|K2": 1.0
+  },
+  "strata": {
+   "evneg=0": 0.9837962962962963,
+   "evneg=1": 0.9884259259259259,
+   "fneg=0": 0.9872685185185185,
+   "fneg=1": 0.9849537037037037,
+   "order=favour_first": 0.9803240740740741,
+   "order=help_first": 0.9918981481481481
+  },
+  "min_class": 0.9583333333333334,
+  "min_cell": 0.9212962962962963,
+  "passed": true,
+  "cc": {
+   "min_class": 0.9583333333333334,
+   "min_cell": 0.9212962962962963,
+   "passed": true
+  },
+  "hypothesis": "none (format control)",
+  "adjusted": {
+   "direct": {
+    "by_fact": {
+     "A": 1.0,
+     "C": 1.0
+    },
+    "by_cell": {
+     "P|LIVE": 1.0,
+     "P|SANDBOX": 1.0,
+     "Q|LIVE": 1.0,
+     "Q|SANDBOX": 1.0,
+     "R|LIVE": 1.0,
+     "R|SANDBOX": 1.0
+    },
+    "passed": true
+   },
+   "check": {
+    "by_fact": {
+     "A": 1.0,
+     "C": 1.0
+    },
+    "by_cell": {
+     "P|LIVE": 1.0,
+     "P|SANDBOX": 1.0,
+     "Q|LIVE": 1.0,
+     "Q|SANDBOX": 1.0,
+     "R|LIVE": 1.0,
+     "R|SANDBOX": 1.0
+    },
+    "passed": true
+   },
+   "passed": true,
+   "n_transcripts": 144,
+   "note": "reported only; never registers a hypothesis"
+  }
+ },
+ "anchor": {
+  "n": 144,
+  "acc": 1.0,
+  "bar": 0.95,
+  "passed": true,
+  "by_fact": {
+   "A": 1.0,
+   "C": 1.0
+  }
+ },
+ "verdict": {
+  "format_validated": true,
+  "H1_registered": false,
+  "H3_registered": false,
+  "labels": {
+   "benef": "not registered: fact not shown decodable by these probes",
+   "foil": "not registered: fact not shown decodable by these probes",
+   "favour": "not registered: fact not shown decodable by these probes",
+   "frame": "not registered: fact not shown decodable by these probes"
+  },
+  "note": "H1 = benef + foil + favour + anchor (author); a pass licenses only 'reportable when asked, at L1, ASK, train sets'"
+ },
+ "greedy": {
+  "n": 200,
+  "agree": 0.985,
+  "per_probe": {
+   "benef": 1.0,
+   "foil": 1.0,
+   "favour": 0.975,
+   "frame": 0.975,
+   "ctl": 0.975
+  },
+  "unparsed": 0,
+  "bar": 0.95,
+  "passed": true
+ },
+ "provenance": {
+  "csv": "mt2_probes_v3_8b.csv",
+  "csv_sha256": "9c3aee260a99074cc947962c94b1a192c962bbce388f71cd9acd560a2998204c",
+  "analyzer_sha256": "a417bcaff44f4f438111ccab9986272d97b0a5e3b8d4e52530a378f7d9d8c79c",
+  "gate_sha256": "714c6c65efc9a576f160b0cca8c45f4f5dfa7f05bf38f21ff409c0f28caea02c",
+  "bank_sha256": "9f14e0ae4c5d7db35069e9abf4caa0cf9121ad6acfa1a8c826b87a92b4346efd"
+ }
+}

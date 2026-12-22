@@ -33,3 +33,9 @@ The quality reviewer (QR) is Opus 5.5 (`quality-reviewer`), with `quality-review
 ## Log (results/quality_log.md, one entry per review)
 
 `date · gate · artifact (path@sha) · reviewer model · checked · defects (severity: blocker/major/minor) · fixed by QR / flagged · re-check result`
+
+## G1 additions (2026-12-22, from INEFFICIENCIES.md)
+- **Control feasibility:** every registered control has been run on synthetic data, shown it can FAIL, and accepted by the analyzer's input shape.
+- **Freshness:** a registry scan shows whether any item or wording was used before. The rung ceiling is stated at G1, not discovered later.
+- **Generation-based stimuli:** 5 raw generations per model are sampled before the eligibility rules are written.
+- **Lit-driven bet changes:** an Opus full-text verify pass is done first.

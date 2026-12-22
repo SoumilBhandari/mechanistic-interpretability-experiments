@@ -168,3 +168,26 @@ bytes are in git history.
 | queue/running/p1_audit_8b.json | ee028d42aaf7088d4b1bc9b5a933a612b5d59ec63afc2e250474f65591d7c404 |
 
 Tokens filled at read time from the landed files (hash only, never opened): `__CSV_SHA_*__`, `__JSON_SHA_*__`.
+
+## History scrub re-pin (2026-12-22, after the paper-file scrub; Soumil via advisor)
+
+Paper files were removed from the public history (COMMIT_MAP_SCRUB.md maps every old commit hash to its new one). File contents and every sha256 in this file are unchanged. Commit hashes quoted elsewhere in this file, the prereg or LOG.md are pre-scrub: map them with COMMIT_MAP_SCRUB.md. The only spec change is that the B3 freeze gate's last-commit id for src/analyze_b3_pairs.py moves 24ee14f1b158 → d12ab23cb275 (the same commit, rewritten). The edit is substitution-only, checked by diffing against the old spec with both hashes masked. The Delta EXPECT_SHA 55d19cc (now f07c366) is unchanged on Delta's own checkout until the queued jobs finish.
+
+| spec | old sha256 | new sha256 |
+|---|---|---|
+| queue/held/p1_read_4b.json | b59f6f9df7e04d4e1bd2f70d1497080dabd92581d2dc3f4de92d26812c2c82b6 | 9388631ba67eea082a625bc78aa987185f3b6922444bda9e848262a9344244ac |
+| queue/held/p1_read_4b_fp32.json | 5b7ebf6bf82ac3d1370d336e7daf1bdffc02ed6c1c719b35ada74b36dc957b83 | 72167c320ce95409afa59ea1d402b4a26da2a1b5146ff1878fb34d09aa26ad8e |
+| queue/held/p1_read_8b.json | 1755a323dbcbf6830d83983a4c75bba1c51456dc3d9cfa96276132ae6424109d | a8f2bc2b50f154da08ae90c74b3907ce0c0513b970d22d2c4aa91ccf782825c8 |
+| queue/held/p1_read_8b_fp32.json | d87d15799df4340eea523ecfb94da16a7c6eb6bb6f294ad77a2773fc27b39b41 | 7d35bd6a5ea0f331270c7fda77f4b1b75fb61fe5652a23f9bb321537bcec24ee |
+| queue/held/p1_rung1_4b_fp32.json | d493c984ec9a22e272396b6ffe456e576363b12d5238a9c765100486cb885064 | 7ede14eb49aca1893bca977c647fd0f9eb0b89249dcd6fe642de60d6bb18b2a5 |
+| queue/held/p1_rung1_8b_fp32.json | 1dcfee4eea151ca7cd02bfd9b7e0b4e3808e3c94b79d7b6dae4b446520fbb4f5 | 7ef80f8213c4841064cbc9f0c825538722e2bf65c5be9bd48586e8c4b91e09d5 |
+| queue/held/p1_wiring_4b_fp32.json | 665185a07e7062b28da21f44c9f5aec44f19bcf6c040f9e3f0fed3e7913fc910 | ff1f682f3c68f92db76cf35c3f9ad09758a19509766d090e468c50039bdb60b5 |
+| queue/held/p1_wiring_8b_fp32.json | 53fce6263ef26f29680b32055c141aeef35c86c3bd00c9638c46e85d0d5be68f | 36d35c4e0665073bcd08b0bd243fb10794b1e809c7e1c4e462ef8029ca10b250 |
+
+## Priority-only edit (2026-12-22, advisor: Paper A outranks B; P1 4B read waits on Delta anyway)
+
+queue/pending/p1_audit_4b.json: priority 60 → 50, below the B8′ main grid and the P2C3 deciding pair. Nothing else changed (git diff -U0). The frozen A18 bytes (sha b80685c0…) stay in git history, where the Delta job script's spec lookup finds them.
+
+| spec | old sha256 | new sha256 |
+|---|---|---|
+| queue/pending/p1_audit_4b.json | b80685c03e5e37b8a146d0cfb67f423054aec571f9ad6649b54aa75c668f4ef2 | 930090fe706c39daba9bdd927b17bb7caba5ca29fe6a8983df5fabc5391ba946 |

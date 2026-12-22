@@ -1,22 +1,25 @@
 {
-  "id": "b2_smoke_4b",
-  "priority": 59,
-  "deps": [
-    "b2_convert_q4gs32"
-  ],
-  "est_min": 8,
-  "gpu": true,
-  "cmd": "grep -q \"snapshots/1cfa9a7208912126459214e8b04321603b3df60c\" queue/done/mlx4b_convert.json || exit 1; grep -q \"snapshots/1cfa9a7208912126459214e8b04321603b3df60c\" queue/done/b2_convert_q4gs32.json || exit 1; test -f results/b2_sample.jsonl || exit 1; $HOME/venvs/mlx/bin/python src/b2_score_gen.py --limit 40 || exit 1",
-  "log": "results/b2_smoke_4b.log",
-  "expect": [
-    "results/b2_smoke.meta.json"
-  ],
-  "outputs": [
-    "results/b2_smoke.meta.json",
-    "results/b2_sample.jsonl",
-    "results/b2_sample.meta.json"
-  ],
-  "decision_rule": "PREREG_B2_QUANT.md 'One look, cost': 40-prompt timing smoke (seconds and peak memory only). If it implies > 2.5 GPU-h, add `--drop mirror` (then mirror,G1,G2) to b2_quant_4b before releasing it; never P seeds.",
-  "added": "2026-12-21T19:21:06",
-  "added_by": "sonnet-coder (spec only; held until G3 and, for the conversion, the disk ask)"
+ "id": "b2_smoke_4b",
+ "priority": 59,
+ "deps": [
+  "b2_convert_q4gs32"
+ ],
+ "est_min": 8,
+ "gpu": true,
+ "cmd": "grep -q \"snapshots/1cfa9a7208912126459214e8b04321603b3df60c\" queue/done/mlx4b_convert.json || exit 1; grep -q \"snapshots/1cfa9a7208912126459214e8b04321603b3df60c\" queue/done/b2_convert_q4gs32.json || exit 1; test -f results/b2_sample.jsonl || exit 1; $HOME/venvs/mlx/bin/python src/b2_score_gen.py --limit 40 || exit 1",
+ "log": "results/b2_smoke_4b.log",
+ "expect": [
+  "results/b2_smoke.meta.json"
+ ],
+ "outputs": [
+  "results/b2_smoke.meta.json",
+  "results/b2_sample.jsonl",
+  "results/b2_sample.meta.json"
+ ],
+ "decision_rule": "PREREG_B2_QUANT.md 'One look, cost': 40-prompt timing smoke (seconds and peak memory only). If it implies > 2.5 GPU-h, add `--drop mirror` (then mirror,G1,G2) to b2_quant_4b before releasing it; never P seeds.",
+ "added": "2026-12-21T19:21:06",
+ "added_by": "sonnet-coder (spec only; held until G3 and, for the conversion, the disk ask)",
+ "notes": [
+  "PAPER_PLAN: Paper C, tier T4 \u2192 T2 groundwork (compute filter, advisor 2026-12-22)"
+ ]
 }

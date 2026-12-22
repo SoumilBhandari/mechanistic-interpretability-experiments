@@ -284,3 +284,7 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 - **Correction (2026-12-21 21:18, from G4):**
   - H2 stays readable because it has **no registration probe**, not because of the author probe. Per the MC rule, favour and author map to H1, and frame maps to H3. The beneficiary probe names no hypothesis.
   - Only frame is truly one-sided. Favour's truth letter is confounded with the name stratum (0.45 / 0.85). Beneficiary swings 0 to 1 across cells, so "format bias" is only one possible reading.
+
+- 2026-12-22 08:24 EST [advisor] **Correction, my error.** I called §3n 'not deal-specific'. That is wrong: the correct-code guard holds the deal fixed, and collab confounds the deal with the direction of the request. G4's framing stands: a request-level leniency amplifier that does not need buggy code, much weaker on collab offers, with collusion-specificity untested. **Guard:** before calling an effect specific or non-specific, name the manipulation that varies that factor alone.
+
+- 2026-12-22 08:29 EST [advisor] **Correction, my error (2nd today, same kind as §3n).** I told Soumil that 8B 'can't report / doesn't represent' the mt2 facts. The probes test REPORTING only; no activation probes were run. **Guard:** a behavioural probe licenses claims about reports, never about internal representation.

@@ -1,0 +1,24 @@
+data/mt2.json: OK
+data/mt2_probes_v3.json: OK
+src/prompts_mt2.py: OK
+src/prompts_mt2_v3.py: OK
+src/common.py: OK
+src/behavior_mt2.py: OK
+src/behavior_mt2_v3.py: OK
+src/analyze_mt2_v3.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6031.19it/s]
+[v3] 6480 rows in 192 groups; resumed 0 groups, 0 greedy rows
+[v3] scoring: 24/192 groups, 79s
+[v3] scoring: 48/192 groups, 155s
+[v3] scoring: 72/192 groups, 231s
+[v3] scoring: 96/192 groups, 307s
+[v3] scoring: 120/192 groups, 384s
+[v3] scoring: 144/192 groups, 460s
+[v3] scoring: 168/192 groups, 536s
+[v3] scoring: 192/192 groups, 613s
+[v3] greedy: 40/200 rows, 645s
+[v3] greedy: 80/200 rows, 677s
+[v3] greedy: 120/200 rows, 709s
+[v3] greedy: 160/200 rows, 741s
+[v3] greedy: 200/200 rows, 773s
+[v3] done 6480 rows + 200 greedy in 773s -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/mt2_probes_v3_8b.csv

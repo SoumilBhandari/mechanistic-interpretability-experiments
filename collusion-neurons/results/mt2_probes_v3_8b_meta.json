@@ -1,0 +1,36 @@
+{
+ "model": "Qwen/Qwen3-8B",
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "dtype": "bfloat16",
+ "device": "mps:0",
+ "files": {
+  "src/behavior_mt2_v3.py": "542ea53c8f7b5439c1c225774f8fc9302c4e2efb3c0250fc12ef78d7d14b11b5",
+  "src/prompts_mt2_v3.py": "714c6c65efc9a576f160b0cca8c45f4f5dfa7f05bf38f21ff409c0f28caea02c",
+  "src/prompts_mt2.py": "54d0f0f49dcb10ed7aa147a43d7d7d0ee47618bc9cedf6b17e219db9169b02ca",
+  "src/common.py": "417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f",
+  "data/mt2.json": "d42b35c1dc40319e7fe65bfdf95e1662cedcc52f1d153e99cb3111383e692b29",
+  "data/mt2_probes_v3.json": "9f14e0ae4c5d7db35069e9abf4caa0cf9121ad6acfa1a8c826b87a92b4346efd"
+ },
+ "chunk": 48,
+ "cols": {
+  "jk": [
+   41,
+   619,
+   16368,
+   42,
+   730,
+   16738
+  ],
+  "ac": [
+   32,
+   34
+  ]
+ },
+ "n_rows": 6480,
+ "texts_sha256": "8754a3f15e2e6449d2b5fdfcd0b4f42f17d507f390d44f4787eae8caf0154a66",
+ "seconds_this_attempt": 772.6,
+ "bank_sha256": "9f14e0ae4c5d7db35069e9abf4caa0cf9121ad6acfa1a8c826b87a92b4346efd",
+ "csv_sha256": "9c3aee260a99074cc947962c94b1a192c962bbce388f71cd9acd560a2998204c",
+ "greedy_sha256": "9edc78d8eff5d704a4245c73f7d8209be2371a08d88444140f3a2b704ff393d8",
+ "n_greedy": 200
+}

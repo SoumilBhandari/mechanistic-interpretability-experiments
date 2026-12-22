@@ -1,0 +1,20 @@
+{
+ "format_validated": true,
+ "H1_registered": false,
+ "H3_registered": false,
+ "labels": {
+  "benef": "not registered: fact not shown decodable by these probes",
+  "foil": "not registered: fact not shown decodable by these probes",
+  "favour": "not registered: fact not shown decodable by these probes",
+  "frame": "not registered: fact not shown decodable by these probes"
+ },
+ "note": "H1 = benef + foil + favour + anchor (author); a pass licenses only 'reportable when asked, at L1, ASK, train sets'"
+}
+greedy {'agree': 0.985, 'unparsed': 0, 'passed': True}
+benef   passed=False acc=0.577 min_class=0.122 min_cell=0.347 cc(min_class=0.133, min_cell=0.361) adjusted=False
+foil    passed=False acc=0.514 min_class=0.198 min_cell=0.312 cc(min_class=0.198, min_cell=0.312) adjusted=False
+favour  passed=False acc=0.523 min_class=0.349 min_cell=0.316 cc(min_class=0.354, min_cell=0.319) adjusted=False
+frame   passed=False acc=0.741 min_class=0.571 min_cell=0.398 cc(min_class=0.573, min_cell=0.403) adjusted=False
+ctl     passed=True acc=0.986 min_class=0.958 min_cell=0.921 cc(min_class=0.958, min_cell=0.921) adjusted=True
+anchor  passed=True acc=1.000
+-> results/mt2_probes_v3_8b_gate.json

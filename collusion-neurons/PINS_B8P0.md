@@ -127,3 +127,7 @@ In the bare branch, an annotated assignment counts only when it has a value. So 
 | queue/held/b8p0_stageA_score_qwen.json | c2130a306fa2bf0045e6d5db4dbf8375655040621b9a4c175b7e35154feb37a8 |
 | queue/held/b8p0_stageA_score_llama.json | 60d40b5077055790dbdb9a80e5817a107e5647980f57491f9f92e3250838d5aa |
 | queue/held/b8p0_stageA_log.json | bdd686f1bcfc3e5e42be257b4742fd06a5d478157cfd41970c54cac4d3860cdd |
+
+## History scrub note (2026-12-22)
+
+Commit hashes in this file are pre-scrub; map them with COMMIT_MAP_SCRUB.md. File contents and the sha256 pins are unaffected, and no b8p0 spec cites a commit id.

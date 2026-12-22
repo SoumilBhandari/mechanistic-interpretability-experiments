@@ -1,0 +1,28 @@
+{
+  "job_id": "mt2_v3_probes_8b",
+  "commit": "572e2eaea086aa7e4e607e6b9e96ad41209ce8f9",
+  "exit": 0,
+  "ok": true,
+  "seconds": 838.7,
+  "est_min": 17,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_probes_v3_8b.csv": {
+      "bytes": 1386751,
+      "sha256": "9c3aee260a99074cc947962c94b1a192c962bbce388f71cd9acd560a2998204c"
+    },
+    "results/mt2_probes_v3_8b_greedy.csv": {
+      "bytes": 8710,
+      "sha256": "9edc78d8eff5d704a4245c73f7d8209be2371a08d88444140f3a2b704ff393d8"
+    },
+    "results/mt2_probes_v3_8b_meta.json": {
+      "bytes": 1222,
+      "sha256": "bc5f612866bd55590c45e21de34fa01e280ae5d0845769acaa6b2e00e5d25fad"
+    },
+    "results/mt2_v3_probes_8b.log": {
+      "bytes": 998,
+      "sha256": "73d38963641729db87b44cf652d8ad8fe5762fca1586953f411ada1bb5880f01"
+    }
+  },
+  "decision_rule": "PREREG_MT2_PROBES_V3 (+Amendment 1), stage 2: 8B, train sets, L1, one run. 6,480 rows (6,336 J/K probe rows + 144 anchor) + 200-row greedy check. No accuracy printed; read once with src/analyze_mt2_v3.py results/mt2_probes_v3_8b.csv (frozen sha a417bcaff44f4f43; calls gate_v3). ctl or greedy agreement < 0.95 -> format INVALID. A pass makes H1/H3 readable only under a new test-stage prereg; v2 verdict stands."
+}

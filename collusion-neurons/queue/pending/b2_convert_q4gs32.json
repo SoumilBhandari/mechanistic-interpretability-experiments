@@ -1,15 +1,18 @@
 {
-  "id": "b2_convert_q4gs32",
-  "priority": 60,
-  "deps": [],
-  "est_min": 2,
-  "gpu": true,
-  "cmd": "test -d $HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c || exit 1; mkdir -p $HOME/models/mlx || exit 1; test -f $HOME/models/mlx/qwen3-4b-q4gs32/config.json || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path $HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c --mlx-path $HOME/models/mlx/qwen3-4b-q4gs32 -q --q-bits 4 --q-group-size 32 || exit 1; cp $HOME/models/mlx/qwen3-4b-q4gs32/config.json results/b2_q4gs32_config.json || exit 1; du -sh $HOME/models/mlx/qwen3-4b-q4gs32 || exit 1",
-  "log": "results/b2_convert_q4gs32.log",
-  "expect": [
-    "results/b2_q4gs32_config.json"
-  ],
-  "decision_rule": "PREREG_B2_QUANT.md Amendment 1 (advisor): second independent 4-bit build (gs32), same snapshot. DISK ASK: writes about 2.5 GB to ~/models/mlx/qwen3-4b-q4gs32 (estimate from the gs64 file size).",
-  "added": "2026-12-21T19:21:06",
-  "added_by": "sonnet-coder (spec only; held until G3 and, for the conversion, the disk ask)"
+ "id": "b2_convert_q4gs32",
+ "priority": 60,
+ "deps": [],
+ "est_min": 2,
+ "gpu": true,
+ "cmd": "test -d $HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c || exit 1; mkdir -p $HOME/models/mlx || exit 1; test -f $HOME/models/mlx/qwen3-4b-q4gs32/config.json || HF_HUB_OFFLINE=1 $HOME/venvs/mlx/bin/python -m mlx_lm convert --hf-path $HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c --mlx-path $HOME/models/mlx/qwen3-4b-q4gs32 -q --q-bits 4 --q-group-size 32 || exit 1; cp $HOME/models/mlx/qwen3-4b-q4gs32/config.json results/b2_q4gs32_config.json || exit 1; du -sh $HOME/models/mlx/qwen3-4b-q4gs32 || exit 1",
+ "log": "results/b2_convert_q4gs32.log",
+ "expect": [
+  "results/b2_q4gs32_config.json"
+ ],
+ "decision_rule": "PREREG_B2_QUANT.md Amendment 1 (advisor): second independent 4-bit build (gs32), same snapshot. DISK ASK: writes about 2.5 GB to ~/models/mlx/qwen3-4b-q4gs32 (estimate from the gs64 file size).",
+ "added": "2026-12-21T19:21:06",
+ "added_by": "sonnet-coder (spec only; held until G3 and, for the conversion, the disk ask)",
+ "notes": [
+  "PAPER_PLAN: Paper C, tier T4 \u2192 T2 groundwork (compute filter, advisor 2026-12-22)"
+ ]
 }

@@ -98,3 +98,10 @@ Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts th
 | Cross-unit AUC: ΔAUC across different items or families reads a varying criterion shift as "loss" (found 3× independently: ladder A8, P1 A14, D3 A8) | G1: any ΔAUC is unit-centred inside each bootstrap draw; power includes varying-shift worlds |
 | Amending a prereg in a way that overrides a rule Soumil set (P1 A15 vs the cloud rule) | Before any amendment, check ORCHESTRATION and CLOUD_PLAN for Soumil-owned rules; anything that changes one goes to Soumil first |
 | Centring alone turns scale compression (saturated LD) into a false "loss" (P1 freeze critic F1, real v4 data) | Every centred ΔAUC "loss" also needs the raw ΔAUC CI < 0 |
+
+## Paper triage (Soumil, 2026-12-22)
+1. **Triage at every outcome.** When an experiment ends, is killed or is degraded, triage it at once: which portfolio paper (A–E), which tier (T1–T5, or appendix, or post), and what the next tier needs. Send that to the paper-plan session, which updates papers/PAPER_PLAN.md.
+2. **Papers stay private.** Paper drafts, plans and committee reviews live ONLY in `collusion-neurons/papers/`: gitignored, with its own private repo. Never put them in the public repo.
+
+## Daily inefficiency review (Soumil, 2026-12-22)
+Every day, write a dated entry in INEFFICIENCIES.md: each inefficiency with its cost, root cause, systematic fix and owner. Apply the fixes to QUALITY.md, the playbook or the templates the same day. Quote G4 wording when summarising results; never paraphrase a result into a stronger claim.

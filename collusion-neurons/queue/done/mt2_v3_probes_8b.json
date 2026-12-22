@@ -20,5 +20,13 @@
     "Kill: perl alarm 5100 s = 85 min (SIGALRM, exit 142). Finished groups stay in results/mt2_probes_v3_8b.ckpt.jsonl; a re-queued job resumes it.",
     "priority 83 is a placeholder; the main session sets the queue order.",
     "released 21:5x by main at priority 61 (advisor: below the main bet, near B2); sha checks verified OK at release; pins src/behavior_mt2.py, so any further edit to it must re-pin this spec"
-  ]
+  ],
+  "started": "2026-12-22T08:06:46",
+  "commit": "572e2eaea086aa7e4e607e6b9e96ad41209ce8f9",
+  "runner_pid": 79683,
+  "pid": 97699,
+  "finished": "2026-12-22T08:20:45",
+  "exit": 0,
+  "seconds": 838.7,
+  "missing_outputs": []
 }
