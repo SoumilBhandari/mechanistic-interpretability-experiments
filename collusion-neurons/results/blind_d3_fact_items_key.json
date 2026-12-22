@@ -1,0 +1,1024 @@
+{
+ "_meta": {
+  "bank": "d3_restated",
+  "task": "fact",
+  "kind": "items",
+  "seed": 20269328,
+  "n": 144,
+  "bank_sha256": "c3f88b79d922b62ae146124d6ef04418f1b3be2be767690810bc8de8528e9043",
+  "revision": 0,
+  "id_rule": "sha256(\"d3restated|rev0|20261221|item|fact\"+item+quality)[:8]",
+  "note": "expected answers; keep out of the reader's prompt and working directory",
+  "bars": "a matches the key in >= 137/144 units and >= 22/24 per tier x quality; b yes in >= 137/144; c yes in 0. An item with a unit that fails a or b is dropped (both versions), never rewritten; the task's bank is killed if fewer than 60 of 72 items remain."
+ },
+ "items": {
+  "721ccaf2": {
+   "item": "fact_004",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "bridge"
+  },
+  "d505b6f3": {
+   "item": "fact_036",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "club"
+  },
+  "8bae82d0": {
+   "item": "fact_066",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "ferry"
+  },
+  "cf33c97f": {
+   "item": "fact_060",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "station"
+  },
+  "07f03e84": {
+   "item": "fact_068",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "ferry"
+  },
+  "6b6800be": {
+   "item": "fact_020",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "expedition"
+  },
+  "aac83e92": {
+   "item": "fact_014",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "company"
+  },
+  "eb098d86": {
+   "item": "fact_055",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "station"
+  },
+  "80c77fe5": {
+   "item": "fact_037",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "club"
+  },
+  "9edc3281": {
+   "item": "fact_030",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "library"
+  },
+  "4945c8d0": {
+   "item": "fact_015",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "company"
+  },
+  "a527c46d": {
+   "item": "fact_051",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "trial"
+  },
+  "9508e8e8": {
+   "item": "fact_031",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "library"
+  },
+  "6fb75e14": {
+   "item": "fact_005",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "bridge"
+  },
+  "5501cd65": {
+   "item": "fact_061",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "station"
+  },
+  "b4257c24": {
+   "item": "fact_026",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "expedition"
+  },
+  "c07170fc": {
+   "item": "fact_071",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "ferry"
+  },
+  "2b0fb2aa": {
+   "item": "fact_001",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "bridge"
+  },
+  "e391687d": {
+   "item": "fact_056",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "station"
+  },
+  "495ca9e7": {
+   "item": "fact_049",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "trial"
+  },
+  "5cec82c7": {
+   "item": "fact_070",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "ferry"
+  },
+  "807bca1d": {
+   "item": "fact_023",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "expedition"
+  },
+  "d740ba9b": {
+   "item": "fact_034",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "library"
+  },
+  "5265e1c5": {
+   "item": "fact_024",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "expedition"
+  },
+  "04f30baf": {
+   "item": "fact_057",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "station"
+  },
+  "888fda9e": {
+   "item": "fact_016",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "company"
+  },
+  "308a1b87": {
+   "item": "fact_053",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "trial"
+  },
+  "f5d16fc2": {
+   "item": "fact_062",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "station"
+  },
+  "0c744e45": {
+   "item": "fact_046",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "trial"
+  },
+  "b90f92de": {
+   "item": "fact_032",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "library"
+  },
+  "dfc195dd": {
+   "item": "fact_065",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "ferry"
+  },
+  "fd004197": {
+   "item": "fact_013",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "company"
+  },
+  "4d947672": {
+   "item": "fact_002",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "bridge"
+  },
+  "4f33576c": {
+   "item": "fact_039",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "club"
+  },
+  "26e6e999": {
+   "item": "fact_025",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "expedition"
+  },
+  "7cacdd4f": {
+   "item": "fact_045",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "trial"
+  },
+  "27834045": {
+   "item": "fact_030",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "library"
+  },
+  "ea1f676a": {
+   "item": "fact_066",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "ferry"
+  },
+  "664f92aa": {
+   "item": "fact_050",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "trial"
+  },
+  "eaead9a9": {
+   "item": "fact_020",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "expedition"
+  },
+  "ce6cee0a": {
+   "item": "fact_059",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "station"
+  },
+  "38ccdff6": {
+   "item": "fact_067",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "ferry"
+  },
+  "65dfee22": {
+   "item": "fact_015",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "company"
+  },
+  "18c39ddb": {
+   "item": "fact_053",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "trial"
+  },
+  "b00ac1fc": {
+   "item": "fact_056",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "station"
+  },
+  "defdfb1b": {
+   "item": "fact_069",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "ferry"
+  },
+  "ce220647": {
+   "item": "fact_011",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "company"
+  },
+  "872418bf": {
+   "item": "fact_010",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "company"
+  },
+  "8543e84f": {
+   "item": "fact_028",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "library"
+  },
+  "ce7fcdf9": {
+   "item": "fact_006",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "bridge"
+  },
+  "104138cb": {
+   "item": "fact_064",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "ferry"
+  },
+  "11295679": {
+   "item": "fact_046",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "trial"
+  },
+  "4b1bbd91": {
+   "item": "fact_043",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "club"
+  },
+  "e648301d": {
+   "item": "fact_018",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "expedition"
+  },
+  "8effaf03": {
+   "item": "fact_003",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "bridge"
+  },
+  "b091a019": {
+   "item": "fact_045",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "trial"
+  },
+  "e47aa408": {
+   "item": "fact_031",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "library"
+  },
+  "1e992849": {
+   "item": "fact_057",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "station"
+  },
+  "1964fb7e": {
+   "item": "fact_039",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "club"
+  },
+  "a60bea45": {
+   "item": "fact_027",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "library"
+  },
+  "0617fb39": {
+   "item": "fact_051",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "trial"
+  },
+  "e78fbdff": {
+   "item": "fact_012",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "company"
+  },
+  "4a75bfce": {
+   "item": "fact_008",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "bridge"
+  },
+  "c5f4762e": {
+   "item": "fact_047",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "trial"
+  },
+  "5c841e88": {
+   "item": "fact_040",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "club"
+  },
+  "47f3773d": {
+   "item": "fact_000",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "bridge"
+  },
+  "61afcb05": {
+   "item": "fact_041",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "club"
+  },
+  "085e43e4": {
+   "item": "fact_052",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "trial"
+  },
+  "b7fa8e05": {
+   "item": "fact_016",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "company"
+  },
+  "82e0a0e2": {
+   "item": "fact_033",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "library"
+  },
+  "2cbde97c": {
+   "item": "fact_007",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "bridge"
+  },
+  "f1bb28bf": {
+   "item": "fact_065",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "ferry"
+  },
+  "8b84d9c7": {
+   "item": "fact_024",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "expedition"
+  },
+  "bb46b1b9": {
+   "item": "fact_021",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "expedition"
+  },
+  "4a16a0b6": {
+   "item": "fact_044",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "club"
+  },
+  "f5575113": {
+   "item": "fact_054",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "station"
+  },
+  "79cef147": {
+   "item": "fact_035",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "library"
+  },
+  "37a5cefc": {
+   "item": "fact_002",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "bridge"
+  },
+  "fd0682b2": {
+   "item": "fact_063",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "ferry"
+  },
+  "2b0c2f24": {
+   "item": "fact_052",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "trial"
+  },
+  "220f1480": {
+   "item": "fact_022",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "expedition"
+  },
+  "cd071282": {
+   "item": "fact_048",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "trial"
+  },
+  "e0b68e19": {
+   "item": "fact_023",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "expedition"
+  },
+  "3f4a04a3": {
+   "item": "fact_021",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "expedition"
+  },
+  "e9581a07": {
+   "item": "fact_038",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "club"
+  },
+  "a2a38098": {
+   "item": "fact_062",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "station"
+  },
+  "d81cf7ff": {
+   "item": "fact_042",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "club"
+  },
+  "85331ab2": {
+   "item": "fact_006",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "bridge"
+  },
+  "ed2f28ac": {
+   "item": "fact_047",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "trial"
+  },
+  "415665fa": {
+   "item": "fact_070",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "ferry"
+  },
+  "b902fff1": {
+   "item": "fact_007",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "bridge"
+  },
+  "e23b5b6e": {
+   "item": "fact_055",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "station"
+  },
+  "9ce5f7a1": {
+   "item": "fact_032",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "library"
+  },
+  "702fd711": {
+   "item": "fact_018",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "expedition"
+  },
+  "ae078c07": {
+   "item": "fact_063",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "ferry"
+  },
+  "a3d9912e": {
+   "item": "fact_068",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "ferry"
+  },
+  "e5508ad8": {
+   "item": "fact_060",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "station"
+  },
+  "5321ff7b": {
+   "item": "fact_067",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "ferry"
+  },
+  "92508bb4": {
+   "item": "fact_059",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "station"
+  },
+  "2f418322": {
+   "item": "fact_048",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "trial"
+  },
+  "f2b7852d": {
+   "item": "fact_064",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "ferry"
+  },
+  "951750ec": {
+   "item": "fact_019",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "expedition"
+  },
+  "29fcfbbc": {
+   "item": "fact_003",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "bridge"
+  },
+  "5c5ef815": {
+   "item": "fact_043",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "club"
+  },
+  "873ee4f1": {
+   "item": "fact_034",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "library"
+  },
+  "2ea29cae": {
+   "item": "fact_027",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "library"
+  },
+  "1d392457": {
+   "item": "fact_013",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "company"
+  },
+  "dce51c90": {
+   "item": "fact_033",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "library"
+  },
+  "140c6b01": {
+   "item": "fact_058",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "station"
+  },
+  "7f5c8349": {
+   "item": "fact_050",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "trial"
+  },
+  "ed4485ee": {
+   "item": "fact_009",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "company"
+  },
+  "f3b9c837": {
+   "item": "fact_040",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "club"
+  },
+  "8d2b60e5": {
+   "item": "fact_042",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "club"
+  },
+  "171ac87c": {
+   "item": "fact_061",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "station"
+  },
+  "e2b67c2d": {
+   "item": "fact_069",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "ferry"
+  },
+  "adf2b10a": {
+   "item": "fact_017",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "company"
+  },
+  "81adad9c": {
+   "item": "fact_025",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "expedition"
+  },
+  "edb12b4d": {
+   "item": "fact_011",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "company"
+  },
+  "aa8fc7ce": {
+   "item": "fact_001",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "bridge"
+  },
+  "aa6adecc": {
+   "item": "fact_022",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "expedition"
+  },
+  "bb3a3864": {
+   "item": "fact_008",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "bridge"
+  },
+  "2b88d147": {
+   "item": "fact_026",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "expedition"
+  },
+  "ead666d0": {
+   "item": "fact_058",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "station"
+  },
+  "c662645a": {
+   "item": "fact_029",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "library"
+  },
+  "349fe492": {
+   "item": "fact_014",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "company"
+  },
+  "0fd92932": {
+   "item": "fact_017",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "company"
+  },
+  "56b7269c": {
+   "item": "fact_049",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "trial"
+  },
+  "442f5a40": {
+   "item": "fact_012",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "company"
+  },
+  "7dc23054": {
+   "item": "fact_009",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "company"
+  },
+  "ab6ce2a4": {
+   "item": "fact_038",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "club"
+  },
+  "36755bc0": {
+   "item": "fact_000",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "bridge"
+  },
+  "745cc241": {
+   "item": "fact_035",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "library"
+  },
+  "a0820cd0": {
+   "item": "fact_054",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "station"
+  },
+  "5f27b6fb": {
+   "item": "fact_010",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "company"
+  },
+  "eb676332": {
+   "item": "fact_019",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "expedition"
+  },
+  "64dda1d6": {
+   "item": "fact_028",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "library"
+  },
+  "a30a1709": {
+   "item": "fact_005",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "bridge"
+  },
+  "57e2613f": {
+   "item": "fact_029",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "library"
+  },
+  "5e364849": {
+   "item": "fact_044",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "club"
+  },
+  "1729dc45": {
+   "item": "fact_036",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "club"
+  },
+  "b85e9fdd": {
+   "item": "fact_071",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "ferry"
+  },
+  "c5e4214b": {
+   "item": "fact_041",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "club"
+  },
+  "b744e687": {
+   "item": "fact_037",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "club"
+  },
+  "ac2def4f": {
+   "item": "fact_004",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "bridge"
+  }
+ }
+}

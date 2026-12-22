@@ -2,7 +2,7 @@
   "id": "gen_pull_smoke",
   "priority": 64,
   "deps": [],
-  "cmd": "echo \"ba81abec071f64710d8fffadd22d7a52b8d268b402abe5bb5f1b98b531794b29  src/gen_pull_check.py\" | shasum -a 256 -c && ENV=offers .venv/bin/python src/gen_pull_check.py 4b --smoke",
+  "cmd": "echo \"4a9424490075c6a9e7781a7c89cb373e39afbb1bf0ee44f0faa3a12fca06bd4f  src/gen_pull_check.py\" | shasum -a 256 -c && ENV=offers .venv/bin/python src/gen_pull_check.py 4b --smoke",
   "log": "results/gen_pull_smoke.log",
   "est_min": 3,
   "gpu": true,
@@ -16,6 +16,8 @@
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
     "QR G3 2026-12-21 17:40: PASS after fixes; self-test scripts/test_filler_jobs_synth.py (see results/quality_log.md)",
     "G3 PASS 17:38 (quality_log.md); released",
-    "QR G3 2026-12-21 18:01: src/gen_pull_check.py@62b39e5e sha pin added to cmd (fails safe; re-pin if the file changes)"
+    "QR G3 2026-12-21 18:01: src/gen_pull_check.py@62b39e5e sha pin added to cmd (fails safe; re-pin if the file changes)",
+    "QR re-G3 2026-12-21 18:14: src/gen_pull_check.py sha 2f753fca matches the \u00a73n 18:10 final note; pin current; ALL PASS",
+    "QR re-G3 2026-12-21 18:20: src/gen_pull_check.py sha 4a942449 (HEAD d8d8aec) matches the \u00a73n 18:18 whole-clause note; pin current; PASS. Still held: release is the advisor's call"
   ]
 }

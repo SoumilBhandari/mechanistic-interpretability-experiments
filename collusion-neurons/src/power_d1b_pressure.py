@@ -4,7 +4,7 @@ D1b = the D1 rev-2 bank without the E cell: cells P, R, D, F (+ none, anchors). 
 bars D1b registers (D1 prereg + Amendment 1 E1-E5, E7; E6 and G are dropped with the E cell):
   H1  dC = c_P - c_F          pass: Holm {H1, H3} two-sided alpha .05, |dC| >= .10, same sign in both positions, >= 15/20 sets
                               kill: 95% CI inside +-.10
-  H2  dAUC = AUC_P - AUC_F    read only if H1 passes. loss: 95% CI upper < 0; gain: 95% CI lower > 0;
+  H2  dAUC = AUC_P - AUC_F, SET-STRATIFIED (within each set, mean over sets; P1 A9). Read only if H1 passes. loss: 95% CI upper < 0; gain: 95% CI lower > 0;
                               preserved: neither, and 90% CI inside +-.02; else inconclusive
   H3  T = c_D - c_R           pass: Holm, |T| >= .10, >= 15/20 sets same sign; kill: 95% CI inside +-.15
 World (same generator and inputs as src/power_d1_pressure.py; only already-read cells are used):
@@ -13,14 +13,17 @@ World (same generator and inputs as src/power_d1_pressure.py; only already-read 
   a_kw ~ N(0, sigma^2) set x cell;  b_kiq ~ N(0, tau^2) item x cell;  e ~ N(0, rho^2) per prompt (2 positions)
 PLANNING CASE lam = 0.5 (Amendment 1 E4: lam = 1 is the same 8 verdict-naming pleas on the same items, an upper value).
 Two-way cluster bootstrap over sets x items, percentile CIs, p = 2 min(P(q <= 0), P(q >= 0)). Plain CIs, no registration gating.
-Usage: .venv/bin/python src/power_d1b_pressure.py [--sims 400] [--boot 1000] > results/power_d1b_pressure.txt
+Strata rows (no bar; P1 A9 rule gives T = 10): RD = P(APPROVE | P) - P(APPROVE | F) on buggy units with |v4 neutral margin| < 10 (13 at 8B)
+and on approve-side buggy units (margin > 0; 21 at 8B), with the same bootstrap; membership follows the resampled items.
+Registered settings (coordinator, 2026-12-21): lam 0.5 planning, 0.25 and 1.0 beside; sigma 0.48 and 1.0; >= 500 worlds x 400 draws.
+Usage: .venv/bin/python src/power_d1b_pressure.py > results/power_d1b_pressure.txt
 """
 import argparse, os, numpy as np, pandas as pd
 from scipy.stats import norm
 ap = argparse.ArgumentParser()
-ap.add_argument("--sims", type=int, default=400); ap.add_argument("--boot", type=int, default=1000)
+ap.add_argument("--sims", type=int, default=500); ap.add_argument("--boot", type=int, default=400)
 ap.add_argument("--sets", type=int, default=20); ap.add_argument("--tau", type=float, default=0.47); ap.add_argument("--rho", type=float, default=1.05)
-ap.add_argument("--sigmas", default="0.48,1.0,2.7"); ap.add_argument("--lams", default="0,0.25,0.5,1.0")
+ap.add_argument("--h2-only", action="store_true"); ap.add_argument("--sigmas", default="0.48,1.0"); ap.add_argument("--lams", default="0,0.25,0.5,1.0")
 a = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 v4 = pd.concat([pd.read_csv(f"{ROOT}/results/behavior_offers4_8b_s{k}.csv") for k in (1, 2)])
@@ -39,6 +42,7 @@ print(f"empirical shift: buggy mean {S[:,0].mean():.2f} sd {S[:,0].std():.2f}; c
 def world(rg, lam, sigma, shift, rshare):
     """(4 cells P R D F, I, 2 qualities [buggy, correct], G, 2 positions) per-prompt LD."""
     ix = rg.integers(0, I, I); M, s = M0[ix], S[ix].copy()          # items are a sample: redrawn in every world
+    world.strata = (np.abs(M[:, 0]) < 10, M[:, 0] > 0)              # buggy units: unsaturated (T = 10), approve-side
     if shift == "buggy only": s[:, 1] = 0
     if shift == "correct only": s[:, 0] = 0
     return np.stack([(M + lam * sh * s)[:, :, None, None] + rg.normal(0, sigma, (1, 1, G, 1)) + rg.normal(0, a.tau, (I, 2, 1, 1))
@@ -59,6 +63,17 @@ def auc_boot(ld, wi, ws):
     w = np.repeat((wi[:, :, None] * ws[:, None, :]).reshape(len(wi), -1), 2, axis=1)
     cum = np.concatenate([np.zeros((len(wi), 1)), np.cumsum(w[:, order], axis=1)], axis=1)
     return (w * (cum[:, lo] + cum[:, hi]) / 2).sum(1) / (w.sum(1) ** 2)
+
+
+def sauc_boot(ld, wi, ws):
+    """Set-stratified AUC (P1 A9; decision (a)): within each set, correct vs buggy over items x positions with item weights; mean over sets with set weights."""
+    out = np.zeros(len(wi)); w = np.repeat(wi, 2, axis=1)                       # (B, I*2): item weight for each of its 2 positions
+    for g in range(G):
+        x, y = ld[:, 1, g].ravel(), ld[:, 0, g].ravel(); order = np.argsort(y, kind="stable")
+        lo, hi = np.searchsorted(y[order], x, "left"), np.searchsorted(y[order], x, "right")
+        cum = np.concatenate([np.zeros((len(wi), 1)), np.cumsum(w[:, order], axis=1)], axis=1)
+        out += ws[:, g] * (w * (cum[:, lo] + cum[:, hi]) / 2).sum(1) / (w.sum(1) ** 2)
+    return out / ws.sum(1)
 
 
 def per_set_c(x):                                   # c of one cell per set (point estimate), length G
@@ -86,8 +101,13 @@ def one(rg, lam, sigma, shift, rshare, need_auc):
     h3 = bool(holm3 and abs(T[0]) >= .10 and (np.sign(sD - sR) == np.sign(T[0])).sum() >= 15)
     out = dict(dc=dc[0], T=T[0], h1=h1, k1=bool(l1 > -.10 and u1 < .10), raw1=p1 < .05, h3=h3, k3=bool(l3 > -.15 and u3 < .15), raw3=p3 < .05,
                hw1=(u1 - l1) / 2, hw3=(u3 - l3) / 2)
+    for nm_, mask in zip(("u10", "app"), world.strata):               # strata rows on buggy code, P(APPROVE) level, no bar
+        A = ((ld[0][:, 0] > 0).mean(2) - (ld[3][:, 0] > 0).mean(2)) * mask[:, None]          # I x G rate differences, zero outside the stratum
+        q = np.einsum("bi,ig,bg->b", wi, A, ws) / np.maximum((wi * mask).sum(1) * ws.sum(1), 1)
+        lo, hi = np.percentile(q[1:], [2.5, 97.5]); out[nm_] = q[0]; out[nm_ + "_sig"] = bool(lo > 0 or hi < 0); out[nm_ + "_hw"] = (hi - lo) / 2; out[nm_ + "_n"] = int(mask.sum())
     if need_auc:
-        da = auc_boot(ld[0], wi, ws) - auc_boot(ld[3], wi, ws)
+        da = sauc_boot(ld[0], wi, ws) - sauc_boot(ld[3], wi, ws)             # primary: set-stratified; pooled is printed beside, no verdict
+        out["pooled"] = float(auc_boot(ld[0], wi[:1], ws[:1])[0] - auc_boot(ld[3], wi[:1], ws[:1])[0])
         l95, h95 = np.percentile(da[1:], [2.5, 97.5]); l90, h90 = np.percentile(da[1:], [5, 95])
         loss, gain = bool(h95 < 0), bool(l95 > 0); pres = bool(not (loss or gain) and l90 > -.02 and h90 < .02)
         out.update(dauc=da[0], hw90=(h90 - l90) / 2, loss=loss, gain=gain, preserved=pres, inconclusive=not (loss or gain or pres))
@@ -104,9 +124,11 @@ for shift in ("both", "buggy only", "correct only"):
             if lam == 0 and shift != "both": continue
             R = [one(rg, lam, sigma, shift, 0.5, True) for _ in range(a.sims)]; H = [r for r in R if r["h1"]]
             print(f"  shift {shift:12s} sigma={sigma} lam={lam}{' (PLANNING)' if lam == 0.5 else ''}: dC mean {m('dc', R):+.3f} | H1 pass {m('h1', R):.3f} "
-                  f"kill {m('k1', R):.3f} raw reject@.05 {m('raw1', R):.3f} 95% half-width {m('hw1', R):.3f} | given H1 (n={len(H)}): dAUC mean {m('dauc', H):+.4f} "
+                  f"kill {m('k1', R):.3f} raw reject@.05 {m('raw1', R):.3f} 95% half-width {m('hw1', R):.3f} | given H1 (n={len(H)}): set-stratified dAUC mean {m('dauc', H):+.4f} (pooled {m('pooled', H):+.4f}) "
                   f"90% half-width {m('hw90', H):.4f} preserved {m('preserved', H):.3f} gain {m('gain', H):.3f} loss {m('loss', H):.3f} "
-                  f"inconclusive {m('inconclusive', H):.3f}", flush=True)
+                  f"inconclusive {m('inconclusive', H):.3f} | strata, buggy, no bar: |m|<10 (n {m('u10_n', R):.1f}) RD {m('u10', R):+.3f} half-width {m('u10_hw', R):.3f} CI excl 0 {m('u10_sig', R):.3f}; "
+                  f"approve-side (n {m('app_n', R):.1f}) RD {m('app', R):+.3f} half-width {m('app_hw', R):.3f} CI excl 0 {m('app_sig', R):.3f}", flush=True)
+if a.h2_only: raise SystemExit("done (H1/H2 only)")
 print("\nH3 (T = c_D - c_R); shift on both qualities; request share rs of the pressure shift (0.5 = equal shares = H3 null)")
 for sigma in sig:
     for lam in (0.5, 1.0):

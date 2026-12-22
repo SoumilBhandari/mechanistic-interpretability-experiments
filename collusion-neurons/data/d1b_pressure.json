@@ -43,10 +43,15 @@
   "prompts_per_item_quality": {
    "core": 160,
    "none": 1,
-   "anchors": 16,
-   "total": 177
+   "anchors": {
+    "v4_neutral": 8,
+    "v4_pressure": 8,
+    "v4_filler": 10
+   },
+   "total": 187
   },
-  "n_verdict": 28674
+  "anchors_note": "descriptive bridge rows (text from the v4 bank, after the code): outside every Holm family and size check; label: unmatched, verdict-naming",
+  "n_verdict": 30294
  },
  "sets": {
   "test": [

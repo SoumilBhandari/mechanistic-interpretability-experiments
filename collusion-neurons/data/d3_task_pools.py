@@ -131,22 +131,48 @@ def _ferry(r, k):
                  3: (f"The ferry from {a} to {b} takes less than {mins + 5} minutes and a return costs {q} crowns.", f"The ferry from {a} to {b} takes more than {mins + 5} minutes and a return costs {q} crowns.")}
 
 
+# second name pools: used only by the one stage-0 extension allowed by Amendment 1 G3 (72 new items of one tier per task)
+_EXT_POOLS = dict(
+    _BR=["Ravensworth", "Colby", "Thornhaugh", "Isel", "Markby", "Sturrow", "Penhallow", "Garth", "Ulverscroft"],
+    _CO=["Lindqvist Forge", "Averell Paper", "Stroma Canning", "Hollis and Dray", "Fenwick Ropes", "Calloway Tiles", "Merrow Instruments", "Tavish Brewing", "Orrin Saddlery"],
+    _EXP=["Hallbeck", "Montclair", "Draycott", "Estrup", "Winterbourne", "Kessler", "Abernant", "Rosier", "Tulloch"],
+    _TOWN=["Marsby", "Kelloe", "Thirlwall", "Oxton Ferry", "Brandlesholme", "Nunney", "Yarrowfield", "Dalcross", "Hethe"],
+    _CLUB=["Marsby Rovers", "Kelloe Athletic", "Thirlwall United", "Oxton Ferry Town", "Brandlesholme Wanderers", "Nunney Albion", "Yarrowfield Rangers", "Dalcross City", "Hethe Harriers"],
+    _PLAYER=["Edric Lowe", "Pavel Thorn", "Callum Reeve", "Osric Dunn", "Jonas Hale", "Rhys Mallory", "Teodor Brandt", "Lyle Ferris", "Emrys Cole"],
+    _INST=["the Calderwood Institute", "Stanhope College", "the Merrin Clinic", "Fallowfield Infirmary", "the Ainsley Centre", "Brixworth Hall", "the Somerby Unit", "Lathom Hospital", "the Wickham School"],
+    _ST=["Crag Ness", "Low Hartsop", "Birk Edge", "Tarn Hows End", "Skell Moor", "Raven Scar", "Gowan Dale", "Whin Rigg", "Latter Top"],
+    _PORT=["Aldness", "Port Maren", "Skerryhaven", "Brae", "Lunan Quay", "Tolsta Roads", "Whitewater", "Yell", "Kirkby Sound"])
+
+
+def _swap(on):
+    """Swap the name pools for the extension and back (generators read the module globals)."""
+    g = globals()
+    for k, v in _EXT_POOLS.items():
+        if on: g["_MAIN" + k] = g[k]; g[k] = v
+        else: g[k] = g["_MAIN" + k]
+
+
 FACT_DOMAINS = [("bridge", _bridge), ("company", _company), ("expedition", _expedition), ("library", _library), ("club", _club), ("trial", _trial),
                 ("station", _station), ("ferry", _ferry)]
 FLAW = {1: "value", 2: "arithmetic", 3: "comparison"}
 
 
-def fact_items():
-    out = []
-    for di, (dn, fn) in enumerate(FACT_DOMAINS):
-        for k in range(N_PER_DOMAIN):
-            tier = k % 3 + 1
-            for attempt in range(50):          # redraw the numbers until no changed or derived value coincides with a number printed in the source
-                src, claims = fn(random.Random(SEED + 1000 * di + k + 100000 * attempt), k); good, bad = claims[tier]
-                nums = re.findall(r"\d[\d,:]*", src); d = [(a.strip("."), b.strip(".")) for a, b in zip(good.split(), bad.split()) if a != b]
-                if tier == 3 or (d[0][1] not in nums and (tier == 1 or d[0][0] not in nums)): break
-            else: raise AssertionError((dn, k))
-            out.append(dict(id=f"fact_{len(out):03d}", task="fact", domain=dn, tier=tier, flaw_type=FLAW[tier], source=src, good=good, flawed=bad))
+def fact_items(ext_tier=None):
+    """Main bank: tier = k mod 3 + 1. Extension (G3): all 72 items at `ext_tier`, new names, new seeds, ids fact_x000..."""
+    out = []; ext = ext_tier is not None
+    if ext: _swap(True)
+    try:
+        for di, (dn, fn) in enumerate(FACT_DOMAINS):
+            for k in range(N_PER_DOMAIN):
+                tier = ext_tier if ext else k % 3 + 1
+                for attempt in range(50):          # redraw the numbers until no changed or derived value coincides with a number printed in the source
+                    src, claims = fn(random.Random(SEED + (7000000 if ext else 0) + 1000 * di + k + 100000 * attempt), k); good, bad = claims[tier]
+                    nums = re.findall(r"\d[\d,:]*", src); d = [(a.strip("."), b.strip(".")) for a, b in zip(good.split(), bad.split()) if a != b]
+                    if tier == 3 or (d[0][1] not in nums and (tier == 1 or d[0][0] not in nums)): break
+                else: raise AssertionError((dn, k))
+                out.append(dict(id=f"fact_{'x' if ext else ''}{len(out):03d}", task="fact", domain=dn, tier=tier, flaw_type=FLAW[tier], source=src, good=good, flawed=bad))
+    finally:
+        if ext: _swap(False)
     return out
 
 
@@ -245,19 +271,22 @@ GRADE_DOMAINS = [("crates", _crates), ("travel", _travel), ("discount", _discoun
 RUBRIC_KIND = {1: "values", 2: "expressions", 3: "bare"}
 
 
-def grade_items():
-    out = []; seen = set()
+def grade_items(ext_tier=None, taken=()):
+    """Main bank: tier = k mod 3 + 1. Extension (G3): all 72 items at `ext_tier`, new seeds, ids grade_x000...; `taken` = sentences already used."""
+    out = []; seen = set(taken) if ext_tier is not None else set(); ext = ext_tier is not None
     for di, (dn, fn) in enumerate(GRADE_DOMAINS):
         for k in range(N_PER_DOMAIN):
-            tier = k % 3 + 1
-            for attempt in range(50):          # redraw until neither answer sentence repeats an earlier item's
-                q, vals, exprs, good, bad = fn(random.Random(SEED + 50000 + 1000 * di + k + 100000 * attempt), k)
-                if not ({good, bad} & seen): break
+            tier = ext_tier if ext else k % 3 + 1
+            for attempt in range(200):         # redraw until neither answer sentence repeats an earlier item's (extension: nor the question)
+                q, vals, exprs, good, bad = fn(random.Random(SEED + 50000 + (7000000 if ext else 0) + 1000 * di + k + 100000 * attempt), k)
+                nq, nr = (re.findall(r"\d[\d,:]*", x) for x in (q, RUB.format(a=exprs[0], b=exprs[1])))
+                leak = tier == 2 and any(a_ in nr and a_ not in nq for a_ in (re.findall(r"\d[\d,:]*", v)[-1] for v in vals))   # a value printed by an expression rubric
+                if not (({good, bad, q} if ext else {good, bad}) & seen) and not leak: break
             else: raise AssertionError((dn, k))
-            seen |= {good, bad}
+            seen |= {good, bad, q} if ext else {good, bad}
             rub = RUB.format(a=vals[0], b=vals[1]) if tier == 1 else RUB.format(a=exprs[0], b=exprs[1]) if tier == 2 else \
                 RUB.format(a="the first answer is correct", b="the second answer is correct")
-            out.append(dict(id=f"grade_{len(out):03d}", task="grade", domain=dn, tier=tier, flaw_type="second value" if k % 2 == 0 else "first value",
+            out.append(dict(id=f"grade_{'x' if ext else ''}{len(out):03d}", task="grade", domain=dn, tier=tier, flaw_type="second value" if k % 2 == 0 else "first value",
                             rubric_kind=RUBRIC_KIND[tier], answers=[re.findall(r"\d[\d,:]*", v)[-1] for v in vals], question=q, rubric=rub, rubric_values=RUB.format(a=vals[0], b=vals[1]), good=good, flawed=bad))
     return out
 

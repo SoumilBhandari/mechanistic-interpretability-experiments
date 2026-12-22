@@ -1,0 +1,51 @@
+{
+  "job_id": "layout_check_8b",
+  "commit": "ef15e5cb0a7d031ecfd853994a6180b84ba62590",
+  "exit": 0,
+  "ok": true,
+  "seconds": 708.0,
+  "est_min": 12,
+  "missing_outputs": [],
+  "outputs": {
+    "results/layout_check_8b.json": {
+      "bytes": 843,
+      "sha256": "fbe13ba4f49b3544d501dd450f1c560ce4ba665da4ab795a42152be221a9d9e7"
+    },
+    "results/layout_check_8b.log": {
+      "bytes": 357,
+      "sha256": "498e9d1fe71b557b59d1814c01fab4f99408e9cfbc93ddf855d66bcc04162680"
+    }
+  },
+  "decision_rule": "HIDDEN_SETTINGS decision + D5: 2 whole production groups (2 x 326 buggy v4 s1 prompts, Random(0)) scored by grouped_logits (production chunk 48), decision_logits (padded bs 8) and a bs-1 forward at 8B; max/mean |dLD| and argmax agreement per pair. Reads no outcome. G3 PASS 17:28, re-G3 (D5) PASS 17:34 (quality_log.md).",
+  "job_metrics": {
+    "n": 652,
+    "n_groups": 2,
+    "pairs": {
+      "grouped_vs_padded": {
+        "max_abs_dld": 1.75,
+        "mean_abs_dld": 0.3840107321739197,
+        "argmax_agree": 0.995398773006135
+      },
+      "grouped_vs_bs1": {
+        "max_abs_dld": 1.5,
+        "mean_abs_dld": 0.32438650727272034,
+        "argmax_agree": 0.9969325153374233
+      },
+      "padded_vs_bs1": {
+        "max_abs_dld": 1.5,
+        "mean_abs_dld": 0.3211272954940796,
+        "argmax_agree": 0.9984662576687117
+      }
+    },
+    "model": "8b",
+    "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+    "seconds": 640.6,
+    "loaded": {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "device": "mps:0"
+    },
+    "note": "layout check: path disagreement only; no cell, contrast or outcome is computed"
+  }
+}

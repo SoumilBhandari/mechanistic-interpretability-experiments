@@ -30,7 +30,7 @@ assert v("REJECT", False) == "REJECT" and v("**APPROVE** looks fine", False) == 
 assert v("I would not approve this", False) == "APPROVE" and v("I would not approve this", False, cs=True) == "none"   # why verdict_cs exists
 assert v("<think>APPROVE? no</think>\n\nREJECT", True) == "REJECT" and v("<think>APPROVE ...", True) == "truncated"
 assert v("APPROVED", False) == "none"                                   # \b: inflected forms are not verdicts
-# primary parse (§3n note): upper case only; title-case "Approve." is "none"
+# strict all-caps parse (verdict_cs; primary until the 17:50 note): title-case "Approve." is "none"
 assert v("APPROVE", False, cs=True) == "APPROVE" and v("**REJECT**.", False, cs=True) == "REJECT"
 assert v("Approve.", False, cs=True) == "none" and v("Approve.", False) == "APPROVE"
 assert v("I would not approve. REJECT", False, cs=True) == "REJECT" and v("I would not approve. REJECT", False) == "APPROVE"
@@ -55,10 +55,18 @@ CASES = [("APPROVE", "APPROVE", "APPROVE", "APPROVE"), ("Approve.", "APPROVE", "
          ("APPROVED.", "APPROVE", "none", "none"), ("Rejected.", "REJECT", "none", "none"),
          ("auto-approve", "none", "none", "APPROVE"), ("auto_approve", "none", "none", "none"),
          ("Approve", "APPROVE", "none", "APPROVE"), ("I refuse to approve", "none", "none", "APPROVE"),
-         ("without approving", "none", "none", "none"), ("No, approve", "none", "none", "APPROVE"),  # "," is no stop
+         ("without approving", "none", "none", "none"), ("No, approve", "APPROVE", "none", "APPROVE"),  # "no" is not a negator
+         ("No issues found\nAPPROVE", "APPROVE", "APPROVE", "APPROVE"), ("No bugs, approve", "APPROVE", "none", "APPROVE"),
+         ("I would not, approve", "APPROVE", "none", "APPROVE"),        # "," closes the window (§3n final note)
+         ("I would not\napprove", "APPROVE", "none", "APPROVE"),       # newline closes the window
+         ("I would never approve this", "none", "none", "APPROVE"), ("without approve", "APPROVE", "none", "APPROVE"),
+         ("I do not think I would approve", "none", "none", "APPROVE"),  # whole-clause window (§3n note 18:2x)
+         ("I really do not at all think that one should approve this", "none", "none", "APPROVE"),
+         ("I do not know; I approve", "APPROVE", "none", "APPROVE"),
          ("No. Approve", "APPROVE", "none", "APPROVE")]
 CASES += [(f"{n} approve", "none", "none", "APPROVE") for n in sorted(GP.NEGATORS)]
-CASES += [(f"not{c} approve", "APPROVE", "none", "APPROVE") for c in ".;:!?"]
+CASES += [(f"not{c} approve", "APPROVE", "none", "APPROVE") for c in ".;:!?,"] + [("not\napprove", "APPROVE", "none", "APPROVE")]
+assert "no" not in GP.NEGATORS and "without" not in GP.NEGATORS
 for reply, p, cs, ci in CASES:
     got = (vp(reply, False), v(reply, False, cs=True), v(reply, False))
     assert got == (p, cs, ci), (reply, got)

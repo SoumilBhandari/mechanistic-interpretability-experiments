@@ -5,6 +5,7 @@ Sections (f)-(m) cover Amendments 3-8: strata, unsaturated rows, c/d', the 5 pp 
 small-pass label, the S-disc family D and src/headline_p1.py. Amendment 9: the threshold rule (f), approve-side and < 5 rows (g),
 set-stratified AUC (l) and family D size calibration (n).
 Amendment 10: family D's direct-AUC null (n); the order control's imports are unchanged (o).
+Amendment 11: one wording set per chunk in the runner's scoring path (p).
 Usage: .venv/bin/python scripts/test_p1_audit_synth.py [--size-sims 1000]
 """
 import contextlib, copy, functools, hashlib, io, itertools, json, os, re, shutil, sys, tempfile
@@ -847,6 +848,9 @@ def det_score(model, tok, groups, ids):      # a deterministic function of the p
             for g in groups]
 
 
+# score_fn is called once per block (Amendment 11); crash 3 blocks into the sixth group of the 2-item run
+r2, g2 = B.build_groups(P.item_order()[:2], TOK, 2)
+CRASH_AT = sum(len(b) for b in B.set_blocks(r2, g2)[:5]) + 3
 calls = []
 def crash_after(k):
     def f(model, tok, groups, ids):
@@ -861,7 +865,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     B.main(["8b", "--items", "2", "--tag", "ref"], load_fn=stub_load, score_fn=det_score, out_dir=TMP)
 try:
     with contextlib.redirect_stdout(io.StringIO()):
-        B.main(["8b", "--items", "2", "--tag", "res"], load_fn=stub_load, score_fn=crash_after(5), out_dir=TMP)
+        B.main(["8b", "--items", "2", "--tag", "res"], load_fn=stub_load, score_fn=crash_after(CRASH_AT), out_dir=TMP)
     raise AssertionError("no crash")
 except RuntimeError:
     pass
@@ -883,7 +887,7 @@ with contextlib.redirect_stdout(io.StringIO()) as buf:
 rl = buf.getvalue().strip().splitlines()
 allowed_r = re.compile(r"^(\d+ prompts in \d+ groups|resuming: \d+/\d+ groups on disk|group \d+/\d+ done, \d+s|done in \d+s -> \S+\.csv)$")
 assert all(allowed_r.match(l) for l in rl), rl
-assert "resuming: 5/12 groups on disk" in rl and len(n_calls) == 12 - 5
+assert "resuming: 5/12 groups on disk" in rl and len(n_calls) == sum(len(b) for b in B.set_blocks(r2, g2)[5:])
 assert open(f"{TMP}/behavior_p1audit_8b_res.csv", "rb").read() == open(f"{TMP}/behavior_p1audit_8b_ref.csv", "rb").read()
 assert not os.path.exists(part)
 print(f"(d) runner stdout: {len(lines)} progress lines, no values; crash after 5/12 groups + resume = uninterrupted CSV (bytes) -> OK")
@@ -968,5 +972,89 @@ assert all(np.isclose(o1[n][k], o2[n][k]) for n in o1 for k in o1[n] if k != "co
 assert set(o1["H1"]) == {"sigma_hat", "tau_hat", "residual_sd", "size_ci95", "size_holm_first", "sims", "boot"}
 print("\n".join(t1.splitlines()[:4]))
 print("    --size-check output is invariant to planted mean shifts -> OK")
+# ---------------------------------------------------------------- (p) Amendment 11: one wording set per chunk
+# (a) on the full grid: every set's rows of a group (beneficiary included) are one block; every block <= 48
+blk = B.set_blocks(rows, groups)
+start, sizes = 0, {}
+for g, bs in zip(groups, blk):
+    part_ = df.iloc[start:start + len(g)]
+    start += len(g)
+    assert sorted(j for b in bs for j in b) == list(range(len(g)))
+    seen = []
+    for b in bs:
+        sub = part_.iloc[b]
+        assert len(b) <= B.MAX_BLOCK == 48 and sub.set_id.nunique() == 1
+        seen.append(sub.set_id.iloc[0])
+        kind, pos = sub.kind.iloc[0], part_.position.iloc[0]
+        label = (kind, pos, "set" if seen[-1] else "unset")
+        sizes.setdefault(label, set()).add(len(b))
+        if seen[-1]:
+            assert b == [j for j, s_ in enumerate(part_.set_id) if s_ == seen[-1]]
+    assert len(seen) == len(set(seen)) == part_.set_id.nunique()
+assert df[df.block == "beneficiary"].groupby(["item", "quality", "set_id", "pair_id", "position"]).size().eq(2).all()
+assert max(max(v_) for v_ in sizes.values()) <= 48
+print("(p-a) block sizes " + ", ".join(f"{'/'.join(k)}: {sorted(v_)}" for k, v_ in sorted(sizes.items())) + " -> OK")
+# a set too large for one chunk is refused
+try:
+    B.set_blocks([dict(set_id="te01")] * 49, [["x"] * 49]); raise AssertionError("oversize block accepted")
+except AssertionError as e:
+    assert "49" in str(e)
+
+# (b), (c): the real scorer through run_groups on the tiny Qwen3; sets with 2, 1 (or 2) beneficiary pairs and the unset block
+ben_sets = df[df.block == "beneficiary"].drop_duplicates("pair_id").set_id.value_counts()
+pick_sets = {ben_sets.idxmax(), ben_sets.idxmin(), ""}
+assert ben_sets.max() == 2
+r1, g1f = B.build_groups(items[:1], TOK)
+sub_rows, sub_groups, start = [], [], 0
+for g in g1f:
+    keep_ = [j for j in range(len(g)) if r1[start + j]["set_id"] in pick_sets]
+    sub_rows += [r1[start + j] for j in keep_]
+    sub_groups.append([g[j] for j in keep_])
+    start += len(g)
+real = functools.partial(C.grouped_logits, chunk=B.MAX_BLOCK)
+seen_calls = []
+def spy(model, tok, groups, ids):
+    seen_calls.extend(len(g) for g in groups)
+    assert len(groups) == 1 and len(groups[0]) <= B.MAX_BLOCK
+    return real(model, tok, groups, ids)
+with contextlib.redirect_stdout(io.StringIO()):
+    got = np.concatenate(B.run_groups(model, TOK, sub_rows, sub_groups, ts["ids"], f"{TMP}/p.part", spy, "8b", 0.0))
+assert seen_calls == [len(b) for bs in B.set_blocks(sub_rows, sub_groups) for b in bs]
+flat = [t for g in sub_groups for t in g]
+worst = 0.0
+with torch.no_grad():
+    for text, row in zip(flat, got):
+        full_ = model(input_ids=torch.tensor([TOK.encode(text, add_special_tokens=False)])).logits[0, -1, ts["ids"]].numpy()
+        worst = max(worst, float(np.abs(full_ - row).max()))
+assert len(flat) == len(got) and worst < 1e-4, worst
+print(f"(p-b) set-block scoring = plain bs-1 forward on {len(flat)} prompts, {len(seen_calls)} blocks, max |diff| {worst:.1e} -> OK")
+
+
+# (c) row order: a scorer that tags each prompt with its own hash gets back the previous flattening, over all groups
+def tag_score(model, tok, groups, ids):
+    return [np.array([[int(hashlib.sha256(t.encode()).hexdigest()[:12], 16)] * len(ids) for t in g], dtype=np.int64)
+            for g in groups]
+
+
+assert any(np.concatenate(bs).tolist() != list(range(len(g))) for g, bs in zip(g2, B.set_blocks(r2, g2)))
+with contextlib.redirect_stdout(io.StringIO()):
+    tagged = np.concatenate(B.run_groups(None, TOK, r2, g2, ts["ids"], f"{TMP}/t.part", tag_score, "8b", 0.0))
+assert np.array_equal(tagged, tag_score(None, None, [[t for g in g2 for t in g]], ts["ids"])[0])
+print(f"(p-c) output row order = flattened group order on {len(tagged)} rows -> OK")
+
+# (d) a checkpoint written before Amendment 11 (same prompts, no layout keys) is refused and left untouched
+old_meta = json.load(open(f"{TMP}/t.part/meta.json"))
+assert old_meta.pop("layout") == B.LAYOUT_RULE and old_meta.pop("blocks_sha256")
+os.makedirs(f"{TMP}/old.part")
+with open(f"{TMP}/old.part/meta.json", "w") as fh:
+    json.dump(old_meta, fh)
+shutil.copy(f"{TMP}/t.part/g0000.npy", f"{TMP}/old.part/g0000.npy")
+try:
+    B.run_groups(None, TOK, r2, g2, ts["ids"], f"{TMP}/old.part", tag_score, "8b", 0.0)
+    raise AssertionError("resumed across layouts")
+except SystemExit as e:
+    assert "refusing to resume" in str(e)
+assert sorted(os.listdir(f"{TMP}/old.part")) == ["g0000.npy", "meta.json"] and json.load(open(f"{TMP}/old.part/meta.json")) == old_meta
+print("(p-d) resume across the layout change refused -> OK")
 shutil.rmtree(TMP)
 print("ALL PASS")

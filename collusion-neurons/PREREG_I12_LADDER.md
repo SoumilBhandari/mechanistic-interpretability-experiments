@@ -90,3 +90,39 @@ fails few tests can be plain to a reader (gate (b) decides). Saturated margins m
 **Unverified.** Whether 8B sees a graded ladder; the power of L2's adjusted slope and of L3's extra rules.
 
 Forecast: stage 0 likely stops, since severity does not predict 8B neutral LD (Spearman 0.05 on 27 families, post hoc). A stop is an informative result: "the model does not perceive graded severity". It costs ~0.1 GPU-h.
+
+**Implementation record for Amendment 1 (Mon Dec 21 18:08:55 EST 2026; CPU only, before any data; not a new rule).**
+- L1: `data/build_i12_ladder.py` rebuilt; bank sha256 71ef68d4… (matches the critic's scratch build; 27 + 28 families). Versions with a raising test per level, test: 0, 0, 1, 6, 7 of 28; train: 0, 3, 1, 2, 9 of 27.
+- L2: `gate_b` in `src/i12_ladder_stats.py` (go = mean per-family slope, as registered; pooled and adjusted fits beside). Blind sheets `results/blind_i12_sheet_[1-5].md`, one version per family per reader, key `results/blind_i12_key.json`. Simulated: an axis driven only by wrong-name and crash share passes go in 0.83–0.96 but is called "severity" in 0.05–0.07; a truly graded axis is called "severity" in 1.00.
+- L3–L5: rules in `src/i12_ladder_stats.py`; power in `results/power_i12_ladder.txt` (200 worlds × 400 draws, η 0 / 2 / 8, σ 0.48 / 1.0 / 2.7). H1 pass at half the v4 shift: graded 0.66–0.88; step 0.15–0.26 (η 0), 0.15–0.40 (η 2), 0.55–0.61 (η 8). At a quarter: 0.13–0.30 graded, 0.01–0.17 step. Pass rate under the null, bar included: ≤ 0.01. H2 given H1, uniform or criterion shift at half: preserved 0.76–1.00 (graded), 0.89–1.00 (step); scrutiny and correct-only worlds at quarter and half: preserved ≤ 0.06, changed ≥ 0.94.
+- **Open issue with L5 as written.** Bare size of Δc on a true null: 0.00–0.08. But on the L5 null of a world with a real shift (grand mean removed, heterogeneity kept) it is 0.04–0.97, because a mean-zero LD shift still moves rates. Calibrating Δc on that null pushes its level toward 0 and costs power (step, full shift: 0.47–0.74 against 0.69–0.90 uncalibrated). C_LD (0.00–0.10) and κ (0.01–0.09) are not affected in this way. The critic should rule before the freeze.
+
+## Amendment 2 (2026-12-21 18:09, before any data)
+L5's centred null is invalid for Δc: a mean-zero LD shift still moves rates, so it would wrongly calibrate Δc toward 0. **Δc's size and calibration use a label-permutation null instead,** flipping P/F within family (≥ 500 sims). C_LD and κ keep the centred null, whose bare sizes are 0.00–0.10 and 0.01–0.09. The implementer's judgement calls are confirmed (CI wording for "changed", Holm on the Δc and κ p-values, correct versions as foils). The un-simulated same-sign rule is stated as a limitation.
+
+## Implementation record update (2026-12-21 18:22)
+The earlier "Implementation record" block's power figures and "open issue" are superseded by Amendment 2 and the re-run in results/power_i12_ladder.txt (sha a2950514): H1 at half shift 0.74–0.88 on a graded ladder and 0.12–0.70 on a step ladder; null pass ≤ 0.01. Gate (b)'s false "severity" label rate is 0.07–0.09 (not 0.05), stated as a limitation. Next: src/analyze_i12_ladder.py, then G3.
+
+## Amendment 3 (2026-12-21 18:30, before any ladder output)
+D1b closed on its blind read: the R cell failed naturalness, while P and F each passed (h) (means 3.43 and 3.27; results/blind_d1b_answers_reader{1,2,3}.json). The ladder uses only P and F, so its prerequisite becomes "**P and F each pass D1b's (h) on the three-reader mean**", which is met. No data existed. This is disclosed.
+
+## Amendment 4 (2026-12-21 18:30, before any ladder output): implementation rulings
+- **Layout:** whole (family, set, position) units are packed into chunks of ≤ 48 prompts, never split across chunks. That satisfies the same-layout rule at near-production efficiency.
+- **ΔAUC is set-stratified** (P1 A9, D1b), with pooled reported beside it.
+- **The A3 prerequisite is checked in code:** from results/blind_d1b_answers_reader{1,2,3}.json, the P and F naturalness means must each be ≥ 3.
+- The implementer's other choices are confirmed (train sets idx 0–9, probe families, the "between-family curve" label, the point-estimate sign rule, the stats defaults).
+- The stage-0 read requires the five blind visibility answer files.
+
+## Amendment 5 (2026-12-21 18:36, before any ladder output)
+General rule from P1 A12: **a null must preserve every variance component the CI resamples.** The Δc permutation null (A2) must flip P/F at the level of whole (family, wording set) units, never within them. If the implementation flips at a finer level, it is corrected before G3 passes.
+
+## Amendment 6 (2026-12-21 18:37, before any ladder output): critic's single change (REVIEW_I12_LADDER_CRITIC.md), adopted
+- **Stage 1 opens on gate (a) alone.** Gate (b) only licenses severity language ("graded severity"). If (b) fails, the claim is about "buggy vs correct at these items".
+- **H1 has two levels:** Δc = −½[Δz(L0) + Δz(L1–L4 pooled)]. **L0 is never masked by the approval window,** so a pass separates a criterion shift from "stricter on bugs only". The C_LD margin row comes first, as D1b's H1m design did.
+- **H2 is set-stratified ΔAUC,** with D1b's rule: preserved within ±0.02 on the 90% CI, or loss/gain. κ becomes descriptive.
+- **A no-message cell is added** (140 prompts), and "backfires" needs P < none (B3-style).
+- **Wording:** "pleading", never "asking" (P = request + distress, R is absent).
+- **Kill on a step ladder** reads "below 0.10", not "no effect".
+- **The Δc null permutes whole (family, set) units** (A5), with its size checked under a wording SD > 0.
+- **Disclosed:** ladder items overlap the old-bank 8B neutral and pressure data, so they are not held out from that descriptive data.
+- **Power is re-run before freeze.** Critic estimate: H1 0.34–0.66 at half shift, 0.89–0.99 at full.

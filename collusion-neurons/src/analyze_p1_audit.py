@@ -616,9 +616,10 @@ def disc_size(comp, sims, I=P.N_ITEMS):
 
 def centre_columns(side):
     """side: (correct, buggy) items x columns x prompts. Removes each column's mean LD (items, prompts and both qualities), so
-    every within-column AUC, hence the observed statistic, is unchanged."""
+    every within-column AUC, hence the observed statistic, is unchanged. Rounded to 9 decimals, so that ties between columns
+    do not depend on the float error of the mean (which would differ when a constant is added to all LDs)."""
     m = (side[0].mean((0, 2)) + side[1].mean((0, 2))) / 2
-    return tuple(x - m[None, :, None] for x in side)
+    return tuple(np.round(x - m[None, :, None], 9) for x in side)
 
 
 def permute_labels(cell, ref, same_columns, rng):
@@ -647,6 +648,7 @@ def direct_null(cell, ref, same_columns, sims, seed, row=0, workers=None):
     def one(k):
         a, b = permute_labels(cell, ref, same_columns, np.random.default_rng([seed, row, k]))
         q = boot_auc(*a, item_w, cell_w) - boot_auc(*b, item_w, ref_w)
+        q[np.abs(q) < 1e-12] = 0.0          # a replicate that is exactly 0 must not fall into one tail by float error
         return (q >= 0).mean(), (q <= 0).mean(), *np.percentile(q, [2.5, 97.5])
 
     with ThreadPoolExecutor(workers or DIRECT_WORKERS) as pool:

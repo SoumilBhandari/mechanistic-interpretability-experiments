@@ -86,3 +86,12 @@ Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts th
 - **Haiku reads; numbers are verified at G1** by full-text grep before any prereg cites them.
 - **Fable designs; it never self-reviews.** Sonnet codes; it never self-gates.
 - **The critic's post-hoc checks are exploratory and labelled (†).** Its scripts move to src/posthoc/ before any number is cited.
+| Null that permutes below the bootstrap cluster level (P1 A10, my error) → anti-conservative calibration | G1/G3: every calibration null preserves all variance components the CI resamples; size is checked under non-zero wording SD |
+
+## Portfolio rule (Soumil, 2026-12-21: no tunnel vision)
+- BETS.md keeps at least 5 live bets with independent failure modes, split 80% core bet (the paper) and 20% other bets.
+- Every check-in reviews the board.
+- Each day, one idle-pipeline idea gets a de-risk test.
+- Bets are promoted or killed only on their pre-stated criteria.
+- Side findings (quantisation, layout, plea-as-evidence) are bets in their own right, not footnotes.
+- **Paper review committee:** REVIEW_COMMITTEE.md and scripts/workflows/paper-review-committee.js run before any draft leaves. A draft needs AC ≥ weak accept and 0 untraced numbers.

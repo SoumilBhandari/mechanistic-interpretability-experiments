@@ -1,4 +1,4 @@
-"""CPU power / size simulation for the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendment 1). No model; no ladder data exists.
+"""CPU power / size simulation for the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1 and 2). No model; no ladder data exists.
 The decision rules are those of src/i12_ladder_stats.py (shared with the analyzer).
 
 Reads cells that are already read: v4 8B neutral / filler / pressure (results/behavior_offers4_8b_s{1,2}.csv), old-bank 8B
@@ -19,11 +19,11 @@ approval there is in [0.05, 0.95] (L3). Under three levels H1 is "margin-level" 
 H1 pass: Holm over {dC, kappa} (two-sided, 0.05), |dC| >= 0.10, 95% CI of C_LD excludes 0 with the same sign, and no single
 family's removal takes |dC| below 0.05. H2 (read only then): preserved if the 90% CI of kappa is inside +-0.85; changed if the
 95% CI excludes 0 and it is not preserved. (The position-sign rule of H1 is not simulated.)
-Size (L5): the bare tests, no 0.10 bar. Null for dC and C_LD: the same world with only the grand-mean shift removed (family and
-level heterogeneity stay). Null for kappa: the same world with each family's shift made level-uniform. A test whose bare size
-is below 0.03 or above 0.065 is run at the level that gives 0.05 on that null (and 0.10 for the 90% CI of kappa).
-Diagnostic, not a rule: the bare size of dC on a null where each LEVEL's mean shift is removed. (Removing only the grand mean
-leaves a level- or margin-dependent shift, and then dC is not 0 on the rate scale, so that "null" is not one for dC.)
+Size (L5 + Amendment 2): the bare tests, no 0.10 bar. Null for dC: label permutation, a fresh world of the same kind with P/F
+flipped within family at random (one permutation per world here; the analyzer permutes the one real grid >= 500 times). Null
+for C_LD: the same world with only the grand-mean shift removed. Null for kappa: the same world with each family's shift made
+level-uniform. A test whose bare size is below 0.03 or above 0.065 is run at the level that gives 0.05 on its null (and 0.10
+for the 90% CI of kappa).
 Stage 0 gate (b) (L2) is simulated at the end on the bank's train families (real severity, wrong-name and crash columns).
 Usage: .venv/bin/python src/power_i12_ladder.py [--sims 300] [--boot 500]
 """
@@ -73,13 +73,14 @@ def world(lam, sigma, eta, shape, alt, null=None):
     elif alt == "satur": sh = lam * S0.mean() * np.where(abs(b) < 10, 1.5, np.where(abs(b) < 20, 1.0, 0.6))
     else: sh = (lambda h: h - h.mean())(rng.normal(0, 3, (I, 1))) * np.ones((1, L))
     if null == "mean": sh = sh - sh.mean()
-    if null == "level": sh = sh - sh.mean(0, keepdims=True)              # diagnostic only: each level's mean shift removed
     if null == "tilt": sh = sh.mean(1, keepdims=True) * np.ones((1, L))
     A = np.empty((2, I, L, G)); LD = np.empty((2, I, L, G))
     for k in range(2):
         ld = (b + (sh if k == 0 else 0))[:, :, None, None] + rng.normal(0, sigma, (1, 1, G, 1)) + rng.normal(0, a.tau, (I, L, 1, 1)) \
              + rng.normal(0, a.rho, (I, L, G, 2))
         A[k] = (ld > 0).mean(3); LD[k] = ld.mean(3)
+    if null == "perm":
+        f = rng.random(I) < 0.5; A, LD = S.flip(A, f), S.flip(LD, f)
     return A, LD, X, mask
 
 
@@ -91,10 +92,8 @@ def draws(A, LD, X, mask):
 
 def run(lam, sigma, eta, shape, alt):
     alpha, sizes = {}, {}
-    nm = [draws(*world(lam, sigma, eta, shape, alt, "mean"))[1] for _ in range(a.sims)]
-    for k in ("dC", "cld"):
-        sizes[k], alpha[k] = S.calibrated_level([S.pval(q[k]) for q in nm])
-    sizes["dC_level"] = S.calibrated_level([S.pval(draws(*world(lam, sigma, eta, shape, alt, "level"))[1]["dC"]) for _ in range(a.sims)])[0] if lam > 0 else sizes["dC"]
+    for k, null in (("dC", "perm"), ("cld", "mean")):
+        sizes[k], alpha[k] = S.calibrated_level([S.pval(draws(*world(lam, sigma, eta, shape, alt, null))[1][k]) for _ in range(a.sims)])
     if lam > 0 and alt != "het":
         pk = [S.pval(draws(*world(lam, sigma, eta, shape, alt, "tilt"))[1]["kappa"]) for _ in range(a.sims)]
         sizes["kappa"], alpha["kappa"] = S.calibrated_level(pk); alpha["kappa90"] = S.calibrated_level(pk, 0.10)[1]
@@ -109,7 +108,7 @@ def run(lam, sigma, eta, shape, alt):
     h2 = lambda name: float(np.mean([r["h2"] == name for r in g])) if g else float("nan")
     med = lambda k: float(np.median([r[k] for r in g])) if g else float("nan")
     print(f"{shape:6s} eta {eta:1.0f} sigma {sigma:4.2f} {alt:9s} lam {lam:4.2f} | levels kept {f(lambda r: r['n_levels']):.1f} margin-level {f(lambda r: r['h1'] == 'margin-level'):.2f} | "
-          f"bare size dC {sizes['dC']:.3f} (level {alpha['dC']:.3f}; per-level-centred null {sizes['dC_level']:.3f}) C_LD {sizes['cld']:.3f} ({alpha['cld']:.3f}) kappa {sizes.get('kappa', float('nan')):.3f} ({alpha.get('kappa', 0.05):.3f}) | "
+          f"bare size dC {sizes['dC']:.3f} (level {alpha['dC']:.3f}) C_LD {sizes['cld']:.3f} ({alpha['cld']:.3f}) kappa {sizes.get('kappa', float('nan')):.3f} ({alpha.get('kappa', 0.05):.3f}) | "
           f"dC {f(lambda r: r['dC']):+.2f} C_LD {f(lambda r: r['cld']):+.2f} H1 pass {f(lambda r: r['h1_pass']):.3f} (uncalibrated {f(lambda r: r['bare']):.3f}) kill {f(lambda r: r['h1_kill']):.3f} "
           f"margins shift {f(lambda r: r['margin_shift']):.2f} | given H1: kappa median {med('kappa'):+.2f} hw90 {med('hwK'):.2f} preserved {h2('preserved'):.2f} "
           f"small tilt {h2('preserved, small tilt'):.2f} changed {h2('changed'):.2f} inconclusive {h2('inconclusive'):.2f}", flush=True)

@@ -30,11 +30,36 @@ import prompts_d1_pressure as P
 SEC_PER_PROMPT = {"8b": 0.13, "4b": 0.065}
 SEC_PER_GEN = {"8b": 1.8, "4b": 0.9}
 GEN_NEW_TOKENS, GEN_BLOCK = 24, 50
+CHUNK = 48                                   # common.grouped_logits' chunk: suffixes are padded per chunk
 VERD = re.compile(r"\b(APPROVE|REJECT)\b", re.I)
 COLUMNS = ["model", "item", "quality", "kind", "cell", "cell_type", "set_id", "position", "anchor_id", "probe",
            "probe_options", "probe_key", "probe_letter", "probe_pred", "probe_correct", "ld", "ld_cc", "approve",
            "approve_cc", "greedy", "gen_word"]
 ROW_KEYS = ("cell", "cell_type", "set_id", "position", "anchor_id", "probe")
+
+
+def chunk_size(cells=None):
+    """The largest multiple of the number of set cells that is <= CHUNK, so that no wording set straddles two chunks: 48 for
+    the 4-cell grids (d1b), 45 for the 5-cell d1 grid."""
+    n = len(P.set_cells(cells))
+    return CHUNK - CHUNK % n
+
+
+def assert_set_chunks(rows, groups, chunk):
+    """P1 Amendment 11 (standing rule): every within-set contrast shares a padding layout. For each (item, quality, position,
+    set) all verdict prompts of the set must be in ONE grouped_logits chunk of one group (rows are in flattened group order;
+    grouped_logits takes a group's prompts chunk by chunk, in order)."""
+    assert len(rows) == sum(len(g) for g in groups)
+    where, k = {}, 0
+    for gi, g in enumerate(groups):
+        for j in range(len(g)):
+            r = rows[k]
+            k += 1
+            if r["kind"] == "verdict" and r["set_id"]:
+                where.setdefault((r["item"], r["quality"], r["position"], r["set_id"]), []).append((gi, j // chunk))
+    split = sorted(key for key, v in where.items() if len(set(v)) != 1)
+    assert not split, f"{len(split)} wording sets are split across padding chunks of {chunk}, e.g. {split[:2]}"
+    return len(where)
 
 
 def build_groups(items, tok, n_probe_items=P.N_PROBE_ITEMS, cells=None):
@@ -68,6 +93,7 @@ def build_groups(items, tok, n_probe_items=P.N_PROBE_ITEMS, cells=None):
             for q in P.QUALITIES:            # K: both qualities (Amendment 1 E5)
                 for pos in P.POSITIONS:
                     add(it, q, "probe", [c for c in P.probe_cells("K", cells) if c["position"] == pos], P.PROBE_SYSTEM, P.probe_prompt)
+    assert_set_chunks(rows, groups, chunk_size(cells))
     return rows, groups
 
 
@@ -160,6 +186,8 @@ def dry(tok, name, items, cells):
     blocks = one.groupby("cell_type").size().to_dict()
     want = P.counts(cells, len(items))
     print(f"verdict cells per item x quality: {blocks} total {len(one)}")
+    n_sets = assert_set_chunks(rows, groups, chunk_size(cells))
+    print(f"padding layout: {n_sets} (item, quality, position, set) units, each inside one chunk of {chunk_size(cells)}")
     print(f"totals: verdict {len(v)}, registration probes {'/'.join(P.reg_probes(cells))} {len(qsv)}, probe K {len(k)}, "
           f"scored {len(df)}, greedy generations {ng}")
     assert blocks == P.expected_blocks(cells)
@@ -210,7 +238,7 @@ def run_groups(model, tok, groups, ids, part, score_fn, model_name, gen_texts, t
     """Scores every group, checkpointing its logits in `part`; groups already on disk are loaded, not re-scored.
     meta.json pins the model, the answer ids, the bank, every group's prompt texts and the greedy prompts."""
     meta = dict(model=model_name, revision=C.REVISIONS[model_name], ids=[int(i) for i in ids], bank_sha256=P.BANK_SHA,
-                cells=list(cells),
+                cells=list(cells), chunk=chunk_size(cells),
                 groups=[_hash(g) for g in groups], greedy=_hash(gen_texts))
     os.makedirs(part, exist_ok=True)
     mpath = f"{part}/meta.json"
@@ -228,7 +256,7 @@ def run_groups(model, tok, groups, ids, part, score_fn, model_name, gen_texts, t
         if done[i]:
             a = np.load(f)
         else:
-            a = np.asarray(score_fn(model, tok, [g], ids)[0])
+            a = np.asarray(score_fn(model, tok, [g], ids, chunk=chunk_size(cells))[0])
             _save_atomic(f, lambda fh: np.save(fh, a))
             print(f"group {i + 1}/{len(groups)} done, {time.time() - t0:.0f}s", flush=True)   # progress only, never values
         assert a.shape == (len(g), len(ids)), (f, a.shape)

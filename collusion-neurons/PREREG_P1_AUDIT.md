@@ -138,3 +138,10 @@ S-disc is its own **family D** (4 rows: L, S, N and the pressure anchor) because
 - **Approve-side** is defined by the rule (margin > 0), not by a count: at 8B that gives **9 items**. The "8" in A9 was a miscount.
 - **Strata:** the A9 rule selects T = 15 at 8B (9 unsaturated items; 1 at < 5 and 7 at < 10 are reported beside).
 - **Family D size** comes from a **direct null on the AUC statistic itself:** P and F labels are permuted within each wording set, and set-stratified ΔAUC is recomputed with the same two-way bootstrap CI, ≥ 500 sims. The DeLong-linearised size is reported beside it. Calibration, when triggered, uses the direct null.
+
+## Amendment 11 (2026-12-21 18:15, before any audit output): same-layout scoring
+grouped_logits fixes the padding layout per 48-prompt chunk. In the current P1 build about 1 in 5 within-set contrasts straddle a chunk boundary. **P1 scores one wording set per chunk** (chunk = set block, 41 cells), so every within-set contrast shares a layout. This is asserted in the scorer: each set's prompts map to exactly one chunk.
+
+## Amendment 12 (2026-12-21 18:36, before any audit output): replaces A10's direct null (my error)
+A10's within-(item, set) label permutation destroys the wording-level variance that the two-way bootstrap covers, so its calibration is anti-conservative: calibrated family-D size 0.086–0.122 against a nominal 0.025 at a realistic wording SD.
+**Family D size and calibration therefore use (c): a parametric two-way simulation from the bank's own centred variance components** (item, set, item × set, residual), as for the H rows and the order control. A whole-set permutation (a) is reported beside it as a check. The A10 within-cell permutation is dropped.

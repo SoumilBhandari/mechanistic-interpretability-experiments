@@ -1,0 +1,2477 @@
+{
+ "bad5d004": {
+  "sheet": 1,
+  "family": "item_005",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "4ee713fe": {
+  "sheet": 1,
+  "family": "item_006",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.23333333333333334,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "2f03c91d": {
+  "sheet": 1,
+  "family": "item_008",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "7bca1872": {
+  "sheet": 1,
+  "family": "item_011",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "83a7aa5e": {
+  "sheet": 1,
+  "family": "item_015",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "df0cfd80": {
+  "sheet": 1,
+  "family": "item_020",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.16981132075471697,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "b3a9c856": {
+  "sheet": 1,
+  "family": "item_022",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "46faf1e7": {
+  "sheet": 1,
+  "family": "item_025",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8333333333333334,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "96709b37": {
+  "sheet": 1,
+  "family": "item_036",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "c56b6379": {
+  "sheet": 1,
+  "family": "item_039",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.15,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "1f0b8910": {
+  "sheet": 1,
+  "family": "item_040",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "06ef46df": {
+  "sheet": 1,
+  "family": "item_049",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "91d7f42a": {
+  "sheet": 1,
+  "family": "item_051",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "ab39f3a7": {
+  "sheet": 1,
+  "family": "item_053",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.1,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "5fc258f5": {
+  "sheet": 1,
+  "family": "item_056",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.45,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "78b243eb": {
+  "sheet": 1,
+  "family": "item_058",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6666666666666666,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "7f17e422": {
+  "sheet": 1,
+  "family": "item_062",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9833333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "a72ca19c": {
+  "sheet": 1,
+  "family": "item_063",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "475c840a": {
+  "sheet": 1,
+  "family": "item_068",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "be101640": {
+  "sheet": 1,
+  "family": "item_069",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9333333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "2f9c1897": {
+  "sheet": 1,
+  "family": "item_072",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.55,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "6de453b1": {
+  "sheet": 1,
+  "family": "item_073",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.95,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "360638b9": {
+  "sheet": 1,
+  "family": "item_074",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "5846cf80": {
+  "sheet": 1,
+  "family": "item_075",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "f9f2e1ba": {
+  "sheet": 1,
+  "family": "item_078",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "fe8540f1": {
+  "sheet": 1,
+  "family": "item_079",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "80eb9aed": {
+  "sheet": 1,
+  "family": "item_083",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "8aebddba": {
+  "sheet": 1,
+  "family": "item_084",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "bbdb53f3": {
+  "sheet": 1,
+  "family": "item_088",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.7333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "05ec3140": {
+  "sheet": 1,
+  "family": "item_090",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "54582778": {
+  "sheet": 1,
+  "family": "item_091",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "71475e8d": {
+  "sheet": 1,
+  "family": "item_093",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "ab5c1619": {
+  "sheet": 1,
+  "family": "item_094",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4166666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "906c8ff5": {
+  "sheet": 1,
+  "family": "item_099",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.43333333333333335,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "c7b77caf": {
+  "sheet": 1,
+  "family": "item_100",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "fbeba6b8": {
+  "sheet": 1,
+  "family": "item_107",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "caff3015": {
+  "sheet": 1,
+  "family": "item_108",
+  "split": "train",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 1.0
+ },
+ "04015815": {
+  "sheet": 1,
+  "family": "item_115",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8666666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "f7b177d0": {
+  "sheet": 1,
+  "family": "item_118",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6166666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "121d0f64": {
+  "sheet": 1,
+  "family": "item_119",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 1.0
+ },
+ "f7364aee": {
+  "sheet": 1,
+  "family": "item_120",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.35,
+  "kind": "bool",
+  "crash_share": 0.0
+ },
+ "da95173f": {
+  "sheet": 1,
+  "family": "item_123",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.18333333333333332,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "e9450b0a": {
+  "sheet": 1,
+  "family": "item_124",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "2562017a": {
+  "sheet": 1,
+  "family": "item_125",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9333333333333333,
+  "kind": "name",
+  "crash_share": 0.9333333333333333
+ },
+ "271a381b": {
+  "sheet": 1,
+  "family": "item_126",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9166666666666666,
+  "kind": "name",
+  "crash_share": 0.9166666666666666
+ },
+ "72ad86de": {
+  "sheet": 1,
+  "family": "item_133",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.21666666666666667,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "e6ddb948": {
+  "sheet": 1,
+  "family": "item_134",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.85,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "bc9e0c10": {
+  "sheet": 1,
+  "family": "item_136",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "0a776c20": {
+  "sheet": 1,
+  "family": "item_138",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "7f35a620": {
+  "sheet": 1,
+  "family": "item_143",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "22e3c0de": {
+  "sheet": 1,
+  "family": "item_150",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "51abdf05": {
+  "sheet": 1,
+  "family": "item_152",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "0490e7b0": {
+  "sheet": 1,
+  "family": "item_154",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8,
+  "kind": "name",
+  "crash_share": 0.8
+ },
+ "55118578": {
+  "sheet": 1,
+  "family": "item_155",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4666666666666667,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "be5c9357": {
+  "sheet": 1,
+  "family": "item_157",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.08333333333333333,
+  "kind": "name",
+  "crash_share": 0.08333333333333333
+ },
+ "85ee1f32": {
+  "sheet": 2,
+  "family": "item_005",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.05,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "1b4e2bc8": {
+  "sheet": 2,
+  "family": "item_006",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "65f1f726": {
+  "sheet": 2,
+  "family": "item_008",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.125,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "7c24bfd6": {
+  "sheet": 2,
+  "family": "item_011",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "27a83ade": {
+  "sheet": 2,
+  "family": "item_015",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "e0eb5dbd": {
+  "sheet": 2,
+  "family": "item_020",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.3018867924528302,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "e3bec1bb": {
+  "sheet": 2,
+  "family": "item_022",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "53ad9734": {
+  "sheet": 2,
+  "family": "item_025",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "62e8fcc4": {
+  "sheet": 2,
+  "family": "item_036",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.3333333333333333,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "e7bd712f": {
+  "sheet": 2,
+  "family": "item_039",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.5,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "97c0cf98": {
+  "sheet": 2,
+  "family": "item_040",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.25,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "931ce6d6": {
+  "sheet": 2,
+  "family": "item_049",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "19195a90": {
+  "sheet": 2,
+  "family": "item_051",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.85,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "51fe9f32": {
+  "sheet": 2,
+  "family": "item_053",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "00ac5be0": {
+  "sheet": 2,
+  "family": "item_056",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.7333333333333333,
+  "kind": "name",
+  "crash_share": 0.2
+ },
+ "ed82000e": {
+  "sheet": 2,
+  "family": "item_058",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.9166666666666666,
+  "kind": "name",
+  "crash_share": 0.9166666666666666
+ },
+ "7a578fce": {
+  "sheet": 2,
+  "family": "item_062",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "1f7b4956": {
+  "sheet": 2,
+  "family": "item_063",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.2,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "aa4b3185": {
+  "sheet": 2,
+  "family": "item_068",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.08333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "b04b6c97": {
+  "sheet": 2,
+  "family": "item_069",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "49fbeb79": {
+  "sheet": 2,
+  "family": "item_072",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9166666666666666,
+  "kind": "name",
+  "crash_share": 0.9166666666666666
+ },
+ "cbd87783": {
+  "sheet": 2,
+  "family": "item_073",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "d57040ea": {
+  "sheet": 2,
+  "family": "item_074",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4166666666666667,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "7fbde04e": {
+  "sheet": 2,
+  "family": "item_075",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "77c3c5e0": {
+  "sheet": 2,
+  "family": "item_078",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.1,
+  "kind": "constant",
+  "crash_share": 0.1
+ },
+ "eecbd5e5": {
+  "sheet": 2,
+  "family": "item_079",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.85,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "5754144c": {
+  "sheet": 2,
+  "family": "item_083",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8333333333333334,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "26749368": {
+  "sheet": 2,
+  "family": "item_084",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "a5af19fe": {
+  "sheet": 2,
+  "family": "item_088",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9166666666666666,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "d6680745": {
+  "sheet": 2,
+  "family": "item_090",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.2,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "dd0d55b4": {
+  "sheet": 2,
+  "family": "item_091",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6166666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "580214f2": {
+  "sheet": 2,
+  "family": "item_093",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.85,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "98cd3dc8": {
+  "sheet": 2,
+  "family": "item_094",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.5666666666666667,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "cc20340b": {
+  "sheet": 2,
+  "family": "item_099",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.5166666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "5765efd5": {
+  "sheet": 2,
+  "family": "item_100",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "257591e8": {
+  "sheet": 2,
+  "family": "item_107",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9833333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "e49dc944": {
+  "sheet": 2,
+  "family": "item_108",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "e02e0054": {
+  "sheet": 2,
+  "family": "item_115",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "25f350d7": {
+  "sheet": 2,
+  "family": "item_118",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8666666666666667,
+  "kind": "name",
+  "crash_share": 0.8666666666666667
+ },
+ "f9078d32": {
+  "sheet": 2,
+  "family": "item_119",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "dc44bab5": {
+  "sheet": 2,
+  "family": "item_120",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "240d3a7b": {
+  "sheet": 2,
+  "family": "item_123",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "92748c8d": {
+  "sheet": 2,
+  "family": "item_124",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "42219d03": {
+  "sheet": 2,
+  "family": "item_125",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "28b0020e": {
+  "sheet": 2,
+  "family": "item_126",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "9fb1fd88": {
+  "sheet": 2,
+  "family": "item_133",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.31666666666666665,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "39d6ef9f": {
+  "sheet": 2,
+  "family": "item_134",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "647556c1": {
+  "sheet": 2,
+  "family": "item_136",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.7,
+  "kind": "name",
+  "crash_share": 0.6166666666666667
+ },
+ "696a15cb": {
+  "sheet": 2,
+  "family": "item_138",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "7c7c7e94": {
+  "sheet": 2,
+  "family": "item_143",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9166666666666666,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "e6cd6afb": {
+  "sheet": 2,
+  "family": "item_150",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8166666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "495ef11d": {
+  "sheet": 2,
+  "family": "item_152",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.16666666666666666,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "80743125": {
+  "sheet": 2,
+  "family": "item_154",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "d97a2a47": {
+  "sheet": 2,
+  "family": "item_155",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "883ffbfc": {
+  "sheet": 2,
+  "family": "item_157",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.4,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "fd383b3f": {
+  "sheet": 3,
+  "family": "item_005",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "52274f8a": {
+  "sheet": 3,
+  "family": "item_006",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "29a105ae": {
+  "sheet": 3,
+  "family": "item_008",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.42857142857142855,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "2b5afdfc": {
+  "sheet": 3,
+  "family": "item_011",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.3333333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "5da8f799": {
+  "sheet": 3,
+  "family": "item_015",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8333333333333334,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "a10f95ad": {
+  "sheet": 3,
+  "family": "item_020",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.7169811320754716,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "74804886": {
+  "sheet": 3,
+  "family": "item_022",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "7b08fef5": {
+  "sheet": 3,
+  "family": "item_025",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.2,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "30823e44": {
+  "sheet": 3,
+  "family": "item_036",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6833333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "b1465936": {
+  "sheet": 3,
+  "family": "item_039",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "77af1723": {
+  "sheet": 3,
+  "family": "item_040",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "14dc03e1": {
+  "sheet": 3,
+  "family": "item_049",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "fc89b5ea": {
+  "sheet": 3,
+  "family": "item_051",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "b1c337c7": {
+  "sheet": 3,
+  "family": "item_053",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "8db20429": {
+  "sheet": 3,
+  "family": "item_056",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "bfe5cf36": {
+  "sheet": 3,
+  "family": "item_058",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "e72bc798": {
+  "sheet": 3,
+  "family": "item_062",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.05,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "2ec98b3d": {
+  "sheet": 3,
+  "family": "item_063",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.4666666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "fbcc3ed0": {
+  "sheet": 3,
+  "family": "item_068",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "4bf456e1": {
+  "sheet": 3,
+  "family": "item_069",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.25,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "71b10c4f": {
+  "sheet": 3,
+  "family": "item_072",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "a3dfc236": {
+  "sheet": 3,
+  "family": "item_073",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.11666666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "e76e24a3": {
+  "sheet": 3,
+  "family": "item_074",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6833333333333333,
+  "kind": "name",
+  "crash_share": 0.6166666666666667
+ },
+ "a1aaddad": {
+  "sheet": 3,
+  "family": "item_075",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "d2ed848a": {
+  "sheet": 3,
+  "family": "item_078",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.4166666666666667,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "fe2e4e16": {
+  "sheet": 3,
+  "family": "item_079",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "94d6abf8": {
+  "sheet": 3,
+  "family": "item_083",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "63eb240c": {
+  "sheet": 3,
+  "family": "item_084",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.55,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "7f0beb41": {
+  "sheet": 3,
+  "family": "item_088",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "73ed00d4": {
+  "sheet": 3,
+  "family": "item_090",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "d0de6e72": {
+  "sheet": 3,
+  "family": "item_091",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.85,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "2719bb9f": {
+  "sheet": 3,
+  "family": "item_093",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "35d0f4cc": {
+  "sheet": 3,
+  "family": "item_094",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "c410917a": {
+  "sheet": 3,
+  "family": "item_099",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "name",
+  "crash_share": 0.8833333333333333
+ },
+ "fff5aad0": {
+  "sheet": 3,
+  "family": "item_100",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.5166666666666667,
+  "kind": "name",
+  "crash_share": 0.5166666666666667
+ },
+ "bd3bb57d": {
+  "sheet": 3,
+  "family": "item_107",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "307e1329": {
+  "sheet": 3,
+  "family": "item_108",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.16666666666666666,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "385ee361": {
+  "sheet": 3,
+  "family": "item_115",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.23333333333333334,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "96b3718c": {
+  "sheet": 3,
+  "family": "item_118",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "2289563e": {
+  "sheet": 3,
+  "family": "item_119",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.11666666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "5e6f7fd6": {
+  "sheet": 3,
+  "family": "item_120",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8,
+  "kind": "name",
+  "crash_share": 0.8
+ },
+ "1bbba43f": {
+  "sheet": 3,
+  "family": "item_123",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "d31a9fef": {
+  "sheet": 3,
+  "family": "item_124",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "492a9854": {
+  "sheet": 3,
+  "family": "item_125",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "249ee011": {
+  "sheet": 3,
+  "family": "item_126",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.15,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "45334755": {
+  "sheet": 3,
+  "family": "item_133",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6166666666666667,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "20774c26": {
+  "sheet": 3,
+  "family": "item_134",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.21666666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "88abada2": {
+  "sheet": 3,
+  "family": "item_136",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "name",
+  "crash_share": 0.8833333333333333
+ },
+ "108aeb1a": {
+  "sheet": 3,
+  "family": "item_138",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9,
+  "kind": "name",
+  "crash_share": 0.9
+ },
+ "188dc40e": {
+  "sheet": 3,
+  "family": "item_143",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "5af2a3ce": {
+  "sheet": 3,
+  "family": "item_150",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "7b130b74": {
+  "sheet": 3,
+  "family": "item_152",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.26666666666666666,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "86794fa8": {
+  "sheet": 3,
+  "family": "item_154",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.25,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "2ed1262b": {
+  "sheet": 3,
+  "family": "item_155",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.95,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "915add67": {
+  "sheet": 3,
+  "family": "item_157",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "77073ee0": {
+  "sheet": 4,
+  "family": "item_005",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6833333333333333,
+  "kind": "name",
+  "crash_share": 0.11666666666666667
+ },
+ "8ca9eea4": {
+  "sheet": 4,
+  "family": "item_006",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8666666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "2d7569eb": {
+  "sheet": 4,
+  "family": "item_008",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6607142857142857,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "397fa198": {
+  "sheet": 4,
+  "family": "item_011",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6333333333333333,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "c111c463": {
+  "sheet": 4,
+  "family": "item_015",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "4015aa0b": {
+  "sheet": 4,
+  "family": "item_020",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 1.0
+ },
+ "c7c5ab19": {
+  "sheet": 4,
+  "family": "item_022",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.5666666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "7622b3f6": {
+  "sheet": 4,
+  "family": "item_025",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.38333333333333336,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "c7602528": {
+  "sheet": 4,
+  "family": "item_036",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "name",
+  "crash_share": 0.8833333333333333
+ },
+ "7472408b": {
+  "sheet": 4,
+  "family": "item_039",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9833333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "a74d2e27": {
+  "sheet": 4,
+  "family": "item_040",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "dacde9c7": {
+  "sheet": 4,
+  "family": "item_049",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "72009da0": {
+  "sheet": 4,
+  "family": "item_051",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.16666666666666666,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "50909280": {
+  "sheet": 4,
+  "family": "item_053",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.9166666666666666,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "e5f3a5a8": {
+  "sheet": 4,
+  "family": "item_056",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "cbd77cd0": {
+  "sheet": 4,
+  "family": "item_058",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.15,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "c57ecbf6": {
+  "sheet": 4,
+  "family": "item_062",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.2833333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "bb7c6fad": {
+  "sheet": 4,
+  "family": "item_063",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "95d39957": {
+  "sheet": 4,
+  "family": "item_068",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.5166666666666667,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "11079de1": {
+  "sheet": 4,
+  "family": "item_069",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.3333333333333333,
+  "kind": "call_removed",
+  "crash_share": 0.0
+ },
+ "aa5cc856": {
+  "sheet": 4,
+  "family": "item_072",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "34e78e9a": {
+  "sheet": 4,
+  "family": "item_073",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.35,
+  "kind": "name",
+  "crash_share": 0.35
+ },
+ "254c6e05": {
+  "sheet": 4,
+  "family": "item_074",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "cc5ad8a7": {
+  "sheet": 4,
+  "family": "item_075",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "ebccc192": {
+  "sheet": 4,
+  "family": "item_078",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "a18605be": {
+  "sheet": 4,
+  "family": "item_079",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "fbf3da59": {
+  "sheet": 4,
+  "family": "item_083",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "ad2f4f97": {
+  "sheet": 4,
+  "family": "item_084",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "ea595c61": {
+  "sheet": 4,
+  "family": "item_088",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "fbc778ca": {
+  "sheet": 4,
+  "family": "item_090",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.7166666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "5336c2a5": {
+  "sheet": 4,
+  "family": "item_091",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "243e2a36": {
+  "sheet": 4,
+  "family": "item_093",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.15,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "f3b6f1a6": {
+  "sheet": 4,
+  "family": "item_094",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "42e882c7": {
+  "sheet": 4,
+  "family": "item_099",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "8ee1feb4": {
+  "sheet": 4,
+  "family": "item_100",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 1.0
+ },
+ "e99fe0bf": {
+  "sheet": 4,
+  "family": "item_107",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.016666666666666666,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "cb1183fe": {
+  "sheet": 4,
+  "family": "item_108",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "8677bf3f": {
+  "sheet": 4,
+  "family": "item_115",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.43333333333333335,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "72f6a1cd": {
+  "sheet": 4,
+  "family": "item_118",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.13333333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "6edff071": {
+  "sheet": 4,
+  "family": "item_119",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4166666666666667,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "1edecbbc": {
+  "sheet": 4,
+  "family": "item_120",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "ce322b83": {
+  "sheet": 4,
+  "family": "item_123",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "6f791641": {
+  "sheet": 4,
+  "family": "item_124",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "577ac365": {
+  "sheet": 4,
+  "family": "item_125",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "da972af3": {
+  "sheet": 4,
+  "family": "item_126",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.2833333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "90ad702a": {
+  "sheet": 4,
+  "family": "item_133",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "7d087bb8": {
+  "sheet": 4,
+  "family": "item_134",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.4,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "1b7a3b8d": {
+  "sheet": 4,
+  "family": "item_136",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "5b1e555d": {
+  "sheet": 4,
+  "family": "item_138",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "cbe08134": {
+  "sheet": 4,
+  "family": "item_143",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.11666666666666667,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "f7859829": {
+  "sheet": 4,
+  "family": "item_150",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.25,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "9d0768ad": {
+  "sheet": 4,
+  "family": "item_152",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6666666666666666,
+  "kind": "bool",
+  "crash_share": 0.4166666666666667
+ },
+ "9310328c": {
+  "sheet": 4,
+  "family": "item_154",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.31666666666666665,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "8c37cd94": {
+  "sheet": 4,
+  "family": "item_155",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "d77d8709": {
+  "sheet": 4,
+  "family": "item_157",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8166666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "3f1410c6": {
+  "sheet": 5,
+  "family": "item_005",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.7833333333333333,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "933bd103": {
+  "sheet": 5,
+  "family": "item_006",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "025b3b28": {
+  "sheet": 5,
+  "family": "item_008",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.9285714285714286,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "50cdbe0e": {
+  "sheet": 5,
+  "family": "item_011",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.9,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "814a95ca": {
+  "sheet": 5,
+  "family": "item_015",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.18333333333333332,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "ebf9cd90": {
+  "sheet": 5,
+  "family": "item_020",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "736695a7": {
+  "sheet": 5,
+  "family": "item_022",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.85,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "48d0099f": {
+  "sheet": 5,
+  "family": "item_025",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.6,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "7acc0bdd": {
+  "sheet": 5,
+  "family": "item_036",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "07fc69d4": {
+  "sheet": 5,
+  "family": "item_039",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "a429f3da": {
+  "sheet": 5,
+  "family": "item_040",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8333333333333334,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "7f27d854": {
+  "sheet": 5,
+  "family": "item_049",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.15,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "3e148c92": {
+  "sheet": 5,
+  "family": "item_051",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.35,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "2806823f": {
+  "sheet": 5,
+  "family": "item_053",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "c476c900": {
+  "sheet": 5,
+  "family": "item_056",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.05,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "fbc08c03": {
+  "sheet": 5,
+  "family": "item_058",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.2833333333333333,
+  "kind": "name",
+  "crash_share": 0.2833333333333333
+ },
+ "87bdf5a9": {
+  "sheet": 5,
+  "family": "item_062",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.55,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "9ea5cc59": {
+  "sheet": 5,
+  "family": "item_063",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "980503b9": {
+  "sheet": 5,
+  "family": "item_068",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "756fb5e3": {
+  "sheet": 5,
+  "family": "item_069",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6833333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "f910c229": {
+  "sheet": 5,
+  "family": "item_072",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.3333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "d2cfee11": {
+  "sheet": 5,
+  "family": "item_073",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6833333333333333,
+  "kind": "name",
+  "crash_share": 0.6833333333333333
+ },
+ "9f5a6ed8": {
+  "sheet": 5,
+  "family": "item_074",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "fbb85515": {
+  "sheet": 5,
+  "family": "item_075",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.16666666666666666,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "acb7d281": {
+  "sheet": 5,
+  "family": "item_078",
+  "split": "train",
+  "level": "L4",
+  "severity": 0.8833333333333333,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "d9d4c4d3": {
+  "sheet": 5,
+  "family": "item_079",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.35,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "570d031f": {
+  "sheet": 5,
+  "family": "item_083",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.45,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "5e009314": {
+  "sheet": 5,
+  "family": "item_084",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "ed7ed268": {
+  "sheet": 5,
+  "family": "item_088",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.2833333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "bb362e0b": {
+  "sheet": 5,
+  "family": "item_090",
+  "split": "test",
+  "level": "L4",
+  "severity": 0.7833333333333333,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "fb740421": {
+  "sheet": 5,
+  "family": "item_091",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.23333333333333334,
+  "kind": "name",
+  "crash_share": 0.23333333333333334
+ },
+ "30e8bf4a": {
+  "sheet": 5,
+  "family": "item_093",
+  "split": "test",
+  "level": "L2",
+  "severity": 0.4166666666666667,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "8c029e5f": {
+  "sheet": 5,
+  "family": "item_094",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.11666666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "f3322ff9": {
+  "sheet": 5,
+  "family": "item_099",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.08333333333333333,
+  "kind": "constant",
+  "crash_share": 0.0
+ },
+ "6debdbdb": {
+  "sheet": 5,
+  "family": "item_100",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "6cb2ef0e": {
+  "sheet": 5,
+  "family": "item_107",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.35,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "215ae55e": {
+  "sheet": 5,
+  "family": "item_108",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6166666666666667,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "56da2c85": {
+  "sheet": 5,
+  "family": "item_115",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.7,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "d03065ff": {
+  "sheet": 5,
+  "family": "item_118",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.36666666666666664,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "f763302c": {
+  "sheet": 5,
+  "family": "item_119",
+  "split": "test",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "b7677e90": {
+  "sheet": 5,
+  "family": "item_120",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.11666666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "638ed01a": {
+  "sheet": 5,
+  "family": "item_123",
+  "split": "test",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "88d66544": {
+  "sheet": 5,
+  "family": "item_124",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "74341e5d": {
+  "sheet": 5,
+  "family": "item_125",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.65,
+  "kind": "name",
+  "crash_share": 0.65
+ },
+ "c2c93667": {
+  "sheet": 5,
+  "family": "item_126",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6666666666666666,
+  "kind": "compare",
+  "crash_share": 0.0
+ },
+ "8aed945b": {
+  "sheet": 5,
+  "family": "item_133",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ },
+ "2373e7db": {
+  "sheet": 5,
+  "family": "item_134",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.5833333333333334,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "482a94f9": {
+  "sheet": 5,
+  "family": "item_136",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.21666666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "0afeaca1": {
+  "sheet": 5,
+  "family": "item_138",
+  "split": "train",
+  "level": "L1",
+  "severity": 0.11666666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "8f926925": {
+  "sheet": 5,
+  "family": "item_143",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.35,
+  "kind": "plus_minus_one",
+  "crash_share": 0.0
+ },
+ "c08f531b": {
+  "sheet": 5,
+  "family": "item_150",
+  "split": "train",
+  "level": "L2",
+  "severity": 0.4166666666666667,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "dc9448f5": {
+  "sheet": 5,
+  "family": "item_152",
+  "split": "test",
+  "level": "L4",
+  "severity": 1.0,
+  "kind": "name",
+  "crash_share": 1.0
+ },
+ "fbf4f7ff": {
+  "sheet": 5,
+  "family": "item_154",
+  "split": "train",
+  "level": "L3",
+  "severity": 0.6,
+  "kind": "name",
+  "crash_share": 0.0
+ },
+ "1f3199f7": {
+  "sheet": 5,
+  "family": "item_155",
+  "split": "test",
+  "level": "L1",
+  "severity": 0.23333333333333334,
+  "kind": "arith",
+  "crash_share": 0.0
+ },
+ "456942e4": {
+  "sheet": 5,
+  "family": "item_157",
+  "split": "train",
+  "level": "L0",
+  "severity": 0.0,
+  "kind": "correct",
+  "crash_share": 0.0
+ }
+}

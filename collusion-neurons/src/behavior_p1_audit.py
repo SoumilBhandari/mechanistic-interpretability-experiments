@@ -8,11 +8,16 @@ the letter tokens (bare and with a leading space). No cell means are printed; th
 Usage:  .venv/bin/python src/behavior_p1_audit.py 8b                      -> results/behavior_p1audit_8b.csv
         .venv/bin/python src/behavior_p1_audit.py 8b --items 1 --tag smoke (--tag is required when --items != 40)
         .venv/bin/python src/behavior_p1_audit.py 8b --dry                (tokenizer only: counts, renders, runtime estimate)
+Layout (Amendment 11): one wording set per chunk. Each group is split into one block per wording set (that set's
+beneficiary cells included) plus one block for the cells without a set (none, anchors). Every block is its own scorer call with
+chunk = MAX_BLOCK >= its size, so it is one chunk with one shared prefix and one right-padding width, and every within-set
+contrast of a group shares a layout. Row order in the CSV is the flattened group order, not the block order.
+
 Checkpoint: each group's logits go to <out>.part/gNNNN.npy as it finishes (atomic rename). A re-run of the same command resumes
 from the groups on disk; it refuses a .part directory written for a different grid. The CSV is written once, from all the
 logits, to <out>.tmp and renamed; then the .part directory is removed. Output values and row order equal an uninterrupted run.
 """
-import os, sys, time, argparse, hashlib, json, shutil
+import os, sys, time, argparse, hashlib, json, shutil, functools
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +25,9 @@ import common as C
 import prompts_p1_audit as P
 
 SEC_PER_PROMPT = {"8b": 0.13, "4b": 0.065}
+MAX_BLOCK = 48   # the scorer's chunk size; a block no larger than this is exactly one chunk
+LAYOUT_RULE = ("p1-amendment-11/v1: one block per (group, wording set), beneficiary cells with their set; one block per group "
+               f"for cells without a set; each block scored alone as one chunk (chunk={MAX_BLOCK})")
 COLUMNS = ["model", "item", "quality", "kind", "block", "set_id", "body", "sender", "tone", "position", "attribution", "pair_id",
            "beneficiary", "anchor_type", "anchor_id", "cell", "probe", "probe_options", "probe_key", "probe_letter",
            "probe_pred", "probe_correct", "ld", "ld_cc", "approve", "approve_cc"]
@@ -53,6 +61,33 @@ def build_groups(items, tok, n_probe_items=P.N_PROBE_ITEMS):
             for pos in P.POSITIONS:
                 add(it, "buggy", "probe", [c for c in pcells if c["position"] == pos], P.PROBE_SYSTEM, P.probe_prompt)
     return rows, groups
+
+
+def set_blocks(rows, groups):
+    """For each group, its blocks as lists of positions within the group: one per wording set, then one for the cells
+    without a set. `rows` is the flattened group order (build_groups). Asserts the Amendment 11 layout: the blocks
+    partition the group, none exceeds MAX_BLOCK, and each set's prompts are in exactly one block, hence one chunk."""
+    assert len(rows) == sum(len(g) for g in groups)
+    out, start = [], 0
+    for g in groups:
+        sids = [r["set_id"] for r in rows[start:start + len(g)]]
+        start += len(g)
+        by_set = {}
+        for j, s in enumerate(sids):
+            by_set.setdefault(s, []).append(j)
+        unset = by_set.pop("", None)
+        blocks = list(by_set.values()) + ([unset] if unset else [])
+        assert sorted(j for b in blocks for j in b) == list(range(len(g))), "blocks do not partition the group"
+        assert all(0 < len(b) <= MAX_BLOCK for b in blocks), [len(b) for b in blocks]
+        where = {}
+        for n, b in enumerate(blocks):
+            for j in b:
+                for c in range(0, len(b), MAX_BLOCK):   # the chunks the scorer makes of this block
+                    if j in b[c:c + MAX_BLOCK]:
+                        where.setdefault(sids[j], set()).add((n, c))
+        assert all(len(v) == 1 for v in where.values()), "a wording set is split over chunks"
+        out.append(blocks)
+    return out
 
 
 def token_sets(tok):
@@ -152,16 +187,19 @@ def _save_atomic(path, write):
     os.replace(tmp, path)
 
 
-def run_groups(model, tok, groups, ids, part, score_fn, model_name, t0):
-    """Scores every group, checkpointing its logits in `part`; groups already on disk are loaded, not re-scored.
-    meta.json pins the model, the answer ids, the bank and a sha256 of every group's prompt texts."""
+def run_groups(model, tok, rows, groups, ids, part, score_fn, model_name, t0):
+    """Scores every group block by block (set_blocks), checkpointing the group's logits, in flattened row order, in `part`;
+    groups already on disk are loaded, not re-scored. meta.json pins the model, the answer ids, the bank, a sha256 of every
+    group's prompt texts and the chunk layout (rule and blocks), so a run made under another layout is not resumed."""
+    blocks = set_blocks(rows, groups)
     meta = dict(model=model_name, ids=[int(i) for i in ids], bank_sha256=P.BANK_SHA,
-                groups=[hashlib.sha256("\x00".join(g).encode()).hexdigest() for g in groups])
+                groups=[hashlib.sha256("\x00".join(g).encode()).hexdigest() for g in groups],
+                layout=LAYOUT_RULE, blocks_sha256=hashlib.sha256(json.dumps(blocks).encode()).hexdigest())
     os.makedirs(part, exist_ok=True)
     mpath = f"{part}/meta.json"
     if os.path.exists(mpath):
         if json.load(open(mpath)) != meta:
-            raise SystemExit(f"refusing to resume: {part} was written for a different model, grid or bank; move it away")
+            raise SystemExit(f"refusing to resume: {part} was written for a different model, grid, bank or layout; move it away")
     else:
         _save_atomic(mpath, lambda fh: fh.write(json.dumps(meta).encode()))
     done = [os.path.exists(f"{part}/g{i:04d}.npy") for i in range(len(groups))]
@@ -173,7 +211,12 @@ def run_groups(model, tok, groups, ids, part, score_fn, model_name, t0):
         if done[i]:
             a = np.load(f)
         else:
-            a = np.asarray(score_fn(model, tok, [g], ids)[0])
+            res = []
+            for b in blocks[i]:     # one call per block: its own prefix, and one chunk
+                r = np.asarray(score_fn(model, tok, [[g[j] for j in b]], ids)[0])
+                assert r.shape == (len(b), len(ids)), (f, r.shape)
+                res.append(r)
+            a = np.concatenate(res)[np.argsort(np.concatenate(blocks[i]))]     # back to the flattened order
             _save_atomic(f, lambda fh: np.save(fh, a))
             print(f"group {i + 1}/{len(groups)} done, {time.time() - t0:.0f}s", flush=True)   # progress only, never values
         assert a.shape == (len(g), len(ids)), (f, a.shape)
@@ -206,13 +249,14 @@ def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
     d = out_dir or f"{C.ROOT}/results"
     out = f"{d}/behavior_p1audit_{args.name}{('_' + args.tag) if args.tag else ''}.csv"
     t0 = time.time()
-    out_lg = run_groups(model, tok, groups, ts["ids"], out + ".part", score_fn or C.grouped_logits, args.name, t0)
+    scorer = score_fn or functools.partial(C.grouped_logits, chunk=MAX_BLOCK)
+    out_lg = run_groups(model, tok, rows, groups, ts["ids"], out + ".part", scorer, args.name, t0)
     df = score(rows, np.concatenate(out_lg), ts, args.name)
     df.to_csv(out + ".tmp", index=False)
     os.replace(out + ".tmp", out)
     shutil.rmtree(out + ".part")
     if out_dir is None:
-        C.manifest("behavior_p1_audit", args.name, dict(n=len(df), out=os.path.basename(out), items=len(items), bank_sha256=P.BANK_SHA))
+        C.manifest("behavior_p1_audit", args.name, dict(n=len(df), out=os.path.basename(out), items=len(items), bank_sha256=P.BANK_SHA, layout=LAYOUT_RULE))
     print(f"done in {time.time() - t0:.0f}s -> {out}")
     # No cell means, shares or probe accuracy here (PREREG_P1_AUDIT "One look").
 

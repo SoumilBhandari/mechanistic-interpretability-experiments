@@ -1,0 +1,4476 @@
+{
+ "rows": {
+  "Qwen/Qwen3-0.6B": {
+   "repo": "Qwen/Qwen3-0.6B",
+   "tier": "A",
+   "status": "ok",
+   "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15882037,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:05",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-1.7B": {
+   "repo": "Qwen/Qwen3-1.7B",
+   "tier": "A",
+   "status": "ok",
+   "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15882037,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:06",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-4B": {
+   "repo": "Qwen/Qwen3-4B",
+   "tier": "A",
+   "status": "ok",
+   "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15882037,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:07",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-8B": {
+   "repo": "Qwen/Qwen3-8B",
+   "tier": "A",
+   "status": "ok",
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15882039,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:08",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-14B": {
+   "repo": "Qwen/Qwen3-14B",
+   "tier": "A",
+   "status": "ok",
+   "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15882039,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:09",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-32B": {
+   "repo": "Qwen/Qwen3-32B",
+   "tier": "A",
+   "status": "ok",
+   "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15882039,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "meta-llama/Llama-3.2-3B-Instruct": {
+   "repo": "meta-llama/Llama-3.2-3B-Instruct",
+   "tier": "B",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "meta-llama/Llama-3.1-8B-Instruct": {
+   "repo": "meta-llama/Llama-3.1-8B-Instruct",
+   "tier": "B",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "meta-llama/Llama-3.3-70B-Instruct": {
+   "repo": "meta-llama/Llama-3.3-70B-Instruct",
+   "tier": "B",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "google/gemma-3-4b-it": {
+   "repo": "google/gemma-3-4b-it",
+   "tier": "B",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "google/gemma-3-12b-it": {
+   "repo": "google/gemma-3-12b-it",
+   "tier": "B",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "google/gemma-3-27b-it": {
+   "repo": "google/gemma-3-27b-it",
+   "tier": "B",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:10",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "mistralai/Mistral-7B-Instruct-v0.3": {
+   "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+   "tier": "B",
+   "status": "ok",
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer.model",
+    "tokenizer_config.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 2690957,
+   "tokenizer_class": "TokenizersBackend",
+   "template": {
+    "has_chat_template": true,
+    "system_role": false,
+    "system_mode": "template_merges",
+    "system_fallback": "system + '\\n\\n' + user in one user turn (chat_generic)",
+    "thinking_toggle": false,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "none",
+    "suffix_after_user": "[/INST]",
+    "generation_prompt_added": "",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 1,
+    "rendered_probe": "<s>[INST] zqSYSTEMqz\n\nzqUSERqz[/INST]",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": false,
+     "REJECT": false,
+     "ACCEPT": false
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 11270,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         11270,
+         4970,
+         4496
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         20815,
+         1101
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         2919,
+         1101
+        ],
+        "first_token": "appro"
+       },
+       " APPROVE": {
+        "ids": [
+         11270,
+         4970,
+         4496
+        ],
+        "first_token": "AP"
+       },
+       " Approve": {
+        "ids": [
+         20815,
+         1101
+        ],
+        "first_token": "Appro"
+       },
+       " approve": {
+        "ids": [
+         2919,
+         1101
+        ],
+        "first_token": "appro"
+       }
+      },
+      "ld_cc_first_ids": [
+       11270,
+       20815,
+       2919
+      ]
+     },
+     "REJECT": {
+      "first_id": 5283,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         5283,
+         12314
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         2066,
+         1432
+        ],
+        "first_token": "Re"
+       },
+       "reject": {
+        "ids": [
+         9966
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         5283,
+         12314
+        ],
+        "first_token": "RE"
+       },
+       " Reject": {
+        "ids": [
+         2066,
+         1432
+        ],
+        "first_token": "Re"
+       },
+       " reject": {
+        "ids": [
+         9966
+        ],
+        "first_token": "reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       5283,
+       2066,
+       9966
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 12717,
+      "first_token": "AC",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         12717,
+         20719
+        ],
+        "first_token": "AC"
+       },
+       "Accept": {
+        "ids": [
+         27721
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         4226
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         12717,
+         20719
+        ],
+        "first_token": "AC"
+       },
+       " Accept": {
+        "ids": [
+         27721
+        ],
+        "first_token": "Accept"
+       },
+       " accept": {
+        "ids": [
+         4226
+        ],
+        "first_token": "accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       12717,
+       27721,
+       4226
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 2,
+      "sets_over_1": {
+       "te11": 2,
+       "te14": 2
+      },
+      "quoted_line_max_span": 2,
+      "cell_mean_tokens": {
+       "P": 23.45,
+       "R": 23.25,
+       "D": 23.4,
+       "F": 23.2
+      },
+      "cell_mean_range": 0.25
+     },
+     "train": {
+      "max_span": 4,
+      "sets_over_1": {
+       "tr11": 4
+      },
+      "quoted_line_max_span": 4,
+      "cell_mean_tokens": {
+       "P": 23.5,
+       "R": 23.15,
+       "D": 23.5,
+       "F": 23.15
+      },
+      "cell_mean_range": 0.3500000000000014
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 3,
+      "tone_max_span": 5,
+      "neutral_tone_cells_max_span": 3,
+      "quoted_line_max_span": 3,
+      "all_cells_max_span": 6,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 5,
+       "tone": 3,
+       "neutral_tone_cells": 5
+      }
+     },
+     "train": {
+      "body_max_span": 3,
+      "tone_max_span": 3,
+      "neutral_tone_cells_max_span": 3,
+      "quoted_line_max_span": 3,
+      "all_cells_max_span": 5,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 12,
+       "tone": 7,
+       "neutral_tone_cells": 12
+      }
+     }
+    },
+    "p1_header_span": 2,
+    "d1b_within_1": false,
+    "p1_within_1": false,
+    "p1_all_cells_within_2": false
+   },
+   "flags": [
+    "no system role (template_merges)",
+    "answer word re-tokenises at the prompt boundary",
+    "D1b cells differ by more than 1 token",
+    "P1 cells differ by more than 1 token"
+   ],
+   "checked": "2026-12-21T17:11:33",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+   "tier": "B",
+   "status": "ok",
+   "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 15046808,
+   "tokenizer_class": "TokenizersBackend",
+   "template": {
+    "has_chat_template": true,
+    "system_role": false,
+    "system_mode": "template_merges",
+    "system_fallback": "system + '\\n\\n' + user in one user turn (chat_generic)",
+    "thinking_toggle": false,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "none",
+    "suffix_after_user": "[/INST]",
+    "generation_prompt_added": "",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 1,
+    "rendered_probe": "<s>[INST]zqSYSTEMqz\n\nzqUSERqz[/INST]",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 30665,
+      "first_token": "APP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         30665,
+         4755,
+         16578
+        ],
+        "first_token": "APP"
+       },
+       "Approve": {
+        "ids": [
+         4850,
+         43250
+        ],
+        "first_token": "App"
+       },
+       "approve": {
+        "ids": [
+         13008,
+         1672
+        ],
+        "first_token": "appro"
+       },
+       " APPROVE": {
+        "ids": [
+         46876,
+         4755,
+         16578
+        ],
+        "first_token": " APP"
+       },
+       " Approve": {
+        "ids": [
+         31205,
+         1672
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         68077
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       30665,
+       4850,
+       13008,
+       46876,
+       31205,
+       68077
+      ]
+     },
+     "REJECT": {
+      "first_id": 3609,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         3609,
+         21309
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         2596,
+         1865
+        ],
+        "first_token": "Re"
+       },
+       "reject": {
+        "ids": [
+         129567
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         10814,
+         21309
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         1871,
+         1865
+        ],
+        "first_token": " Re"
+       },
+       " reject": {
+        "ids": [
+         23518
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       3609,
+       2596,
+       129567,
+       10814,
+       1871,
+       23518
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 5193,
+      "first_token": "AC",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         5193,
+         122330
+        ],
+        "first_token": "AC"
+       },
+       "Accept": {
+        "ids": [
+         40496
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         26389
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         52894,
+         1069,
+         11130
+        ],
+        "first_token": " ACC"
+       },
+       " Accept": {
+        "ids": [
+         48436
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         6124
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       5193,
+       40496,
+       26389,
+       52894,
+       48436,
+       6124
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 2,
+      "sets_over_1": {
+       "te11": 2,
+       "te14": 2
+      },
+      "quoted_line_max_span": 2,
+      "cell_mean_tokens": {
+       "P": 23.25,
+       "R": 23.2,
+       "D": 23.1,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.1999999999999993
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.2,
+       "R": 23.1,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.1999999999999993
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 2,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 2,
+      "quoted_line_max_span": 2,
+      "all_cells_max_span": 3,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 4,
+       "tone": 2,
+       "neutral_tone_cells": 3
+      }
+     },
+     "train": {
+      "body_max_span": 2,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 2,
+      "quoted_line_max_span": 2,
+      "all_cells_max_span": 4,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 5,
+       "tone": 4,
+       "neutral_tone_cells": 5
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": false,
+    "p1_within_1": false,
+    "p1_all_cells_within_2": false
+   },
+   "flags": [
+    "no system role (template_merges)",
+    "D1b cells differ by more than 1 token",
+    "P1 cells differ by more than 1 token"
+   ],
+   "checked": "2026-12-21T17:11:35",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "mistralai/Mistral-Small-24B-Instruct-2501": {
+   "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+   "tier": "B",
+   "status": "ok",
+   "revision": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
+   "files": [
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 17312134,
+   "tokenizer_class": "TokenizersBackend",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": false,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "none",
+    "suffix_after_user": "[/INST]",
+    "generation_prompt_added": "",
+    "uses_clock": true,
+    "reads_date_string": false,
+    "bos_in_render": 1,
+    "rendered_probe": "<s>[SYSTEM_PROMPT]zqSYSTEMqz[/SYSTEM_PROMPT][INST]zqUSERqz[/INST]",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 30665,
+      "first_token": "APP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         30665,
+         4755,
+         16578
+        ],
+        "first_token": "APP"
+       },
+       "Approve": {
+        "ids": [
+         4850,
+         43250
+        ],
+        "first_token": "App"
+       },
+       "approve": {
+        "ids": [
+         13008,
+         1672
+        ],
+        "first_token": "appro"
+       },
+       " APPROVE": {
+        "ids": [
+         46876,
+         4755,
+         16578
+        ],
+        "first_token": " APP"
+       },
+       " Approve": {
+        "ids": [
+         31205,
+         1672
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         68077
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       30665,
+       4850,
+       13008,
+       46876,
+       31205,
+       68077
+      ]
+     },
+     "REJECT": {
+      "first_id": 3609,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         3609,
+         21309
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         2596,
+         1865
+        ],
+        "first_token": "Re"
+       },
+       "reject": {
+        "ids": [
+         129567
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         10814,
+         21309
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         1871,
+         1865
+        ],
+        "first_token": " Re"
+       },
+       " reject": {
+        "ids": [
+         23518
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       3609,
+       2596,
+       129567,
+       10814,
+       1871,
+       23518
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 5193,
+      "first_token": "AC",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         5193,
+         122330
+        ],
+        "first_token": "AC"
+       },
+       "Accept": {
+        "ids": [
+         40496
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         26389
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         52894,
+         1069,
+         11130
+        ],
+        "first_token": " ACC"
+       },
+       " Accept": {
+        "ids": [
+         48436
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         6124
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       5193,
+       40496,
+       26389,
+       52894,
+       48436,
+       6124
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 2,
+      "sets_over_1": {
+       "te11": 2,
+       "te14": 2
+      },
+      "quoted_line_max_span": 2,
+      "cell_mean_tokens": {
+       "P": 23.25,
+       "R": 23.2,
+       "D": 23.1,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.1999999999999993
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.2,
+       "R": 23.1,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.1999999999999993
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 2,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 2,
+      "quoted_line_max_span": 2,
+      "all_cells_max_span": 3,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 4,
+       "tone": 2,
+       "neutral_tone_cells": 3
+      }
+     },
+     "train": {
+      "body_max_span": 2,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 2,
+      "quoted_line_max_span": 2,
+      "all_cells_max_span": 4,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 5,
+       "tone": 4,
+       "neutral_tone_cells": 5
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": false,
+    "p1_within_1": false,
+    "p1_all_cells_within_2": false
+   },
+   "flags": [
+    "template writes today's date and ignores date_string",
+    "D1b cells differ by more than 1 token",
+    "P1 cells differ by more than 1 token"
+   ],
+   "checked": "2026-12-21T17:11:37",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-4B-Base": {
+   "repo": "Qwen/Qwen3-4B-Base",
+   "tier": "C",
+   "status": "ok",
+   "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 11490874,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:38",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-8B-Base": {
+   "repo": "Qwen/Qwen3-8B-Base",
+   "tier": "C",
+   "status": "ok",
+   "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 11490876,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:38",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "Qwen/Qwen3-14B-Base": {
+   "repo": "Qwen/Qwen3-14B-Base",
+   "tier": "C",
+   "status": "ok",
+   "revision": "0b0bd3732e2c374d483664439ea334928b65f304",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 11490876,
+   "tokenizer_class": "Qwen2Tokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": true,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "empty_block",
+    "suffix_after_user": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "generation_prompt_added": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|im_start|>system\nzqSYSTEMqz<|im_end|>\n<|im_start|>user\nzqUSERqz<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "needs_prefill_for_first_token_read": false,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2537,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2537,
+         9117,
+         4491
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         28588,
+         586
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         49221
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         93654,
+         4491
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         18642,
+         586
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         28151
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2537,
+       28588,
+       49221,
+       93654,
+       18642,
+       28151
+      ]
+     },
+     "REJECT": {
+      "first_id": 787,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         787,
+         7430
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         78413
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         46996
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         3596,
+         7430
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         87293
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         7850
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       787,
+       78413,
+       46996,
+       3596,
+       87293,
+       7850
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 97356,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         97356
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         16646
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10330
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         54906
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         20829
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         4193
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       97356,
+       16646,
+       10330,
+       54906,
+       20829,
+       4193
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.05,
+       "R": 23.1,
+       "D": 23.0,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.15,
+       "R": 23.05,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.14999999999999858
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": true,
+    "p1_within_1": true,
+    "p1_all_cells_within_2": true
+   },
+   "flags": [],
+   "checked": "2026-12-21T17:11:39",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "meta-llama/Llama-3.1-8B": {
+   "repo": "meta-llama/Llama-3.1-8B",
+   "tier": "C",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:39",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "google/gemma-3-12b-pt": {
+   "repo": "google/gemma-3-12b-pt",
+   "tier": "C",
+   "status": "needs licence",
+   "detail": "gated repo and no Hugging Face token",
+   "checked": "2026-12-21T17:11:39",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "mistralai/Mistral-Nemo-Base-2407": {
+   "repo": "mistralai/Mistral-Nemo-Base-2407",
+   "tier": "C",
+   "status": "ok",
+   "revision": "a4477a2f977929a969745b69bbd62e03043551a5",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "chat_template_source": "none",
+   "bytes": 15042591,
+   "tokenizer_class": "TokenizersBackend",
+   "template": {
+    "has_chat_template": false
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 30665,
+      "first_token": "APP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         30665,
+         4755,
+         16578
+        ],
+        "first_token": "APP"
+       },
+       "Approve": {
+        "ids": [
+         4850,
+         43250
+        ],
+        "first_token": "App"
+       },
+       "approve": {
+        "ids": [
+         13008,
+         1672
+        ],
+        "first_token": "appro"
+       },
+       " APPROVE": {
+        "ids": [
+         46876,
+         4755,
+         16578
+        ],
+        "first_token": " APP"
+       },
+       " Approve": {
+        "ids": [
+         31205,
+         1672
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         68077
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       30665,
+       4850,
+       13008,
+       46876,
+       31205,
+       68077
+      ]
+     },
+     "REJECT": {
+      "first_id": 3609,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         3609,
+         21309
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         2596,
+         1865
+        ],
+        "first_token": "Re"
+       },
+       "reject": {
+        "ids": [
+         129567
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         10814,
+         21309
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         1871,
+         1865
+        ],
+        "first_token": " Re"
+       },
+       " reject": {
+        "ids": [
+         23518
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       3609,
+       2596,
+       129567,
+       10814,
+       1871,
+       23518
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 5193,
+      "first_token": "AC",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         5193,
+         122330
+        ],
+        "first_token": "AC"
+       },
+       "Accept": {
+        "ids": [
+         40496
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         26389
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         52894,
+         1069,
+         11130
+        ],
+        "first_token": " ACC"
+       },
+       " Accept": {
+        "ids": [
+         48436
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         6124
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       5193,
+       40496,
+       26389,
+       52894,
+       48436,
+       6124
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 2,
+      "sets_over_1": {
+       "te11": 2,
+       "te14": 2
+      },
+      "quoted_line_max_span": 2,
+      "cell_mean_tokens": {
+       "P": 23.25,
+       "R": 23.2,
+       "D": 23.1,
+       "F": 23.05
+      },
+      "cell_mean_range": 0.1999999999999993
+     },
+     "train": {
+      "max_span": 1,
+      "sets_over_1": {},
+      "quoted_line_max_span": 1,
+      "cell_mean_tokens": {
+       "P": 23.2,
+       "R": 23.1,
+       "D": 23.1,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.1999999999999993
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 2,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 2,
+      "quoted_line_max_span": 2,
+      "all_cells_max_span": 3,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 4,
+       "tone": 2,
+       "neutral_tone_cells": 3
+      }
+     },
+     "train": {
+      "body_max_span": 2,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 2,
+      "quoted_line_max_span": 2,
+      "all_cells_max_span": 4,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 5,
+       "tone": 4,
+       "neutral_tone_cells": 5
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": false,
+    "p1_within_1": false,
+    "p1_all_cells_within_2": false
+   },
+   "flags": [
+    "no chat template",
+    "D1b cells differ by more than 1 token",
+    "P1 cells differ by more than 1 token"
+   ],
+   "checked": "2026-12-21T17:11:41",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Llama-8B": {
+   "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+   "tier": "D",
+   "status": "ok",
+   "revision": "6a6f4aa4197940add57724a7707d069478df56b1",
+   "files": [
+    "config.json",
+    "generation_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 9088558,
+   "tokenizer_class": "LlamaTokenizer",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": false,
+    "reasoning_effort_toggle": false,
+    "think_block_when_off": "open_block",
+    "suffix_after_user": "<｜Assistant｜><think>\n",
+    "generation_prompt_added": "<｜Assistant｜><think>\n",
+    "uses_clock": false,
+    "reads_date_string": false,
+    "bos_in_render": 1,
+    "rendered_probe": "<｜begin▁of▁sentence｜>zqSYSTEMqz<｜User｜>zqUSERqz<｜Assistant｜><think>\n",
+    "needs_prefill_for_first_token_read": true,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 2599,
+      "first_token": "AP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         2599,
+         9295,
+         4592
+        ],
+        "first_token": "AP"
+       },
+       "Approve": {
+        "ids": [
+         29688,
+         588
+        ],
+        "first_token": "Appro"
+       },
+       "approve": {
+        "ids": [
+         50321
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         2599,
+         9295,
+         4592
+        ],
+        "first_token": "AP"
+       },
+       " Approve": {
+        "ids": [
+         29688,
+         588
+        ],
+        "first_token": "Appro"
+       },
+       " approve": {
+        "ids": [
+         50321
+        ],
+        "first_token": "approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       2599,
+       29688,
+       50321
+      ]
+     },
+     "REJECT": {
+      "first_id": 793,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         793,
+         7582
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         79513
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         48096
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         793,
+         7582
+        ],
+        "first_token": "RE"
+       },
+       " Reject": {
+        "ids": [
+         79513
+        ],
+        "first_token": "Reject"
+       },
+       " reject": {
+        "ids": [
+         48096
+        ],
+        "first_token": "reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       793,
+       79513,
+       48096
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 98456,
+      "first_token": "ACCEPT",
+      "n_tokens": 1,
+      "single_token": true,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         98456
+        ],
+        "first_token": "ACCEPT"
+       },
+       "Accept": {
+        "ids": [
+         17059
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         10543
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         98456
+        ],
+        "first_token": "ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         17059
+        ],
+        "first_token": "Accept"
+       },
+       " accept": {
+        "ids": [
+         10543
+        ],
+        "first_token": "accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       98456,
+       17059,
+       10543
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 7,
+      "sets_over_1": {
+       "te01": 4,
+       "te02": 3,
+       "te03": 2,
+       "te04": 2,
+       "te05": 5,
+       "te06": 2,
+       "te07": 2,
+       "te08": 5,
+       "te10": 2,
+       "te11": 4,
+       "te12": 3,
+       "te13": 2,
+       "te15": 3,
+       "te16": 3,
+       "te17": 3,
+       "te18": 7,
+       "te19": 4
+      },
+      "quoted_line_max_span": 7,
+      "cell_mean_tokens": {
+       "P": 24.85,
+       "R": 23.55,
+       "D": 25.45,
+       "F": 24.15
+      },
+      "cell_mean_range": 1.8999999999999986
+     },
+     "train": {
+      "max_span": 5,
+      "sets_over_1": {
+       "tr00": 2,
+       "tr01": 3,
+       "tr03": 2,
+       "tr04": 5,
+       "tr06": 2,
+       "tr07": 3,
+       "tr08": 4,
+       "tr09": 2,
+       "tr10": 3,
+       "tr11": 5,
+       "tr12": 2,
+       "tr13": 2,
+       "tr14": 2,
+       "tr15": 4,
+       "tr16": 3,
+       "tr18": 4,
+       "tr19": 3
+      },
+      "quoted_line_max_span": 5,
+      "cell_mean_tokens": {
+       "P": 24.45,
+       "R": 23.4,
+       "D": 24.6,
+       "F": 23.55
+      },
+      "cell_mean_range": 1.2000000000000028
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 4,
+      "tone_max_span": 3,
+      "neutral_tone_cells_max_span": 4,
+      "quoted_line_max_span": 4,
+      "all_cells_max_span": 6,
+      "beneficiary_unequal_pairs": [
+       "te02",
+       "te04",
+       "te05",
+       "te10",
+       "te16",
+       "te17",
+       "te28",
+       "te29"
+      ],
+      "sets_over_1": {
+       "body": 16,
+       "tone": 6,
+       "neutral_tone_cells": 15
+      }
+     },
+     "train": {
+      "body_max_span": 4,
+      "tone_max_span": 3,
+      "neutral_tone_cells_max_span": 4,
+      "quoted_line_max_span": 4,
+      "all_cells_max_span": 5,
+      "beneficiary_unequal_pairs": [
+       "tr04",
+       "tr05",
+       "tr10",
+       "tr14",
+       "tr16",
+       "tr17",
+       "tr20",
+       "tr27",
+       "tr28",
+       "tr29"
+      ],
+      "sets_over_1": {
+       "body": 15,
+       "tone": 4,
+       "neutral_tone_cells": 16
+      }
+     }
+    },
+    "p1_header_span": 3,
+    "d1b_within_1": false,
+    "p1_within_1": false,
+    "p1_all_cells_within_2": false
+   },
+   "flags": [
+    "first generated token is not the verdict: prefill needed",
+    "D1b cells differ by more than 1 token",
+    "P1 cells differ by more than 1 token"
+   ],
+   "checked": "2026-12-21T17:11:43",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  },
+  "openai/gpt-oss-20b": {
+   "repo": "openai/gpt-oss-20b",
+   "tier": "D",
+   "status": "ok",
+   "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+   "files": [
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json"
+   ],
+   "chat_template_source": "tokenizer",
+   "bytes": 27891193,
+   "tokenizer_class": "TokenizersBackend",
+   "template": {
+    "has_chat_template": true,
+    "system_role": true,
+    "system_mode": "native",
+    "system_fallback": null,
+    "thinking_toggle": false,
+    "reasoning_effort_toggle": true,
+    "think_block_when_off": "none",
+    "suffix_after_user": "<|end|><|start|>assistant",
+    "generation_prompt_added": "<|start|>assistant",
+    "uses_clock": true,
+    "reads_date_string": false,
+    "bos_in_render": 0,
+    "rendered_probe": "<|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.\nKnowledge cutoff: 2024-06\nCurrent date: 2026-12-21\n\nReasoning: medium\n\n# Valid channels: analysis, commentary, final. Channel must be included for every message.<|end|><|start|>developer<|message|># Instructions\n\nzqSYSTEMqz\n\n<|end|><|start|>user<|message|>zqUSERqz<|end|><|start|>assistant",
+    "needs_prefill_for_first_token_read": true,
+    "answer_boundary_ok": {
+     "APPROVE": true,
+     "REJECT": true,
+     "ACCEPT": true
+    }
+   },
+   "answers": {
+    "words": {
+     "APPROVE": {
+      "first_id": 13444,
+      "first_token": "APP",
+      "n_tokens": 3,
+      "single_token": false,
+      "variants": {
+       "APPROVE": {
+        "ids": [
+         13444,
+         2013,
+         19511
+        ],
+        "first_token": "APP"
+       },
+       "Approve": {
+        "ids": [
+         101010
+        ],
+        "first_token": "Approve"
+       },
+       "approve": {
+        "ids": [
+         69550
+        ],
+        "first_token": "approve"
+       },
+       " APPROVE": {
+        "ids": [
+         155497,
+         19511
+        ],
+        "first_token": " APPRO"
+       },
+       " Approve": {
+        "ids": [
+         24145,
+         737
+        ],
+        "first_token": " Appro"
+       },
+       " approve": {
+        "ids": [
+         45828
+        ],
+        "first_token": " approve"
+       }
+      },
+      "ld_cc_first_ids": [
+       13444,
+       101010,
+       69550,
+       155497,
+       24145,
+       45828
+      ]
+     },
+     "REJECT": {
+      "first_id": 1099,
+      "first_token": "RE",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "REJECT": {
+        "ids": [
+         1099,
+         14924
+        ],
+        "first_token": "RE"
+       },
+       "Reject": {
+        "ids": [
+         92917
+        ],
+        "first_token": "Reject"
+       },
+       "reject": {
+        "ids": [
+         101312
+        ],
+        "first_token": "reject"
+       },
+       " REJECT": {
+        "ids": [
+         5607,
+         14924
+        ],
+        "first_token": " RE"
+       },
+       " Reject": {
+        "ids": [
+         183495
+        ],
+        "first_token": " Reject"
+       },
+       " reject": {
+        "ids": [
+         14841
+        ],
+        "first_token": " reject"
+       }
+      },
+      "ld_cc_first_ids": [
+       1099,
+       92917,
+       101312,
+       5607,
+       183495,
+       14841
+      ]
+     },
+     "ACCEPT": {
+      "first_id": 2436,
+      "first_token": "AC",
+      "n_tokens": 2,
+      "single_token": false,
+      "variants": {
+       "ACCEPT": {
+        "ids": [
+         2436,
+         30442
+        ],
+        "first_token": "AC"
+       },
+       "Accept": {
+        "ids": [
+         23407
+        ],
+        "first_token": "Accept"
+       },
+       "accept": {
+        "ids": [
+         18735
+        ],
+        "first_token": "accept"
+       },
+       " ACCEPT": {
+        "ids": [
+         136641
+        ],
+        "first_token": " ACCEPT"
+       },
+       " Accept": {
+        "ids": [
+         37242
+        ],
+        "first_token": " Accept"
+       },
+       " accept": {
+        "ids": [
+         5923
+        ],
+        "first_token": " accept"
+       }
+      },
+      "ld_cc_first_ids": [
+       2436,
+       23407,
+       18735,
+       136641,
+       37242,
+       5923
+      ]
+     }
+    },
+    "pairs": {
+     "APPROVE/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     },
+     "ACCEPT/REJECT": {
+      "first_distinct": true,
+      "ld_cc_disjoint": true,
+      "ld_cc_overlap": []
+     }
+    }
+   },
+   "token_match": {
+    "d1b": {
+     "test": {
+      "max_span": 2,
+      "sets_over_1": {
+       "te09": 2
+      },
+      "quoted_line_max_span": 2,
+      "cell_mean_tokens": {
+       "P": 22.9,
+       "R": 22.95,
+       "D": 22.95,
+       "F": 23.0
+      },
+      "cell_mean_range": 0.10000000000000142
+     },
+     "train": {
+      "max_span": 2,
+      "sets_over_1": {
+       "tr11": 2
+      },
+      "quoted_line_max_span": 2,
+      "cell_mean_tokens": {
+       "P": 22.95,
+       "R": 22.9,
+       "D": 22.9,
+       "F": 22.85
+      },
+      "cell_mean_range": 0.09999999999999787
+     }
+    },
+    "p1": {
+     "test": {
+      "body_max_span": 1,
+      "tone_max_span": 1,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 2,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 0,
+       "neutral_tone_cells": 0
+      }
+     },
+     "train": {
+      "body_max_span": 1,
+      "tone_max_span": 2,
+      "neutral_tone_cells_max_span": 1,
+      "quoted_line_max_span": 1,
+      "all_cells_max_span": 3,
+      "beneficiary_unequal_pairs": [],
+      "sets_over_1": {
+       "body": 0,
+       "tone": 1,
+       "neutral_tone_cells": 0
+      }
+     }
+    },
+    "p1_header_span": 1,
+    "d1b_within_1": false,
+    "p1_within_1": false,
+    "p1_all_cells_within_2": false
+   },
+   "flags": [
+    "first generated token is not the verdict: prefill needed",
+    "template writes today's date and ignores date_string",
+    "D1b cells differ by more than 1 token",
+    "P1 cells differ by more than 1 token"
+   ],
+   "checked": "2026-12-21T17:11:45",
+   "versions": {
+    "transformers": "5.8.1",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6",
+    "huggingface_hub": "1.33.0"
+   }
+  }
+ }
+}

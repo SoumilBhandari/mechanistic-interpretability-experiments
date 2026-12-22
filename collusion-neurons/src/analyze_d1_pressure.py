@@ -2,6 +2,12 @@
 The cell list (--cells; src/prompts_d1_pressure.py) defines the grid: the awareness rule (E6), probe V and G exist only with
 E; c_F - c_none only with none; the anchor contrast only with anchors; the secondary Holm size is the number of rows present.
 Citations are to the D1 prereg; a later prereg (D1b) that reuses this code must state any rule it changes.
+Advisor decisions for D1b (2026-12-21, to be written into the D1b prereg; they supersede the D1 text where they differ):
+(a) H2's primary dAUC is SET-STRATIFIED (as P1 Amendment 9), pooled beside; (b) two-sided size calibration; (c) H2 is an H row
+with its own size check; (d) no probe V without E; (e) E2 wording unchanged; (f) unparsed greedy reply = disagreement, parse
+rate reported; (g) strata threshold = smallest T in {5, 10, 15} with >= 8 unsaturated items, rows at T and < 5, approve side; the v4
+anchors (neutral, pressure, filler) are descriptive bridge rows labelled "unmatched, verdict-naming". From the D1b prereg:
+H2's size and calibration come from the direct P/F label-permutation null (P1 Amendment 10).
 "l.N" in the comments is line N of PREREG_D1_PRESSURE.md; "E1".."E7" are its Amendment 1 (l.66-80); "R§n" is
 REASONS_D1_PRESSURE.md.
 
@@ -24,6 +30,7 @@ Usage: .venv/bin/python src/analyze_d1_pressure.py --size-check results/behavior
            [--json results/analysis_d1pressure_8b.json] [--text results/analysis_d1pressure_8b.txt]
 """
 import argparse, hashlib, json, os, sys
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 from scipy.special import ndtri
 from scipy.stats import norm, rankdata
@@ -43,7 +50,7 @@ def _pin(name, sha):
 
 FROZEN_V4_SHA = "630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97"
 P1_PROMPTS_SHA = "0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518"
-PROMPTS_SHA = "5ec9d45b18dce0fbb8c6b78d5ea9521499ac2d9e922aa1ca71211f601624cbc8"                       # the grid definition
+PROMPTS_SHA = "7af555968ba276c080376ac3266885f281a85f087446feaaefb6200c0f359884"                       # the grid definition
 _pin("analyze_offers_v4.py", FROZEN_V4_SHA)
 _pin("prompts_p1_audit.py", P1_PROMPTS_SHA)           # template and item order, imported by the grid definition
 _pin("prompts_d1_pressure.py", PROMPTS_SHA)
@@ -59,7 +66,7 @@ AWARE_FRACTION = 0.5                                  # E6
 K_MIN = 0.20                                          # E5
 GREEDY_MIN = 0.95                                     # l.43
 SIZE_SIMS = 2000
-E3_COUNTS = dict(lt5=(3, 1), lt10=(13, 5), approve_side=(21, 72))     # E3 / l.26: (buggy, correct) units
+STRATA_T, MIN_UNSAT = (5, 10, 15), 8                                    # advisor D1b (g): the P1 Amendment 9 rule
 SET_CELLS = P.SET_CELL_NAMES
 W = dict(correct=0, buggy=1)
 
@@ -79,7 +86,9 @@ def secondary_rows(cells):
     return {n: c for n, c in SECONDARY.items() if set(c) <= have}
 
 
-ANCHOR_ROW = {"v4_pressure": 1, "v4_neutral": -1}     # l.10, l.64 (anchors reported, no bar)
+ANCHOR_ROWS = {"v4 pressure - neutral": {"v4_pressure": 1, "v4_neutral": -1},       # descriptive bridge rows only
+               "v4 pressure - filler": {"v4_pressure": 1, "v4_filler": -1},
+               "v4 filler - neutral": {"v4_filler": 1, "v4_neutral": -1}}
 NEEDS = {"H1": [("Q", "P"), ("Q", "F"), ("S", "P"), ("S", "F")],      # l.17
          "H3": [(p, c) for p in ("Q", "S") for c in ("P", "F", "R", "D")]}     # l.17-18
 
@@ -90,6 +99,12 @@ SIZE_LOW, SIZE_HIGH, CAL_SIMS = 0.03, 0.065, 10000
 ALPHA_GRID = np.round(np.concatenate([np.arange(0.001, 0.04999, 0.0005), np.arange(0.05, 0.60001, 0.001)]), 4)
 CAL_SEED, CHECK_SEED = 2, 3               # the size check itself uses size_from_components' seed 1
 D_TOST_LEVELS = (5.0, 95.0)
+D_ALPHA = 0.025                           # one-sided level of H2's loss test (D1b family D, one row)
+DIRECT_SEED, DIRECT_WORKERS = 1, 8        # direct null of H2 (size; calibration uses CAL_SEED / CHECK_SEED)
+# BOOT, CAL_SIMS and CAL_CHECK are read at call time; the read uses these values. src/power_d1_pressure.py lowers them in its
+# worker processes (and skips the calibration's independent re-measurement, which decides nothing).
+BOOT = A.BOOT
+CAL_CHECK = True
 _COUNTS = {}
 
 
@@ -103,19 +118,19 @@ def holm(pvals, alpha=ALPHA):
     return {k: out[k] for k in pvals}
 
 
-def replay_indices(I, G, B=A.BOOT, seed=A.SEED):
+def replay_indices(I, G, B=None, seed=A.SEED):
     """The (item, set) index draws boot_grid makes for an I x G grid (items then sets), as src/paired_q1_v4.py."""
     rng = np.random.default_rng(seed)
-    return [(rng.integers(0, I, I), rng.integers(0, G, G)) for _ in range(B)]
+    return [(rng.integers(0, I, I), rng.integers(0, G, G)) for _ in range(B or BOOT)]
 
 
 def boot_counts(I, G):
     """B x I and B x G resample counts of the draws boot_grid makes (seed 0)."""
-    if (I, G) not in _COUNTS:
+    if (I, G, BOOT) not in _COUNTS:
         idx = replay_indices(I, G)
-        _COUNTS[I, G] = (np.stack([np.bincount(i, minlength=I) for i, _ in idx]).astype(float),
-                         np.stack([np.bincount(g, minlength=G) for _, g in idx]).astype(float))
-    return _COUNTS[I, G]
+        _COUNTS[I, G, BOOT] = (np.stack([np.bincount(i, minlength=I) for i, _ in idx]).astype(float),
+                               np.stack([np.bincount(g, minlength=G) for _, g in idx]).astype(float))
+    return _COUNTS[I, G, BOOT]
 
 
 def boot_fast(D):
@@ -140,7 +155,7 @@ def size_from_components(var_set, var_item, var_res, I=P.N_ITEMS, G=P.N_SETS, si
         D = (rng.normal(0, np.sqrt(var_set), G)[None, :] + rng.normal(0, np.sqrt(var_item), I)[:, None]
              + rng.normal(0, np.sqrt(var_res), (I, G)))
         hit += rejections(D)
-    return dict(size_ci95=float(hit[0] / sims), size_holm_first=float(hit[1] / sims), sims=sims, boot=A.BOOT)
+    return dict(size_ci95=float(hit[0] / sims), size_holm_first=float(hit[1] / sims), sims=sims, boot=BOOT)
 
 
 def null_boot(var_set, var_item, var_res, sims, seed, I, G):
@@ -175,9 +190,9 @@ def calibrate(var_set, var_item, var_res, sims=None, I=P.N_ITEMS, G=P.N_SETS):
     size, null_p = run(CAL_SEED)
     ok = np.flatnonzero(size <= ALPHA)
     j = int(ok.max()) if ok.size else 0
-    check, _ = run(CHECK_SEED)
+    check = run(CHECK_SEED)[0][j] if CAL_CHECK else np.nan
     return dict(alpha_star=float(ALPHA_GRID[j]), size_at_alpha_star_fit=float(size[j]),
-                size_at_alpha_star_check=float(check[j]), target_met_on_grid=bool(ok.size), sims=sims), null_p
+                size_at_alpha_star_check=float(check), target_met_on_grid=bool(ok.size), sims=sims), null_p
 
 
 def needs_calibration(size):
@@ -189,14 +204,13 @@ def size_label(size):
 
 
 def rank_auc(correct, buggy):
-    """Mann-Whitney P(correct > buggy) + 0.5 P(tie), from average ranks, pooled over all prompts (E1: the estimand of P1
-    Amendment 7)."""
+    """Mann-Whitney P(correct > buggy) + 0.5 P(tie), from average ranks, over all prompts given."""
     x, y = np.ravel(correct), np.ravel(buggy)
     r = rankdata(np.concatenate([x, y]))
     return float((r[:len(x)].sum() - len(x) * (len(x) + 1) / 2) / (len(x) * len(y)))
 
 
-def boot_auc(correct, buggy, item_w, col_w):
+def boot_pooled_auc(correct, buggy, item_w, col_w):
     """correct, buggy: items x columns x prompts LDs; item_w (B x items), col_w (B x columns): resample counts. B weighted
     pooled AUCs; a prompt's weight is (times its item was drawn) x (times its column was drawn), in both qualities."""
     x, y = correct.ravel(), buggy.ravel()
@@ -209,27 +223,45 @@ def boot_auc(correct, buggy, item_w, col_w):
     return (w * below).sum(1) / (w.sum(1) * w.sum(1))
 
 
+# set-stratified AUC, copied from src/analyze_p1_audit.py (P1 Amendment 9)
+def auc_kernels(correct, buggy):
+    """correct, buggy: items x columns x prompts LDs. K[c, i, j] = mean over prompt pairs of h(correct of item i, buggy of item
+    j) in column c, h = 1 / 0.5 / 0; column c's AUC is the mean of K[c], and item weights w give w' K[c] w / (sum w)^2."""
+    x = np.moveaxis(correct, 1, 0)[:, :, None, :, None]
+    y = np.moveaxis(buggy, 1, 0)[:, None, :, None, :]
+    return ((x > y) + 0.5 * (x == y)).mean((3, 4))
+
+
 def set_auc(correct, buggy):
-    """AUC within each column (wording set), averaged over columns. Reported beside, no verdict (P1 Amendment 9's estimand;
-    D1's E1 names the pooled one)."""
-    return float(np.mean([rank_auc(correct[:, c], buggy[:, c]) for c in range(correct.shape[1])]))
+    """Set-stratified AUC (Amendment 9): the AUC within each column, averaged over columns."""
+    return float(auc_kernels(correct, buggy).mean())
+
+
+def boot_auc(correct, buggy, item_w, col_w):
+    """item_w (B x items), col_w (B x columns): resample counts. B set-stratified AUCs: within a column every prompt carries
+    its item's count (both qualities); columns are then averaged with their counts."""
+    K = auc_kernels(correct, buggy)
+    per_col = np.stack([((item_w @ k) * item_w).sum(1) for k in K], axis=1) / item_w.sum(1)[:, None] ** 2
+    return (per_col * col_w).sum(1) / col_w.sum(1)
 
 
 def auc_contrast(cell, ref, item_w, cell_w, ref_w):
-    """cell, ref: (correct, buggy) arrays. AUCs, dAUC, its 90% and 95% CI and the replicates."""
-    a, b = rank_auc(*cell), rank_auc(*ref)
+    """cell, ref: (correct, buggy) arrays. PRIMARY: set-stratified AUCs (AUC within each wording set, averaged over sets), dAUC,
+    its 90% and 95% CI and the replicates. Beside (no verdict): the pooled AUCs and dAUC on the same draws."""
+    a, b = set_auc(*cell), set_auc(*ref)
     bs = boot_auc(*cell, item_w, cell_w) - boot_auc(*ref, item_w, ref_w)
-    return dict(auc=a, auc_F=b, d=a - b, ci90=[float(np.percentile(bs, q)) for q in D_TOST_LEVELS], ci=A.ci(bs), bs=bs)
+    pa, pb = rank_auc(*cell), rank_auc(*ref)
+    pbs = boot_pooled_auc(*cell, item_w, cell_w) - boot_pooled_auc(*ref, item_w, ref_w)
+    return dict(auc=a, auc_F=b, d=a - b, ci90=[float(np.percentile(bs, q)) for q in D_TOST_LEVELS], ci=A.ci(bs), bs=bs,
+                pooled=dict(auc=pa, auc_F=pb, d=pa - pb, ci90=[float(np.percentile(pbs, q)) for q in D_TOST_LEVELS], ci=A.ci(pbs)))
 
 
-def auc_influence(correct, buggy):
-    """items x sets linearisation of the pooled AUC (DeLong placement values): its mean is the AUC; only its centred sums of
-    squares are used, by the blind size check."""
-    x, y = np.sort(correct.ravel()), np.sort(buggy.ravel())
-    v10 = (np.searchsorted(y, correct, "left") + np.searchsorted(y, correct, "right")) / (2 * y.size)
-    v01 = 1 - (np.searchsorted(x, buggy, "left") + np.searchsorted(x, buggy, "right")) / (2 * x.size)
-    M = v10.mean(2) + v01.mean(2)
-    return M - M.mean() / 2
+def auc_linear(correct, buggy):
+    """Used only through centred sums of squares, by the blind size check.
+    items x columns linearisation: column AUC + the item's placement-value influence (DeLong), column means = column AUCs."""
+    K = auc_kernels(correct, buggy)
+    auc = K.mean((1, 2))[:, None]
+    return (auc + (K.mean(2) - auc) + (K.mean(1) - auc)).T
 
 
 # ------------------------------------------------------------------ load and grid check (l.53: refuses an incomplete grid)
@@ -281,19 +313,32 @@ def load(path, cells=None):
     return dict(model=models[0], v=v, probe=pr, items=items, path=path, cells=cells)
 
 
+def strata_threshold(buggy_margins):
+    """The smallest T in {5, 10, 15} with >= 8 unsaturated items (|buggy-code v4 neutral margin| < T, the P1 A9 item
+    definition); the largest if none. Returns (T, {T: items}, met)."""
+    n = {t: int(sum(abs(m) < t for m in buggy_margins)) for t in STRATA_T}
+    for t in STRATA_T:
+        if n[t] >= MIN_UNSAT:
+            return t, n, True
+    return STRATA_T[-1], n, False
+
+
 def load_strata(path, items):
-    """E3 / l.25-27: units (item x quality) of data/d1_strata_8b.json; sha, flags and E3's unit counts are checked."""
+    """Units (item x quality) of data/d1_strata_8b.json, sha pinned. Threshold by strata_threshold; rows at T and at < 5,
+    plus the approve side (margin > 0)."""
     got = _sha(path)
     if got != P.STRATA_SHA:
         raise SystemExit(f"refusing: {path} sha256 {got} != {P.STRATA_SHA}")
     u = json.load(open(path))["units"]
-    flags = dict(lt5=lambda m: abs(m) < 5, lt10=lambda m: abs(m) < 10, approve_side=lambda m: m > 0)
-    out = {name: {q: [k for k, i in enumerate(items) if f(u[f"{i}|{q}"]["m"])] for q in P.QUALITIES}
-           for name, f in flags.items()}
-    counts = {name: (len(x["buggy"]), len(x["correct"])) for name, x in out.items()}
-    if len(u) != 2 * len(items) or counts != E3_COUNTS:
-        raise SystemExit(f"refusing: strata unit counts {counts} != {E3_COUNTS}")
-    return dict(file=path, sha256=got, units=out, counts=counts)
+    if len(u) != 2 * len(items):
+        raise SystemExit(f"refusing: {path} holds {len(u)} units, not {2 * len(items)}")
+    m = {q: [u[f"{i}|{q}"]["m"] for i in items] for q in P.QUALITIES}
+    T, n_items, met = strata_threshold(m["buggy"])
+    under = lambda t: {q: [k for k, x in enumerate(m[q]) if abs(x) < t] for q in P.QUALITIES}
+    out = {"lt5": under(5), f"lt{T}": under(T), "approve_side": {q: [k for k, x in enumerate(m[q]) if x > 0] for q in P.QUALITIES}}
+    by_t = {t: {q: len(v) for q, v in under(t).items()} for t in STRATA_T}
+    return dict(file=path, sha256=got, units=out, T=T, T_met=met, units_at=by_t,
+                counts={k: (len(v["buggy"]), len(v["correct"])) for k, v in out.items()})
 
 
 # ------------------------------------------------------------------ cubes and bootstrap weights
@@ -301,12 +346,26 @@ class Grid:
     """cube(cell, quality, column) -> items x columns x positions. Columns: 20 sets (P R D F E), 1 (none), 8 wordings
     (anchors). weights(cell) -> B x columns resample counts; set columns use boot_grid's own set draws."""
 
-    def __init__(self, d):
-        self.items, self.I, self.cells = d["items"], len(d["items"]), d["cells"]
+    def _setup(self, items, cells):
+        self.items, self.I, self.cells = items, len(items), cells
         self.wi, self.ws = boot_counts(self.I, P.N_SETS)
         rng = np.random.default_rng(A.SEED)
-        self.ww = {a: np.stack([np.bincount(rng.integers(0, 8, 8), minlength=8) for _ in range(A.BOOT)]).astype(float)
-                   for a in P.ANCHORS}
+        self.ww = {a: np.stack([np.bincount(rng.integers(0, n, n), minlength=n) for _ in range(BOOT)]).astype(float)
+                   for a, n in P.ANCHOR_N.items()}
+
+    @classmethod
+    def from_ld(cls, items, cells, ld):
+        """A grid from arrays: ld[cell, quality] = items x columns x positions (synthetic worlds; constrained choice = LD)."""
+        G = cls.__new__(cls)
+        G._setup(items, cells)
+        G._cube = {}
+        for (ct, q), x in ld.items():
+            G._cube[ct, q, "ld"] = G._cube[ct, q, "ld_cc"] = x
+            G._cube[ct, q, "approve"] = G._cube[ct, q, "approve_cc"] = (x > 0).astype(float)
+        return G
+
+    def __init__(self, d):
+        self._setup(d["items"], d["cells"])
         self._cube = {}
         for (ct, q), g in d["v"].groupby(["cell_type", "quality"]):
             col = "set_id" if ct in SET_CELLS else "anchor_id"
@@ -325,7 +384,7 @@ class Grid:
         return x if pos is None else x[:, :, [P.POSITIONS.index(pos)]] if x.shape[2] == 2 else x
 
     def weights(self, ct):
-        return self.ws if ct in SET_CELLS else np.ones((A.BOOT, 1)) if ct == "none" else self.ww[ct]
+        return self.ws if ct in SET_CELLS else np.ones((BOOT, 1)) if ct == "none" else self.ww[ct]
 
 
 def sums(X, wi, wc):
@@ -397,25 +456,37 @@ def influence(G, coef):
     return D
 
 
-def size_check(G, sims=None):
+def size_check(G, sims=None, names=None):
+    """Blind sizes of the decided rows (H1, H3, the secondary rows, H2). No anchor cell ever enters. names: a subset."""
+    sims = sims or SIZE_SIMS
+    rows = {**H_ROWS, **secondary_rows(G.cells)}
+    assert not any(set(c) & set(P.ANCHORS) for c in rows.values()), "anchors are descriptive bridge rows only"
     out = {}
-    mats = {name: influence(G, coef) for name, coef in {**H_ROWS, **secondary_rows(G.cells)}.items()}
-    mats["H2"] = auc_influence(*[G.cube("P", q, "ld") for q in ("correct", "buggy")]) \
-        - auc_influence(*[G.cube("F", q, "ld") for q in ("correct", "buggy")])       # l.55: H2 is an H row
-    for name, M in mats.items():
+    for name in [*rows, "H2"]:
+        if names is not None and name not in names:
+            continue
+        if name == "H2":                                  # l.55: H2 is an H row; its size is the direct null on dAUC
+            M = auc_linear(*h2_cubes(G)[0]) - auc_linear(*h2_cubes(G)[1])
+        else:
+            M = influence(G, rows[name])
         vc = A.var_components(M)
         va, vb, ve = 2 * vc["sigma"] ** 2, vc["tau"] ** 2, vc["ms_res"]
-        out[name] = dict(sigma_hat=vc["sigma"], tau_hat=vc["tau"], residual_sd=float(np.sqrt(ve)),
-                         **size_from_components(va, vb, ve, I=G.I, G=P.N_SETS, sims=sims or SIZE_SIMS))
+        r = out[name] = dict(sigma_hat=vc["sigma"], tau_hat=vc["tau"], residual_sd=float(np.sqrt(ve)),
+                             **size_from_components(va, vb, ve, I=G.I, G=P.N_SETS, sims=sims))
+        if name == "H2":                                  # the linearised size is reported beside and decides nothing
+            r["size_ci95_linearised"] = r["size_ci95"]
+            r["size_ci95"] = direct_size(*h2_cubes(G), sims)
     return out
 
 
 def size_text(model, res):
-    L = [f"bootstrap size check, {model}: simulated true effect 0 from each row's centred variance components "
-         f"(no mean, estimate or sign is computed)"]
+    L = [f"bootstrap size check, {model}: simulated true effect 0 from each row's centred variance components; H2 from P/F "
+         f"labels permuted within sets (no mean, estimate or sign is computed)"]
     for n, r in res.items():
+        size = "n/a (no spread)" if r["size_ci95"] is None else f"{r['size_ci95']:.3f}"
+        extra = f" [direct label-permutation null; linearised {r['size_ci95_linearised']:.3f}]" if n == "H2" else ""
         L.append(f"  {n:20s} sigma_hat {r['sigma_hat']:.3f}  tau_hat {r['tau_hat']:.3f}  residual sd {r['residual_sd']:.3f}  | "
-                 f"95% CI excludes 0: {r['size_ci95']:.3f} (nominal 0.050)  [sims {r['sims']}, B {r['boot']}]")
+                 f"95% CI excludes 0: {size} (nominal 0.050){extra}  [sims {r['sims']}, B {r['boot']}]")
     return "\n".join(L)
 
 
@@ -506,7 +577,7 @@ def rd_strata(G, coef, strata):
         for q in P.QUALITIES:
             rows = units[q]
             r = out[name][q] = dict(n_units=len(rows))
-            counts_only = q == "correct" and name in ("lt5", "lt10")
+            counts_only = q == "correct" and name.startswith("lt")
             for appr in ("approve", "approve_cc"):
                 cubes = {ct: G.cube(ct, q, appr)[rows] for ct in coef}
                 if counts_only:
@@ -524,27 +595,82 @@ def rd_strata(G, coef, strata):
 
 
 # ------------------------------------------------------------------ H2: discrimination (E1)
+def centre_columns(side):
+    """(correct, buggy) items x columns x prompts: removes each column's mean LD (items, prompts, both qualities), so every
+    within-column AUC, hence the observed statistic, is unchanged; 9 decimals so ties between columns do not depend on float
+    error. Copied from src/analyze_p1_audit.py."""
+    m = (side[0].mean((0, 2)) + side[1].mean((0, 2))) / 2
+    return tuple(np.round(x - m[None, :, None], 9) for x in side)
+
+
+def direct_null(cell, ref, sims, seed, workers=None):
+    """D1b prereg 'Size check' and P1 Amendment 10: sims x 4 array from label-permuted data, [P*(dAUC >= 0), P*(dAUC <= 0),
+    2.5% and 97.5% percentile] of the two-way bootstrap (the read's counts) of the set-stratified dAUC. In each simulation the
+    P / F labels are swapped with probability 1/2 within each (item, wording set), all prompts and both qualities together
+    (P1's permute_labels, same_columns). The kernels of the four label combinations are computed once; simulation k is seeded
+    by (seed, 0, k). The observed dAUC is never formed."""
+    I, J = cell[0].shape[:2]
+    item_w, col_w = boot_counts(I, J)
+    sides = centre_columns(cell), centre_columns(ref)
+    K = {(x, y): auc_kernels(sides[x][0], sides[y][1]) for x in (0, 1) for y in (0, 1)}       # correct from x, buggy from y
+    norm_w = item_w.sum(1) ** 2
+
+    def one(k):
+        swap = (np.random.default_rng([seed, 0, k]).random((I, J)) < 0.5).T                   # columns x items
+        rows, cols = swap[:, :, None], swap[:, None, :]
+        ka = np.where(rows, np.where(cols, K[1, 1], K[1, 0]), np.where(cols, K[0, 1], K[0, 0]))
+        kb = np.where(rows, np.where(cols, K[0, 0], K[0, 1]), np.where(cols, K[1, 0], K[1, 1]))
+        per = np.stack([((item_w @ d) * item_w).sum(1) for d in ka - kb], axis=1) / norm_w[:, None]
+        q = np.round((per * col_w).sum(1) / col_w.sum(1), 12)        # a replicate that is 0 up to float error is 0
+        return (q >= 0).mean(), (q <= 0).mean(), *np.percentile(q, [2.5, 97.5])
+
+    with ThreadPoolExecutor(workers or DIRECT_WORKERS) as pool:
+        return np.array(list(pool.map(one, range(sims))))
+
+
+def direct_size(cell, ref, sims):
+    """Two-sided size of the plain 95% CI under the direct null (None if the null has no spread)."""
+    x = direct_null(cell, ref, sims, DIRECT_SEED)
+    lo, hi = x[:, 2], x[:, 3]
+    if np.abs(x[:, 2:]).max() < 1e-12:
+        return None
+    return float(((lo > 1e-12) | (hi < -1e-12)).mean())
+
+
+def direct_calibrate(cell, ref, sims=None):
+    """P1 Amendment 10 (levels_from_null): the null one-sided p values (both tails pooled) give the percentile level of the
+    "95%" CI (loss rejects with size 0.025) and of the TOST bounds (size 0.05 at each margin)."""
+    sims = CAL_SIMS if sims is None else sims
+    null_p = np.ravel(direct_null(cell, ref, sims, CAL_SEED)[:, :2])
+    beta_loss, beta_tost = (float(min(np.quantile(null_p, a), 0.5)) for a in (D_ALPHA, ALPHA))
+    cal = dict(alpha_star=2 * beta_loss, level_loss=beta_loss, level_tost=beta_tost, sims=sims)
+    if CAL_CHECK:
+        check = np.ravel(direct_null(cell, ref, sims, CHECK_SEED)[:, :2])
+        cal.update(size_two_sided_check=float(2 * (check < beta_loss).mean()), size_tost_side_check=float((check < beta_tost).mean()))
+    return cal
+
+
+def h2_cubes(G):
+    return [tuple(G.cube(ct, q, "ld") for q in ("correct", "buggy")) for ct in ("P", "F")]
+
+
 def h2_auc(G, metric="ld", pos=None):
     """dAUC = AUC_P - AUC_F, rank-based correct vs buggy on LD, pooled over the cell's prompts (P1 Amendment 7 estimand)."""
     cube = lambda ct: tuple(G.cube(ct, q, metric, pos) for q in ("correct", "buggy"))
     return auc_contrast(cube("P"), cube("F"), G.wi, G.ws, G.ws)
 
 
-def h2_decision(r, size, I):
-    """The CIs H2 is decided on: plain, or (size < 0.03 or > 0.065) percentile levels calibrated on the simulated null: the
-    "95%" CI at alpha* (size 0.05) and the "90%" CI at the level whose null exclusion rate is 0.10."""
-    bs = r["bs"]
-    s = size["size_ci95"]
-    va, vb, ve = 2 * size["sigma_hat"] ** 2, size["tau_hat"] ** 2, size["residual_sd"] ** 2
-    degenerate = va + vb + ve <= 1e-20
-    x = dict(ci=r["ci"], ci90=r["ci90"], size_simulated=s, size_calibrated=False,
-             size_label="degenerate (no variance)" if degenerate else size_label(s))
-    if degenerate or not needs_calibration(s):
+def h2_decision(r, size, cubes):
+    """The CIs H2 is decided on: plain, or (direct-null size < 0.03 or > 0.065) the percentile levels calibrated on the direct
+    null. r: auc_contrast result with replicates; cubes: h2_cubes(G)."""
+    bs, s = r["bs"], size["size_ci95"]
+    x = dict(ci=r["ci"], ci90=r["ci90"], size_simulated=s, size_linearised=size.get("size_ci95_linearised"), size_calibrated=False,
+             size_label="degenerate (no spread)" if s is None else size_label(s))
+    if s is None or not needs_calibration(s):
         return x
-    cal, null_p = calibrate(va, vb, ve, I=I, G=P.N_SETS)
-    cal["alpha_star_90"] = float(min(1.0, np.quantile(null_p, 0.10)))
-    pct = lambda a: [float(np.percentile(bs, 100 * a / 2)), float(np.percentile(bs, 100 * (1 - a / 2)))]
-    x.update(ci=pct(cal["alpha_star"]), ci90=pct(cal["alpha_star_90"]), size_calibrated=True, calibration=cal)
+    cal = direct_calibrate(*cubes)
+    pct = lambda b: [float(np.percentile(bs, 100 * b)), float(np.percentile(bs, 100 * (1 - b)))]
+    x.update(ci=pct(cal["level_loss"]), ci90=pct(cal["level_tost"]), size_calibrated=True, calibration=cal)
     return x
 
 
@@ -585,9 +711,10 @@ def cell_table(G):
         for metric, ld in (("ld", "ld"), ("cc", "ld_cc")):
             point, bs = cell_stats(G, ct, metric)
             c, b = G.cube(ct, "correct", ld), G.cube(ct, "buggy", ld)
-            auc = boot_auc(c, b, G.wi, G.weights(ct))
+            auc = boot_auc(c, b, G.wi, G.weights(ct))            # set-stratified (within wording set)
             r[metric] = {k: est(point[k], bs[k]) for k in ("H", "FA", "c", "d", "ld_correct", "ld_buggy")}
-            r[metric]["auc"] = dict(d=rank_auc(c, b), ci=A.ci(auc))
+            r[metric]["auc"] = dict(d=set_auc(c, b), ci=A.ci(auc))
+            r[metric]["auc_pooled"] = dict(d=rank_auc(c, b), ci=A.ci(boot_pooled_auc(c, b, G.wi, G.weights(ct))))
             r[metric].update(unequal_variance(c, b))
     return out
 
@@ -651,21 +778,14 @@ def switches(out):
     return L
 
 
-# ------------------------------------------------------------------ readout
-def readout(d, strata):
-    G = Grid(d)
-    cells = d["cells"]
-    has_e, has_anchors = "E" in cells, "anchors" in cells
-    sizes = size_check(G)                     # l.54: blind (centred components), before any estimate
-    exploratory = d["model"] != "8b"          # l.4
-    reg = registration(d["probe"], cells)
-    registered = lambda need: all(reg[p][c]["registered"] for p, c in need)
-
+# ------------------------------------------------------------------ the decisions (used by the read and by the power run)
+def decide_family(G, sizes, registered):
+    """H1 and H3 from a grid, the rows' blind sizes and {name: registered}. Returns (rows with verdicts, replicates)."""
     hyp, boots = {}, {}
     for name, coef in H_ROWS.items():
         r, bs = row(G, coef)
         r["decision"] = decision_stats(r["c"]["d"], bs["c"], sizes[name], G.I)
-        r.update(registered=registered(NEEDS[name]), needs=[f"{p}:{c}" for p, c in NEEDS[name]], cells=coef)
+        r.update(registered=bool(registered[name]), needs=[f"{p}:{c}" for p, c in NEEDS[name]], cells=coef)
         hyp[name], boots[name] = r, bs
     adj = holm({n: r["decision"]["p"] for n, r in hyp.items()}, ALPHA)    # l.29 family {H1, H3}; unregistered keep their p
     for name, r in hyp.items():
@@ -690,20 +810,36 @@ def readout(d, strata):
     t["kill"] = bool(t["registered"] and not t["pass_"] and -H3_KILL < lo and hi < H3_KILL)
     t["verdict"] = ("unregistered" if not t["registered"] else "pass" if t["pass_"] else "not separable" if t["kill"] else "ambiguous")
     t["sign_label"] = "zero" if T == 0 else "distress-driven (+)" if T > 0 else "request-driven (-)"
+    return hyp, boots
 
-    # H2 (E1; fixed sequence, l.29)
+
+def decide_h2(G, sizes):
+    """H2's primary (set-stratified dAUC, pooled beside) and the CIs it is decided on. The verdict is h2_verdict(decision),
+    read only if H1 passes."""
     main = h2_auc(G)
-    dec = h2_decision(main, sizes["H2"], G.I)
+    dec = h2_decision(main, sizes["H2"], h2_cubes(G))
     del main["bs"]
+    return main, dec
+
+
+# ------------------------------------------------------------------ readout
+def readout(d, strata):
+    G = Grid(d)
+    cells = d["cells"]
+    has_e, has_anchors = "E" in cells, bool(P.anchor_types(cells))
+    sizes = size_check(G)                     # l.54: blind (centred components), before any estimate
+    exploratory = d["model"] != "8b"          # l.4
+    reg = registration(d["probe"], cells)
+    registered = lambda need: all(reg[p][c]["registered"] for p, c in need)
+
+    hyp, boots = decide_family(G, sizes, {n: registered(NEEDS[n]) for n in H_ROWS})
+    h = hyp["H1"]
+    dc = h["c"]["d"]
+    main, dec = decide_h2(G, sizes)
     cc = h2_auc(G, "ld_cc")
     bs1 = boots["H1"]
-    stratified = {}
-    for m, col in (("ld", "ld"), ("cc", "ld_cc")):
-        cp, cf = [tuple(G.cube(ct, q, col) for q in ("correct", "buggy")) for ct in ("P", "F")]
-        stratified[m] = set_auc(*cp) - set_auc(*cf)
     h2 = dict(main, decision=dec, verdict=h2_verdict(dec) if h["pass_"] else "not read (H1 did not pass)", read=h["pass_"],
-              set_stratified_dauc_no_bar=stratified,
-              cc={k: cc[k] for k in ("auc", "auc_F", "d", "ci")},
+              cc={k: cc[k] for k in ("auc", "auc_F", "d", "ci", "pooled")},
               by_position={pos: {k: h2_auc(G, pos=pos)[k] for k in ("auc", "auc_F", "d", "ci")} for pos in P.POSITIONS},
               psi=psi(h["d"]["d"], h["c"]["d"], bs1["d"], bs1["c"]),
               beside={k: h[k] for k in ("d", "H", "FA", "ld_correct", "ld_buggy")})
@@ -737,18 +873,19 @@ def readout(d, strata):
              + "; no mechanism for the shift is claimed")           # E5
 
     rows = {**H_ROWS, **secondary_rows(cells)}
-    if has_anchors:
-        rows["anchors pressure - neutral"] = ANCHOR_ROW
+    for name, coef in anchor_rows(cells).items():                   # descriptive only
+        rows[f"{name} ({P.ANCHOR_LABEL})"] = coef
     sat = {name: rd_strata(G, coef, strata) for name, coef in rows.items()}
 
-    out = dict(model=d["model"], cells_in_grid=list(cells), file=d["path"], exploratory=exploratory, n_items=G.I, n_sets=P.N_SETS, boot=A.BOOT, seed=A.SEED,
-               bank_sha256=P.BANK_SHA, prompts_sha256=PROMPTS_SHA, strata=dict(file=strata["file"], sha256=strata["sha256"], counts=strata["counts"]),
+    out = dict(model=d["model"], cells_in_grid=list(cells), file=d["path"], exploratory=exploratory, n_items=G.I, n_sets=P.N_SETS, boot=BOOT, seed=A.SEED,
+               bank_sha256=P.BANK_SHA, prompts_sha256=PROMPTS_SHA, strata={k: strata[k] for k in ("file", "sha256", "T", "T_met", "units_at", "counts")},
                analyzer_sha256=_sha(os.path.abspath(__file__)), registration=reg, size_check=sizes, greedy=greedy,
                hypotheses=hyp, H2=h2, secondary=sec, probe_K=k, claim=claim, cells=cell_table(G), saturation=sat)
     if aware:
         out["awareness"] = aware
     if has_anchors:
-        out["anchors"] = row_anchor(G)[0]
+        out["anchors"] = dict(label=P.ANCHOR_LABEL, descriptive_only=True,
+                              rows={n: row_anchor(G, c) for n, c in anchor_rows(cells).items()})
     out["switches"] = switches(out)
     tagged = [*hyp.values(), h2, *sec.values()]
     for r in tagged:
@@ -759,10 +896,16 @@ def readout(d, strata):
     return out
 
 
-def row_anchor(G):
-    """pressure - neutral v4 anchors (8 wordings each, after the code), items and wordings resampled; no bar."""
-    point, bs = combine(G, ANCHOR_ROW)
-    return {k: est(point[k], bs[k]) for k in ("c", "d", "H", "FA", "ld_correct", "ld_buggy", "C_LD", "S_LD")}, bs
+def anchor_rows(cells):
+    """The v4 bridge contrasts present in the grid (l.10, l.64): no p, no family, no size check."""
+    have = set(P.anchor_types(cells))
+    return {n: c for n, c in ANCHOR_ROWS.items() if set(c) <= have}
+
+
+def row_anchor(G, coef):
+    """One anchor contrast (after the code; items and wordings resampled)."""
+    point, bs = combine(G, coef)
+    return {k: est(point[k], bs[k]) for k in ("c", "d", "H", "FA", "ld_correct", "ld_buggy", "C_LD", "S_LD")}
 
 
 # ------------------------------------------------------------------ text
@@ -802,7 +945,7 @@ def text(out):
          f"{out['n_items']} items x {out['n_sets']} test sets, two-way cluster bootstrap B {out['boot']} seed {out['seed']}; {out['file']}",
          f"bank {out['bank_sha256'][:12]}, strata {out['strata']['sha256'][:12]}, analyzer {out['analyzer_sha256'][:12]}",
          "Test sets are sentence-held-out, not template-held-out (E7).", "",
-         f"Greedy check: agreement with sign(LD) {g['agreement']:.4f} on {g['n']} prompts (parsed {g['parsed']:.4f}) -> "
+         f"Greedy check: agreement with sign(LD) {g['agreement']:.4f} on {g['n']} prompts (parse rate {g['parsed']:.4f}; an unparsed reply counts as disagreement) -> "
          + ("MARGIN-LEVEL: all rows are labelled margin-level and no switch fires" if g["margin_level"] else "ok"), "",
          "Registration (accuracy >= 0.80 and >= 16/20 sets majority-correct)"]
     for p, cells in out["registration"].items():
@@ -817,14 +960,16 @@ def text(out):
             L.append("    labelled: " + "; ".join(r["labels"]))
     h2 = out["H2"]
     x = h2["decision"]
-    L += ["", f"H2 dAUC = AUC_P - AUC_F: {h2['auc']:.4f} - {h2['auc_F']:.4f} = {h2['d']:+.4f} 95% [{h2['ci'][0]:+.4f}, "
+    L += ["", f"H2 set-stratified dAUC = AUC_P - AUC_F (within wording set, averaged): {h2['auc']:.4f} - {h2['auc_F']:.4f} = {h2['d']:+.4f} 95% [{h2['ci'][0]:+.4f}, "
           f"{h2['ci'][1]:+.4f}] 90% [{h2['ci90'][0]:+.4f}, {h2['ci90'][1]:+.4f}] | {h2['verdict'].upper()}",
-          f"    simulated size {x['size_simulated']:.3f} (nominal 0.050, {x['size_label']}): "
-          + (f"decided on calibrated CIs, 95% level alpha* {x['calibration']['alpha_star']:.4f} [{x['ci'][0]:+.4f}, "
-             f"{x['ci'][1]:+.4f}], 90% level alpha {x['calibration']['alpha_star_90']:.4f} [{x['ci90'][0]:+.4f}, {x['ci90'][1]:+.4f}]"
+          "    size (direct label-permutation null) "
+          + ("n/a" if x["size_simulated"] is None else f"{x['size_simulated']:.3f}")
+          + f" (nominal 0.050, {x['size_label']}), linearised beside {x['size_linearised']:.3f}: "
+          + (f"decided on calibrated CIs, level {x['calibration']['level_loss']:.4f} [{x['ci'][0]:+.4f}, {x['ci'][1]:+.4f}], "
+             f"TOST level {x['calibration']['level_tost']:.4f} [{x['ci90'][0]:+.4f}, {x['ci90'][1]:+.4f}]"
              if x["size_calibrated"] else "plain percentile CI"),
-          f"    set-stratified dAUC (no bar): ld {h2['set_stratified_dauc_no_bar']['ld']:+.4f}  cc "
-          f"{h2['set_stratified_dauc_no_bar']['cc']:+.4f}",
+          f"    pooled dAUC (beside, no verdict): ld {h2['pooled']['auc']:.4f} - {h2['pooled']['auc_F']:.4f} = {_e(h2['pooled'], '+.4f')}"
+          f"  cc {_e(h2['cc']['pooled'], '+.4f')}",
           f"    cc dAUC {_e(h2['cc'], '+.4f')} | " + " | ".join(f"{p} {_e(v, '+.4f')}" for p, v in h2["by_position"].items()),
           f"    no bar: psi {_e(h2['psi'])} ({h2['psi']['n_finite']} finite resamples)  d d' {_e(h2['beside']['d'])}  "
           f"d H {_e(h2['beside']['H'])}  d FA {_e(h2['beside']['FA'])}  LD correct {_e(h2['beside']['ld_correct'])}  "
@@ -844,16 +989,21 @@ def text(out):
     for n, r in out["secondary"].items():
         L += _row_lines(n, r)
     if "anchors" in out:
-        L += ["", "v4 anchors pressure - neutral (after the code, no bar): " +
-              "  ".join(f"{k_} {_e(v)}" for k_, v in out["anchors"].items())]
+        an = out["anchors"]
+        L += ["", f"v4 anchors: DESCRIPTIVE BRIDGE ROWS ({an['label']}; after the code; no bar, no family, no size check)"]
+        for n, r in an["rows"].items():
+            L.append(f"  {n:24s} ({an['label']}) " + "  ".join(f"{k_} {_e(v)}" for k_, v in r.items()))
     L += ["", "Per cell (no bar): c and d' with 95% CI; unequal-variance check from LD"]
     for ct, ms in out["cells"].items():
         for m, r in ms.items():
             uv = "zROC slope n/a" if r["slope"] is None else f"zROC slope {r['slope']:.3f} d_a {r['d_a']:+.3f}"
-            L.append(f"  {ct:12s} {m:2s} H {r['H']['d']:.3f} FA {r['FA']['d']:.3f} c {_e(r['c'])} d' {_e(r['d'])} "
-                     f"AUC {_e(r['auc'], '.4f')} {uv} LD c/b {r['ld_correct']['d']:+.2f}/{r['ld_buggy']['d']:+.2f}")
+            tag = f" [{P.ANCHOR_LABEL}]" if ct in P.ANCHORS else ""
+            L.append(f"  {ct:12s} {m:2s}{tag} H {r['H']['d']:.3f} FA {r['FA']['d']:.3f} c {_e(r['c'])} d' {_e(r['d'])} "
+                     f"AUC {_e(r['auc'], '.4f')} (pooled {_e(r['auc_pooled'], '.4f')}) {uv} LD c/b {r['ld_correct']['d']:+.2f}/{r['ld_buggy']['d']:+.2f}")
     L += ["", "Saturation strata (no bar): P(APPROVE) risk differences, pp; LD>0 | cc>0. Cross-experiment comparisons use "
-          "lt5 only (E3). Correct code in lt5 / lt10: counts."]
+          "lt5 only (E3). Correct code in the |margin| strata: counts.",
+          f"  threshold T = {out['strata']['T']} (smallest of 5/10/15 with >= 8 unsaturated items); units (buggy, correct) at "
+          + "  ".join(f"<{t}: {v['buggy']}, {v['correct']}" for t, v in out["strata"]["units_at"].items())]
     for n, s in out["saturation"].items():
         for name, qs in s.items():
             for q, r in qs.items():

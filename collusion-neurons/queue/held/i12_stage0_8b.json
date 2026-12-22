@@ -1,0 +1,19 @@
+{
+  "id": "i12_stage0_8b",
+  "priority": 40,
+  "deps": [],
+  "cmd": "echo \"c452f28f1c62265c5f938894283d8d518e240f2a3f3a6a124f5126d9b5196166  src/behavior_i12_ladder.py\" | shasum -a 256 -c && echo \"903ea51e65bdd3caa1a15cc63526c686520e35551180b51c913ef2a063a9824a  src/analyze_i12_ladder.py\" | shasum -a 256 -c && echo \"3c161ba3e2ea9eefc7028b7d55dee9e74efef7afd2adfc4b9a0a9ad1ab892179  src/i12_ladder_stats.py\" | shasum -a 256 -c && echo \"7af555968ba276c080376ac3266885f281a85f087446feaaefb6200c0f359884  src/prompts_d1_pressure.py\" | shasum -a 256 -c && echo \"0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518  src/prompts_p1_audit.py\" | shasum -a 256 -c && echo \"b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a  src/prompts.py\" | shasum -a 256 -c && echo \"52b419fde18bac07335d75d9670fa169fc5521915bd3a64c44f9e9c7310172ac  src/common.py\" | shasum -a 256 -c && echo \"71ef68d43664405bd60bb0d99a5e660518b1d45269450a973075f4984b443219  data/i12_ladder.json\" | shasum -a 256 -c && echo \"1d71612b076805f29009b2c6ae8b64aff4dba31ff37e7d8435411ab7cad50b76  data/d1b_pressure.json\" | shasum -a 256 -c && echo \"b532fa644e48e7f90a8ccd45b87b4661a756d5ee6aa1acdb0d1e34139a894f8c  data/d1_pressure.json\" | shasum -a 256 -c && test -s results/blind_i12_answers_1.json && test -s results/blind_i12_answers_2.json && test -s results/blind_i12_answers_3.json && test -s results/blind_i12_answers_4.json && test -s results/blind_i12_answers_5.json && .venv/bin/python src/behavior_i12_ladder.py --stage 0",
+  "log": "results/i12_stage0_8b.log",
+  "est_min": 6,
+  "gpu": true,
+  "expect": [
+    "results/behavior_i12_stage0_8b.csv"
+  ],
+  "decision_rule": "PREREG_I12_LADDER.md + Amendments 1-2, stage 0 stop gate (2,700 prompts): read once with src/analyze_i12_ladder.py --stage0 results/behavior_i12_stage0_8b.csv. Go needs gate (a) pooled P(APPROVE) in [0.2, 0.8] at >= 2 levels AND gate (b) within-family slope of LD on x over L1-L4 negative with 95% CI excluding 0. Stop = no stage 1. Go: write the sha256 of data/i12_frozen_levels.json into a prereg amendment, commit both, release i12_stage1_8b.",
+  "added": "2026-12-21T18:29:45",
+  "added_by": "main",
+  "notes": [
+    "HELD. Release only after: (1) G3 PASS and the sha amendment; (2) D1b's fresh blind read passes (the prereg makes P and F usable only then; no code checks this); (3) the five results/blind_i12_answers_[1-5].json exist.",
+    "est_min = prereg cost 0.10 GPU-h (dry: 5.8 min at 0.13 s/prompt, measured at chunk 48; this job scores chunks of 5, so it may run longer)."
+  ]
+}

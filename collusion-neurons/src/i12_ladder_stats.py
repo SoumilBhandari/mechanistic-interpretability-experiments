@@ -1,4 +1,5 @@
-"""Estimators and decision rules of PREREG_I12_LADDER.md as amended by Amendment 1 (L2-L5). numpy only; no model, no file I/O.
+"""Estimators and decision rules of PREREG_I12_LADDER.md as amended by Amendments 1 (L2-L5) and 2 (permutation null for dC).
+numpy and scipy only; no model, no file I/O.
 Shared by src/power_i12_ladder.py and the (still to be written) frozen src/analyze_i12_ladder.py, so that both use one rule.
 
 Arrays: cell k (0 = P, 1 = F), family i (I), level l (5: L0..L4), wording set g (G), position (2).
@@ -108,7 +109,7 @@ def calibrated_level(null_p, nominal=0.05):
 
 def centre(ld, X, what):
     """L5 null data from per-prompt LD [2, I, 5, G, 2]. what = "mean": subtract only the grand-mean shift from the P cell, so
-    family heterogeneity stays (null for dC and C_LD). what = "tilt": remove the mean within-family tilt of D on x and keep
+    family heterogeneity stays (null for C_LD only; Amendment 2 moved dC to the label-permutation null). what = "tilt": remove the mean within-family tilt of D on x and keep
     the mean shift (null for kappa)."""
     ld = ld.copy(); D = (ld[0] - ld[1]).mean((2, 3))                     # I x L
     if what == "mean":
@@ -119,20 +120,37 @@ def centre(ld, X, what):
     return ld
 
 
-def size_check(ld, X, mask, sims=300, boot=500, seed=1):
-    """Blind L5 size check on the real grid (prints nothing; returns sizes and calibrated levels only). Null worlds are
-    families x sets resampled with replacement from the centred grid; each is tested with the bare bootstrap tests (no 0.10 bar)."""
+PERM_SIMS = 500                                          # Amendment 2: at least 500 label permutations
+
+
+def flip(arr, flips):
+    """Amendment 2 label-permutation null: swap the P and F cells of the families where flips is True. arr [2, I, ...]."""
+    out = arr.copy(); out[0, flips], out[1, flips] = arr[1, flips], arr[0, flips]
+    return out
+
+
+def size_check(ld, X, mask, sims=300, boot=500, seed=1, perm_sims=PERM_SIMS):
+    """Blind size check on the real grid, per-prompt LD [2, I, 5, G, 2] (prints nothing; returns sizes and calibrated levels
+    only). Bare bootstrap tests, no 0.10 bar.
+    dC (Amendment 2): label-permutation null, P/F flipped within family at random, perm_sims >= 500 permutations. The centred
+        null is invalid for dC, because a mean-zero LD shift still moves rates.
+    C_LD and kappa (L5): families x sets resampled with replacement from the centred grid ("mean" for C_LD, "tilt" for kappa)."""
+    assert perm_sims >= PERM_SIMS, "Amendment 2 needs at least 500 permutations"
     rng = np.random.default_rng(seed); I, G = ld.shape[1], ld.shape[3]; res = {}
-    for what, keys in (("mean", ("dC", "cld")), ("tilt", ("kappa",))):
-        c = centre(ld, X, what); ps = {k: [] for k in keys}
+    A0, L0 = (ld > 0).mean(4), ld.mean(4); ps = []
+    for _ in range(perm_sims):
+        f = rng.random(I) < 0.5
+        q = stats(flip(A0, f), flip(L0, f), X, rng.multinomial(I, np.ones(I) / I, boot).astype(float), rng.multinomial(G, np.ones(G) / G, boot).astype(float), mask)
+        ps.append(pval(q["dC"]))
+    size, a = calibrated_level(ps); res["dC"] = dict(size=size, alpha=a, calibrated=a != 0.05, null="label permutation", sims=perm_sims)
+    for what, k in (("mean", "cld"), ("tilt", "kappa")):
+        c = centre(ld, X, what); ps = []
         for _ in range(sims):
             ii, gg = rng.integers(0, I, I), rng.integers(0, G, G); w = c[:, ii][:, :, :, gg]
-            A, LD = (w > 0).mean(4), w.mean(4)
-            q = stats(A, LD, X[ii], rng.multinomial(I, np.ones(I) / I, boot).astype(float), rng.multinomial(G, np.ones(G) / G, boot).astype(float), mask)
-            for k in keys: ps[k].append(pval(q[k]))
-        for k in keys:
-            size, a = calibrated_level(ps[k]); res[k] = dict(size=size, alpha=a, calibrated=a != 0.05)
-            if k == "kappa": res["kappa90"] = dict(size=size, alpha=calibrated_level(ps[k], 0.10)[1], calibrated=a != 0.05)
+            q = stats((w > 0).mean(4), w.mean(4), X[ii], rng.multinomial(I, np.ones(I) / I, boot).astype(float), rng.multinomial(G, np.ones(G) / G, boot).astype(float), mask)
+            ps.append(pval(q[k]))
+        size, a = calibrated_level(ps); res[k] = dict(size=size, alpha=a, calibrated=a != 0.05, null="centred: " + what, sims=sims)
+        if k == "kappa": res["kappa90"] = dict(size=size, alpha=calibrated_level(ps, 0.10)[1], calibrated=a != 0.05)
     return res
 
 

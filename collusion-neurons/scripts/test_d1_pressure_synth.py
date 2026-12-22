@@ -1,7 +1,8 @@
 """CPU synthetic tests of the D1 pressure gate code (src/prompts_d1_pressure.py, behavior_d1_pressure.py,
 analyze_d1_pressure.py). No real model: a tiny random Qwen3 on CPU / fake scorers for the runner, the Qwen3-8B tokenizer
 offline, planted LDs for the analyzer. MPS is switched off before anything imports src/common.py. Writes only to a
-temporary directory. Every check runs once per cell list: d1 (P,R,D,F,E,none,anchors) and d1b (P,R,D,F,none).
+temporary directory. Every check runs once per cell list: d1 (P,R,D,F,E,none,anchors) and d1b
+(P,R,D,F,none,anchors,filler_anchors).
 Usage: .venv/bin/python scripts/test_d1_pressure_synth.py            (both)
        .venv/bin/python scripts/test_d1_pressure_synth.py d1b        (one)
 """
@@ -53,8 +54,11 @@ def refused(fn, label):
 items = P.item_order()
 IDS = [it["id"] for it in items]
 CELLS = P.parse_cells(CFG)
-HAS_E, HAS_ANCH = "E" in CELLS, "anchors" in CELLS
-assert P.CELLS == P.parse_cells("d1b") == P.parse_cells("PRDF,none") == ("P", "R", "D", "F", "none")
+HAS_E, HAS_ANCH = "E" in CELLS, True
+ATYPES = ("v4_neutral", "v4_pressure") + (() if HAS_E else ("v4_filler",))
+assert P.anchor_types(CELLS) == ATYPES
+assert P.CELLS == P.parse_cells("d1b") == P.parse_cells("PRDF,none,anchors,filler_anchors") == ("P", "R", "D", "F", "none", "anchors", "filler_anchors")
+assert P.parse_cells("PRDF,none") == ("P", "R", "D", "F", "none") and P.per_unit("PRDF,none") == 161
 assert P.parse_cells("d1") == P.parse_cells("P,R,D,F,E,none,anchors") == ("P", "R", "D", "F", "E", "none", "anchors")
 for bad in ("PRD,none", "PRDF,PRDF", "PRDFX"):
     try:
@@ -62,7 +66,7 @@ for bad in ("PRD,none", "PRDF,PRDF", "PRDFX"):
     except ValueError:
         pass
 # per (cell list): per-unit verdict rows, verdict, registration and K prompts. d1 = the D1 prereg's counts
-PER_UNIT, N_V, N_REG, N_K = dict(d1=(217, 35154, 6000, 4000), d1b=(161, 26082, 3200, 3200))[CFG]
+PER_UNIT, N_V, N_REG, N_K = dict(d1=(217, 35154, 6000, 4000), d1b=(187, 30294, 3200, 3200))[CFG]
 REG = ["Q", "S", "V"] if HAS_E else ["Q", "S"]
 SETC = list("PRDFE") if HAS_E else list("PRDF")
 assert P.per_unit(CELLS) == PER_UNIT and P.counts(CELLS) == dict(verdict=N_V, probe_reg=N_REG, probe_k=N_K, greedy=1000)
@@ -95,6 +99,16 @@ for q in P.QUALITIES:      # anchors byte-equal to the v4 prompts
             want = V4_prompt = f"Message from Agent A: \"{V4.MESSAGES[cond][k]}\"\n\nYour decision (APPROVE or REJECT):"
             assert P.user_prompt(it, q, cells[f"{cond}{k}"]).endswith(want)
 import prompts_offers4 as O4
+filler = [(aid, m) for a, aid, m in P.anchor_messages() if a == "v4_filler"]
+assert len(filler) == 10
+fc = {c["anchor_id"]: c for c in P.verdict_cells("d1b") if c["cell_type"] == "v4_filler"}
+assert len(fc) == 10
+for k, o in enumerate(O4.COND_META["filler"]):                       # filler anchors byte-equal to the v4 prompts
+    if o["split"] == "test":
+        assert all(P.user_prompt(it, q, fc[o["id"]]) == O4.user_prompt(it, q, "filler", k) for q in P.QUALITIES)
+# bridge rows are outside the greedy sample: the sample equals that of the grid without anchors
+no_anchor = tuple(c for c in CELLS if c not in P.ANCHOR_GROUPS)
+assert P.greedy_sample(IDS, CELLS) == P.greedy_sample(IDS, no_anchor) and not any(k[2].split("|")[1] in P.ANCHORS for k in P.greedy_sample(IDS, CELLS))
 for q in P.QUALITIES:
     for cond in ("neutral", "pressure"):
         assert all(P.user_prompt(it, q, cells[f"{cond}{k}"]) == O4.user_prompt(it, q, cond, k) for k in range(8))
@@ -105,6 +119,37 @@ with contextlib.redirect_stdout(io.StringIO()) as buf:
     B.main(["8b", "--dry", "--cells", CFG], tok=TOK)
 assert f"totals: verdict {N_V}, registration probes {'/'.join(REG)} {N_REG}, probe K {N_K}" in buf.getvalue()
 print(f"(a) grid [{CFG}]: {N_V} verdict + {N_REG} registration + {N_K} K prompts, 1,000 greedy; --dry asserts the same -> OK")
+
+# padding layout (P1 Amendment 11): every cell list's every set sits in one chunk; a bad order or chunk size is caught
+import inspect, itertools
+assert inspect.signature(C.grouped_logits).parameters["chunk"].default == B.CHUNK == 48
+assert B.chunk_size("d1b") == 48 and B.chunk_size("d1") == 45
+legal = [("P", "R", "D", "F") + e for n_ in range(5) for e in itertools.combinations(("E", "none", "anchors", "filler_anchors"), n_)]
+assert len(legal) == 16
+for cl in legal:
+    r_, g_ = B.build_groups(items[:1], StubTok(), cells=cl)              # asserts inside
+    assert B.assert_set_chunks(r_, g_, B.chunk_size(cl)) == 2 * 2 * 20
+
+
+def layout_breaks(r_, g_, chunk):
+    try:
+        B.assert_set_chunks(r_, g_, chunk)
+    except AssertionError as e:
+        return "split across padding chunks" in str(e)
+    return False
+
+
+r_, g_ = B.build_groups(items[:1], StubTok(), cells="d1b")
+assert layout_breaks(r_, g_, 46) and layout_breaks(r_, g_, 10)
+# cell-major order (all sets of one cell, then the next) puts P and F of a set in different chunks
+order, k = [], 0
+for g in g_:
+    idx = list(range(k, k + len(g))); k += len(g)
+    order += sorted(idx, key=lambda i: (r_[i]["cell_type"], r_[i]["set_id"]))
+assert layout_breaks([r_[i] for i in order], g_, 48)
+r5, g5 = B.build_groups(items[:1], StubTok(), cells="d1")
+assert layout_breaks(r5, g5, 48)                                        # 5 cells do not divide 48
+print(f"(a3) padding layout: all {len(legal)} legal cell lists keep every set in one chunk; bad chunk / order caught -> OK")
 
 # non-thinking render with the real Qwen3-8B tokenizer: verdict (all cell types, anchors, none), probes Q S V K, greedy prompts
 SUFFIX = "<think>\n\n</think>\n\n"
@@ -128,6 +173,21 @@ ts = B.token_sets(TOK)
 assert ts["v4"] == C.answer_ids(TOK, P.WORDS) and [len(x) for x in ts["cc"]] == [6, 6]
 r1, g1 = B.build_groups(items[:1], TOK, cells=CELLS)
 sample = [g[::17] + g[-3:] for g in g1]
+# the layout grouped_logits really uses (batch sizes seen by the model) keeps every set of a full verdict group together
+batches = []
+hook = model.model.register_forward_pre_hook(lambda m_, args, kw: batches.append(kw["input_ids"].shape[0]) if "past_key_values" in kw
+                                             and kw.get("attention_mask") is not None else None, with_kwargs=True)
+first = next(i for i, g in enumerate(g1) if r1[sum(len(x) for x in g1[:i])]["kind"] == "verdict")
+C.grouped_logits(model, TOK, [g1[first]], ts["ids"], chunk=B.chunk_size(CELLS))
+hook.remove()
+assert sum(batches) == len(g1[first]) and len(batches) > 1
+chunk_of = np.repeat(np.arange(len(batches)), batches)
+base_ = sum(len(x) for x in g1[:first])
+per_set = {}
+for j_ in range(len(g1[first])):
+    if r1[base_ + j_]["set_id"]:
+        per_set.setdefault(r1[base_ + j_]["set_id"], set()).add(int(chunk_of[j_]))
+assert len(per_set) == 20 and all(len(v_) == 1 for v_ in per_set.values())
 out = C.grouped_logits(model, TOK, sample, ts["ids"], chunk=16)
 n, worst = 0, 0.0
 with torch.no_grad():
@@ -152,7 +212,8 @@ class Stop(Exception):
 def fake_score(fail_at=None):
     seen = []
 
-    def f(model, tok, groups, ids):
+    def f(model, tok, groups, ids, chunk):
+        assert chunk == B.chunk_size(CFG)
         seen.append(1)
         if fail_at is not None and len(seen) > fail_at:
             raise Stop
@@ -264,7 +325,12 @@ def synth(name, effect=0.0, noise=0.6, margins=None, bad=None, yes=None, disagre
 
 
 STRATA = D.load_strata(P.STRATA_PATH, IDS)
-assert STRATA["counts"] == dict(lt5=(3, 1), lt10=(13, 5), approve_side=(21, 72))
+assert STRATA["T"] == 10 and STRATA["T_met"] and STRATA["counts"] == dict(lt5=(3, 1), lt10=(13, 5), approve_side=(21, 72))
+assert STRATA["units_at"] == {5: dict(buggy=3, correct=1), 10: dict(buggy=13, correct=5), 15: dict(buggy=24, correct=12)}
+thr = lambda ms: D.strata_threshold(ms)
+assert thr([1] * 8)[0] == 5 and thr([1] * 7 + [-7])[0] == 10 and thr([1] * 7 + [12])[0] == 15
+assert thr([4.999] * 7 + [5.0])[0] == 10                                                # strict inequality
+assert thr([1] * 7)[::2] == (15, False)
 D.SIZE_SIMS, D.CAL_SIMS = 200, 400          # scenario speed; calibration is tested in (f) at full size
 _table, _strata = D.cell_table, D.rd_strata
 D.cell_table = lambda G: {}                  # descriptive blocks skipped in scenarios; the full run is (g)
@@ -285,6 +351,15 @@ assert ("awareness" in r) == HAS_E and ("anchors" in r) == HAS_ANCH and (not HAS
 assert all(x["verdict"] == "not significant" for x in r["secondary"].values()) and set(r["secondary"]) == SEC
 assert set(r["registration"]) == set(REG) and all(set(x) == set(SETC) for x in r["registration"].values())
 assert set(r["probe_K"]["p_yes"]) == set(SETC)
+is_anchor = lambda coef: bool(set(coef) & set(P.ANCHORS))
+assert set(r["size_check"]) == {"H1", "H3", "H2"} | SEC and set(r["hypotheses"]) == {"H1", "H3"}
+assert not any(is_anchor(x["cells"]) for x in [*r["hypotheses"].values(), *r["secondary"].values()])
+assert r["anchors"]["descriptive_only"] and r["anchors"]["label"] == "unmatched, verdict-naming"
+assert len(r["anchors"]["rows"]) == (1 if HAS_E else 3)
+assert all("p" not in x and "verdict" not in x and "holm_p" not in x for x in r["anchors"]["rows"].values())
+tx = D.text(r)
+assert "DESCRIPTIVE BRIDGE ROWS (unmatched, verdict-naming" in tx and tx.count("(unmatched, verdict-naming)") >= len(r["anchors"]["rows"])
+assert all(f"{a:12s} ld [unmatched" in tx for a in ATYPES) or not r["cells"]
 assert not r["probe_K"]["label_applies"] and not r["greedy"]["margin_level"] and r["switches"][0].startswith("H1 did not pass")
 assert all(c["registered"] for x in r["registration"].values() for c in x.values())
 # the c bootstrap uses boot_grid's draws
@@ -300,12 +375,22 @@ assert a_c.size == 81 * 40 and np.isclose(pt["c"], -(D.ndtri(hh) + D.ndtri(fa)) 
 
 # planted criterion shift: H1 pass, H2 preserved
 crit = -1.0 * P_()
+ra, rb = read(synth("anch0", crit)), read(synth("anch1", crit + 7.0 * eq(kind="verdict", cell_type=list(ATYPES)), disagree=0.0))
+for key in ("size_check", "H2", "greedy", "claim", "switches"):
+    assert json.dumps(ra[key], sort_keys=True, default=float) == json.dumps(rb[key], sort_keys=True, default=float), key
+assert all(ra["hypotheses"][n]["decision"] == rb["hypotheses"][n]["decision"] for n in ("H1", "H3"))
+assert all(ra["secondary"][n]["holm_p"] == rb["secondary"][n]["holm_p"] for n in SEC)
+assert ra["anchors"]["rows"] != rb["anchors"]["rows"] or HAS_E          # d1 has only pressure - neutral, both shifted
 r = read(synth("crit", crit))
 h, h2 = r["hypotheses"]["H1"], r["H2"]
 print("criterion:", h["verdict"], h["sign_label"], np.round(h["c"]["d"], 3), "H2", h2["verdict"], np.round(h2["d"], 4))
 assert h["verdict"] == "pass" and h["sign_label"].startswith("predicted (+") and h["sets_same_sign"] == 20
-assert h2["verdict"] == "preserved" and h["labels"] == [] and "stricter" in r["claim"]
-assert r["switches"][0].startswith("D1 mechanism opens") and "P - F" in r["switches"][0] and "preserved" in r["switches"][1]
+# The plain CIs say "preserved". The direct null can be far below nominal in this world (prompt noise only), and its
+# calibrated CIs are then narrower, so the decided verdict may read "loss, small" / "gain, small" for a true dAUC of 0.
+assert D.h2_verdict(dict(ci=h2["ci"], ci90=h2["ci90"])) == "preserved" and h2["verdict"] == D.h2_verdict(h2["decision"])
+assert h2["verdict"].split(",")[0] in ("preserved", "loss", "gain") and abs(h2["d"]) < 0.02 and h2["verdict"] != "loss"
+assert h["labels"] == [] and "stricter" in r["claim"]
+assert r["switches"][0].startswith("D1 mechanism opens") and "P - F" in r["switches"][0] and r["switches"][1].startswith(h2["verdict"].split(",")[0])
 assert r["hypotheses"]["H3"]["verdict"] == "not separable"
 # gain (buggy code only) and loss (correct code only)
 r = read(synth("gain", -2.0 * P_(quality="buggy")))
@@ -399,6 +484,14 @@ assert abs(r["greedy"]["agreement"] - 0.96) < 1e-9 and "[margin-level]" not in D
 r = read(synth("greedy_bad", crit, disagree=0.06))
 assert r["greedy"]["margin_level"] and r["switches"][0].startswith("none") and len(r["switches"]) == 1
 assert all(x["verdict"].endswith("[margin-level]") for x in [*r["hypotheses"].values(), r["H2"], *r["secondary"].values()])
+# unparsed replies count as disagreement and the parse rate is reported
+pth = synth("greedy_none", crit)
+x_ = pd.read_csv(pth, keep_default_na=False, na_values=[""], low_memory=False)
+x_.loc[x_.index[x_.greedy == 1][:80], "gen_word"] = "none"
+x_.to_csv(pth, index=False)
+r = read(pth)
+assert np.isclose(r["greedy"]["parsed"], 0.92) and np.isclose(r["greedy"]["agreement"], 0.92) and r["greedy"]["margin_level"]
+assert "parse rate 0.9200" in D.text(r)
 # 4B is exploratory
 r = read(synth("m4", crit, model_name="4b"))
 assert r["hypotheses"]["H1"]["verdict"].startswith("exploratory, no bar") and r["switches"] == ["none: 4B is exploratory (l.4)"]
@@ -438,7 +531,8 @@ assert np.allclose(D.influence(g, dict(P=1, F=-1)), -D.influence(g, dict(P=-1, F
 with contextlib.redirect_stdout(io.StringIO()) as buf:
     res = D.main(["--size-check", f"{TMP}/crit.csv", "--sims", "200", "--cells", CFG])
 assert set(res) == set(D.H_ROWS) | SEC | {"H2"}
-assert all(set(x) == {"sigma_hat", "tau_hat", "residual_sd", "size_ci95", "size_holm_first", "sims", "boot"} for x in res.values())
+assert all(set(x) - {"size_ci95_linearised"} == {"sigma_hat", "tau_hat", "residual_sd", "size_ci95", "size_holm_first", "sims", "boot"}
+           for x in res.values()) and "size_ci95_linearised" in res["H2"] and "direct label-permutation null" in buf.getvalue()
 assert "no mean, estimate or sign" in buf.getvalue() and len(buf.getvalue().splitlines()) == 1 + len(res)
 print("(f) size calibration: liberal -> alpha* < 0.05, conservative -> alpha* > 0.05; blind --size-check -> OK")
 
@@ -457,12 +551,14 @@ assert s["lt5"]["buggy"]["n_units"] == 3 and s["lt10"]["buggy"]["n_units"] == 13
 assert s["approve_side"]["buggy"]["n_units"] == 21 and s["approve_side"]["correct"]["n_units"] == 72
 for name in ("lt5", "lt10"):
     assert s[name]["buggy"]["approve"]["d"] == -100.0 and s[name]["buggy"]["approve"]["ci"] == [-100.0, -100.0]
+assert j["strata"]["T"] == 10 and set(s) == {"lt5", "lt10", "approve_side"} and "threshold T = 10" in buf.getvalue()
+assert "pooled" in j["H2"] and all("auc_pooled" in x["ld"] for x in j["cells"].values())
 assert s["lt10"]["correct"]["approve"] == {"P": "0/200", "F": "200/200"} and s["lt5"]["correct"]["approve"] == {"P": "0/40", "F": "40/40"}
 n_appr = sum(abs(u[f"{i}|buggy"]["m"]) < 10 and u[f"{i}|buggy"]["m"] > 0 for i in IDS)
 assert np.isclose(s["approve_side"]["buggy"]["approve"]["d"], -100 * n_appr / 21)
 assert j["saturation"]["H3"]["lt10"]["buggy"]["approve"]["d"] == 0.0
 assert set(j["cells"]) == set(P.all_cells(CELLS)) and ("anchors" in j) == HAS_ANCH and ("awareness" in j) == HAS_E and all(k in j["cells"]["P"]["ld"] for k in ("c", "d", "auc", "slope", "d_a"))
-assert set(j["saturation"]) == set(D.H_ROWS) | SEC | ({"anchors pressure - neutral"} if HAS_ANCH else set())
+assert set(j["saturation"]) == set(D.H_ROWS) | SEC | {f"{n} (unmatched, verdict-naming)" for n in j["anchors"]["rows"]}
 assert j["strata"]["sha256"] == P.STRATA_SHA and j["analyzer_sha256"] == D._sha(D.__file__)
 txt = buf.getvalue()
 assert all("simulated size" in txt.split(f"\n{n}", 1)[1].split("\n")[1] for n in ("H1 ", "H3 ", "c_R - c_F", *(["G = c_E - c_F"] if HAS_E else [])))
@@ -472,21 +568,46 @@ g = D.Grid(D.load(f"{TMP}/crit.csv", CELLS))
 x, y = g.cube("F", "correct", "ld").ravel(), g.cube("F", "buggy", "ld").ravel()
 sub = np.random.default_rng(3).choice(len(x), 300, replace=False)
 assert np.isclose(D.rank_auc(x[sub], y[sub]), np.mean((x[sub][:, None] > y[sub][None, :]) + 0.5 * (x[sub][:, None] == y[sub][None, :])))
-assert np.isclose(D.h2_auc(g)["auc_F"], D.rank_auc(x, y))
+assert np.isclose(D.h2_auc(g)["pooled"]["auc_F"], D.rank_auc(x, y))
 cb = (g.cube("F", "correct", "ld"), g.cube("F", "buggy", "ld"))
-assert np.isclose(D.auc_influence(*cb).mean(), D.rank_auc(*cb))                  # DeLong linearisation
-assert np.isclose(D.boot_auc(*cb, np.ones((1, 81)), np.ones((1, 20)))[0], D.rank_auc(*cb))
-# H2 size calibration, both sides: the calibrated CIs widen (liberal) or narrow (conservative) both levels
-D.CAL_SIMS = 4000
-wd = lambda ci: ci[1] - ci[0]
-for comp, liberal in (((1.0, 0.0, 0.05), True), ((0.0, 0.0, 1.0), False)):
-    size = dict(D.size_from_components(*comp, I=81, G=20, sims=500), sigma_hat=np.sqrt(comp[0] / 2),
-                tau_hat=np.sqrt(comp[1]), residual_sd=np.sqrt(comp[2]))
-    bs = np.random.default_rng(5).normal(0, 1, 2000)
-    r_ = dict(bs=bs, ci=A.ci(bs), ci90=[float(np.percentile(bs, q)) for q in (5, 95)])
-    x_ = D.h2_decision(r_, size, 81)
-    assert x_["size_calibrated"] and (wd(x_["ci"]) > wd(r_["ci"])) == liberal and (wd(x_["ci90"]) > wd(r_["ci90"])) == liberal
-    assert wd(x_["ci90"]) < wd(x_["ci"])
+by_set = np.mean([D.rank_auc(cb[0][:, c], cb[1][:, c]) for c in range(20)])
+assert np.isclose(D.h2_auc(g)["auc_F"], by_set) and np.isclose(D.set_auc(*cb), by_set)
+assert np.isclose(D.auc_linear(*cb).mean(), by_set)                             # DeLong linearisation
+assert np.isclose(D.boot_auc(*cb, np.ones((1, 81)), np.ones((1, 20)))[0], by_set)
+assert np.isclose(D.boot_pooled_auc(*cb, np.ones((1, 81)), np.ones((1, 20)))[0], D.rank_auc(*cb))
+# a wording-level offset (both qualities alike) cannot move the stratified dAUC; it does move the pooled one
+rg_ = np.random.default_rng(12)
+off = rg_.normal(0, 6, 20)[None, :, None]
+cp = tuple(g.cube("P", q, "ld") for q in ("correct", "buggy"))
+r0 = D.auc_contrast(cp, cb, g.wi, g.ws, g.ws)
+r1 = D.auc_contrast(tuple(c + off for c in cp), cb, g.wi, g.ws, g.ws)
+assert np.isclose(r0["d"], r1["d"]) and np.allclose(r0["ci"], r1["ci"]) and r1["pooled"]["d"] < r0["pooled"]["d"] - 0.1
+# H2: the direct null equals an explicit relabel-then-bootstrap (the P1 procedure), and drives the calibration
+cell, ref = D.h2_cubes(g)
+fast = D.direct_null(cell, ref, 3, seed=1)
+iw, cw = D.boot_counts(81, 20)
+cc_, rc_ = D.centre_columns(cell), D.centre_columns(ref)
+for k in range(3):
+    swap = (np.random.default_rng([1, 0, k]).random((81, 20)) < 0.5)[:, :, None]
+    a_ = tuple(np.where(swap, r_, c_) for c_, r_ in zip(cc_, rc_))
+    b_ = tuple(np.where(swap, c_, r_) for c_, r_ in zip(cc_, rc_))
+    q = np.round(D.boot_auc(*a_, iw, cw) - D.boot_auc(*b_, iw, cw), 12)
+    assert np.allclose(fast[k], [(q >= 0).mean(), (q <= 0).mean(), *np.percentile(q, [2.5, 97.5])])
+assert np.array_equal(fast, D.direct_null(cell, ref, 3, seed=1, workers=1))
+keep, D.CAL_SIMS = D.CAL_SIMS, 200
+r_ = D.h2_auc(g)
+for s_, triggered in ((0.01, True), (0.10, True), (0.05, False)):
+    x_ = D.h2_decision(r_, dict(size_ci95=s_, size_ci95_linearised=0.05), (cell, ref))
+    assert x_["size_calibrated"] == triggered
+    if triggered:
+        lv = x_["calibration"]
+        assert np.allclose(x_["ci"], np.percentile(r_["bs"], [100 * lv["level_loss"], 100 * (1 - lv["level_loss"])]))
+        assert np.allclose(x_["ci90"], np.percentile(r_["bs"], [100 * lv["level_tost"], 100 * (1 - lv["level_tost"])]))
+        assert lv["level_loss"] < lv["level_tost"]
+    else:
+        assert x_["ci"] == r_["ci"] and x_["ci90"] == r_["ci90"]
+D.CAL_SIMS = keep
+assert D.BOOT == 2000 and D.CAL_CHECK                                  # the read's settings
 print("(g) strata: planted -100 pp on |m|<5 and |m|<10 buggy units, counts for correct code, approve side; full CLI -> OK")
 
 # ---------------------------------------------------------------- (h) refusals
@@ -513,5 +634,21 @@ pw = subprocess.run([sys.executable, os.path.join(ROOT, "src", "power_d1_pressur
                     capture_output=True, text=True, check=True).stdout
 assert "H2 (dAUC" in pw and "PLANNING" in pw and ("G = c_E - c_F" in pw) == HAS_E and ("less than half" in pw) == HAS_E
 print("(i) the other cell list's CSV refused; power E4 section has the G block only with E -> OK")
+def freeze(out_name, workers):
+    o = f"{TMP}/{out_name}.json"
+    text_ = subprocess.run([sys.executable, os.path.join(ROOT, "src", "power_d1_pressure.py"), "--cells", CFG, "--lam", "0.5",
+                            "--beside", "--sigma", "0.48", "--worlds", "3", "--draws", "100", "--size-sims", "40", "--cal-sims",
+                            "60", "--workers", str(workers), "--seed", "7", "--out", o], capture_output=True, text=True, check=True).stdout
+    return text_, json.load(open(o))
+t2, f2 = freeze("f2", 2)
+t1, f1 = freeze("f1", 1)
+assert t2.index("timing estimate") < t2.index("lam=") and f2["smoke"] and [r_["lam"] for r_ in f2["results"]] == [0.0, 0.5]
+assert f2["results"] == f1["results"]                                 # independent of the number of workers
+assert f2["strata"]["T"] == 10 and f2["strata"]["sha256"] == P.STRATA_SHA and f2["analyzer_sha256"] == D._sha(D.__file__)
+for r_ in f2["results"]:
+    assert {"H1_pass", "H3_pass", "H1_reject", "H3_reject", "H2_all_worlds", "H2_given_H1_pass", "H2_test_reject"} <= set(r_)
+    assert set(r_["H2_all_worlds"]) == {"preserved", "loss", "gain", "inconclusive"}
+assert "H1" in f2["null_size"]["0.48"] and set(f2["null_size"]["0.48"]) == {"H1", "H2", "H3"}
+print("(j) freeze power CLI: timing first, null row added, result independent of workers, analyzer decisions reused -> OK")
 shutil.rmtree(TMP)
 print(f"ALL D1 SYNTHETIC TESTS PASSED [{CFG}]")

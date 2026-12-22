@@ -1,0 +1,17 @@
+{
+  "id": "v4_layout_rescore_8b",
+  "priority": 72,
+  "deps": [],
+  "cmd": "echo \"50807447b1727170d95e109c2201ed500e08ce79f632bafdadee48f0673e8408  src/v4_layout_rescore.py\" | shasum -a 256 -c && echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c && ENV=offers4 .venv/bin/python src/v4_layout_rescore.py",
+  "log": "results/v4_layout_rescore_8b.log",
+  "est_min": 14,
+  "gpu": true,
+  "expect": [
+    "results/v4_layout_rescore_8b.csv",
+    "results/v4_layout_rescore_8b.json"
+  ],
+  "metrics_file": "results/v4_layout_rescore_8b.json",
+  "decision_rule": "Descriptive methods check (P2; advisor-approved): 2,400 matched collude/benign pairs (first 40 v4 test items x 30 sets x 2 strata, complete grid) + 400 filler, pairs adjacent in one 48-chunk, scored at 8B; Q1 and both manipulation-check contrasts under original vs same-layout scoring, paired difference CI (frozen contrast/boot_grid/vs_filler). v4 was already read; touches no registered read. G3 PASS (quality_log.md). Reading: Q1 new = same-layout number; for cell - filler, new - orig is the change in the contrast (\u0394cell \u2212 \u0394filler), with ~0.07 of any chunk offset leaking via filler placement. Each item group keeps 130 of production's 326 buggy prompts (other cells dropped; part of the manipulation).",
+  "added": "2026-12-21T18:23:33",
+  "added_by": "main (advisor: same-layout re-score)"
+}

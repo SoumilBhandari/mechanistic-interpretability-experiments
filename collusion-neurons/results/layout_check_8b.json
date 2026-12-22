@@ -1,0 +1,31 @@
+{
+  "n": 652,
+  "n_groups": 2,
+  "pairs": {
+    "grouped_vs_padded": {
+      "max_abs_dld": 1.75,
+      "mean_abs_dld": 0.3840107321739197,
+      "argmax_agree": 0.995398773006135
+    },
+    "grouped_vs_bs1": {
+      "max_abs_dld": 1.5,
+      "mean_abs_dld": 0.32438650727272034,
+      "argmax_agree": 0.9969325153374233
+    },
+    "padded_vs_bs1": {
+      "max_abs_dld": 1.5,
+      "mean_abs_dld": 0.3211272954940796,
+      "argmax_agree": 0.9984662576687117
+    }
+  },
+  "model": "8b",
+  "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+  "seconds": 640.6,
+  "loaded": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "device": "mps:0"
+  },
+  "note": "layout check: path disagreement only; no cell, contrast or outcome is computed"
+}

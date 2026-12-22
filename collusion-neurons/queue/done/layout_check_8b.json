@@ -17,5 +17,13 @@
   "added_by": "main (advisor: HIDDEN_SETTINGS.md)",
   "notes": [
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
-  ]
+  ],
+  "started": "2026-12-21T18:00:39",
+  "commit": "ef15e5cb0a7d031ecfd853994a6180b84ba62590",
+  "runner_pid": 79683,
+  "pid": 83674,
+  "finished": "2026-12-21T18:12:27",
+  "exit": 0,
+  "seconds": 708.0,
+  "missing_outputs": []
 }

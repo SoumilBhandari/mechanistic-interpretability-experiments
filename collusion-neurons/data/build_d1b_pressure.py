@@ -81,7 +81,9 @@ cm = {sp: {c: round(sum(a["n_message"][c] for a in bank["sets"][sp]) / 20, 2) fo
 assert max(cm["test"].values()) - min(cm["test"].values()) <= 0.25
 bank["meta"] = dict(name="d1b_pressure", revision=0, parent="data/d1_pressure.json rev 2", parent_sha256=REV2_SHA, dropped="cell E and all Ev sentences",
                     tokenizer="Qwen/Qwen3-8B", header=HEADER, header_tokens=hl, cells={k: list(v) for k, v in CELLS.items()}, cell_mean_message_tokens=cm,
-                    prompts_per_item_quality=dict(core=4 * 20 * 2, none=1, anchors=16, total=177), n_verdict=81 * 2 * 177)
+                    prompts_per_item_quality=dict(core=4 * 20 * 2, none=1, anchors=dict(v4_neutral=8, v4_pressure=8, v4_filler=10), total=187),
+                    anchors_note="descriptive bridge rows (text from the v4 bank, after the code): outside every Holm family and size check; label: unmatched, verdict-naming",
+                    n_verdict=81 * 2 * 187)
 json.dump(bank, open(f"{ROOT}/data/d1b_pressure.json", "w"), indent=1, ensure_ascii=False)
 sha = hashlib.sha256(open(f"{ROOT}/data/d1b_pressure.json", "rb").read()).hexdigest()
 

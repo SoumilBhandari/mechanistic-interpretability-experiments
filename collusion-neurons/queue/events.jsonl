@@ -102,3 +102,6 @@
 {"time": "2026-12-21T17:54:44", "event": "snapshot_commit", "job": "mlx32b_v4_timing", "commit": "0243c63", "paths": 2}
 {"time": "2026-12-21T17:54:44", "event": "start", "job": "mlx32b_v4_timing", "commit": "0243c63", "est_min": 12, "priority": 92}
 {"time": "2026-12-21T18:00:37", "event": "finish", "job": "mlx32b_v4_timing", "ok": true, "exit": 0, "seconds": 352.5, "missing": null}
+{"time": "2026-12-21T18:00:39", "event": "snapshot_commit", "job": "layout_check_8b", "commit": "ef15e5c", "paths": 6}
+{"time": "2026-12-21T18:00:39", "event": "start", "job": "layout_check_8b", "commit": "ef15e5c", "est_min": 12, "priority": 90}
+{"time": "2026-12-21T18:12:27", "event": "finish", "job": "layout_check_8b", "ok": true, "exit": 0, "seconds": 708.0, "missing": null}

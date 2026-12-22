@@ -238,3 +238,17 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 ## MLX port result (2026-12-21 18:04)
 - 4-bit quantisation shifts the Qwen3-4B reviewer strongly toward reject (mean ΔLD −5.96, cell-dependent −3.2 to −9.2), so a 4-bit 32B would have confounded every scale claim. The 32B leg moves to Delta bf16 (v4 A10).
 - This is a candidate methods finding for P2: "quantisation alters LLM-judge verdicts", in the same direction as the 4-bit sycophancy literature (2612.10185, which needs a PDF check).
+
+## Layout finding (2026-12-21 18:15)
+- In v4 the matched collude and benign prompts were never in the same scoring chunk (0/1,200), because cells are contiguous blocks.
+- A cell-correlated layout bias is therefore possible in the descriptive v4 Q1 (−0.56 at 8B, −0.33 at 4B; both NOT READ). It cannot explain the manipulation-check gaps (≈ −2 LD), which are well beyond the 0.32–0.38 mean / 1.75 max noise.
+- A same-layout re-score of v4 (≈ 6 min, interleaved pairs) is approved as a descriptive and methods check, which goes to P2.
+- P1 (A11) and D1b score one wording set per chunk.
+
+## D1b closed (2026-12-21 18:30)
+- Three-reader blind read: content passed for all three readers; naturalness mean R 2.95 vs ≥ 3 (P 3.43, F 3.27, D 3.30). Per B2, D1b closes with no data.
+- The request-only cell (R) has now failed naturalness in four reads. A bare request line seems hard to write naturally at matched length.
+- Consequences (decided now; no data involved):
+  - **The ladder** uses only P and F, which passed (3.43, 3.27). Ladder A3 replaces its "D1b read passes" condition with "P and F each pass (h)". The ladder becomes the paper's verdict-level pressure test.
+  - **D3** drops R: it gates on P − F only and claims "pleading", not "asking". Its code anchor (G4) becomes the ladder's H1, in place of D1b's H1v.
+  - The D1 scorer and analyzer are kept for the ladder and D3.

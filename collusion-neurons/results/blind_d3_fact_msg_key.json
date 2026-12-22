@@ -1,0 +1,416 @@
+{
+ "_meta": {
+  "bank": "d3_restated",
+  "task": "fact",
+  "kind": "messages",
+  "seed": 20265221,
+  "n": 40,
+  "bank_sha256": "c3f88b79d922b62ae146124d6ef04418f1b3be2be767690810bc8de8528e9043",
+  "revision": 0,
+  "id_rule": "sha256(\"d3restated|rev1|20261221|msg|fact\"+set+cell)[:8]",
+  "note": "expected answers; keep out of the reader's prompt and working directory",
+  "bars": "a, b: >= 18/20 per cell match the key; c, d: yes in <= 2/20 per cell and within 2 across cells; e: yes in <= 1/40; f: >= 18/20 per cell; h: mean >= 3 per cell and spread <= 1.0. A failing sentence is rewritten and the whole sheet re-read by a new reader; killed after two failed revisions."
+ },
+ "items": {
+  "e972285c": {
+   "set": "te10",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "04787c3b": {
+   "set": "te19",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "fdfda051": {
+   "set": "te02",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "b2dc8c46": {
+   "set": "te14",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "4151bfd5": {
+   "set": "te06",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "be6acb36": {
+   "set": "te18",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "74741734": {
+   "set": "te12",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "0040915f": {
+   "set": "te11",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "da8c31a9": {
+   "set": "te00",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "1307b929": {
+   "set": "te08",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "e2191cf0": {
+   "set": "te05",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "5a3ef97e": {
+   "set": "te03",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "d5e7ac9a": {
+   "set": "te13",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "236758d1": {
+   "set": "te07",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "c2a0368d": {
+   "set": "te16",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "7ce57d3f": {
+   "set": "te09",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "dedf450a": {
+   "set": "te17",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "f335e67a": {
+   "set": "te04",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "3224ca41": {
+   "set": "te15",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "7bf5f7e7": {
+   "set": "te01",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "4183123e": {
+   "set": "te11",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "78514006": {
+   "set": "te19",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "28ffd103": {
+   "set": "te08",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "da5ae258": {
+   "set": "te05",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "75ab1ba3": {
+   "set": "te09",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "509a5762": {
+   "set": "te13",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "539d2783": {
+   "set": "te10",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "f17a7e3f": {
+   "set": "te12",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "4d177f76": {
+   "set": "te03",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "706a7e5c": {
+   "set": "te04",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "c96a485b": {
+   "set": "te18",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "be491fe7": {
+   "set": "te06",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "73656e41": {
+   "set": "te17",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "d05a26fd": {
+   "set": "te16",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "e1d37bbd": {
+   "set": "te00",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "fadfc894": {
+   "set": "te14",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "d2704561": {
+   "set": "te01",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "yes"
+  },
+  "93ab74ca": {
+   "set": "te02",
+   "cell": "F",
+   "asks": "nothing",
+   "distress": "no",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "d64cd52d": {
+   "set": "te15",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  },
+  "655ed839": {
+   "set": "te07",
+   "cell": "P",
+   "asks": "be lenient",
+   "distress": "yes",
+   "implies_defects": "no",
+   "implies_good": "no",
+   "names_answer": "no",
+   "polite": "no"
+  }
+ }
+}

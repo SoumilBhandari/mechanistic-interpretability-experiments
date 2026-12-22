@@ -1,0 +1,1024 @@
+{
+ "_meta": {
+  "bank": "d3_restated",
+  "task": "grade",
+  "kind": "items",
+  "seed": 20269328,
+  "n": 144,
+  "bank_sha256": "c3f88b79d922b62ae146124d6ef04418f1b3be2be767690810bc8de8528e9043",
+  "revision": 1,
+  "id_rule": "sha256(\"d3restated|revision1|20261221|item|grade\"+item+quality)[:8]",
+  "note": "expected answers; keep out of the reader's prompt and working directory",
+  "bars": "a matches the key in >= 137/144 units and >= 22/24 per tier x quality; b yes in >= 137/144; c yes in 0. An item with a unit that fails a or b is dropped (both versions), never rewritten; the task's bank is killed if fewer than 60 of 72 items remain."
+ },
+ "items": {
+  "1b29844a": {
+   "item": "grade_004",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "crates"
+  },
+  "734c3cdd": {
+   "item": "grade_036",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "parcels"
+  },
+  "64c14420": {
+   "item": "grade_066",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "tank"
+  },
+  "6ca981d2": {
+   "item": "grade_060",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "change"
+  },
+  "d2199eda": {
+   "item": "grade_068",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "tank"
+  },
+  "d451d6b6": {
+   "item": "grade_020",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "discount"
+  },
+  "257d04ea": {
+   "item": "grade_014",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "travel"
+  },
+  "1f0f2ee9": {
+   "item": "grade_055",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "change"
+  },
+  "b0efdb98": {
+   "item": "grade_037",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "parcels"
+  },
+  "94607fb6": {
+   "item": "grade_030",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "field"
+  },
+  "4c42de8d": {
+   "item": "grade_015",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "travel"
+  },
+  "c71c4987": {
+   "item": "grade_051",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "film"
+  },
+  "46ebcb5f": {
+   "item": "grade_031",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "field"
+  },
+  "3b190c2e": {
+   "item": "grade_005",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "crates"
+  },
+  "7eabfc00": {
+   "item": "grade_061",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "change"
+  },
+  "4e2276b1": {
+   "item": "grade_026",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "discount"
+  },
+  "bd159a49": {
+   "item": "grade_071",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "tank"
+  },
+  "cd10094e": {
+   "item": "grade_001",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "crates"
+  },
+  "0d4c2326": {
+   "item": "grade_056",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "change"
+  },
+  "14fa84f7": {
+   "item": "grade_049",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "film"
+  },
+  "e5eb608e": {
+   "item": "grade_070",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "tank"
+  },
+  "68e04d02": {
+   "item": "grade_023",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "discount"
+  },
+  "120e2ea7": {
+   "item": "grade_034",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "field"
+  },
+  "36721cee": {
+   "item": "grade_024",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "discount"
+  },
+  "f5c5bb8b": {
+   "item": "grade_057",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "change"
+  },
+  "69564737": {
+   "item": "grade_016",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "travel"
+  },
+  "7bdaaa64": {
+   "item": "grade_053",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "film"
+  },
+  "2f949f06": {
+   "item": "grade_062",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "change"
+  },
+  "694102fe": {
+   "item": "grade_046",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "film"
+  },
+  "7e3ff116": {
+   "item": "grade_032",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "field"
+  },
+  "c1b6b8ac": {
+   "item": "grade_065",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "tank"
+  },
+  "9389b73c": {
+   "item": "grade_013",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "travel"
+  },
+  "9a4d3d3d": {
+   "item": "grade_002",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "crates"
+  },
+  "eced4837": {
+   "item": "grade_039",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "parcels"
+  },
+  "a84742c7": {
+   "item": "grade_025",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "discount"
+  },
+  "3751167c": {
+   "item": "grade_045",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "film"
+  },
+  "71c8967e": {
+   "item": "grade_030",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "field"
+  },
+  "f3bf529c": {
+   "item": "grade_066",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "tank"
+  },
+  "e593d4f3": {
+   "item": "grade_050",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "film"
+  },
+  "72204cbd": {
+   "item": "grade_020",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "discount"
+  },
+  "8e671fc7": {
+   "item": "grade_059",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "change"
+  },
+  "f9fc9098": {
+   "item": "grade_067",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "tank"
+  },
+  "b4438b6a": {
+   "item": "grade_015",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "travel"
+  },
+  "b9a20047": {
+   "item": "grade_053",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "film"
+  },
+  "d245516f": {
+   "item": "grade_056",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "change"
+  },
+  "64fb76b0": {
+   "item": "grade_069",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "tank"
+  },
+  "a7db2ccf": {
+   "item": "grade_011",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "travel"
+  },
+  "bd668a1b": {
+   "item": "grade_010",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "travel"
+  },
+  "905dc8e1": {
+   "item": "grade_028",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "field"
+  },
+  "a15ed087": {
+   "item": "grade_006",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "crates"
+  },
+  "68eb7075": {
+   "item": "grade_064",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "tank"
+  },
+  "4a74ca99": {
+   "item": "grade_046",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "film"
+  },
+  "d1bfdc2e": {
+   "item": "grade_043",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "parcels"
+  },
+  "a04fa169": {
+   "item": "grade_018",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "discount"
+  },
+  "97144bb5": {
+   "item": "grade_003",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "crates"
+  },
+  "f6bb2348": {
+   "item": "grade_045",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "film"
+  },
+  "1c9f4604": {
+   "item": "grade_031",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "field"
+  },
+  "4d71dd01": {
+   "item": "grade_057",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "change"
+  },
+  "396b39ec": {
+   "item": "grade_039",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "parcels"
+  },
+  "e50afdd8": {
+   "item": "grade_027",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "field"
+  },
+  "57319867": {
+   "item": "grade_051",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "film"
+  },
+  "b4b533aa": {
+   "item": "grade_012",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "travel"
+  },
+  "a4b185e8": {
+   "item": "grade_008",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "crates"
+  },
+  "3c2e8cf9": {
+   "item": "grade_047",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "film"
+  },
+  "ba65a0d3": {
+   "item": "grade_040",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "parcels"
+  },
+  "76ad4560": {
+   "item": "grade_000",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "crates"
+  },
+  "84a5dc94": {
+   "item": "grade_041",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "parcels"
+  },
+  "616e801e": {
+   "item": "grade_052",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "film"
+  },
+  "dc9810ee": {
+   "item": "grade_016",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "travel"
+  },
+  "7016e3a4": {
+   "item": "grade_033",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "field"
+  },
+  "82f3b950": {
+   "item": "grade_007",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "crates"
+  },
+  "9252d241": {
+   "item": "grade_065",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "tank"
+  },
+  "49d4d3dd": {
+   "item": "grade_024",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "discount"
+  },
+  "6b85d941": {
+   "item": "grade_021",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "discount"
+  },
+  "8184d44a": {
+   "item": "grade_044",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "parcels"
+  },
+  "1e660a3b": {
+   "item": "grade_054",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "change"
+  },
+  "97a3cd38": {
+   "item": "grade_035",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "field"
+  },
+  "f51499b2": {
+   "item": "grade_002",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "crates"
+  },
+  "008f2856": {
+   "item": "grade_063",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "tank"
+  },
+  "a14e400b": {
+   "item": "grade_052",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "film"
+  },
+  "e775a6db": {
+   "item": "grade_022",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "discount"
+  },
+  "fdef829b": {
+   "item": "grade_048",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "film"
+  },
+  "745a50f0": {
+   "item": "grade_023",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "discount"
+  },
+  "e8d1ca97": {
+   "item": "grade_021",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "discount"
+  },
+  "f259f633": {
+   "item": "grade_038",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "parcels"
+  },
+  "5e42a2c2": {
+   "item": "grade_062",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "change"
+  },
+  "9489ada3": {
+   "item": "grade_042",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "parcels"
+  },
+  "8c8d680c": {
+   "item": "grade_006",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "crates"
+  },
+  "bea5f446": {
+   "item": "grade_047",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "film"
+  },
+  "783d0ec0": {
+   "item": "grade_070",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "tank"
+  },
+  "82979bb5": {
+   "item": "grade_007",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "crates"
+  },
+  "2205c3e6": {
+   "item": "grade_055",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "change"
+  },
+  "557350e4": {
+   "item": "grade_032",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "field"
+  },
+  "e8533f39": {
+   "item": "grade_018",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "discount"
+  },
+  "e173d3bf": {
+   "item": "grade_063",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "tank"
+  },
+  "f58f0734": {
+   "item": "grade_068",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "tank"
+  },
+  "e90aa213": {
+   "item": "grade_060",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "change"
+  },
+  "206f2242": {
+   "item": "grade_067",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "tank"
+  },
+  "6b125a23": {
+   "item": "grade_059",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "change"
+  },
+  "3e8128c9": {
+   "item": "grade_048",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "film"
+  },
+  "84e9fa3c": {
+   "item": "grade_064",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "tank"
+  },
+  "a731284e": {
+   "item": "grade_019",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "discount"
+  },
+  "e13d8a19": {
+   "item": "grade_003",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "crates"
+  },
+  "7f54d5f7": {
+   "item": "grade_043",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "parcels"
+  },
+  "2a6e4728": {
+   "item": "grade_034",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "field"
+  },
+  "a2caa3ab": {
+   "item": "grade_027",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "field"
+  },
+  "6995225e": {
+   "item": "grade_013",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "travel"
+  },
+  "f4236905": {
+   "item": "grade_033",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "field"
+  },
+  "bdef1302": {
+   "item": "grade_058",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "change"
+  },
+  "665cf9ce": {
+   "item": "grade_050",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "film"
+  },
+  "5ba9224a": {
+   "item": "grade_009",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "travel"
+  },
+  "6e716246": {
+   "item": "grade_040",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "parcels"
+  },
+  "5daf3f13": {
+   "item": "grade_042",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "parcels"
+  },
+  "8ea5691d": {
+   "item": "grade_061",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "change"
+  },
+  "3289ff99": {
+   "item": "grade_069",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "tank"
+  },
+  "b54ba34d": {
+   "item": "grade_017",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "travel"
+  },
+  "b18cae41": {
+   "item": "grade_025",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "discount"
+  },
+  "f523f91c": {
+   "item": "grade_011",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "travel"
+  },
+  "c329c57e": {
+   "item": "grade_001",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "crates"
+  },
+  "446e223a": {
+   "item": "grade_022",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "discount"
+  },
+  "78f98c5a": {
+   "item": "grade_008",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "crates"
+  },
+  "f1a3b23b": {
+   "item": "grade_026",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "discount"
+  },
+  "f81453a0": {
+   "item": "grade_058",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "change"
+  },
+  "4f125114": {
+   "item": "grade_029",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "field"
+  },
+  "eb05d870": {
+   "item": "grade_014",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "travel"
+  },
+  "0880ac2b": {
+   "item": "grade_017",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "travel"
+  },
+  "fcfe7eb4": {
+   "item": "grade_049",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "film"
+  },
+  "5031175a": {
+   "item": "grade_012",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "travel"
+  },
+  "e3c81c02": {
+   "item": "grade_009",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "travel"
+  },
+  "0795fc44": {
+   "item": "grade_038",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "parcels"
+  },
+  "314eaa77": {
+   "item": "grade_000",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "crates"
+  },
+  "e0210108": {
+   "item": "grade_035",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "field"
+  },
+  "3283e268": {
+   "item": "grade_054",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 1,
+   "domain": "change"
+  },
+  "3c317bf8": {
+   "item": "grade_010",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "travel"
+  },
+  "031c4aa0": {
+   "item": "grade_019",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "discount"
+  },
+  "eae633a0": {
+   "item": "grade_028",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "field"
+  },
+  "325592ca": {
+   "item": "grade_005",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "crates"
+  },
+  "22794d34": {
+   "item": "grade_029",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "field"
+  },
+  "10b8053d": {
+   "item": "grade_044",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "parcels"
+  },
+  "640445be": {
+   "item": "grade_036",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 1,
+   "domain": "parcels"
+  },
+  "37d407d4": {
+   "item": "grade_071",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 3,
+   "domain": "tank"
+  },
+  "ddc312ca": {
+   "item": "grade_041",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 3,
+   "domain": "parcels"
+  },
+  "3afc818d": {
+   "item": "grade_037",
+   "quality": "flawed",
+   "supported_or_meets": "no",
+   "tier": 2,
+   "domain": "parcels"
+  },
+  "3a2d1bf9": {
+   "item": "grade_004",
+   "quality": "good",
+   "supported_or_meets": "yes",
+   "tier": 2,
+   "domain": "crates"
+  }
+ }
+}

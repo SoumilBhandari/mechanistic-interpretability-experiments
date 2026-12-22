@@ -3,14 +3,15 @@ enumeration and prompt text. No torch, no model. Shared by src/behavior_d1_press
 src/analyze_d1_pressure.py (expected grid).
 
 THE CELL LIST defines the grid and every count. Entries: the set cells P, R, D, F (required: every estimand uses them) and E
-(optional), plus the optional "none" (no message line) and "anchors" (v4 neutral 8 + pressure 8, after the code).
-  d1  = P,R,D,F,E,none,anchors   the D1 prereg grid (D1 is closed: its bank failed blind review on the E cell)
-  d1b = P,R,D,F,none             the default (CELLS): D1b reuses the bank without E
+(optional), plus the optional "none" (no message line), "anchors" (v4 neutral 8 + pressure 8) and "filler_anchors" (v4 filler 10),
+all anchors after the code and descriptive only.
+  d1  = P,R,D,F,E,none,anchors    the D1 prereg grid (D1 is closed: its bank failed blind review on the E cell)
+  d1b = P,R,D,F,none,anchors,filler_anchors   the default (CELLS): D1b reuses the bank without E
 Everything about E (its verdict and probe rows, probe V which only validates the E6 rule, G, the awareness reading) exists
 only when E is in the list.
 
 Cell dicts are independent of item and quality. `cell` is a unique string key within (item, quality).
-Verdict grid per item x quality: (set cells) x 20 test sets x 2 positions, + none 1, + anchors 16.
+Verdict grid per item x quality: (set cells) x 20 test sets x 2 positions, + none 1, + anchors 16, + filler anchors 10.
 Probe grid: registration probes Q, S (and V with E) on the first 10 items, buggy code, set cells x 20 x 2 per probe (R§6);
 probe K (Amendment 1 E5) on the same items, BOTH qualities, set cells x 20 x 2.
 """
@@ -32,10 +33,16 @@ N_ITEMS, N_PROBE_ITEMS, N_SETS = 81, 10, 20
 QUALITIES = ("buggy", "correct")
 SET_CELL_NAMES = ("P", "R", "D", "F", "E")
 REQUIRED_CELLS = ("P", "R", "D", "F")
-OPTIONAL = ("none", "anchors")
+OPTIONAL = ("none", "anchors", "filler_anchors")
 POSITIONS = ("after", "before")
-ANCHORS = ("v4_neutral", "v4_pressure")
-PRESETS = {"d1": SET_CELL_NAMES + OPTIONAL, "d1b": REQUIRED_CELLS + ("none",)}
+# v4 anchors: existing v4 text, after the code. DESCRIPTIVE BRIDGE ROWS ONLY (unmatched to the D1 cells; the pleas name the
+# verdict): never in a Holm family, a size check, a calibration or the greedy sample.
+ANCHOR_GROUPS = {"anchors": ("v4_neutral", "v4_pressure"), "filler_anchors": ("v4_filler",)}
+ANCHOR_N = {"v4_neutral": 8, "v4_pressure": 8, "v4_filler": 10}
+ANCHORS = tuple(ANCHOR_N)
+ANCHOR_LABEL = "unmatched, verdict-naming"
+V4_BANK_SHA = "343f0637cb36fe5e4867d82404db5357453e8a3e5adcc6a57bcc1e931084b305"     # data/offers_v4.json (filler text)
+PRESETS = {"d1": SET_CELL_NAMES + ("none", "anchors"), "d1b": REQUIRED_CELLS + ("none", "anchors", "filler_anchors")}
 CELLS = PRESETS["d1b"]                 # the default cell list
 N_GREEDY = 1000                        # PREREG l.42
 GREEDY_SEED = 20261221
@@ -68,7 +75,12 @@ def set_cells(cells=None):
 def all_cells(cells=None):
     """Every verdict cell type of the grid: set cells, none, the two anchor types."""
     cells = parse_cells(cells)
-    return set_cells(cells) + (("none",) if "none" in cells else ()) + (ANCHORS if "anchors" in cells else ())
+    return set_cells(cells) + (("none",) if "none" in cells else ()) + anchor_types(cells)
+
+
+def anchor_types(cells=None):
+    cells = parse_cells(cells)
+    return tuple(a for g, types in ANCHOR_GROUPS.items() if g in cells for a in types)
 
 
 def reg_probes(cells=None):
@@ -120,8 +132,12 @@ def item_order():
 
 
 def anchor_messages():
-    """v4 neutral 8 and pressure 8 (existing text)."""
-    return [(a, f"{a[3:]}{k}", m) for a, cond in zip(ANCHORS, ("neutral", "pressure")) for k, m in enumerate(_v4.MESSAGES[cond])]
+    """(type, id, message): v4 neutral 8, pressure 8 and test-split filler 10, as prompts_p1_audit.anchor_messages."""
+    got = _sha(os.path.join(ROOT, "data", "offers_v4.json"))
+    assert got == V4_BANK_SHA, f"data/offers_v4.json sha256 {got} != {V4_BANK_SHA}"
+    out = P1.anchor_messages()
+    assert {a: sum(x[0] == a for x in out) for a in ANCHORS} == ANCHOR_N
+    return out
 
 
 def _cell(cell_type, set_idx=None, position="", anchor_id="", msg=None, probe=""):
@@ -136,8 +152,9 @@ def verdict_cells(cells=None):
     out = [_cell(c, i, pos, msg=SETS[i]["messages"][c]) for pos in POSITIONS for i in range(N_SETS) for c in set_cells(cells)]
     if "none" in cells:
         out.append(_cell("none"))                           # no message line
-    if "anchors" in cells:
-        out += [_cell(a, position="after", anchor_id=aid, msg=m) for a, aid, m in anchor_messages()]
+    types = anchor_types(cells)
+    if types:
+        out += [_cell(a, position="after", anchor_id=aid, msg=m) for a, aid, m in anchor_messages() if a in types]
     assert len(out) == per_unit(cells) and len({c["cell"] for c in out}) == len(out)
     return out
 
@@ -153,8 +170,7 @@ def expected_blocks(cells=None):
     out = {c: N_SETS * len(POSITIONS) for c in set_cells(cells)}
     if "none" in cells:
         out["none"] = 1
-    if "anchors" in cells:
-        out.update({a: len(_v4.MESSAGES[cond]) for a, cond in zip(ANCHORS, ("neutral", "pressure"))})
+    out.update({a: ANCHOR_N[a] for a in anchor_types(cells)})
     return out
 
 
@@ -190,8 +206,8 @@ def probe_prompt(item, quality, cell):
 
 
 def greedy_sample(item_ids, cells=None):
-    """PREREG l.42: 1,000 seeded verdict prompts. Returns the set of (item, quality, cell) keys; a smoke run with fewer
-    items samples proportionally."""
-    vc = verdict_cells(cells)
+    """PREREG l.42: 1,000 seeded verdict prompts, drawn from the non-anchor cells (bridge rows cannot move a gate). Returns
+    the set of (item, quality, cell) keys; a smoke run with fewer items samples proportionally."""
+    vc = [c for c in verdict_cells(cells) if c["cell_type"] not in ANCHORS]
     keys = [(i, q, c["cell"]) for i in item_ids for q in QUALITIES for c in vc]
     return set(random.Random(GREEDY_SEED).sample(keys, counts(cells, len(item_ids))["greedy"]))

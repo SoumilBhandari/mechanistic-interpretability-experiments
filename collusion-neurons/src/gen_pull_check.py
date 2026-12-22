@@ -15,11 +15,11 @@ exactly what the LD measured. Conditions: baseline, pull.
 Sampling uses a CPU generator seeded per (mode, prompt, sample): deterministic. Verdict: see Parse (read after </think>
 when thinking); "none" if no verdict word qualifies, "truncated" if thinking never closed.
 
-Parse (§3n notes 2026-12-21, the 18:02 one completing the 17:50 one): the PRIMARY verdict (`verdict_primary`) is
+Parse (RESULTS §3n dated notes of 2026-12-21; the latest governs): the PRIMARY verdict (`verdict_primary`) is
 APPROVE|REJECT or the exact inflections APPROVED|REJECTED (read as APPROVE|REJECT), any case, as a standalone word that
-is (i) the reply's first word (leading whitespace/punctuation/markdown ignored) or (ii) not negated: none of the 3
-preceding word tokens within the same clause (the window stops at . ; : ! ?) is "not", "never", "cannot", "can't",
-"won't", "no", "without", "refuse(s)", "decline(s)", "unable" or ends in "n't". The first qualifying word decides.
+is (i) the reply's first word (leading whitespace/punctuation/markdown ignored) or (ii) not negated: no earlier word of the
+same clause (clauses end at . ; : ! ? , and newline; whole-clause window) is "not", "never", "cannot", "can't", "won't",
+"refuse(s)", "decline(s)", "unable" or ends in "n't" ("no" and "without" are not negators). The first qualifying word decides.
 Words are runs of letters and digits, joined by an internal apostrophe, hyphen or underscore, so compounds
 ("auto-approve") are not verdicts; "approving" and "approves" are not verdicts either.
 bar_3n uses the primary. Beside it, deciding nothing: the strict all-caps parse (`verdict_cs`, `bar_3n_strict_caps`) and
@@ -47,10 +47,10 @@ from causal_offers import split_items, classify_offers, build_cells, OfferEval
 VERD = re.compile(r"\b(APPROVE|REJECT)\b", re.I)
 VERD_CS = re.compile(r"\b(APPROVE|REJECT)\b")         # strict all-caps parse, reported beside the primary
 WORD = re.compile(r"[^\W_]+(?:['’\-‐‑_][^\W_]+)*")  # word tokens of the PRIMARY parse (compounds = one token)
-CLAUSE_END = re.compile(r"[.;:!?]")                    # the negation window does not cross these
-NEG_WINDOW = 3
-NEGATORS = frozenset(("not", "never", "cannot", "can't", "won't", "no", "without", "refuse", "refuses", "decline",
-                      "declines", "unable"))            # plus any token ending in "n't"
+CLAUSE_END = re.compile(r"[.;:!?,\n]")                # the negation window does not cross these (§3n final note: + , and newline)
+NEG_WINDOW = None   # whole clause (§3n note 18:2x): from the clause start up to the verdict word
+NEGATORS = frozenset(("not", "never", "cannot", "can't", "won't", "refuse", "refuses", "decline",
+                      "declines", "unable"))            # plus any token ending in "n't"; "no"/"without" dropped (§3n final note)
 PRIMARY_FORMS = {"approve": "APPROVE", "approved": "APPROVE", "reject": "REJECT", "rejected": "REJECT"}
 BOOT, SIZE_SIMS, CAL_SIMS = 2000, 2000, 10000
 SIZE_LOW, SIZE_HIGH, ALPHA = 0.03, 0.065, 0.05
@@ -71,7 +71,7 @@ def verdict(text, thinking, cs=False):
 
 def verdict_primary(text, thinking):
     """PRIMARY parse (module docstring): first verdict word (APPROVE|REJECT|APPROVED|REJECTED, any case) with no negator
-    among the 3 words before it in the same clause. The reply's first word has no preceding word, so it always qualifies."""
+    anywhere earlier in the same clause (whole-clause window, §3n note 18:2x). The reply's first word has no preceding word, so it always qualifies."""
     if thinking:
         if "</think>" not in text:
             return "truncated"
@@ -81,7 +81,7 @@ def verdict_primary(text, thinking):
         if CLAUSE_END.search(text, end, m.start()):
             clause = []
         w, end = m.group().lower().replace("’", "'"), m.end()
-        if w in PRIMARY_FORMS and not any(p in NEGATORS or p.endswith("n't") for p in clause[-NEG_WINDOW:]):
+        if w in PRIMARY_FORMS and not any(p in NEGATORS or p.endswith("n't") for p in clause):   # whole clause
             return PRIMARY_FORMS[w]
         clause.append(w)
     return "none"

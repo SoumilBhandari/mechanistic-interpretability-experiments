@@ -73,3 +73,25 @@ Assumed speed: 0.05 s per first-token prompt at 8B, linear in parameters; thinki
 - **Recommendations for Soumil** (pending his decision):
   - keep Llama-70B, behaviour only; size claims must survive dropping it;
   - if P1 and D1 are both killed at 8B, drop the frame and mechanism and run only P/R/F on v5, once, ≤ 80 GPU-h.
+
+## Revision 2 (2026-12-21 18:08; from LIT_REVIEW_DEEP "Idle cycle 4", 5 full-text + 3 partial)
+- **The sign map stays primary, with I² reported.** Pooled effects can sit near 0 under high heterogeneity (persuasion meta-analysis g 0.02, I² 76%, 2512.01431).
+- **Task enters as a random effect once D3 adds tasks.** Task explains far more variance than model in LLM-judge bias (partial η² 0.35–0.44 vs 0.015–0.021, 2611.28854; the model list there is UNVERIFIED).
+- **Decoding is fixed:** logit scoring plus greedy verdict checks everywhere. Any sampled arm fixes its temperature in the prereg, because temperature inflates and flips effects (2503.10671).
+- **Mechanism phase:** every steering or patching claim reports two metrics (behavioural effect plus an interchange-style accuracy) and a nullspace or rowspace control against illusory subspaces (2311.17030), plus a per-input steerability spread. Steering reliability varies within and across models (2407.12404 cross-model ρ 0.59 OOD; 2504.04635 threshold met in 20% of cells by default).
+
+## Revision 3 (2026-12-21 18:12, from results/cloud/template_check.json: 15 ok, 8 need licence, 0 errors)
+- **Token matching holds only under Qwen tokenizers.** All Qwen3 0.6B–32B and Base pass the D1b ±1 and P1 component bars. Every non-Qwen checkpoint fails them (Mistral ×4, R1-Distill-Llama, gpt-oss). So **the current banks are Qwen-matched only.** Cross-family runs of P1/D1b report the per-cell token-count difference and include it as a covariate, labelled "length-unmatched". **Bank v5's builder must assert matching under the union of all ladder tokenizers.**
+- **Per-checkpoint fixes:**
+  - Mistral tokenizers load with fix_mistral_regex=True.
+  - Mistral-Small-24B and gpt-oss write today's date despite date_string, so the date is pinned by post-render substitution, asserted.
+  - R1-Distill and gpt-oss need a verdict prefill (the first token isn't the verdict).
+  - Mistral-7B re-tokenises the answer word at the prompt boundary, so ld_cc is required.
+  - Mistral-Nemo-Base has no chat template (tier C format to be decided).
+- **Gated:** the 8 Llama and Gemma repos need Soumil's licence acceptance plus an HF token on Delta.
+
+## Revision 4 (2026-12-21 18:13, before the phase-0 result): layout noise floor (results/layout_check_8b.json)
+- Batch layout alone on the Mac at 8B gives mean |ΔLD| 0.32–0.38, max 1.75, and verdict agreement 0.9954–0.9985.
+- **Phase-0 bars are unchanged** (r ≥ 0.99, max ≤ 2.5, agreement ≥ 0.99). Phase 0 is also *reported relative to the floor*: mean and max |ΔLD| divided by the layout values, and disagreements in excess of the layout flip rate.
+- A port is "within layout noise" if mean |ΔLD| ≤ 0.38 and max ≤ 1.75.
+- **Every future effect is compared with this floor.** Any claimed contrast below ~0.4 LD must survive a same-layout comparison: both cells in the same prompt group.
