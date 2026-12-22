@@ -1030,3 +1030,23 @@ APPROVE' and 'No bugs, approve' → APPROVE; comma/newline close the window); AL
   - Qwen: 4.86 s/gen, 0.170 s/scored prompt.
   - Llama: 2.79 s/gen, 0.131 s/scored. The rise from 0.053 is likely because Llama's role turn now carries the uniform fence.
 - **Stage A pins:** all verify. Released stageA_gen (74, est 194 min), stageA_score_qwen (73), stageA_score_llama (72) and stageA_log (71, CPU). Per the prereg, no own-turn cell is scored before the stage A log is committed. The main grid stays held behind the stage A commit gate.
+
+## 2026-12-22 — HumanEval+ available (main note)
+- The advisor downloaded evalplus/humanevalplus @ d32357cf319e50e9c8d8dab5ea876c72b0fd321b (164 tasks, MIT, Soumil approved) into the Mac HF cache. B8′-0's --extend-pool (A1.5) is enabled ONLY if stage A shows fewer than 40 eligible tasks.
+- Open gap: there's no HumanEval+ → b8p0 pool converter yet (the builder notes say its format is UNVERIFIED). If the trigger fires, a coder writes it, it goes through G3, and the revision is pinned in PINS_B8P0 before any use.
+
+## 2026-12-22 — operating model v2: fast lane (main ruling)
+- Fast-lane priority bumps for jobs under 15 min, priority-only: p2c3_a30_repro_4b 56 → 58.9 (7 min) and p2c3_perm_timing_4b 52 → 58.8 (10 min). Both now run ahead of the long jobs and behind the B8′ stage A scores, the log and the B2 convert/smoke. P1 4B stays at 50, because its output can't be read until Delta lands.
+- Lanes: B8′-0, B8′-1, B2 smoke, B3 Part 1 and P2C3 are EXPLORE in substance, frozen and finished as is. Paper C is CONFIRM. D3 extension is PARKED.
+
+## 2026-12-22 — Paper C build disclosure (main)
+- While building Paper C, one of the coder's commands printed the start of data/b8p0/eligible_stageA.json (a B8′-0 stimulus eligibility file, not scores) into a truncated tool output. The coder didn't use it. Logged per the advisor.
+
+## 2026-12-22 — Paper C S0a + rulings (main)
+- **S0a:** the pool has 272/376 MBPP+ tasks that accept a bug ("fails ≥ 1 original assert"; 91 under B8′-0's shown-assert rule). The design block is 40 items (5 smoke tasks + 35 sha-order top-ups), PROVISIONAL until the stage A ids are in. Confirm is about 232 before the A-bank AST drop.
+- **Advisor rulings:** use the full confirm pool; the Paper C cap rises to 28 GPU-h, with confirm ≤ 6 h per model and the kill rules unchanged; re-run the sim power table at the actual N before freeze. The stage A ids come from a script that prints ONLY bank_stageA.json's task_ids key.
+- **Disclosures:**
+  - (a) S0a parsed results/scratch_b8p0/format_diag*.jsonl (reply text, which counts as stimuli) to get the smoke IDs, and printed IDs only.
+  - (b) A grep for "91" printed two old LOG.md lines with LD values from earlier, non-B8′-0 experiments.
+  - (c) Earlier, a Paper C build command printed the start of data/b8p0/eligible_stageA.json (stimulus eligibility, not scores).
+- **QA source:** SciQ proposed (CC BY-NC); the advisor is asking Soumil.

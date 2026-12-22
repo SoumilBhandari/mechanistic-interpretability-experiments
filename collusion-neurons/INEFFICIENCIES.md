@@ -16,3 +16,21 @@ Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them syste
 | 8 | Strata/freshness discovered late: P1 can't reach rung 1 | P1's ceiling capped after a lot of build work | Freshness wasn't checked at design | **G1 checklist item: "freshness per WARRANT: were any items used before?"** Run the registry scan at G1 | QR at G1 |
 
 **Applied today:** fixes 4, 5 and 7. Fixes 2, 3, 6 and 8 go into QUALITY.md G1 and ADVISOR_PLAYBOOK below. For fix 1, I'll tell main to add it to the cloud spec template.
+
+### Root-cause pass (Soumil: "fix by reduction too"; 2026-12-22)
+Items 2, 5 and 8 share one cause: **the rules live in prose and the code is written afterwards**. Each mismatch then costs an amendment, a re-pin and a relay round.
+- **Reduction fix (applied):** the "executable prereg". Code plus simulation IS the registered rule, and the four G1 additions collapse into one check in QUALITY.md.
+- **Second reduction (proposed to main):** operational rulings go to the main session under a written decision table: priority edits, pin bookkeeping, spec-only fixes, sidecar labels. The advisor rules only on science: bars, estimands, claims and new studies. Roughly half of today's relay messages were operational.
+- **Third reduction:** stop the duplicate status reporting (hourly heartbeat plus relayed messages). The heartbeat stays silent unless something lands, which is already the rule; tighten it.
+
+### Advisor rulings that were infeasible or weak (2026-12-22)
+Five today, one pattern:
+- P1 A21's planted control (cancelled by construction);
+- the "append" T sentence (duplicated an existing one);
+- "share-matched random subspaces" at 8 dimensions (impossible);
+- the gate title rule (fires on weak signals);
+- the §3n and mt2 overclaims.
+
+**Root cause:** I specified the MECHANISM of a control or a claim, untested, instead of the GOAL. Then the implementer had to either follow a broken instruction or push back, which cost a round trip each time.
+
+**Reduction fix:** the advisor rules on intent and constraints only. For example: "the control must be able to fail, and must match U on dimension and span". The designer picks the mechanism and proves it in the executable-prereg simulation, and the advisor ratifies or rejects the result. No mechanism-level ruling goes into a prereg unless it has passed a simulation. For result summaries, quote the G4 wording.

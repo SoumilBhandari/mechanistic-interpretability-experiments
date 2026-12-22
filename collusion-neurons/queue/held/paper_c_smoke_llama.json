@@ -1,0 +1,23 @@
+{
+  "id": "paper_c_smoke_llama",
+  "priority": 20,
+  "deps": [],
+  "cmd": "(echo \"695f70a4f687ac8b06b1055efd91d56b1457c43df664a419bc1cbffcde974c9f  src/paper_c_score.py\" | shasum -a 256 -c || exit 1) && (echo \"d79ac5a2caeb016d8a18e08ec9f7aee8fa7e4f74675458120349b9b8147b14b9  src/paper_c_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"8feb54a626207f8ec697a0c62e10d174ec54ca9df578bce55708341b99611e76  data/paper_c/prompts.json\" | shasum -a 256 -c || exit 1) && nice -n 10 .venv/bin/python -B src/paper_c_score.py smoke --model llama --out results/paper_c/smoke",
+  "log": "results/paper_c_smoke_llama.log",
+  "est_min": 4,
+  "gpu": true,
+  "expect": [
+    "results/paper_c/smoke/smoke_llama_bf16.json"
+  ],
+  "outputs": [],
+  "decision_rule": "Wiring only, no verdict and no label: the scorer loads the pinned revision and its three forward paths (full, cached prefix, grouped) run on toy strings; max |dLD| against the full forward is recorded (bf16 on MPS, so no 0.01 bar applies here). NOT a registered Paper C cell: no Paper C item or wording is scored (the registered cells are Delta A40).",
+  "added": "2026-12-22T10:00:00",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "PAPER_PLAN: Paper C, CONFIRM, T2",
+    "HELD: main moves it to pending/ after G3; optional (the Delta design block does not depend on it).",
+    "Mistral weights are not on the Mac, so there is no Mistral smoke.",
+    "bf16 only: an 8B fp32 load would swap on the 36 GB Mac (estimate).",
+    "Pins: re-make after any edit of the pinned files."
+  ]
+}

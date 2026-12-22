@@ -33,3 +33,5 @@
   - The -interactive QOS allows only one queued job per user (QOSMaxSubmitJobPerUserLimit).
   - Chain dependent jobs with `--dependency=afterok:<id>`.
 - **Do not `git pull` on Delta while a job pinned to EXPECT_SHA is queued.** The job asserts the checkout HEAD.
+
+- **HF downloads on Delta:** `hf download --include '<glob>'` silently matched nothing for Mistral-7B-Instruct-v0.3 (2026-12-22). Pass explicit filenames (e.g. `model-00001-of-00003.safetensors …`), then list the snapshot to confirm every shard is present before submitting a job.

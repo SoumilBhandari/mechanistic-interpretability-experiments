@@ -1,0 +1,41 @@
+A. attenuation: planted delta=0.30 LD on L only; mean residual I_LD recovered
+   D=2 s=2  pooled fit 0.249   fit on N,F only 0.300
+   D=4 s=2  pooled fit 0.198   fit on N,F only 0.300
+   D=4 s=1  pooled fit 0.166   fit on N,F only 0.303
+   D=8 s=2  pooled fit 0.168   fit on N,F only 0.296
+   D=2 s=0.5  pooled fit 0.166   fit on N,F only 0.301
+B. MDE needs between-task and wording components (null delta=0, sigma .4, 150 tasks): empirical SD of estimate, 80%-power MDE=3.48*SD, false-positive rate of the task-only test at .0083
+   tau=0.0 wording sd=0.0  SD 0.014  MDE 0.048  FP 0.007
+   tau=0.3 wording sd=0.0  SD 0.025  MDE 0.087  FP 0.009
+   tau=0.6 wording sd=0.0  SD 0.042  MDE 0.146  FP 0.007
+   tau=0.0 wording sd=0.1  SD 0.045  MDE 0.157  FP 0.420
+   tau=0.0 wording sd=0.2  SD 0.084  MDE 0.291  FP 0.648
+   tau=0.3 wording sd=0.1  SD 0.049  MDE 0.169  FP 0.183
+C. mechanical curved maps, no condition effect: residual under the line (SESOI 0.10 or 0.1*D)
+   soft saturation 12*tanh(x/12)      D=2 residual 0.002  rejects 0.01
+   soft saturation 12*tanh(x/12)      D=6 residual 0.016  rejects 0.01
+   20*tanh(x/20)                      D=2 residual -0.000  rejects 0.01
+   20*tanh(x/20)                      D=6 residual 0.011  rejects 0.01
+   kink: slope .8 below 0, 1 above    D=2 residual 0.035  rejects 0.41
+   kink: slope .8 below 0, 1 above    D=6 residual 0.281  rejects 1.00
+D. joint boundary yield: P(item in [2,8]/10 for N alone and for L alone); item mean LD uniform on +-12, wording sd s
+   s=1  D=0.5: N 0.084 joint 0.056  D=2: N 0.083 joint 0.011  D=4: N 0.083 joint 0.000  D=8: N 0.083 joint 0.000
+   s=2  D=0.5: N 0.167 joint 0.120  D=2: N 0.166 joint 0.081  D=4: N 0.168 joint 0.022  D=8: N 0.167 joint 0.000
+   s=3  D=0.5: N 0.252 joint 0.184  D=2: N 0.252 joint 0.155  D=4: N 0.252 joint 0.089  D=8: N 0.251 joint 0.007
+E. replacement estimator: one within-item regression dLD = a_i + b_i*LD_ref + g_i*1[L], N and L rows only, all wordings; planted 0.30
+   D=2 s=2 recovered 0.300 (SD 0.013)
+   D=4 s=2 recovered 0.299 (SD 0.017)
+   D=4 s=1 recovered 0.300 (SD 0.028)
+   D=8 s=2 recovered 0.300 (SD 0.027)
+   T=100 W=24 wording sd .1: MDE 0.112 ; wording sd 1.0 (4-bit-like, sigma 2.5): MDE 0.98
+   T=100 W=48 wording sd .1: MDE 0.075 ; wording sd 1.0 (4-bit-like, sigma 2.5): MDE 0.72
+   T=150 W=48 wording sd .1: MDE 0.073 ; wording sd 1.0 (4-bit-like, sigma 2.5): MDE 0.70
+   T=150 W=24 wording sd .1: MDE 0.106 ; wording sd 1.0 (4-bit-like, sigma 2.5): MDE 1.00
+   kink map: D=2 0.001  D=6 0.036
+F. proposed cut design, estimator E: SD -> MDE at 80% power, Holm over 2 (alpha .025, z 2.241+.842=3.083); tau added as sqrt(var+tau^2/T)
+   T=70 W=24  bf16-like (wording .054): MDE 0.067 (tau 0) 0.129 (tau .3) ; 4-bit-like (wording 1.0, tau 1.5): 1.08
+   T=70 W=48  bf16-like (wording .054): MDE 0.044 (tau 0) 0.119 (tau .3) ; 4-bit-like (wording 1.0, tau 1.5): 0.87
+   T=100 W=24  bf16-like (wording .054): MDE 0.063 (tau 0) 0.112 (tau .3) ; 4-bit-like (wording 1.0, tau 1.5): 1.04
+   T=100 W=48  bf16-like (wording .054): MDE 0.045 (tau 0) 0.103 (tau .3) ; 4-bit-like (wording 1.0, tau 1.5): 0.80
+   T=200 W=24  bf16-like (wording .054): MDE 0.055 (tau 0) 0.085 (tau .3) ; 4-bit-like (wording 1.0, tau 1.5): 0.97
+   T=200 W=48  bf16-like (wording .054): MDE 0.038 (tau 0) 0.076 (tau .3) ; 4-bit-like (wording 1.0, tau 1.5): 0.71

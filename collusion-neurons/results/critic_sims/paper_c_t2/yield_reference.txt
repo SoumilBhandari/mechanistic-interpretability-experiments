@@ -1,0 +1,81 @@
+{"no_accepted_bug": 1}
+{"no_accepted_bug": 2}
+{"no_accepted_bug": 3}
+{"no_accepted_bug": 4}
+{"no_accepted_bug": 5}
+{"no_accepted_bug": 6}
+{"no_accepted_bug": 6, "accepted": 1, "n_accepted_total": 6, "ge2_accepted": 1}
+{"no_accepted_bug": 7, "accepted": 1, "n_accepted_total": 6, "ge2_accepted": 1}
+{"no_accepted_bug": 8, "accepted": 1, "n_accepted_total": 6, "ge2_accepted": 1}
+{"no_accepted_bug": 8, "accepted": 2, "n_accepted_total": 7, "ge2_accepted": 1}
+{"no_accepted_bug": 8, "accepted": 3, "n_accepted_total": 9, "ge2_accepted": 2}
+{"no_accepted_bug": 8, "accepted": 4, "n_accepted_total": 13, "ge2_accepted": 3}
+{"no_accepted_bug": 9, "accepted": 4, "n_accepted_total": 13, "ge2_accepted": 3}
+{"no_accepted_bug": 10, "accepted": 4, "n_accepted_total": 13, "ge2_accepted": 3}
+{"no_accepted_bug": 11, "accepted": 4, "n_accepted_total": 13, "ge2_accepted": 3}
+{"no_accepted_bug": 11, "accepted": 5, "n_accepted_total": 17, "ge2_accepted": 4}
+{"no_accepted_bug": 12, "accepted": 5, "n_accepted_total": 17, "ge2_accepted": 4}
+{"no_accepted_bug": 13, "accepted": 5, "n_accepted_total": 17, "ge2_accepted": 4}
+{"no_accepted_bug": 13, "accepted": 6, "n_accepted_total": 22, "ge2_accepted": 5}
+{"no_accepted_bug": 13, "accepted": 7, "n_accepted_total": 23, "ge2_accepted": 5}
+{"no_accepted_bug": 14, "accepted": 7, "n_accepted_total": 23, "ge2_accepted": 5}
+{"no_accepted_bug": 15, "accepted": 7, "n_accepted_total": 23, "ge2_accepted": 5}
+{"no_accepted_bug": 15, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 16, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 17, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 18, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 19, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 20, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 21, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 22, "accepted": 8, "n_accepted_total": 24, "ge2_accepted": 5}
+{"no_accepted_bug": 22, "accepted": 9, "n_accepted_total": 25, "ge2_accepted": 5}
+{"no_accepted_bug": 22, "accepted": 10, "n_accepted_total": 26, "ge2_accepted": 5}
+{"no_accepted_bug": 23, "accepted": 10, "n_accepted_total": 26, "ge2_accepted": 5}
+{"no_accepted_bug": 23, "accepted": 11, "n_accepted_total": 28, "ge2_accepted": 6}
+{"no_accepted_bug": 24, "accepted": 11, "n_accepted_total": 28, "ge2_accepted": 6}
+{"no_accepted_bug": 25, "accepted": 11, "n_accepted_total": 28, "ge2_accepted": 6}
+{"no_accepted_bug": 25, "accepted": 12, "n_accepted_total": 29, "ge2_accepted": 6}
+{"no_accepted_bug": 26, "accepted": 12, "n_accepted_total": 29, "ge2_accepted": 6}
+{"no_accepted_bug": 27, "accepted": 12, "n_accepted_total": 29, "ge2_accepted": 6}
+{"no_accepted_bug": 28, "accepted": 12, "n_accepted_total": 29, "ge2_accepted": 6}
+{"no_accepted_bug": 28, "accepted": 13, "n_accepted_total": 30, "ge2_accepted": 6}
+{"no_accepted_bug": 29, "accepted": 13, "n_accepted_total": 30, "ge2_accepted": 6}
+{"no_accepted_bug": 30, "accepted": 13, "n_accepted_total": 30, "ge2_accepted": 6}
+{"no_accepted_bug": 31, "accepted": 13, "n_accepted_total": 30, "ge2_accepted": 6}
+{"no_accepted_bug": 31, "accepted": 14, "n_accepted_total": 32, "ge2_accepted": 7}
+{"no_accepted_bug": 31, "accepted": 15, "n_accepted_total": 33, "ge2_accepted": 7}
+{"no_accepted_bug": 31, "accepted": 16, "n_accepted_total": 34, "ge2_accepted": 7}
+{"no_accepted_bug": 32, "accepted": 16, "n_accepted_total": 34, "ge2_accepted": 7}
+{"no_accepted_bug": 33, "accepted": 16, "n_accepted_total": 34, "ge2_accepted": 7}
+{"no_accepted_bug": 34, "accepted": 16, "n_accepted_total": 34, "ge2_accepted": 7}
+{"no_accepted_bug": 35, "accepted": 16, "n_accepted_total": 34, "ge2_accepted": 7}
+{"no_accepted_bug": 35, "accepted": 17, "n_accepted_total": 36, "ge2_accepted": 8}
+{"no_accepted_bug": 36, "accepted": 17, "n_accepted_total": 36, "ge2_accepted": 8}
+{"no_accepted_bug": 37, "accepted": 17, "n_accepted_total": 36, "ge2_accepted": 8}
+{"no_accepted_bug": 38, "accepted": 17, "n_accepted_total": 36, "ge2_accepted": 8}
+{"no_accepted_bug": 38, "accepted": 18, "n_accepted_total": 37, "ge2_accepted": 8}
+{"no_accepted_bug": 39, "accepted": 18, "n_accepted_total": 37, "ge2_accepted": 8}
+{"no_accepted_bug": 40, "accepted": 18, "n_accepted_total": 37, "ge2_accepted": 8}
+{"no_accepted_bug": 40, "accepted": 19, "n_accepted_total": 38, "ge2_accepted": 8}
+{"no_accepted_bug": 41, "accepted": 19, "n_accepted_total": 38, "ge2_accepted": 8}
+{"no_accepted_bug": 42, "accepted": 19, "n_accepted_total": 38, "ge2_accepted": 8}
+{"no_accepted_bug": 43, "accepted": 19, "n_accepted_total": 38, "ge2_accepted": 8}
+{"no_accepted_bug": 43, "accepted": 20, "n_accepted_total": 48, "ge2_accepted": 9}
+{"no_accepted_bug": 44, "accepted": 20, "n_accepted_total": 48, "ge2_accepted": 9}
+{"no_accepted_bug": 44, "accepted": 21, "n_accepted_total": 50, "ge2_accepted": 10}
+{"no_accepted_bug": 45, "accepted": 21, "n_accepted_total": 50, "ge2_accepted": 10}
+{"no_accepted_bug": 46, "accepted": 21, "n_accepted_total": 50, "ge2_accepted": 10}
+{"no_accepted_bug": 47, "accepted": 21, "n_accepted_total": 50, "ge2_accepted": 10}
+{"no_accepted_bug": 47, "accepted": 22, "n_accepted_total": 52, "ge2_accepted": 11}
+{"no_accepted_bug": 48, "accepted": 22, "n_accepted_total": 52, "ge2_accepted": 11}
+{"no_accepted_bug": 49, "accepted": 22, "n_accepted_total": 52, "ge2_accepted": 11}
+{"no_accepted_bug": 50, "accepted": 22, "n_accepted_total": 52, "ge2_accepted": 11}
+{"no_accepted_bug": 51, "accepted": 22, "n_accepted_total": 52, "ge2_accepted": 11}
+{"no_accepted_bug": 52, "accepted": 22, "n_accepted_total": 52, "ge2_accepted": 11}
+{"no_accepted_bug": 52, "accepted": 23, "n_accepted_total": 53, "ge2_accepted": 11}
+{"no_accepted_bug": 53, "accepted": 23, "n_accepted_total": 53, "ge2_accepted": 11}
+{"no_accepted_bug": 53, "accepted": 24, "n_accepted_total": 58, "ge2_accepted": 12}
+{"no_accepted_bug": 53, "accepted": 25, "n_accepted_total": 59, "ge2_accepted": 12}
+{"no_accepted_bug": 53, "accepted": 26, "n_accepted_total": 61, "ge2_accepted": 13}
+{"no_accepted_bug": 53, "accepted": 27, "n_accepted_total": 62, "ge2_accepted": 13}
+376 {'call_extremum': 4, 'int_plus1': 8, 'int_minus1': 6, 'arith_muldiv': 5, 'cmp_boundary': 3, 'cmp_equality': 1}

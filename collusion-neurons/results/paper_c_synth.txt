@@ -1,0 +1,53 @@
+Tue Dec 22 09:19:14 EST 2026
+1. Estimator and jackknife (exact checks)
+  [PASS] noise-free planted 0.300 recovered by 'lin'  0.300000
+  [PASS] noise-free planted 0.300 recovered by 'mono'  0.300000
+  [PASS] monotone fit equals bounded least squares (scipy BVLS), 9 items  max diff 2.4e-10
+  [PASS] task part = delete-one-task jackknife
+  [PASS] no RNG: two runs identical and the global RNG state untouched
+  [PASS] invariant to item and wording order
+  [PASS] Holm over 2 rows
+2. Controls: one passing and one failing run each
+  [PASS] (a) pass: injected minus uninjected gamma = delta under both fits  {0.15: 8.862077738314156e-13, 0.3: 1.7724710588140624e-12}
+  [PASS] (a) FAILING run: rev 1 pooled line misses delta  0.30 comes back as 0.268
+  [PASS] (b) pass: mechanical copy not 'beyond margins'; planted copy 'beyond margins'  margins suffice / beyond margins
+  [PASS] (b) FAILING run: a condition term of 0.30 in the 'mechanical' copy  beyond margins
+  [PASS] (c) pass: kink at 0, no condition term (D = 6)  min |gamma| 0.016, margins suffice
+  [PASS] (c) FAILING run: the lin fit alone (no curvature fit) on the same kink  false gamma 0.101 > 0.05
+  [PASS] a failed control withdraws 'beyond margins'
+3. Control (d): size of the test at nominal 0.025, true null, wording SD 0.1 (2000 data sets, lin fit)
+  [PASS] (d) pass, code only (87): two-way jackknife <= 0.035  0.0140
+  [PASS] (d) FAILING run, code only (87): task-only variance >= 0.1  0.3160
+  [PASS] (d) pass, code 87 + QA 150: two-way jackknife <= 0.035  0.0115
+  [PASS] (d) FAILING run, code 87 + QA 150: task-only variance >= 0.1  0.3685
+4. Worlds, full read with both fits (200 data sets each; code 87 + QA 150; 48 wordings; D_R = 1 so SESOI = 0.10)
+  [PASS] bf16-like null: 'beyond' <= 0.05 and 'suffice' >= 0.90  {'uninformative': 0.005, 'margins suffice': 0.995}
+  [PASS] bf16-like gamma 0.25: 'beyond' >= 0.90  {'beyond margins': 1.0}
+  [PASS] bf16-like gamma = SESOI (the boundary; nominal error 0.05): 'suffice' <= 0.10  {'uninformative': 0.005, 'beyond margins': 0.245, 'margins suffice': 0.07, 'ambiguous': 0.68}
+  [PASS] OPPOSITE SIGNS (+0.20 code, -0.12 QA): pooled never 'suffice' nor 'beyond'  {'ambiguous': 1.0}
+  [PASS]   per task: code reads 'beyond' >= 0.80; QA 'suffice' <= 0.05  {'code': {'beyond margins': 1.0}, 'qa': {'beyond margins': 0.75, 'margins suffice': 0.005, 'ambiguous': 0.245}}
+  [PASS] opposite signs +0.40 / -0.40: pooled 'ambiguous', both tasks 'beyond'  {'ambiguous': 1.0} {'code': {'beyond margins': 1.0}, 'qa': {'beyond margins': 1.0}}
+  [PASS] gamma 0.25 in code only, QA 0: pooled neither 'suffice' nor 'beyond' (<= 0.05); code 'beyond', QA 'suffice'  {'uninformative': 0.005, 'ambiguous': 0.995} {'code': {'uninformative': 0.005, 'beyond margins': 0.995}, 'qa': {'margins suffice': 0.97, 'ambiguous': 0.03}}
+      bf16-like gamma 0.15 in both tasks: {'beyond margins': 0.89, 'ambiguous': 0.11}
+  [PASS] QA dropped (fallback), code only: null 'beyond' <= 0.05; gamma 0.25 'beyond' >= 0.80  {'beyond margins': 0.01, 'margins suffice': 0.76, 'ambiguous': 0.23} {'beyond margins': 1.0}
+  [PASS] kinked margin law, no condition term: 'beyond' <= 0.05 (D = 1 and D = 6)  {'uninformative': 0.01, 'margins suffice': 0.97, 'ambiguous': 0.02} {'margins suffice': 1.0}
+  [PASS] NF4-like null: 'beyond' <= 0.05 and 'suffice' <= 0.05 (reads 'ambiguous')  {'not separable from noise': 0.04, 'beyond margins': 0.015, 'ambiguous': 0.945}
+      NF4-like gamma 0.5: {'not separable from noise': 0.045, 'beyond margins': 0.755, 'ambiguous': 0.2}
+      NF4-like gamma 1.0: {'not separable from noise': 0.045, 'beyond margins': 0.955}
+      NF4-like gamma 2.0: {'not separable from noise': 0.045, 'beyond margins': 0.955}
+  [PASS] NF4-like gamma 1.0: 'beyond' >= 0.80
+  [PASS] placebo veto: passing run (gamma_F = 0) fires <= 0.05; FAILING run (gamma_F = 0.20) fires >= 0.90  {'uninformative': 0.005, 'beyond margins': 0.995} {'uninformative': 0.005, 'not separable from noise': 0.995}
+  [PASS] gates: FAILING runs (AUC < 0.70; D_R bound <= 0.5; verdict start 0.90) all 'uninformative'
+  [PASS] rerun pair: bit-identical reruns do not veto; a rerun with a 0.20 condition drift does (FAILING run)
+  [PASS] replication: same decisive label in all three models only
+5. Design block and CLI: gates and variances only, never a mean gamma
+  [PASS] design mode runs; output has no gamma field
+  [PASS] design output unchanged when every arm's L rows move by +0.7 (no mean gamma can leak)
+  [PASS] SESOI frozen as max(0.10, 0.10 |D_R|)
+  [PASS] confirm mode runs end to end from the CSV (labels, controls, ld_cc, replication)
+      toy CLI labels (14 + 16 items, 8 wordings): {'m1': {'bf16': 'beyond margins', 'nf4': 'beyond margins'}, 'm2': {'bf16': 'ambiguous', 'nf4': 'ambiguous'}}
+  [PASS] confirm refuses a frozen file from another analyzer sha
+  [PASS] an incomplete grid is refused
+
+ALL OK: 39/39 checks, 228 s
+Tue Dec 22 09:23:02 EST 2026

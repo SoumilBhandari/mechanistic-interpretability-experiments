@@ -34,8 +34,8 @@ The quality reviewer (QR) is Opus 5.5 (`quality-reviewer`), with `quality-review
 
 `date · gate · artifact (path@sha) · reviewer model · checked · defects (severity: blocker/major/minor) · fixed by QR / flagged · re-check result`
 
-## G1 additions (2026-12-22, from INEFFICIENCIES.md)
-- **Control feasibility:** every registered control has been run on synthetic data, shown it can FAIL, and accepted by the analyzer's input shape.
-- **Freshness:** a registry scan shows whether any item or wording was used before. The rung ceiling is stated at G1, not discovered later.
-- **Generation-based stimuli:** 5 raw generations per model are sampled before the eligibility rules are written.
-- **Lit-driven bet changes:** an Opus full-text verify pass is done first.
+## G1: simulate before you register (2026-12-22, replaces the four separate additions)
+A design reaches G1 only as an **executable prereg**: the analyzer, its decision rules and every control, run end to end on simulated data under the null AND under the planted alternative, including a run where each control is shown to FAIL. The prose prereg states only the rationale and points to the frozen code.
+- **One artefact, not two.** The code is the registered rule, and the prose cannot drift from it. That removes the prose/code ambiguity (e.g. D1), infeasible controls (P1 A21–A26) and re-pin loops.
+- **Freshness and stimulus-format checks** are inputs to the simulation (a registry scan; 5 sampled generations), not separate checklist items.
+- **Cost:** about one coder pass earlier. Saving: most amendment rounds.

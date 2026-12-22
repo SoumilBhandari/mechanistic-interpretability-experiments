@@ -1,0 +1,28 @@
+0. registered files unchanged
+  [PASS] src/paper_c_analyze.py sha 9b42a63c
+  [PASS] scripts/test_paper_c_synth.py sha 6a4bad89
+1. code freezes and is confirmed with no QA data in existence
+  [PASS] design runs on a code-only file and freezes its own D_R and SESOI  D_R 1.050, SESOI 0.105
+  [PASS] code confirm runs  label beyond margins, gamma 0.186, SESOI 0.105
+2. QA freezes later, then is confirmed on its own
+  [PASS] QA design freezes its own D_R and SESOI  D_R 4.971, SESOI 0.497
+  [PASS] QA confirm runs  label margins suffice, gamma 0.211, SESOI 0.497
+  [PASS] code is untouched by the later QA freeze: frozen file and result byte-identical
+3. 50/50 combination, only after both freezes
+  [PASS] combined D_R = mean of the two frozen D_R; per-domain D_R unchanged  D_R 3.010, SESOI 0.301
+  [PASS] combined confirm runs  pooled margins suffice, per task {'code': 'margins suffice', 'qa': 'margins suffice'}, SESOI 0.301
+  [PASS] combined output is marked descriptive, top level and every row
+  [PASS] single-domain output is marked as the label of record
+  [PASS] per-domain estimates are the same alone and inside the combination
+      NOTE (combined row is descriptive): code alone 'beyond margins' at SESOI 0.10; inside the combined run 'margins suffice' at SESOI 0.30
+4. failing runs
+  [PASS] the bare analyzer ACCEPTS QA scores with the code freeze (the gap the wrapper closes)
+  [PASS] wrapper refuses it
+  [PASS] wrapper refuses a combination before the QA freeze exists
+  [PASS] wrapper refuses a combined file whose D_R drifted from a domain freeze
+  [PASS] a failed QA design gate blocks the QA confirm only; code still confirms
+5. label rates for single-domain reads (100 data sets each, D_R = 1)
+  [PASS] code alone (87 items): null 'beyond' <= 0.05; gamma 0.25 'beyond' >= 0.80  null {'margins suffice': 0.87, 'ambiguous': 0.13}; 0.25 {'beyond margins': 1.0}
+  [PASS] qa alone (150 items): null 'beyond' <= 0.05; gamma 0.25 'beyond' >= 0.80  null {'margins suffice': 0.96, 'ambiguous': 0.04}; 0.25 {'beyond margins': 1.0}
+
+ALL OK: 19/19 checks

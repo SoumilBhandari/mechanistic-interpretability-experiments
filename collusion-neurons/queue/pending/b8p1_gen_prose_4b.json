@@ -1,0 +1,23 @@
+{
+  "id": "b8p1_gen_prose_4b",
+  "priority": 55.5,
+  "deps": [],
+  "cmd": "(echo \"7ee6a511bab21b1837609d5289f9aa20200962ee6f776a1fd62c09980d311cc8  PREREG_B8P1_GATE.md\" | shasum -a 256 -c || exit 1) && (echo \"d26f2481f6e996fdbf267ac0eec0090bf5921aec96d66fa14a549fd9bc84b2e7  src/b8p1_gate.py\" | shasum -a 256 -c || exit 1) && (echo \"902527b50b74759f5014a3cefece57834f9cc87803ae4c7156e3e698b22b9032  src/b8p1_gate_extract.py\" | shasum -a 256 -c || exit 1) && (echo \"5edad46f91467c617747ef1a48f5782b876b0c01d7e9e9509732f0a0707ff940  src/b8p1_gen_prose.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python src/b8p1_gen_prose.py",
+  "log": "results/b8p1_gen_prose_4b.log",
+  "est_min": 20,
+  "gpu": true,
+  "expect": [
+    "data/b8p1/gate_prose.json",
+    "data/b8p1/gate_prose.sha256"
+  ],
+  "outputs": [],
+  "decision_rule": "PREREG_B8P1_GATE.md (rung 0; the registered rule is src/b8p1_gate.py): a per-model LABEL, not a veto; no APPROVE / REJECT logit; no gate result changes any B8'-0 grid, bar, N, S or redesign. THIS JOB: stimuli only; fails if any topic has fewer than 6 passing texts.",
+  "added": "2026-12-22T09:38:09",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "PAPER_PLAN: Paper A (mechanism), rung-0 label gate",
+    "HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, read 55.4; below the whole B8' grid (57 and 56), above the P2C3 deciding pair (55 and 54).",
+    "est 20 min is a guess (no measured 4B generation rate): at most 15 topics x 6 rounds x 12 samples x 110 tokens.",
+    "Raw generations: results/scratch_b8p1/gate_prose_raw.jsonl (gitignored); the log starts with 5 raw samples."
+  ]
+}

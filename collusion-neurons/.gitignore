@@ -1,5 +1,6 @@
 results/cloud/*.out
 results/scratch_b8p0/
+results/scratch_b8p1/
 
 # private paper drafts and reviews (own private repo, never in the public repo)
 papers/

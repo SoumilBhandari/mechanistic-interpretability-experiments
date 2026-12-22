@@ -68,3 +68,5 @@ Where the prereg is ambiguous about which bar decides, the stricter reading gove
 - The screen uses the prompt conditions of every contrast it feeds, labels included.
 - **An all-items estimand** at a fixed false-positive rate is co-primary with the boundary estimand.
 - "d′ preserved" is not claimed from boundary items when one class sits near ceiling.
+
+**Numerical stack as the variable (Soumil, 2026-12-22):** when precision or quantisation is itself the variable under study, the fp32 run is the reference instrument, and the lower-precision or quantised arms are the treatments. Such a contrast can reach rung 1 if the fp32 reference meets every other rung-1 requirement.

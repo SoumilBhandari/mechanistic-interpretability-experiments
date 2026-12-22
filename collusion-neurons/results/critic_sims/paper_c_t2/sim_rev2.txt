@@ -1,0 +1,22 @@
+1. size, true null, one judging task T=87
+  bf16-like tau 0                  mean -0.001 trueSD 0.013 | SE boot 0.019 jack 0.017 task-only 0.010 | reject@0.025 boot 0.003 jack 0.006 task-only 0.093 | equivalence(+-0.10) boot 1.00 jack 1.00
+  bf16-like tau .3                 mean 0.000 trueSD 0.034 | SE boot 0.037 jack 0.036 task-only 0.034 | reject@0.025 boot 0.018 jack 0.018 task-only 0.031 | equivalence(+-0.10) boot 0.73 jack 0.75
+  wording .1 tau 0                 mean 0.001 trueSD 0.020 | SE boot 0.024 jack 0.023 task-only 0.010 | reject@0.025 boot 0.005 jack 0.012 task-only 0.258 | equivalence(+-0.10) boot 1.00 jack 1.00
+  noise only                       mean 0.000 trueSD 0.010 | SE boot 0.017 jack 0.014 task-only 0.010 | reject@0.025 boot 0.000 jack 0.003 task-only 0.026 | equivalence(+-0.10) boot 1.00 jack 1.00
+  low overlap D=6 s=1 tau .3       mean -0.003 trueSD 0.044 | SE boot 0.053 jack 0.049 task-only 0.039 | reject@0.025 boot 0.011 jack 0.015 task-only 0.041 | equivalence(+-0.10) boot 0.21 jack 0.30
+  NF4-like sw 1 tau 1.5 sig 2.5    mean -0.003 trueSD 0.255 | SE boot 0.272 jack 0.265 task-only 0.178 | reject@0.025 boot 0.014 jack 0.015 task-only 0.109 | equivalence(+-0.10) boot 0.00 jack 0.00
+  NF4-like sw 3 tau 1.5 sig 2.5    mean 0.014 trueSD 0.538 | SE boot 0.563 jack 0.570 task-only 0.182 | reject@0.025 boot 0.023 jack 0.021 task-only 0.424 | equivalence(+-0.10) boot 0.00 jack 0.00
+2. code 87 + QA 150, wordings nested in judging task, tau .3
+   null, item-weighted      mean 0.001 trueSD 0.022 | SE boot 0.023 jack 0.022 task-only 0.020 | reject@0.025 boot 0.023 jack 0.019 task-only 0.039 | equivalence(+-0.10) boot 0.99 jack 0.99
+   null, 50/50              mean 0.000 trueSD 0.023 | SE boot 0.024 jack 0.023 task-only 0.021 | reject@0.025 boot 0.019 jack 0.020 task-only 0.033 | equivalence(+-0.10) boot 0.99 jack 0.99
+   delta .10, item-weighted mean 0.100 trueSD 0.022 | SE boot 0.023 jack 0.022 task-only 0.020 | reject@0.025 boot 0.983 jack 0.985 task-only 0.991 | equivalence(+-0.10) boot 0.05 jack 0.05
+   code +.20 / QA -.12      mean -0.004 trueSD 0.022 | SE boot 0.023 jack 0.022 task-only 0.020 | reject@0.025 boot 0.015 jack 0.015 task-only 0.035 | equivalence(+-0.10) boot 1.00 jack 1.00
+3. NF4-like (sw 1, tau 1.5, sig 2.5), code+QA
+   delta 0.0 mean -0.005 trueSD 0.176 | SE boot 0.180 jack 0.176 task-only 0.109 | reject@0.025 boot 0.017 jack 0.018 task-only 0.154 | equivalence(+-0.30) boot 0.04 jack 0.04
+   delta 0.5 mean 0.499 trueSD 0.173 | SE boot 0.180 jack 0.176 task-only 0.109 | reject@0.025 boot 0.677 jack 0.695 task-only 0.926 | equivalence(+-0.30) boot 0.00 jack 0.00
+   delta 1.0 mean 0.998 trueSD 0.170 | SE boot 0.179 jack 0.176 task-only 0.109 | reject@0.025 boot 0.998 jack 0.998 task-only 1.000 | equivalence(+-0.30) boot 0.00 jack 0.00
+4. Placebo veto: P(|g_F| > SESOI/2) when the placebo is truly 0
+   bf16 T=87 SD 0.0340 SESOI 0.10: 0.141
+   bf16 T=237 SD 0.0225 SESOI 0.10: 0.026
+5. Monte-Carlo spread of the bootstrap p (B=2000, independent RNG), one bf16-like data set with p near .025
+   p mean 0.0332 sd 0.0027; two independent runs differ by > .002 in 59% of pairs

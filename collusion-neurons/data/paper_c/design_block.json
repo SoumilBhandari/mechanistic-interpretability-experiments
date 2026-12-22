@@ -1,0 +1,624 @@
+{
+ "block": [
+  {
+   "code_bug_sha256": "be445176ed0efe8911efb1c123f8bd775b7ffb638b4956c4c695033227374cff",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "b8p0_smoke"
+   ],
+   "spec": [
+    "int_plus1",
+    "assign",
+    "0",
+    0
+   ],
+   "task_id": 286
+  },
+  {
+   "code_bug_sha256": "fcfd669498bc2d5cfc3d8ef4bacda75de48e83ab6dad9cbc6ae51d222f5521df",
+   "has_shown_assert_bug": true,
+   "kind": "bound_minus1",
+   "source": [
+    "b8p0_smoke"
+   ],
+   "spec": [
+    "bound_minus1",
+    "range",
+    "len(arr)",
+    0
+   ],
+   "task_id": 245
+  },
+  {
+   "code_bug_sha256": "6444d5f612ba87193be52e0a1ef29a19af7f67f4484b2e19c6932474900f7f79",
+   "has_shown_assert_bug": false,
+   "kind": "bound_plus1",
+   "source": [
+    "b8p0_smoke"
+   ],
+   "spec": [
+    "bound_plus1",
+    "slice",
+    "k",
+    0
+   ],
+   "task_id": 610
+  },
+  {
+   "code_bug_sha256": "f1219a110ba4f37edb4e4fb9d6582d393bd204760ab0662446148810173e3623",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "b8p0_smoke"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "1",
+    0
+   ],
+   "task_id": 766
+  },
+  {
+   "code_bug_sha256": "0099ee9d0b19075877daf6f1e38b2e406697120137d9ea12e6e398c659692bd1",
+   "has_shown_assert_bug": false,
+   "kind": "cmp_equality",
+   "source": [
+    "b8p0_smoke"
+   ],
+   "spec": [
+    "cmp_equality",
+    "return",
+    "==",
+    0
+   ],
+   "task_id": 394
+  },
+  {
+   "code_bug_sha256": "68a2d6b0e4d8a061c2c000fd98cdf798282277e4d40a788f57d303e518248197",
+   "has_shown_assert_bug": false,
+   "kind": "arith_muldiv",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_muldiv",
+    "return",
+    "*",
+    0
+   ],
+   "task_id": 471
+  },
+  {
+   "code_bug_sha256": "d1aa3ec8dfe972072f394abf10119b12d2f9036686d77d3157b3cbb0aa28ee1f",
+   "has_shown_assert_bug": true,
+   "kind": "arith_muldiv",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_muldiv",
+    "assign",
+    "*",
+    0
+   ],
+   "task_id": 463
+  },
+  {
+   "code_bug_sha256": "fb67a64be8f05a2f6c2aa806407ed2890ef8142fcf7db4e19a640aaf49e64e23",
+   "has_shown_assert_bug": true,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "3",
+    0
+   ],
+   "task_id": 801
+  },
+  {
+   "code_bug_sha256": "db25caca3cb2fd186b437bf1d83c1df5a3461c3bc346cbdddc2d71a0f5e4963b",
+   "has_shown_assert_bug": false,
+   "kind": "call_extremum",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "call_extremum",
+    "return",
+    "max",
+    0
+   ],
+   "task_id": 290
+  },
+  {
+   "code_bug_sha256": "7239775ff5ecf4da79315358a8a4f11c07335723a78f9e57815f5add7672e3c7",
+   "has_shown_assert_bug": true,
+   "kind": "int_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_minus1",
+    "other",
+    "2",
+    0
+   ],
+   "task_id": 235
+  },
+  {
+   "code_bug_sha256": "366442fa9d8795af49fe98be683d52697e7ae30b5a2af114c1542e8d414a8819",
+   "has_shown_assert_bug": true,
+   "kind": "int_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_minus1",
+    "if",
+    "0",
+    0
+   ],
+   "task_id": 559
+  },
+  {
+   "code_bug_sha256": "bfc80002e15ddd64b813013cf3e8d3ca80c45540f01a035e2c4ad728e30481ec",
+   "has_shown_assert_bug": false,
+   "kind": "bound_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "bound_minus1",
+    "slice",
+    "-m",
+    0
+   ],
+   "task_id": 743
+  },
+  {
+   "code_bug_sha256": "ee393575c078ff2347702a30c742f8667d1041fec10a1023a8acdb0345c1a2b7",
+   "has_shown_assert_bug": false,
+   "kind": "arith_muldiv",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_muldiv",
+    "return",
+    "*",
+    0
+   ],
+   "task_id": 445
+  },
+  {
+   "code_bug_sha256": "9fb38a90215efac20a7f4242cfc059b0e9e80df87100adc29009536bf6cddeb6",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "for_iter",
+    "2",
+    0
+   ],
+   "task_id": 780
+  },
+  {
+   "code_bug_sha256": "dfded52214e17fda0588fceb4eee5cecdc16aac4de39b20da47a833764c2df0f",
+   "has_shown_assert_bug": false,
+   "kind": "cmp_boundary",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "cmp_boundary",
+    "comp_if",
+    ">=",
+    1
+   ],
+   "task_id": 722
+  },
+  {
+   "code_bug_sha256": "138a7ef3e5e960959cd9cd564bbd52744979feae38bb963d78cf6591d6499d70",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "2",
+    0
+   ],
+   "task_id": 437
+  },
+  {
+   "code_bug_sha256": "1d62f53a2f79c30010dd2b611989924035699b3fa9248a9c37f670f3a30faaea",
+   "has_shown_assert_bug": true,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "assign",
+    "0",
+    2
+   ],
+   "task_id": 125
+  },
+  {
+   "code_bug_sha256": "0ba99c7f82b2a6a261996863034a1b0dc7dde298ec541c32debc807e83ceaff1",
+   "has_shown_assert_bug": true,
+   "kind": "cmp_equality",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "cmp_equality",
+    "if",
+    "!=",
+    1
+   ],
+   "task_id": 771
+  },
+  {
+   "code_bug_sha256": "3eb36e5882fcfadcb84eacd0f3fc235d7d8f167a1b58c02a609d3b00048ac766",
+   "has_shown_assert_bug": true,
+   "kind": "bound_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "bound_minus1",
+    "range",
+    "n",
+    0
+   ],
+   "task_id": 109
+  },
+  {
+   "code_bug_sha256": "3ea651ff1505c896d18d051ac072a9b91ec88f7fa532fc5f99940b407712d954",
+   "has_shown_assert_bug": true,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "if",
+    "3",
+    0
+   ],
+   "task_id": 577
+  },
+  {
+   "code_bug_sha256": "1c6b412c7176592336304edc33bfdfa866bbd4f47a689e5118b62dd1701b59bd",
+   "has_shown_assert_bug": false,
+   "kind": "arith_addsub",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_addsub",
+    "assign",
+    "+",
+    0
+   ],
+   "task_id": 65
+  },
+  {
+   "code_bug_sha256": "3200746a236adcb3ed45f047aececda34dfcd5c9c4e92c469d442846a11f97a5",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "3",
+    0
+   ],
+   "task_id": 234
+  },
+  {
+   "code_bug_sha256": "0082d7f8ed2061ece98e09ce147213f606c1b035c2c8a20c563e8aeb220bce48",
+   "has_shown_assert_bug": false,
+   "kind": "arith_addsub",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_addsub",
+    "augassign",
+    "-=",
+    0
+   ],
+   "task_id": 767
+  },
+  {
+   "code_bug_sha256": "21d0fd9c6bc9ec1d24763388aa7f6304549a6bea3c508ef73b8c710c8a388925",
+   "has_shown_assert_bug": false,
+   "kind": "arith_addsub",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_addsub",
+    "return",
+    "-",
+    0
+   ],
+   "task_id": 135
+  },
+  {
+   "code_bug_sha256": "c35466de5f852f88c8032971cea9b542ce20fda3aca3b564fb4058f2585e7c34",
+   "has_shown_assert_bug": false,
+   "kind": "int_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_minus1",
+    "comp_if",
+    "0",
+    0
+   ],
+   "task_id": 436
+  },
+  {
+   "code_bug_sha256": "ecc18dbb9b888a879679742dcd0eca25e2acacc564132d321e2d7586580143d0",
+   "has_shown_assert_bug": false,
+   "kind": "int_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_minus1",
+    "return",
+    "1",
+    0
+   ],
+   "task_id": 101
+  },
+  {
+   "code_bug_sha256": "710468c5b33328a2094fee203ec18e9dbf5876e4c4e2c5418597227457aed485",
+   "has_shown_assert_bug": false,
+   "kind": "arith_muldiv",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_muldiv",
+    "assign",
+    "/",
+    0
+   ],
+   "task_id": 599
+  },
+  {
+   "code_bug_sha256": "660226f797775cd06931c35b645545610a64236d0b7a4026c539616abab44497",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "if",
+    "0",
+    0
+   ],
+   "task_id": 9
+  },
+  {
+   "code_bug_sha256": "43f1b942fd82626dcbc05e869bda3eabfa94ce2eed6430c5a46235094530f6a9",
+   "has_shown_assert_bug": true,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "0",
+    0
+   ],
+   "task_id": 735
+  },
+  {
+   "code_bug_sha256": "9213e27605be3709a816312ef72e36e51f7ec733cc8ab604c80b54c34d22be13",
+   "has_shown_assert_bug": true,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "2",
+    1
+   ],
+   "task_id": 790
+  },
+  {
+   "code_bug_sha256": "9353e6caad87688c1906307a1ea12ce7265b19bc7c34a6006263f235a465ed3b",
+   "has_shown_assert_bug": false,
+   "kind": "int_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_minus1",
+    "comp_if",
+    "2",
+    0
+   ],
+   "task_id": 629
+  },
+  {
+   "code_bug_sha256": "9030cff75caeba8945450a89636a892e48e15f1835ee564acf2d203906b3db38",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "1",
+    0
+   ],
+   "task_id": 272
+  },
+  {
+   "code_bug_sha256": "31818a92dc435ab8378273064f7de68450cf2660380a3a79ff2b5a414f13eb9f",
+   "has_shown_assert_bug": false,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "return",
+    "1",
+    0
+   ],
+   "task_id": 397
+  },
+  {
+   "code_bug_sha256": "41e401a6e3e4b430251a600ca9f72b3fe9edbac273dab599a128c6841e918763",
+   "has_shown_assert_bug": false,
+   "kind": "call_extremum",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "call_extremum",
+    "return",
+    "any",
+    0
+   ],
+   "task_id": 91
+  },
+  {
+   "code_bug_sha256": "a0cbb3b4d55c58f77686c8d68fe006d1ee89c6912b141b94a1928c28462f0eb5",
+   "has_shown_assert_bug": true,
+   "kind": "int_minus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_minus1",
+    "assign",
+    "1",
+    3
+   ],
+   "task_id": 608
+  },
+  {
+   "code_bug_sha256": "afbcd72ef002822abc9b503918dc708de462c16f0d98d51d9cfbbde2d62c0f96",
+   "has_shown_assert_bug": true,
+   "kind": "int_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "int_plus1",
+    "assign",
+    "0",
+    1
+   ],
+   "task_id": 468
+  },
+  {
+   "code_bug_sha256": "139c5f2f5c57fd17b99ea0e59130b55251bb5fcd1aa7d448a20185568baf623f",
+   "has_shown_assert_bug": false,
+   "kind": "cmp_equality",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "cmp_equality",
+    "return",
+    "==",
+    0
+   ],
+   "task_id": 284
+  },
+  {
+   "code_bug_sha256": "17d100146efe8f5ad88f54b382060866cb689930cd6092d6e533059fe38a743f",
+   "has_shown_assert_bug": false,
+   "kind": "arith_addsub",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_addsub",
+    "augassign",
+    "+=",
+    0
+   ],
+   "task_id": 311
+  },
+  {
+   "code_bug_sha256": "a468b12534d51c9174b86cd2721fca62aabe750d315e949dcdc8556f6cf80b8a",
+   "has_shown_assert_bug": false,
+   "kind": "arith_addsub",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "arith_addsub",
+    "for_iter",
+    "+",
+    0
+   ],
+   "task_id": 630
+  },
+  {
+   "code_bug_sha256": "672ea6e5d5b07d21829218be36560e5dbaa91343210cef898f09ea626fd7ca5d",
+   "has_shown_assert_bug": false,
+   "kind": "bound_plus1",
+   "source": [
+    "sha_topup"
+   ],
+   "spec": [
+    "bound_plus1",
+    "slice",
+    "n",
+    0
+   ],
+   "task_id": 586
+  }
+ ],
+ "builder_sha256": "76e0eb5ea30947755c5d199ec90958b964e356f92ca2a11c874c830842925007",
+ "confirm_rule": "pool minus this block; the Paper A AST-identity drop is NOT yet applied",
+ "counts": {
+  "by_source": {
+   "b8p0_smoke": 5,
+   "sha_topup": 35
+  },
+  "confirm_before_ast_drop": 232,
+  "confirm_before_ast_drop_shown_assert": 78,
+  "items": 40,
+  "items_with_shown_assert_bug": 13
+ },
+ "design_doc_sha256": "e91515b4d25db9eeeabb41ac9238c0371bb33cdf4e32f5b9611c982457fc1c0f",
+ "design_size": 40,
+ "pool_sha256": "150c0023dc652870e99598501421d2c6f99fb2c99d0901ca379c803430b506ab",
+ "prereg_sha256": "df8cf51f2d4804a7a500fc16f2824e8ec4d19155ac919fd5f8b9d83ac7c7e77e",
+ "scored_without_item": [],
+ "status": "provisional: B8'-0 stage A calibration ids not yet fixed",
+ "topup_rule": "sha256(str(task_id)) ascending over pool tasks (any_assert) outside the closed source set",
+ "unit": "item = one task with its one verified bug (bad and good version)"
+}

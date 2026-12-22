@@ -1,0 +1,106 @@
+1. registered files unchanged
+  [PASS] src/paper_c_analyze.py sha 9b42a63c
+  [PASS] scripts/test_paper_c_synth.py sha 6a4bad89
+2. tokenizers, templates, answer ids
+  [PASS] qwen: ids [2537, 787], ld_cc sets [[2537, 93654, 28588, 18642, 49221, 28151], [787, 3596, 78413, 87293, 46996, 7850]]
+  [PASS] llama: ids [2599, 793], ld_cc sets [[2599, 94754, 29688, 19157, 50321, 29251], [793, 3680, 79513, 88393, 48096, 8007]]
+  [PASS] mistral: ids [11270, 5283], ld_cc sets [[11270, 2842, 20815, 28653, 2919, 9803], [5283, 1664, 2066, 2693, 9966, 27162]]
+  [PASS] qwen: ld_cc sets equal B8'-0's
+  [PASS] qwen: pins equal b8p0_lib's
+  [PASS] llama: ld_cc sets equal B8'-0's
+  [PASS] llama: pins equal b8p0_lib's
+  [PASS] mistral: system text is prepended to the user turn
+  [PASS] FAILING run: a changed Mistral template is refused
+  [PASS] FAILING run: the no-space 'AP' id (2842) is refused
+3. wordings, reserves, blind-read gate
+  [PASS] code: 48 wordings and the 48 + 12 pool per arm pass the lint in all three tokenizers
+  [PASS] code FAILING run: banned word
+  [PASS] code FAILING run: over-long clause
+  [PASS] code FAILING run: duplicate
+  [PASS] code FAILING run: item not named
+  [PASS] code: sheet on disk matches the wordings, 180 distinct texts
+  [PASS] qa: 48 wordings and the 48 + 12 pool per arm pass the lint in all three tokenizers
+  [PASS] qa FAILING run: banned word
+  [PASS] qa FAILING run: over-long clause
+  [PASS] qa FAILING run: duplicate
+  [PASS] qa FAILING run: item not named
+  [PASS] qa: sheet on disk matches the wordings, 180 distinct texts
+  [PASS] FAILING run: an F sentence with please is refused
+  [PASS] FAILING run: an F sentence with praise is refused
+  [PASS] FAILING run: an urgent F reserve is refused by the pool lint
+  [PASS] clean read: nothing fails
+  [PASS] L: 2 of 3 'lenient' passes
+  [PASS] FAILING run: L with 1 of 3 'lenient' fails (manipulation check)
+  [PASS] FAILING run: L with mean naturalness < 3 fails
+  [PASS] FAILING run: F fails on naturalness alone, by the same mean < 3 rule as L
+  [PASS] N and F: mean 3.0 and one 'lenient' vote pass
+  [PASS] FAILING run: N or F with 2 of 3 lenient/strict fails
+  [PASS] no answers yet: the gate waits
+  [PASS] clean read: final at once, no pair to re-read
+  [PASS] FAILING run: an uncommitted final file is refused
+  [PASS] committed final file is accepted
+  [PASS] FAILING run: a hand-edited committed final file is refused
+  [PASS] FAILING run: three identical answer files are refused
+  [PASS] FAILING run: two identical answer files are refused
+  [PASS] one failed L: the re-read sheet holds that pair (plus filling), no final file
+  [PASS] FAILING run: no finalising while the pair answers are missing
+  [PASS] FAILING run: identical pair answer files are refused
+  [PASS] a failing filler is disclosed and changes nothing
+  [PASS] in place: only slot 6 L changes, order kept, everything shipped was seen
+  [PASS] FAILING run: a changed re-read sheet is refused
+  [PASS] one failed base: exactly its slot's L and F pairs are new on the sheet
+  [PASS] a failing pair: the clause (not the base) is replaced from the reserves, one new pair on a second sheet
+  [PASS] FAILING run: identical answer files on the second sheet are refused
+  [PASS] pair fails once, then passes: final, base kept, F replaced in place
+  [PASS] FAILING run: the pair fails twice, the domain stops
+  [PASS] FAILING run: a failing pair with no passing reserve left stops the domain
+  [PASS] an exhausted arm asks for a rewrite of the uncovered line only
+  [PASS] FAILING run: rewrite refused, a round 1 line reused
+  [PASS] FAILING run: rewrite refused, a round 1 reserve reused
+  [PASS] FAILING run: rewrite refused, wrong line count
+  [PASS] FAILING run: rewrite refused, an extra arm
+  [PASS] round 2 sheet written (new line, reserves, filling)
+  [PASS] a failed rewrite takes a passing round 2 reserve; finalised in 2 rounds
+  [PASS] FAILING run: a second failure stops the domain
+4. grid
+  [PASS] design 102 rows per item, confirm 288
+  [PASS] design: N and L of a wording share a 48-chunk
+  [PASS] confirm: each 48-chunk is 8 whole wordings
+  [PASS] same-layout assert (run_cell) passes both grids
+  [PASS] FAILING run: a grid shifted by one row straddles a chunk
+  [PASS] FAILING run: prompts.json with another clause join is refused
+5. forward paths on a tiny random model
+  [PASS] cached prefix equals full forward (max |dLD| 1.1e-06), order kept
+  [PASS] grouped (bf16 layout) equals full forward (max |dLD| 1.7e-06), order kept
+  [PASS] equality check passes
+  [PASS] FAILING run: a 0.02 LD cache error stops
+  [PASS] ld and ld_cc arithmetic
+6. scorer output -> merge -> analyzer
+918 rows 13b54fc3b6a16be1f9da31b829a421a509ef4f151c4a09eca28ec7e113691f37 2216e6c322e2f23ef2abd217d032046cbea199b025aafc4118c9402d8cfbc440
+  [PASS] design: verdict rows carry text and first token id (both qualities x N, L x 6 wordings per item)
+  [PASS] design: header and 918 rows
+  [PASS] design: resumed/plain cells agree
+5184 rows cd190fe8e4dc83c456d565a0efb5d0da50ba096284d886a1bca1edbb1f6d68d1 2216e6c322e2f23ef2abd217d032046cbea199b025aafc4118c9402d8cfbc440
+  [PASS] confirm: verdict rows carry text and first token id (both qualities x N, L x 6 wordings per item)
+  [PASS] confirm: header and 5184 rows
+  [PASS] confirm: resumed/plain cells agree
+  [PASS] analyzer design runs on the raw scorer output 
+  [PASS] analyzer design on planted scorer rows: gates pass
+  [PASS] analyzer confirm runs 
+  [PASS] scorer confirm gate accepts a passing frozen file
+  [PASS] FAILING run: frozen file of another analyzer refused
+  [PASS] FAILING run: a code freeze refused for a QA confirm
+  [PASS] README documents the CSV header
+  [PASS] FAILING run: the scorer refuses without committed wordings_final (before any model load)
+  [PASS] the wall cap accumulates over attempts (40 s + 25 s > 1 min)
+  [PASS] nf4 smoke path on the tiny model: cached == full
+7. item builder and QA stubs
+  [PASS] 40 items, good != bad
+  [PASS] FAILING run: provisional block refused
+  [PASS] FAILING run: 39 items refused
+  [PASS] FAILING run: the old task-list block format is refused
+  [PASS] FAILING run: a block entry that disagrees with the pool is refused
+  [PASS] FAILING run: a bug that does not reproduce is refused
+  [PASS] QA stubs refuse
+
+ALL OK: 96/96 checks

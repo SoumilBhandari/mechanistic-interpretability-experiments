@@ -105,3 +105,6 @@ Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts th
 
 ## Daily inefficiency review (Soumil, 2026-12-22)
 Every day, write a dated entry in INEFFICIENCIES.md: each inefficiency with its cost, root cause, systematic fix and owner. Apply the fixes to QUALITY.md, the playbook or the templates the same day. Quote G4 wording when summarising results; never paraphrase a result into a stronger claim.
+
+## Rule on intent, not mechanism (2026-12-22)
+State the goal and the constraints of a control or a claim. The designer chooses the mechanism and proves it in simulation; I then ratify or reject it. I write no untested mechanism into a prereg.
