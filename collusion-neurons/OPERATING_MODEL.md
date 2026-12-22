@@ -34,3 +34,17 @@ Soumil assigns CONFIRM compute. Every direction is time-boxed to 2 weeks, with o
 - **Steering tests** use Li et al.'s 8-directions-per-layer edit, with a positive control: does the edit change "I wrote that" answers? A single natural-norm direction never downgrades a mechanism stage.
 - **Disclosures:** closed rung-0 studies get one-line disclosures. Audit tables are for CONFIRM-gating reads only.
 - **Bank v5 is UNHELD**, as shared infrastructure: per-model strictness calibration plus subtler bugs, with a ≤ 30-min yield dry run first.
+
+## v3: map before depth (Soumil, 2026-12-22): from a 6/10 to a 9/10
+**Diagnosis:** we spent rigour on small effects (AUC 0.01–0.05 in two 8B models). A very well-proven small paper is the ceiling of that path.
+
+**New systems:**
+1. **Effect map first, for every direction.** Before any mechanism, CONFIRM design or paper: one frozen cheap test across ~10 models (families, sizes, reasoning on/off) and stimulus types. Depth goes only where the effect is big. A decision table naming the paper or STOP for each pattern is committed BEFORE results, with its bar justified by a power simulation.
+2. **Rival-hypothesis agents.** Separate agents argue each explanation (e.g. role / layout / commitment), and each must name the result that falsifies it. Only arms that separate the rivals are run.
+3. **Explanation by prediction.** A mechanism counts when the internal signal found in 2 models predicts which UNSEEN models fail, registered before testing (rung 3).
+4. **Fix last, and it must be useful.** A cheap change that restores detection without rejecting more correct code (rung 4).
+5. **Check once, hard.** Exploratory runs get light review. The final headline result is rebuilt from raw data by a fresh agent.
+6. **One weekly metric:** the number of big uncertainties settled, not commits or papers.
+7. **Parallelism:** split by model under one frozen script, and use Delta breadth (H200/A100 for 20–70B).
+
+**Until the map is in, everything is parked except** P1 (running), Paper C's approved stage 0, and E7 (finishing).

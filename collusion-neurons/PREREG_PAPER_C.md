@@ -140,3 +140,4 @@
    - (c) **A31:** re-freezing refuses a changed design item list. The freeze records the item list.
    - (d) **A26:** the frozen refusal of fewer than 3 models stays. **A27/A29:** no action.
    - One batched analyzer edit, then re-sim and re-G3. **Standing delegation from now on:** any future stricter-side adoption from a reimplementation comparison is main's operational call, recorded in this block.
+23. **"Unseen" wording note (advisor, 2026-12-22; recorded by main).** In "the confirm block is unseen by any model before the freeze", unseen means that NO model has scored C's items before the freeze: neither C's reference or bugged code nor any score of them. Models DID see the MBPP+ task TEXT of C's confirm tasks, through EXPLORE E6's solution generation (all 376 MBPP+ tasks; model-written code, not C's items). This is disclosed and covered by the A/C no-wall ruling. Paper C keeps its registered MBPP+ pool.

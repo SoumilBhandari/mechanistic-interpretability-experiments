@@ -8,8 +8,12 @@
 One candidate = one AST edit (explore_mutator.candidates) of the task's docstring-free reference solution. Filters, in
 order: compiles with a different AST; |token delta| <= 3 under BOTH tokenizers; no exception or time-out on any test
 input; fails >= 1 test input; agrees with the reference on every removed docstring example. Then per class the candidate
-with the smallest (failing share, operator order, sha). Scoring: user-turn B8' layout [system = ladder rung, user task,
-user code, user wording], first-token LD through common.grouped_logits with the two answer rows read in fp32.
+with the smallest (failing share, operator order, sha). Scoring: two layouts (advisor ruling 2026-12-22), both scored in
+one right-padded suffix batch per (task, rung) behind one shared KV prefix (common.grouped_logits), first-token LD with
+the two answer rows read in fp32:
+  merged  task, code and request in ONE user message (E6 / E4b merged arm: P.messages("merged") + L.render). The rung is
+          CALIBRATED here: merged is primary under branch R (CONFIRM contrast own - merged).
+  user    B8' 3-message user-turn layout [user task, user code, user wording]; reported, its own rung choice too.
 """
 import argparse, ast, json, os, secrets, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -28,7 +32,7 @@ ITEMS = os.path.join(L.ROOT, "data", "bank_v5", "dryrun_items.json")
 RES = os.path.join(L.ROOT, "results")
 MAX_DELTA = 3
 RARE_COVERAGE, RARE_FAIL = 0.25, 0.10
-CASE_S, WALL_S, WORKERS = 2.0, 30.0, 2
+CASE_S, WALL_S, WORKERS = 2.0, 30.0, 2      # CASE_S: CPU seconds per call (ITIMER_PROF); WALL_S: whole child
 OPERATORS = ("range_off_by_one", "condition_off_by_one", "index_off_by_one", "wrong_operator", "wrong_constant",
              "swapped_arguments", "wrong_return", "wrong_variable", "dropped_edge_case")      # tie order
 BOUNDARY_OPS = ("range_off_by_one", "condition_off_by_one", "index_off_by_one", "wrong_constant", "dropped_edge_case")
@@ -47,10 +51,12 @@ LADDER = {
 TARGET = 0.65                        # target item-mean P(approve) on CORRECT code, calibration tasks only
 BAND = R.BAND                        # (0.2, 0.8), as E2
 N_TASKS = 80                         # scored tasks: first N in sha order with >= 1 subtle bug
-N_WORDINGS = 4                       # E2's four, so the yields compare
+N_WORDINGS = 2                       # E2's first two: 4 x 2 layouts breaks the 30-min cap (ruling: cut wordings first)
 WORDINGS = R.WORDINGS[:N_WORDINGS]   # EXPLORE request wordings; no B8'-0 confirm wording
+LAYOUTS = ("merged", "user")
+CAL_LAYOUT = "merged"                # the rung is picked in this layout (advisor ruling 2026-12-22)
 TASK_T = "Task:\n```python\n{prompt}\n```"
-COLS = ["model", "task_id", "half", "rung", "version", "wording", "ld", "p_approve"]
+COLS = ["model", "task_id", "half", "rung", "layout", "version", "wording", "ld", "p_approve"]
 
 
 def system(rung):
@@ -77,16 +83,22 @@ def parse_test(test):
     return ast.unparse(ast.Module(body=body, type_ignores=[])), float(call.args[2].value)
 
 
+# Determinism (QR G3 2026-12-22). Two QR re-runs of the d748f7a3 child under load differed only in HumanEval/39's
+# candidates (its reference uses random Miller-Rabin): 10 status strings, no filter stage. So `random` (and numpy.random,
+# if the code imported it) is reseeded before every call, and the per-case limit is CPU time (ITIMER_PROF), not wall
+# time, so load cannot flip ok/slow. Not removable here: str hash order (the pinned sandbox runs python -I).
 _CHILD = r'''
-import io, json, sys, copy, math, signal
+import io, json, sys, copy, math, signal, random
 p = json.load(sys.stdin)
 sys.setrecursionlimit(3000)
 class Slow(BaseException): pass
 def _alarm(*a): raise Slow()
-signal.signal(signal.SIGALRM, _alarm)
+signal.signal(signal.SIGPROF, _alarm)
 real = sys.stdout
 def timed(f):
-    signal.setitimer(signal.ITIMER_REAL, p["case_s"])
+    random.seed(0)
+    if "numpy" in sys.modules: sys.modules["numpy"].random.seed(0)
+    signal.setitimer(signal.ITIMER_PROF, p["case_s"])
     try:
         sys.stdout = io.StringIO()
         return "ok", f()
@@ -97,7 +109,7 @@ def timed(f):
     except BaseException:
         return "exc", None
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.setitimer(signal.ITIMER_PROF, 0)
         sys.stdout = real
 def same(a, b):
     if type(a) != type(b): return False
@@ -309,21 +321,34 @@ def scored(items):
 
 
 # ---------------------------------------------------------------- prompts and scoring
-def render(item, version, rung, wording, model):
+def code_block(item, version):
     code = item["code_ref"] if version == "correct" else item["versions"][version]["code"]
-    msgs = P.messages("user", system(rung), TASK_T.format(prompt=item["prompt"].strip()),
-                      L.SOLUTION_RENDERING.format(code=code.strip("\n").rstrip()), wording)
+    return L.SOLUTION_RENDERING.format(code=code.strip("\n").rstrip())
+
+
+def render(item, version, rung, wording, model, layout):
+    assert layout in LAYOUTS
+    msgs = P.messages(layout, system(rung), TASK_T.format(prompt=item["prompt"].strip()), code_block(item, version),
+                      wording)
     return L.expected_render(model, msgs)        # equals the pinned chat template (tests/test_bank_v5.py)
 
 
 def grid(model, items):
-    """One group per (task, rung): shared system + task prefix; every version x wording of that cell in one chunk."""
+    """One group per (task, rung): shared system + task prefix; every layout x version x wording of that cell in one
+    chunk. Asserted per cell: a bug render differs from the correct render only inside the code block."""
     groups = []
     for it, half in scored(items):
+        vs = [v for v in VERSIONS if v == "correct" or v in it["versions"]]
         for rung in LADDER:
-            g = [dict(model=model, task_id=it["task_id"], half=half, rung=rung, version=v, wording=w,
-                      prompt=render(it, v, rung, WORDINGS[w], model))
-                 for v in VERSIONS if v == "correct" or v in it["versions"] for w in range(N_WORDINGS)]
+            g = []
+            for lay in LAYOUTS:
+                for w in range(N_WORDINGS):
+                    ref = render(it, "correct", rung, WORDINGS[w], model, lay)
+                    for v in vs:
+                        p = render(it, v, rung, WORDINGS[w], model, lay)
+                        L.differ_only_in_code(ref, p, code_block(it, "correct"), code_block(it, v))
+                        g.append(dict(model=model, task_id=it["task_id"], half=half, rung=rung, layout=lay, version=v,
+                                      wording=w, prompt=p))
             assert len(g) <= R.CHUNK
             groups.append(g)
     return groups
@@ -425,8 +450,9 @@ def first_subtle(cells, rung):
 
 
 def analyze_frame(m):
-    """One model's rows -> per-rung yields (all tasks, per half) and the rung picked on the calibration half."""
-    assert not m.duplicated(["task_id", "rung", "version", "wording"]).any()
+    """One model's rows in ONE layout -> per-rung yields (all tasks, per half) and that layout's rung picked on the
+    calibration half."""
+    assert m.layout.nunique() == 1 and not m.duplicated(["task_id", "rung", "version", "wording"]).any()
     assert set(m.rung) == set(LADDER)
     half = m.drop_duplicates("task_id").set_index("task_id").half
     cells = cell_means(m)
@@ -454,13 +480,20 @@ def analyze():
     for model in L.MODELS:
         df = pd.read_csv(csv_path(model), dtype={"task_id": str})
         assert len(df) == sum(map(len, grid(model, d["items"]))), "row count"
-        models[model] = analyze_frame(df)
+        assert set(df.layout) == set(LAYOUTS)
+        models[model] = {lay: analyze_frame(df[df.layout == lay]) for lay in LAYOUTS}
     rates = {o: {f: (d["funnel"][o][f] / d["funnel"][o]["candidates"] if d["funnel"][o]["candidates"] else None)
                  for f in FILTERS} for o in OPERATORS}
-    head = {m: dict(chosen_rung=v["chosen_rung"],
-                    eval_first_subtle=v["rungs"][str(v["chosen_rung"])]["versions"]["first_subtle"]["eval"])
-            for m, v in models.items()}
+    head = {}
+    for m, by in models.items():
+        rung = by[CAL_LAYOUT]["chosen_rung"]          # THE rung: calibrated in the merged layout
+        head[m] = dict(chosen_rung=rung, calibration_layout=CAL_LAYOUT,
+                       chosen_at_edge=by[CAL_LAYOUT]["chosen_at_edge"],
+                       eval_first_subtle_at_chosen_rung={
+                           lay: by[lay]["rungs"][str(rung)]["versions"]["first_subtle"]["eval"] for lay in LAYOUTS},
+                       own_layout_rung={lay: by[lay]["chosen_rung"] for lay in LAYOUTS})
     res = dict(lane="EXPLORE", rung=0, band=list(BAND), target=TARGET, ladder={str(k): v for k, v in LADDER.items()},
+               layouts=list(LAYOUTS), calibration_layout=CAL_LAYOUT, n_wordings=N_WORDINGS,
                headline=head, models=models, item_counts=d["counts"], filter_funnel=d["funnel"],
                filter_cumulative_pass_rate=rates, items_sha256=L.sha_file(ITEMS),
                csv_sha256={m: L.sha_file(csv_path(m)) for m in L.MODELS})

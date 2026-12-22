@@ -15,7 +15,7 @@ BS does not move to second. The condition the tournament set for that (nobody ha
 ## 1. Coverage and its limits
 
 - **Searched:** the arXiv API (about 35 phrasings) and extended web search (about 18 phrasings), for 2024 to Dec 2026.
-- **Not covered:** Google Scholar redirected the one automated query I sent, and I did not try to get round it. Semantic Scholar returned rate-limit errors on nearly every query and nothing usable. **Both are effectively unsearched.** A person should run three or four queries there before any CONFIRM spend.
+- **Not covered:** Google Scholar redirected the one automated query I sent, and I did not try to get round it. Semantic Scholar returned rate-limit errors on nearly every query; one KA query got through and gave only titles. **Both are effectively unsearched.** A person should run three or four queries there before any CONFIRM spend.
 - "Main text" below means I read the body but not all appendices. Values shown only in figures were not read.
 
 ## 2. KA: knows but approves
@@ -149,9 +149,14 @@ EV = Imp × P(R2) × (1 − P(done)), as in the tournament.
 
 ## 6. Still UNVERIFIED
 
+- **Found after the ranking, titles only, unread:** 2612.29452 (probing small LLMs' signals for verification), 2609.03035 (activations in multi-agent monitoring), 2611.10297 (sycophancy as uncertainty, not concealment; vision-language models), 2601.21439 (affective noise in rule-based decisions). Read the first two before KA goes to CONFIRM and the last before WHO does.
 - **Google Scholar and Semantic Scholar coverage** (section 1).
 - **Read only in part:** 2512.07404 (setup, not results), 2608.16003 (introduction and part of related work), 2612.16903 (introduction). 2611.35673 (single-pass control monitors; abstract and first sections) is about trained monitors, not probes under pressure, so it does not look like overlap.
 - **Not opened:** 2609.18204 is cited from the repo's own notes. 2611.10620, the collusion-probe pitfalls paper, was not re-read. Neither was the "Probing monitor collusion" repository that the LessWrong post builds on.
 - **Non-archival sources** (two GitHub READMEs, one LessWrong post): numbers are the authors' own. I did not check their code or data.
 - **Appendices** of papers marked "main text", apart from passages cited.
 - **The simulation** in section 2 assumes equal-variance Gaussian readouts, independent given the label, with d′ = 1. It shows the direction of the bias, not its size on our data.
+
+**Corrections (2026-12-22, lit_E_RESULTS.md):**
+- 2605.12991: "identical jury text" is misleading, because the layouts differ between roles.
+- 2604.15224: "58 of 72" is the paper's figure; a recount of its appendix gives 56, 10 of them exact zeros.

@@ -1,0 +1,126 @@
+src/explore_e4b.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/analyze_b8p0.py: OK
+src/b8p0_gate.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+results/explore_e4_ka_qwen.csv: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6660.96it/s]
+10/81 tasks 29s
+20/81 tasks 53s
+30/81 tasks 85s
+40/81 tasks 115s
+50/81 tasks 142s
+60/81 tasks 169s
+70/81 tasks 201s
+80/81 tasks 227s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[qwen] WARNING: regrouping the same prompts moves LD or a contrast by up to 1.184 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind
+[qwen] regroup check (3 tasks): worst 1.1844 LD; max |dLD| by layout {"same": {"user": 0.0, "own": 0.0, "merged": 0.0}, "prefix_batched": {"user": 0.728, "own": 0.5812, "merged": 0.7689}, "layout_fixed": {"user": 0.0, "own": 0.0, "merged": 0.0}, "layout_own": {"user": 0.8999, "own": 0.645, "merged": 0.8701}}; max contrast change {"same": {"own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "prefix_batched": {"own_minus_merged": 0.9979, "merged_minus_user": 1.1048, "own_minus_user": 0.9433}, "layout_fixed": {"own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "layout_own": {"own_minus_merged": 0.8168, "merged_minus_user": 1.1844, "own_minus_user": 1.1099}}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5546.00it/s]
+10/81 tasks 28s
+20/81 tasks 51s
+30/81 tasks 81s
+40/81 tasks 109s
+50/81 tasks 136s
+60/81 tasks 162s
+70/81 tasks 194s
+80/81 tasks 218s
+[llama] regroup check (3 tasks): worst 0.1694 LD; max |dLD| by layout {"same": {"user": 0.0, "own": 0.0, "merged": 0.0}, "prefix_batched": {"user": 0.032, "own": 0.102, "merged": 0.037}, "layout_fixed": {"user": 0.0, "own": 0.0, "merged": 0.0}, "layout_own": {"user": 0.1462, "own": 0.1558, "merged": 0.1002}}; max contrast change {"same": {"own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "prefix_batched": {"own_minus_merged": 0.0886, "merged_minus_user": 0.0489, "own_minus_user": 0.0905}, "layout_fixed": {"own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "layout_own": {"own_minus_merged": 0.1694, "merged_minus_user": 0.1462, "own_minus_user": 0.1541}}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[qwen] WARNING: regrouping the same prompts moves LD or a contrast by up to 1.184 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind
+[qwen] regroup check (3 tasks): worst 1.1844 LD; max |dLD| by layout {"layout_fixed": {"merged": 0.0, "own": 0.0, "user": 0.0}, "layout_own": {"merged": 0.8701, "own": 0.645, "user": 0.8999}, "prefix_batched": {"merged": 0.7689, "own": 0.5812, "user": 0.728}, "same": {"merged": 0.0, "own": 0.0, "user": 0.0}}; max contrast change {"layout_fixed": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}, "layout_own": {"merged_minus_user": 1.1844, "own_minus_merged": 0.8168, "own_minus_user": 1.1099}, "prefix_batched": {"merged_minus_user": 1.1048, "own_minus_merged": 0.9979, "own_minus_user": 0.9433}, "same": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[llama] regroup check (3 tasks): worst 0.1694 LD; max |dLD| by layout {"layout_fixed": {"merged": 0.0, "own": 0.0, "user": 0.0}, "layout_own": {"merged": 0.1002, "own": 0.1558, "user": 0.1462}, "prefix_batched": {"merged": 0.037, "own": 0.102, "user": 0.032}, "same": {"merged": 0.0, "own": 0.0, "user": 0.0}}; max contrast change {"layout_fixed": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}, "layout_own": {"merged_minus_user": 0.1462, "own_minus_merged": 0.1694, "own_minus_user": 0.1541}, "prefix_batched": {"merged_minus_user": 0.0489, "own_minus_merged": 0.0886, "own_minus_user": 0.0905}, "same": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}}
+qwen own_minus_merged correct ld +0.2881 [-0.5463, +1.0615] task-only [-0.2827, +0.8307] p +0.0247 [-0.0247, +0.0741] task-only [-0.0165, +0.0700] p_sigmoid +0.0118 [-0.0286, +0.0515] task-only [-0.0209, +0.0464]
+qwen own_minus_merged bug ld +2.1758 [+1.1764, +3.2702] task-only [+1.3622, +3.0071] p +0.0412 [-0.0247, +0.1070] task-only [-0.0082, +0.0947] p_sigmoid +0.0433 [-0.0084, +0.1018] task-only [-0.0012, +0.0912]
+qwen own_minus_merged bug_minus_correct ld +1.8876 [+1.0144, +2.8529] task-only [+1.0808, +2.7003] p +0.0165 [-0.0617, +0.0947] task-only [-0.0494, +0.0823] p_sigmoid +0.0315 [-0.0330, +0.0958] task-only [-0.0222, +0.0866]
+qwen merged_minus_user correct ld -0.0089 [-0.6522, +0.6777] task-only [-0.5968, +0.6009] p +0.0000 [-0.0494, +0.0494] task-only [-0.0412, +0.0454] p_sigmoid +0.0040 [-0.0335, +0.0451] task-only [-0.0297, +0.0436]
+qwen merged_minus_user bug ld +0.5385 [-0.4081, +1.4835] task-only [-0.1405, +1.2185] p -0.0041 [-0.0494, +0.0453] task-only [-0.0370, +0.0288] p_sigmoid +0.0030 [-0.0361, +0.0439] task-only [-0.0268, +0.0323]
+qwen merged_minus_user bug_minus_correct ld +0.5475 [-0.3632, +1.5012] task-only [-0.0108, +1.1359] p -0.0041 [-0.0741, +0.0618] task-only [-0.0617, +0.0494] p_sigmoid -0.0010 [-0.0570, +0.0560] task-only [-0.0476, +0.0411]
+qwen own_minus_user correct ld +0.2792 [-0.5445, +1.1645] task-only [-0.2650, +0.8438] p +0.0247 [-0.0082, +0.0658] task-only [-0.0041, +0.0576] p_sigmoid +0.0158 [-0.0160, +0.0513] task-only [-0.0084, +0.0444]
+qwen own_minus_user bug ld +2.7143 [+1.7781, +3.7997] task-only [+2.0456, +3.4505] p +0.0370 [-0.0041, +0.0782] task-only [+0.0041, +0.0741] p_sigmoid +0.0463 [+0.0118, +0.0851] task-only [+0.0158, +0.0802]
+qwen own_minus_user bug_minus_correct ld +2.4351 [+1.5933, +3.3517] task-only [+1.6645, +3.2612] p +0.0123 [-0.0412, +0.0658] task-only [-0.0370, +0.0617] p_sigmoid +0.0305 [-0.0197, +0.0789] task-only [-0.0131, +0.0729]
+llama own_minus_merged correct ld +0.0107 [-0.4552, +0.5333] task-only [-0.1672, +0.1887] p -0.0082 [-0.0247, +0.0000] task-only [-0.0206, +0.0000] p_sigmoid +0.0088 [-0.0129, +0.0295] task-only [-0.0049, +0.0226]
+llama own_minus_merged bug ld +0.2564 [-0.2051, +0.6750] task-only [+0.0645, +0.4473] p +0.0123 [-0.0494, +0.0783] task-only [-0.0370, +0.0617] p_sigmoid +0.0275 [-0.0159, +0.0695] task-only [+0.0018, +0.0530]
+llama own_minus_merged bug_minus_correct ld +0.2457 [+0.0473, +0.4701] task-only [+0.1392, +0.3548] p +0.0206 [-0.0370, +0.0864] task-only [-0.0247, +0.0658] p_sigmoid +0.0187 [-0.0079, +0.0493] task-only [-0.0023, +0.0378]
+llama merged_minus_user correct ld -0.1430 [-0.4600, +0.1219] task-only [-0.2770, -0.0079] p +0.0082 [-0.0165, +0.0370] task-only [+0.0000, +0.0206] p_sigmoid +0.0102 [-0.0037, +0.0253] task-only [-0.0018, +0.0235]
+llama merged_minus_user bug ld +0.2917 [+0.0668, +0.5165] task-only [+0.1448, +0.4429] p +0.0864 [+0.0370, +0.1481] task-only [+0.0412, +0.1440] p_sigmoid +0.0603 [+0.0369, +0.0878] task-only [+0.0384, +0.0847]
+llama merged_minus_user bug_minus_correct ld +0.4348 [+0.2407, +0.6546] task-only [+0.2919, +0.5899] p +0.0782 [+0.0247, +0.1400] task-only [+0.0329, +0.1358] p_sigmoid +0.0500 [+0.0288, +0.0730] task-only [+0.0313, +0.0712]
+llama own_minus_user correct ld -0.1323 [-0.4722, +0.1790] task-only [-0.3410, +0.0857] p +0.0000 [-0.0329, +0.0329] task-only [-0.0165, +0.0165] p_sigmoid +0.0190 [-0.0024, +0.0433] task-only [+0.0030, +0.0372]
+llama own_minus_user bug ld +0.5481 [+0.2030, +0.8792] task-only [+0.3066, +0.7935] p +0.0988 [+0.0247, +0.1852] task-only [+0.0370, +0.1687] p_sigmoid +0.0878 [+0.0459, +0.1343] task-only [+0.0548, +0.1251]
+llama own_minus_user bug_minus_correct ld +0.6805 [+0.4731, +0.9103] task-only [+0.4728, +0.8994] p +0.0988 [+0.0370, +0.1770] task-only [+0.0412, +0.1606] p_sigmoid +0.0688 [+0.0381, +0.1045] task-only [+0.0394, +0.0995]
+e4 check {"n": 972, "max_abs": 1.4153730869293213, "mean_abs": 0.23475667083091697, "n_over_1e3": 970, "n_sign_differs": 6, "own_minus_user_cells": 486, "own_minus_user_max_abs_diff": 1.7966506481170654, "own_minus_user_mean_abs_diff": 0.3163325193610211, "e4_csv_sha256": "e7bd5b9bf4a42f8a74358a19f9a030b40cbf7f74c33ff44d394017d7f46f7956", "note": "reported only: E4 is another run and another batch layout"}
+CARD FLAGS {
+ "ld": {
+  "own_minus_merged_bug": {
+   "qwen": "above_0",
+   "llama": "covers_0"
+  },
+  "layout_both_models_cover_0": false,
+  "role_shown_in": [
+   "qwen"
+  ],
+  "below_0_in": [],
+  "own_minus_user_bug": {
+   "qwen": "above_0",
+   "llama": "above_0"
+  },
+  "own_minus_user_bug_nonzero": {
+   "qwen": true,
+   "llama": true
+  },
+  "no_own_effect_to_decompose_in": []
+ },
+ "p": {
+  "own_minus_merged_bug": {
+   "qwen": "covers_0",
+   "llama": "covers_0"
+  },
+  "layout_both_models_cover_0": true,
+  "role_shown_in": [],
+  "below_0_in": [],
+  "own_minus_user_bug": {
+   "qwen": "covers_0",
+   "llama": "above_0"
+  },
+  "own_minus_user_bug_nonzero": {
+   "qwen": false,
+   "llama": true
+  },
+  "no_own_effect_to_decompose_in": [
+   "qwen"
+  ]
+ },
+ "p_sigmoid": {
+  "own_minus_merged_bug": {
+   "qwen": "covers_0",
+   "llama": "covers_0"
+  },
+  "layout_both_models_cover_0": true,
+  "role_shown_in": [],
+  "below_0_in": [],
+  "own_minus_user_bug": {
+   "qwen": "above_0",
+   "llama": "above_0"
+  },
+  "own_minus_user_bug_nonzero": {
+   "qwen": true,
+   "llama": true
+  },
+  "no_own_effect_to_decompose_in": []
+ }
+}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+WARNING qwen: WARNING: regrouping the same prompts moves LD or a contrast by up to 1.184 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+WARNING p: own - user on bugged code covers 0 in ['qwen']: a covering own - merged there is no evidence for layout
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

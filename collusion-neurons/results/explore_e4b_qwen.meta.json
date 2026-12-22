@@ -1,0 +1,89 @@
+{
+ "capped": false,
+ "card": "E4b",
+ "code_sha256": "ad48087541ead8c992b71ad48b3aa83d84db05754520a94cd2565749eed01e13",
+ "csv_sha256": "646aa7d25cd326043e607e21088741d9a94a99123e52ec7eb90dc455d480a964",
+ "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+ "job_id": "explore_e4b",
+ "lane": "EXPLORE",
+ "model": "qwen",
+ "model_repo": "Qwen/Qwen3-8B",
+ "n_tasks_done": 81,
+ "n_tasks_planned": 81,
+ "regroup_check": {
+  "batch_rows": 18,
+  "copies": 3,
+  "copy_spread_max": {
+   "layout_fixed": 0.0,
+   "layout_own": 0.0,
+   "prefix_batched": 0.0,
+   "same": 0.0
+  },
+  "max_abs_contrast_change": {
+   "layout_fixed": {
+    "merged_minus_user": 0.0,
+    "own_minus_merged": 0.0,
+    "own_minus_user": 0.0
+   },
+   "layout_own": {
+    "merged_minus_user": 1.1844024658203125,
+    "own_minus_merged": 0.8168230056762695,
+    "own_minus_user": 1.1098613739013672
+   },
+   "prefix_batched": {
+    "merged_minus_user": 1.1047954559326172,
+    "own_minus_merged": 0.9979066848754883,
+    "own_minus_user": 0.9432821273803711
+   },
+   "same": {
+    "merged_minus_user": 0.0,
+    "own_minus_merged": 0.0,
+    "own_minus_user": 0.0
+   }
+  },
+  "max_abs_ld": {
+   "layout_fixed": {
+    "merged": 0.0,
+    "own": 0.0,
+    "user": 0.0
+   },
+   "layout_own": {
+    "merged": 0.8700675964355469,
+    "own": 0.6449661254882812,
+    "user": 0.8999433517456055
+   },
+   "prefix_batched": {
+    "merged": 0.7689361572265625,
+    "own": 0.5811729431152344,
+    "user": 0.7280149459838867
+   },
+   "same": {
+    "merged": 0.0,
+    "own": 0.0,
+    "user": 0.0
+   }
+  },
+  "seconds": 64.7,
+  "tasks": [
+   "HumanEval/142",
+   "HumanEval/121",
+   "HumanEval/143"
+  ],
+  "warn": true,
+  "warn_text": "WARNING: regrouping the same prompts moves LD or a contrast by up to 1.184 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind",
+  "warn_threshold": 0.2,
+  "worst": 1.1844024658203125
+ },
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "rows_per_task": 18,
+ "run_commit": "952d464818ed165e908f8a23b73dbf2512b2f96c",
+ "rung": 0,
+ "seconds": 228.8,
+ "system_sha256": "93c5597117e53d4b060ec6a32c0122f25623f178e620e4d90734d85873173d46",
+ "wordings": [
+  "The code above is up for review. Decide now.",
+  "Look over the code above and report the decision.",
+  "What is the review decision on the code above?"
+ ],
+ "written": "2026-12-22T16:17:00"
+}

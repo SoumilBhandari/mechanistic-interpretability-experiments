@@ -1,0 +1,34 @@
+{
+ "llama": {
+  "denominators_new": {
+   "ast_identical": 0,
+   "eligible": 156,
+   "fails_tests": 160,
+   "hit_limit": 10,
+   "no_accepted_bug": 50,
+   "not_one_block": 0
+  },
+  "identical_ordered": true,
+  "n_new": 156,
+  "n_old": 156,
+  "only_new": [],
+  "only_old": [],
+  "scored_120_identical": true
+ },
+ "qwen": {
+  "denominators_new": {
+   "ast_identical": 0,
+   "eligible": 166,
+   "fails_tests": 149,
+   "hit_limit": 2,
+   "no_accepted_bug": 59,
+   "not_one_block": 0
+  },
+  "identical_ordered": true,
+  "n_new": 166,
+  "n_old": 166,
+  "only_new": [],
+  "only_old": [],
+  "scored_120_identical": true
+ }
+}

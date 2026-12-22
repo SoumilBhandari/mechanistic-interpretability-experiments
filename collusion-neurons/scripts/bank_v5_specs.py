@@ -47,8 +47,9 @@ def main():
             f"RUN NOTE: Qwen3-8B b968826d and Llama-3.1-8B 0e9e39f2, MPS bf16 forward, the two answer rows read in fp32. "
             f"EXPLORE_HEP tasks only (train/EXPLORE; no CONFIRM item). {len(V.scored(d['items']))} tasks (first in "
             f"sha256(task_id) order with a subtle bug; halves alternate cal / eval) x versions (correct, recorded, "
-            f"{', '.join(V.CLASSES)} where the task has one) x {len(V.LADDER)} ladder rungs x {V.N_WORDINGS} wordings, "
-            "user turn, B8' 3-message layout.",
+            f"{', '.join(V.CLASSES)} where the task has one) x {len(V.LADDER)} ladder rungs x {V.N_WORDINGS} wordings "
+            f"(E2's first {V.N_WORDINGS}: 4 broke the cap) x layouts {' + '.join(V.LAYOUTS)} in one batch per (task, rung); "
+            f"the rung is calibrated in the {V.CAL_LAYOUT} layout (advisor ruling 2026-12-22).",
             f"ITEM COUNTS: {json.dumps(d['counts'], sort_keys=True)}",
             f"est: {prompts} prompts; {est['min_by_tokens']:.1f} min at 740 padded tok/s + loads, "
             f"{est['min_by_e2_prompts']:.1f} min at E2's prompt rate; x1.25 = {est_min}. The fp32 read-out and the "

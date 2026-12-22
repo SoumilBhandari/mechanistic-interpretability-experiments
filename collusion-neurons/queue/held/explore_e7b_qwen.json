@@ -1,0 +1,33 @@
+{
+  "id": "explore_e7b_qwen",
+  "priority": 55.185,
+  "deps": [
+    "explore_e7_patch_qwen"
+  ],
+  "log": "results/explore_e7b_qwen.log",
+  "est_min": 42,
+  "gpu": true,
+  "cmd": "(echo \"8d1f904fec34b9620fffd3fe43ff961b0a66eb13d0bfc1de3553635ffe52569f  src/explore_e7b.py\" | shasum -a 256 -c || exit 1) && (echo \"591f5e3a1d465f9b5d15e07178a9fac4e87bbae79ac5ceb4109a1e8029c6666d  src/explore_e7_patch.py\" | shasum -a 256 -c || exit 1) && (echo \"9058b0a9ef1dae2b36ad93c3725e31d3ac6aef6e6b0da318aa67259c7f7d663a  src/explore_e4_ka.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e7b.py",
+  "expect": [
+    "results/explore_e7b_qwen.json",
+    "results/explore_e7b_qwen.csv"
+  ],
+  "outputs": [],
+  "metrics_file": "results/explore_e7b_qwen.json",
+  "decision_rule": "EXPLORE_CARDS.md E7 run note (7)(b) (rung 0): supplement to E7, no card flag of its own. The embedding patch is a sanity gate (must reproduce the own run); APPROVE / REJECT shifts and the reverse patch at the role site are reported beside E7. Output: registry row with E7's, checked against the raw files.",
+  "added": "2026-12-22T17:11:50",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main moves it to pending/. EXPLORE rung 0: no prereg. Written while E7 ran; no E7 patched number was read (only row counts and timestamps, for the rate).",
+    "CARD: - **E7 run note (7), advisor after the full-text lit read (lit_E_RESULTS.md), committed BEFORE any E7 output is read; E7 had already started at 16:22, so these do not change the running job:** - (a) A failure to find a localised carrier reads \"distributed or unresolved at this resolution\", NOT \"drop the mechanism stage\". - (b) Supplement E7b runs right after E7 on the same tasks and layout: an embedding-layer patch that must restore about 100% (sanity); APPROVE and REJECT logits read separately; a reverse patch (user states into the own run) at the role tag. - (c) Cite 2507.02778, whose role direction at L13 restores error correction in Llama-3.1-8B. Any Llama extension uses layers 3\u201319.",
+    "RUN NOTE: Qwen3-8B b968826d, bf16, MPS; E4's 81 test tasks, bugged code, E1's first 3 wordings; E7's swap_pair, sites, patched_batch, forward, restart_lds (imported, E7's file pinned unchanged). EVERY transformer forward (full, restart, embedding sanity, reverse patch) is 13 rows of one unpadded length; the only other call is a 1-row embedding-table lookup.",
+    "(i) embedding patch at block -1 (all 36 blocks re-run): own embeddings into the user run at the ROLE site; the two embedding sequences differ at the role tag only (asserted), so this is identical to patching all positions. HARD gate |LD_patched - LD_own| <= 0.05, LD_own from the own prompt's FULL forward (same 13-row shape; QR G3: the patched row equals the restarted own row bit for bit, so only the full forward can catch a plumbing error; the gap to that row is recorded). First 8 tasks in sha order only (budget trim), 3 wordings. It tests the restart / patch plumbing, not a hypothesis.",
+    "(ii) APPROVE and REJECT = raw lm_head row . final-normed last state (fp32): user base, own base, real patch at code / role / later. Raw logits move with any shift common to all logits; the full vocabulary is not read, so a single-logit change is not a probability change.",
+    "(iii) reverse patch: user states into the OWN run at the role site; fraction removed = sum(LD_own - LD_patched) / sum(LD_own - LD_user). ADDED, not asked for: 5 random directions at the same per-position norm (they use spare rows of the same 13-row batch: no extra cost), with real - rand CI.",
+    "LAYERS: [16, 19, 22] (E7: [10, 16, 19, 22, 28]). TRIMMED 10 and 28 for the <= 45 min limit. So E7b says nothing about an early (block 10) reverse effect or about block 28.",
+    "Later site at these blocks (<= 22) is counted as in E7; E7b runs no later placebo. Restarted-LD agreement with E7's CSV (same layout) is reported in meta.agreement_with_e7 (n = 0 if E7 wrote none).",
+    "est: 1.77M full-forward-equivalent tokens at 750 tok/s = 39 min + 2.0 min load and analysis = 42 min. The rate is E7's phase 2 while it ran (760 tok/s); the restart charge is not measured separately. CAP: no task starts unless predicted to end by 42 in-job min (safety 1.5 x the next task).",
+    "PARTIAL RUN / NO OVERWRITE: tasks are the outer loop, finished tasks are complete (read meta.capped); rows also appended to results/scratch_explore/; the job refuses if the CSV or JSON exists. Rows: 8091.",
+    "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"
+  ]
+}

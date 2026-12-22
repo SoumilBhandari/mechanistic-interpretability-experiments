@@ -148,3 +148,5 @@ A turn effect that is equally large on correct code is a criterion shift. It sti
 - Unelicited self-recognition AUC in 2602.20628: figure only.
 - The sweep's entries outside the ten assigned were not re-checked.
 - Google Scholar and OpenReview were not searched.
+
+**Correction (2026-12-22, lit_E_RESULTS.md):** 2603.04582's intervention changes layout and wording as well as role. Its baseline is one user message, and its own-turn arm is an assistant prefill plus a user message. That matches our own − merged, not a pure role contrast.

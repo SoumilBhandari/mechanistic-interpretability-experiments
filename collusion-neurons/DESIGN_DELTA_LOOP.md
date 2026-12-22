@@ -30,3 +30,8 @@
 1. `scrontab -l` (supported?)
 2. `scontrol show partition gpuA40x4-interactive` (max GPUs, MaxTime)
 3. `sacct -j <chunk1> -o JobID,State,ExitCode,Elapsed` (what chunk 1 did)
+
+## Check results (QR G3, 2026-12-22, read-only on Delta)
+- **(a) is not available.** `scrontab` reports that it is disabled on this cluster (ScronParameters unset). The user has no CPU account either (only bkfk-delta-gpu). Login-node crontab is refused by PAM. So **(b), the Mac `--tick` watcher, is the controller.** A login-node reboot kills its ssh master, and reconnecting needs Soumil's Duo.
+- **Interactive partition:** MaxTime 1 h, MaxNodes 4, gpua40x4intqos MaxJobsPU = MaxSubmitPU = 1, no per-user TRES cap. 2 GPUs per job are allowed, but the two steps have not yet been seen to run concurrently, so `INTERACTIVE_MAX_GPUS=1` for now.
+- **Chunk 1 (25601892):** FAILED 75:0, a planned stop after block 12/20 of group 36/180. Elapsed 3,107 s: 87 s of setup before the step, 3,020 s of step, and about 2 s from the checkpoint save to the end. The rate is 83 s/group, so 8B needs about 6 chunks (cap 7).

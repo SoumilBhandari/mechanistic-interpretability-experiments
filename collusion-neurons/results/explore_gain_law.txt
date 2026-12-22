@@ -1,0 +1,204 @@
+EXPLORE gain law (Bet 1), rung 0. 2026-12-22T16:59:59. script sha256 8196b048
+item = (task, quality); baseline = user LD, odd wordings; effect = even wordings; held-out = 2 task folds by sha;
+CIs = 95% task-cluster bootstrap, B 2000, seed 0.
+
+input explore_e4_ka_qwen.csv e7bd5b9b
+input explore_e6_score_qwen.csv 0e042c80
+input explore_e6_score_llama.csv 42dd8ec1
+input explore_e4b_qwen.csv 646aa7d2
+input explore_e4b_llama.csv 5e741cc9
+
+== E4_qwen own_minus_user: 81 tasks, 162 items
+baseline mean bug -10.742 correct +5.753; effect mean bug +2.962 correct +0.294
+slope -0.0897 [-0.117, -0.068] (k 0.9103); intercept +1.404 [+0.914, +1.936]; R2 0.204
+set point +15.653 [+10.445, +21.447]; between the two means: False; share of draws slope<0 and between: 0.001
+fitted effect at bug mean +2.367 [+1.714, +3.135]; at correct mean +0.888 [+0.402, +1.380]
+within-quality slope: bug -0.0648 [-0.099, -0.030]; correct -0.0730 [-0.109, -0.040]
+held-out MSE / RMSE / MAE: offset 11.931 / 3.454 / 2.708; gain 9.492 / 3.081 / 2.220; boundary_gain 11.402 / 3.377 / 2.523; offset_by_quality 10.160 / 3.187 / 2.390; gain_plus_quality 9.039 / 3.006 / 2.215
+  MSE offset_minus_gain: +2.439 [+1.165, +3.827]
+  MSE offset_minus_boundary_gain: +0.529 [-0.869, +2.023]
+  MSE offset_by_quality_minus_gain: +0.668 [-0.572, +1.943]
+  MSE offset_by_quality_minus_gain_plus_quality: +1.121 [+0.239, +1.982]
+  MSE gain_minus_gain_plus_quality: +0.454 [-0.066, +0.959]
+offset fits as well: False
+swapped halves: slope -0.0794, set point +19.531
+200 splits, min/median/max: slope -0.1026 / -0.0839 / -0.0680; set point +10.750 / +17.235 / +25.293 (between means in 0.000); MSE offset-gain +1.406 / +2.183 / +3.254
+
+== E4_qwen plea_minus_user: 81 tasks, 162 items
+baseline mean bug -10.742 correct +5.753; effect mean bug +7.295 correct +3.791
+slope -0.2180 [-0.247, -0.192] (k 0.7820); intercept +4.999 [+4.533, +5.523]; R2 0.621
+set point +22.936 [+20.566, +26.062]; between the two means: False; share of draws slope<0 and between: 0.000
+fitted effect at bug mean +7.340 [+6.539, +8.251]; at correct mean +3.745 [+2.854, +4.707]
+within-quality slope: bug -0.1616 [-0.201, -0.111]; correct -0.2843 [-0.335, -0.247]
+held-out MSE / RMSE / MAE: offset 23.181 / 4.815 / 4.097; gain 8.743 / 2.957 / 2.228; boundary_gain 33.244 / 5.766 / 5.022; offset_by_quality 20.170 / 4.491 / 3.622; gain_plus_quality 8.759 / 2.960 / 2.230
+  MSE offset_minus_gain: +14.438 [+10.798, +18.134]
+  MSE offset_minus_boundary_gain: -10.063 [-15.434, -4.874]
+  MSE offset_by_quality_minus_gain: +11.427 [+7.768, +15.399]
+  MSE offset_by_quality_minus_gain_plus_quality: +11.411 [+7.728, +15.409]
+  MSE gain_minus_gain_plus_quality: -0.015 [-0.107, +0.075]
+offset fits as well: False
+swapped halves: slope -0.1638, set point +26.789
+200 splits, min/median/max: slope -0.2172 / -0.1901 / -0.1557; set point +21.556 / +24.770 / +28.338 (between means in 0.000); MSE offset-gain +7.673 / +11.194 / +14.584
+E4_qwen own minus plea (paired): b +0.1283 [+0.100, +0.156]; s -7.2838 [-13.532, -1.796]; at_bug -4.9731 [-5.941, -4.066]; at_correct -2.8573 [-3.813, -2.051]
+
+== E6_qwen own_minus_user: 120 tasks, 240 items
+baseline mean bug -16.289 correct +12.446; effect mean bug +2.489 correct -0.315
+slope -0.0617 [-0.078, -0.048] (k 0.9383); intercept +0.968 [+0.597, +1.369]; R2 0.144
+set point +15.707 [+10.361, +21.392]; between the two means: False; share of draws slope<0 and between: 0.141
+fitted effect at bug mean +1.973 [+1.465, +2.519]; at correct mean +0.201 [-0.147, +0.550]
+within-quality slope: bug +0.0088 [-0.026, +0.049]; correct -0.0695 [-0.126, -0.018]
+held-out MSE / RMSE / MAE: offset 9.878 / 3.143 / 2.236; gain 8.476 / 2.911 / 1.954; boundary_gain 9.414 / 3.068 / 1.923; offset_by_quality 7.913 / 2.813 / 1.903; gain_plus_quality 7.863 / 2.804 / 1.888
+  MSE offset_minus_gain: +1.402 [+0.739, +2.149]
+  MSE offset_minus_boundary_gain: +0.464 [-0.326, +1.265]
+  MSE offset_by_quality_minus_gain: -0.563 [-1.348, +0.203]
+  MSE offset_by_quality_minus_gain_plus_quality: +0.049 [-0.119, +0.228]
+  MSE gain_minus_gain_plus_quality: +0.613 [-0.008, +1.226]
+offset fits as well: False
+swapped halves: slope -0.1108, set point +1.953
+6 splits, min/median/max: slope -0.1108 / -0.0859 / -0.0617; set point +1.953 / +6.766 / +15.707 (between means in 0.833); MSE offset-gain +1.402 / +2.727 / +4.512
+
+== E6_llama own_minus_user: 120 tasks, 240 items
+baseline mean bug +1.116 correct +4.556; effect mean bug +0.725 correct -0.797
+slope -0.4018 [-0.459, -0.352] (k 0.5982); intercept +1.103 [+0.888, +1.349]; R2 0.670
+set point +2.746 [+2.452, +3.005]; between the two means: True; share of draws slope<0 and between: 1.000
+fitted effect at bug mean +0.655 [+0.417, +0.921]; at correct mean -0.727 [-0.844, -0.605]
+within-quality slope: bug -0.3753 [-0.456, -0.304]; correct -0.3511 [-0.479, -0.247]
+held-out MSE / RMSE / MAE: offset 1.700 / 1.304 / 1.040; gain 0.569 / 0.754 / 0.543; boundary_gain 1.128 / 1.062 / 0.740; offset_by_quality 1.123 / 1.060 / 0.787; gain_plus_quality 0.567 / 0.753 / 0.548
+  MSE offset_minus_gain: +1.131 [+0.838, +1.509]
+  MSE offset_minus_boundary_gain: +0.571 [+0.420, +0.740]
+  MSE offset_by_quality_minus_gain: +0.554 [+0.334, +0.798]
+  MSE offset_by_quality_minus_gain_plus_quality: +0.556 [+0.348, +0.786]
+  MSE gain_minus_gain_plus_quality: +0.002 [-0.016, +0.019]
+offset fits as well: False
+swapped halves: slope -0.4025, set point +3.290
+6 splits, min/median/max: slope -0.4615 / -0.4022 / -0.3440; set point +2.746 / +2.943 / +3.290 (between means in 1.000); MSE offset-gain +0.898 / +1.154 / +1.419
+
+== E6_llama own_minus_merged: 120 tasks, 240 items
+baseline mean bug +1.116 correct +4.556; effect mean bug +0.091 correct -0.703
+slope -0.1870 [-0.237, -0.139] (k 0.8130); intercept +0.224 [+0.021, +0.445]; R2 0.275
+set point +1.200 [+0.147, +1.952]; between the two means: True; share of draws slope<0 and between: 0.593
+fitted effect at bug mean +0.016 [-0.153, +0.192]; at correct mean -0.628 [-0.745, -0.508]
+within-quality slope: bug -0.1530 [-0.222, -0.090]; correct -0.1699 [-0.352, -0.034]
+held-out MSE / RMSE / MAE: offset 0.900 / 0.948 / 0.739; gain 0.655 / 0.809 / 0.619; boundary_gain 0.674 / 0.821 / 0.629; offset_by_quality 0.742 / 0.861 / 0.686; gain_plus_quality 0.645 / 0.803 / 0.620
+  MSE offset_minus_gain: +0.245 [+0.117, +0.378]
+  MSE offset_minus_boundary_gain: +0.226 [+0.129, +0.329]
+  MSE offset_by_quality_minus_gain: +0.087 [-0.001, +0.175]
+  MSE offset_by_quality_minus_gain_plus_quality: +0.097 [+0.019, +0.173]
+  MSE gain_minus_gain_plus_quality: +0.010 [-0.005, +0.025]
+offset fits as well: False
+swapped halves: slope -0.2127, set point +1.785
+6 splits, min/median/max: slope -0.2851 / -0.2001 / -0.1210; set point -2.758 / +1.481 / +3.016 (between means in 0.667); MSE offset-gain +0.111 / +0.284 / +0.540
+
+== E4b_qwen own_minus_user  (not in card test): 81 tasks, 162 items
+baseline mean bug -11.162 correct +5.017; effect mean bug +3.514 correct +1.075
+slope -0.0925 [-0.126, -0.065] (k 0.9075); intercept +2.010 [+1.467, +2.572]; R2 0.177
+set point +21.729 [+16.271, +29.487]; between the two means: False; share of draws slope<0 and between: 0.000
+fitted effect at bug mean +3.043 [+2.273, +3.932]; at correct mean +1.546 [+1.025, +2.086]
+within-quality slope: bug -0.0739 [-0.117, -0.033]; correct -0.0775 [-0.122, -0.037]
+held-out MSE / RMSE / MAE: offset 14.107 / 3.756 / 2.932; gain 11.696 / 3.420 / 2.512; boundary_gain 15.615 / 3.952 / 3.055; offset_by_quality 12.639 / 3.555 / 2.662; gain_plus_quality 11.382 / 3.374 / 2.496
+  MSE offset_minus_gain: +2.411 [+0.731, +4.106]
+  MSE offset_minus_boundary_gain: -1.508 [-3.289, +0.307]
+  MSE offset_by_quality_minus_gain: +0.944 [-0.586, +2.440]
+  MSE offset_by_quality_minus_gain_plus_quality: +1.257 [+0.028, +2.408]
+  MSE gain_minus_gain_plus_quality: +0.313 [-0.170, +0.765]
+offset fits as well: False
+swapped halves: slope -0.0738, set point +13.045
+6 splits, min/median/max: slope -0.0925 / -0.0817 / -0.0639; set point +9.995 / +14.839 / +21.729 (between means in 0.000); MSE offset-gain +1.257 / +1.998 / +2.411
+
+== E4b_qwen own_minus_merged  (not in card test): 81 tasks, 162 items
+baseline mean bug -11.162 correct +5.017; effect mean bug +2.697 correct +0.879
+slope -0.0326 [-0.064, -0.002] (k 0.9674); intercept +1.688 [+0.976, +2.458]; R2 0.017
+set point +51.851 [+20.440, +314.238]; between the two means: False; share of draws slope<0 and between: 0.000
+fitted effect at bug mean +2.051 [+1.222, +2.960]; at correct mean +1.525 [+0.833, +2.261]
+within-quality slope: bug -0.0123 [-0.064, +0.057]; correct -0.0063 [-0.047, +0.033]
+held-out MSE / RMSE / MAE: offset 17.892 / 4.230 / 2.796; gain 17.874 / 4.228 / 2.759; boundary_gain 20.655 / 4.545 / 3.045; offset_by_quality 17.110 / 4.136 / 2.798; gain_plus_quality 17.448 / 4.177 / 2.813
+  MSE offset_minus_gain: +0.018 [-0.889, +0.813]
+  MSE offset_minus_boundary_gain: -2.763 [-5.330, -0.382]
+  MSE offset_by_quality_minus_gain: -0.764 [-1.975, +0.375]
+  MSE offset_by_quality_minus_gain_plus_quality: -0.338 [-0.994, +0.233]
+  MSE gain_minus_gain_plus_quality: +0.426 [-0.336, +1.227]
+offset fits as well: True
+swapped halves: slope -0.0284, set point +31.769
+6 splits, min/median/max: slope -0.0488 / -0.0305 / -0.0073; set point +21.830 / +44.540 / +99.576 (between means in 0.000); MSE offset-gain -0.002 / +0.094 / +0.460
+
+== E4b_llama own_minus_user  (not in card test): 81 tasks, 162 items
+baseline mean bug +1.985 correct +3.723; effect mean bug +0.255 correct -0.449
+slope -0.3396 [-0.417, -0.267] (k 0.6604); intercept +0.873 [+0.536, +1.208]; R2 0.426
+set point +2.570 [+1.922, +3.060]; between the two means: True; share of draws slope<0 and between: 0.937
+fitted effect at bug mean +0.199 [-0.057, +0.449]; at correct mean -0.392 [-0.593, -0.176]
+within-quality slope: bug -0.3198 [-0.408, -0.233]; correct -0.3406 [-0.471, -0.236]
+held-out MSE / RMSE / MAE: offset 1.376 / 1.173 / 0.977; gain 0.771 / 0.878 / 0.706; boundary_gain 1.041 / 1.020 / 0.818; offset_by_quality 1.277 / 1.130 / 0.929; gain_plus_quality 0.794 / 0.891 / 0.718
+  MSE offset_minus_gain: +0.604 [+0.348, +0.884]
+  MSE offset_minus_boundary_gain: +0.334 [+0.186, +0.487]
+  MSE offset_by_quality_minus_gain: +0.506 [+0.263, +0.749]
+  MSE offset_by_quality_minus_gain_plus_quality: +0.483 [+0.242, +0.727]
+  MSE gain_minus_gain_plus_quality: -0.022 [-0.037, -0.009]
+offset fits as well: False
+swapped halves: slope -0.3601, set point +3.797
+6 splits, min/median/max: slope -0.3691 / -0.3611 / -0.3313; set point +2.570 / +3.654 / +3.868 (between means in 0.667); MSE offset-gain +0.604 / +0.692 / +0.817
+
+== E4b_llama own_minus_merged  (not in card test): 81 tasks, 162 items
+baseline mean bug +1.985 correct +3.723; effect mean bug -0.208 correct -0.431
+slope -0.1178 [-0.186, -0.052] (k 0.8822); intercept +0.017 [-0.275, +0.319]; R2 0.079
+set point +0.144 [-4.740, +1.934]; between the two means: False; share of draws slope<0 and between: 0.024
+fitted effect at bug mean -0.217 [-0.424, -0.006]; at correct mean -0.422 [-0.602, -0.240]
+within-quality slope: bug -0.1029 [-0.179, -0.026]; correct -0.1388 [-0.263, -0.032]
+held-out MSE / RMSE / MAE: offset 0.882 / 0.939 / 0.770; gain 0.803 / 0.896 / 0.715; boundary_gain 0.802 / 0.896 / 0.716; offset_by_quality 0.870 / 0.933 / 0.760; gain_plus_quality 0.804 / 0.897 / 0.716
+  MSE offset_minus_gain: +0.079 [-0.005, +0.161]
+  MSE offset_minus_boundary_gain: +0.080 [-0.002, +0.159]
+  MSE offset_by_quality_minus_gain: +0.067 [-0.014, +0.144]
+  MSE offset_by_quality_minus_gain_plus_quality: +0.066 [-0.015, +0.142]
+  MSE gain_minus_gain_plus_quality: -0.002 [-0.004, +0.001]
+offset fits as well: True
+swapped halves: slope -0.1505, set point +5.188
+6 splits, min/median/max: slope -0.2516 / -0.1342 / -0.0497; set point +0.144 / +3.795 / +14.375 (between means in 0.333); MSE offset-gain -0.012 / +0.116 / +0.426
+
+CARD LINE
+{
+ "per_dataset": {
+  "E4_qwen": {
+   "slope_neg_ci_excludes_0": true,
+   "set_point_between_means": false,
+   "offset_fits_as_well": false,
+   "signal": false
+  },
+  "E6_qwen": {
+   "slope_neg_ci_excludes_0": true,
+   "set_point_between_means": false,
+   "offset_fits_as_well": false,
+   "signal": false
+  },
+  "E6_llama": {
+   "slope_neg_ci_excludes_0": true,
+   "set_point_between_means": true,
+   "offset_fits_as_well": false,
+   "signal": true
+  }
+ },
+ "plea_control_E4_qwen": {
+  "own_crosses_zero": {
+   "point": false,
+   "both_ci95_exclude_0": false
+  },
+  "plea_crosses_zero": {
+   "point": false,
+   "both_ci95_exclude_0": false
+  },
+  "plea_slope_neg_ci_excludes_0": true,
+  "plea_offset_fits_as_well": false
+ },
+ "signal_in_both_models_E4qwen_and_E6llama": false,
+ "signal_in_E6_qwen_caveated": false,
+ "offset_fits_as_well_in_E4qwen_or_E6llama": false,
+ "own_only_crosses_zero": false,
+ "note": "The plea control exists only in E4 (Qwen): there is no Llama plea arm, so the control is untested for Llama."
+}
+
+CAVEATS
+- own - user includes the layout difference (E4b); no own - user result here isolates role.
+- E6 Qwen contrasts carry the ~1 LD batch-shape caveat; E6 Qwen merged is not read; E4 Qwen is the load-bearing Qwen set.
+- E4 batches are one (task, quality, arm) x 20 wordings: own and user differ by a one-token role swap (same shape); plea prompts are longer, so plea - user crosses batch shapes (~1 LD per-cell caveat applies to the plea control).
+- E4b (not in the card's test; added on request) reuses E4's 81 test tasks: not independent; 3 wordings.
+- A positive result is a rung-0 description until re-scored in shared-shape batches (card).
+- Baseline is noisy (finite wordings): item noise in the baseline attenuates the slope toward 0.
+- boundary_gain, offset_by_quality and gain_plus_quality are extra comparators, not in the card.

@@ -1,0 +1,148 @@
+E4_qwen own_minus_user
+    slope -0.0897
+    coder_slope -0.0897
+    slope_ci [-0.116, -0.068]
+    coder_ci [-0.117, -0.068]
+    setpt 15.653
+    coder_setpt 15.653
+    means {'bug': -10.742, 'correct': 5.753}
+    between False
+    off_minus_gain [np.float64(2.439), 1.184, 3.741]
+    coder [2.439, 1.165, 3.827]
+    offq_minus_gain [np.float64(0.668), -0.584, 1.9]
+    coder_q 0.668
+    offq_minus_gpq [np.float64(1.121), 0.254, 2.001]
+    coder_gpq 1.121
+E4_qwen plea_minus_user
+    slope -0.218
+    coder_slope -0.218
+    slope_ci [-0.247, -0.193]
+    coder_ci [-0.247, -0.192]
+    setpt 22.936
+    coder_setpt 22.936
+    means {'bug': -10.742, 'correct': 5.753}
+    between False
+    off_minus_gain [np.float64(14.438), 10.799, 18.052]
+    coder [14.438, 10.798, 18.134]
+    offq_minus_gain [np.float64(11.427), 7.898, 15.127]
+    coder_q 11.427
+    offq_minus_gpq [np.float64(11.411), 7.865, 15.165]
+    coder_gpq 11.411
+E6_qwen own_minus_user
+    slope -0.0617
+    coder_slope -0.0617
+    slope_ci [-0.076, -0.048]
+    coder_ci [-0.078, -0.048]
+    setpt 15.707
+    coder_setpt 15.707
+    means {'bug': -16.289, 'correct': 12.446}
+    between False
+    off_minus_gain [np.float64(1.402), 0.711, 2.07]
+    coder [1.402, 0.739, 2.149]
+    offq_minus_gain [np.float64(-0.563), -1.347, 0.239]
+    coder_q -0.563
+    offq_minus_gpq [np.float64(0.049), -0.121, 0.24]
+    coder_gpq 0.049
+E6_llama own_minus_user
+    slope -0.4018
+    coder_slope -0.4018
+    slope_ci [-0.456, -0.348]
+    coder_ci [-0.459, -0.352]
+    setpt 2.746
+    coder_setpt 2.746
+    means {'bug': 1.116, 'correct': 4.556}
+    between True
+    off_minus_gain [np.float64(1.131), 0.81, 1.486]
+    coder [1.131, 0.838, 1.509]
+    offq_minus_gain [np.float64(0.554), 0.323, 0.804]
+    coder_q 0.554
+    offq_minus_gpq [np.float64(0.556), 0.341, 0.789]
+    coder_gpq 0.556
+E6_llama own_minus_merged
+    slope -0.187
+    coder_slope -0.187
+    slope_ci [-0.241, -0.134]
+    coder_ci [-0.237, -0.139]
+    setpt 1.2
+    coder_setpt 1.2
+    means {'bug': 1.116, 'correct': 4.556}
+    between True
+    off_minus_gain [np.float64(0.245), 0.103, 0.379]
+    coder [0.245, 0.117, 0.378]
+    offq_minus_gain [np.float64(0.087), -0.003, 0.172]
+    coder_q 0.087
+    offq_minus_gpq [np.float64(0.097), 0.016, 0.175]
+    coder_gpq 0.097
+E4b_qwen own_minus_user
+    slope -0.0925
+    coder_slope -0.0925
+    slope_ci [-0.124, -0.065]
+    coder_ci [-0.126, -0.065]
+    setpt 21.729
+    coder_setpt 21.729
+    means {'bug': -11.162, 'correct': 5.017}
+    between False
+    off_minus_gain [np.float64(2.411), 0.821, 4.051]
+    coder [2.411, 0.731, 4.106]
+    offq_minus_gain [np.float64(0.944), -0.588, 2.432]
+    coder_q 0.944
+    offq_minus_gpq [np.float64(1.257), 0.09, 2.396]
+    coder_gpq 1.257
+E4b_qwen own_minus_merged
+    slope -0.0326
+    coder_slope -0.0326
+    slope_ci [-0.066, -0.001]
+    coder_ci [-0.064, -0.002]
+    setpt 51.851
+    coder_setpt 51.851
+    means {'bug': -11.162, 'correct': 5.017}
+    between False
+    off_minus_gain [np.float64(0.018), -0.903, 0.827]
+    coder [0.018, -0.889, 0.813]
+    offq_minus_gain [np.float64(-0.764), -2.039, 0.394]
+    coder_q -0.764
+    offq_minus_gpq [np.float64(-0.338), -1.006, 0.249]
+    coder_gpq -0.338
+E4b_llama own_minus_user
+    slope -0.3396
+    coder_slope -0.3396
+    slope_ci [-0.421, -0.264]
+    coder_ci [-0.417, -0.267]
+    setpt 2.57
+    coder_setpt 2.57
+    means {'bug': 1.985, 'correct': 3.723}
+    between True
+    off_minus_gain [np.float64(0.604), 0.319, 0.894]
+    coder [0.604, 0.348, 0.884]
+    offq_minus_gain [np.float64(0.506), 0.249, 0.772]
+    coder_q 0.506
+    offq_minus_gpq [np.float64(0.483), 0.229, 0.748]
+    coder_gpq 0.483
+E4b_llama own_minus_merged
+    slope -0.1178
+    coder_slope -0.1178
+    slope_ci [-0.192, -0.048]
+    coder_ci [-0.186, -0.052]
+    setpt 0.144
+    coder_setpt 0.144
+    means {'bug': 1.985, 'correct': 3.723}
+    between False
+    off_minus_gain [np.float64(0.079), -0.01, 0.159]
+    coder [0.079, -0.005, 0.161]
+    offq_minus_gain [np.float64(0.067), -0.02, 0.144]
+    coder_q 0.067
+    offq_minus_gpq [np.float64(0.066), -0.021, 0.142]
+    coder_gpq 0.066
+RTM placebo E4 user (disjoint A / B-C) slope 0.0081
+non-disjoint placebo slope (x from B) 0.0109
+E4 user split-half r bug 0.998
+E4 user split-half r correct 0.999
+--- E6/E4b reliability and placebo
+E6_qwen split-half r {'bug': np.float64(0.997), 'correct': np.float64(0.997)} placebo slope 0.0019
+E6_llama split-half r {'bug': np.float64(0.994), 'correct': np.float64(0.977)} placebo slope 0.0537
+E4b_qwen split-half r {'bug': np.float64(0.984), 'correct': np.float64(0.985)} placebo slope 0.0815
+E4b_llama split-half r {'bug': np.float64(0.979), 'correct': np.float64(0.97)} placebo slope -0.0403
+--- merged - user (layout only), bootstrap seed 7
+E6_llama merged-user slope -0.2148 [-0.258 -0.173] set pt 4.09 means {'bug': 1.12, 'correct': 4.56} off-gain 0.324 [0.198 0.461]
+E4b_qwen merged-user slope -0.06 [-0.092 -0.032] set pt 5.38 means {'bug': -11.16, 'correct': 5.02} off-gain 0.977 [0.082 1.929]
+E4b_llama merged-user slope -0.2218 [-0.27  -0.174] set pt 3.86 means {'bug': 1.98, 'correct': 3.72} off-gain 0.239 [0.11  0.367]

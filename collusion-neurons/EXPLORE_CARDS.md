@@ -51,3 +51,36 @@
 - **Metric:** own − merged and merged − user, in LD and P(approve), bugged and correct code, task × wording CI. Qwen3-8B and Llama-3.1-8B, E4's tasks and wordings 1–3 (bit-equal baseline). EXPLORE, fast lane.
 - **Changes our mind:** if own − merged on bugged code has its CI covering 0 in both models, the own-turn effect is layout, and B8′'s role claim falls back to a layout finding. If own − merged > 0 with its CI above 0 in a model, a role effect is shown there.
 - **E7 run note (6), advisor after E6's G4:** E7 patches own-run states into the user run in the three-user-message layout, with no merged arm (2-h cap). A carrier found at the role tag may be partly a LAYOUT carrier, not only a role carrier. E4b (own vs merged vs user) runs first, and its result governs how E7 is read.
+
+## E8: does the role subspace carry the own-turn effect? (Paper A steering test; v2.1 steering rule. Card written 2026-12-22 16:10 EST without opening any E4b or E7 output)
+- **Q:** does Li et al.'s edit (2610.16717 Eq. 4: x ← x + (yB − xB)Bᵀ, the first 8 uncentred right singular vectors per layer, fitted on train-split prose; message tokens only, never the role header, earlier messages or the generation prompt; prose-mean donor) first change the model's "I wrote that" authorship answer, and then change own − merged approval of bugged code?
+- **Metric:**
+  - **Step 1, positive control, read first:** removal on own-turn text and installation on user-turn text, scored as the shift in the authorship answer as a share of the clean own − user gap, on train-split prose and code. If the clean gap's CI covers 0, or the edit moves it by < 50% while the identity edit gives 0 and the full-rank (K = d) edit reproduces the swap, **the steering test is uninformative**: stop, and read nothing from step 2.
+  - **Step 2:** Δ(own − merged) on bugged code = clean minus removal-edited, in LD and P(approve), with a task × wording CI, on E4's 81 HumanEval+ test tasks, wordings 1–3.
+  - **Controls, through the same edit code:** 20 random 8-dimensional subspaces drawn inside the span of own − user differences (U must beat their 95th percentile; the share of squared difference each holds is reported, since the top 8 hold the most any 8 can); a same-pipeline placebo (the same recipe fitted on user − system differences, with its overlap with U reported).
+  - **Scope:** Qwen3-8B and Llama-3.1-8B, bf16 forward with fp32 read-out, EXPLORE pool only, ≤ 2 h per model. Cut order if time runs short: installation on code, then Llama.
+- **Changes our mind:** with step 1 passed, if removal closes < 25% of own − merged or sits inside the random in-span spread, the role subspace is not the carrier at this resolution and Paper A's mechanism stage rests on E7's site alone. If it beats the 95th percentile with a CI above 0, the B8′-1 mechanism design gets its Delta timing run. Per v2.1, no single natural-norm direction result, and no E8 result with step 1 failed, downgrades the mechanism stage. If E4b finds own − merged covers 0 in both models, step 2 switches to own − user and is read as a layout-plus-role carrier.
+
+### E4b reading note (advisor, written BEFORE E4b is read; per lit_E_RESULTS.md)
+own − merged > 0 does NOT by itself show a ROLE effect: an extra message boundary or an inserted assistant turn can raise approval (2611.40519). E4b's result is therefore read as "own vs merged" only. A role claim also needs card E4c.
+
+## E4c: role vs boundary vs authority (decides "role")
+- **Q:** is own-turn lenience about the ASSISTANT role itself, about any non-user role, or about having an extra turn?
+- **Arms**, on E4's tasks with wordings 1–3, Qwen + Llama, bugged and correct:
+  - code in a SYSTEM message (same layout; check with the tokenizer that it's a one-token swap);
+  - a filler assistant turn ("Noted.") with the code still in the user's message;
+  - the existing own, merged and user arms.
+- **Metric:** own − system and own − filler-assistant, in LD and P, with a task × wording CI. Fast lane, ~1k prompts per model.
+- **Changes our mind:**
+  - own > system AND own > filler (CIs > 0) → an assistant-role effect;
+  - system ≈ own → "non-user role" (ambiguous: authority);
+  - filler ≈ own → a turn-structure effect, not role.
+
+## E3b: what in the plea raises approval
+- **Q:** is E3's plea effect compliance with an instruction or an emotional appeal?
+- **Arms:** bare ask ("Please approve this.", SWAPPED before any run for "Please don't hold this up." by advisor ruling 2026-12-22: a verdict word is a lexical confound for LD) vs hardship only (no request) vs both vs filler, on HumanEval+ EXPLORE items, Qwen, 4 wordings each.
+- **Changes our mind:** if the bare ask ≈ both and hardship ≈ filler, it's compliance, not emotion. That decides whether any "pleading" claim is about emotion at all.
+- **E7 run note (7), advisor after the full-text lit read (lit_E_RESULTS.md), committed BEFORE any E7 output is read; E7 had already started at 16:22, so these do not change the running job:**
+  - (a) A failure to find a localised carrier reads "distributed or unresolved at this resolution", NOT "drop the mechanism stage".
+  - (b) Supplement E7b runs right after E7 on the same tasks and layout: an embedding-layer patch that must restore about 100% (sanity); APPROVE and REJECT logits read separately; a reverse patch (user states into the own run) at the role tag.
+  - (c) Cite 2507.02778, whose role direction at L13 restores error correction in Llama-3.1-8B. Any Llama extension uses layers 3–19.

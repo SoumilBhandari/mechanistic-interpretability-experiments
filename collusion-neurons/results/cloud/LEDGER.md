@@ -27,3 +27,4 @@ FALLBACKS (2026-12-22) for jobs 25560859 / 25560860. Nothing submitted yet; (b) 
      Needs: PINS_P1.md note (registered hardware changes), B3 pair M renamed, and the A40 pins in the frozen
      B3 code settled; batch jobs cancelled.
 ```
+- 2026-12-22 P1 fp32 primary read, interactive chunks (Soumil approved the switch and the automatic loop in main chat): batch 25560859/60 CANCELLED at 0 s; chunk 1 = 25601892 (8B, 3,107 s, planned stop, billing 1.28/h → about 1.1 GPU-h); chunk 2 = 25602684 (8B). Controller: the Mac-side tick (scrontab is disabled on Delta). Expected 8B total about 6 chunks, about 4.2 h compute, then 4B about 3 chunks; about 9–10 GPU-h charged.

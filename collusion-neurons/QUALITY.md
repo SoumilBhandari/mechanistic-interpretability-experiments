@@ -34,11 +34,22 @@ The quality reviewer (QR) is Opus 5.5 (`quality-reviewer`), with `quality-review
 
 `date · gate · artifact (path@sha) · reviewer model · checked · defects (severity: blocker/major/minor) · fixed by QR / flagged · re-check result`
 
-## G1: simulate before you register (2026-12-22, replaces the four separate additions)
+## G1: assumption ledger + simulate before you register
+Each design lists its load-bearing assumptions (yield, format, reader independence, what differs between contrasted arms, where controllers run), each either TESTED by its cheapest falsifying run, with output attached, or ACCEPTED with the risk stated. The simulation and dry runs below are the ledger's tests.
+
+### Executable prereg (2026-12-22, replaces the four separate additions)
 A design reaches G1 only as an **executable prereg**: the analyzer, its decision rules and every control, run end to end on simulated data under the null AND under the planted alternative, including a run where each control is shown to FAIL. The prose prereg states only the rationale and points to the frozen code.
 - **One artefact, not two.** The code is the registered rule, and the prose cannot drift from it. That removes the prose/code ambiguity (e.g. D1), infeasible controls (P1 A21–A26) and re-pin loops.
 - **Freshness, stimulus-format and YIELD checks** are inputs to the simulation: a registry scan, plus a yield dry run of each generator and filter chain on ~20 real samples per model, reporting the pass rate per filter. They are not separate checklist items.
 - **Cost:** about one coder pass earlier. Saving: most amendment rounds.
+
+## Batch-shape rule (2026-12-22, advisor, from E4b's regroup check)
+- **Standing assumption-ledger entry for every builder:** all contrasted arms are scored WITHIN ONE SHARED-SHAPE batch (same batch size and padded length), or the ledger states why not. On MPS bf16, Qwen3-8B LD moves by up to 1.18 per cell when the same prompts are re-batched into a batch of a different shape. With the shape fixed and only other rows changed it moves 0.0, and run-to-run also 0.0 (registry explore-e4b-layout-8B). Llama-3.1-8B: at most 0.17.
+- Cross-batch or cross-run comparisons (e.g. against an earlier CSV) are reported checks, never gates or contrasts.
+- **Card lines:** LD decides EXPLORE card lines; P is reported beside it as the practical size. Claim titles need LD and P to agree (the CONFIRM rule).
+
+## File-write rule (2026-12-22, after the TEST_REGISTRY truncation)
+- **Standing builder assumption-ledger entry:** file writes are atomic. Write to a temp file, then rename it over the target. Never open a file for writing in the same expression that reads it.
 
 ## Blind-read independence (2026-12-22)
 - **CONFIRM-gating blind reads** use 3 readers on 3 DISTINCT models (e.g. Opus 5.6, Opus 5.5, Sonnet 5.6; Haiku or Fable as alternates). One model is deterministic on the same sheet, so two readers on one model are one reading.

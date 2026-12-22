@@ -53,3 +53,23 @@ Five today, one pattern:
 - Prefer Slurm-native chaining: each chunk submits its successor with `--dependency=afterok` from inside the job (or scrontab), so no login process is needed.
 - The Mac only observes; it never controls.
 - Check NCSA maintenance notices at the start of each day.
+
+### First-principles synthesis, end of 2026-12-22
+**Today's failures, by class:**
+
+| Class | Cases |
+|---|---|
+| Claim outran evidence | §3n, mt2, yield cause, SciQ bound |
+| Untested threshold or mechanism | P1 A21, control (c) |
+| Built before measuring | B8′-0 yield, prose yield, Llama format |
+| Unnamed confound | own − user layout |
+| Assumed independence | same-model blind readers |
+| Fragile placement | the P1 driver on the login node |
+
+**The common root:** each time, an ASSUMPTION was acted on without the cheapest measurement that could have falsified it.
+
+**One mechanism instead of six checks: an assumption ledger per study.**
+- At G1, each study lists its load-bearing assumptions, each with the cheapest falsifying test: yield, format, independence, layout difference between arms, where a controller runs, what the claimed contrast varies.
+- Each one is either TESTED (output attached) or explicitly ACCEPTED, with its risk stated.
+- The executable prereg's simulation and dry runs are simply the ledger's tests, so the separate rules (yield dry run, format sampling, distinct readers) become entries in one list rather than accumulating as new rules.
+- For claims sent to Soumil, the ledger line is "what did this test license?" (quote G4).

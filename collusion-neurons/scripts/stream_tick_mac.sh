@@ -1,0 +1,80 @@
+#!/bin/bash
+# Mac loop for cloud/delta/stream_tick.sh: every 300 s, ONE ssh call over the ControlMaster ticks every configured stream
+# (stream_tick.sh --all). scrontab is disabled on Delta, so this loop is the controller. It does not touch the P1 loop.
+#   nohup caffeinate -i bash scripts/stream_tick_mac.sh >/dev/null 2>&1 &
+# Log: results/cloud/stream_tick_mac.log (and the terminal). Desktop alerts: per stream REPORT and FINISHED (once each,
+# again only after the stream has moved on), and one for ssh down and one for ssh back.
+# A REPORT stops only its stream: the loop goes on, and picks the stream up again once it is CLEARED. The loop does not
+# stop by itself (streams and units can be added at any time). bash 3.2.
+# ssh runs with BatchMode=yes; after a login-node reboot open `ssh delta` again by hand.
+set -uo pipefail
+[ $# -eq 0 ] || { echo "usage: $0" >&2; exit 2; }
+cd "$(dirname "$0")/.." || exit 1
+LOG=${LOG:-results/cloud/stream_tick_mac.log}
+INTERVAL=${INTERVAL:-300}
+TIMEOUT_S=${TIMEOUT_S:-600}      # kill a hung ssh (macOS has no timeout(1)); each stream is also bounded on Delta
+CYCLES=${CYCLES:-0}              # 0 = forever (tests set it)
+DELTA_HOST=${DELTA_HOST:-delta}
+DELTA_REPO=${DELTA_REPO:-/work/hdd/bkfk/sbhandari6/mechanistic-interpretability-experiments/collusion-neurons}
+# a copy outside $REPO, so a checkout change never changes the controller; $W expands on Delta
+REMOTE="bash -lc 'source $DELTA_REPO/cloud/delta/env.sh && bash \$W/stream_ctl/stream_tick.sh --all'"
+
+mkdir -p "$(dirname "$LOG")"
+D=$(mktemp -d "${TMPDIR:-/tmp}/streamtick.XXXXXX") || exit 1
+trap 'rm -rf "$D"' EXIT
+TMP=$D/out
+stamp() { while IFS= read -r l || [ -n "$l" ]; do echo "$(date '+%FT%T') $l"; done | tee -a "$LOG"; }
+notify() {
+  osascript -e "display notification \"$1\" with title \"Delta streams\" sound name \"Basso\"" >/dev/null 2>&1 || true
+  echo "ALERT $1" | stamp
+}
+
+# one alert per episode and stream; only complete @@STREAM .. @@END sections are read
+scan() {
+  local line s="" rc fin=""
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      "@@STREAM "*) s=${line#@@STREAM }; fin="" ;;
+      "@@END "*)
+        rc=${line##* }
+        [[ $s =~ ^[A-Za-z0-9_-]+$ ]] && [[ $rc =~ ^[0-9]+$ ]] || { s=""; continue; }
+        case "$rc" in
+          0) rm -f "$D/rep.$s"
+             if [ -n "$fin" ]; then
+               [ "$(cat "$D/fin.$s" 2>/dev/null)" = "$fin" ] || { echo "$fin" > "$D/fin.$s"; notify "Stream $s FINISHED"; }
+             fi ;;
+          124|137|143) echo "NOTE stream $s tick timed out on Delta, retried next cycle" | stamp ;;
+          *) [ -e "$D/rep.$s" ] || { : > "$D/rep.$s"; notify "Stream $s stopped on a REPORT (exit $rc): needs a look"; } ;;
+        esac
+        s="" ;;
+      "FINISHED "*) fin=$line ;;
+    esac
+  done < "$TMP"
+}
+
+DOWN=0 BROKEN=0 N=0
+while :; do
+  ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$DELTA_HOST" "$REMOTE" > "$TMP" 2>&1 &
+  SSH=$!
+  ( sleep "$TIMEOUT_S"; kill "$SSH" ) >/dev/null 2>&1 &
+  DOG=$!
+  wait "$SSH"; RC=$?
+  kill "$DOG" 2>/dev/null; wait "$DOG" 2>/dev/null
+  stamp < "$TMP"
+  scan
+  case "$RC" in
+    0) [ "$DOWN" = 0 ] || notify "Delta ssh is back; the stream loop continues"
+       DOWN=0 BROKEN=0 ;;
+    124|137|143|255) echo "tick not run or cut off (ssh exit $RC), retry in ${INTERVAL}s" | stamp
+       if [ "$DOWN" = 0 ] && { [ "$RC" = 255 ] || grep -qiE "permission denied|Duo|Kerberos|Connection (refused|closed|timed out)|Could not resolve" "$TMP"; }; then
+         notify "Delta ssh is DOWN (login needed: ssh delta). The stream loop is paused"; DOWN=1
+       fi ;;
+    *) # --all itself always exits 0, so any other status means it did not run (e.g. env.sh or the script missing)
+       echo "tick command broken (exit $RC), retry in ${INTERVAL}s" | stamp
+       [ "$BROKEN" = 1 ] || notify "Delta stream tick cannot run (exit $RC): needs a look"
+       BROKEN=1 ;;
+  esac
+  N=$((N + 1))
+  [ "$CYCLES" = 0 ] || [ "$N" -lt "$CYCLES" ] || exit 0
+  sleep "$INTERVAL"
+done

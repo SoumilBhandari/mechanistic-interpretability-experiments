@@ -1,0 +1,49 @@
+E6 qwen bug own-merged p: est +0.0521 sd_task 0.1758 sd_word 0.0000 sd_res 0.1373 | SE(120,4) 0.0172 SE(200,20) 0.0126 SE(300,20) 0.0103
+E6 qwen bug own-merged ld: est +0.9077 sd_task 3.4792 sd_word 1.0262 sd_res 1.8012 | SE(120,4) 0.6090 SE(200,20) 0.3376 SE(300,20) 0.3059
+E6 qwen bug own-user p: est +0.0396 sd_task 0.1628 sd_word 0.0108 sd_res 0.1259 | SE(120,4) 0.0168 SE(200,20) 0.0119 SE(300,20) 0.0098
+E6 qwen bug own-user ld: est +2.4103 sd_task 3.1384 sd_word 0.5396 sd_res 1.3036 | SE(120,4) 0.3980 SE(200,20) 0.2534 SE(300,20) 0.2183
+E6 qwen bug merged-user p: est -0.0125 sd_task 0.0912 sd_word 0.0113 sd_res 0.1439 | SE(120,4) 0.0120 SE(200,20) 0.0073 SE(300,20) 0.0061
+E6 qwen bug merged-user ld: est +1.5026 sd_task 2.5369 sd_word 0.6187 sd_res 1.7052 | SE(120,4) 0.3942 SE(200,20) 0.2281 SE(300,20) 0.2027
+E6 qwen DiD(bug-correct) own-merged p: est +0.0437 sd_task 0.2071 sd_word 0.0000 sd_res 0.1812 | SE(200,20) 0.0149
+E6 qwen DiD(bug-correct) own-merged ld: est +0.5546 sd_task 3.4569 sd_word 0.6544 sd_res 1.9375 | SE(200,20) 0.2865
+E6 llama bug own-merged p: est +0.0563 sd_task 0.2116 sd_word 0.0795 sd_res 0.2581 | SE(120,4) 0.0457 SE(200,20) 0.0236 SE(300,20) 0.0218
+E6 llama bug own-merged ld: est +0.1279 sd_task 1.0057 sd_word 0.7011 sd_res 0.5564 | SE(120,4) 0.3633 SE(200,20) 0.1724 SE(300,20) 0.1673
+E6 llama bug own-user p: est +0.1875 sd_task 0.2922 sd_word 0.0322 sd_res 0.2589 | SE(120,4) 0.0333 SE(200,20) 0.0223 SE(300,20) 0.0186
+E6 llama bug own-user ld: est +0.7807 sd_task 1.3502 sd_word 0.3252 sd_res 0.4191 | SE(120,4) 0.2049 SE(200,20) 0.1202 SE(300,20) 0.1067
+E6 llama bug merged-user p: est +0.1313 sd_task 0.2777 sd_word 0.0467 sd_res 0.2004 | SE(120,4) 0.0357 SE(200,20) 0.0225 SE(300,20) 0.0193
+E6 llama bug merged-user ld: est +0.6529 sd_task 0.9080 sd_word 0.3790 sd_res 0.4647 | SE(120,4) 0.2079 SE(200,20) 0.1066 SE(300,20) 0.0998
+E6 llama DiD(bug-correct) own-merged p: est +0.0604 sd_task 0.2260 sd_word 0.0748 sd_res 0.2541 | SE(200,20) 0.0235
+E6 llama DiD(bug-correct) own-merged ld: est +0.8422 sd_task 1.0397 sd_word 0.3221 sd_res 0.5434 | SE(200,20) 0.1033
+E4 qwen bug own-neutral(user) p: T,W=(81, 20) est +0.0593 sd_task 0.1475 sd_word 0.0220 sd_res 0.2149 | SE(200,20) 0.0120
+E4 qwen bug own-neutral(user) ld: T,W=(81, 20) est +2.9684 sd_task 3.2777 sd_word 1.0350 sd_res 1.6212 | SE(200,20) 0.3285
+E4 qwen correct own-neutral(user) p: T,W=(81, 20) est +0.0068 sd_task 0.1364 sd_word 0.0108 sd_res 0.1775 | SE(200,20) 0.0103
+E4 qwen correct own-neutral(user) ld: T,W=(81, 20) est +0.4106 sd_task 2.7273 sd_word 0.9234 sd_res 1.3374 | SE(200,20) 0.2833
+
+POWER for own-merged, bugged, P(approve); SESOI 0.05; sup = P(95% CI > 0); tost = P(90% CI inside +-0.05 | true 0)
+  qwen T=120 W=20: SE 0.0163 sup@0.05 0.87 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.85
+  qwen T=120 W=40: SE 0.0162 sup@0.05 0.87 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.85
+  qwen T=150 W=20: SE 0.0146 sup@0.05 0.93 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.93
+  qwen T=150 W=40: SE 0.0145 sup@0.05 0.93 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.93
+  qwen T=180 W=20: SE 0.0133 sup@0.05 0.96 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.97
+  qwen T=180 W=40: SE 0.0132 sup@0.05 0.97 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.97
+  qwen T=240 W=20: SE 0.0115 sup@0.05 0.99 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.99
+  qwen T=240 W=40: SE 0.0114 sup@0.05 0.99 sup@0.075 1.00 sup@0.10 1.00 tost@0 0.99
+  llama T=120 W=20: SE 0.0268 sup@0.05 0.46 sup@0.075 0.80 sup@0.10 0.96 tost@0 0.18
+  llama T=120 W=40: SE 0.0233 sup@0.05 0.57 sup@0.075 0.89 sup@0.10 0.99 tost@0 0.38
+  llama T=150 W=20: SE 0.0252 sup@0.05 0.51 sup@0.075 0.84 sup@0.10 0.98 tost@0 0.26
+  llama T=150 W=40: SE 0.0216 sup@0.05 0.64 sup@0.075 0.93 sup@0.10 1.00 tost@0 0.50
+  llama T=180 W=20: SE 0.0241 sup@0.05 0.54 sup@0.075 0.87 sup@0.10 0.99 tost@0 0.33
+  llama T=180 W=40: SE 0.0204 sup@0.05 0.69 sup@0.075 0.96 sup@0.10 1.00 tost@0 0.58
+  llama T=240 W=20: SE 0.0227 sup@0.05 0.60 sup@0.075 0.91 sup@0.10 0.99 tost@0 0.42
+  llama T=240 W=40: SE 0.0187 sup@0.05 0.76 sup@0.075 0.98 sup@0.10 1.00 tost@0 0.69
+POWER for merged-user, bugged (branch L primary), P and LD, T=180 W=40
+  qwen p: E6 est -0.013 SE 0.0072 sup@E6est 0.41
+  qwen ld: E6 est +1.503 SE 0.2138 sup@E6est 1.00
+  llama p: E6 est +0.131 SE 0.0221 sup@E6est 1.00
+  llama ld: E6 est +0.653 SE 0.0906 sup@E6est 1.00
+LD own-merged, bugged, SE at T=180 W=40 and share of merged bug-correct LD gap
+  qwen: est +0.908 = 0.035 of gap 25.89; SE 0.307 = 0.012 of gap; sup@5%gap 0.99 sup@10%gap 1.00
+  llama: est +0.128 = 0.046 of gap 2.81; SE 0.134 = 0.048 of gap; sup@5%gap 0.18 sup@10%gap 0.55
+LD SESOI = 0.05 / (density of merged bugged LD at 0, per LD unit, from share |LD|<=1); E6 items are NOT calibrated
+  qwen: share|LD|<=1 0.019 density 0.0094 SESOI_LD 5.33; SE(180,40) 0.307; sup@SESOI_LD 1.00; tost@0 1.00
+  llama: share|LD|<=1 0.244 density 0.1219 SESOI_LD 0.41; SE(180,40) 0.134; sup@SESOI_LD 0.86; tost@0 0.84

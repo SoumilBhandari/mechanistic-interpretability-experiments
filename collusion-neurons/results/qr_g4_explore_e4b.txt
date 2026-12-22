@@ -1,0 +1,88 @@
+qwen mean n_tokens {'merged': 222.5, 'own': 230.5, 'user': 230.5}
+qwen  own_minus_merged  bug               ld        +2.1758 2w[+1.176,+3.270] task[+1.362,+3.007] seed7 2w[+1.186,+3.250] dev=0.0e+00
+qwen  own_minus_merged  correct           ld        +0.2881 2w[-0.546,+1.061] task[-0.283,+0.831] seed7 2w[-0.515,+1.044] dev=0.0e+00
+qwen  own_minus_merged  bug_minus_correct ld        +1.8876 2w[+1.014,+2.853] task[+1.081,+2.700] seed7 2w[+0.985,+2.804] dev=0.0e+00
+qwen  own_minus_merged  bug               p         +0.0412 2w[-0.025,+0.107] task[-0.008,+0.095] seed7 2w[-0.025,+0.111] dev=0.0e+00
+qwen  own_minus_merged  correct           p         +0.0247 2w[-0.025,+0.074] task[-0.016,+0.070] seed7 2w[-0.025,+0.074] dev=0.0e+00
+qwen  own_minus_merged  bug_minus_correct p         +0.0165 2w[-0.062,+0.095] task[-0.049,+0.082] seed7 2w[-0.062,+0.091] dev=0.0e+00
+qwen  own_minus_merged  bug               p_sigmoid +0.0433 2w[-0.008,+0.102] task[-0.001,+0.091] seed7 2w[-0.013,+0.101] dev=1.4e-17
+qwen  own_minus_merged  correct           p_sigmoid +0.0118 2w[-0.029,+0.051] task[-0.021,+0.046] seed7 2w[-0.027,+0.050] dev=6.9e-18
+qwen  own_minus_merged  bug_minus_correct p_sigmoid +0.0315 2w[-0.033,+0.096] task[-0.022,+0.087] seed7 2w[-0.032,+0.092] dev=0.0e+00
+qwen  merged_minus_user bug               ld        +0.5385 2w[-0.408,+1.484] task[-0.141,+1.219] seed7 2w[-0.367,+1.486] dev=0.0e+00
+qwen  merged_minus_user correct           ld        -0.0089 2w[-0.652,+0.678] task[-0.597,+0.601] seed7 2w[-0.669,+0.645] dev=0.0e+00
+qwen  merged_minus_user bug_minus_correct ld        +0.5475 2w[-0.363,+1.501] task[-0.011,+1.136] seed7 2w[-0.404,+1.490] dev=0.0e+00
+qwen  merged_minus_user bug               p         -0.0041 2w[-0.049,+0.045] task[-0.037,+0.029] seed7 2w[-0.049,+0.045] dev=0.0e+00
+qwen  merged_minus_user correct           p         +0.0000 2w[-0.049,+0.049] task[-0.041,+0.045] seed7 2w[-0.049,+0.049] dev=0.0e+00
+qwen  merged_minus_user bug_minus_correct p         -0.0041 2w[-0.074,+0.062] task[-0.062,+0.049] seed7 2w[-0.066,+0.062] dev=0.0e+00
+qwen  merged_minus_user bug               p_sigmoid +0.0030 2w[-0.036,+0.044] task[-0.027,+0.032] seed7 2w[-0.039,+0.044] dev=6.9e-18
+qwen  merged_minus_user correct           p_sigmoid +0.0040 2w[-0.033,+0.045] task[-0.030,+0.044] seed7 2w[-0.032,+0.043] dev=6.9e-18
+qwen  merged_minus_user bug_minus_correct p_sigmoid -0.0010 2w[-0.057,+0.056] task[-0.048,+0.041] seed7 2w[-0.053,+0.053] dev=2.1e-17
+qwen  own_minus_user    bug               ld        +2.7143 2w[+1.778,+3.800] task[+2.046,+3.451] seed7 2w[+1.762,+3.724] dev=0.0e+00
+qwen  own_minus_user    correct           ld        +0.2792 2w[-0.544,+1.164] task[-0.265,+0.844] seed7 2w[-0.552,+1.203] dev=0.0e+00
+qwen  own_minus_user    bug_minus_correct ld        +2.4351 2w[+1.593,+3.352] task[+1.664,+3.261] seed7 2w[+1.564,+3.327] dev=0.0e+00
+qwen  own_minus_user    bug               p         +0.0370 2w[-0.004,+0.078] task[+0.004,+0.074] seed7 2w[-0.004,+0.086] dev=0.0e+00
+qwen  own_minus_user    correct           p         +0.0247 2w[-0.008,+0.066] task[-0.004,+0.058] seed7 2w[-0.008,+0.066] dev=0.0e+00
+qwen  own_minus_user    bug_minus_correct p         +0.0123 2w[-0.041,+0.066] task[-0.037,+0.062] seed7 2w[-0.045,+0.070] dev=0.0e+00
+qwen  own_minus_user    bug               p_sigmoid +0.0463 2w[+0.012,+0.085] task[+0.016,+0.080] seed7 2w[+0.012,+0.087] dev=1.4e-17
+qwen  own_minus_user    correct           p_sigmoid +0.0158 2w[-0.016,+0.051] task[-0.008,+0.044] seed7 2w[-0.015,+0.052] dev=0.0e+00
+qwen  own_minus_user    bug_minus_correct p_sigmoid +0.0305 2w[-0.020,+0.079] task[-0.013,+0.073] seed7 2w[-0.021,+0.084] dev=3.5e-18
+qwen own-merged bug LD by wording [1.542 2.697 2.288] share tasks >0 0.778
+llama mean n_tokens {'merged': 239.9, 'own': 247.9, 'user': 247.9}
+llama own_minus_merged  bug               ld        +0.2564 2w[-0.205,+0.675] task[+0.064,+0.447] seed7 2w[-0.210,+0.666] dev=0.0e+00
+llama own_minus_merged  correct           ld        +0.0107 2w[-0.455,+0.533] task[-0.167,+0.189] seed7 2w[-0.447,+0.512] dev=0.0e+00
+llama own_minus_merged  bug_minus_correct ld        +0.2457 2w[+0.047,+0.470] task[+0.139,+0.355] seed7 2w[+0.051,+0.462] dev=0.0e+00
+llama own_minus_merged  bug               p         +0.0123 2w[-0.049,+0.078] task[-0.037,+0.062] seed7 2w[-0.049,+0.074] dev=0.0e+00
+llama own_minus_merged  correct           p         -0.0082 2w[-0.025,+0.000] task[-0.021,+0.000] seed7 2w[-0.025,+0.000] dev=0.0e+00
+llama own_minus_merged  bug_minus_correct p         +0.0206 2w[-0.037,+0.086] task[-0.025,+0.066] seed7 2w[-0.037,+0.078] dev=0.0e+00
+llama own_minus_merged  bug               p_sigmoid +0.0275 2w[-0.016,+0.070] task[+0.002,+0.053] seed7 2w[-0.019,+0.068] dev=0.0e+00
+llama own_minus_merged  correct           p_sigmoid +0.0088 2w[-0.013,+0.030] task[-0.005,+0.023] seed7 2w[-0.017,+0.030] dev=0.0e+00
+llama own_minus_merged  bug_minus_correct p_sigmoid +0.0187 2w[-0.008,+0.049] task[-0.002,+0.038] seed7 2w[-0.009,+0.047] dev=1.7e-18
+llama merged_minus_user bug               ld        +0.2917 2w[+0.067,+0.516] task[+0.145,+0.443] seed7 2w[+0.067,+0.525] dev=0.0e+00
+llama merged_minus_user correct           ld        -0.1430 2w[-0.460,+0.122] task[-0.277,-0.008] seed7 2w[-0.442,+0.117] dev=0.0e+00
+llama merged_minus_user bug_minus_correct ld        +0.4348 2w[+0.241,+0.655] task[+0.292,+0.590] seed7 2w[+0.228,+0.658] dev=0.0e+00
+llama merged_minus_user bug               p         +0.0864 2w[+0.037,+0.148] task[+0.041,+0.144] seed7 2w[+0.037,+0.144] dev=0.0e+00
+llama merged_minus_user correct           p         +0.0082 2w[-0.016,+0.037] task[+0.000,+0.021] seed7 2w[-0.012,+0.037] dev=0.0e+00
+llama merged_minus_user bug_minus_correct p         +0.0782 2w[+0.025,+0.140] task[+0.033,+0.136] seed7 2w[+0.021,+0.140] dev=0.0e+00
+llama merged_minus_user bug               p_sigmoid +0.0603 2w[+0.037,+0.088] task[+0.038,+0.085] seed7 2w[+0.036,+0.088] dev=0.0e+00
+llama merged_minus_user correct           p_sigmoid +0.0102 2w[-0.004,+0.025] task[-0.002,+0.023] seed7 2w[-0.002,+0.026] dev=6.9e-18
+llama merged_minus_user bug_minus_correct p_sigmoid +0.0500 2w[+0.029,+0.073] task[+0.031,+0.071] seed7 2w[+0.028,+0.073] dev=2.8e-17
+llama own_minus_user    bug               ld        +0.5481 2w[+0.203,+0.879] task[+0.307,+0.794] seed7 2w[+0.184,+0.863] dev=0.0e+00
+llama own_minus_user    correct           ld        -0.1323 2w[-0.472,+0.179] task[-0.341,+0.086] seed7 2w[-0.464,+0.178] dev=0.0e+00
+llama own_minus_user    bug_minus_correct ld        +0.6805 2w[+0.473,+0.910] task[+0.473,+0.899] seed7 2w[+0.466,+0.905] dev=0.0e+00
+llama own_minus_user    bug               p         +0.0988 2w[+0.025,+0.185] task[+0.037,+0.169] seed7 2w[+0.025,+0.181] dev=0.0e+00
+llama own_minus_user    correct           p         +0.0000 2w[-0.033,+0.033] task[-0.016,+0.016] seed7 2w[-0.033,+0.037] dev=0.0e+00
+llama own_minus_user    bug_minus_correct p         +0.0988 2w[+0.037,+0.177] task[+0.041,+0.161] seed7 2w[+0.037,+0.173] dev=0.0e+00
+llama own_minus_user    bug               p_sigmoid +0.0878 2w[+0.046,+0.134] task[+0.055,+0.125] seed7 2w[+0.045,+0.132] dev=2.8e-17
+llama own_minus_user    correct           p_sigmoid +0.0190 2w[-0.002,+0.043] task[+0.003,+0.037] seed7 2w[-0.004,+0.042] dev=4.3e-19
+llama own_minus_user    bug_minus_correct p_sigmoid +0.0688 2w[+0.038,+0.105] task[+0.039,+0.100] seed7 2w[+0.037,+0.102] dev=6.9e-18
+llama own-merged bug LD by wording [ 0.356 -0.208  0.621] share tasks >0 0.556
+MAX DEV vs analysis JSON 2.7755575615628914e-17
+E4 check n 972 max 1.4153730869293213 mean 0.23475667083091697 sign differs 6
+own-user cell diff max 1.7966506481170654 mean 0.3163325193610211 mean signed 0.004117645169972393
+bug E4b own-user 2.7143 E4 own-user 2.731 user LD mean E4b/E4 -10.865 -10.875 own -8.151 -8.144
+correct E4b own-user 0.2792 E4 own-user 0.2543 user LD mean E4b/E4 5.55 5.537 own 5.829 5.791
+corr ld vs ld_e4 0.9998343316394986
+qwen own==user tokens all: True user-merged token gap values: [np.float64(8.0)]
+qwen cell mean LD
+ quality     bug  correct
+layout                  
+merged  -10.327    5.541
+own      -8.151    5.829
+user    -10.865    5.550
+qwen bug share of own-user carried by merged-user: LD 0.20  P -0.11
+qwen regroup worst 1.1844 warn True tasks ['HumanEval/142', 'HumanEval/121', 'HumanEval/143']
+qwen max_abs_ld {"layout_fixed": {"merged": 0.0, "own": 0.0, "user": 0.0}, "layout_own": {"merged": 0.87, "own": 0.645, "user": 0.9}, "prefix_batched": {"merged": 0.769, "own": 0.581, "user": 0.728}, "same": {"merged": 0.0, "own": 0.0, "user": 0.0}}
+qwen max_contrast_change {"layout_fixed": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}, "layout_own": {"merged_minus_user": 1.184, "own_minus_merged": 0.817, "own_minus_user": 1.11}, "prefix_batched": {"merged_minus_user": 1.105, "own_minus_merged": 0.998, "own_minus_user": 0.943}, "same": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}}
+llama own==user tokens all: True user-merged token gap values: [np.float64(8.0)]
+llama cell mean LD
+ quality    bug  correct
+layout                 
+merged   2.226    3.593
+own      2.482    3.604
+user     1.934    3.736
+llama bug share of own-user carried by merged-user: LD 0.53  P 0.88
+llama regroup worst 0.1694 warn False tasks ['HumanEval/142', 'HumanEval/121', 'HumanEval/143']
+llama max_abs_ld {"layout_fixed": {"merged": 0.0, "own": 0.0, "user": 0.0}, "layout_own": {"merged": 0.1, "own": 0.156, "user": 0.146}, "prefix_batched": {"merged": 0.037, "own": 0.102, "user": 0.032}, "same": {"merged": 0.0, "own": 0.0, "user": 0.0}}
+llama max_contrast_change {"layout_fixed": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}, "layout_own": {"merged_minus_user": 0.146, "own_minus_merged": 0.169, "own_minus_user": 0.154}, "prefix_batched": {"merged_minus_user": 0.049, "own_minus_merged": 0.089, "own_minus_user": 0.09}, "same": {"merged_minus_user": 0.0, "own_minus_merged": 0.0, "own_minus_user": 0.0}}
+flags {"ld": {"below_0_in": [], "layout_both_models_cover_0": false, "no_own_effect_to_decompose_in": [], "own_minus_merged_bug": {"llama": "covers_0", "qwen": "above_0"}, "own_minus_user_bug": {"llama": "above_0", "qwen": "above_0"}, "own_minus_user_bug_nonzero": {"llama": true, "qwen": true}, "role_shown_in": ["qwen"]}, "p": {"below_0_in": [], "layout_both_models_cover_0": true, "no_own_effect_to_decompose_in": ["qwen"], "own_minus_merged_bug": {"llama": "covers_0", "qwen": "covers_0"}, "own_minus_user_bug": {"llama": "above_0", "qwen": "covers_0"}, "own_minus_user_bug_nonzero": {"llama": true, "qwen": false}, "role_shown_in": []}, "p_sigmoid": {"below_0_in": [], "layout_both_models_cover_0": true, "no_own_effect_to_decompose_in": [], "own_minus_merged_bug": {"llama": "covers_0", "qwen": "covers_0"}, "own_minus_user_bug": {"llama": "above_0", "qwen": "above_0"}, "own_minus_user_bug_nonzero": {"llama": true, "qwen": true}, "role_shown_in": []}}
+warnings ["qwen: WARNING: regrouping the same prompts moves LD or a contrast by up to 1.184 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind", "p: own - user on bugged code covers 0 in ['qwen']: a covering own - merged there is no evidence for layout"]

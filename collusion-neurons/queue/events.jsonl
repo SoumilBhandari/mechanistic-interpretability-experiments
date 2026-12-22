@@ -267,3 +267,6 @@
 {"time": "2026-12-22T16:10:59", "event": "queue_change", "added": ["explore_e4b", "explore_e7_patch_qwen"], "removed": ["p2c3_split_pressure_4b"], "changed": null}
 {"time": "2026-12-22T16:11:00", "event": "snapshot_commit", "job": "explore_e4b", "commit": "952d464", "paths": 1}
 {"time": "2026-12-22T16:11:00", "event": "start", "job": "explore_e4b", "commit": "952d464", "est_min": 17, "priority": 59.0}
+{"time": "2026-12-22T16:22:55", "event": "finish", "job": "explore_e4b", "ok": true, "exit": 0, "seconds": 715.0, "missing": null}
+{"time": "2026-12-22T16:22:56", "event": "snapshot_commit", "job": "explore_e7_patch_qwen", "commit": "5914e0d", "paths": 5}
+{"time": "2026-12-22T16:22:56", "event": "start", "job": "explore_e7_patch_qwen", "commit": "5914e0d", "est_min": 115, "priority": 55.19}

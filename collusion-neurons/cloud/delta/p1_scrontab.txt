@@ -1,0 +1,17 @@
+# P1 controller entry for `scrontab -e` on Delta. CANNOT BE INSTALLED (QR G3 2026-12-22, read-only checks on Delta):
+#   - `scrontab -l` -> "scrontab: fatal: scrontab is disabled on this cluster" (ScronParameters unset in slurm.conf);
+#   - no CPU allocation: sacctmgr lists only bkfk-delta-gpu (and noalloc) for sbhandari6, so no CPU-partition account;
+#   - login-node crontab is refused by PAM, and systemd user lingering is off.
+#   Use scripts/p1_chunk_tick_mac.sh --tick. Kept only in case NCSA enables scrontab.
+#SCRON --job-name=cn-p1-ctrl
+#SCRON --partition=CTRL_PARTITION
+#SCRON --account=CTRL_ACCOUNT
+#SCRON --nodes=1
+#SCRON --ntasks=1
+#SCRON --cpus-per-task=1
+#SCRON --mem=1g
+#SCRON --time=00:05:00
+#SCRON --output=/work/hdd/bkfk/sbhandari6/state/p1_scron.out
+#SCRON --open-mode=append
+# -l: the chunk job inherits this environment and calls `module` (UNVERIFIED that a scron job has it even so)
+*/5 * * * * /bin/bash -l /work/hdd/bkfk/sbhandari6/p1_chunks/p1_controller.sh
