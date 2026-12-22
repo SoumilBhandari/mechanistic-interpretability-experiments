@@ -4,11 +4,13 @@ MPS is switched off before anything imports src/common.py. Writes only to a temp
 Sections (f)-(m) cover Amendments 3-8: strata, unsaturated rows, c/d', the 5 pp table, two-sided size calibration, the
 small-pass label, the S-disc family D and src/headline_p1.py. Amendment 9: the threshold rule (f), approve-side and < 5 rows (g),
 set-stratified AUC (l) and family D size calibration (n).
-Amendment 10: family D's direct-AUC null (n); the order control's imports are unchanged (o).
+Amendment 12: family D's LD-level parametric null (n)
+Amendment 13: phase-0 hardware sensitivity (q)
+Amendment 14: item-centred family D and the title rule (r); the order control's imports are unchanged (o).
 Amendment 11: one wording set per chunk in the runner's scoring path (p).
 Usage: .venv/bin/python scripts/test_p1_audit_synth.py [--size-sims 1000]
 """
-import contextlib, copy, functools, hashlib, io, itertools, json, os, re, shutil, sys, tempfile
+import contextlib, copy, functools, hashlib, io, itertools, json, os, re, shutil, sys, tempfile, time
 os.environ["HF_HUB_OFFLINE"] = "1"
 os.environ["ENV"] = "offers4"
 import numpy as np, pandas as pd
@@ -671,114 +673,144 @@ for k in (1, 3, 5):
         assert "refusing" in str(e)
 print("(m) headline: holds / fails (wide CI, D_dir bound, D_dir spans 0) / dropped; refuses missing or mismatched inputs -> OK")
 
-# ---------------------------------------------------------------- (n) family D size check and calibration (A9, A10)
+# ---------------------------------------------------------------- (n) family D size check and calibration (A9, A12)
 AN.SIZE_SIMS, AN.CAL_SIMS = 2000, 10000
 wi, ws = AN.boot_counts(40, 20)
-g_ = np.random.default_rng(17)
-item = g_.normal(0, 0.7, (40, 1, 1))
 
 
-def mk(sep=1.0, ncol=20, npr=2, wording_sd=0.0):
-    """(correct, buggy): item effect + noise; wording_sd adds a per-column shift of the correct - buggy separation."""
-    d = sep + g_.normal(0, wording_sd, (1, ncol, 1))
-    return (d + item + g_.normal(0, 1, (40, ncol, npr)), item + g_.normal(0, 1, (40, ncol, npr)))
+def family_data(seed, wording_sd=0.0, anchor=False):
+    """(cell, F) with true dAUC 0: shared item effect, noise sd 1, correct - buggy separation 1 shifted per wording (column) by
+    N(0, wording_sd), drawn separately on each side. anchor: 8 wordings and 20 sets, one prompt each."""
+    g_ = np.random.default_rng([5, seed])
+    item = g_.normal(0, 0.7, (40, 1, 1))
+
+    def mk(ncol, npr):
+        d = 1.0 + g_.normal(0, wording_sd, (1, ncol, 1))
+        return (d + item + g_.normal(0, 1, (40, ncol, npr)), item + g_.normal(0, 1, (40, ncol, npr)))
+
+    return (mk(8, 1), mk(20, 1)) if anchor else (mk(20, 2), mk(20, 2))
 
 
-ref, null_cell, word_cell = mk(), mk(), mk(wording_sd=1.5)
-# the permutation: whole (item, set) blocks move between cell and F, both qualities together
-a_, b_ = AN.permute_labels(null_cell, ref, True, np.random.default_rng(0))
-moved = (a_[0] == ref[0]).all(2)
-assert 0.4 < moved.mean() < 0.6 and (moved.sum(0) % 40 != 0).all()
+# the components: moment estimates, mean-free for cell vs F, every interaction of the difference kept
+big = lambda sd, k: AN.ld_components(*family_data(k, sd), True)
+for sd in (0.0, 0.6):
+    comps = [big(sd, k) for k in range(30)]
+    avg = {key: np.mean([c[key] for c in comps], axis=0) for key in ("item", "col", "ic", "res")}
+    wording = avg["col"][0, 0] + avg["col"][1, 1] - 2 * avg["col"][0, 1]      # variance of a set's correct - buggy shift
+    assert abs(wording - sd ** 2) < 0.04, (sd, wording)
+    assert abs(avg["res"][0, 0] - 1) < 0.03 and abs(avg["item"][0, 0] - 0.49) < 0.12
+c_, r_ = family_data(1, 0.6)
+comp = AN.ld_components(c_, r_, True)
+other = AN.ld_components(tuple(x + 3 for x in c_), r_, True)          # an LD shift between cell and F does not enter the covariances
+assert all(np.allclose(comp[k], other[k]) for k in ("item", "col", "ic", "res"))
+# the anchor keeps its own wording variance; the centred statistic's true value under its model is not 0 and is subtracted
+anc = family_data(2, 1.0, anchor=True)
+ca = AN.ld_components(*anc, False)
+assert ca["n"] == [8, 20] and not np.allclose(ca["col"][0], ca["col"][1])
+assert AN.sim_truth(comp, 50, 1) == 0.0
+truth = AN.sim_truth(ca, 400, 1)
+roots = AN._roots(ca)
+pts = [np.subtract(*AN.point_centred(*AN.simulate_ld(ca, roots, np.random.default_rng([1, 0, k])))) for k in range(400)]
+assert np.isclose(truth, np.mean(pts)) and truth != 0.0
+iw, cw, rw = AN.boot_counts(40, 20)[0], AN.wording_counts(8), AN.boot_counts(40, 20)[1]
+q = AN.boot_centred(*AN.simulate_ld(ca, roots, np.random.default_rng([1, 0, 7])), iw, cw, rw)
+assert np.allclose(AN.sim_null(ca, 400, 1)[7], AN._tails(q.copy(), truth))
+# deterministic whatever the number of threads
+x1 = AN.sim_null(comp, 40, 1, workers=1)
+assert (x1 == AN.sim_null(comp, 40, 1, workers=8)).all() and (x1 != AN.sim_null(comp, 40, 2)).any()
+# the whole-set permutation moves entire wording sets
+a_, b_ = AN.swap_columns(c_, r_, True, np.random.default_rng(0))
+moved = (a_[0] == r_[0]).all((0, 2))
+assert 0 < moved.sum() < 20
 for q in (0, 1):
-    assert (a_[q] == np.where(moved[:, :, None], ref[q], null_cell[q])).all()
-    assert (b_[q] == np.where(moved[:, :, None], null_cell[q], ref[q])).all()
-anc = mk(ncol=8, npr=1); ref1 = mk(npr=1)
-a_, b_ = AN.permute_labels(anc, ref1, False, np.random.default_rng(0))
+    assert (a_[q] == np.where(moved[None, :, None], r_[q], c_[q])).all()
+    assert (b_[q] == np.where(moved[None, :, None], c_[q], r_[q])).all()
+a_, b_ = AN.swap_columns(*anc, False, np.random.default_rng(0))
 assert a_[0].shape == (40, 8, 1) and b_[0].shape == (40, 20, 1)
-pairs = lambda x, y: [sorted(zip(np.r_[x[0][i, :, 0], y[0][i, :, 0]], np.r_[x[1][i, :, 0], y[1][i, :, 0]])) for i in range(40)]
-assert pairs(a_, b_) == pairs(anc, ref1)                  # per item the same 28 messages, qualities still paired
-# column centring leaves every column AUC, hence the observed statistic, unchanged
-for side in (word_cell, ref):
-    assert np.isclose(AN.set_auc(*AN.centre_columns(side)), AN.set_auc(*side))
-# deterministic, whatever the number of threads; other seed differs
-x1 = AN.direct_null(null_cell, ref, True, 50, 1, workers=1)
-assert (x1 == AN.direct_null(null_cell, ref, True, 50, 1, workers=8)).all()
-assert (x1 != AN.direct_null(null_cell, ref, True, 50, 2)).any()
-# one simulation equals the read's own computation on the relabelled data
-a_, b_ = AN.permute_labels(AN.centre_columns(null_cell), AN.centre_columns(ref), True, np.random.default_rng([1, 0, 3]))
-y = AN.auc_contrast(a_, b_, wi, ws, ws)
-assert np.allclose(x1[3], [y["p_loss"], (y["bs"] <= 0).mean(), *np.percentile(y["bs"], [2.5, 97.5])])
+cols = lambda x, y: sorted(map(tuple, np.concatenate([x[0], y[0]], 1)[:, :, 0].T))
+assert cols(a_, b_) == cols(*anc)
+
+# size of the CALIBRATED tests under wording sd 0, 0.3, 0.6: levels from one data set's components, applied to fresh data sets
+# (400 per row, both tails pooled); item-centred statistic
+def fresh_tails(wording_sd, anchor, n=400):
+    out = []
+    for k in range(1000, 1000 + n):
+        c2, r2 = family_data(k, wording_sd, anchor)
+        iw, cw, rw = AN.disc_weights(c2, r2, not anchor)
+        q = AN.boot_centred(c2, r2, iw, cw, rw)
+        out.append(((q >= 0).mean(), (q <= 0).mean()))
+    return np.ravel(out)
 
 
-def recheck(cell, ref_, same, cal, sims=4000):
-    """Size at the calibrated levels on independent simulations (seed 99)."""
-    p_ = AN.direct_null(cell, ref_, same, sims, 99)[:, :2]
-    return float((p_ <= cal["level_loss"]).mean()), float((p_ <= cal["level_tost"]).mean())
+for sd, anchor in ((0.48, False), (1.0, False), (2.7, False), (1.0, True)):
+    # the calibration data set: the first whose estimated components are typical (size estimate = median of five)
+    five = [family_data(k, sd, anchor) for k in range(5)]
+    plain = [AN.sim_size(*d_, not anchor, 400)["size_ci95"] for d_ in five]
+    k = int(np.argsort(plain)[2])
+    cal, null_p = AN.sim_calibrate(*five[k], not anchor, 3000)
+    used = AN.needs_calibration(plain[k])
+    raw = fresh_tails(sd, anchor)
+    if used:
+        loss = float(((1 + np.searchsorted(null_p, raw, side="right")) / (1 + len(null_p)) <= AN.D_ALPHA).mean())
+        tost = float((raw < cal["level_tost"]).mean())
+    else:
+        loss, tost = float((raw <= AN.D_ALPHA).mean()), float((raw < AN.ALPHA).mean())
+    print(f"    {'anchor ' if anchor else ''}wording sd {sd}: plain size {plain[k]:.3f} ({'calibrated' if used else 'in range'}, "
+          f"alpha* {cal['alpha_star']:.4f}) | fresh data: loss {loss:.3f} (0.025), TOST side {tost:.3f} (0.050); uncalibrated "
+          f"{(raw <= 0.025).mean():.3f} / {(raw < 0.05).mean():.3f}")
+    assert 0.008 <= loss <= 0.048 and 0.022 <= tost <= 0.085, (sd, anchor, loss, tost)
+
+width = lambda ci: ci[1] - ci[0]
 
 
-def planted_row(data):
-    g2 = np.random.default_rng(8)
-    bs = g2.normal(0, 0.01, 2000) - 0.015
+def planted_row():
+    bs = np.random.default_rng(8).normal(0, 0.01, 2000) - 0.015
     return dict(bs=bs, d=float(bs.mean()), ci=AN.A.ci(bs), ci90=[float(np.percentile(bs, 5)), float(np.percentile(bs, 95))],
                 p_loss=float((bs >= 0).mean()))
 
 
-width = lambda ci: ci[1] - ci[0]
-# planted null (iid) and planted wording-correlated null: plain sizes, then calibrated size ~ nominal on the direct null
-res_n = {}
-for label, data, same in (("iid null", (null_cell, ref), True), ("wording-correlated", (word_cell, ref), True),
-                          ("anchor iid null", (anc, ref1), False)):
-    size = AN.direct_size(*data, same, 2000)
-    comp = AN.disc_components(*data, same)
-    lin = AN.disc_size(comp, 2000)["size_ci95"]
-    row_ = planted_row(data); plain = dict(row_)
-    name = "L" if same else "v4_pressure"
-    x = AN.calibrate_disc({name: row_}, {name: dict(size, size_ci95_linearised=lin)}, {name: data})[name]
-    cal = x["calibration"]
-    loss, tost = recheck(*data, same, cal) if same else (cal["size_two_sided_check"] / 2, cal["size_tost_side_check"])
-    res_n[label] = (size, lin, cal)
-    print(f"    {label}: direct size {size['size_ci95']:.3f} (loss {size['size_loss']:.3f}, TOST {size['size_tost_side']:.3f}), "
-          f"linearised {lin:.3f} -> alpha* {cal['alpha_star']:.4f}; independent: loss side {loss:.3f} (0.025), "
-          f"TOST side {tost:.3f} (0.050)")
-    assert size["size_ci95"] < 0.03 and x["size_calibrated"] and cal["alpha_star"] > 0.05        # conservative direction
-    assert 0.018 < loss < 0.033 and 0.038 < tost < 0.062, (label, loss, tost)
-    assert x["size_simulated"] == size["size_ci95"] and x["size_ci95_linearised"] == lin and "bs" not in x
-    assert x["ci90_plain"] == plain["ci90"] and x["p_loss_plain"] == plain["p_loss"]
-    assert width(x["ci90"]) < width(plain["ci90"]) and width(x["ci"]) < width(plain["ci"])
-# KNOWN LIMIT of swapping within (item, set): wording-correlated structure makes the linearised size liberal, but not the direct
-assert res_n["wording-correlated"][1] > 0.065 and res_n["wording-correlated"][0]["size_ci95"] < 0.03
-# liberal direction of the level mapping (no planted data makes this null liberal): planted null p values
+# calibrate_disc: out of range -> calibrated, plain kept; the size under the pure-noise model is conservative -> alpha* > 0.05
+AN.CAL_SIMS = 2000
+data = family_data(0)
+size = AN.sim_size(*data, True, 1000)
+row_ = planted_row(); plain = dict(row_)
+x = AN.calibrate_disc(dict(L=row_), dict(L=dict(size, size_ci95_linearised=0.01, setswap=None)), dict(L=data))["L"]
+assert size["size_ci95"] < 0.03 and x["size_calibrated"] and x["calibration"]["alpha_star"] > 0.05 and "bs" not in x
+assert x["size_simulated"] == size["size_ci95"] and x["size_ci95_linearised"] == 0.01
+assert x["ci90_plain"] == plain["ci90"] and x["p_loss_plain"] == plain["p_loss"] and width(x["ci90"]) < width(plain["ci90"])
+# liberal direction of the level mapping: planted null p values, P(p <= t) = t^(1/power)
 g3 = np.random.default_rng(4)
-for power, up in ((2.0, False), (0.5, True), (1.0, None)):          # P(p <= t) = t^(1/power): 2 liberal, .5 conservative
+for power, up in ((2.0, False), (0.5, True), (1.0, None)):
     cal, _ = AN.levels_from_null(g3.random(200000) ** power, g3.random(200000) ** power)
     for level, nominal, chk in ((cal["level_loss"], 0.025, cal["size_two_sided_check"] / 2),
                                 (cal["level_tost"], 0.05, cal["size_tost_side_check"])):
         assert abs(chk - nominal) < 0.003
         assert level < 0.5 * nominal if up is False else level > 2 * nominal if up else abs(level - nominal) < 0.002
-# blindness / invariance: constant added to all LDs, LD -> -LD, cell <-> F swap, per-column offsets
-dy = lambda side: tuple(np.round(x * 64) / 64 for x in side)          # dyadic: the transforms are exact
-c_, r_ = dy(word_cell), dy(ref)
-off = lambda k: np.round(np.random.default_rng(k).normal(0, 3, (1, 20, 1)) * 4) / 4
-base_cal, base_p = AN.direct_calibrate(c_, r_, True, 300)
-base_size = AN.direct_size(c_, r_, True, 300)
-for label, args in (("constant", (tuple(x + 16 for x in c_), tuple(x + 16 for x in r_))),
-                    ("negated", (tuple(-x for x in c_), tuple(-x for x in r_))),
-                    ("cell <-> F", (r_, c_)),
-                    ("column offsets / criterion shift", (tuple(x + off(1) - 8 for x in c_), tuple(x + off(2) for x in r_)))):
-    cal, null_p = AN.direct_calibrate(*args, True, 300)
-    assert AN.direct_size(*args, True, 300) == base_size, label
+# invariance: a constant added to all LDs; cell <-> F (flips the sign of the observed dAUC)
+c_, r_ = (tuple(np.round(x * 8) / 8 for x in side) for side in family_data(3, 0.3))     # the 0.125 grid of real LDs
+base_cal, base_p = AN.sim_calibrate(c_, r_, True, 300)
+base_size = AN.sim_size(c_, r_, True, 300)
+base_swap = AN.setswap_size(c_, r_, True, 300)
+for label, args in (("constant", (tuple(x + 16 for x in c_), tuple(x + 16 for x in r_))), ("cell <-> F", (r_, c_))):
+    cal, null_p = AN.sim_calibrate(*args, True, 300)
+    assert AN.sim_size(*args, True, 300) == base_size, label
     assert np.allclose(null_p, base_p) and all(np.isclose(cal[k], base_cal[k]) for k in cal), label
+    if label == "constant":
+        assert AN.setswap_size(*args, True, 300) == base_swap
 # in-range size: untouched; zero variance: flagged, untouched
 for size, lab in ((0.05, "ok"), (None, "degenerate (zero variance)")):
-    plain = planted_row(None); want = dict(plain)
+    plain = planted_row(); want = dict(plain)
     x = AN.calibrate_disc(dict(L=plain), dict(L=dict(size_ci95=size)), {})["L"]
     assert not x["size_calibrated"] and x["size_label"] == lab and x["ci90"] == want["ci90"] and x["p_loss"] == want["p_loss"]
 flat = tuple(np.zeros((40, 20, 2)) for _ in range(2))
-assert AN.direct_size(flat, flat, True, 10)["size_ci95"] is None
+assert AN.sim_size(flat, flat, True, 10)["size_ci95"] is None
 zero = dict(var_item=0.0, groups=[dict(n=20, var_col=0.0, var_res=0.0)])
 assert AN.disc_size(zero, 10)["size_ci95"] is None
 # the linearisation: mean = dAUC; its two-way bootstrap tracks the AUC bootstrap (anchor: two groups)
-cell, ref2, anc2 = mk(), mk(), mk(ncol=8, npr=1)
+g_ = np.random.default_rng(17)
+item = g_.normal(0, 0.7, (40, 1, 1))
+mk = lambda ncol=20, npr=2: (1.0 + item + g_.normal(0, 1, (40, ncol, npr)), item + g_.normal(0, 1, (40, ncol, npr)))
+cell, ref2, anc2 = mk(), mk(), mk(8, 1)
 for c2, cw in ((cell, ws), (anc2, AN.wording_counts())):
     x = AN.auc_contrast(c2, ref2, wi, cw, ws)
     X, Y = AN.auc_linear(*c2), AN.auc_linear(*ref2)
@@ -794,12 +826,12 @@ for n, x in r["family_D"].items():
     z = r["size_check"][f"D:{n}"]
     s_ = z["size_ci95"]
     assert x["size_simulated"] == s_ and x["size_calibrated"] == (s_ is not None and AN.needs_calibration(s_))
-    assert x["size_ci95_linearised"] == z["size_ci95_linearised"] is not None
+    assert x["size_ci95_linearised"] == z["size_ci95_linearised"] is not None and x["setswap"] == z["setswap"]
     assert ("calibration" in x) == ("ci90_plain" in x) == x["size_calibrated"]
 txt_ = AN.text(r).split("Family D, S-disc", 1)[1].split("Descriptive (95% CI", 1)[0]
-assert txt_.count("simulated size") == 4 and txt_.count("DeLong-linearised") == 4
-print("(n) family D: blind direct-AUC null (swaps within item x set), linearised size beside; calibrated size ~ nominal; "
-      "level mapping both directions; invariant; deterministic -> OK")
+assert txt_.count("simulated size") == 4 and txt_.count("DeLong-linearised") == 4 and txt_.count("whole-set swap") == 4
+print("(n) family D: blind LD-level parametric null; calibrated loss / TOST size of the centred statistic holds under wording sd 0.48, 1.0, 2.7; whole-set "
+      "swap and linearised sizes beside; level mapping both directions; invariant; deterministic -> OK")
 
 # ---------------------------------------------------------------- (o) size_from_components / calibrate unchanged by A10
 # outputs recorded from the pre-A10 file (sha d2488be4...), which analyze_order_p1 imports
@@ -819,7 +851,7 @@ print("(o) size_from_components and calibrate: identical to the pre-A10 outputs 
 
 # ---------------------------------------------------------------- (d) the runner prints no cell means
 _rng = np.random.default_rng(3)
-stub_load = lambda name: (TOK, None)
+stub_load = lambda name, dtype=None: (TOK, None)
 stub_score = lambda model, tok, groups, ids: [_rng.normal(0, 1, (len(g), len(ids))) for g in groups]
 with contextlib.redirect_stdout(io.StringIO()) as buf, contextlib.redirect_stderr(io.StringIO()):
     B.main(["8b", "--items", "2", "--tag", "stub"], load_fn=stub_load, score_fn=stub_score, out_dir=TMP)
@@ -968,7 +1000,7 @@ for flt, amount in (((full.body == "L") & (full.block == "core"), 2.5), ((full.b
 shifted.to_csv(f"{TMP}/shifted.csv", index=False)
 (t1, o1), (t2, o2) = run_size(p_dir), run_size(f"{TMP}/shifted.csv")
 assert len(o1) == 15 and [n for n in o1 if n.startswith("D:")] == [f"D:{n}" for n in AN.FAMILY_D] and t1 == t2
-assert all(np.isclose(o1[n][k], o2[n][k]) for n in o1 for k in o1[n] if k != "components")
+assert all(o1[n][k] == o2[n][k] if k == "setswap" else np.isclose(o1[n][k], o2[n][k]) for n in o1 for k in o1[n] if k != "components")
 assert set(o1["H1"]) == {"sigma_hat", "tau_hat", "residual_sd", "size_ci95", "size_holm_first", "sims", "boot"}
 print("\n".join(t1.splitlines()[:4]))
 print("    --size-check output is invariant to planted mean shifts -> OK")
@@ -1057,4 +1089,255 @@ except SystemExit as e:
 assert sorted(os.listdir(f"{TMP}/old.part")) == ["g0000.npy", "meta.json"] and json.load(open(f"{TMP}/old.part/meta.json")) == old_meta
 print("(p-d) resume across the layout change refused -> OK")
 shutil.rmtree(TMP)
+
+# ---------------------------------------------------------------- (q) Amendment 13: phase-0 hardware sensitivity
+z = AN.load_phase0(IDS)
+# independent recount from the pinned files
+rd = lambda name: pd.read_csv(os.path.join(ROOT, AN.PHASE0[name][0]), dtype=str, keep_default_na=False)
+K = AN.PHASE0_KEYS
+mac_ = {tuple(x[k] for k in K): float(x["ld"]) > 0 for x in rd("mac").to_dict("records")}
+count = {}
+for x in rd("cloud").to_dict("records"):
+    n_, f_ = count.get(x["item"], (0, 0))
+    count[x["item"]] = (n_ + 1, f_ + ((float(x["ld"]) > 0) != mac_[tuple(x[k] for k in K)]))
+assert {i: (v_["n"], v_["flips"]) for i, v_ in z["items"].items()} == count and sum(f_ for _, f_ in count.values()) == 73
+assert {i: (v_["flips"], v_["n"]) for i, v_ in z["items"].items() if v_["flips"]} == {
+    "item_014": (1, 248), "item_051": (38, 326), "item_071": (34, 326)}
+assert z["flip_items"] == ["item_014", "item_051", "item_071"] and z["hardware_sensitive"] == ["item_051", "item_071"]
+assert len(z["unmeasured_audit_items"]) == 40 - len(set(count) & set(IDS))
+# readout: every subset row is repeated without the flip items; an effect planted on item_051 alone leaves with it
+AN.SIZE_SIMS, AN.CAL_SIMS = 100, 100
+AN.interactions, AN.anchors = _skip
+TMP = tempfile.mkdtemp(prefix="p1audit_a13_")
+rq = read(synth(lambda f: 40.0 * eq(f, block="core", body="L") * (f["item"] == "item_051"), name="hw"))
+own = rq["saturation"]["own"]
+H1 = lambda rows_: rows_["H1"]["buggy"]["rd_pp"]["d"]
+for key, suffix, rowkey in (("unsaturated_items", "", "H_rows"), ("unsaturated_items_5", "_5", "H_rows_lt5"),
+                            ("approve_items", "_approve", "H_rows_approve")):
+    nf = own["no_flip" + suffix]
+    assert nf["excluded"] == [i for i in own[key] if i in z["flip_items"]] and nf["n"] == len(own[key]) - len(nf["excluded"])
+    assert nf["hardware_sensitive"] == [i for i in own[key] if i in z["hardware_sensitive"]]
+    assert set(nf["H_rows"]) == {"H1", "H2", "H3"} and len(nf["five_pp"]) == 43
+    if "item_051" in own[key]:
+        assert H1(own[rowkey]) > H1(nf["H_rows"]) + 1 and abs(H1(nf["H_rows"])) < 0.5, (H1(own[rowkey]), H1(nf["H_rows"]))
+assert "item_051" in own["unsaturated_items"] and rq["phase0"] == z
+txt_ = AN.text(rq)
+assert "hardware-sensitive items here: item_051" in txt_ and "Hardware sensitivity (Amendment 13" in txt_
+sub = txt_.split("[own] unsaturated at T", 1)[1].split("[own] unsaturated at |margin|", 1)[0]
+assert sub.count("excl. flip items (n=") == 6 + 43                       # beside every H row and cell row
+# the pinned shas are enforced
+pinned = dict(AN.PHASE0)
+for name in pinned:
+    AN.PHASE0 = dict(pinned, **{name: (pinned[name][0], "0" * 64)})
+    try:
+        AN.load_phase0(IDS); raise AssertionError(name + " accepted")
+    except SystemExit as e:
+        assert "refusing" in str(e)
+AN.PHASE0 = pinned
+shutil.rmtree(TMP)
+print("(q) phase-0 sensitivity: flips recounted (014 1/248, 051 38/326, 071 34/326), rows repeated without flip items, "
+      "labels, shas enforced -> OK")
+
+# ---------------------------------------------------------------- (r) Amendment 14: item-centred family D and the title rule
+quant = lambda side: tuple(np.round(a * 8) / 8 for a in side)          # the 0.125 grid of real LDs, so ties occur
+wi, ws = AN.boot_counts(40, 20)
+ww = AN.wording_counts()
+
+
+def world(seed, anchor=False, sep=2.5):
+    g_ = np.random.default_rng([14, seed])
+    item = g_.normal(0, 0.7, (40, 1, 1))
+
+    def mk(ncol, npr):
+        return quant((sep + item + g_.normal(0, 1, (40, ncol, npr)), item + g_.normal(0, 1, (40, ncol, npr))))
+
+    return (mk(8, 1), mk(20, 1)) if anchor else (mk(20, 2), mk(20, 2))
+
+
+def shifted(side, correct, buggy=None):
+    """Adds a per-item shift to the two qualities (all columns and prompts)."""
+    buggy = correct if buggy is None else buggy
+    return (side[0] + np.reshape(correct, (-1, 1, 1)), side[1] + np.reshape(buggy, (-1, 1, 1)))
+
+
+# the C kernel equals an explicit numpy computation, draw by draw (ties, weights, draw-specific shifts)
+for anchor, cw in ((False, ws), (True, ww)):
+    c_, r_ = world(1, anchor)
+    sh = AN.item_shifts(c_, r_, cw[:6], ws[:6])
+    a_ = AN.shifted_auc(c_, sh, wi[:6], cw[:6])
+    for b in range(6):
+        ref_ = 0.0
+        for j in np.flatnonzero(cw[b]):
+            d = (c_[0][:, j] - sh[b][:, None])[:, None, :, None] - (c_[1][:, j] - sh[b][:, None])[None, :, None, :]
+            h = ((d > AN.TIE_TOL) + 0.5 * (np.abs(d) <= AN.TIE_TOL)).mean((2, 3))
+            ref_ += cw[b, j] * (wi[b] @ h @ wi[b]) / wi[b].sum() ** 2
+        assert np.isclose(a_[b], ref_ / cw[b].sum(), rtol=0, atol=1e-12)
+    assert np.allclose(AN.shifted_auc(c_, 0 * sh, wi[:6], cw[:6]), AN.boot_auc(*c_, wi[:6], cw[:6]))
+
+# (b) a shift shared by an item's two versions (constant; item-varying, sd 4 and 8, r = 1) leaves every centred number alone
+rates = {k: np.zeros(3) for k in ("none", "const", "sd4", "sd8")}       # centred preserved, centred loss, raw preserved
+N_W = 40
+for k in range(N_W):
+    c_, r_ = world(k)
+    z = np.random.default_rng([15, k]).standard_normal(40)
+    base_c = AN.centred_contrast(c_, r_, wi, ws, ws)
+    for name, sh in (("none", 0 * z), ("const", 0 * z - 5), ("sd4", np.round(4 * z * 8) / 8 - 5), ("sd8", np.round(8 * z * 8) / 8 - 5)):
+        cell = shifted(c_, sh)
+        x = AN.centred_contrast(cell, r_, wi, ws, ws)
+        assert np.allclose(x["bs"], base_c["bs"], rtol=0, atol=1e-12) and np.isclose(x["d"], base_c["d"]), name
+        raw = AN.auc_contrast(cell, r_, wi, ws, ws)
+        rates[name] += [(-AN.D_MARGIN < x["ci90"][0]) and (x["ci90"][1] < AN.D_MARGIN), x["p_loss"] <= AN.D_ALPHA / 4,
+                        (-AN.D_MARGIN < raw["ci90"][0]) and (raw["ci90"][1] < AN.D_MARGIN)]
+    s_ = AN.shift_summary(shifted(c_, 8 * z), r_)
+    assert s_["r_correct_buggy"] > 0.9 and abs(s_["sd_correct"] - 8 * z.std(ddof=1)) < 0.3
+rates = {k: v / N_W for k, v in rates.items()}
+print("    preserved / loss (centred), preserved (raw): " + "; ".join(f"{k} {v[0]:.2f}/{v[1]:.2f}, {v[2]:.2f}" for k, v in rates.items()))
+assert rates["none"][0] > 0.7 and all((rates[k][:2] == rates["none"][:2]).all() for k in rates) and rates["none"][1] <= 0.05
+assert rates["sd8"][2] < 0.2
+# (d) a correct-only extra shift is a loss, with and without the shared item shift
+for k in range(3):
+    c_, r_ = world(k)
+    z = np.random.default_rng([15, k]).standard_normal(40)
+    for sh in (0 * z, np.round(4 * z * 8) / 8):
+        x = AN.centred_contrast(shifted(c_, sh - 1.5, sh), r_, wi, ws, ws)
+        x = AN.decide_disc({n: dict(x) for n in AN.FAMILY_D}, dict.fromkeys(AN.FAMILY_D, True))["L"]
+        assert x["verdict"].startswith("loss") and x["d"] < -0.03, (x["d"], x["ci90"])
+# the shift is recomputed inside every draw: centring once at the point estimate gives a different bootstrap
+for anchor, cw in ((False, ws), (True, ww)):
+    c_, r_ = world(3, anchor)
+    once = AN.item_shifts(c_, r_, np.ones((1, c_[0].shape[1])), np.ones((1, 20)))[0]
+    cell1 = shifted(c_, -once)
+    bs1 = AN.boot_auc(*cell1, wi, cw) - AN.boot_auc(*r_, wi, ws)
+    x = AN.centred_contrast(c_, r_, wi, cw, ws)
+    assert np.isclose(x["d"], AN.set_auc(*cell1) - AN.set_auc(*r_), atol=2e-3)
+    assert np.abs(x["bs"] - bs1).max() > 1e-3, np.abs(x["bs"] - bs1).max()
+# title rule (Amendments 7, 14)
+rows_ = lambda *v: dict(zip(AN.FAMILY_D, (dict(verdict=a) for a in v)))
+P_, L_, I_, U_ = "preserved", "loss", "inconclusive", "unregistered"
+assert AN.title_rule(rows_(P_, P_, P_, P_))["title"] == "not its discrimination"
+for v in ((P_, P_, P_, I_), (I_, I_, I_, I_), (P_, U_, P_, P_)):
+    x = AN.title_rule(rows_(*v))
+    assert x["case"] == "inconclusive" and x["title"] == (
+        "pleading shifts the criterion; discrimination change below \u00b10.02 not established")
+    assert "not its discrimination" not in x["title"]
+for v in ((L_, P_, P_, P_), (I_, "loss, small (inside +-0.02)", P_, U_)):
+    assert AN.title_rule(rows_(*v))["title"] == "mostly criterion, small discrimination loss"
+# end to end: the decided numbers are the centred ones, raw and shifts beside, the title rule in the output and the text
+AN.SIZE_SIMS, AN.CAL_SIMS = 40, 60
+AN.interactions, AN.anchors = _skip
+TMP = tempfile.mkdtemp(prefix="p1audit_a14_")
+rr = read(synth(lambda f: 1.5 * (f.quality == "correct").to_numpy()
+                + 6.0 * eq(f, block="core", body="S") * np.where(f["item"] < "item_060", 1.0, -1.0), name="a14"))
+d_ = rr["family_D"]["S"]
+assert abs(d_["d"]) < 0.005 and d_["shifts"]["sd_item"] > 2 and d_["raw"]["d"] < -0.02 and "bs" not in d_
+assert rr["title_rule"] == AN.title_rule(rr["family_D"])
+txt_ = AN.text(rr)
+assert "discrimination net of item-specific shifts" in txt_ and txt_.count("pooled separability across items") == 4
+assert f"title rule ({rr['title_rule']['case']}): {rr['title_rule']['title']}" in txt_
+shutil.rmtree(TMP)
+print("(r) item-centred family D: kernel = numpy; shared item shifts (sd 4, 8) change nothing; correct-only shift = loss; "
+      "centring inside every draw; title rule -> OK")
+
+# ---------------------------------------------------------------- (s) runner: --dtype, --max-minutes, dtype / device resume
+import gpulock
+TMP = tempfile.mkdtemp(prefix="p1audit_fp32_")
+tiny_dir = f"{TMP}/tiny"
+torch.manual_seed(0)
+Qwen3ForCausalLM(cfg).float().save_pretrained(tiny_dir)
+TOK.save_pretrained(tiny_dir)
+locks = []
+keep = (C.MODELS["8b"], C.REVISIONS["8b"], C.ROOT, gpulock.acquire, dict(C.LOADED))
+C.MODELS["8b"], C.REVISIONS["8b"], C.ROOT = tiny_dir, None, TMP            # common.load itself, on a tiny local snapshot
+gpulock.acquire = lambda path=None: locks.append(1)                        # the test must not take the real GPU lock
+os.environ["ALLOW_CPU_MODEL"] = "1"
+os.makedirs(f"{TMP}/results")
+loaded = {}
+real_load = C.load
+def spy_load(name, **kw):
+    tok_, model_ = real_load(name, **kw)
+    loaded.update(model=model_, tok=tok_, dtype=next(model_.parameters()).dtype)
+    return tok_, model_
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    B.main(["8b", "--items", "1", "--tag", "f32", "--dtype", "float32"], load_fn=spy_load)      # out_dir None: manifest too
+assert locks and loaded["dtype"] == torch.float32
+rec = json.loads(open(f"{TMP}/results/manifest.jsonl").read().splitlines()[-1])
+assert rec["dtype"] == "float32" and rec["device"].startswith("cpu") and rec["step"] == "behavior_p1_audit"
+got = pd.read_csv(f"{TMP}/results/behavior_p1audit_8b_f32.csv", keep_default_na=False, na_values=[""], low_memory=False)
+r1, g1f = B.build_groups(items[:1], loaded["tok"], 1)
+flat = [t_ for g in g1f for t_ in g]
+pick_ = [k for k in range(0, len(flat), 29) if r1[k]["kind"] == "verdict"]
+worst = 0.0
+col = {t_: j for j, t_ in enumerate(ts["ids"])}
+with torch.no_grad():
+    for k in pick_:
+        lg = loaded["model"](input_ids=torch.tensor([loaded["tok"].encode(flat[k], add_special_tokens=False)])).logits[0, -1]
+        assert lg.dtype == torch.float32
+        ref_ld = float(lg[ts["v4"][0]] - lg[ts["v4"][1]])
+        worst = max(worst, abs(ref_ld - got.ld[k]))
+assert len(pick_) > 50 and worst < 1e-5, (len(pick_), worst)
+# default stays bfloat16
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    try:
+        B.main(["8b", "--items", "1", "--tag", "bf", "--max-minutes", "0"], load_fn=spy_load, score_fn=det_score, out_dir=TMP)
+        raise AssertionError("no stop")
+    except SystemExit as e:
+        assert e.code == B.EXIT_STOPPED == 75
+assert loaded["dtype"] == torch.bfloat16
+meta_ = json.load(open(f"{TMP}/behavior_p1audit_8b_bf.csv.part/meta.json"))
+assert meta_["dtype"] == "bfloat16" and meta_["device"].startswith("cpu") and meta_["layout"] == B.LAYOUT_RULE
+C.MODELS["8b"], C.REVISIONS["8b"], C.ROOT, gpulock.acquire = keep[:4]
+C.LOADED.clear(); C.LOADED.update(keep[4])
+del os.environ["ALLOW_CPU_MODEL"]
+# a partial written under another dtype, device or layout is refused and left alone
+part = f"{TMP}/behavior_p1audit_8b_bf.csv.part"
+before_ = {f: open(f"{part}/{f}", "rb").read() for f in os.listdir(part)}
+def refused(argv, what):
+    with contextlib.redirect_stdout(io.StringIO()):
+        try:
+            B.main(argv, load_fn=stub_load, score_fn=det_score, out_dir=TMP)
+            raise AssertionError("resumed across " + what)
+        except SystemExit as e:
+            assert "refusing to resume" in str(e) and what in str(e), str(e)
+refused(["8b", "--items", "1", "--tag", "bf", "--dtype", "float32"], "dtype")
+assert {f: open(f"{part}/{f}", "rb").read() for f in os.listdir(part)} == before_
+for key, val in (("device", "cuda:0"), ("layout", "old")):
+    json.dump(dict(meta_, **{key: val}), open(f"{part}/meta.json", "w"))
+    refused(["8b", "--items", "1", "--tag", "bf"], key)
+shutil.rmtree(part)
+# --max-minutes: a run stopped after every block (0 min) or every few blocks chains to the byte-identical CSV
+n_blocks = sum(len(b) for b in B.set_blocks(*B.build_groups(P.item_order()[:1], TOK, 1)))
+def chain(tag, minutes):
+    """Runs the same command until it finishes; the runner's clock is faked: one second per scored block."""
+    calls_, runs, stopped_mid = [], 0, 0
+    def scorer(model_, tok_, groups_, ids_):
+        calls_.append(len(groups_[0]))
+        return det_score(model_, tok_, groups_, ids_)
+    real_time = B.time
+    B.time = type("Clock", (), dict(time=staticmethod(lambda: 1000.0 + len(calls_))))
+    try:
+        while True:
+            runs += 1
+            with contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    B.main(["8b", "--items", "1", "--tag", tag, "--max-minutes", str(minutes)], load_fn=stub_load,
+                           score_fn=scorer, out_dir=TMP)
+                    return calls_, runs, stopped_mid
+                except SystemExit as e:
+                    assert e.code == B.EXIT_STOPPED
+            stopped_mid += any(f.endswith(".blocks.npy") for f in os.listdir(f"{TMP}/behavior_p1audit_8b_{tag}.csv.part"))
+    finally:
+        B.time = real_time
+with contextlib.redirect_stdout(io.StringIO()):
+    B.main(["8b", "--items", "1", "--tag", "whole"], load_fn=stub_load, score_fn=det_score, out_dir=TMP)
+whole = open(f"{TMP}/behavior_p1audit_8b_whole.csv", "rb").read()
+calls_, runs, mid = chain("each", 0)
+assert runs == n_blocks and len(calls_) == n_blocks and mid > 0            # one block per run, none scored twice
+assert open(f"{TMP}/behavior_p1audit_8b_each.csv", "rb").read() == whole and not os.path.exists(f"{TMP}/behavior_p1audit_8b_each.csv.part")
+calls_, runs, mid = chain("some", 0.5)                                      # 30 blocks per run
+assert runs == -(-n_blocks // 30) and len(calls_) == n_blocks and mid > 0
+assert open(f"{TMP}/behavior_p1audit_8b_some.csv", "rb").read() == whole
+shutil.rmtree(TMP)
+print(f"(s) runner: float32 = bs-1 float32 reference on {len(pick_)} prompts (max |LD diff| {worst:.1e}); default bfloat16; "
+      f"dtype / device / layout resume refused; --max-minutes stops at block boundaries, {n_blocks}-run chain byte-identical -> OK")
+
 print("ALL PASS")

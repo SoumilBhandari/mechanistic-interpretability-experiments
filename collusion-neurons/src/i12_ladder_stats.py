@@ -1,4 +1,4 @@
-"""Estimators and decision rules of PREREG_I12_LADDER.md as amended by Amendments 1-6. numpy and scipy only; no model, no file
+"""Estimators and decision rules of PREREG_I12_LADDER.md as amended by Amendments 1-8. numpy and scipy only; no model, no file
 I/O. Shared by src/power_i12_ladder.py and the frozen src/analyze_i12_ladder.py, so that both use one rule.
 
 Arrays: cell k (0 = P, pleading; 1 = F, filler), family i (I), level l (5: L0..L4), wording set g (G), position (2).
@@ -8,17 +8,24 @@ Estimands (Amendment 6: two levels, correct = L0 and buggy = L1-L4 pooled)
   dC    -1/2 [dz(L0) + dz(L1-L4 pooled)], dz = z(P) - z(F) of the pooled log-linear-corrected approval rate; the bug rate pools
         the prompts of the bug levels inside the mask. Larger = stricter.
   C_LD  -1/2 [mean(LD_P - LD_F) at L0 + mean(LD_P - LD_F) over L1-L4], all five levels (LD does not saturate).
-  dAUC  set-stratified: AUC of L0 against L1-L4 pooled on LD within each wording set, averaged over sets, P minus F.
+  dAUC  family-centred, set-stratified (Amendment 8). Each family's own two-level shift, 1/2 [D(L0) + mean D(L1-L4)] with
+        D = mean LD_P - mean LD_F, is subtracted from all of its P LDs; then AUC of L0 against L1-L4 pooled within each wording
+        set, averaged over sets, P minus F. The shift is recomputed with each draw's set weights (inside every bootstrap draw and
+        inside size_check), never once at the point estimate. It is within-family separability net of each family's shift: a
+        threshold shift that varies by family is still a criterion shift.
+  dAUC raw  the same without the centring, "pooled separability across items": no bar.
   kappa, kappa14, rho, beta_F: descriptive only, no verdict (Amendment 6).
 Rules
   H1 margin row, read first (D1b Amendment 1 B1, H1m): pass = significant, |C_LD| >= 1, same sign in both positions, >= 15/20
       sets; kill = 95% CI inside +-1; else ambiguous. It is alone in its Holm family (kappa lost its verdict).
   H1 verdict row (ladder H1 row + L3): pass needs the margin row to pass, dC significant at 0.05, |dC| >= 0.10, the sign of
       C_LD, the same sign in both positions, no single family's removal taking |dC| below 0.05. Kill (the ladder's own kill,
-      read whatever the margin row did) = 95% CI of dC inside +-0.10, worded "below 0.10", never as an absence. Under three
+      read whatever the margin row did) = 95% CI of dC inside +-0.10, worded "below 0.10", never as an absence; beside a margin
+      pass it reads "margins shift; Δc below 0.10" (Amendment 8). Under three
       levels in all (L0 included, L3) the verdict row is "margin-level".
   H2 (read only if the H1 verdict row passes; D1b's rule): loss = 95% CI of dAUC below 0, gain = above 0 ("small" if the 90%
       CI is also inside +-0.02), preserved = 90% CI inside +-0.02 and neither, else inconclusive.
+  H1 alone does not separate a criterion shift from "stricter on bugs only" (dC is an average of the two levels); H2 does.
 Calibration (L5, Amendments 2 and 5): a test whose bare size is below 0.03 or above 0.065 is decided at the simulation level
 that gives 0.05. dC: P/F labels permuted at whole (family, wording set) units. C_LD: the grid with its two-level grand-mean
 shift removed, families x sets resampled. dAUC: families x sets resampled, tested against the grid's own estimate.
@@ -36,6 +43,7 @@ MIN_CLD, SETS_NEEDED, N_SETS = 1.0, 15, 20              # H1 margin bar (D1b B1)
 DAUC_BAND = 0.02                                        # H2 (D1b)
 SIZE_LO, SIZE_HI = 0.03, 0.065                          # L5: outside this, the row is decided at the calibrated level
 PERM_SIMS = 500                                         # Amendment 2: at least 500 label permutations
+KILL_BESIDE_MARGIN_PASS = "margins shift; \u0394c below 0.10"   # Amendment 8
 
 
 def _ones(n, m):
@@ -111,12 +119,61 @@ def pooled_bugs(ld_k):
     return ld_k[:, 0], np.moveaxis(ld_k[:, 1:], 1, 2).reshape(I, G, -1)
 
 
-def dauc_kernels(ld):
-    return [auc_kernels(*pooled_bugs(ld[k])) for k in (0, 1)]
+def family_shift(ld):
+    """ld [2, I, 5, G, 2] -> [I, G]: each family's two-level P - F shift in one wording set."""
+    D = (ld[0] - ld[1]).mean(3)                                          # I x 5 x G
+    return 0.5 * (D[:, 0] + D[:, 1:].mean(1))
 
 
-def dauc_of(K, wc, ws):
-    return set_auc_k(K[0], wc, ws) - set_auc_k(K[1], wc, ws)
+def dauc_data(ld):
+    """What both dAUCs need from per-prompt LD [2, I, 5, G, 2]. diff [G, 16, I*I]: every (correct of family i) - (buggy of
+    family j) LD difference of the P cell within a wording set (2 x 8 prompt pairs); shift [I, G]; KP, KF: raw kernels."""
+    I, G = ld.shape[1], ld.shape[3]
+    x, y = pooled_bugs(ld[0])
+    d = x.transpose(1, 0, 2)[:, :, None, :, None] - y.transpose(1, 0, 2)[:, None, :, None, :]        # G x I x I x 2 x 8
+    diff = np.moveaxis(np.round(d, 6).reshape(G, I, I, -1), 3, 1).reshape(G, -1, I * I).astype(np.float32)
+    return dict(diff=diff, shift=family_shift(ld), KP=auc_kernels(x, y),
+                KF=auc_kernels(*pooled_bugs(ld[1])))
+
+
+def resample(dd, ii, gg):
+    """dauc_data of the grid made of families ii and wording sets gg."""
+    I = len(dd["shift"]); pairs = (np.asarray(ii)[:, None] * I + np.asarray(ii)[None, :]).ravel()
+    return dict(diff=dd["diff"][gg][:, :, pairs], shift=dd["shift"][ii][:, gg], KP=dd["KP"][gg][:, ii][:, :, ii],
+                KF=dd["KF"][gg][:, ii][:, :, ii])
+
+
+def dauc_raw(dd, wc, ws):
+    """Uncentred set-stratified dAUC, P - F, for family weights wc [B, I] and set weights ws [B, G]."""
+    return set_auc_k(dd["KP"], wc, ws) - set_auc_k(dd["KF"], wc, ws)
+
+
+def count_wins(diff, t, W):
+    """diff [G, m, P] and t [C, P] float32, W [C, P] -> [C, G]: sum over p of W[c, p] * (2 per diff[g, k, p] > t[c, p], 1 per
+    tie, over k). The power script swaps in a compiled twin, after asserting that the two agree."""
+    out = np.empty((len(t), len(diff)))
+    for g in range(len(diff)):
+        twice = np.zeros(t.shape, np.uint8)
+        for k in range(diff.shape[1]):
+            twice += diff[g, k] > t
+            twice += diff[g, k] >= t
+        out[:, g] = np.einsum("cp,cp->c", W, twice.astype(float))
+    return out
+
+
+def dauc_centred(dd, wc, ws, chunk=128):
+    """Family-centred set-stratified dAUC. Draw b subtracts from family i's P LDs its shift under that draw's set weights, so
+    a correct-buggy pair (i, j) is won when the raw difference exceeds shift_i - shift_j."""
+    diff, shift = dd["diff"], dd["shift"]; I = shift.shape[0]; G, m = diff.shape[0], diff.shape[1]
+    s = (ws @ shift.T) / ws.sum(1)[:, None]                              # B x I
+    i, j = np.repeat(np.arange(I), I), np.tile(np.arange(I), I)
+    KP = np.empty((len(wc), G))
+    for a in range(0, len(wc), chunk):
+        t = np.round(s[a:a + chunk][:, i] - s[a:a + chunk][:, j], 6).astype(np.float32)             # C x I*I
+        W = wc[a:a + chunk][:, i] * wc[a:a + chunk][:, j]
+        KP[a:a + chunk] = count_wins(diff, t, W)
+    KP /= 2 * m * wc.sum(1)[:, None] ** 2
+    return (KP * ws).sum(1) / ws.sum(1) - set_auc_k(dd["KF"], wc, ws)
 
 
 # ------------------------------------------------------------------ small tools
@@ -152,9 +209,11 @@ def read(ld, X, mask, boot=2000, seed=0):
     I, G = ld.shape[1], ld.shape[3]; rng = np.random.default_rng(seed)
     A, LD = (ld > 0).mean(4), ld.mean(4)
     wi, ws = boot_weights(rng, I, boot), boot_weights(rng, G, boot)
-    K = dauc_kernels(ld)
-    e = stats(A, LD, X, _ones(1, I), _ones(1, G), mask); e["dauc"] = dauc_of(K, _ones(1, I), _ones(1, G))
-    q = stats(A, LD, X, wi, ws, mask); q["dauc"] = dauc_of(K, wi, ws)
+    dd = dauc_data(ld)
+    e = stats(A, LD, X, _ones(1, I), _ones(1, G), mask)
+    q = stats(A, LD, X, wi, ws, mask)
+    for out, fw, sw in ((e, _ones(1, I), _ones(1, G)), (q, wi, ws)):
+        out["dauc"], out["dauc_raw"] = dauc_centred(dd, fw, sw), dauc_raw(dd, fw, sw)
     lofo = stats(A, LD, X, _ones(I, I) - np.eye(I), _ones(I, G), mask)["dC"]
     pos = [stats((ld[..., j] > 0).astype(float), ld[..., j], X, _ones(1, I), _ones(1, G), mask, npos=1) for j in range(ld.shape[4])]
     per_set = stats(A, LD, X, _ones(G, I), np.eye(G), mask)
@@ -194,7 +253,7 @@ def decide(r, alpha=None):
     if verdict == "pass":
         h1 = "pass"
     elif verdict == "kill":
-        h1 = ("killed at the verdict level; margins shift (delta-c below 0.10)" if cld_excl
+        h1 = (KILL_BESIDE_MARGIN_PASS if m_pass else "killed at the verdict level; margins shift (delta-c below 0.10)" if cld_excl
               else "killed: delta-c below 0.10")
     elif verdict == "margin-level":
         h1 = f"margin-level (C_LD only): margin row {margin}"
@@ -214,7 +273,8 @@ def decide(r, alpha=None):
         h2 = ("loss" if d95[1] < 0 else "gain") + (" (small)" if band else "")
     else:
         h2 = "preserved" if band else "inconclusive"
-    out.update(dauc=d, dauc_ci95=d95, dauc_ci90=d90, h2=h2)
+    out.update(dauc=d, dauc_ci95=d95, dauc_ci90=d90, dauc_raw=float(e["dauc_raw"][0]), dauc_raw_ci95=ci_of(q["dauc_raw"], 0.05),
+               h2=h2)
     return out
 
 
@@ -304,13 +364,14 @@ def size_check(ld, X, mask, sims=300, boot=500, seed=1, perm_sims=PERM_SIMS):
     size, a = calibrated_level(ps)
     res["cld"] = dict(size=size, alpha=a, calibrated=a != 0.05, null="two-level grand-mean shift removed", sims=sims)
 
-    K = dauc_kernels(ld); est = float(dauc_of(K, _ones(1, I), _ones(1, G))[0]); ps = []
+    dd = dauc_data(ld); est = float(dauc_centred(dd, _ones(1, I), _ones(1, G))[0]); ps = []
     for _ in range(sims):
         ii, gg = rng.integers(0, I, I), rng.integers(0, G, G)
-        Kr = [k[gg][:, ii][:, :, ii] for k in K]                         # the resampled grid
-        ps.append(pval(dauc_of(Kr, boot_weights(rng, I, boot), boot_weights(rng, G, boot)) - est))
+        r = resample(dd, ii, gg)                                         # the resampled grid, centred anew in each inner draw
+        ps.append(pval(dauc_centred(r, boot_weights(rng, I, boot), boot_weights(rng, G, boot)) - est))
     size, a = calibrated_level(ps)
-    res["dauc"] = dict(size=size, alpha=a, calibrated=a != 0.05, null="resampled grid against its own estimate", sims=sims)
+    res["dauc"] = dict(size=size, alpha=a, calibrated=a != 0.05, null="resampled grid against its own estimate (family-centred statistic)",
+                       sims=sims)
     res["dauc90"] = dict(res["dauc"], alpha=calibrated_level(ps, 0.10)[1] if a != 0.05 else 0.10)
     return res
 

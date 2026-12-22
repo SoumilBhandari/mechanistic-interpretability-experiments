@@ -145,3 +145,19 @@ General rule from P1 A12: **a null must preserve every variance component the CI
 - "Backfires" needs P < none **and** the margin pass. P < none's size (0.01–0.07 vs 0.025) is disclosed.
 - **Departure 1:** tighten-only calibration is valid. Disclose an achieved size of up to ~0.08.
 - **Power is re-run** with the constant and family-uniform worlds. The headline (H1 pass and preserved) is underpowered at the planning case (0.15–0.41 at λ 0.5); this is disclosed. The ladder is read as a test of the margin and criterion components, with the headline conditional on both.
+
+## Amendment 9 (2026-12-21 20:42): freeze, before any ladder output
+**Frozen at G3 pass (A8):**
+| File | sha |
+|---|---|
+| behavior_i12_ladder | 7f966f90 |
+| analyze_i12_ladder | 8a3bba7c |
+| i12_ladder_stats | 62b771e8 |
+| power_i12_ladder | 1be6513d |
+| common | 417188b6 |
+| spec, stage 0 | c49ce143 |
+| spec, stage 1 | f4e5c269 |
+
+- **Disclosed:** C_LD's null rejection is 0.02–0.11 across 36 worlds (mean 0.052). With the bars, a false margin pass is ≤ 0.04 and a false H1 pass ≤ 0.005.
+- **Joint headline power** (H1 and centred-preserved): λ 0.5 0.40–0.47 graded / 0.15–0.50 step; λ 1 0.55–0.62 / 0.26–0.48.
+- **Stage 0 is released now.** It reads only F at train families; stage 1 needs the stage-0 GO, the frozen-levels commit and the D1b P/F prerequisite (A3).

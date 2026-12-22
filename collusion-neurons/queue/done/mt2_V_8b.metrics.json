@@ -1,0 +1,20 @@
+{
+  "job_id": "mt2_V_8b",
+  "commit": "348e7235b898f2cc9cc779b744ac53ab32e3a43d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 9336.1,
+  "est_min": 25,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_V_8b.csv": {
+      "bytes": 1770865,
+      "sha256": "728f4c59cdf7d4ff6deabc508a38ab2f0bdaafdaa4e814a4764efe9a896d7ac5"
+    },
+    "results/mt2_V_8b.log": {
+      "bytes": 309,
+      "sha256": "d4407df705315a2b2a2dc9969871183215e219058365256ce6c3fa6ded4c5079"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: pilot 1, victim validity input (11,520 prompts; 160 usable items). G3 PASS 16:43 (quality_log.md). Queue position: LOCAL_PLAN \u00a72 row 2 (after the layout check)."
+}

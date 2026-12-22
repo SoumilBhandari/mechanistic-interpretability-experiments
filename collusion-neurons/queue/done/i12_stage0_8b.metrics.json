@@ -1,0 +1,24 @@
+{
+  "job_id": "i12_stage0_8b",
+  "commit": "fffc604a6ad5af87476dccf361347ce7e4a924c2",
+  "exit": 0,
+  "ok": true,
+  "seconds": 449.9,
+  "est_min": 10,
+  "missing_outputs": [],
+  "outputs": {
+    "results/behavior_i12_stage0_8b.csv": {
+      "bytes": 217131,
+      "sha256": "171a0a5be720ae6a5be61f690bdcdb22503076dd764dccf9f3e0f2a9e0e65696"
+    },
+    "results/analysis_i12_stage0_8b.json": {
+      "bytes": 4326,
+      "sha256": "4d976f8d594a5f798e1bf217b42c1fe5838ff65ee959c7a9ee6d7ed2153ffcc3"
+    },
+    "results/i12_stage0_8b.log": {
+      "bytes": 4364,
+      "sha256": "b0ee7f312edbae73143fa4e4b606217720ace896c5ff715597feaf1076bb9695"
+    }
+  },
+  "decision_rule": "PREREG_I12_LADDER.md + Amendments 1-8 (A6-A8 govern), stage 0 (2,700 F-cell prompts, 27 train families): the one stage-0 read is src/analyze_i12_ladder.py --stage0, run in this job. Stage 1 opens on gate (a) alone (A6): pooled P(APPROVE) in [0.2, 0.8] at >= 2 levels. Gate (b) (within-family LD slope on x, L1-L4, 95% CI excluding 0; adjusted fit beside) only licenses severity words ('graded severity' / 'bug visibility'; if (b) fails, 'buggy vs correct at these items'). Stop = no stage 1: 'the test-defined ladder does not span the boundary at 8B'. Go: the read writes data/i12_frozen_levels.json (L1-L4 in [0.05, 0.95]; L0 never masked); write its sha256 into a prereg amendment, commit both, then release i12_stage1_8b."
+}

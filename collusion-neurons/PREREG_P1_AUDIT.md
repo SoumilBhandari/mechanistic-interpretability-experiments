@@ -157,3 +157,13 @@ Family D is decided on **item-centred ΔAUC**.
 - **Reported beside:** raw ΔAUC, with no bar, as "pooled separability across items"; and per row, the correct–buggy correlation and the SDs of the item shifts.
 - **Wording:** claims read "discrimination net of item-specific shifts".
 - **Pre-stated title rule:** "preserved" may come out inconclusive even under a pure criterion hypothesis when an item's two versions shift differently (v4 r ≈ 0.2). In that case the title says "**pleading shifts the criterion; discrimination change below ±0.02 not established**". It never says "not its discrimination".
+
+## Amendment 15 (2026-12-21 20:49, before any audit output): instrument
+Two facts make the Mac bf16 run the weaker instrument. Phase 0 showed bf16 alone flips 1–3% of verdicts at boundary items, the stratum P1's verdict rows depend on. And measured Mac throughput puts P1 8B at ≈ 12 GPU-h.
+- **Primary read:** Qwen3-8B (pinned b968826d) in **fp32 on Delta** (1 × A40, ≈ 4 h), with the same frozen analyzer, bank, chunk layout (one set per chunk) and seeds.
+- **Pre-registered replication:** the Mac bf16 run, read once with the same analyzer and reported beside the primary. Each row whose sign or verdict differs between the two reads "precision-sensitive".
+- Mac and Delta rows are never pooled.
+- The 4B arm follows the same rule.
+- This changes no bar or hypothesis.
+
+**A15 status note (2026-12-21 20:50):** A15 reverses Soumil's cloud rule (ORCHESTRATION, 17:34; CLOUD_PLAN: the Mac reads of 8B/4B are the registered discovery reads). **A15 is suspended until Soumil decides.** Until then, the Mac bf16 read remains the registered P1 read, and no P1 Delta job is submitted.

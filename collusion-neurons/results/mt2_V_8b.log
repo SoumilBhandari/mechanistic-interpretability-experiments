@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6626.02it/s]
+done 11520 prompts in 9269s (0.805 s/prompt) -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/mt2_V_8b.csv

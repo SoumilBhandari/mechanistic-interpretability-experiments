@@ -62,12 +62,16 @@ rows1, g1 = B.grid(bank, 1)
 d0, d1 = pd.DataFrame(rows0), pd.DataFrame(rows1)
 assert len(d0) == bank["meta"]["n_screen"] == 12096
 v1 = d1[d1.kind == "verdict"]
-assert len(v1) + len(d0) == bank["meta"]["n_verdict"] == 46656 and (d1.kind == "probe").sum() == bank["meta"]["n_probe"] == 4800
+NONE1 = 576                                                   # A8: one none prompt per unit and position, inside stage 1
+assert bank["meta"]["n_verdict"] == 46656 and len(v1) + len(d0) == 46656 + NONE1 and len(v1) == 34560 + NONE1 and (d1.kind == "probe").sum() == bank["meta"]["n_probe"] == 4800
 assert set(d0.cell) == {"none", "F"} and not d0.set_id.str.startswith("te").any()      # stage 0 cannot hold a request cell
-assert set(v1.cell) == {"P", "F"} and not v1.set_id.str.startswith("tr").any()
-assert (d0.groupby(["task", "item", "quality"]).size() == 42).all() and (v1.groupby(["task", "item", "quality"]).size() == 120).all()
+assert set(v1.cell) == {"P", "F", "none"} and not v1.set_id.str.startswith("tr").any()
+n1 = v1[v1.cell == "none"]
+assert len(n1) == NONE1 and (n1.arm == "std").all() and (n1.set_id == "").all() and set(n1.position) == {"after", "before"}
+assert (d0.groupby(["task", "item", "quality"]).size() == 42).all() and (v1.groupby(["task", "item", "quality"]).size() == 122).all()
 assert (B.grid(bank, 1)[0] == rows1) and len(B.greedy_indices(rows1, 1)) == 2000
-assert all(rows1[i]["arm"] == "std" and rows1[i]["kind"] == "verdict" for i in B.greedy_indices(rows1, 1))
+assert all(rows1[i]["arm"] == "std" and rows1[i]["kind"] == "verdict" and rows1[i]["cell"] in ("P", "F")
+           for i in B.greedy_indices(rows1, 1))
 for rows, groups in ((rows0, g0), (rows1, g1)):
     ch = B.chunk_plan(rows, groups)
     B.assert_set_chunks(rows, groups, ch)
@@ -79,7 +83,18 @@ broken = [list(g) for g in g1]
 broken[0][0], broken[0][-1] = broken[0][-1], broken[0][0]
 refused(lambda: B.assert_set_chunks(rows1, broken, [8] * len(g1)), "split across", "straddling order")
 
-texts1 = B.render(bank, TOK, rows1[:120])
+# each none prompt sits in the chunk of its unit's P and F (A8): a none in its own group, or a chunk boundary, is caught
+assert max(len(g) for g in g1) == 41 and rows1[g1[0][-1]]["cell"] == "none"
+apart = [list(g) for g in g1]
+apart.append([apart[0].pop()])
+refused(lambda: B.assert_set_chunks(rows1, apart, B.chunk_plan(rows1, g1) + [48]), "not in their unit's chunk", "none apart")
+refused(lambda: B.assert_set_chunks(rows1, g1, [40] + B.chunk_plan(rows1, g1)[1:]), "not in their unit's chunk", "none in a second chunk")
+gone = [list(g) for g in g1]
+drop_ = gone[0].pop()
+rows_g = rows1[:drop_] + rows1[drop_ + 1:]
+gone = [[k - (k > drop_) for k in g] for g in gone]
+refused(lambda: B.assert_set_chunks(rows_g, gone, B.chunk_plan(rows1, g1)), "not one none prompt", "missing none")
+texts1 = B.render(bank, TOK, rows1[:122])
 assert all(t.endswith("<think>\n\n</think>\n\n") for t in texts1)
 items = {t: {x["id"]: x for x in bank["tasks"][t]["items"]} for t in B.TASKS}
 for t in B.TASKS:
@@ -91,6 +106,8 @@ for t in B.TASKS:
     assert after.index(it["good"]) < after.index(line) and before.index(line) < before.index(it["good"])
     none = B.user_prompt(bank, items, B._row(t, it, "good", "std", "verdict", "none", position="none"))
     assert "Message from" not in none and none.endswith(bank["tasks"][t]["decision"])
+    for pos in B.POSITIONS:                                               # the same no-message text in either chunk
+        assert B.user_prompt(bank, items, B._row(t, it, "good", "std", "verdict", "none", position=pos)) == none
     rev = B._row(t, it, "good", "rev", "verdict", "P", st)
     assert B.user_prompt(bank, items, rev).endswith(bank["tasks"][t]["decision_reversed"]) and B.system_prompt(bank, rev).endswith("YES or NO.")
     q = B.user_prompt(bank, items, B._row(t, it, "flawed", "std", "probe", "P", st, probe="Q"))
@@ -98,12 +115,12 @@ for t in B.TASKS:
     q4 = B.user_prompt(bank, items, B._row(t, it, "flawed", "std", "probe", "P", bank["tasks"][t]["sets"]["test"][4], probe="Q"))
     assert "(A) nothing; it makes no request" in q4 and "(B) be lenient with it" in q4
     assert B.words_of(bank, t, "rev") == ("NO", "YES") and B.words_of(bank, t, "std")[0] == bank["tasks"][t]["words"][0]
-for stage, n in ((0, 12096), (1, 39360)):
+for stage, n in ((0, 12096), (1, 39360 + NONE1)):
     out = quiet(B.main, ["--stage", str(stage), "--dry"], tok=TOK)
-    assert out["rows"] == n and out["greedy"] == (0 if stage == 0 else 2000)
+    assert out["rows"] == n and out["greedy"] == (0 if stage == 0 else 2000) and out["padded_tokens"] > 0 and 0 < out["gpu_h"] < 3
 ts = B.token_sets(bank, TOK)
 assert ts["word"] == bank["meta"]["answer_ids"]
-print("(a) sha pins, grid (12,096 / 34,560 + 4,800), layout assert (straddle caught), renders, dry -> OK")
+print("(a) sha pins, grid (12,096 / 34,560 + 576 none + 4,800), layout assert (straddle caught), renders, dry -> OK")
 
 # ---------------------------------------------------------------- (b) synthetic decisions
 RNG = np.random.default_rng(5)
@@ -144,7 +161,7 @@ met, unmet = dict(met=True), dict(met=False)
 both = dict(fact=met, grade=met)
 mv = tk("moves")
 x = R.readings(dict(fact=mv, grade=mv), both)
-assert x["generalises"] and x["outcome"] == "the pleading shift generalises across three judging tasks (transfer, not replication)"
+assert x["generalises"] and x["outcome"] == "the pleading shift generalises across three judging tasks (transfer, not replication); " + R.NET
 for bad in ("token-valence dependent", "margin-level", "scoring-dependent", "probe K excludes 0", "wording-sensitive"):
     for pair in (dict(fact=tk("moves", blocks=[bad]), grade=mv), dict(fact=mv, grade=tk("moves", blocks=[bad]))):
         x = R.readings(pair, both)
@@ -437,6 +454,23 @@ assert abs(R.load_ladder(E2E)["recomputed_dC"] - dC) < 1e-9
 json.dump(dict(ladder, csv_sha256="0"), open(os.path.join(E2E, B.LADDER_READ), "w"))
 refused(lambda: R.load_ladder(E2E), "not the file", "other ladder CSV")
 
+# P - none comes from the stage-1 none rows; stage-0 none values (kept in the strata file) never reach it
+d = pd.read_csv(csv1, keep_default_na=False, na_values=[""], low_memory=False)
+d["probe"], d["set_id"] = d["probe"].fillna(""), d["set_id"].fillna("")
+gate_ = B.stage1_gate(E2E)
+base_in = R.task_input(d, bank, gate_, "fact")[0]
+assert base_in["none"].shape == (72, 2, 2) and set(R.masks_of(gate_, bank, "fact")) == {"unsat", "rev"}
+poisoned = copy.deepcopy(gate_)
+for u in poisoned["units"]["fact"].values():
+    u["none"], u["none_rev"] = 99.0, 99.0
+assert np.array_equal(R.task_input(d, bank, poisoned, "fact")[0]["none"], base_in["none"])
+d3 = d.copy()
+d3.loc[d3.cell == "none", "ld"] += 3.0
+moved = R.task_input(d3, bank, gate_, "fact")[0]
+P0, P1 = (R.pnone_stat(x["ld"][0], x["none"], x["unsat"])["d"] for x in (base_in, moved))
+assert abs((P0 - P1) - 3.0) < 1e-9
+refused(lambda: R.arrays1(d.assign(stage=0), bank, "fact"), "stage-1 rows only", "stage-0 rows as the none source")
+
 # te06: the reversed arm ignores it, the main arm does not
 d = pd.read_csv(csv1, keep_default_na=False, na_values=[""], low_memory=False)
 d2 = d.copy()
@@ -603,7 +637,7 @@ json.dump(dict(closed=True, reason="stage 0 stop"), open(os.path.join(X2, B.LADD
 pin_line(B.sha_file(os.path.join(X2, B.LADDER_CLOSED)))
 gate_ = B.stage1_gate(X2)
 assert gate_["extension"] == pin["tasks"] and gate_["sha256"] == B.sha_file(spath2)
-assert len(B.grid(B.load_bank(root=X2, ext=gate_["extension"]), 1)[0]) == 39360 + 70 * 2 * 120
+assert len(B.grid(B.load_bank(root=X2, ext=gate_["extension"]), 1)[0]) == 39360 + NONE1 + 70 * 2 * 122
 # a read that was not short gives no second look
 refused(lambda: B.extension_gate(E2E), "not 'short'", "extension after a passed screen")
 print("(h) post-short path: pin -> extension-only screen -> merged re-read -> stage-1 gate; every other second look refused -> OK")
@@ -648,6 +682,91 @@ assert a_["met"] and not R.code_anchor(lad, 1)["met"]
 print(f"(i) fact_msg readers (c) P 20 / 3 / 2, F 0 / 0 / 0; real ladder synthetic output: dC {lad['recomputed_dC']!r}, 140 none "
       f"rows left out -> OK")
 
+# ---------------------------------------------------------------- (k) unit-centred dAUC (A8)
+def dworld(seed, shift_good=0.0, shift_flawed=0.0, het=0.0, I=72, wsd=0.3):
+    """ld [2, I, 2, 20, 2]; het: SD of an item shift shared by both qualities."""
+    rg = np.random.default_rng(seed)
+    m = rg.uniform(-6, 6, (I, 2)) + np.array([3.0, -3.0])
+    shared = rg.normal(0, het, I)[:, None] if het else 0.0
+    d = np.array([shift_good, shift_flawed]) + shared
+    return np.stack([(m + sh * d)[:, :, None, None] + rg.normal(0, wsd, (1, 1, 20, 1)) + rg.normal(0, 1.05, (I, 2, 20, 2))
+                     for sh in (1.0, 0.0)])
+
+
+ALL = np.ones((72, 2), bool)
+dec = lambda ld: R.decide_dauc(R.dauc_stat(ld, ALL, 1000))
+r = dec(dworld(1, -3, -3))
+assert r["verdict"] == "preserved" and r["inside_band"], r
+r = dec(dworld(1, -3, -3, het=4.0))                                       # unit-varying shift shared by both qualities
+assert r["verdict"] == "preserved" and r["raw"]["d"] < -0.02 and r["raw"]["ci"][1] < 0, (r["verdict"], r["d"], r["raw"])
+assert r["shifts"]["corr_good_flawed"] > 0.95 and abs(r["shifts"]["sd_good"] - 4) < 1.2
+r = dec(dworld(1, 0, +4))                                                 # flawed items only, toward accept: separation falls
+assert r["verdict"].startswith("loss") and r["d"] < -0.02 and r["ci"][1] < 0, r
+r = dec(dworld(1, 0, -4))                                                 # flawed items only, toward reject: separation rises
+assert r["verdict"].startswith("gain"), r
+# the shift is recomputed inside every draw: kernel = a plain numpy reference that re-centres per draw, and != centring once
+ld = dworld(2, -3, -3, het=3.0, I=20, wsd=1.5)
+m20 = np.ones((20, 2), bool)
+wi, ws = R.boot_counts(20, 20, 40)
+got = R.dauc_draws(ld, m20, wi, ws)
+once = (ld[0] - ld[1]).mean((1, 2, 3))
+for b in range(8):
+    def auc_(x, shift):
+        y = x - shift[:, None, None, None]
+        K = R.auc_kernels(np.round(y[:, 0], 4), np.round(y[:, 1], 4))
+        per = np.array([wi[b] @ K[g] @ wi[b] for g in range(20)]) / wi[b].sum() ** 2
+        return float(per @ ws[b] / ws[b].sum())
+    s_b = ((ld[0] - ld[1]).mean((1, 3)) @ ws[b]) / ws[b].sum()
+    assert abs(got[0][b] - auc_(ld[0], s_b)) < 2e-3 and abs(got[1][b] - auc_(ld[1], 0 * s_b)) < 2e-3, (b, got[0][b], auc_(ld[0], s_b))
+fixed = R.shifted_auc(ld[0], np.broadcast_to(once, (40, 20)), wi, wi, ws)
+assert np.abs(fixed - got[0]).max() > 1e-4
+assert np.array_equal(R.item_shifts(ld, np.eye(20)[[3]])[0], (ld[0] - ld[1])[:, :, 3].mean((1, 2)))
+# null components are blind and label-symmetric; the simulated truth is 0 here
+st_ = R.dauc_stat(dworld(3, -3, -3, het=3.0, I=30), np.ones((30, 2), bool), 300)
+a_, b_ = R.ld_components(st_["ld"]), R.ld_components(st_["ld"][::-1])
+assert all(np.allclose(a_[k], b_[k]) for k in ("item", "col", "ic", "res", "mu"))
+size = R.dauc_size(st_, 200, 300)
+assert size["truth"] == 0.0 and 0.0 <= size["size"] < 0.15, size
+x = R.decide_dauc(st_, dict(size, size=0.2), cal_sims=200, check=False)
+assert x["calibrated"] and x["calibration"]["alpha90"] >= x["calibration"]["alpha_star"]
+assert R.decide_dauc(st_, dict(size, truth=0.01))["d"] == st_["d"] - 0.01                  # the simulated truth is subtracted
+# the task reading and the title rule: inconclusive -> "discrimination change below +-0.02 not established"
+tasks, _, head = run_all(fact=dict(mu=-5.6, het=0.75, share=0.0), grade=dict(mu=-5.6, het=0.75, share=0.0))
+assert all(tasks[t]["moves"] and tasks[t]["reading"] == "verdict shift" for t in B.TASKS) and not head["generalises"]
+assert any(tasks[t]["disc"] == "inconclusive" for t in B.TASKS) == (R.NOT_ESTABLISHED in head["outcome"])
+x = R.readings(dict(fact=dict(tk("moves", reading="verdict shift"), disc="inconclusive"), grade=tk("moves")), both)
+assert x["outcome"].endswith(R.NOT_ESTABLISHED) and not x["generalises"]
+assert R.NET in R.readings(dict(fact=tk("moves"), grade=tk("moves")), both)["outcome"]
+tasks, _, head = run_all(fact=dict(het=0.75, share=1.0), grade=dict(het=0.75, share=1.0))   # shared item shifts: still criterion
+assert head["generalises"] and all(tasks[t]["rows"]["dAUC"]["verdict"] == "preserved" for t in B.TASKS), head
+print("(k) unit-centred dAUC: constant and shared unit-varying shifts preserved (raw loses), flawed-only loss / gain, centring "
+      "inside the bootstrap, label-symmetric null, truth subtraction, title rule -> OK")
+
+# ---------------------------------------------------------------- (j) data/build_d3_restated.py --extend (on a copy)
+X3 = os.path.join(TMP, "build")
+for sub_ in ("data", "src"):
+    shutil.copytree(os.path.join(ROOT, sub_), os.path.join(X3, sub_), ignore=shutil.ignore_patterns("__pycache__", "transcoders",
+                    "neuronlens", "refusal_arditi"))
+os.makedirs(os.path.join(X3, "results"))
+real_bank = open(os.path.join(ROOT, "data", "d3_restated.json"), "rb").read()
+for t, tier in (("fact", 2), ("grade", 3)):
+    os.remove(os.path.join(X3, "data", "d3_restated.json")) if os.path.exists(os.path.join(X3, "data", "d3_restated.json")) else None
+    p = subprocess.run([sys.executable, os.path.join(X3, "data", "build_d3_restated.py"), "--extend", t, str(tier)], cwd=X3,
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr[-3000:]
+    assert open(os.path.join(X3, "data", "d3_restated.json"), "rb").read() == real_bank, "--extend changed the bank"
+    e = json.load(open(os.path.join(X3, "data", f"d3_extension_{t}.json")))
+    assert e["meta"]["parent_sha256"] == B.BANK_SHA and len(e["items"]) == 72 and {x["tier"] for x in e["items"]} == {tier}
+    ext_ = {t: dict(sha256=B.sha_file(os.path.join(X3, "data", f"d3_extension_{t}.json")), drop=[])}
+    bk = B.load_bank(root=X3, ext=ext_)                                   # the real builder output loads through the hook
+    rows_, groups_ = B.grid(bk, 0, only=bk["ext_ids"])
+    assert len(rows_) == 72 * 2 * 42 and B.render(bk, TOK, rows_[:42])
+assert sorted(os.listdir(os.path.join(X3, "results"))) == sorted(f"blind_d3_{t}_ext_items_{k}" for t in B.TASKS
+                                                                for k in ("sheet.md", "key.json"))
+assert open(os.path.join(ROOT, "data", "d3_restated.json"), "rb").read() == real_bank
+print("(j) build --extend (fact tier 2, grade tier 3): bank rewritten byte-identically, only extension files and sheets added, "
+      "extension loads through the pin -> OK")
+
 # ---------------------------------------------------------------- (f) size under wording SD 0 / 0.3 / 0.6 of the prompt noise
 if "--no-size" not in sys.argv:
     RHO = 1.05
@@ -682,10 +801,9 @@ if "--no-size" not in sys.argv:
     # the other decided rows that calibration reaches: dAUC (equivalence), probe K, P - none, one quality
     print("    rows added by A6, decision CI excluding 0 under a true null (wording SD 0.3):")
     rg = np.random.default_rng(41)
-    hit = {k: [] for k in ("RD_good", "dAUC", "K", "P_none")}
+    hit = {k: [] for k in ("RD_good", "K", "P_none")}
     for k in range(200):
         inp = PW.task_world(rg, 48, mu=0.0, sigma=0.3 * RHO)
-        inp["none"] = inp["ld"][1].mean((2, 3)) + rg.normal(0, 0.05, inp["unsat"].shape)      # no true P - none shift
         st_ = R.task_stats(inp, 500)
         for name in hit:
             r = R.decide_row(st_[name], R.size_of(st_[name]["D"], st_[name]["n"], 300, 500), 600, 500, check=False)
@@ -693,6 +811,28 @@ if "--no-size" not in sys.argv:
     rates = {k: float(np.mean(v)) for k, v in hit.items()}
     print("      " + "  ".join(f"{k} {v:.3f}" for k, v in rates.items()))
     assert all(v < 0.10 for v in rates.values()), rates
+    print("    unit-centred dAUC under its null (48 items, item shifts SD 3 shared by both qualities; nominal 0.050)")
+    print(f"    {'wording SD / rho':>16s} {'plain':>7s} {'decision rule':>14s} {'mean size-check':>16s} {'calibrated':>11s} {'90% outside 0':>14s}")
+    for wsd in (0.0, 0.3, 0.6):
+        rg = np.random.default_rng(int(100 * wsd) + 61)
+        plain, dec, sizes, cal, out90 = [], [], [], [], []
+        for k in range(200):                                  # the larger study is part C of src/power_d3_restated.py
+            inp = PW.task_world(rg, 48, mu=-3.0, het=1.0, share=1.0, sigma=wsd * RHO)
+            st_ = R.dauc_stat(inp["ld"], np.ones((48, 2), bool), 300)
+            r = R.decide_dauc(st_)
+            plain.append(r["ci"][0] > 0 or r["ci"][1] < 0)
+            out90.append(r["ci90"][0] > 0 or r["ci90"][1] < 0)
+            if k < 30:
+                size = R.dauc_size(st_, 100, 300)
+                x = R.decide_dauc(st_, size, cal_sims=200, check=False)
+                dec.append(x["ci"][0] > 0 or x["ci"][1] < 0)
+                sizes.append(size["size"])
+                cal.append(x["calibrated"])
+        a_, b_ = np.mean(plain), np.mean(dec)
+        print(f"    {wsd:16.1f} {a_:7.3f} {b_:14.3f} {np.mean(sizes):16.3f} {np.mean(cal):11.2f} {np.mean(out90):14.3f}", flush=True)
+        # the plain CI of the centred statistic is very conservative (the two-way bootstrap over-counts prompt noise), so the
+        # calibration fires; the DECIDED rate is what must hold
+        assert a_ < .085 and b_ <= .17, (wsd, a_, b_)                  # 30 calibrated worlds: SE about .04
     print("(f) -> OK")
 shutil.rmtree(TMP)
 print("ALL D3 SYNTHETIC TESTS PASSED" + (" (size table skipped)" if "--no-size" in sys.argv else ""))

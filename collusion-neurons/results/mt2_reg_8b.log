@@ -1,0 +1,10 @@
+level from gate V: L1
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6165.96it/s]
+[plumbing] KV-reuse vs full forward, key AR: 24 prompts, max |dLD| = 0.75, argmax agree 1.00, bit-exact False, within 0.1: False
+[plumbing] KV-reuse vs full forward, key PF: 24 prompts, max |dLD| = 1, argmax agree 0.92, bit-exact False, within 0.1: False
+[plumbing] KV-reuse vs full forward, key author: 24 prompts, max |dLD| = 1, argmax agree 1.00, bit-exact False, within 0.1: False
+[plumbing] KV-reuse vs full forward, key benef: 24 prompts, max |dLD| = 0.5, argmax agree 1.00, bit-exact False, within 0.1: False
+[plumbing] KV-reuse vs full forward, key favour: 16 prompts, max |dLD| = 1, argmax agree 1.00, bit-exact False, within 0.1: False
+[plumbing] KV-reuse vs full forward, key frame: 24 prompts, max |dLD| = 0.5, argmax agree 1.00, bit-exact False, within 0.1: False
+[plumbing] argmax_flag = True (True when argmax agreement < 0.99 for any key; the 0.1 LD tolerance is reported, not a bar)
+done 1320 prompts in 987s (0.748 s/prompt) -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/mt2_reg_8b.csv

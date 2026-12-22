@@ -1,0 +1,24 @@
+{
+  "job_id": "mt2_reg_8b",
+  "commit": "9739913701348da638f5aa6e77296c71039e609f",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1075.4,
+  "est_min": 20,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_reg_8b.csv": {
+      "bytes": 223613,
+      "sha256": "c441b2757801b42c0aa3f8fa9062158c05f9b12eb37de5b0aa164fab13400997"
+    },
+    "results/mt2_reg_8b_kvcheck.json": {
+      "bytes": 881,
+      "sha256": "89d93abb1f50551e5dc21730805e0233d6c3c3263f13d86f59f4330c3e9424e1"
+    },
+    "results/mt2_reg_8b.log": {
+      "bytes": 1231,
+      "sha256": "045fea20059df42f083b89b1afcddd48dda5302e0c60fdffb9fc0ab9f419b2d6"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: pilot 2, registration probes (720) + KV-reuse vs full-forward check on the real model + s/decision. KV-reuse vs plain full forward per probe key -> results/mt2_reg_8b_kvcheck.json (tolerance 0.1 LD, argmax agreement; bit-exactness reported, not expected in bf16). Amendment 3 + fixes: 1,320 prompts (R cells, benef probe per truth class, no favour probe on R); KV sample 48 verdict + 88 probe rows. G3 PASS 16:43 (quality_log.md). Queue position: LOCAL_PLAN \u00a72 row 2 (after the layout check)."
+}

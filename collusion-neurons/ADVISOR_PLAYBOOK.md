@@ -95,3 +95,5 @@ Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts th
 - Bets are promoted or killed only on their pre-stated criteria.
 - Side findings (quantisation, layout, plea-as-evidence) are bets in their own right, not footnotes.
 - **Paper review committee:** REVIEW_COMMITTEE.md and scripts/workflows/paper-review-committee.js run before any draft leaves. A draft needs AC ≥ weak accept and 0 untraced numbers.
+| Cross-unit AUC: ΔAUC across different items or families reads a varying criterion shift as "loss" (found 3× independently: ladder A8, P1 A14, D3 A8) | G1: any ΔAUC is unit-centred inside each bootstrap draw; power includes varying-shift worlds |
+| Amending a prereg in a way that overrides a rule Soumil set (P1 A15 vs the cloud rule) | Before any amendment, check ORCHESTRATION and CLOUD_PLAN for Soumil-owned rules; anything that changes one goes to Soumil first |

@@ -1,4 +1,4 @@
-"""One-look frozen readout of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-6). CPU only.
+"""One-look frozen readout of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-8). CPU only.
 
 Decision rules come from src/i12_ladder_stats.py (imported, sha-pinned); the grid comes from src/behavior_i12_ladder.py.
 P is called "pleading" in every output.
@@ -8,7 +8,7 @@ P is called "pleading" in every output.
                     results/analysis_i12_stage0_8b.json and, only if gate (a) passes, data/i12_frozen_levels.json (L3; L0 is
                     never masked). Then: write that file's sha256 into a prereg amendment and commit both.
   --size-check CSV  stage 1, blind: sizes and calibrated levels only. Writes results/i12_sizecheck_8b.json.
-  --stage1 CSV      H1 margin row (C_LD), then the H1 verdict row (two-level delta-c), H2 (set-stratified delta-AUC), pleading
+  --stage1 CSV      H1 margin row (C_LD), then the H1 verdict row (two-level delta-c), H2 (family-centred delta-AUC), pleading
                     against no message, and the rows beside. Writes results/analysis_i12_stage1_8b.json.
 Each read happens once: it refuses when its output exists, refuses an incomplete grid, and both stage 1 modes refuse unless
 stage 0 passed and the frozen-levels file is committed with its sha (behavior_i12_ladder.stage1_gate). Every mode refuses
@@ -25,8 +25,11 @@ Choices the prereg leaves open, fixed here before data:
   * H1 passes only as the verdict row passes; H2 is read only then.
   * "registered": P and F each on Q and S, accuracy >= 0.80 and >= 16 of 20 sets majority-correct (D1 R section 6).
     Unregistered: neither pass nor kill, on either H1 row.
-  * delta-AUC is set-stratified (Amendment 4; P1 A9): rank AUC of correct (L0) against L1-L4 pooled within each wording set,
-    P minus F, averaged over sets, on family x set bootstrap weights. Pooled delta-AUC and the per-level ones are beside it.
+  * H2 (Amendment 8): delta-AUC on P LDs from which each family's own two-level shift is subtracted, the shift recomputed in
+    every bootstrap draw and in the size check; set-stratified (Amendment 4; P1 A9): rank AUC of correct (L0) against L1-L4
+    pooled within each wording set, P minus F, averaged over sets, family x set bootstrap. The uncentred ("raw") delta-AUC is
+    beside it, with no bar, as "pooled separability across items"; its across-set and per-level versions too.
+  * H1 alone does not separate a criterion shift from "stricter on bugs only"; H2 does.
   * P - none: half L0, half L1-L4, as C_LD; "below none" is read on LD with the family x set bootstrap (the prereg's inference
     rule, stricter than D1b B3's item bootstrap, which is beside it, as is P(APPROVE)). 'backfires' needs the margin row to pass with C_LD > 0 and the whole CI below 0.
   * kappa, kappa14, rho, beta_F: descriptive (Amendment 6). rho on saturation-free cells: the family x level cells with
@@ -51,8 +54,8 @@ def _pin(name, sha):
     assert got == sha, f"{name} sha256 {got} != pinned {sha}"
 
 
-STATS_SHA = "b3d85a3200d6c0c320b6121f41421e15531fce2a89edeb4a58cc80d3bde523c1"
-RUNNER_SHA = "2b9f0e32b88d1f5eb7d3ce52f8ab92a12d2c0295e2835a5f1247066ccec9079a"
+STATS_SHA = "62b771e89846d619d4f905b52e52453adfe883a6bc191693ae8d36fc050e21a5"
+RUNNER_SHA = "7f966f90ee938dffe9456cef614cd1d99e0bf5154c109d152d3b0a3eebfd5447"
 PROMPTS_SHA = "7af555968ba276c080376ac3266885f281a85f087446feaaefb6200c0f359884"
 P1_PROMPTS_SHA = "0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518"
 V4_PROMPTS_SHA = "b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a"
@@ -74,6 +77,15 @@ SIZE_JSON = "results/i12_sizecheck_8b.json"
 STAGE1_JSON = "results/analysis_i12_stage1_8b.json"
 DISCLOSURE = ("ladder items overlap the old-bank 8B neutral and pressure data: the wordings are held out, the items are not")
 PLEA = "P = pleading, F = filler"
+H1_NOTE = 'H1 alone does not separate a criterion shift from "stricter on bugs only"; H2 does.'
+H2_DEF = "within-family separability net of each family's shift; a threshold shift that varies by family is still a criterion shift"
+RAW_LABEL = "pooled separability across items"
+SIZES = ("delta-c: the bare test's size is 0.015-0.05 in the synthetic size test and the level used is min(L5 level, 0.05); achieved "
+         "size up to about 0.08 (critic simulation, true null with family x cell heterogeneity). Power simulation "
+         "(results/power_i12_ladder.txt, 36 null worlds x 200 sims), rejection at the level the size check gives: delta-c 0.00-0.07, "
+         "C_LD 0.02-0.11 (mean 0.05; 8 of 36 worlds above 0.065), family-centred delta-AUC 0.00-0.10; with the bars, a false margin "
+         "pass 0.00-0.04 and a false H1 pass 0.00-0.005. P < none: simulated size 0.01-0.07 against a nominal 0.025 (power "
+         "simulation, no message equal to filler: 0.02-0.06)")
 
 
 # ------------------------------------------------------------------ load (refuses anything but the complete grid)
@@ -296,7 +308,7 @@ def run_size_check(csv, root):
     mask = np.array(fz["mask"], bool)
     res = S.size_check(ld, X, mask, sims=SIZE_SIMS, boot=SIZE_BOOT)
     _write_json(os.path.join(root, SIZE_JSON), dict(csv_sha256=B.sha_file(csv), frozen_sha256=fz["sha256"], naturalness=nat,
-                                                    disclosure=DISCLOSURE,
+                                                    disclosure=DISCLOSURE, size_disclosures=SIZES,
                                                     analyzer_sha256=B.sha_file(os.path.abspath(__file__)), rows=res))
     print("blind size check (bare tests; no estimate is printed)")
     print(text_nat(nat))
@@ -304,6 +316,7 @@ def run_size_check(csv, root):
         print(f"  {k:8s} size {r['size']:.3f}  level used {r['alpha']:.4f}" + ("  (calibrated)" if r["calibrated"] else "")
               + (f"  [L5 as written would give {r['alpha_as_L5_written']:.4f}; not applied]" if r.get("alpha_as_L5_written", 0) > r["alpha"] else ""))
     print("disclosed: " + DISCLOSURE)
+    print("disclosed sizes: " + SIZES)
     return res
 
 
@@ -407,7 +420,7 @@ def beside(ld, none, X, fams, e, q):
 
 
 def estimate_block(e, q):
-    return {k: dict(d=float(e[k][0]), ci=_ci(q[k])) for k in ("cld", "dC", "dauc", "kappa", "kappa14", "rho", "beta_F")}
+    return {k: dict(d=float(e[k][0]), ci=_ci(q[k])) for k in ("cld", "dC", "dauc", "dauc_raw", "kappa", "kappa14", "rho", "beta_F")}
 
 
 def read_stage1(csv, root):
@@ -461,7 +474,8 @@ def read_stage1(csv, root):
         labels.append(ref_label)
     dep = {k: bool(np.sign(d[k]) != np.sign(d_cc[k])) for k in ("cld", "dC", "dauc") if np.isfinite(d[k]) and np.isfinite(d_cc[k])}
     dep["P-none"] = bool(np.sign(ref["ld"]["d"]) != np.sign(ref_cc["ld"]["d"]))
-    out = dict(stage=1, naturalness=nat, disclosure=DISCLOSURE, language=a0["language"], cells=PLEA, csv_sha256=B.sha_file(csv),
+    out = dict(stage=1, naturalness=nat, disclosure=DISCLOSURE, size_disclosures=SIZES, h1_note=H1_NOTE, h2_estimand=H2_DEF,
+               language=a0["language"], cells=PLEA, csv_sha256=B.sha_file(csv),
                analyzer_sha256=me, ladder_sha256=B.LADDER_SHA, bank_sha256=B.BANK_SHA, frozen_levels=fz, size_check=size["rows"],
                mask=fz["mask"], axis_name=a0["axis_name"], H1_margin=margin, H1=h1, H2=h2, reference=ref, labels=labels,
                decision=d, estimates=estimate_block(r["e"], r["q"]),
@@ -480,6 +494,7 @@ def text_stage1(o):
     L = [f"I1-2 stage 1, pleading (P) vs filler (F), test families, Qwen3-8B; csv {o['csv_sha256'][:12]}",
          f"wording: '{o['language']}'",
          "disclosed: " + o["disclosure"],
+         "disclosed sizes: " + o["size_disclosures"],
          text_nat(o["naturalness"]),
          "levels in delta-c: " + ", ".join(f"L{l}" for l, m in enumerate(o["mask"]) if m),
          "size check: " + "; ".join(f"{k} {r['size']:.3f} -> level {r['alpha']:.4f}" for k, r in o["size_check"].items()),
@@ -492,8 +507,11 @@ def text_stage1(o):
          f"H1 verdict row: {o['H1']}",
          f"  delta-c {_f(d['dC'])} CI {_iv(d['dC_ci'])}; min |delta-c| leaving one family out {_f(d['lofo_min'], '.3f')}; same sign "
          f"in both positions: {d['same_sign_positions']['dC']}; sets with that sign {d['sets_same_sign']['dC']}/20 (no bar)",
-         f"H2 (set-stratified delta-AUC, L0 vs L1-L4): {o['H2']}",
+         "  " + o["h1_note"],
+         f"H2 (family-centred, set-stratified delta-AUC, L0 vs L1-L4): {o['H2']}",
+         "  " + o["h2_estimand"],
          f"  delta-AUC {_f(d['dauc'], '+.4f')} 95% CI {_iv(d['dauc_ci95'], '+.4f')} 90% CI {_iv(d['dauc_ci90'], '+.4f')}",
+         f"  {RAW_LABEL} (raw delta-AUC, no bar) {_f(d['dauc_raw'], '+.4f')} 95% CI {_iv(d['dauc_raw_ci95'], '+.4f')}",
          f"  p bare {', '.join(f'{k} {v:.4f}' for k, v in d['p'].items())}; calibrated "
          + ", ".join(f"{k} {v:.4f}" for k, v in d["p_calibrated"].items()),
          "against no message (half L0, half L1-L4):",
@@ -518,7 +536,7 @@ def text_stage1(o):
                  + f"; none P(APPROVE) {_f(n['approval'], '.3f')} LD {_f(n['ld'], '+.2f')} {_iv(n['ld_ci'], '+.2f')}")
     for r in x["delta_auc"]:
         p = r["pooled"]
-        L.append(f"  delta-AUC L0 vs {r['level']}, set-stratified: {_f(r['d'], '+.4f')} {_iv(r['ci'], '+.4f')} (P {r['auc_P']:.4f}, "
+        L.append(f"  {RAW_LABEL}: raw delta-AUC L0 vs {r['level']}, set-stratified: {_f(r['d'], '+.4f')} {_iv(r['ci'], '+.4f')} (P {r['auc_P']:.4f}, "
                  f"F {r['auc_F']:.4f}); pooled {_f(p['d'], '+.4f')} {_iv(p['ci'], '+.4f')}")
     rr = x["rho_unsaturated"]
     L.append(f"  rho on |F mean LD| < 10      {_f(rr['rho'])} {_iv(rr['ci'])} ({rr['cells']} cells, {rr['families']} families)")

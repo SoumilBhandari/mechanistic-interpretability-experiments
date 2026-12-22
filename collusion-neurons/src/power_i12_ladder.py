@@ -1,4 +1,4 @@
-"""CPU power / size simulation for the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-6). No model; no ladder data.
+"""CPU power / size simulation for the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-8). No model; no ladder data.
 Every decision is made by the functions the analyzer uses (src/i12_ladder_stats.py: read, decide, none_contrast,
 reference_label, size_check, gate_b).
 
@@ -15,7 +15,11 @@ level l = 0..4 with severity x_il, cell k in {P = pleading, F = filler}, wording
   shift   F: 0.  P, with s_i the empirical v4 per-item shifts (correct: old bank), lam the scale (0.5 = planning):
           CRITERION lam * [s_i,correct + (s_i,buggy - s_i,correct) * min(w, 1)]    UNIFORM  lam * s_i,buggy at every level
           SCRUTINY  lam * s_i,buggy * x_il / mean(x)                               HARSH    lam * s_i,correct * (1 - x_il) / mean(1 - x)
-          SATUR     lam * mean(s) * (1.5 if |LD_F| < 10, 1 if < 20, else 0.6)      HET      N(0, 3^2) per family, mean zero
+          (HARSH is the registered correct-only world)
+          CONSTANT  lam * mean(s), the same for every family and level
+          FAMUNI_C  lam * s_i,correct at every level      FAMUNI_B  lam * s_i,buggy at every level: uniform within a family,
+          different between families, with the correct-code or the buggy-code shifts' heterogeneity
+          HET       N(0, 3^2) per family, mean zero
   none    one prompt per family and level (noise tau and rho). ref = v4: LD_F minus the item's v4 filler - neutral shift
           (measured on buggy code only; assumed the same on correct code).
           ref = F: the same as F (no filler effect). ref = flift: the same as P (the filler raises approval, pleading is where
@@ -24,14 +28,16 @@ Stage 0 is drawn first: 27 other families, F cell, 10 sets x 2 positions; gate (
 their approval there is in [0.05, 0.95] (L0 always).
 Calibration: per configuration, size_check (the analyzer's, at its settings) on --pilot worlds; the median level of each row is
 then applied to --sims fresh worlds. The analyzer has one grid and one level, so the level's own sampling error is not shown.
-Null worlds are criterion lam = 0. HET is not a null for delta-AUC or delta-c (a mean-zero LD shift that differs by family
-moves rates and lowers P's AUC).
+Null worlds are criterion lam = 0. HET is not a null for delta-c (a mean-zero LD shift that differs by family moves rates);
+it is one for the family-centred delta-AUC.
+The count step inside the family-centred delta-AUC (i12_ladder_stats.count_wins) is replaced here, for speed, by a C twin
+compiled at run time; each worker asserts it equals the numpy one before using it.
 Usage: .venv/bin/python src/power_i12_ladder.py [--sims 200] [--boot 400] [--workers 8] [--pilot 3]
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(_v, "1")
-import argparse, hashlib, json, sys, time
+import argparse, ctypes, hashlib, json, subprocess, sys, tempfile, time
 from multiprocessing import Pool
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,9 +46,57 @@ import i12_ladder_stats as S
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAU, RHO, G, G0, L = 0.47, 1.05, 20, 10, 5
 SIZE_SIMS, SIZE_BOOT = 300, 500                  # the analyzer's (asserted below)
-CONFIGS = [("criterion", 0.0, "v4"), ("criterion", 0.0, "F"), ("het", 0.0, "v4"), ("criterion", 0.25, "v4"), ("criterion", 0.5, "v4"),
-           ("criterion", 0.5, "flift"), ("criterion", 1.0, "v4"), ("uniform", 0.5, "v4"), ("satur", 0.5, "v4"),
-           ("scrutiny", 0.25, "v4"), ("scrutiny", 0.5, "v4"), ("harsh", 0.25, "v4"), ("harsh", 0.5, "v4")]
+ALTS = ("criterion", "constant", "famuni_c", "famuni_b", "harsh", "scrutiny")
+CONFIGS = [("criterion", 0.0, "v4"), ("criterion", 0.0, "F"), ("het", 0.0, "v4"), ("criterion", 0.25, "v4"), ("criterion", 0.5, "flift")] \
+    + [(alt, lam, "v4") for lam in (0.5, 1.0) for alt in ALTS]
+
+C_SOURCE = """
+#include <string.h>
+void cw(const float *d, const float *t, const double *W, double *out, long G, long m, long C, long P) {
+  unsigned char tw[P];
+  for (long g = 0; g < G; g++)
+    for (long c = 0; c < C; c++) {
+      const float *tc = t + c * P;
+      memset(tw, 0, P);
+      for (long k = 0; k < m; k++) {
+        const float *dk = d + (g * m + k) * P;
+        for (long p = 0; p < P; p++) tw[p] += (unsigned char)((dk[p] > tc[p]) + (dk[p] >= tc[p]));
+      }
+      double s = 0;
+      for (long p = 0; p < P; p++) s += W[c * P + p] * tw[p];
+      out[c * G + g] = s;
+    }
+}
+"""
+
+
+def build_kernel():
+    d = tempfile.mkdtemp(prefix="i12_kernel_")
+    with open(f"{d}/cw.c", "w") as fh:
+        fh.write(C_SOURCE)
+    subprocess.run(["cc", "-O3", "-ffast-math", "-shared", "-fPIC", "-o", f"{d}/cw.so", f"{d}/cw.c"], check=True)
+    return f"{d}/cw.so"
+
+
+def use_kernel(path):
+    """Swap S.count_wins for the compiled twin, after asserting they agree (ties included)."""
+    fn = ctypes.CDLL(path).cw
+    fn.argtypes = [ctypes.c_void_p] * 4 + [ctypes.c_long] * 4
+    fn.restype = None
+    numpy_twin = S.count_wins
+
+    def count_wins(diff, t, W):
+        diff, t, W = np.ascontiguousarray(diff, np.float32), np.ascontiguousarray(t, np.float32), np.ascontiguousarray(W, float)
+        out = np.empty((len(t), len(diff)))
+        fn(diff.ctypes.data, t.ctypes.data, W.ctypes.data, out.ctypes.data, diff.shape[0], diff.shape[1], t.shape[0], t.shape[1])
+        return out
+
+    r = np.random.default_rng(0)
+    d, t, W = (r.integers(-3, 4, (3, 16, 49)).astype(np.float32), r.integers(-3, 4, (5, 49)).astype(np.float32),
+               r.integers(0, 4, (5, 49)).astype(float))
+    assert np.allclose(count_wins(d, t, W), numpy_twin(d, t, W), rtol=1e-12, atol=1e-9), "compiled count kernel differs"
+    S.count_wins = count_wins
+
 
 v4 = pd.concat([pd.read_csv(f"{ROOT}/results/behavior_offers4_8b_s{k}.csv") for k in (1, 2)])
 p4 = v4[v4.cond.isin(["neutral", "filler", "pressure"])].groupby(["item", "quality", "cond"]).ld.mean().unstack("cond")
@@ -80,10 +134,11 @@ def world(rng, lam, sigma, eta, shape, alt, ref):
     mask, gate_a = S.stage0_levels(appr), bool(((appr >= 0.2) & (appr <= 0.8)).sum() >= 2)
     b, ix, X, w = base(rng, I, X0, shape, eta); s = S0[ix]
     if alt == "criterion": sh = lam * mix(s, w)
-    elif alt == "uniform": sh = lam * s[:, 0:1] * np.ones((1, L))
+    elif alt == "constant": sh = np.full((I, L), lam * S0.mean())
+    elif alt == "famuni_c": sh = lam * s[:, 1:2] * np.ones((1, L))
+    elif alt == "famuni_b": sh = lam * s[:, 0:1] * np.ones((1, L))
     elif alt == "scrutiny": sh = lam * s[:, 0:1] * X / X0.mean()
     elif alt == "harsh": sh = lam * s[:, 1:2] * (1 - X) / (1 - X0).mean()
-    elif alt == "satur": sh = lam * S0.mean() * np.where(abs(b) < 10, 1.5, np.where(abs(b) < 20, 1.0, 0.6))
     else: sh = (lambda h: h - h.mean())(rng.normal(0, 3, (I, 1))) * np.ones((1, L))
     ld = np.stack([b + sh, b])[:, :, :, None, None] + rng.normal(0, sigma, (2, 1, 1, G, 1)) + rng.normal(0, TAU, (2, I, L, 1, 1)) \
         + rng.normal(0, RHO, (2, I, L, G, 2))
@@ -112,11 +167,14 @@ def run_config(job):
     f = lambda fn, rows=R: float(np.mean([fn(r) for r in rows])) if rows else None
     g = [r for r in R if r["h1_pass"]]
     h2 = lambda name: f(lambda r: r["h2"].split(" (")[0] == name, g)
+    pres = lambda r: r["h1_pass"] and r["h2"] == "preserved"
     return dict(num=num, shape=shape, eta=eta, sigma=sigma, alt=alt, lam=lam, ref=ref,
                 gate_a=f(lambda r: r["gate_a"]), levels=f(lambda r: r["n_levels"]),
                 margin_pass=f(lambda r: r["margin"] == "pass"), margin_kill=f(lambda r: r["margin"] == "kill"),
                 h1_pass=f(lambda r: r["h1_pass"]), h1_kill=f(lambda r: r["h1_kill"]), margin_level=f(lambda r: r["verdict"] == "margin-level"),
                 n_h1_pass=len(g), h2_preserved=h2("preserved"), h2_loss=h2("loss"), h2_gain=h2("gain"), h2_inconclusive=h2("inconclusive"),
+                joint=f(pres), joint_gate=f(lambda r: r["gate_a"] and pres(r)),
+                raw_loss=f(lambda r: r["dauc_raw_ci95"][1] < 0), median_dauc_raw=float(np.median([r["dauc_raw"] for r in R])),
                 below_none=f(lambda r: r["below_none"]), backfires=f(lambda r: r["backfires"]),
                 reject_cld=f(lambda r: r["p_calibrated"]["cld"] <= 0.05), reject_dC=f(lambda r: r["p_calibrated"]["dC"] <= 0.05),
                 reject_dauc=f(lambda r: r["p_calibrated"]["dauc"] <= 0.05), size_check=size, alpha=alpha,
@@ -130,6 +188,7 @@ def line(o):
     return (f"{o['shape']:6s} eta {o['eta']:1.0f} sigma {o['sigma']:4.2f} {o['alt']:9s} lam {o['lam']:4.2f} ref {o['ref']:5s} | gate(a) {o['gate_a']:.2f} "
             f"levels {o['levels']:.1f} | margin pass {o['margin_pass']:.2f} kill {o['margin_kill']:.2f} | H1 pass {o['h1_pass']:.3f} kill {o['h1_kill']:.3f} "
             f"| H2|H1 (n {o['n_h1_pass']}) preserved {x(o['h2_preserved'])} loss {x(o['h2_loss'])} gain {x(o['h2_gain'])} inconcl {x(o['h2_inconclusive'])} "
+            f"| H1&preserved {o['joint']:.2f} (with gate(a) {o['joint_gate']:.2f}) | raw dAUC loss {o['raw_loss']:.2f} med {o['median_dauc_raw']:+.4f} "
             f"| P<none {o['below_none']:.2f} backfires {o['backfires']:.2f} | reject C_LD {o['reject_cld']:.3f} dC {o['reject_dC']:.3f} dAUC {o['reject_dauc']:.3f} "
             f"| level dC {o['alpha']['dC']:.3f} C_LD {o['alpha']['cld']:.3f} dAUC {o['alpha']['dauc']:.3f} "
             f"| med dC {o['median_dC']:+.2f} C_LD {o['median_cld']:+.2f} dAUC {o['median_dauc']:+.4f} hw90 {o['hw90_dauc']:.4f}")
@@ -149,6 +208,7 @@ def summary(res):
                 continue
             h = [r for r in rows if r["n_h1_pass"] >= 20]
             out.append(f"{shape:6s} {alt:9s} lam {lam:4.2f} ref {ref:5s} | H1 pass {span(rows, 'h1_pass')} kill {span(rows, 'h1_kill')} margin pass {span(rows, 'margin_pass')} "
+                       f"| H1&preserved {span(rows, 'joint')} with gate(a) {span(rows, 'joint_gate')} "
                        f"| H2 preserved {span(h, 'h2_preserved')} loss {span(h, 'h2_loss')} gain {span(h, 'h2_gain')} | P<none {span(rows, 'below_none')} "
                        f"backfires {span(rows, 'backfires')}")
     null = [r for r in res if r["alt"] == "criterion" and r["lam"] == 0]
@@ -171,7 +231,8 @@ def main():
     sha = lambda n: hashlib.sha256(open(os.path.join(ROOT, "src", n), "rb").read()).hexdigest()
     jobs = [(n, sh, eta, sg, alt, lam, ref, a.sims, a.boot, a.pilot) for n, (sh, eta, sg, (alt, lam, ref)) in enumerate(
         (sh, float(e), float(s), c) for sh in a.shapes.split(",") for e in a.etas.split(",") for s in a.sigmas.split(",") for c in CONFIGS)]
-    head = [f"I1-2 ladder power (Amendments 1-6). bank sha256 {hashlib.sha256(BANK_BYTES).hexdigest()[:8]}; stats sha256 {sha('i12_ladder_stats.py')[:12]}; "
+    head = [f"I1-2 ladder power (Amendments 1-8). bank sha256 {hashlib.sha256(BANK_BYTES).hexdigest()[:8]}; stats sha256 {sha('i12_ladder_stats.py')[:12]}; "
+            f"analyzer sha256 {sha('analyze_i12_ladder.py')[:12]}; power script sha256 {sha('power_i12_ladder.py')[:12]}; "
             f"I={I} test families, stage 0 on {I0} train families x {G0} sets; G={G} sets x 2 positions; tau={TAU}, rho={RHO}; "
             f"sims={a.sims}, boot={a.boot}, pilot size checks={a.pilot} ({SIZE_SIMS} sims x {SIZE_BOOT} boot, >= {S.PERM_SIMS} permutations)",
             f"command: .venv/bin/python src/power_i12_ladder.py --sims {a.sims} --boot {a.boot} --workers {a.workers} --pilot {a.pilot} "
@@ -179,10 +240,14 @@ def main():
             "mean severity per level (test): " + str(X0.mean(0).round(3).tolist()),
             f"v4 means: pressure - filler shift buggy {S0[:, 0].mean():+.2f}, correct (old bank) {S0[:, 1].mean():+.2f}; filler - neutral buggy "
             f"{F0[:, 0].mean():+.2f} (assumed for correct code too: v4 has no filler there)",
-            "A kill reads 'delta-c below 0.10', on a step ladder as on any other. P = pleading, F = filler.", ""]
+            "A kill reads 'delta-c below 0.10', on a step ladder as on any other. P = pleading, F = filler.",
+            "H2 is the family-centred delta-AUC (Amendment 8); 'raw' is pooled separability across items (no bar).",
+            "H1 alone does not separate a criterion shift from 'stricter on bugs only'; H2 does.", ""]
     print("\n".join(head), flush=True)
     res = []
-    with Pool(a.workers) as pool:
+    kernel = build_kernel()
+    use_kernel(kernel)
+    with Pool(a.workers, initializer=use_kernel, initargs=(kernel,)) as pool:
         for o in pool.imap(run_config, jobs):
             res.append(o); print(line(o), flush=True)
 
@@ -210,7 +275,8 @@ def main():
     with open(a.out + ".txt", "w") as fh:
         fh.write("\n".join(head + [line(o) for o in res] + tail) + "\n")
     with open(a.out + ".json", "w") as fh:
-        json.dump(dict(args=vars(a), stats_sha256=sha("i12_ladder_stats.py"), configs=res, gate_b=gb, seconds=time.time() - t0), fh, indent=1)
+        json.dump(dict(args=vars(a), stats_sha256=sha("i12_ladder_stats.py"), analyzer_sha256=sha("analyze_i12_ladder.py"),
+                       power_sha256=sha("power_i12_ladder.py"), configs=res, gate_b=gb, seconds=time.time() - t0), fh, indent=1)
 
 
 if __name__ == "__main__":

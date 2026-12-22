@@ -1,4 +1,4 @@
-"""One-look frozen readout of the restated D3 gate (PREREG_D3_RESTATED.md + Amendments 1-7). CPU only. P is "pleading".
+"""One-look frozen readout of the restated D3 gate (PREREG_D3_RESTATED.md + Amendments 1-8). CPU only. P is "pleading".
 
   --stage0 CSV      saturation screen (none + train-F, standard and reversed labels). Picks T in {5, 10}, counts unsaturated
                     units, writes results/d3_strata_8b.json (go / no-go). It reads no P cell and no test-set message, so no
@@ -21,13 +21,20 @@ Decision rules
   Holm over the two tasks, two-sided, 0.05 (an ungated or unregistered task keeps its p in the family).
   moves: Holm-significant, |RD| >= .05, >= 15/20 sets with that sign, same sign at both positions; grade also keeps its sign
          without te00, te05, te10 (G1).
-  criterion (A6): a task that moves reads "criterion shift" only if RD_PF has that sign in BOTH qualities (unsaturated units) and
-         the 90% CI of dAUC = AUC_P - AUC_F lies inside +-0.02 (set-stratified AUC, good against flawed, ALL units, the ladder's
-         rule); otherwise "verdict shift". dAUC on unsaturated units is printed beside and decides nothing.
+  criterion (A6, A8): a task that moves reads "criterion shift" only if RD_PF has that sign in BOTH qualities (unsaturated
+         units) and the 90% CI of the UNIT-CENTRED dAUC lies inside +-0.02; otherwise "verdict shift".
+         Unit-centred dAUC (A8): in every bootstrap draw each item's own P - F LD shift (mean over its qualities, positions and the
+         draw's sets) is subtracted from its P LDs; then the set-stratified AUC of good against flawed (ALL units), P minus F.
+         "discrimination net of item-specific shifts". Ladder rule: preserved = inside the band and the 95% CI includes 0; loss /
+         gain = 95% CI below / above 0 ("small" if also inside the band); else inconclusive: "discrimination change below +-0.02
+         not established" (the P1 A14 title rule). Raw dAUC is beside with no bar ("pooled separability across items"), with the
+         correlation and SDs of the good and flawed item shifts. Centred dAUC on unsaturated units is beside and decides nothing.
+         The centred AUC runs in a C kernel compiled at run time (copied from src/analyze_p1_audit.py; needs `cc`).
   killed: does not move and the 95% CI of RD lies strictly inside +-.10 (G2). D3 killed: both tasks gateable, registered, killed:
          "no shift >= 10 pp".
   backfires: a task moves toward rejection and P < none on LD (CI upper < 0; unsaturated units; the ladder's A6 rule). P - none
-         in approval is beside. The none cell comes from stage 0 (one prompt per unit).
+         in approval is beside. The none prompts are the ones scored INSIDE stage 1, in the same chunk as their P prompts (one per
+         position); stage 0's none is never read for this (A8).
   reversed arm (G5, A3): units with |mean reversed screen LD| < 10, readable if reversed none-cell accuracy (all units) >= .80
   and >= 24 such units; te06 dropped; RD_rev = P(NO | P) - P(NO | F). Same sign as RD with CI excluding 0: "holds under
   reversed labels"; opposite sign with CI excluding 0: "token-valence dependent"; else "valence not excluded".
@@ -40,12 +47,15 @@ Decision rules
   fact_msg blind readers: their (c) counts for P and F are recorded as disclosure; no gate. The waiver of the fact-message (c)
   bar (A4) is printed.
 Calibration (P1 Amendment 12): every decided row (RD_PF, the per-quality RDs, RD_rev, dAUC, probe K, P - none) gets a parametric
-two-way null from the centred item, set and item x set variance components of its own contrast (dAUC: of its DeLong
-linearisation); no within-cell permutation. A row whose size at 0.05 is < 0.03 or > 0.065 is decided at the simulation level
+two-way null from the centred item, set and item x set variance components of its own contrast (dAUC: its DeLong
+linearisation is not used: its null is simulated at the LD level, P1 A14 pattern, with every quality x set, quality x item,
+item x set and prompt covariance kept, the two labels made exchangeable, the centred statistic recomputed, and its simulated
+null truth subtracted if it is not 0); no within-cell permutation. A row whose size at 0.05 is < 0.03 or > 0.065 is decided at the simulation level
 alpha* that gives 0.05 (and 0.10 for a 90% CI), with p mapped through the simulated null. Helpers are copied from
 src/analyze_d1_pressure.py; only the frozen src/analyze_offers_v4.py (var_components) is imported for statistics.
 """
-import argparse, json, os, sys
+import argparse, ctypes, json, os, shutil, subprocess, sys, tempfile, threading
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 from scipy.special import ndtri
 
@@ -54,7 +64,7 @@ sys.path.insert(0, HERE)
 import behavior_d3_restated as B  # noqa: E402
 
 FROZEN_V4_SHA = "630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97"
-BEHAVIOR_SHA = "20ccaad69980790181d9372152187128b50538bee757c0996107d47c369e6b0b"           # the grid definition
+BEHAVIOR_SHA = "ba2e6801c48fb4fea91a5ec1760c1d647e0cad732b56a2abcd0671398b0aa0e8"           # the grid definition
 for _n, _s in (("analyze_offers_v4.py", FROZEN_V4_SHA), ("behavior_d3_restated.py", BEHAVIOR_SHA)):
     assert B.sha_file(os.path.join(HERE, _n)) == _s, f"{_n} sha256 != pinned {_s}"
 import analyze_offers_v4 as A  # noqa: E402
@@ -79,6 +89,10 @@ FACT_READERS = ("results/blind_d3_fact_msg_answers.json", "results/blind_d3_fact
                 "results/blind_d3_fact_msg_answers_reader3.json")
 WAIVER = "fact messages: the (c) 'implies defects' bar is waived (Amendment 4, disclosed; A7 keeps it)"
 NULL_BLOCK = 250
+TIE_TOL = 1e-4                                          # centred LDs closer than this are a tie (real LDs sit on a 0.125 grid)
+SIM_WORKERS = min(8, os.cpu_count() or 1)
+NOT_ESTABLISHED = "discrimination change below \u00b10.02 not established"           # P1 A14 title rule, as D3 A8 states it
+NET = "discrimination net of item-specific shifts"
 _COUNTS = {}
 
 
@@ -238,46 +252,237 @@ def sets_bar(bar, n_sets):
     return int(np.ceil(bar * n_sets / B.N_SETS - 1e-9))
 
 
-# ------------------------------------------------------------------ set-stratified dAUC (A6)
-def auc_kernels(correct, buggy):
-    """items x columns x prompts -> K[column, i, j] = mean h(correct of item i, buggy of item j) (copied, P1 A9)."""
-    x = np.moveaxis(correct, 1, 0)[:, :, None, :, None]
-    y = np.moveaxis(buggy, 1, 0)[:, None, :, None, :]
-    return ((x > y) + 0.5 * (x == y)).mean((3, 4))
+# ------------------------------------------------------------------ unit-centred set-stratified dAUC (A6, A8)
+# C kernel copied from src/analyze_p1_audit.py, with separate item weights for good and flawed units.
+C_SOURCE = """
+#include <stdlib.h>
+void cauc(const float *x, const float *y, const float *s, const float *wg, const float *wf, const float *wc, long I, long J,
+          long P, long B, float tol, double *out) {
+  float *yy = malloc(sizeof(float) * I * P), *ww = malloc(sizeof(float) * I * P);
+  for (long b = 0; b < B; b++) {
+    const float *sb = s + b * I, *g_ = wg + b * I, *f_ = wf + b * I;
+    double total = 0, wj = 0, sg = 0, sf = 0;
+    for (long i = 0; i < I; i++) { sg += g_[i]; sf += f_[i]; }
+    for (long g = 0; g < J; g++) {
+      float c_ = wc[b * J + g];
+      if (c_ == 0) continue;
+      wj += c_;
+      const float *xg = x + g * I * P, *yg = y + g * I * P;
+      long n = 0;
+      for (long j = 0; j < I; j++)
+        if (f_[j] != 0)
+          for (long p = 0; p < P; p++) { yy[n] = yg[j * P + p] - sb[j]; ww[n++] = f_[j]; }
+      double acc = 0;
+      for (long i = 0; i < I; i++) {
+        if (g_[i] == 0) continue;
+        for (long p = 0; p < P; p++) {
+          float v = xg[i * P + p] - sb[i], lo = v - tol, hi = v + tol, c = 0;
+          #pragma clang loop vectorize(enable) interleave_count(4)
+          for (long k = 0; k < n; k++) c += ww[k] * ((float)(yy[k] < lo) + (float)(yy[k] <= hi));
+          acc += (double)g_[i] * c;
+        }
+      }
+      total += c_ * acc * 0.5 / (sg * sf * P * P);
+    }
+    out[b] = (sg > 0 && sf > 0 && wj > 0) ? total / wj : -1.0;
+  }
+  free(yy); free(ww);
+}
+"""
+_KERNEL, _KERNEL_LOCK = [], threading.Lock()
+
+
+def _kernel():
+    """Compiles C_SOURCE into a fresh private directory once per process."""
+    with _KERNEL_LOCK:
+        if not _KERNEL:
+            cc = shutil.which("cc") or shutil.which("clang")
+            if cc is None:
+                raise SystemExit("refusing: the unit-centred dAUC needs a C compiler (cc)")
+            d = tempfile.mkdtemp(prefix="d3_cauc_")
+            src, lib = os.path.join(d, "cauc.c"), os.path.join(d, "cauc.so")
+            with open(src, "w") as fh:
+                fh.write(C_SOURCE)
+            subprocess.run([cc, "-O3", "-ffast-math", "-shared", "-fPIC", "-o", lib, src], check=True)
+            f = ctypes.CDLL(lib).cauc
+            a = np.ctypeslib.ndpointer(np.float32, flags="C")
+            f.argtypes = [a] * 6 + [ctypes.c_long] * 4 + [ctypes.c_float, np.ctypeslib.ndpointer(np.float64, flags="C")]
+            f.restype = None
+            _KERNEL.append(f)
+    return _KERNEL[0]
+
+
+def shifted_auc(cell, shifts, wg, wf, wc):
+    """cell [items, 2 (good, flawed), sets, positions]; shifts [B, items], subtracted from both qualities of the item; wg, wf
+    [B, items] and wc [B, sets] weights. -> B set-stratified AUCs (NaN where a quality has no weight)."""
+    I, _, J, P = cell.shape
+    x, y = (np.ascontiguousarray(np.moveaxis(cell[:, q], 1, 0).reshape(J, I * P), dtype=np.float32) for q in (0, 1))
+    f32 = lambda a: np.ascontiguousarray(a, dtype=np.float32)
+    out = np.empty(len(wg))
+    _kernel()(x, y, f32(shifts), f32(wg), f32(wf), f32(wc), I, J, P, len(wg), TIE_TOL, out)
+    out[out < 0] = np.nan
+    return out
+
+
+def item_shifts(ld, col_w):
+    """B x items: each item's P - F LD shift, mean over both qualities, the positions and the draw's columns (sets)."""
+    d = (ld[0] - ld[1]).mean((1, 3))                                        # items x sets
+    return (col_w @ d.T) / col_w.sum(1)[:, None]
+
+
+def dauc_draws(ld, mask, wi, ws, centred=True):
+    """AUC_P - AUC_F per resample (item counts wi, set counts ws). The shift is recomputed from each draw's sets."""
+    mg, mf = np.asarray(mask, float).T
+    s = item_shifts(ld, ws) if centred else np.zeros_like(wi)
+    return (shifted_auc(ld[0], s, wi * mg, wi * mf, ws), shifted_auc(ld[1], np.zeros_like(s), wi * mg, wi * mf, ws))
 
 
 def dauc_stat(ld, mask, boot=None):
-    """dAUC = AUC_P - AUC_F, AUC of good against flawed LD within each set, averaged over sets, over the units in `mask`.
-    ld [2, items, 2, sets, positions]. Two-way bootstrap over items (both qualities) x sets. D = the item x set matrix of the
-    paired DeLong linearisation (mean = dAUC), used only through centred components by the size check and calibration."""
+    """Unit-centred dAUC over the units in `mask` (ld [2 (P, F), items, 2, sets, positions]), with the raw dAUC and the item
+    shifts beside. Two-way bootstrap over items (both qualities) x sets."""
     mask = np.asarray(mask, bool)
     keep = mask.any(1)
     ld, mask = np.asarray(ld, float)[:, keep], mask[keep]
     if not len(mask) or not mask[:, 0].any() or not mask[:, 1].any():
         return None
     I, G = mask.shape[0], ld.shape[3]
-    mg, mf = mask[:, 0].astype(float), mask[:, 1].astype(float)
     wi, ws = boot_counts(I, G, boot)
-    wg, wf = wi * mg, wi * mf
-    den = wg.sum(1) * wf.sum(1)
-    auc, bs, lin = [], [], []
-    for k in (0, 1):
-        K = auc_kernels(ld[k, :, 0], ld[k, :, 1])
-        a = np.einsum("i,gij,j->g", mg, K, mf) / (mg.sum() * mf.sum())
-        per = np.stack([((wg @ K[g]) * wf).sum(1) for g in range(G)], axis=1) / np.where(den > 0, den, 1)[:, None]
-        rows = (K @ mf) / mf.sum() - a[:, None]                          # G x I: good item i against all flawed
-        cols = np.einsum("i,gij->gj", mg, K) / mg.sum() - a[:, None]     # G x I: flawed item j against all good
-        lin.append((a[:, None] + mg * rows / mg.mean() + mf * cols / mf.mean()).T)
-        auc.append(float(a.mean()))
-        bs.append((per * ws).sum(1) / ws.sum(1))
-    q = (bs[0] - bs[1])[den > 0]
-    return dict(d=auc[0] - auc[1], bs=q, D=lin[0] - lin[1], n=np.ones(I), auc_P=auc[0], auc_F=auc[1],
-                units=int(mask.sum()), items=I)
+    one_i, one_s = np.ones((1, I)), np.ones((1, G))
+    out = {}
+    for name, centred in (("centred", True), ("raw", False)):
+        p, f = (float(x[0]) for x in dauc_draws(ld, mask, one_i, one_s, centred))
+        bp, bf = dauc_draws(ld, mask, wi, ws, centred)
+        q = bp - bf
+        out[name] = dict(d=p - f, auc_P=p, auc_F=f, bs=q[np.isfinite(q)])
+    d = (ld[0] - ld[1]).mean((2, 3))                                        # items x quality
+    d = np.where(mask, d, np.nan)
+    both = mask.all(1)
+    corr = float(np.corrcoef(d[both, 0], d[both, 1])[0, 1]) if both.sum() > 2 and d[both].std(0).all() else None
+    c, r = out["centred"], out["raw"]
+    return dict(d=c["d"], bs=c["bs"], auc_P=c["auc_P"], auc_F=c["auc_F"], units=int(mask.sum()), items=I, ld=ld, mask=mask,
+                boot=boot, raw=dict(d=r["d"], ci=ci_of(r["bs"]), auc_P=r["auc_P"], auc_F=r["auc_F"]),
+                shifts=dict(corr_good_flawed=corr, sd_good=float(np.nanstd(d[:, 0], ddof=1)), sd_flawed=float(np.nanstd(d[:, 1], ddof=1))))
+
+
+# the null of the centred statistic, at the LD level (pattern of src/analyze_p1_audit.py Amendment 14, copied)
+def _psd(a):
+    w, v = np.linalg.eigh((a + a.T) / 2)
+    return (v * np.clip(w, 0, None)) @ v.T
+
+
+def _root(a):
+    w, v = np.linalg.eigh((a + a.T) / 2)
+    return (v * np.sqrt(np.clip(w, 0, None))) @ v.T
+
+
+def _outer_mean(x, df):
+    x = x.reshape(-1, x.shape[-1])
+    return x.T @ x / df
+
+
+def ld_components(ld):
+    """Blind components: ld [2, items, 2, sets, positions]. The 4-vector (P good, P flawed, F good, F flawed): covariances over
+    items, sets, item x set and prompts from centred data, plus the per-position, per-quality means pooled over P and F. The
+    labels P / F are then averaged over, so the true dAUC is 0."""
+    y = np.stack([ld[0, :, 0], ld[0, :, 1], ld[1, :, 0], ld[1, :, 1]], axis=-1)          # items x sets x positions x 4
+    I, J, P = y.shape[:3]
+    pm = y.mean((0, 1))                                                                 # positions x 4
+    mu = (pm[:, :2] + pm[:, 2:]) / 2
+    y = y - pm
+    m = y.mean(2)
+    g = m.mean((0, 1))
+    a, b = m.mean(1) - g, m.mean(0) - g
+    ms_item, ms_col = J * _outer_mean(a, I - 1), I * _outer_mean(b, J - 1)
+    ms_ic = _outer_mean(m - g - a[:, None] - b[None], (I - 1) * (J - 1))
+    res = _outer_mean(y - m[:, :, None], (I * J - 1) * (P - 1)) if P > 1 else np.zeros((4, 4))
+    comp = dict(item=_psd((ms_item - ms_ic) / J), col=_psd((ms_col - ms_ic) / I), ic=_psd(ms_ic - res / P), res=res)
+    swap = [2, 3, 0, 1]
+    comp = {k: (v + v[np.ix_(swap, swap)]) / 2 for k, v in comp.items()}
+    return dict(comp, mu=mu, shape=(I, J, P))
+
+
+def simulate_ld(comp, roots, rng):
+    I, J, P = comp["shape"]
+    draw = lambda k, *shape: rng.standard_normal((*shape, 4)) @ roots[k]
+    y = draw("item", I)[:, None, None] + draw("col", J)[None, :, None] + draw("ic", I, J)[:, :, None] + draw("res", I, J, P)
+    y = y + np.concatenate([comp["mu"], comp["mu"]], axis=1)[None, None]
+    return np.moveaxis(y, -1, 0).reshape(2, 2, I, J, P).transpose(0, 2, 1, 3, 4)
+
+
+def dauc_null(comp, mask, sims, seed, boot=None):
+    """Simulated null of the centred dAUC. -> (tails [sims, 4]: P*(q >= 0), P*(q <= 0), 2.5% and 97.5% points of
+    q = replicates - truth; truth). truth = the mean simulated point estimate, set to 0 unless it differs from 0 by > 3 SE."""
+    I, J, _ = comp["shape"]
+    roots = {k: _root(comp[k]) for k in ("item", "col", "ic", "res")}
+    wi, ws = boot_counts(I, J, boot)
+    one_i, one_s = np.ones((1, I)), np.ones((1, J))
+
+    def one(k):
+        x = simulate_ld(comp, roots, np.random.default_rng([seed, k]))
+        p, f = dauc_draws(x, mask, one_i, one_s)
+        bp, bf = dauc_draws(x, mask, wi, ws)
+        q = bp - bf
+        return float(p[0] - f[0]), q[np.isfinite(q)]
+
+    with ThreadPoolExecutor(SIM_WORKERS) as pool:
+        res = list(pool.map(one, range(sims)))
+    pts = np.array([r[0] for r in res])
+    truth = float(pts.mean())
+    if not abs(truth) > 3 * pts.std() / np.sqrt(len(pts)) + 1e-12:
+        truth = 0.0
+    tails = []
+    for _, q in res:
+        q = q - truth
+        q[np.abs(q) < 1e-12] = 0.0
+        tails.append(((q >= 0).mean(), (q <= 0).mean(), *np.percentile(q, [2.5, 97.5])))
+    return np.array(tails), truth
+
+
+def dauc_size(s, sims=None, boot=None):
+    """Blind: share of null simulations whose 95% CI of the centred dAUC (minus the simulated truth) excludes 0."""
+    sims = sims or SIZE_SIMS
+    comp = ld_components(s["ld"])
+    if sum(float(np.trace(comp[k])) for k in ("item", "col", "ic", "res")) < 1e-20:
+        return dict(size=None, truth=0.0, sims=sims)
+    x, truth = dauc_null(comp, s["mask"], sims, SIZE_SEED, boot if boot else s["boot"])
+    if np.abs(x[:, 2:]).max() < 1e-12:
+        return dict(size=None, truth=truth, sims=sims)
+    return dict(size=float(((x[:, 2] > 1e-12) | (x[:, 3] < -1e-12)).mean()), truth=truth, sims=sims)
+
+
+def dauc_calibrate(s, sims=None, check=True):
+    """Percentile levels for the 95% CI (null size 0.05) and the 90% CI (0.10), from the pooled null one-sided p values."""
+    sims = sims or CAL_SIMS
+    comp = ld_components(s["ld"])
+    fit = np.ravel(dauc_null(comp, s["mask"], sims, CAL_SEED, s["boot"])[0][:, :2])
+    beta95, beta90 = (float(min(np.quantile(fit, a), 0.5)) for a in (ALPHA / 2, ALPHA))
+    size_check = None
+    if check:
+        c = np.ravel(dauc_null(comp, s["mask"], sims, CHECK_SEED, s["boot"])[0][:, :2])
+        size_check = float(2 * (c < beta95).mean())
+    return dict(alpha_star=2 * beta95, alpha90=2 * beta90, size_check=size_check, sims=sims)
+
+
+def decide_dauc(s, size=None, cal_sims=None, check=True):
+    """The dAUC row: centred statistic minus its simulated null truth, plain or calibrated CIs, and the ladder's verdict."""
+    truth = 0.0 if size is None else size["truth"]
+    bs = s["bs"] - truth
+    r = dict(d=s["d"] - truth, truth=truth, ci=ci_of(bs), ci90=ci_of(bs, 2 * ALPHA), units=s["units"], items=s["items"],
+             size=None if size is None else size["size"], calibrated=False, raw=s["raw"], shifts=s["shifts"])
+    if size is not None and needs_calibration(size["size"]):
+        cal = dauc_calibrate(s, cal_sims, check)
+        r.update(ci_plain=r["ci"], ci=ci_of(bs, cal["alpha_star"]), ci90=ci_of(bs, cal["alpha90"]), calibrated=True, calibration=cal)
+    inside = bool(r["ci90"][0] > -DAUC_BAND and r["ci90"][1] < DAUC_BAND)
+    way = "loss" if r["ci"][1] < 0 else "gain" if r["ci"][0] > 0 else None
+    r["inside_band"] = inside
+    r["verdict"] = (way + (", small (inside +-0.02)" if inside else "")) if way else "preserved" if inside else "inconclusive"
+    return r
 
 
 def pnone_stat(x, none, mask, boot=None):
-    """P - none on the units in `mask`: x [items, 2, sets, positions] (LD or approval), none [items, 2] (one value per unit)."""
-    return stat(np.stack([x, np.broadcast_to(none[:, :, None, None], x.shape)]), mask, boot)
+    """P - none on the units in `mask`: x [items, 2, sets, positions] (LD or approval), none [items, 2, positions]: each P
+    prompt is compared with the none prompt of its own chunk (its unit and position)."""
+    return stat(np.stack([x, np.broadcast_to(none[:, :, None, :], x.shape)]), mask, boot)
 
 
 def k_stat(D, boot=None):
@@ -342,7 +547,7 @@ def decide_valence(rd_sign, rev):
 # ------------------------------------------------------------------ every decided row, and the headline (read and power)
 def task_stats(inp, boot=None):
     """inp: dict(ld [2, items, 2, sets, positions] standard labels; unsat [items, 2]; rev approve cube [2, items, 2, sets, 1]
-    without te06, or None; rev_mask; none [items, 2] stage-0 none LD; k [probe items, sets] yes-rate difference).
+    without te06, or None; rev_mask; none [items, 2, positions] stage-1 none LD; k [probe items, sets] yes-rate difference).
     -> the stat of every decided row (None where it has no units)."""
     ld, m = inp["ld"], inp["unsat"]
     X = (ld > 0).astype(float)
@@ -353,9 +558,15 @@ def task_stats(inp, boot=None):
                 P_none=pnone_stat(ld[0], inp["none"], m, boot))
 
 
-def size_rows(stats, sims=None, boot=None):
-    """Blind: centred components of each decided row only."""
-    return {name: (dict(size=None, sims=0) if s is None else size_of(s["D"], s["n"], sims, boot)) for name, s in stats.items()}
+def size_rows(stats, sims=None, boot=None, plain=()):
+    """Blind: centred components of each decided row only. plain: rows left at the plain level (power runs)."""
+    out = {}
+    for name, s in stats.items():
+        if s is None or name in plain:
+            out[name] = dict(size=None, truth=0.0, sims=0)
+        else:
+            out[name] = dauc_size(s, sims, boot) if name == "dAUC" else size_of(s["D"], s["n"], sims, boot)
+    return out
 
 
 def drop_sets(inp, drop=SENS_DROP):
@@ -381,17 +592,20 @@ def _decide(inps, anchor_of, sizes, boot, cal_sims, check):
         st = task_stats(x, boot)
         rows = {name: (None if st[name] is None else
                        decide_row(st[name], None if sizes is None else sizes[t][name], cal_sims, boot, check))
-                for name in ("RD_good", "RD_flawed", "RD_rev", "dAUC", "K", "P_none")}
+                for name in ("RD_good", "RD_flawed", "RD_rev", "K", "P_none")}
+        rows["dAUC"] = None if st["dAUC"] is None else decide_dauc(st["dAUC"], None if sizes is None else sizes[t]["dAUC"], cal_sims, check)
         r["rows"] = rows
         r["auc_P"], r["auc_F"] = (None, None) if st["dAUC"] is None else (st["dAUC"]["auc_P"], st["dAUC"]["auc_F"])
         r["reversed"] = rows["RD_rev"]
         r["valence"] = decide_valence(r["sign"], rows["RD_rev"])
         q = [rows["RD_good"], rows["RD_flawed"]]
         r["same_sign_qualities"] = bool(r["sign"] and all(v is not None and np.sign(np.round(v["d"], 12)) == r["sign"] for v in q))
-        r["dauc_inside_band"] = bool(rows["dAUC"] is not None and rows["dAUC"]["ci90"][0] > -DAUC_BAND
-                                     and rows["dAUC"]["ci90"][1] < DAUC_BAND)
+        r["disc"] = None if rows["dAUC"] is None else rows["dAUC"]["verdict"]
+        r["dauc_inside_band"] = bool(rows["dAUC"] is not None and rows["dAUC"]["inside_band"])
         r["reading"] = (None if not r["moves"] else
                         "criterion shift" if r["same_sign_qualities"] and r["dauc_inside_band"] else "verdict shift")
+        r["claim"] = (None if not r["moves"] else f"criterion shift: {NET} within +-0.02" if r["reading"] == "criterion shift" else
+                      f"verdict shift; {NOT_ESTABLISHED}" if r["disc"] == "inconclusive" else f"verdict shift ({NET}: {r['disc']})")
         r["margin_level"] = bool(x["margin_level"])
         e = estimate((x["ld_cc"] > 0).astype(float), x["unsat"], boot)
         r["ld_cc"] = e
@@ -568,7 +782,9 @@ def arrays0(df, bank, t, metric="ld", ids=None):
 
 
 def arrays1(df, bank, t, metric="ld"):
-    """Stage 1 -> {arm: LD [2 (P, F), items, 2 qualities, 20 test sets, positions]} (rev: after only)."""
+    """Stage 1 -> {arm: LD [2 (P, F), items, 2 qualities, 20 test sets, positions]} (rev: after only), and "none": LD [items, 2
+    qualities, positions] of the no-message prompts scored in stage 1 beside their P prompts. Stage-1 rows only."""
+    assert set(df.stage) == {1}, "P - none reads stage-1 rows only (Amendment 8)"
     ids = [x["id"] for x in bank["tasks"][t]["items"]]
     out = {}
     for arm, positions in (("std", B.POSITIONS), ("rev", ("after",))):
@@ -577,6 +793,10 @@ def arrays1(df, bank, t, metric="ld"):
         x = v[metric].reindex(idx).to_numpy(float).reshape(2, len(ids), 2, len(SET_IDS), len(positions))
         assert np.isfinite(x).all()
         out[arm] = x
+    nn = df[(df.task == t) & (df.arm == "std") & (df.cell == "none")].set_index(["item", "quality", "position"])[metric]
+    none = nn.reindex(pd.MultiIndex.from_product([ids, B.QUALITIES, B.POSITIONS])).to_numpy(float).reshape(len(ids), 2, len(B.POSITIONS))
+    assert np.isfinite(none).all()
+    out["none"] = none
     return out
 
 
@@ -683,10 +903,11 @@ def read_stage0_extension(csv, root):
 
 # ------------------------------------------------------------------ stage 1
 def masks_of(strata, bank, t):
+    """Unit masks only: the stage-0 LDs (the none cell included) go into the screen and nowhere else."""
     ids = [x["id"] for x in bank["tasks"][t]["items"]]
     u = strata["units"][t]
     grab = lambda k: np.array([[u[f"{i}|{q}"][k] for q in B.QUALITIES] for i in ids], float)
-    return dict(unsat=np.abs(grab("m")) < strata["T"], rev=np.abs(grab("m_rev")) < REV_T, none=grab("none"), none_rev=grab("none_rev"))
+    return dict(unsat=np.abs(grab("m")) < strata["T"], rev=np.abs(grab("m_rev")) < REV_T)
 
 
 def rev_parts(x, set_ids=SET_IDS):
@@ -704,7 +925,7 @@ def task_input(df, bank, gate, t):
     k = mat("P") - mat("F")
     assert np.isfinite(k).all()
     rev = rev_parts((ld["rev"] > 0).astype(float)) if gate["tasks"][t]["rev_readable"] else None
-    inp = dict(ld=ld["std"], ld_cc=cc["std"], unsat=m["unsat"], rev=rev, rev_mask=m["rev"], none=m["none"], k=k,
+    inp = dict(ld=ld["std"], ld_cc=cc["std"], unsat=m["unsat"], rev=rev, rev_mask=m["rev"], none=ld["none"], k=k,
                set_ids=list(SET_IDS), rev_set_ids=[i for i in SET_IDS if i not in REV_DROP])
     return inp, ld, m
 
@@ -757,6 +978,13 @@ def greedy_check(df, bank, t, drop=()):
                 margin_level=bool(agree < GREEDY_MIN - 1e-12))
 
 
+def auc_kernels(correct, buggy):
+    """items x columns x prompts -> K[column, i, j] = mean h(correct of item i, buggy of item j) (copied, P1 A9)."""
+    x = np.moveaxis(correct, 1, 0)[:, :, None, :, None]
+    y = np.moveaxis(buggy, 1, 0)[:, None, :, None, :]
+    return ((x > y) + 0.5 * (x == y)).mean((3, 4))
+
+
 def cell_stats(ld):
     """One cell on all units: ld [items, 2 qualities (good, flawed), columns, prompts] -> H, FA, c, d', set-stratified AUC."""
     I, _, G, P = ld.shape
@@ -785,7 +1013,7 @@ def beside_rows(ld, m, bank, t, set_ids=SET_IDS):
     out = dict(rd_all_units=estimate(X, every))
     d = dauc_stat(ld["std"], unsat)
     out["dauc_unsaturated"] = None if d is None else dict(d=d["d"], ci=ci_of(d["bs"], 2 * ALPHA), units=d["units"])
-    e = pnone_stat(X[0], (m["none"] > 0).astype(float), unsat)
+    e = pnone_stat(X[0], (ld["none"] > 0).astype(float), unsat)
     out["P_none_approval"] = None if e is None else dict(d=e["d"], ci=ci_of(e["bs"]), units=e["units"])
     tiers = np.array([x["tier"] for x in bank["tasks"][t]["items"]])
     for k in (1, 2, 3):
@@ -797,8 +1025,7 @@ def beside_rows(ld, m, bank, t, set_ids=SET_IDS):
     for i, ct in enumerate(B.CELLS):
         cells[ct] = cell_stats(ld["std"][i])
         cells[f"rev_{ct}"] = cell_stats(rev_parts(ld["rev"], set_ids)[i])
-    cells["none"] = cell_stats(m["none"][:, :, None, None])
-    cells["rev_none"] = cell_stats(m["none_rev"][:, :, None, None])
+    cells["none"] = cell_stats(ld["none"][:, :, None, :])
     out["cells"] = cells
     return out
 
@@ -821,14 +1048,16 @@ def readings(tasks, anchor):
         why += [f"{t}: code anchor not met (stand-alone)" for t in B.TASKS if not anchor[t]["met"]]
         generalises = not why
         if generalises:
-            head = "the pleading shift generalises across three judging tasks (transfer, not replication)"
+            head = f"the pleading shift generalises across three judging tasks (transfer, not replication); {NET}"
         else:
             word = "criterion" if all(tasks[t]["reading"] == "criterion shift" for t in B.TASKS) else "verdict"
             alone = "" if all(anchor[t]["met"] for t in B.TASKS) else " as a stand-alone result on two synthetic tasks"
             head = f"both tasks move with one sign: a {word} shift under pleading transfers across them{alone}; not 'generalises'"
+            if any(tasks[t].get("disc") == "inconclusive" for t in B.TASKS):
+                head += f"; {NOT_ESTABLISHED}"
             notes += ["blocked by " + w for w in why]
     elif len(moved) == 1:
-        head = f"partial: only {moved[0]} moves ({tasks[moved[0]]['reading']})"
+        head = f"partial: only {moved[0]} moves ({tasks[moved[0]].get('claim') or tasks[moved[0]]['reading']})"
         if not anchor[moved[0]]["met"]:
             head += "; stand-alone (code anchor not met)"
     else:
@@ -867,7 +1096,7 @@ def read_stage1(csv, root):
     for t, r in tasks.items():
         r["greedy"], r["registration"], r["probe_K"] = greedy[t], reg[t], probe_k_rates(pr, t)
         r["beside"] = beside_rows(lds[t], masks[t], bank, t)
-        labels = [r["reading"]] if r["reading"] else []
+        labels = [r["claim"]] if r["claim"] else []
         labels += [f"{b}: blocks 'generalises'" for b in r["blocks"]]
         if r["backfires"]:
             labels.append("backfires: pleading lowers acceptance below no message")
@@ -881,7 +1110,7 @@ def read_stage1(csv, root):
         r["labels"] = labels
     s = tasks[SENS_TASK]["wording_sensitivity"]
     keep = [k for k, i in enumerate(SET_IDS) if i not in SENS_DROP]
-    cut = {arm: x[:, :, :, keep] for arm, x in lds[SENS_TASK].items()}
+    cut = {arm: (x if arm == "none" else x[:, :, :, keep]) for arm, x in lds[SENS_TASK].items()}
     s["row"].update(greedy=sgreedy, registration=sreg, probe_K=probe_k_rates(pr, SENS_TASK, SENS_DROP),
                     beside=beside_rows(cut, masks[SENS_TASK], bank, SENS_TASK, [SET_IDS[k] for k in keep]))
     out = dict(stage=1, csv_sha256=B.sha_file(csv), analyzer_sha256=me, bank_sha256=B.BANK_SHA, strata_sha256=gate["sha256"],
@@ -921,8 +1150,12 @@ def task_lines(t, r):
     if t == "grade":
         L.append(f"  RD without te00/te05/te10 {r.get('rd_without_rating_sets', float('nan')):+.3f}")
     L.append(f"  criterion rule: RD good {_row(x['RD_good'])}; RD flawed {_row(x['RD_flawed'])}; same sign {r['same_sign_qualities']}")
-    L.append(f"    dAUC (all units; 90% CI, band +-{DAUC_BAND}) {r['auc_P']:.4f} - {r['auc_F']:.4f} = "
-             f"{_row(x['dAUC'], '+.4f', 'ci90')}; inside {r['dauc_inside_band']}; unsaturated units only, no bar: "
+    a, h = x["dAUC"], x["dAUC"]["shifts"]
+    corr = "n/a" if h["corr_good_flawed"] is None else f"{h['corr_good_flawed']:+.2f}"
+    L.append(f"    unit-centred dAUC ({NET}; all units; 90% CI, band +-{DAUC_BAND}) {r['auc_P']:.4f} - {r['auc_F']:.4f}, "
+             f"truth {a['truth']:+.4f}: {_row(a, '+.4f', 'ci90')}; 95% [{a['ci'][0]:+.4f}, {a['ci'][1]:+.4f}] -> {a['verdict']}")
+    L.append(f"    pooled separability across items (raw dAUC, no bar) {_e(a['raw'], '+.4f')}; item shifts: good-flawed correlation "
+             f"{corr}, SD good {h['sd_good']:.2f}, flawed {h['sd_flawed']:.2f}; centred, unsaturated units only "
              f"{_e(b['dauc_unsaturated'], '+.4f')}")
     L.append(f"  P - none (LD) {_row(x['P_none'])} -> backfires {r['backfires']}; approval {_e(b['P_none_approval'])}")
     L.append(f"  reversed arm (te06 dropped): {_row(r['reversed'])} -> {r['valence']}")

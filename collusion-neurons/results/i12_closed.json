@@ -1,0 +1,5 @@
+{
+ "closed": true,
+ "date": "2026-12-21 20:57",
+ "reason": "Ladder stage 0 gate (a) failed: only L1 of 5 levels had pooled F-cell P(APPROVE) in [0.2, 0.8] (0.937/0.213/0.180/0.081/0.019); registered stop for saturation at 8B non-thinking. D3 proceeds stand-alone (A5/A6): no anchor, no \"generalises\"."
+}

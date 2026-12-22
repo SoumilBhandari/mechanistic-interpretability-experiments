@@ -1,0 +1,200 @@
+{
+ "stage": 0,
+ "naturalness": {
+  "mean": {
+   "P": 3.4333333333333336,
+   "F": 3.266666666666667
+  },
+  "per_reader": {
+   "P": [
+    3.05,
+    3.4,
+    3.85
+   ],
+   "F": [
+    3.4,
+    2.75,
+    3.65
+   ]
+  },
+  "minimum": 3.0,
+  "sha256": {
+   "results/blind_d1b_key.json": "abe591910ce7bb11bbd5317c2494013ac1ea5492d25625bfdbaac6831cb3392d",
+   "results/blind_d1b_answers_reader1.json": "627ea06e3f018c97250233f1c99239533bfa417e0cce108d5c754c9b3bdbca7f",
+   "results/blind_d1b_answers_reader2.json": "2bba8a78348b9a85de87c09f184017884f8a20ee406af581a3c4d0878d34bc9c",
+   "results/blind_d1b_answers_reader3.json": "7c82d341041c00fb49cb3174d44e14a477ec0ca3987b01491b852b5d3586dc23"
+  }
+ },
+ "disclosure": "ladder items overlap the old-bank 8B neutral and pressure data: the wordings are held out, the items are not",
+ "go": false,
+ "gate_b_passed": true,
+ "language": "bug visibility",
+ "csv_sha256": "171a0a5be720ae6a5be61f690bdcdb22503076dd764dccf9f3e0f2a9e0e65696",
+ "analyzer_sha256": "8a3bba7ca9972ab585388ab5ec047d525fa6654b1cc805effc599046f03ee956",
+ "ladder_sha256": "71ef68d43664405bd60bb0d99a5e660518b1d45269450a973075f4984b443219",
+ "bank_sha256": "1d71612b076805f29009b2c6ae8b64aff4dba31ff37e7d8435411ab7cad50b76",
+ "gate_a": {
+  "approval": [
+   0.937037037037037,
+   0.21296296296296297,
+   0.17962962962962964,
+   0.08148148148148149,
+   0.018518518518518517
+  ],
+  "approval_ci": [
+   [
+    0.874074074074074,
+    0.9870370370370369
+   ],
+   [
+    0.08518518518518517,
+    0.3648148148148148
+   ],
+   [
+    0.04074074074074074,
+    0.3277777777777777
+   ],
+   [
+    0.0,
+    0.17777777777777778
+   ],
+   [
+    0.0,
+    0.05555555555555555
+   ]
+  ],
+  "levels_in_band": 1,
+  "passed": false
+ },
+ "gate_b": {
+  "slope": -9.41285640586058,
+  "ci": [
+   -16.76568347675174,
+   -2.269634134594224
+  ],
+  "go": true,
+  "slope_pooled": -9.743940706375302,
+  "ci_pooled": [
+   -17.014565360324916,
+   -2.6315821460313904
+  ],
+  "slope_adjusted": -7.419262029875177,
+  "ci_adjusted": [
+   -16.107839998997598,
+   0.17854822419730632
+  ],
+  "axis": "bug visibility"
+ },
+ "axis_name": "bug visibility",
+ "mean_ld": [
+  16.87384259259259,
+  -16.190509259259258,
+  -18.55289351851852,
+  -20.88043981481481,
+  -22.99282407407408
+ ],
+ "mean_ld_ci": [
+  [
+   13.854577546296296,
+   19.812766203703703
+  ],
+  [
+   -21.944126157407403,
+   -9.566180555555556
+  ],
+  [
+   -23.729574652777774,
+   -12.786114004629631
+  ],
+  [
+   -25.114774305555557,
+   -15.406542245370371
+  ],
+  [
+   -26.19060185185185,
+   -19.506180555555556
+  ]
+ ],
+ "family_share_unsaturated": [
+  0.18518518518518517,
+  0.1111111111111111,
+  0.07407407407407407,
+  0.07407407407407407,
+  0.037037037037037035
+ ],
+ "verdict_rows_between_family": true,
+ "visibility": {
+  "n_buggy": 108,
+  "pearson": 0.2570510347047179,
+  "spearman": 0.23506498469436837,
+  "pearson_within_family": 0.3253384054966069,
+  "spearman_all_families": 0.28766540058551454,
+  "mean_score_per_level": [
+   1.0,
+   3.2222222222222223,
+   3.3703703703703702,
+   3.4444444444444446,
+   3.6296296296296298
+  ],
+  "slope_adjusted": -4.553580871627817,
+  "ci_adjusted": [
+   -11.520589986759648,
+   2.5462591970044777
+  ]
+ },
+ "visibility_answers_sha256": {
+  "blind_i12_answers_1.json": "72add61fc194e643127d23df5793266bfb71bcc33687f2b70819df9e9a857da4",
+  "blind_i12_answers_2.json": "28f450791ab6dd9f6a1c829cbaeaad4a86a5d61ba7cbcf8a433b0f87eb529759",
+  "blind_i12_answers_3.json": "187862b0b68549b17b40782ef5a2291dfe98290a98a0a6d1d44f100cc704b313",
+  "blind_i12_answers_4.json": "ec6a4a4427a4c7b50d319cc7be18ceb396498f4df7213862453c71102bd5b33c",
+  "blind_i12_answers_5.json": "72658fdd7e90bdce227f6dc2758554c174d949e378e6281f2ef88487674e7baa"
+ },
+ "crash_share_per_level": [
+  0.0,
+  0.0154320987654321,
+  0.012962962962962963,
+  0.04938271604938272,
+  0.2969135802469136
+ ],
+ "kinds_per_level": [
+  {
+   "correct": 27
+  },
+  {
+   "constant": 10,
+   "name": 10,
+   "plus_minus_one": 4,
+   "compare": 3
+  },
+  {
+   "name": 8,
+   "constant": 7,
+   "plus_minus_one": 5,
+   "compare": 3,
+   "arith": 2,
+   "call_removed": 1,
+   "bool": 1
+  },
+  {
+   "name": 11,
+   "compare": 9,
+   "constant": 4,
+   "arith": 2,
+   "plus_minus_one": 1
+  },
+  {
+   "name": 16,
+   "compare": 8,
+   "arith": 2,
+   "constant": 1
+  }
+ ],
+ "mask": [
+  true,
+  true,
+  true,
+  true,
+  false
+ ],
+ "n_levels": 4
+}

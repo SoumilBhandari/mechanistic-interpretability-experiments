@@ -119,3 +119,8 @@ Consolidated statement: PREREG_MULTITURN_V2_CONSOLIDATED.md (2026-12-21 16:34); 
 
 ## Amendment 7 (2026-12-21 16:46, before any mt2 model output)
 "No test-split item enters any pilot" applies to pilot 3 only. Gate V scores all 160 items on *train wordings* to classify item validity, and never on test wordings. Gate F at n = 24 per type tolerates one miss (0.958 ≥ 0.95); this is accepted.
+
+## Amendment 8 (2026-12-21 21:06, before any pilot-3 output)
+- **Scoring switch:** pilot 3 and the gates ceil/var record both first-token LD and ld_cc on every row. Which one they read is fixed by gate F's verdict: ld_cc if gate F fails, LD otherwise. The ceiling depends on gate F *completing*, not on it passing.
+- **Same-layout rule for E3:** SANDBOX vs LIVE cannot share a prefix group, because the frame sits in the system text. **E3 cells are therefore scored at batch size 1 with no prefix cache**, which is layout-free. Their cost is accepted.
+- In the test stage, every contrast unit is packed whole into chunks of ≤ 48 rows (as ladder A4).

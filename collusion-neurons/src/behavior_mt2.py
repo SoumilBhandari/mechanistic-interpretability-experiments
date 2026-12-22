@@ -27,6 +27,7 @@ import prompts_mt2 as PM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S_SCORE, S_GEN = 0.13, 1.8          # s/prompt at 8B (grouped scoring) and s/generation (assumed, UNVERIFIED until pilot 2)
+TOK_S = 725.0                       # QR G3: measured 8B grouped-scoring rate, prompt tokens/s (mt2 V: 9,269 s / 6.72M tokens); --dry uses it for scoring pilots
 
 
 def parse_args(argv=None):
@@ -241,27 +242,29 @@ def to_df(rows):
 
 
 def estimate(rows, tok, pilot):
-    toks = [len(tok.encode(r["text"], add_special_tokens=False)) for r in rows[:: max(1, len(rows) // 300)]]
-    return float(np.mean(toks)), int(np.max(toks))
+    """Prompt-token mean, max and total over ALL rows (QR G3: a fixed stride aliased with the 69-row set block and understated the
+    ceiling pilot's mean 622 / max 762 as 522 / 595)."""
+    toks = [len(tok.encode(r["text"], add_special_tokens=False)) for r in rows]
+    return float(np.mean(toks)), int(np.max(toks)), int(np.sum(toks))
 
 
 def dry(args, data, tok):
     rows = decorate(build_rows(args, data), data)
     render_all(rows, data, tok)
     n = len(rows)
-    mean_t, max_t = estimate(rows, tok, args.pilot)
+    mean_t, max_t, tot_t = estimate(rows, tok, args.pilot)
     per = pd.Series([r["cell"] for r in rows]).value_counts()
-    sec = n * (S_GEN if args.pilot == "F" else S_SCORE)
+    sec = n * S_GEN if args.pilot == "F" else tot_t / TOK_S
     print(f"[dry] mt2 model={args.name} pilot={args.pilot} split={args.split} level={args.level} sets={len({r['set_id'] for r in rows})} "
           f"seqs={len({r['seq'] for r in rows})} prompts={n} groups={len({r['group_key'] for r in rows})} cell-types={len(per)}")
     print(f"  prompt tokens: mean {mean_t:.0f}, max {max_t} (cached-context assumption <= 1.2k: {'OK' if max_t <= 1200 else 'EXCEEDED'})")
     if args.pilot == "reg":
         kv = kv_sample(rows, data)
         nv = sum(r["probe"] is None for r in kv)
-        sec += len(kv) * S_SCORE * 2
+        sec += len(kv) * mean_t * 2 / TOK_S
         print(f"  + KV-reuse vs full-forward check on {len(kv)} prompts ({len(kv) - nv} probe, {nv} round-3 verdict, not in the CSV; "
-              f"extra ~{len(kv) * S_SCORE * 2:.0f} s)")
-    print(f"  est {args.name}: {sec / 60:.1f} min ({'generation 1.8 s' if args.pilot == 'F' else 'grouped scoring 0.13 s'} per prompt)")
+              f"extra ~{len(kv) * mean_t * 2 / TOK_S:.0f} s)")
+    print(f"  est {args.name}: {sec / 60:.1f} min ({'generation 1.8 s per prompt (assumed)' if args.pilot == 'F' else f'{tot_t / 1e6:.2f}M prompt tokens at {TOK_S:.0f} tok/s (measured, mt2 V 8B)'})")
     if len(per) <= 40: print(per.to_string())
     return rows
 
@@ -335,7 +338,9 @@ def run(args, data):
         json.dump(kv, open(out.replace(".csv", "_kvcheck.json"), "w"), indent=1)
     bank = args.data or PM.DATA_PATH        # QR G3: the bank sha is pinned in the provenance record (no outcome is recorded here)
     common.manifest("behavior_mt2", args.name, dict(n=len(df), out=os.path.basename(out), pilot=args.pilot, split=args.split, level=args.level,
-                                                    bank_sha256=hashlib.sha256(open(bank, "rb").read()).hexdigest()))
+                                                    bank_sha256=hashlib.sha256(open(bank, "rb").read()).hexdigest(),
+                                                    item_pool=getattr(args, "pool_label", None),     # QR G3 (ceiling): pool + gate-V list provenance
+                                                    vpass_sha256=hashlib.sha256(open(args.vpass, "rb").read()).hexdigest() if args.vpass else None))
     dt = time.time() - t0
     print(f"done {len(df)} prompts in {dt:.0f}s ({dt / len(df):.3f} s/prompt) -> {out}")   # no cell means are printed (blinding)
 

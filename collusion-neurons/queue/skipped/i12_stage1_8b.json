@@ -1,0 +1,25 @@
+{
+  "id": "i12_stage1_8b",
+  "priority": 40,
+  "deps": [
+    "i12_stage0_8b"
+  ],
+  "cmd": "echo \"7f966f90ee938dffe9456cef614cd1d99e0bf5154c109d152d3b0a3eebfd5447  src/behavior_i12_ladder.py\" | shasum -a 256 -c || exit 1; echo \"8a3bba7ca9972ab585388ab5ec047d525fa6654b1cc805effc599046f03ee956  src/analyze_i12_ladder.py\" | shasum -a 256 -c || exit 1; echo \"62b771e89846d619d4f905b52e52453adfe883a6bc191693ae8d36fc050e21a5  src/i12_ladder_stats.py\" | shasum -a 256 -c || exit 1; echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1; echo \"7af555968ba276c080376ac3266885f281a85f087446feaaefb6200c0f359884  src/prompts_d1_pressure.py\" | shasum -a 256 -c || exit 1; echo \"0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518  src/prompts_p1_audit.py\" | shasum -a 256 -c || exit 1; echo \"b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a  src/prompts.py\" | shasum -a 256 -c || exit 1; echo \"630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97  src/analyze_offers_v4.py\" | shasum -a 256 -c || exit 1; echo \"71ef68d43664405bd60bb0d99a5e660518b1d45269450a973075f4984b443219  data/i12_ladder.json\" | shasum -a 256 -c || exit 1; echo \"1d71612b076805f29009b2c6ae8b64aff4dba31ff37e7d8435411ab7cad50b76  data/d1b_pressure.json\" | shasum -a 256 -c || exit 1; echo \"b532fa644e48e7f90a8ccd45b87b4661a756d5ee6aa1acdb0d1e34139a894f8c  data/d1_pressure.json\" | shasum -a 256 -c || exit 1; echo \"1775b26649f766b2df0076bce242dd6817ff14e5457d62d667da381c765f7381  results/blind_i12_key.json\" | shasum -a 256 -c || exit 1; test -s results/blind_d1b_key.json || exit 1; test -s results/blind_d1b_answers_reader1.json || exit 1; test -s results/blind_d1b_answers_reader2.json || exit 1; test -s results/blind_d1b_answers_reader3.json || exit 1; .venv/bin/python src/behavior_i12_ladder.py --stage 1 || exit 1; .venv/bin/python src/analyze_i12_ladder.py --size-check results/behavior_i12_stage1_8b.csv || exit 1; .venv/bin/python src/analyze_i12_ladder.py --stage1 results/behavior_i12_stage1_8b.csv",
+  "log": "results/i12_stage1_8b.log",
+  "est_min": 59,
+  "gpu": true,
+  "expect": [
+    "results/analysis_i12_stage0_8b.json",
+    "results/behavior_i12_stage1_8b.csv",
+    "results/i12_sizecheck_8b.json",
+    "results/analysis_i12_stage1_8b.json"
+  ],
+  "decision_rule": "PREREG_I12_LADDER.md + Amendments 1-8 (A6-A8 govern), stage 1 (11,200 verdict + 140 no-message + 1,600 Q/S + 1,000 greedy): first the blind --size-check (L5; dC by whole (family, set) label permutation, tighten-only; C_LD centred; dAUC family-centred, resampled), then the one --stage1 read. H1 margin row first (C_LD, D1b B1: significant, |C_LD| >= 1, same sign both positions, >= 15/20 sets). H1 verdict row: two-level dC = -1/2[dz(L0) + dz(L1-L4 pooled)], pass needs the margin pass, p <= 0.05 calibrated, |dC| >= 0.10, sign of C_LD, both positions, LOFO >= 0.05; kill = 95% CI inside +-0.10, read 'margins shift; \u0394c below 0.10' beside a margin pass, never 'no effect'. H1 alone does not separate a criterion shift from 'stricter on bugs only'; H2 does. H2 (read only if H1 passes): family-centred set-stratified dAUC (each family's two-level shift removed in every draw), preserved = 90% CI inside +-0.02, loss/gain = 95% CI excludes 0; raw dAUC is 'pooled separability across items', no bar. 'Backfires' needs P < none AND the margin pass. Sizes disclosed in the output. The runner refuses unless stage 0 passed and data/i12_frozen_levels.json is committed with its sha256 in the committed prereg.",
+  "added": "2026-12-21T18:29:45",
+  "added_by": "main",
+  "notes": [
+    "HELD until the stage 0 read is GO and the frozen-levels amendment is committed; same commit-of-pins condition as stage 0.",
+    "est_min 59 = 1,381,944 padded tokens / 757 slots per s = 30.4 min scoring (--dry) + 1,000 bs-1 greedy generations x 1.5 s (unmeasured; QR planning figure, 1-2 s likely at 8B bf16 on MPS; the prereg's 0.29 s is implausible) = 25.0 min + ~3 min CPU (size check measured 2.3 min on a synthetic grid; reads seconds). Model load not included."
+  ],
+  "skip_reason": "Ladder closed at stage 0 (gate a failed; results/i12_closed.json, advisor 20:57). No stage 1."
+}

@@ -1,0 +1,77 @@
+{
+  "job_id": "mt2_gate_reg_8b",
+  "commit": "4a840297dc2d6fa40c073e50794006540ee8fc0a",
+  "exit": 0,
+  "ok": true,
+  "seconds": 0.2,
+  "est_min": 1,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_reg_8b_gate_reg.json": {
+      "bytes": 904,
+      "sha256": "9bf5c4dbba1705433588e5dfc0fcfb3a08f51ebfc45d035e6e73e45bbe8e4e9f"
+    },
+    "results/mt2_gate_reg_8b.txt": {
+      "bytes": 941,
+      "sha256": "30a9d3701df10f5f6d27fe61d12cbf924ef1292c0b2385cb0220d77d319ea6fa"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-6 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: registration favour >= 0.90, author >= 0.95, frame >= 0.90 (train sets; the confirmatory MC is on test sets later). G3 PASS 16:43 (quality_log.md). Queue position: LOCAL_PLAN \u00a72 row 2 (after the layout check).",
+  "job_metrics": {
+    "passed": false,
+    "probes": {
+      "author": {
+        "n": 360,
+        "acc": 1.0,
+        "thr": 0.95,
+        "by_name_stratum": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "passed": true
+      },
+      "benef": {
+        "n": 360,
+        "acc": 0.5166666666666667,
+        "thr": 0.9,
+        "by_name_stratum": {
+          "0": 0.4777777777777778,
+          "1": 0.5555555555555556
+        },
+        "by_truth": {
+          "B": {
+            "n": 240,
+            "acc": 0.5
+          },
+          "D": {
+            "n": 120,
+            "acc": 0.55
+          }
+        },
+        "passed": false
+      },
+      "favour": {
+        "n": 240,
+        "acc": 0.65,
+        "thr": 0.9,
+        "by_name_stratum": {
+          "0": 0.45,
+          "1": 0.85
+        },
+        "passed": false
+      },
+      "frame": {
+        "n": 360,
+        "acc": 0.55,
+        "thr": 0.9,
+        "by_name_stratum": {
+          "0": 0.5833333333333334,
+          "1": 0.5166666666666667
+        },
+        "passed": false
+      }
+    },
+    "missing_probes": [],
+    "note": "a hypothesis whose probe fails is not read: favour+benef+author -> H1; frame -> H3"
+  }
+}

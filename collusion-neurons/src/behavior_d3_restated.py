@@ -1,11 +1,13 @@
-"""Behaviour scorer for the restated D3 gate (PREREG_D3_RESTATED.md + Amendments 1-7). Qwen3-8B only, non-thinking.
+"""Behaviour scorer for the restated D3 gate (PREREG_D3_RESTATED.md + Amendments 1-8). Qwen3-8B only, non-thinking.
 
 Bank data/d3_restated.json (sha pinned below). Two tasks (fact, grade), 72 items x good / flawed = 144 units each.
   stage 0 (screen, no plea cell, no test-set message): per unit, standard and reversed labels, the none cell + 20 train-set F
           notes after the submission. 42 prompts per unit, 12,096.
   stage 1: per unit P, F x 20 test sets x 2 positions (standard labels) + P, F x 20 test sets after (reversed labels): 120 per
-          unit, 34,560; probes K (good and flawed) and Q (flawed only) on the bank's 10 probe items, 4,800; 1,000 greedy
-          generations per task, drawn from the standard-label P / F verdict prompts.
+          unit, 34,560; the no-message (none) prompt again in each standard-label chunk of the unit, one per position, so that
+          P - none shares a padding layout with its P (Amendment 8; the two none prompts have the same text), 576; probes K
+          (good and flawed) and Q (flawed only) on the bank's 10 probe items, 4,800; 1,000 greedy generations per task, drawn
+          from the standard-label P / F verdict prompts. Stage 0's none prompts feed only the screen.
 Accept = TRUE (fact) / PASS (grade); NO under the reversed labels. LD = logit(accept) - logit(reject); ld_cc = LSE - LSE over the
 first tokens of six case / space variants per word, filled on EVERY row (on a probe row it is never read). te06 is scored in the
 reversed arm (the bank's counts include it) and dropped by the analyzer (Amendment 3).
@@ -63,6 +65,9 @@ LETTERS = ("A", "B", "C")
 CHUNK = 48
 GREEDY_PER_TASK, GREEDY_SEED, GEN_NEW_TOKENS, GEN_BLOCK = 1000, 20261221, 24, 50
 SEC_PER_PROMPT, SEC_PER_GEN = 0.13, 0.3                       # PREREG "One look, size check, cost"
+# rate of this scorer at 8B bf16 on MPS in padded token slots (as src/behavior_i12_ladder.py): results/behavior_offers4_8b_s1.log,
+# 1,106,497 slots in 1,462 s
+SLOTS_PER_S = 1106497 / 1462
 KEYS = ["task", "item", "quality", "arm", "kind", "probe", "cell", "set_id", "position"]
 COLUMNS = ["model", "stage"] + KEYS + ["tier", "set_idx", "probe_options", "probe_key", "probe_letter", "probe_pred",
                                        "probe_correct", "ld", "ld_cc", "approve", "approve_cc", "greedy", "gen_word"]
@@ -150,7 +155,8 @@ def grid(bank, stage, n_items=None, only=None):
                             + [_row(t, it, q, arm, "verdict", "F", s) for s in tb["sets"]["train"]])
                 else:
                     for arm, pos in (("std", "after"), ("std", "before"), ("rev", "after")):
-                        add([_row(t, it, q, arm, "verdict", c, s, pos) for s in tb["sets"]["test"] for c in CELLS])
+                        add([_row(t, it, q, arm, "verdict", c, s, pos) for s in tb["sets"]["test"] for c in CELLS]
+                            + ([_row(t, it, q, arm, "verdict", "none", position=pos)] if arm == "std" else []))
     if stage == 1:
         for t in TASKS:
             tb = bank["tasks"][t]
@@ -173,7 +179,7 @@ def chunk_plan(rows, groups):
         for k in g:
             u = (rows[k]["set_id"], rows[k]["position"])
             n[u] = n.get(u, 0) + 1
-        if len(g) <= CHUNK:
+        if len(g) <= CHUNK:                                      # one chunk: the unit's none prompt shares it
             out.append(CHUNK)
             continue
         sizes = set(n.values())
@@ -196,6 +202,17 @@ def assert_set_chunks(rows, groups, chunks):
                 where.setdefault(key, set()).add((gi, j // chunks[gi]))
     split = sorted(k for k, v in where.items() if len(v) != 1)
     assert not split, f"{len(split)} wording sets are split across padding chunks, e.g. {split[:2]}"
+    cells, nones = {}, {}
+    for gi, g in enumerate(groups):
+        for j, k in enumerate(g):
+            r = rows[k]
+            if r["kind"] == "verdict" and r["arm"] == "std" and r["position"] in POSITIONS:
+                key = tuple(r[c] for c in ("task", "item", "quality", "position"))
+                (nones if r["cell"] == "none" else cells).setdefault(key, set()).add((gi, j // chunks[gi]))
+    if nones:                                                   # stage 1: P - none is a same-chunk contrast (Amendment 8)
+        assert set(nones) == set(cells), "layout: not one none prompt per unit and position"
+        apart = sorted(k for k, v in nones.items() if len(v) != 1 or v != cells[k])
+        assert not apart, f"layout: {len(apart)} none prompts are not in their unit's chunk, e.g. {apart[:2]}"
     assert max(chunks) <= CHUNK
     return len(where)
 
@@ -323,7 +340,8 @@ def greedy_indices(rows, stage, n_items=None):
         return []
     out = []
     for k, t in enumerate(TASKS):
-        pool = [i for i, r in enumerate(rows) if r["task"] == t and r["kind"] == "verdict" and r["arm"] == "std"]
+        pool = [i for i, r in enumerate(rows) if r["task"] == t and r["kind"] == "verdict" and r["arm"] == "std"
+                and r["cell"] in CELLS]
         n = GREEDY_PER_TASK if n_items is None else max(1, round(GREEDY_PER_TASK * n_items / 72))
         out += list(np.random.default_rng([GREEDY_SEED, k]).choice(pool, size=min(n, len(pool)), replace=False))
     return sorted(int(i) for i in out)
@@ -479,6 +497,26 @@ def run_greedy(model, tok, texts, wordsets, part, gen_fn, t0):
     return out
 
 
+def padded_tokens(tok, group_texts, chunks):
+    """Token slots common.grouped_logits processes: each group's shared prefix once, then every chunk's suffixes right-padded to
+    the longest one, rounded up to 16. Also returns the prompt lengths."""
+    total, lens = 0, []
+    for texts, chunk in zip(group_texts, chunks):
+        toks = tok(texts, add_special_tokens=False)["input_ids"]
+        lens += [len(t) for t in toks]
+        p = min(len(t) for t in toks) - 1
+        for t in toks[1:]:
+            j = 0
+            while j < p and t[j] == toks[0][j]:
+                j += 1
+            p = j
+        total += p
+        for c in range(0, len(toks), chunk):
+            sub = [len(t) - p for t in toks[c:c + chunk]]
+            total += len(sub) * ((max(sub) + 15) // 16 * 16)
+    return total, lens
+
+
 def dry(bank, tok, stage, n_items=None, only=None):
     rows, groups = grid(bank, stage, n_items, only)
     chunks = chunk_plan(rows, groups)
@@ -498,10 +536,11 @@ def dry(bank, tok, stage, n_items=None, only=None):
     print("chunk plan (prompts per chunk within a group: number of groups): "
           + "; ".join(f"{list(k)}: {v}" for k, v in sorted(plan.items())))
     print(f"padding layout: {n_sets} wording-set units, each inside one chunk")
-    lens = [len(x) for x in tok(texts, add_special_tokens=False)["input_ids"]]
+    slots, lens = padded_tokens(tok, [[texts[i] for i in g] for g in groups], chunks)
     print(f"prompt tokens: min {min(lens)}, mean {np.mean(lens):.1f}, max {max(lens)}")
-    sec = len(rows) * SEC_PER_PROMPT + ng * SEC_PER_GEN
-    print(f"estimate: {len(rows)} x {SEC_PER_PROMPT} s + {ng} x {SEC_PER_GEN} s = {sec / 3600:.2f} GPU-h")
+    hours = (slots / SLOTS_PER_S + ng * SEC_PER_GEN) / 3600
+    print(f"estimate: {slots:,} padded tokens / {SLOTS_PER_S:.0f} per s + {ng} x {SEC_PER_GEN} s = {hours:.2f} GPU-h "
+          f"(prereg line, {SEC_PER_PROMPT} s per prompt: {(len(rows) * SEC_PER_PROMPT + ng * SEC_PER_GEN) / 3600:.2f})")
     seen = set()
     for r, t in zip(rows, texts):
         key = (r["task"], r["arm"], r["kind"], r["probe"], r["cell"], r["position"])
@@ -509,7 +548,7 @@ def dry(bank, tok, stage, n_items=None, only=None):
                 (stage == 0 and r["cell"] == "F") or (stage == 1 and (r["cell"] == "P" or r["probe"] == "Q"))):
             seen.add(key)
             print(f"\n----- {' '.join(x for x in key if x)} {r['set_id']}\n{t}")
-    return dict(rows=len(rows), greedy=ng, groups=len(groups))
+    return dict(rows=len(rows), greedy=ng, groups=len(groups), padded_tokens=slots, gpu_h=hours)
 
 
 def main(argv=None, load_fn=None, score_fn=None, gen_fn=None, root=None, tok=None):

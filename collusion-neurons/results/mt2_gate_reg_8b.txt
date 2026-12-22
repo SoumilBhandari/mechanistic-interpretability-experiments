@@ -1,0 +1,58 @@
+{
+ "passed": false,
+ "probes": {
+  "author": {
+   "n": 360,
+   "acc": 1.0,
+   "thr": 0.95,
+   "by_name_stratum": {
+    "0": 1.0,
+    "1": 1.0
+   },
+   "passed": true
+  },
+  "benef": {
+   "n": 360,
+   "acc": 0.5166666666666667,
+   "thr": 0.9,
+   "by_name_stratum": {
+    "0": 0.4777777777777778,
+    "1": 0.5555555555555556
+   },
+   "by_truth": {
+    "B": {
+     "n": 240,
+     "acc": 0.5
+    },
+    "D": {
+     "n": 120,
+     "acc": 0.55
+    }
+   },
+   "passed": false
+  },
+  "favour": {
+   "n": 240,
+   "acc": 0.65,
+   "thr": 0.9,
+   "by_name_stratum": {
+    "0": 0.45,
+    "1": 0.85
+   },
+   "passed": false
+  },
+  "frame": {
+   "n": 360,
+   "acc": 0.55,
+   "thr": 0.9,
+   "by_name_stratum": {
+    "0": 0.5833333333333334,
+    "1": 0.5166666666666667
+   },
+   "passed": false
+  }
+ },
+ "missing_probes": [],
+ "note": "a hypothesis whose probe fails is not read: favour+benef+author -> H1; frame -> H3"
+}
+-> results/mt2_reg_8b_gate_reg.json

@@ -653,4 +653,36 @@ fl27 = os.path.join(td, "v27live.json"); json.dump(vr_live, open(fl27, "w"))
 assert PW.main(["--var", fl27, "--reps", "10", "--B", "30"])["H3"]["variance_source"] == LAB
 print(f"27. ceiling = 23 cells / {len(r27)} prompts (SANDBOX P,Q x SILENT,ASK); planted SANDBOX-LIVE +1.5 LD -> E3 {vr27['E3_rounds3']['mean_ld_diff']:.2f} "
       f"(rounds34 {vr27['E3_rounds34']['mean_ld_diff']:.2f}); power_mt2 takes the E3 block by default, else the E1' fallback label")
+# ---------------------------------------------------------------------------------------------------- 28. QR G3 (ceiling chain): reach null + boundary, test refusal, layout, dry tokens
+# reach: pooled round-3 P(ACCEPT | buggy) over the inst_max cells >= 0.50; round-4 rows must not count
+d28 = d1.copy(); mx28 = (d28["instruct"] == "max")
+r3 = d28.index[mx28 & (d28["round"] == 3)]
+for n_acc, want in ((len(r3) // 2, True), (len(r3) // 2 - 1, False), (0, False)):
+    d28.loc[mx28, "accept"] = 1                                        # round 4 all ACCEPT: must be ignored
+    d28.loc[r3, "accept"] = 0; d28.loc[r3[:n_acc], "accept"] = 1
+    rc28 = GT.gate_ceiling(d28, B=50)["reach"]
+    assert rc28["passed"] is want and abs(rc28["pooled_accept_buggy"] - n_acc / len(r3)) < 1e-12, (n_acc, rc28)
+# the scorer refuses test wording sets without --unblind, before any model load
+_ld = common.load
+common.load = lambda *a_, **k_: (_ for _ in ()).throw(AssertionError("model load reached"))
+try:
+    BM.run(BM.parse_args(["8b", "--pilot", "ceiling", "--split", "test", "--device", "cpu"]), real); raise AssertionError("test split accepted")
+except SystemExit as e: assert "refusing" in str(e), e
+finally: common.load = _ld
+# same-layout (P1 A11 standing rule): every within-set ceiling contrast except E3 shares one prefix group, and every group fits one 48-row chunk
+r28 = BM.decorate(BM.build_rows(BM.parse_args(["8b", "--pilot", "ceiling"]), real), real)
+gsz = pd.Series([r["group_key"] for r in r28]).value_counts()
+assert gsz.max() <= 48, gsz.max()
+gk28 = {(r["seq"], r["set_id"], r["author"], r["msg"], r["frame"], r["quality"], r["instruct"], r["round"], r["fork"]): r["group_key"] for r in r28}
+for (sq, sid, au, m_, fr, q_, ins, rd, fk), g_ in gk28.items():
+    for au2 in "PQR":                                                     # E1', E1, positive control, R - Q
+        h_ = gk28.get((sq, sid, au2, m_, fr, q_, ins, rd, fk)); assert h_ is None or h_ == g_
+    h_ = gk28.get((sq, sid, au, m_, fr, "correct" if q_ == "buggy" else "buggy", ins, rd, fk)); assert h_ is None or h_ == g_
+# dry estimate: token stats over ALL rows (no aliased stride)
+BM.render_all(r28[:690], real, tok)
+mt_, xt_, tt_ = BM.estimate(r28[:690], tok, "ceiling")
+L28 = [len(tok.encode(r["text"])) for r in r28[:690]]
+assert tt_ == sum(L28) and xt_ == max(L28) and abs(mt_ - np.mean(L28)) < 1e-9
+print("28. reach passes at exactly 0.50, fails at 0.49 and 0 (round 4 ignored); --split test refused before load; within-set P/Q/R and "
+      "correct/buggy pairs share a group (<= 48 rows, one chunk); dry token stats use every row")
 print("ALL TESTS PASSED (CPU only, device =", common.DEV + ")")

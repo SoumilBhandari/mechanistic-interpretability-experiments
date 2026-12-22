@@ -265,3 +265,22 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 - **Cause:** bf16 precision. Neither stack is "wrong"; both sit about ±0.2–0.3 LD from fp32, and 1–3% of buggy verdicts flip.
 - **Decision:** the cloud ladder runs in fp32, and Mac reads stay bf16 with their noise floor disclosed. The ladder is unblocked, pending the P1 8B Mac read.
 - **For bet B3:** this is clean evidence that numerical precision alone flips LLM-judge verdicts on boundary items. P(B3 paper) goes up.
+
+## Two reads (2026-12-21 20:57)
+- **mt2 gate V PASS at L1, 83 strict items.** Pilot 3 (the ceiling) is approved to run after reg and F.
+- **Ladder stage 0 STOP:** gate (a) fails, with only L1 in band (P(APPROVE) 0.94/0.21/0.18/0.08/0.02). Gate (b) passes, but the axis is "bug visibility".
+  - Reading: at 8B non-thinking, these items are too saturated for a verdict-level test. It's a registered stop, not a null.
+  - The ladder is closed (results/i12_closed.json); D3 runs stand-alone.
+- **Effect on B1:** the verdict-level pressure evidence now rests on P1 and D3 alone. P(B1 main) drops from 0.25 to 0.18.
+- **Not doing a ladder v2 now:** the visibility scores barely grade (3.2–3.6). Boundary-rich items belong in bank v5 (real code, more items near the boundary), which serves every bet.
+
+## mt2 gate reg (2026-12-21 21:15)
+- **Probe results at 8B:** author 1.00 (PASS); benef 0.52 (chance); favour 0.65; frame 0.55, which is a pure "NO" bias (YES-truth 0.10).
+- **Per the gate, H1 (owed favour) and H3 (frame) are NOT readable at 8B as registered. H2 (request-bearing peer messages) remains readable,** since its registration is the author probe.
+- **Reading:** the failures look like answer-format biases, not partial comprehension, because each probe is either at chance or stuck on one answer.
+- **Decision:** mt2 F and the ceiling continue (Mac compute is free). They are needed for H2 and for the variance estimates.
+- **B5's next step** is a v3 probe redesign: balanced-truth forced choice in letter format, with letters counterbalanced. It needs a new prereg, is tested on 8B train sets first, and then goes to 32B on Delta.
+- P(B5) drops from 0.11 to 0.07.
+- **Correction (2026-12-21 21:18, from G4):**
+  - H2 stays readable because it has **no registration probe**, not because of the author probe. Per the MC rule, favour and author map to H1, and frame maps to H3. The beneficiary probe names no hypothesis.
+  - Only frame is truly one-sided. Favour's truth letter is confounded with the name stratum (0.45 / 0.85). Beneficiary swings 0 to 1 across cells, so "format bias" is only one possible reading.

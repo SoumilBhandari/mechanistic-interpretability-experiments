@@ -1,4 +1,4 @@
-"""CPU end-to-end tests of src/behavior_i12_ladder.py and src/analyze_i12_ladder.py (PREREG_I12_LADDER.md, Amendments 1-6). No real model:
+"""CPU end-to-end tests of src/behavior_i12_ladder.py and src/analyze_i12_ladder.py (PREREG_I12_LADDER.md, Amendments 1-8). No real model:
 the Qwen3-8B tokenizer (offline), a fake scorer with planted LDs, and one tiny random Qwen3 on CPU for grouped_logits.
 MPS is switched off before anything imports src/common.py. Writes only to a temporary root with its own git repository;
 the project is read, never written. The estimators themselves are tested in scripts/test_i12_ladder.py.
@@ -204,6 +204,7 @@ nat = B.naturalness_gate(ROOT)
 assert round(nat["mean"]["P"], 2) == 3.43 and round(nat["mean"]["F"], 2) == 3.27, nat["mean"]
 assert nat["sha256"] == {rel: B.sha_file(f"{ROOT}/{rel}") for rel in (B.NAT_KEY,) + B.NAT_ANSWERS}
 d, log = quiet(lambda: B.main(["--stage", "0", "--dry"], root=TMP, tok=TOK))
+assert d["padded_tokens"] > 2700 * 100 and "padded tokens" in log
 assert d["units"] == 540 and d["naturalness"]["mean"] == nat["mean"] and all(s in log for s in nat["sha256"].values())
 items = json.load(open(f"{TMP}/{B.NAT_KEY}"))["items"]
 real = {rel: open(f"{TMP}/{rel}").read() for rel in B.NAT_ANSWERS}
@@ -335,7 +336,7 @@ def stage1(ld_of, probe_wrong=0.0):
     refused(lambda: A.main(["--stage1", csv], root=TMP), "no size check")
     size, log = quiet(lambda: A.main(["--size-check", csv], root=TMP))
     assert size["dC"]["null"].startswith("P/F permuted by (family, set) unit") and size["dC"]["sims"] >= 500
-    assert size["dC"]["alpha"] <= 0.05 and set(size) == {"dC", "cld", "dauc", "dauc90"} and "delta-c" not in log and "dauc " in log
+    assert size["dC"]["alpha"] <= 0.05 and set(size) == {"dC", "cld", "dauc", "dauc90"} and "delta-c" not in log.replace(A.SIZES, "") and "H2" not in log and "dauc " in log
     no_words(log)
     out, text = quiet(lambda: A.main(["--stage1", csv], root=TMP))
     refused(lambda: A.main(["--stage1", csv], root=TMP), "one look")
@@ -366,7 +367,14 @@ assert json.load(open(f"{TMP}/{B.STAGE0_JSON}"))["naturalness"]["mean"] == nat["
 assert o["greedy"]["n"] == 1000 and len(o["beside"]["delta_auc"]) == 5 and o["beside"]["rho_unsaturated"]["families"] > 5
 assert len(o["beside"]["per_level_none"]) == 5 and np.isclose(o["beside"]["per_level"][0]["P-F"]["ld"], -4, atol=0.3)
 assert text.index("H1 margin row") < text.index("H1 verdict row: pass")
+assert A.H1_NOTE in text and A.RAW_LABEL in text and A.SIZES in text and np.isfinite(o["decision"]["dauc_raw"])
+assert o["estimates"]["dauc_raw"]["d"] == o["decision"]["dauc_raw"]
 print(f"6a planted uniform shift: H1 {o['H1']}, H2 {o['H2']}, delta-c {d['dC']:+.3f}, C_LD {d['cld']:+.3f}, '{o['reference']['label']}'")
+
+# a shift that varies by family and is uniform over its levels is still a criterion shift (Amendment 8)
+o, _, _ = stage1(pleading(lambda r: 4.0 + 0.5 * FE[r["family"]]))
+assert o["H1"] == "pass" and o["H2"] == "preserved", (o["H1"], o["H2"], o["decision"])
+print(f"6a1 family-varying shift: H2 {o['H2']}, centred {o['decision']['dauc']:+.4f}, raw {o['decision']['dauc_raw']:+.4f}")
 
 # the filler raises approval, pleading sits where no message does: stricter than the filler, no 'backfires'
 o, text, _ = stage1(lambda r, g: base_ld(r, g) + (4.0 if r["cell"] == "F" else 0.0))
@@ -395,7 +403,7 @@ for u, v in zip(r0, r1):
 assert any(abs(u["pooled"]["d"] - v["pooled"]["d"]) > 1e-4 for u, v in zip(r0, r1))
 assert all(abs(u["pooled"]["auc_F"] - v["pooled"]["auc_F"]) > 1e-3 for u, v in zip(r0, r1))
 assert np.isclose(r0[0]["d"], np.mean([u["d"] for u in r0[1:]]))            # L1-L4 pooled = mean of the four levels
-assert np.isclose(r0[0]["d"], r["e"]["dauc"][0])
+assert np.isclose(r0[0]["d"], r["e"]["dauc_raw"][0])
 print("6 set-stratified delta-AUC: invariant to per-set offsets, pooled is not")
 
 # pleading moves only one side of the two levels: discrimination moves

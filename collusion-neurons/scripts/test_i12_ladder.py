@@ -1,11 +1,14 @@
-"""Synthetic tests of src/i12_ladder_stats.py (PREREG_I12_LADDER.md, Amendments 1-6). CPU only, no model, seeded.
+"""Synthetic tests of src/i12_ladder_stats.py (PREREG_I12_LADDER.md, Amendments 1-8). CPU only, no model, seeded.
 Run from collusion-neurons/:  .venv/bin/python scripts/test_i12_ladder.py
 1. planted uniform shift  -> margin row pass, H1 pass, H2 preserved; two-level delta-c equals a count by hand
 2. correct code only / bugs only shifted -> H2 loss / gain
+2b. family-centred delta-AUC (Amendment 8): equals a direct recount that recentres in every draw; a constant shift and a
+    family-varying uniform shift read "preserved" with loss/gain at about the nominal rate (the raw delta-AUC reads loss in the
+    second); a correct-only shift reads "loss"
 3. null -> margin row kill, H1 'below 0.10' (never an absence), H2 not read; margins shift with saturated verdicts
 4. small rules: whole (family, set) label flips, L0 never masked, margin-level, no-message contrast and labels, wording, gate (b)
 5. SIZE under a wording set x cell SD of 0, 0.3, 0.6 x the prompt noise, with and without family heterogeneity: delta-c,
-   C_LD and delta-AUC at the level size_check gives reject a true null no more often than 0.05 + 3 Monte Carlo SE; the level
+   C_LD and the family-centred delta-AUC at the level size_check gives reject a true null no more often than 0.05 + 3 Monte Carlo SE; the level
    L5 as written would give delta-c is printed and shown to over-reject
 """
 import os, sys
@@ -51,8 +54,39 @@ assert d["margin"] == "kill" and d["h1"] == "killed: delta-c below 0.10" and d["
 assert "below 0.10" in d["h1"] and "no effect" not in d["h1"]
 print(f"3a null: margin {d['margin']}, H1 '{d['h1']}', dC {d['dC']:+.3f}")
 d = run(grid(np.full((I, 5), -4.0), base=np.where(X > 0, -40.0, 40.0)))  # verdicts saturated: only margins move
-assert d["margin"] == "pass" and d["h1"] == "killed at the verdict level; margins shift (delta-c below 0.10)", d
+assert d["margin"] == "pass" and d["h1"] == "margins shift; \u0394c below 0.10", d
 print(f"3b saturated verdicts: margin {d['margin']}, H1 '{d['h1']}'")
+
+# 2b. family-centred delta-AUC
+ld = grid(rng.normal(-4, 3, (I, 1)) * np.ones((1, 5)), base=base)
+wc, ws = S.boot_weights(rng, I, 6), S.boot_weights(rng, G, 6)
+fast = S.dauc_centred(S.dauc_data(ld), wc, ws, chunk=4)
+for b in range(6):
+    c = ld.copy(); c[0] -= ((S.family_shift(ld) @ ws[b]) / ws[b].sum())[:, None, None, None]       # recentred for this draw
+    direct = (S.set_auc(*S.pooled_bugs(c[0]), wc[b:b + 1], ws[b:b + 1]) - S.set_auc(*S.pooled_bugs(c[1]), wc[b:b + 1], ws[b:b + 1]))
+    assert np.isclose(direct[0], fast[b], rtol=0, atol=1e-9), (b, direct, fast[b])
+D = ld[0] - ld[1]
+assert np.allclose(S.family_shift(ld).mean(1), 0.5 * (D[:, 0].mean((1, 2)) + D[:, 1:].mean((1, 2, 3))))
+NW = 100
+for name, shift in (("constant", lambda r: np.full((I, 5), -4.0)), ("family-varying uniform", lambda r: r.normal(-4, 4, (I, 1)) * np.ones((1, 5))),
+                    ("correct only", lambda r: -4.0 * (X == 0))):
+    r = np.random.default_rng(21); h2, raw = [], []
+    for n in range(NW):
+        bs = np.where(X > 0, 1.0, 5.0) + r.normal(0, 3, (I, 5))
+        ld = bs[None, :, :, None, None] + r.normal(0, 1, (2, I, 5, G, 2)) + r.normal(0, 0.3, (2, 1, 1, G, 1))
+        ld[0] += shift(r)[:, :, None, None]
+        q = S.read(ld, X, ALL, boot=500, seed=n)["q"]
+        c95, c90, rw = S.ci_of(q["dauc"], 0.05), S.ci_of(q["dauc"], 0.10), S.ci_of(q["dauc_raw"], 0.05)
+        h2.append("loss" if c95[1] < 0 else "gain" if c95[0] > 0 else "preserved" if c90[0] > -S.DAUC_BAND and c90[1] < S.DAUC_BAND else "inconclusive")
+        raw.append(rw[1] < 0)
+    share = {k: h2.count(k) / NW for k in ("preserved", "loss", "gain", "inconclusive")}
+    print(f"2b {name:23s} centred H2 rule: " + ", ".join(f"{k} {v:.2f}" for k, v in share.items()) + f"; raw delta-AUC loss {np.mean(raw):.2f}")
+    if name == "correct only":
+        assert share["loss"] >= 0.95, share
+    else:
+        assert share["loss"] + share["gain"] <= 0.05 + 3 * (0.05 * 0.95 / NW) ** 0.5 and share["preserved"] >= 0.85, share
+    if name == "family-varying uniform":
+        assert np.mean(raw) > 0.5, np.mean(raw)                          # the defect the centring removes
 
 # 4. small rules
 a = np.arange(2 * 4 * 3 * 5 * 2, dtype=float).reshape(2, 4, 3, 5, 2); f = rng.random((4, 5)) < 0.5; f[0] = [1, 0, 1, 0, 0]
@@ -92,6 +126,7 @@ LIMIT = 0.05 + 3 * (0.05 * 0.95 / SIMS) ** 0.5
 
 
 def null_world(r, sd_set, sd_fam):
+    # sd_fam is a family x cell effect, uniform over levels: a mean-zero, family-varying shift
     ld = r.normal(0, 3, (I, 5))[None, :, :, None, None] + r.normal(0, 1, (2, I, 5, G, 2))
     ld += r.normal(0, 0.48, (2, I, 1, G, 1)) + r.normal(0, 0.47, (2, I, 5, 1, 1)) / 2 ** .5
     ld += r.normal(0, sd_fam, (2, I, 1, 1, 1)) / 2 ** .5 + r.normal(0, sd_set, (2, 1, 1, G, 1))

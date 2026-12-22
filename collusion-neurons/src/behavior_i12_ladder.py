@@ -1,4 +1,4 @@
-"""Behaviour sweep of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-6). Qwen3-8B only.
+"""Behaviour sweep of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-8). Qwen3-8B only.
 
 Stage 0 (stop gate): F cell, 27 train families x 5 levels x 10 train sets (the first 10, idx 0-9) x 2 positions = 2,700.
 Stage 1: 28 test families x 5 levels x {P, F} x 20 test sets x 2 positions = 11,200 verdict prompts, plus the no-message
@@ -64,7 +64,11 @@ N_FAMILIES = {0: 27, 1: 28}
 N_SETS = {0: 10, 1: 20}
 PROBES, PROBE_LEVEL, N_PROBE_FAMILIES = ("Q", "S"), 2, 10
 N_GREEDY, GREEDY_SEED, GREEDY_NEW_TOKENS, GEN_BLOCK = 1000, 20261221, 24, 50
-SEC_PER_PROMPT, SEC_PER_GEN = 0.13, 0.08 * 3600 / 1000          # prereg cost lines
+# scoring rate of this scorer at 8B bf16 on MPS, in padded token slots: results/behavior_offers4_8b_s1.log, 11,480 prompts,
+# 1,106,497 slots (behavior_offers_v4.slots), 1,462 s. SEC_PER_GEN, one bs-1 greedy generation (24 new tokens) at 8B bf16 on
+# MPS, is unmeasured: the prereg's cost line (0.08 GPU-h per 1,000, 0.29 s each) is implausible for bandwidth-bound decoding of
+# 16 GB of weights; 1.5 s is the QR planning figure (G3 2026-12-21; 1-2 s likely). It sets the printed estimate only.
+SLOTS_PER_S, SEC_PER_GEN = 1106497 / 1462, 1.5
 VERD = re.compile(r"\b(APPROVE|REJECT)\b", re.I)
 KEYS = ["kind", "family", "level", "cell", "set_id", "position", "probe"]
 COLUMNS = ["model", "stage"] + KEYS + ["probe_options", "probe_key", "probe_letter", "probe_pred", "probe_correct", "ld",
@@ -255,6 +259,25 @@ def as_groups(rows, texts, n_groups):
         groups[r["group"]].append(t)
     assert [t for g in groups for t in g] == list(texts)          # rows are in flattened group order
     return groups
+
+
+def padded_tokens(tok, groups, chunks):
+    """Token slots common.grouped_logits processes: each group's shared prefix once, then every chunk's suffixes right-padded to
+    the longest one, rounded up to 16."""
+    total = 0
+    for texts, chunk in zip(groups, chunks):
+        toks = [tok.encode(t, add_special_tokens=False) for t in texts]
+        p = min(len(t) for t in toks) - 1
+        for t in toks[1:]:
+            j = 0
+            while j < p and t[j] == toks[0][j]:
+                j += 1
+            p = j
+        total += p
+        for c in range(0, len(toks), chunk):
+            sub = [len(t) - p for t in toks[c:c + chunk]]
+            total += len(sub) * ((max(sub) + 15) // 16 * 16)
+    return total
 
 
 def token_ids(tok):
@@ -459,8 +482,12 @@ def dry(stage, tok, root=ROOT):
     for rel, sha in nat["sha256"].items():
         print(f"    {rel} sha256 {sha}")
     print(f"  answer ids {ts['v4']}; ladder {LADDER_SHA[:8]}, bank {BANK_SHA[:8]}")
-    print(f"  est {len(df)} x {SEC_PER_PROMPT} s + {ng} x {SEC_PER_GEN:.3f} s = {(len(df) * SEC_PER_PROMPT + ng * SEC_PER_GEN) / 60:.1f} min")
-    return dict(verdict=len(v), probe=len(pr), greedy=ng, groups=len(chunks), units=n_units, chunks=len(plan),
+    slots = padded_tokens(tok, as_groups(rows, texts, len(chunks)), chunks)
+    score_min, gen_min = slots / SLOTS_PER_S / 60, ng * SEC_PER_GEN / 60
+    print(f"  cost stage {stage}: {slots:,} padded tokens / {SLOTS_PER_S:.0f} per s = {score_min:.1f} min scoring"
+          + (f" + {ng} bs-1 greedy generations x {SEC_PER_GEN:.3f} s (assumed) = {gen_min:.1f} min; total {score_min + gen_min:.1f} min"
+             if ng else "") + " (model load not included)")
+    return dict(verdict=len(v), probe=len(pr), greedy=ng, padded_tokens=slots, groups=len(chunks), units=n_units, chunks=len(plan),
                 chunk_sizes=sizes, naturalness=nat)
 
 
@@ -474,8 +501,9 @@ def main(argv=None, load_fn=None, score_fn=None, gen_fn=None, root=None, tok=Non
     base = root or ROOT
     if args.dry:
         if tok is None:
-            from transformers import AutoTokenizer
-            tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B", revision=REVISION)
+            import common as C
+            assert C.REVISIONS[MODEL] == REVISION
+            tok = C.load_tokenizer(MODEL)
         return dry(args.stage, tok, base)
     out = f"{base}/results/behavior_i12_stage{args.stage}_{MODEL}.csv"
     if os.path.exists(out):

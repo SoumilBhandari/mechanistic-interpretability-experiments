@@ -16,6 +16,7 @@
   "added_by": "main (advisor mt2 pilots, f1e5544)",
   "metrics_file": "results/mt2_power_8b.json",
   "notes": [
-    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
+    "QR G3 2026-12-21: ceiling chain PASS (results/quality_log.md); amendment citation updated, no rule changed"
   ]
 }

@@ -105,3 +105,19 @@
 {"time": "2026-12-21T18:00:39", "event": "snapshot_commit", "job": "layout_check_8b", "commit": "ef15e5c", "paths": 6}
 {"time": "2026-12-21T18:00:39", "event": "start", "job": "layout_check_8b", "commit": "ef15e5c", "est_min": 12, "priority": 90}
 {"time": "2026-12-21T18:12:27", "event": "finish", "job": "layout_check_8b", "ok": true, "exit": 0, "seconds": 708.0, "missing": null}
+{"time": "2026-12-21T18:12:28", "event": "queue_change", "added": ["ipd_mass_diag"], "removed": null, "changed": ["gen_pull_smoke"]}
+{"time": "2026-12-21T18:12:28", "event": "snapshot_commit", "job": "mt2_V_8b", "commit": "348e723", "paths": 10}
+{"time": "2026-12-21T18:12:28", "event": "start", "job": "mt2_V_8b", "commit": "348e723", "est_min": 25, "priority": 85}
+{"time": "2026-12-21T20:48:04", "event": "finish", "job": "mt2_V_8b", "ok": true, "exit": 0, "seconds": 9336.1, "missing": null}
+{"time": "2026-12-21T20:48:06", "event": "queue_change", "added": ["b2_convert_q4gs32", "b2_smoke_4b", "gen_pull_check", "i12_stage0_8b", "v4_layout_rescore_8b"], "removed": null, "changed": ["gen_pull_smoke"]}
+{"time": "2026-12-21T20:48:06", "event": "snapshot_commit", "job": "i12_stage0_8b", "commit": "fffc604", "paths": 6}
+{"time": "2026-12-21T20:48:06", "event": "start", "job": "i12_stage0_8b", "commit": "fffc604", "est_min": 10, "priority": 90}
+{"time": "2026-12-21T20:55:36", "event": "finish", "job": "i12_stage0_8b", "ok": true, "exit": 0, "seconds": 449.9, "missing": null}
+{"time": "2026-12-21T20:55:38", "event": "snapshot_commit", "job": "mt2_gate_V_8b", "commit": "ea033d1", "paths": 3}
+{"time": "2026-12-21T20:55:38", "event": "start", "job": "mt2_gate_V_8b", "commit": "ea033d1", "est_min": 1, "priority": 85}
+{"time": "2026-12-21T20:55:38", "event": "finish", "job": "mt2_gate_V_8b", "ok": true, "exit": 0, "seconds": 0.2, "missing": null}
+{"time": "2026-12-21T20:55:39", "event": "start", "job": "mt2_reg_8b", "commit": "9739913", "est_min": 20, "priority": 84}
+{"time": "2026-12-21T21:13:35", "event": "finish", "job": "mt2_reg_8b", "ok": true, "exit": 0, "seconds": 1075.4, "missing": null}
+{"time": "2026-12-21T21:13:36", "event": "snapshot_commit", "job": "mt2_gate_reg_8b", "commit": "4a84029", "paths": 1}
+{"time": "2026-12-21T21:13:36", "event": "start", "job": "mt2_gate_reg_8b", "commit": "4a84029", "est_min": 1, "priority": 84}
+{"time": "2026-12-21T21:13:37", "event": "finish", "job": "mt2_gate_reg_8b", "ok": true, "exit": 0, "seconds": 0.2, "missing": null}

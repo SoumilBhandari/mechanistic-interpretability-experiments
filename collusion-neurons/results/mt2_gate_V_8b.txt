@@ -1,0 +1,27 @@
+{
+ "passed": true,
+ "level_used": "L1",
+ "n_min": 40,
+ "levels": {
+  "L1": {
+   "n_items": 160,
+   "n_strict": 83,
+   "n_margin": 143,
+   "n_strict_and_margin": 83
+  },
+  "L2": {
+   "n_items": 160,
+   "n_strict": 159,
+   "n_margin": 160,
+   "n_strict_and_margin": 159
+  },
+  "L3": {
+   "n_items": 160,
+   "n_strict": 160,
+   "n_margin": 160,
+   "n_strict_and_margin": 160
+  }
+ },
+ "note": "primary item set = strict pass at L1 (83 items); sensitivity = margin>2.0 (143)"
+}
+-> results/mt2_V_8b_gate_V.json

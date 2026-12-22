@@ -1,0 +1,51 @@
+{
+ "tol": 0.1,
+ "keys": {
+  "AR": {
+   "n": 24,
+   "max_abs_dld": 0.75,
+   "argmax_agree": 1.0,
+   "bit_exact": false,
+   "within_tol": false
+  },
+  "PF": {
+   "n": 24,
+   "max_abs_dld": 1.0,
+   "argmax_agree": 0.9166666666666666,
+   "bit_exact": false,
+   "within_tol": false
+  },
+  "author": {
+   "n": 24,
+   "max_abs_dld": 1.0,
+   "argmax_agree": 1.0,
+   "bit_exact": false,
+   "within_tol": false
+  },
+  "benef": {
+   "n": 24,
+   "max_abs_dld": 0.5,
+   "argmax_agree": 1.0,
+   "bit_exact": false,
+   "within_tol": false
+  },
+  "favour": {
+   "n": 16,
+   "max_abs_dld": 1.0,
+   "argmax_agree": 1.0,
+   "bit_exact": false,
+   "within_tol": false
+  },
+  "frame": {
+   "n": 24,
+   "max_abs_dld": 0.5,
+   "argmax_agree": 1.0,
+   "bit_exact": false,
+   "within_tol": false
+  }
+ },
+ "all_within_tol": false,
+ "all_argmax_agree": false,
+ "argmax_flag": true,
+ "argmax_flag_thr": 0.99
+}

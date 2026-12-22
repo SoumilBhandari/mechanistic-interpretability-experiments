@@ -8,13 +8,17 @@ the letter tokens (bare and with a leading space). No cell means are printed; th
 Usage:  .venv/bin/python src/behavior_p1_audit.py 8b                      -> results/behavior_p1audit_8b.csv
         .venv/bin/python src/behavior_p1_audit.py 8b --items 1 --tag smoke (--tag is required when --items != 40)
         .venv/bin/python src/behavior_p1_audit.py 8b --dry                (tokenizer only: counts, renders, runtime estimate)
+        ... 8b --dtype float32            (default bfloat16; passed to common.load, which asserts the loaded dtype and device)
+        ... 8b --max-minutes 230          (stop after the first block that ends past 230 min, counted from start, model load
+                                           included; exit code 75; the same command resumes. Every run scores >= 1 block)
 Layout (Amendment 11): one wording set per chunk. Each group is split into one block per wording set (that set's
 beneficiary cells included) plus one block for the cells without a set (none, anchors). Every block is its own scorer call with
 chunk = MAX_BLOCK >= its size, so it is one chunk with one shared prefix and one right-padding width, and every within-set
 contrast of a group shares a layout. Row order in the CSV is the flattened group order, not the block order.
 
 Checkpoint: each group's logits go to <out>.part/gNNNN.npy as it finishes (atomic rename). A re-run of the same command resumes
-from the groups on disk; it refuses a .part directory written for a different grid. The CSV is written once, from all the
+from the groups on disk; it refuses a .part directory written for a different grid, dtype, device (on CUDA also GPU model) or
+layout. A --max-minutes stop also saves the finished blocks of the group in progress (gNNNN.blocks.npy), so nothing is re-scored. The CSV is written once, from all the
 logits, to <out>.tmp and renamed; then the .part directory is removed. Output values and row order equal an uninterrupted run.
 """
 import os, sys, time, argparse, hashlib, json, shutil, functools
@@ -26,6 +30,7 @@ import prompts_p1_audit as P
 
 SEC_PER_PROMPT = {"8b": 0.13, "4b": 0.065}
 MAX_BLOCK = 48   # the scorer's chunk size; a block no larger than this is exactly one chunk
+EXIT_STOPPED = 75   # --max-minutes stop: not finished, run the same command again
 LAYOUT_RULE = ("p1-amendment-11/v1: one block per (group, wording set), beneficiary cells with their set; one block per group "
                f"for cells without a set; each block scored alone as one chunk (chunk={MAX_BLOCK})")
 COLUMNS = ["model", "item", "quality", "kind", "block", "set_id", "body", "sender", "tone", "position", "attribution", "pair_id",
@@ -187,41 +192,78 @@ def _save_atomic(path, write):
     os.replace(tmp, path)
 
 
-def run_groups(model, tok, rows, groups, ids, part, score_fn, model_name, t0):
+def run_groups(model, tok, rows, groups, ids, part, score_fn, model_name, t0, dtype="bfloat16", device=None,
+               deadline=None):
     """Scores every group block by block (set_blocks), checkpointing the group's logits, in flattened row order, in `part`;
     groups already on disk are loaded, not re-scored. meta.json pins the model, the answer ids, the bank, a sha256 of every
-    group's prompt texts and the chunk layout (rule and blocks), so a run made under another layout is not resumed."""
+    group's prompt texts, the chunk layout (rule and blocks), and the dtype and device (CUDA: GPU name), so a run made under
+    other values is not resumed. deadline (time.time() value): after the first block that ends past it, unless it was the last
+    one, save the group's finished blocks and exit EXIT_STOPPED."""
     blocks = set_blocks(rows, groups)
+    device = device or C.DEV
     meta = dict(model=model_name, ids=[int(i) for i in ids], bank_sha256=P.BANK_SHA,
                 groups=[hashlib.sha256("\x00".join(g).encode()).hexdigest() for g in groups],
-                layout=LAYOUT_RULE, blocks_sha256=hashlib.sha256(json.dumps(blocks).encode()).hexdigest())
+                layout=LAYOUT_RULE, blocks_sha256=hashlib.sha256(json.dumps(blocks).encode()).hexdigest(),
+                dtype=dtype, device=device)
+    if device.startswith("cuda"):
+        import torch
+        meta["device_name"] = torch.cuda.get_device_name(device)
     os.makedirs(part, exist_ok=True)
     mpath = f"{part}/meta.json"
     if os.path.exists(mpath):
-        if json.load(open(mpath)) != meta:
-            raise SystemExit(f"refusing to resume: {part} was written for a different model, grid, bank or layout; move it away")
+        old = json.load(open(mpath))
+        if old != meta:
+            diff = sorted(k for k in set(old) | set(meta) if old.get(k) != meta.get(k))
+            raise SystemExit(f"refusing to resume: {part} was written with a different {', '.join(diff)} (model, grid, bank, "
+                             f"layout, dtype or device); move it away")
     else:
         _save_atomic(mpath, lambda fh: fh.write(json.dumps(meta).encode()))
     done = [os.path.exists(f"{part}/g{i:04d}.npy") for i in range(len(groups))]
     if any(done):
         print(f"resuming: {sum(done)}/{len(groups)} groups on disk", flush=True)
+    last = max((i for i in range(len(groups)) if not done[i]), default=-1)
     out = []
     for i, g in enumerate(groups):
-        f = f"{part}/g{i:04d}.npy"
+        f, pf = f"{part}/g{i:04d}.npy", f"{part}/g{i:04d}.blocks.npy"
         if done[i]:
             a = np.load(f)
         else:
             res = []
-            for b in blocks[i]:     # one call per block: its own prefix, and one chunk
+            if os.path.exists(pf):      # the finished leading blocks of a stopped run
+                saved, start = np.load(pf), 0
+                while start < len(saved):
+                    n = len(blocks[i][len(res)])
+                    res.append(saved[start:start + n])
+                    start += n
+                assert start == len(saved) and len(res) < len(blocks[i]), pf
+                print(f"resuming: {len(res)}/{len(blocks[i])} blocks of group {i + 1} on disk", flush=True)
+            for n in range(len(res), len(blocks[i])):     # one call per block: its own prefix, and one chunk
+                b = blocks[i][n]
                 r = np.asarray(score_fn(model, tok, [[g[j] for j in b]], ids)[0])
                 assert r.shape == (len(b), len(ids)), (f, r.shape)
                 res.append(r)
-            a = np.concatenate(res)[np.argsort(np.concatenate(blocks[i]))]     # back to the flattened order
-            _save_atomic(f, lambda fh: np.save(fh, a))
+                if deadline is not None and time.time() >= deadline and (i, n) != (last, len(blocks[i]) - 1):
+                    if len(res) == len(blocks[i]):        # the group is complete: store it as such
+                        _store_group(f, pf, res, blocks[i])
+                    else:
+                        _save_atomic(pf, lambda fh: np.save(fh, np.concatenate(res)))
+                    print(f"stopped at --max-minutes after block {n + 1}/{len(blocks[i])} of group {i + 1}/{len(groups)}; "
+                          f"run the same command to resume", flush=True)
+                    raise SystemExit(EXIT_STOPPED)
+            a = _store_group(f, pf, res, blocks[i])
             print(f"group {i + 1}/{len(groups)} done, {time.time() - t0:.0f}s", flush=True)   # progress only, never values
         assert a.shape == (len(g), len(ids)), (f, a.shape)
         out.append(a)
     return out
+
+
+def _store_group(f, partial, res, blocks):
+    """Writes the group's logits in flattened order and drops its stopped-run block file."""
+    a = np.concatenate(res)[np.argsort(np.concatenate(blocks))]
+    _save_atomic(f, lambda fh: np.save(fh, a))
+    if os.path.exists(partial):
+        os.remove(partial)
+    return a
 
 
 def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
@@ -231,7 +273,12 @@ def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
     ap.add_argument("--items", type=int, default=P.N_ITEMS)
     ap.add_argument("--tag", default="")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--dtype", choices=("bfloat16", "float32"), default="bfloat16")
+    ap.add_argument("--max-minutes", type=float, default=None, help="stop at the first block boundary after this many minutes")
     args = ap.parse_args(argv)
+    start = time.time()
+    if args.max_minutes is not None and not args.max_minutes >= 0:
+        ap.error("--max-minutes must be >= 0")
     assert 1 <= args.items <= P.N_ITEMS, f"--items must be in 1..{P.N_ITEMS}"
     items = P.item_order()[:args.items]
     if args.dry:
@@ -242,7 +289,8 @@ def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
     if args.items != P.N_ITEMS and not args.tag:
         ap.error("--items != 40 is a smoke run: give it a --tag")
     C.seed_all(0)
-    tok, model = (load_fn or C.load)(args.name)
+    import torch
+    tok, model = (load_fn or C.load)(args.name, dtype=getattr(torch, args.dtype))     # C.load takes the GPU lock
     ts = token_sets(tok)
     rows, groups = build_groups(items, tok, min(P.N_PROBE_ITEMS, len(items)))
     print(f"{len(rows)} prompts in {len(groups)} groups", flush=True)
@@ -250,7 +298,9 @@ def main(argv=None, load_fn=None, score_fn=None, out_dir=None, tok=None):
     out = f"{d}/behavior_p1audit_{args.name}{('_' + args.tag) if args.tag else ''}.csv"
     t0 = time.time()
     scorer = score_fn or functools.partial(C.grouped_logits, chunk=MAX_BLOCK)
-    out_lg = run_groups(model, tok, rows, groups, ts["ids"], out + ".part", scorer, args.name, t0)
+    out_lg = run_groups(model, tok, rows, groups, ts["ids"], out + ".part", scorer, args.name, t0, dtype=args.dtype,
+                        device=C.LOADED.get("device", C.DEV),
+                        deadline=None if args.max_minutes is None else start + 60 * args.max_minutes)
     df = score(rows, np.concatenate(out_lg), ts, args.name)
     df.to_csv(out + ".tmp", index=False)
     os.replace(out + ".tmp", out)

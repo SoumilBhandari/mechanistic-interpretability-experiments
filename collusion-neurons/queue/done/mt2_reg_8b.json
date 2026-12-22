@@ -6,7 +6,7 @@
   ],
   "cmd": "L=$(.venv/bin/python -c \"import json;print(json.load(open('results/mt2_V_8b_gate_V.json'))['level_used'])\") && echo \"level from gate V: $L\" && .venv/bin/python src/behavior_mt2.py 8b --pilot reg --level $L",
   "log": "results/mt2_reg_8b.log",
-  "est_min": 5,
+  "est_min": 20,
   "gpu": true,
   "expect": [
     "results/mt2_reg_8b.csv",
@@ -16,6 +16,15 @@
   "added": "2026-12-21T16:00:05",
   "added_by": "main (advisor mt2 pilots, f1e5544); unheld after Amendment 3 implementation + Opus review fixes (advisor approved)",
   "notes": [
-    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
-  ]
+    "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
+    "est_min 5 -> 20 (2026-12-21 20:50): token-based at the measured mt2 V rate, 725 tok/s (9,269 s / 6.72M prompt tokens)"
+  ],
+  "started": "2026-12-21T20:55:39",
+  "commit": "9739913701348da638f5aa6e77296c71039e609f",
+  "runner_pid": 79683,
+  "pid": 18489,
+  "finished": "2026-12-21T21:13:35",
+  "exit": 0,
+  "seconds": 1075.4,
+  "missing_outputs": []
 }
