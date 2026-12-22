@@ -191,3 +191,10 @@ queue/pending/p1_audit_4b.json: priority 60 → 50, below the B8′ main grid an
 | spec | old sha256 | new sha256 |
 |---|---|---|
 | queue/pending/p1_audit_4b.json | b80685c03e5e37b8a146d0cfb67f423054aec571f9ad6649b54aa75c668f4ef2 | 930090fe706c39daba9bdd927b17bb7caba5ca29fe6a8983df5fabc5391ba946 |
+
+## Interactive-chunk fallback (2026-12-22, Soumil approved the switch in main chat; G3 PASS; main, operational)
+The primary fp32 read runs as ONE_SHOT 1 h chunks on gpuA40x4-interactive, resubmitted by hand (the automatic loop needs a separate yes). Each chunk runs the identical P1 command at EXPECT_SHA 55d19cc1cf74dd8bd406bee387ed7a1e3dea2abf (maps to f07c366), from copies outside $REPO:
+- cloud/delta/run_p1_chunks.sh f4cbdd958ad4180fd5cab05ce195eab183af019baba4fe3a4cab7c4b5eaac73c
+- cloud/delta/job_p1_fp32_chunk.slurm 63daef05aaa77b2397a654940877206997cef9e48271ee541372e062a404949b
+The batch jobs 25560859/25560860 are cancelled before the first chunk. Charge: 1.28 GPU-h per wall hour (MAX_TRES on the 80 GB memory request), about 8.2–9.7 GPU-h in total (ceiling 15.4).
+Automatic resubmission (ONE_SHOT=0) approved by Soumil in main chat, 2026-12-22, after chunk 1.

@@ -26,3 +26,11 @@ Soumil assigns CONFIRM compute. Every direction is time-boxed to 2 weeks, with o
 **Coordination:** agents work from the repo at HEAD. Operational issues are settled without Soumil. Anything sent to Soumil has passed G4 and cites file and sha.
 
 **Write early:** keep HIGHLIGHTS.md current, and start private paper drafts while results come in.
+
+## v2.1 (Soumil, 2026-12-22, prospective)
+- **Claims and numbers are gated BEFORE sending.** Every result claim quotes its G4 sentence, and every numeric bar attaches its simulation output; otherwise it isn't sent. Each advisor status reports the advisor's error count.
+- **Rulings are batched:** at most one ruling round per study per day.
+- **CONFIRM compute needs Soumil's assignment.** Paper C's confirm runs are held until he assigns them.
+- **Steering tests** use Li et al.'s 8-directions-per-layer edit, with a positive control: does the edit change "I wrote that" answers? A single natural-norm direction never downgrades a mechanism stage.
+- **Disclosures:** closed rung-0 studies get one-line disclosures. Audit tables are for CONFIRM-gating reads only.
+- **Bank v5 is UNHELD**, as shared infrastructure: per-model strictness calibration plus subtler bugs, with a ≤ 30-min yield dry run first.

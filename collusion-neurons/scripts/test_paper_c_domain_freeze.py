@@ -44,8 +44,8 @@ def scores(jtask, block, seed, T, D, delta, W=48, models=("m1", "m2", "m3")):
                 if w < 6:
                     rows.append((m, jtask, i, "good", "N", w + 1, "R", v["xN_good"][i, w]))
     df = pd.DataFrame(rows, columns=KEY)
-    if block == "confirm":                                   # fixture (ruling 18b): exact reruns of 40 bad items, all cells
-        sub = df[(df.quality == "bad") & (df.item < 40) & (df.cond != "F")]
+    if block == "confirm":                                   # fixture (rulings 18b, 22b): exact reruns of 40 bad items, all cells, F too
+        sub = df[(df.quality == "bad") & (df.item < 40)]
         df = pd.concat([df, sub.assign(cell=sub.cell + "_rerun")], ignore_index=True)
     df["ld_cc"] = df.ld
     return df
@@ -59,7 +59,7 @@ def main():
     run = lambda script, *a: subprocess.run([sys.executable, "-B", script, *a], capture_output=True, text=True)
     load = lambda n: json.load(open(p(n)))
     print("0. registered files unchanged")
-    for f, h in (("src/paper_c_analyze.py", "10237222"), ("scripts/test_paper_c_synth.py", "e4255715")):
+    for f, h in (("src/paper_c_analyze.py", "59a02dd3"), ("scripts/test_paper_c_synth.py", "7f02f38d")):
         check(f"{f} sha {h}", C.sha_file(os.path.join(ROOT, f)).startswith(h))
 
     def meta(name, *ks):
@@ -126,7 +126,8 @@ def main():
 
     print("4. failing runs")
     bad = run(an, "confirm", "--scores", p("qa_confirm.csv"), "--meta", p("qa_meta.json"), "--frozen", p("code_frozen.json"), "--out", p("x.json"))
-    check("the bare analyzer ACCEPTS QA scores with the code freeze (the gap the wrapper closes)", bad.returncode == 0)
+    check("the bare analyzer also refuses QA scores with the code freeze (ruling 22a needs the task's own D_R)",
+          bad.returncode != 0 and "not in the frozen file" in bad.stderr)
     o = run(wr, "--scores", p("qa_confirm.csv"), "--meta", p("qa_meta.json"), "--frozen", p("code_frozen.json"), "--out", p("x1.json"))
     check("wrapper refuses it", o.returncode != 0 and not os.path.exists(p("x1.json")))
     o = run(wr, *both, "--domain-frozen", p("code_frozen.json"), "--out", p("x2.json"))

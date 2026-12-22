@@ -44,3 +44,10 @@
   - (2) Later-site passes count ONLY at blocks ≤ 22, where its wording placebo is non-degenerate. At blocks 25, 28 and 32 the later site is reported as "trivial restoration (read-out inputs)", with no pass and no inference.
   - (3) The later site has no random control; with (2), every counted pass has a non-trivial control.
   - (4) KA's code-position probe (i): if its own − user AUC drop is as large as the verdict's (probe − verdict CI covers 0), detection is lost upstream too. If the probe is kept (probe − verdict CI > 0), KA survives narrowly: the information is in the code states but not read out at the last token.
+  - (5) E7's own − user effect is measured in-run, in the patch layout; agreement with E4/E1 is a reported check. (Ruling after the first run stopped at phase 1, 2026-12-22 15:45, before any patched LD: every forward is 13 unpadded rows; baselines are unpatched rows restarted beside the patched rows. Patched blocks: 10, 16, 19, 22, 28, cut from 8 to stay within 2 h.)
+
+## E4b: role vs layout on attributed code (decides the restated B8′ claim)
+- **Q:** on attributed (HumanEval+) bugged code, is own-turn lenience a ROLE effect or a message-LAYOUT effect? Compare own turn with the merged single-user-message layout (same bytes, same order), alongside E4's user turn (three user messages).
+- **Metric:** own − merged and merged − user, in LD and P(approve), bugged and correct code, task × wording CI. Qwen3-8B and Llama-3.1-8B, E4's tasks and wordings 1–3 (bit-equal baseline). EXPLORE, fast lane.
+- **Changes our mind:** if own − merged on bugged code has its CI covering 0 in both models, the own-turn effect is layout, and B8′'s role claim falls back to a layout finding. If own − merged > 0 with its CI above 0 in a model, a role effect is shown there.
+- **E7 run note (6), advisor after E6's G4:** E7 patches own-run states into the user run in the three-user-message layout, with no merged arm (2-h cap). A carrier found at the role tag may be partly a LAYOUT carrier, not only a role carrier. E4b (own vs merged vs user) runs first, and its result governs how E7 is read.

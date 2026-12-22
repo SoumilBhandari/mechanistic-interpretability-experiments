@@ -7,8 +7,14 @@ differ at one token (the role tag, index r). Sites (same indices in both prompts
   code  = the code message's tokens (starts at r+2)
   later = every token after the code, including the last one (where LD is read)
 A patch replaces (or adds to) the USER run's residual at the OUTPUT of one decoder block at one site; the LD is then read.
-The run restarts from the cached user states of that block, through the remaining blocks only (same arithmetic as a full
-forward: an unpatched or self-patched restart returns the user LD).
+The run restarts from the cached user states of that block, through the remaining blocks only.
+
+ONE LAYOUT (advisor 2026-12-22, after the first run stopped): MPS bf16 LD depends on the batch layout (the batch-1
+forward gave 6.1318 where E4's 20-row padded batch gave 6.7114). So EVERY forward of this job, full or restarted, is a
+batch of exactly PATCH_BATCH unpadded rows of one token length, and every fraction restored uses the user and own LD of
+unpatched rows restarted beside the patched rows. Hard gate: the restarted unpatched user LD equals the full forward's
+in the same layout (1e-3). Agreement with E4 / E1 is REPORTED, not required. A layout check at job start records the LD of
+a few prompts under several layouts.
 
 Conditions per block:
   code, role : real (own states) | shuf1..5 (add own-minus-user of ANOTHER task, cyclic shift k in sha order; code diffs
@@ -17,6 +23,8 @@ Conditions per block:
   later      : real | placebo (user-run states of the NEXT wording (cyclic) of the same task, aligned from the end)
 The wording placebo is the IDENTITY at code and role positions (both precede the wording; causal attention), so it is not
 run there; the job records how far the donor states really are (meta.wording_identity_max_rel).
+Card run note (2) is coded: a later-site cell above block 22 gets status "trivial restoration (read-out inputs)" and
+every flag False; its fractions are still reported.
 """
 import contextlib, hashlib, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,15 +33,22 @@ import pandas as pd
 import explore_e14_lib as E
 import explore_e4_ka as E4
 
-LAYERS = (4, 10, 16, 19, 22, 25, 28, 32)   # 0-based block outputs of 36; a subset (budget), chosen before any run
+LAYERS = (10, 16, 19, 22, 28)              # 0-based block outputs of 36; a subset (budget), chosen before any E7 LD was read
 PROBE_LAYER = 22
 N_FIT = 82                                 # E4's split: the other 81 tasks are patched
 N_WORDINGS = 3
 N_SHUF, N_RAND = 5, 5
 SITES = ("code", "role", "later")
-CAP_S = 115 * 60                           # stop starting new (wording, task) units after this many seconds of the job
-LD_TOL = 1e-3                              # against E4 / E1 CSVs: fp32 summation noise only (measured max is recorded)
-RESTART_TOL = 0.05                         # restart / all-site patch against the single forwards
+LATER_MAX_BLOCK = 22                       # card run note (2): later-site passes count only at blocks <= 22
+TRIVIAL = "trivial restoration (read-out inputs)"
+PATCH_BATCH = 13                           # rows of EVERY forward (the 2 baseline + 24 condition rows = 2 batches)
+CAP_S = 115 * 60                           # no task starts unless it is predicted to end by this many seconds of the job
+CAP_SAFETY = 1.5                           # prediction = this x the task's tokens x the measured phase-2 seconds per token
+LD_TOL = 1e-3                              # E4 / E1 agreement: rows above it are counted and reported
+RESTART_TOL = 1e-3                         # HARD: restarted unpatched user LD against the full forward, same layout
+ALL_SITES_TOL = 0.05                       # HARD: patching all three sites gives the own run's LD
+LAYOUT_BATCHES = (1, 2, 23)                # layout check: copies of one prompt, beside PATCH_BATCH and E4's padded 20
+LAYOUT_TASKS = 4
 NAME = "explore_e7_patch_qwen"
 E4_CSV = os.path.join(E.RES, "explore_e4_ka_qwen.csv")
 E1_CSV = os.path.join(E.RES, "explore_e1_steer_qwen.csv")
@@ -106,22 +121,73 @@ def tail(model, layer):
         model.model.layers = full
 
 
-def restart_lds(model, layer, x, head):
+def restart_lds(model, layer, x, head, batch):
+    """LD of every row of x [n, T, d], restarted after `layer` in batches of exactly `batch` rows (last row repeated)."""
     import torch
+    n = x.shape[0]
+    if n % batch:
+        x = torch.cat([x, x[-1:].repeat(batch - n % batch, 1, 1)])
+    out = []
     with tail(model, layer), torch.no_grad():
-        h = model.model(inputs_embeds=x, use_cache=False).last_hidden_state[:, -1]
-    return (h.float() @ head).cpu().numpy().astype(np.float64)
+        for c in range(0, x.shape[0], batch):
+            h = model.model(inputs_embeds=x[c:c + batch], use_cache=False).last_hidden_state[:, -1]
+            out.append((h.float() @ head).cpu().numpy())
+    return np.concatenate(out).astype(np.float64)[:n]
 
 
-def forward(model, prompt, layers, head):
-    """One unpadded forward. -> (LD, {layer: [T, d] block output, on device, model dtype})."""
+def forward(model, prompts, layers, head, batch):
+    """One full forward of exactly `batch` unpadded rows: copies of 1 or 2 prompts of equal length, in contiguous groups.
+    -> (per prompt: (LD of its first row, {layer: [T, d] block output of that row}), largest |LD - LD| between copies)."""
     import torch
     dev = next(model.parameters()).device
+    assert len({len(p["ids"]) for p in prompts}) == 1 and batch >= len(prompts)
+    which = [k * len(prompts) // batch for k in range(batch)]
     with E.Capture(model, layers) as cap, torch.no_grad():
-        h = model.model(input_ids=torch.tensor([prompt["ids"]], device=dev), use_cache=False).last_hidden_state
-    ld = float((h[:, -1].float() @ head)[0])          # matrix-vector, the form E1 / E4 used
-    assert np.isfinite(ld)
-    return ld, {l: cap.out[l][0] for l in layers}
+        h = model.model(input_ids=torch.tensor([prompts[i]["ids"] for i in which], device=dev),
+                        use_cache=False).last_hidden_state
+    lds = (h[:, -1].float() @ head).cpu().numpy().astype(np.float64)
+    assert np.isfinite(lds).all()
+    out, spread = [], 0.0
+    for i in range(len(prompts)):
+        rows = [k for k in range(batch) if which[k] == i]
+        spread = max(spread, float(np.abs(lds[rows] - lds[rows[0]]).max()))
+        out.append((float(lds[rows[0]]), {l: cap.out[l][rows[0]].clone() for l in layers}))
+    return out, spread
+
+
+def layout_check(model, tok, tasks, head, batch, ref=None):
+    """Same prompt (neutral user turn, wording 1), several batch layouts, including E4's own (20 wordings, right-padded).
+    -> rows and, per layout, the max |LD - E4 CSV| and max |LD - E4 layout in this run|."""
+    rows = []
+    for it in tasks:
+        for q in ("correct", "bug"):
+            P = [E.build_prompt(tok, it, q, text, "user") for text in E.P.WORDINGS]
+            ld = {"e4_layout_padded20": float(E4.states_and_ld(model, P, [0])[1][0])}
+            for b in sorted(set(LAYOUT_BATCHES) | {batch}):
+                ld[f"copies{b}"] = forward(model, [P[0]], [], head, b)[0][0][0]
+            key = (str(it["task_id"]), q, "neutral", 1)
+            rows.append(dict(task_id=key[0], quality=q, ld=ld, e4_csv=None if ref is None else ref[key]))
+    summary = {}
+    for name in rows[0]["ld"]:
+        summary[name] = dict(
+            max_abs_vs_e4_csv=None if ref is None else max(abs(r["ld"][name] - r["e4_csv"]) for r in rows),
+            max_abs_vs_e4_layout_this_run=max(abs(r["ld"][name] - r["ld"]["e4_layout_padded20"]) for r in rows))
+    return dict(summary=summary, rows=rows)
+
+
+def past_cap(elapsed, tokens, tok_done, sec_done, cap_s, safety=CAP_SAFETY):
+    """QR: start the next task only if it is predicted to end by cap_s (rate measured on the finished phase-2 tasks),
+    so the cap bounds the wall time whatever the unmeasured 13-row rate is."""
+    pred = safety * tokens * sec_done / tok_done if tok_done else 0.0
+    return elapsed + pred > cap_s
+
+
+def agreement(diffs):
+    """{key: |in-run LD - CSV LD|} -> reported check."""
+    x = np.array(list(diffs.values()), dtype=np.float64)
+    if not len(x):
+        return dict(n=0)
+    return dict(n=int(len(x)), max_abs=float(x.max()), mean_abs=float(x.mean()), n_over_1e3=int((x > LD_TOL).sum()))
 
 
 def ld_reference():
@@ -148,11 +214,13 @@ def summarize(df, B=2000):
     per = df.groupby(["layer", "site", "kind", "k", "task_id"])[["num", "den", "absnum"]].mean()
     tasks = sorted(df.task_id.unique())
     W = E.boot_weights(len(tasks), B, 0)
-    base = df.drop_duplicates(["task_id", "wording"]).groupby("task_id")[["den", "ld_user", "ld_own"]].mean()
+    # in-run baselines are restarted per block, so average over blocks as well as wordings
+    base = df.drop_duplicates(["task_id", "wording", "layer"]).groupby("task_id")[["den", "ld_user", "ld_own"]].mean()
     res = dict(n_tasks=len(tasks), denominator_own_minus_user_ld=E.mean_ci(base.den.loc[tasks].values, B),
                mean_ld_user=float(base.ld_user.mean()), mean_ld_own=float(base.ld_own.mean()), cells=[])
     for (layer, site), g in df.groupby(["layer", "site"]):
-        cell = dict(layer=int(layer), site=site, fraction_restored={}, real_minus_control={})
+        cell = dict(layer=int(layer), site=site, fraction_restored={}, real_minus_control={},
+                    own_minus_user_ld=float(g.den.mean()))
         draws = {}
         for kind in ("real", "shuf", "rand", "placebo"):
             ks = sorted(g.k[g.kind == kind].unique())
@@ -177,10 +245,13 @@ def summarize(df, B=2000):
         # task-general part of the own-user difference, so real - shuf ~ 0 wherever the carrier is task-general (the
         # role tag): "above all controls" tests task specificity, not localisation. Both are reported; the advisor rules.
         null = cell["real_minus_control"]["rand" if site in ("code", "role") else "placebo"]["ci95"][0] > 0
-        cell["flags"] = dict(point_ge_half_and_above_controls=bool(real["frac"] >= 0.5 and above),
-                             ci_low_ge_half_and_above_controls=bool(real["ci95"][0] >= 0.5 and above),
-                             point_ge_half_and_above_null=bool(real["frac"] >= 0.5 and null),
-                             ci_low_ge_half_and_above_null=bool(real["ci95"][0] >= 0.5 and null))
+        # card run note (2): above block 22 the later site is reported as trivial restoration, never a pass
+        ok = not (site == "later" and layer > LATER_MAX_BLOCK)
+        cell["status"] = "counted" if ok else TRIVIAL
+        cell["flags"] = dict(point_ge_half_and_above_controls=bool(ok and real["frac"] >= 0.5 and above),
+                             ci_low_ge_half_and_above_controls=bool(ok and real["ci95"][0] >= 0.5 and above),
+                             point_ge_half_and_above_null=bool(ok and real["frac"] >= 0.5 and null),
+                             ci_low_ge_half_and_above_null=bool(ok and real["ci95"][0] >= 0.5 and null))
         res["cells"].append(cell)
     return res
 
@@ -218,7 +289,9 @@ def read_probe(means, tasks_fit, tasks_test, ref=None, B=2000):
 
 # ---------------------------------------------------------------- run
 def run(items, model, tok, ref=None, out_dir=E.RES, scratch=E.SCRATCH, layers=LAYERS, probe_layer=PROBE_LAYER,
-        n_fit=N_FIT, n_wordings=N_WORDINGS, n_shuf=N_SHUF, n_rand=N_RAND, cap_s=CAP_S, B=2000, name=NAME):
+        n_fit=N_FIT, n_wordings=N_WORDINGS, n_shuf=N_SHUF, n_rand=N_RAND, cap_s=CAP_S, B=2000, name=NAME,
+        batch=PATCH_BATCH):
+    import json, torch
     E.check_ids(tok)
     # tail() slices model.model.layers, and Qwen3Model picks each layer's mask by its index in that slice
     assert len(set(model.config.layer_types)) == 1, "mixed attention types: tail() would pick the wrong masks"
@@ -229,112 +302,121 @@ def run(items, model, tok, ref=None, out_dir=E.RES, scratch=E.SCRATCH, layers=LA
     assert n_shuf < len(test), "a derangement needs more tasks than shifts"
     wordings = E.P.WORDINGS[:n_wordings]
     assert n_wordings >= 2, "the placebo needs a second wording"
+    assert batch >= 2
     head = E.head_diff(model)
     all_layers = sorted(set(layers) | {probe_layer})
     conds = conditions(n_shuf, n_rand)
     t0 = time.time()
-    check = dict(n=0, max_abs=0.0)
+    os.makedirs(scratch, exist_ok=True)
+    stamp = time.strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
+    vs = dict(E4={}, E1={})                  # |in-run full-forward LD - CSV|, one entry per prompt
 
-    def same_as_ref(ld, key):
+    def note(ld, tid, q, arm, w):
         if ref is None:
             return
-        d = abs(ld - ref[key])
-        check["n"], check["max_abs"] = check["n"] + 1, max(check["max_abs"], d)
-        assert d <= LD_TOL, f"LD differs from the E4/E1 CSV at {key}: {ld} vs {ref[key]}"
+        vs["E4"][(tid, q, arm, w)] = abs(ld - ref[(tid, q, arm, w)])
+        if q == "bug" and arm == "neutral" and (tid, q, "e1", w) in ref:
+            vs["E1"][(tid, w)] = abs(ld - ref[(tid, q, "e1", w)])
 
     for it in test:                          # alignment asserted for every pair before any forward
         for q in ("correct", "bug"):
             for text in wordings:
                 sites(*E.swap_pair(tok, it, q, text))
 
-    # phase 1: every baseline LD (checked against E4 / E1), the donors' differences, the probe's code means
+    layout = layout_check(model, tok, test[:LAYOUT_TASKS], head, batch, ref)
+    E.write_json(os.path.join(scratch, f"{name}_layout_{stamp}.json"), layout)
+    print("layout check " + json.dumps(layout["summary"]), flush=True)
+
+    # phase 1: the donors' differences and the probe's code means, all in the run's one layout
     ids = [str(i["task_id"]) for i in test]
-    base, diffs, means = {}, {}, {}
+    diffs, means, spread = {}, {}, 0.0
     for k, (tid, it) in enumerate(zip(ids, test)):
         for q in ("correct", "bug"):
-            for w, text in enumerate(wordings if q == "bug" else wordings[:1], 1):
-                pair = E.swap_pair(tok, it, q, text)
-                pos = sites(*pair)
-                st = {}
-                for turn, arm, p in zip(("user", "own"), ("neutral", "own"), pair):
-                    ld, st[turn] = forward(model, p, all_layers, head)
-                    same_as_ref(ld, (tid, q, arm, w))
-                    if q == "bug":
-                        base[(tid, w, turn)] = ld
-                        if turn == "user":
-                            same_as_ref(ld, (tid, q, "e1", w))
-                    if w == 1:
-                        a, b = pos["code"]
-                        means[(tid, q, turn)] = st[turn][probe_layer][a:b].float().mean(0).cpu().numpy()
-                if q == "bug" and w == 1:
-                    for s in ("code", "role"):
-                        a, b = pos[s]
-                        for l in layers:
-                            diffs[(tid, s, l)] = (st["own"][l][a:b].float() - st["user"][l][a:b].float()).cpu().numpy()
+            pair = E.swap_pair(tok, it, q, wordings[0])
+            pos = sites(*pair)
+            got, sp = forward(model, list(pair), all_layers if q == "bug" else [probe_layer], head, batch)
+            spread = max(spread, sp)
+            a, b = pos["code"]
+            for turn, arm, (ld, st) in zip(("user", "own"), ("neutral", "own"), got):
+                note(ld, tid, q, arm, 1)
+                means[(tid, q, turn)] = st[probe_layer][a:b].float().mean(0).cpu().numpy()
+            if q == "bug":
+                for s in ("code", "role"):
+                    a, b = pos[s]
+                    for l in layers:
+                        diffs[(tid, s, l)] = (got[1][1][l][a:b].float() - got[0][1][l][a:b].float()).cpu().numpy()
         if k % 20 == 0:
             print(f"phase1 test {k + 1}/{len(test)} {time.time() - t0:.0f}s", flush=True)
     for it in fit:
         tid = str(it["task_id"])
         for q in ("correct", "bug"):
             p = E.build_prompt(tok, it, q, wordings[0], "user")
-            ld, st = forward(model, p, [probe_layer], head)
-            same_as_ref(ld, (tid, q, "neutral", 1))
+            ((ld, st),), sp = forward(model, [p], [probe_layer], head, batch)
+            spread = max(spread, sp)
+            note(ld, tid, q, "neutral", 1)
             a, b = p["span"]
             means[(tid, q, "user")] = st[probe_layer][a:b].float().mean(0).cpu().numpy()
-    os.makedirs(scratch, exist_ok=True)
-    stamp = time.strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
     mk = sorted(means)
     np.savez(os.path.join(scratch, f"{name}_codemeans_{stamp}.npz"), keys=np.array(["|".join(k) for k in mk]),
              means=np.stack([means[k] for k in mk]))
-    print(f"phase1 done {time.time() - t0:.0f}s; LD rows checked {check['n']}, max |diff| {check['max_abs']:.2e}",
-          flush=True)
+    print(f"phase1 done {time.time() - t0:.0f}s; vs E4 {agreement(vs['E4'])}; copy spread {spread:.2e}", flush=True)
 
-    # phase 2: patching. Wordings outer, so a time cap still leaves every task with the earlier wordings.
+    # phase 2: patching. Tasks outer, so every finished task has all wordings (the cyclic placebo stays balanced).
     partial = os.path.join(scratch, f"{name}_rows_{stamp}.csv")
-    rows, restart, identity, done, capped = [], dict(restart=0.0, all_sites=0.0), dict(code=0.0, role=0.0), {}, False
-    for w, text in enumerate(wordings, 1):
-        for j, (tid, it) in enumerate(zip(ids, test)):
-            if time.time() - t0 > cap_s:
-                capped = True
-                break
-            u, a = E.swap_pair(tok, it, "bug", text)
-            pos = sites(u, a)
-            ld_u, hu = forward(model, u, layers, head)
-            ld_o, ho = forward(model, a, layers, head)
-            donor_w = w % n_wordings + 1
-            _, hd = forward(model, E.build_prompt(tok, it, "bug", wordings[donor_w - 1], "user"), layers, head)
-            assert abs(ld_u - base[(tid, w, "user")]) <= LD_TOL and abs(ld_o - base[(tid, w, "own")]) <= LD_TOL
+    rows, identity, done, capped = [], dict(code=0.0, role=0.0), 0, False
+    restart = dict(user=0.0, own=0.0, all_sites=0.0)
+    tok_done, sec_done = 0, 0.0
+    for j, (tid, it) in enumerate(zip(ids, test)):
+        pairs = [E.swap_pair(tok, it, "bug", text) for text in wordings]
+        tokens = sum(len(p[0]["ids"]) for p in pairs)
+        if past_cap(time.time() - t0, tokens, tok_done, sec_done, cap_s):
+            capped = True
+            print(f"time cap: stopped after {done}/{len(test)} tasks", flush=True)
+            break
+        t1 = time.time()
+        runs = []                            # per wording: positions, user (LD, states), own (LD, states)
+        for w, pair in enumerate(pairs, 1):
+            got, sp = forward(model, list(pair), layers, head, batch)
+            spread = max(spread, sp)
+            for arm, (ld, _) in zip(("neutral", "own"), got):
+                note(ld, tid, "bug", arm, w)
+            runs.append((sites(*pair), got[0], got[1]))
+        new = []
+        for w, (pos, (full_u, hu), (full_o, ho)) in enumerate(runs, 1):
+            hd = runs[w % n_wordings][1][1]                 # user run of the next wording (cyclic)
             for s in ("code", "role"):
                 x0, x1 = pos[s]
                 for l in layers:
                     rel = float((hd[l][x0:x1].float() - hu[l][x0:x1].float()).norm() / hu[l][x0:x1].float().norm())
                     identity[s] = max(identity[s], rel)
-            new = []
             for l in layers:
                 shuf = {(s, k): diffs[(ids[(j + k) % len(ids)], s, l)] for s in ("code", "role")
                         for k in range(1, n_shuf + 1)}
-                if j == 0:                   # restart reproduces the user run; all three sites reproduce the own run
+                if j == 0:                                  # all three sites reproduce the own run
                     x = hu[l].unsqueeze(0).repeat(2, 1, 1)
                     x0 = pos["role"][0]
                     x[1, x0:] = ho[l][x0:]
-                    got = restart_lds(model, l, x, head)
-                    for key, g, want in (("restart", got[0], ld_u), ("all_sites", got[1], ld_o)):
-                        restart[key] = max(restart[key], abs(g - want))
-                        assert abs(g - want) <= RESTART_TOL, (key, l, g, want)
-                lds = restart_lds(model, l, patched_batch(hu[l], ho[l], hd[l], pos, conds, shuf, tid, l), head)
+                    g = abs(restart_lds(model, l, x, head, batch)[1] - full_o)
+                    restart["all_sites"] = max(restart["all_sites"], g)
+                    assert g <= ALL_SITES_TOL, ("all sites patched differs from the own run", l, g)
+                x = patched_batch(hu[l], ho[l], hd[l], pos, conds, shuf, tid, l)
+                lds = restart_lds(model, l, torch.cat([hu[l][None], ho[l][None], x]), head, batch)
                 assert np.isfinite(lds).all()
+                ld_u, ld_o = float(lds[0]), float(lds[1])   # in-run baselines: same restart, same layout
+                for key, g in (("user", abs(ld_u - full_u)), ("own", abs(ld_o - full_o))):
+                    restart[key] = max(restart[key], g)
+                assert abs(ld_u - full_u) <= RESTART_TOL, \
+                    f"restarted unpatched user LD {ld_u} != full forward {full_u} (block {l}, {tid}, wording {w})"
                 new += [dict(task_id=tid, wording=w, layer=l, site=s, kind=kind, k=k, ld=v, ld_user=ld_u, ld_own=ld_o)
-                        for (s, kind, k), v in zip(conds, lds)]
-            pd.DataFrame(new).to_csv(partial, mode="a", index=False, header=not os.path.exists(partial))
-            rows += new
-            done[w] = done.get(w, 0) + 1
-            if j % 10 == 0:
-                print(f"w{w} {j + 1}/{len(test)} {time.time() - t0:.0f}s", flush=True)
-        if capped:
-            print(f"time cap: stopped, units done per wording {done}", flush=True)
-            break
+                        for (s, kind, k), v in zip(conds, lds[2:])]
+        pd.DataFrame(new).to_csv(partial, mode="a", index=False, header=not os.path.exists(partial))
+        rows += new
+        done += 1
+        tok_done, sec_done = tok_done + tokens, sec_done + time.time() - t1
+        if j % 5 == 0:
+            print(f"task {j + 1}/{len(test)} {time.time() - t0:.0f}s restart max {restart['user']:.1e}", flush=True)
     df = pd.DataFrame(rows)
-    assert len(df) and df.task_id.nunique() >= 2, f"too few units before the time cap: {done}"
+    assert len(df) and df.task_id.nunique() >= 2, f"too few tasks before the time cap: {done}"
     os.makedirs(out_dir, exist_ok=True)
     with open(csv_path, "x") as f:
         df.to_csv(f, index=False)
@@ -342,9 +424,13 @@ def run(items, model, tok, ref=None, out_dir=E.RES, scratch=E.SCRATCH, layers=LA
     res["probe_code_positions"] = read_probe(means, [str(i["task_id"]) for i in fit], ids, ref, B)
     res["meta"] = dict(
         E.run_meta([os.path.abspath(__file__), E.__file__, E4.__file__]), card="E7", rung=0, layers=list(layers),
-        sites=list(SITES), wordings=wordings, n_test_tasks_planned=len(test), units_done_per_wording=done,
-        capped=capped, n_shuf=n_shuf, n_rand=n_rand, ld_rows_checked_against_csv=check["n"],
-        ld_max_abs_diff_from_csv=check["max_abs"], restart_max_abs_diff=restart, wording_identity_max_rel=identity,
+        sites=list(SITES), wordings=wordings, n_test_tasks_planned=len(test), n_test_tasks_done=done,
+        capped=capped, cap_s=cap_s, cap_safety=CAP_SAFETY,
+        phase2_seconds_per_token=sec_done / tok_done if tok_done else None, n_shuf=n_shuf, n_rand=n_rand,
+        patch_batch=batch, restart_max_abs_diff=restart,
+        copy_spread_max_abs=spread, wording_identity_max_rel=identity,
+        agreement_with_csv={k: agreement(v) for k, v in vs.items()}, layout_check=layout,
+        effect="own - user LD is measured in this run, in the patch layout; agreement with E4 / E1 is a reported check",
         metric="fraction_restored = sum_t mean_w(LD_patched - LD_user) / sum_t mean_w(LD_own - LD_user): RATIO OF "
                "MEANS over tasks (not a mean of ratios); task-cluster bootstrap of the ratio, B=2000, seed 0",
         seconds=round(time.time() - t0, 1))
@@ -353,7 +439,8 @@ def run(items, model, tok, ref=None, out_dir=E.RES, scratch=E.SCRATCH, layers=LA
     for c in res["cells"]:
         print(f"L{c['layer']} {c['site']}: " + " | ".join(
             f"{k} {v['frac']:+.3f} [{v['ci95'][0]:+.3f},{v['ci95'][1]:+.3f}]"
-            for k, v in c["fraction_restored"].items()), flush=True)
+            for k, v in c["fraction_restored"].items()) + ("" if c["status"] == "counted" else f" [{TRIVIAL}]"),
+              flush=True)
     return res
 
 

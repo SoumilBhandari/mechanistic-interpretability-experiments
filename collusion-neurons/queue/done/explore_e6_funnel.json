@@ -26,5 +26,9 @@
   "started": "2026-12-22T14:29:05",
   "commit": "6f24222f5cac07d31265bc4934a4b2bd0b8af4f9",
   "runner_pid": 79683,
-  "pid": 54720
+  "pid": 54720,
+  "finished": "2026-12-22T15:30:31",
+  "exit": 0,
+  "seconds": 3685.9,
+  "missing_outputs": []
 }

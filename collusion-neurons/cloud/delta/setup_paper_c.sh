@@ -22,7 +22,12 @@ assert got == want, got
 assert (torch.__version__, numpy.__version__) == ("2.8.0+cu128", "2.2.6"), (torch.__version__, numpy.__version__)
 # scipy: the scorer's confirm path imports paper_c_analyze (check_frozen -> design_drops). It comes from the pytorch-conda
 # base (--system-site-packages); the Mac .venv that ran the sims has 1.18.1. A mismatch stops here, before any job.
-assert scipy.__version__ == "1.18.1", f"scipy {scipy.__version__} from the base, Mac .venv 1.18.1: pin it (pip line)"
+# 2026-12-22 (main, spec fix): no scipy 1.18.1 wheel exists for Delta's Python 3.11, and Delta runs NO scipy numerics: the
+# jobs only score; merge and `paper_c_analyze.py design/confirm` run on the Mac (.venv, scipy 1.18.1) on the copied outputs.
+# On Delta scipy only has to import (paper_c_score imports the analyzer for design_drops). Record the version; require
+# the three names the analyzer imports.
+from scipy.stats import rankdata, t as _t, norm as _n
+assert tuple(int(x) for x in scipy.__version__.split(".")[:2]) >= (1, 11), scipy.__version__
 print("venv_c pins ok:", got, "torch", torch.__version__, "numpy", numpy.__version__, "scipy", scipy.__version__,
       "pandas", pandas.__version__)
 PY

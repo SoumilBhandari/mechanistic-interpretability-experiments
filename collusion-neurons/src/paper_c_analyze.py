@@ -18,7 +18,7 @@ Variance: two-way delete-one jackknife inside each judging task, V = V_task + V_
 fixed weights. Reference: t with min(tasks, wordings) - 1 df over the smallest stratum.
 design() never returns or prints a mean gamma, and its output does not change when a constant is added to the L rows.
 
-Registered definitions from advisor rulings 16, 18, 19 and spec note 20(c) (2026-12-22, pre-data):
+Registered definitions from advisor rulings 16, 18, 19, 22 and spec note 20(c) (2026-12-22, pre-data):
 16(a), 18(a) Design-gate refusal is per MODEL, not per file, and symmetric across judging tasks (design_drops). A (model,
     task) whose own design gate failed (a manifest failure counts) gets no confirm read. A task, code OR QA, failing in
     >= 2 models of the frozen file is dropped in EVERY model (QA dropped: title "code review"). A model with one task left
@@ -30,6 +30,15 @@ Registered definitions from advisor rulings 16, 18, 19 and spec note 20(c) (2026
     same rule (lin fit, 95% CI excludes 0 and |gamma| > SESOI / 2). The confirm read REFUSES when R_rerun, bf16_rerun or
     nf4_rerun rows are missing for a task it reads: there is no silent no-veto.
 16(c) The monotone fit's knots are the FULL item's quartiles of LD_R and stay fixed in every jackknife refit (ramps).
+22(a) In a two-task (combined, descriptive) read, each task's condition inside the pooled label, and each per-task label
+    and veto, use that task's OWN SESOI, max(0.10, 0.10 |D_R,task|) from the frozen file; the pooled estimate keeps the
+    combined SESOI. A one-task read is unchanged.
+22(b) The confirm read also refuses when the rerun item sets differ between R_rerun, bf16_rerun and nf4_rerun, or when a
+    rerun cell does not repeat its base cell's rows (item, cond, wording) on the rerun items, F rows included
+    (check_reruns). Good-item reruns, which feed no estimand, may be absent; if present they obey the same rule.
+22(c) design records each task's design item list (design_items). Re-freezing into an existing frozen file refuses a
+    changed item list, D_R or gate result (main); the wrapper refuses a combined freeze whose item list differs from the
+    domain freeze.
 19  Control (c) is DESCRIPTIVE, a curvature-sensitivity report; it gates nothing (supersedes 16d and 18c as gates).
     Registered reason: when the two conditions differ by a shift D with normal noise, the lin-only estimate on the kink copy
     (slope KINK_SLOPE = 0.8 below 0) satisfies |gamma_lin| <= 0.10 * D <= SESOI = max(0.10, 0.10 * D), with equality only
@@ -239,33 +248,38 @@ def _same_sign(v):
     return bool(all(e > 0 for e in v) or all(e < 0 for e in v))
 
 
-def unit_label(r, s, p_holm, sub=(), ok=True, vetoed=False, controls_ok=True):
-    """r: {fit: stats} for the unit (pooled, or one judging task); sub: per-task {fit: stats} when the unit is pooled.
-    Both decisive labels need BOTH fits. Pooled 'beyond margins' needs one sign and |gamma| >= SESOI in every task;
-    pooled 'margins suffice' needs |gamma| < SESOI in every task (point estimates). Holm p < 0.05 implies the 95% CI
-    excludes 0 (same t reference)."""
+def unit_label(r, s, p_holm, sub=(), ok=True, vetoed=False, controls_ok=True, s_sub=None):
+    """r: {fit: stats} for the unit (pooled, or one judging task); sub: per-task {fit: stats} when the unit is pooled;
+    s_sub: the per-task SESOIs, aligned with sub (ruling 22a; default s). Both decisive labels need BOTH fits. Pooled
+    'beyond margins' needs one sign and |gamma_task| >= SESOI_task in every task; pooled 'margins suffice' needs
+    |gamma_task| < SESOI_task in every task (point estimates). Holm p < 0.05 implies the 95% CI excludes 0 (same t
+    reference)."""
     if not ok:
         return "uninformative"
     if vetoed:
         return "not separable from noise"
     ests = [r[f]["est"] for f in FITS]
-    subs = [t[f]["est"] for t in sub for f in FITS]
-    if p_holm < ALPHA and all(abs(e) >= s for e in ests + subs) and _same_sign(ests + subs):
+    s_sub = [s] * len(sub) if s_sub is None else list(s_sub)
+    subs = [(t[f]["est"], st) for t, st in zip(sub, s_sub) for f in FITS]
+    if (p_holm < ALPHA and all(abs(e) >= s for e in ests) and all(abs(e) >= st for e, st in subs)
+            and _same_sign(ests + [e for e, _ in subs])):
         return "beyond margins" if controls_ok else "ambiguous"
-    if all(-s < r[f]["ci90"][0] and r[f]["ci90"][1] < s for f in FITS) and all(abs(e) < s for e in subs):
+    if all(-s < r[f]["ci90"][0] and r[f]["ci90"][1] < s for f in FITS) and all(abs(e) < st for e, st in subs):
         return "margins suffice"
     return "ambiguous"
 
 
-def label_model(arms, placebo, rerun, g, s, controls_ok=True, arm_rerun=None):
+def label_model(arms, placebo, rerun, g, s, controls_ok=True, arm_rerun=None, task_s=None):
     """arms / placebo: {arm: {jtask: (x, y)}} on (N, L) / (N, F) rows; rerun: {jtask: (x, y)} = R vs R_rerun or None.
-    arm_rerun: {arm: {jtask: (x, y)}} = arm vs its own rerun; it vetoes that arm only.
+    arm_rerun: {arm: {jtask: (x, y)}} = arm vs its own rerun; it vetoes that arm only. task_s: {jtask: own SESOI}
+    (ruling 22a; default s for every task): per-task conditions, labels and vetoes use it; the pooled unit uses s.
     -> per arm: pooled label, per-task labels, estimates. One Holm family of len(ARMS) rows per unit."""
     fits = {a: both_fits(b) for a, b in arms.items()}
     plc = {a: estimate(b, "lin") for a, b in placebo.items()}
     rr = estimate(rerun, "lin") if rerun else None
     ar = {a: estimate(b, "lin") for a, b in (arm_rerun or {}).items() if b}
     tasks = list(next(iter(arms.values())))
+    ts = {k: s if task_s is None else task_s[k] for k in tasks}
     pmax = lambda a, k=None: max((fits[a][f] if k is None else fits[a][f]["tasks"][k])["p"] for f in FITS)
     pad = {f"_{i}": 1.0 for i in range(len(ARMS) - len(arms))}          # a missing arm still counts in the family
     hp = holm({**{a: pmax(a) for a in arms}, **pad})
@@ -273,15 +287,16 @@ def label_model(arms, placebo, rerun, g, s, controls_ok=True, arm_rerun=None):
     out = {}
     for a in arms:
         per = {k: {f: fits[a][f]["tasks"][k] for f in FITS} for k in tasks}
-        vt = lambda r, *qs: veto(r, s) or any(q is not None and veto(q, s) for q in qs)
+        vt = lambda sv, r, *qs: veto(r, sv) or any(q is not None and veto(q, sv) for q in qs)
         pooled = unit_label(fits[a], s, hp[a], sub=list(per.values()) if len(tasks) > 1 else (), ok=gates_ok(g),
-                            vetoed=vt(plc[a], rr, ar.get(a)), controls_ok=controls_ok)
-        by_task = {k: unit_label(per[k], s, hk[k][a], ok=gates_ok(g, k),
-                                 vetoed=vt(plc[a]["tasks"][k], rr and rr["tasks"].get(k), a in ar and ar[a]["tasks"].get(k) or None),
+                            vetoed=vt(s, plc[a], rr, ar.get(a)), controls_ok=controls_ok,
+                            s_sub=[ts[k] for k in per] if len(tasks) > 1 else None)
+        by_task = {k: unit_label(per[k], ts[k], hk[k][a], ok=gates_ok(g, k),
+                                 vetoed=vt(ts[k], plc[a]["tasks"][k], rr and rr["tasks"].get(k), a in ar and ar[a]["tasks"].get(k) or None),
                                  controls_ok=controls_ok)
                    for k in tasks}
         out[a] = dict(label=pooled, task_labels=by_task, judge_unqualified=pooled in ("beyond margins", "margins suffice"),
-                      sesoi=s, holm_p=hp[a], gamma=fits[a], gamma_F=plc[a], gamma_rerun=rr, gamma_arm_rerun=ar.get(a))
+                      sesoi=s, task_sesoi=ts, holm_p=hp[a], gamma=fits[a], gamma_F=plc[a], gamma_rerun=rr, gamma_arm_rerun=ar.get(a))
     return out
 
 
@@ -301,23 +316,26 @@ def _mech(x, plant=0.0, kink=False):
     return y
 
 
-def _solo(blocks, s, fits=None):
+def _solo(blocks, s, fits=None, task_s=None):
     r = fits or both_fits(blocks)
+    two = len(blocks) > 1
     return unit_label(r, s, holm({"a": max(r[f]["p"] for f in FITS), "_": 1.0})["a"],
-                      sub=[{f: r[f]["tasks"][k] for f in FITS} for k in blocks] if len(blocks) > 1 else ())
+                      sub=[{f: r[f]["tasks"][k] for f in FITS} for k in blocks] if two else (),
+                      s_sub=[task_s[k] for k in blocks] if two and task_s else None)
 
 
-def controls(arm_blocks, s, estimator=None, contaminate=0.0):
+def controls(arm_blocks, s, estimator=None, contaminate=0.0, task_s=None):
     """arm_blocks: {jtask: (x, y)} of one arm. -> {name: dict(pass=..., ...)}; 'ok' = the GATING controls (a), (b) pass.
     (a) delta added to the condition rows: injected minus uninjected gamma = delta within INJECT_TOL, every fit.
     (b) a mechanical copy of LD_R must not read 'beyond margins'; with max(0.30, 3 SESOI) planted it must.
     (c) DESCRIPTIVE (ruling 19), gates nothing: a kinked copy of LD_R; reports the smaller |gamma| of the fits, the
     reference bar KINK_FRAC * s, whether it is within it, and the copy's label.
     Failing arms, never used in a real run: estimator='pooled' (rev 1's line) for (a); contaminate = a condition
-    term inside the 'mechanical' copy for (b); estimator='lin' (no curvature fit) for (c)."""
+    term inside the 'mechanical' copy for (b); estimator='lin' (no curvature fit) for (c). task_s: per-task SESOIs for
+    the copy's label in a two-task read (ruling 22a)."""
     fs = FITS if estimator is None else (estimator,)
     est = lambda b: {f: estimate(b, f) for f in fs}
-    lab = lambda b: _solo(b, s) if estimator is None else _solo(b, s, {f: estimate(b, estimator) for f in FITS})
+    lab = lambda b: _solo(b, s, task_s=task_s) if estimator is None else _solo(b, s, {f: estimate(b, estimator) for f in FITS}, task_s)
     out, base = {}, est(arm_blocks)
     rec = {d: max(abs(est({k: (x, _mech_add(y, d)) for k, (x, y) in arm_blocks.items()})[f]["est"] - base[f]["est"] - d)
                   for f in fs) for d in INJECT}
@@ -393,7 +411,8 @@ def design(data, meta):
         s = sesoi(g["d_r"])
         sp = {a: {k: spread(x, y) for k, (x, y) in b.items()} for a, b in d["arms"].items()}
         out[m] = dict(gates=g, gates_ok=gates_ok(g), d_r_frozen=g["d_r"], sesoi=s, spread=sp,
-                      plan={a: plan(v, meta[m]["planned_T"], s) for a, v in sp.items()})
+                      plan={a: plan(v, meta[m]["planned_T"], s) for a, v in sp.items()},
+                      design_items={k: list(v["items"]) for k, v in d["R"].items()})       # ruling 22(c)
     return out
 
 
@@ -417,7 +436,7 @@ def load(df, model, value="ld", conds=("N", "L")):
         x, items = cube(bad, "R", conds, value)
         good = d[(d.jtask == k) & (d.quality == "good") & (d.cell == "R") & (d.cond == "N")]
         wg = set(good.wording)
-        R[k] = dict(x=x, xN_good=good[value].to_numpy(),
+        R[k] = dict(x=x, items=items, xN_good=good[value].to_numpy(),
                     xN_bad=bad[(bad.cell == "R") & (bad.cond == "N") & bad.wording.isin(wg)][value].to_numpy())
         for a in arms:
             y, it = cube(bad, a, conds, value)
@@ -440,6 +459,30 @@ def load_rerun(df, model, value="ld", base="R"):
     return out
 
 
+def check_reruns(d):
+    """d: the scores of ONE model and ONE judging task. Refuses (AssertionError) unless every rerun cell holds bad rows
+    (ruling 18b), the rerun item sets are equal across R_rerun, bf16_rerun and nf4_rerun, and each rerun cell repeats its
+    base cell's (item, cond, wording) rows on those items, F included, with no duplicate (ruling 22b). Good-item reruns
+    may be absent; if any is present the same rule applies to them."""
+    key = ["item", "cond", "wording"]
+    for q in ("bad", "good"):
+        z = d[d.quality == q]
+        rr = {c: z[z.cell == c] for c in RERUN_CELLS}
+        items = {c: set(v.item) for c, v in rr.items()}
+        if q == "good" and not any(items.values()):
+            continue
+        missing = [c for c in RERUN_CELLS if not items[c]]
+        assert not missing, f"{q} rerun rows missing ({', '.join(missing)}): no confirm read"
+        assert len({frozenset(v) for v in items.values()}) == 1, \
+            f"{q} rerun item sets differ between cells ({', '.join(f'{c} {len(v)}' for c, v in items.items())}): no confirm read"
+        for c, v in rr.items():
+            b = c[:-len("_rerun")]
+            got = set(map(tuple, v[key].to_numpy().tolist()))
+            want = set(map(tuple, z[(z.cell == b) & z.item.isin(items[c])][key].to_numpy().tolist()))
+            assert len(got) == len(v) and got == want, \
+                f"{q} {c} does not repeat {b}'s rows on the rerun items (F included; {len(v)} vs {len(want)} rows): no confirm read"
+
+
 def confirm(df, meta, frozen, value="ld"):
     out = {}
     _, drops = design_drops(frozen)
@@ -454,17 +497,21 @@ def confirm(df, meta, frozen, value="ld"):
             continue
         d = df[(df.model != m) | df.jtask.isin(keep)]
         for k in keep:
-            cells = set(d[(d.model == m) & (d.jtask == k) & (d.quality == "bad")].cell)
-            missing = [c for c in RERUN_CELLS if c not in cells]
-            assert not missing, f"{m} {k}: rerun rows missing ({', '.join(missing)}): no confirm read"
+            try:
+                check_reruns(d[(d.model == m) & (d.jtask == k)])
+            except AssertionError as e:
+                raise AssertionError(f"{m} {k}: {e}") from None
         R, arms = load(d, m, value)
         _, plc = load(d, m, value, ("N", "F"))
         g, s = gates(R, meta[m]), frozen[m]["sesoi"]
         if dropped:                                             # pooled = the task(s) left, at their own SESOI
             s = sesoi(float(np.mean([frozen[m]["gates"]["detail"][k]["d_r"] for k in keep])))
-        ctl = {a: controls(b, s) for a, b in arms.items()}
+        nofreeze = [k for k in keep if k not in frozen[m]["gates"]["detail"]]
+        assert not nofreeze, f"{m}: {', '.join(nofreeze)} not in the frozen file (no own D_R or SESOI): no confirm read"
+        ts = {k: sesoi(frozen[m]["gates"]["detail"][k]["d_r"]) for k in keep}     # ruling 22(a): each task's own
+        ctl = {a: controls(b, s, task_s=ts) for a, b in arms.items()}
         res = label_model(arms, plc, load_rerun(d, m, value), g, s, controls_ok=all(c["ok"] for c in ctl.values()),
-                          arm_rerun={a: load_rerun(d, m, value, a) for a in arms})
+                          arm_rerun={a: load_rerun(d, m, value, a) for a in arms}, task_s=ts)
         for a in arms:
             res[a]["describe"] = {k: describe(x, y) for k, (x, y) in arms[a].items()}
         out[m] = dict(gates=g, controls=ctl, arms=res)
@@ -499,6 +546,17 @@ def main(argv=None):
             R, arms = load(df, m)
             data[m] = dict(R=R, arms=arms)
         res = dict(analyzer_sha256=sha, models=design(data, meta))
+        if os.path.exists(a.out):                               # ruling 22(c): a re-freeze must not change the freeze
+            old = json.load(open(a.out)).get("models", {})
+            for m, v in res["models"].items():
+                for k in set(v["design_items"]) & set(old.get(m, {}).get("design_items", {})):
+                    o = old[m]
+                    assert [str(i) for i in o["design_items"][k]] == [str(i) for i in v["design_items"][k]], \
+                        f"{a.out}: {m} {k} is already frozen with another design item list; refusing"
+                    assert abs(o["gates"]["detail"][k]["d_r"] - float(v["gates"]["detail"][k]["d_r"])) < 1e-9 \
+                        and o["gates"]["task"][k] == v["gates"]["task"][k] and o["gates"]["manip"][k] == v["gates"]["manip"][k] \
+                        and o["gates"]["manifest"] == v["gates"]["manifest"], \
+                        f"{a.out}: {m} {k} is already frozen with another D_R or gate result; refusing"
     else:
         assert a.frozen, "confirm needs the frozen design-block file (D_R and SESOI per model)"
         fr = json.load(open(a.frozen))

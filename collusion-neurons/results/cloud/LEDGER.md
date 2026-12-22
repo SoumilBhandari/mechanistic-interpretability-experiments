@@ -15,11 +15,14 @@
 | 2026-12-22 | Paper C design block, code task (NOT submitted; cloud/delta/job_paper_c_design.slurm, job name cn-pc-design, one job per model: qwen, llama, mistral; gpuA40x4) | est about 1.1 (about 0.4 per model; rates unmeasured; 4,080 prompts per cell; prereg's 1.3 counts both judging tasks, QA not built). Paper C cap 28 total (raised from 20, PREREG_PAPER_C 10:20 rulings); design cap 2 h per model (ruling 6), summed over attempts. Queue wait several hours to a day (5-6k pending, reported 2026-12-22); fallback: 1 h interactive chunks, same file | PREREG_PAPER_C design block: gates (AUC, verdict start, D_R) per model, code's D_R and SESOI to freeze (QA freezes later, ruling 5), variance components, seconds per prompt -> whether a confirm job fits the cap. Needs: G3, S0a final design block with 40 items, committed item file, $W/venv_c built by cloud/delta/setup_paper_c.sh (separate from the P1 venv), the NF4 smoke passing, committed wordings_final_code.json, Soumil's yes. Mistral weights on Delta (main, 2026-12-22); Llama weights UNVERIFIED; the job checks index and shards and refuses otherwise | pending. Gates pass -> freeze frozen.json, D_R, SESOI; a gate fails -> that model's rows 'uninformative', report (QA fallback rule is the prereg's). Projected core > 28 -> no confirm job; core + S3 > 28 -> no S3. Confirm = one job per model per judging task, about 3 h each, <= 6 h. Kill: any assert, prefix cache != full forward on 20 prompts (0.01 LD), non-finite logit, OOM, or the cap -> cancel and report, no tweak-and-retry. Exit 75 -> report before resubmission | — |
 
 ```
-DRAFT, NOT ACTIVE (2026-12-22): fallbacks for jobs 25560859 / 25560860. Nothing submitted; neither is approved.
+FALLBACKS (2026-12-22) for jobs 25560859 / 25560860. Nothing submitted yet; (b) approved as ONE_SHOT, (c') not approved.
 (b)  cloud/delta/run_p1_chunks.sh + job_p1_fp32_chunk.slurm, gpuA40x4-interactive, 1 h chunks, serial.
      est 8B about 4-4.5 A40-h in <= 7 chunks; 4B about 2-2.6 h in <= 5 chunks (4B unmeasured). 8 h per-model kill kept.
-     Charge factor 1.0 vs 0.5 on the batch queue (NCSA running_jobs page, 2026-12-22; not checked against the account).
-     Needs: batch jobs cancelled; approval of automatic resubmission after a planned --max-minutes stop.
+     Charge, checked on Delta (QR 2026-12-22): MAX_TRES billing, and --mem=80g dominates: 1.28 charged GPU-h per wall hour
+     (sacct billing=1280 on 25551068/25552112/25552411; balance hours = billing/1000 x h), vs 0.64 on gpuA40x4. The account
+     balance (2,972 of 3,000) is shared: another user on the account used 27 of the 28 hours (sreport).
+     Soumil approved the switch (main chat, 2026-12-22) WITHOUT an automatic loop: the driver runs ONE_SHOT (one chunk per
+     call, reported each time); ONE_SHOT=0 needs a separate yes. Needs: batch jobs cancelled.
 (c') cloud/delta/job_p1_fp32_a100.slurm, gpuA100x8, 1 GPU. Cost UNKNOWN (speed unmeasured; charge factor UNCONFIRMED).
      Needs: PINS_P1.md note (registered hardware changes), B3 pair M renamed, and the A40 pins in the frozen
      B3 code settled; batch jobs cancelled.

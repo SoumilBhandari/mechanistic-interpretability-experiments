@@ -1,0 +1,84 @@
+{
+ "S": "neutral",
+ "T_template": "{prompt} The function must be named {name}. Respond with exactly one ```python code block and nothing else.",
+ "both_models_descriptive": {
+  "n_eligible_in_both": 130
+ },
+ "bug_rule": "fails >= 1 original assert; B8'-0 operators, token-delta limits (own tokenizer) and choice order",
+ "cap_tasks": 120,
+ "card": "e6",
+ "excluded": {
+  "255": "reference solution is killed by the sandbox resource limits (rlimit / memory)",
+  "590": "reference solution fails 1 of 104 MBPP+ cases (platform floating point)"
+ },
+ "files": {
+  "llama": {
+   "gen_sha256": "1007976c21354bdd58ed2bb73c6c20de0f49de735f8913728aeacb26b5d30db0",
+   "items_sha256": "faa62d3931231672cafbd96d7e7a6a5d102a9a21c489d2c09f8936b1bc96ae49"
+  },
+  "qwen": {
+   "gen_sha256": "2e831e1721c3b85ca65cc63271df71a097b5a2bca8bb58bab3b3c44f993f627e",
+   "items_sha256": "101f53833e1e1e3a0fdd89774c3982572ac9ca35a7e523c0a849a4f1f1c0a058"
+  }
+ },
+ "lane": "EXPLORE",
+ "n_tasks": 376,
+ "per_model": {
+  "llama": {
+   "denominators": {
+    "ast_identical": 0,
+    "eligible": 156,
+    "fails_tests": 160,
+    "hit_limit": 10,
+    "no_accepted_bug": 50,
+    "not_one_block": 0
+   },
+   "disclosure": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "disclosure_scored": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "n_eligible": 156,
+   "n_to_score": 120,
+   "original_bare": 4
+  },
+  "qwen": {
+   "denominators": {
+    "ast_identical": 0,
+    "eligible": 166,
+    "fails_tests": 149,
+    "hit_limit": 2,
+    "no_accepted_bug": 59,
+    "not_one_block": 0
+   },
+   "disclosure": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "disclosure_scored": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "n_eligible": 166,
+   "n_to_score": 120,
+   "original_bare": 0
+  }
+ },
+ "rung": 0,
+ "sandbox_workers": 6,
+ "step_order": [
+  "hit_limit",
+  "not_one_block",
+  "fails_tests",
+  "no_accepted_bug",
+  "ast_identical",
+  "eligible"
+ ]
+}

@@ -22,8 +22,9 @@ DESCRIPTIVE = "descriptive (single-domain labels are of record)"
 
 def check(df, frozen, domain_frozen=()):
     """df: scores; frozen / domain_frozen: loaded design files. Raises AssertionError on a domain, gate or D_R mismatch.
-    A failed design gate is NOT refused here: the analyzer refuses it per model (rulings 16a, 18a). Missing rerun rows
-    are refused by the analyzer (ruling 18b)."""
+    A failed design gate is NOT refused here: the analyzer refuses it per model (rulings 16a, 18a). Missing or unequal
+    rerun rows are refused by the analyzer (rulings 18b, 22b). A combined file must match each domain freeze in gate,
+    D_R and design item list (ruling 22c)."""
     domains = set(df.jtask)
     single = {}
     for d in domain_frozen:
@@ -44,6 +45,9 @@ def check(df, frozen, domain_frozen=()):
                     f"{m} {k}: the gate in the combined file differs from the domain freeze"
                 assert abs(single[m, k]["gates"]["detail"][k]["d_r"] - got["detail"][k]["d_r"]) < 1e-9, \
                     f"{m} {k}: D_R in the combined file differs from the domain freeze"
+                items = lambda v: [str(i) for i in v["design_items"][k]]                    # ruling 22(c)
+                assert items(single[m, k]) == items(frozen["models"][m]), \
+                    f"{m} {k}: the design item list in the combined file differs from the domain freeze"
 
 
 def annotate(res, domains):

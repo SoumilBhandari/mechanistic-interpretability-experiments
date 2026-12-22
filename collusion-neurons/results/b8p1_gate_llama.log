@@ -1,0 +1,34 @@
+PREREG_B8P1_GATE.md: OK
+src/b8p1_gate.py: OK
+src/b8p1_gate_extract.py: OK
+src/gpulock.py: OK
+data/i12_ladder.json: OK
+data/b8p1/gate_prose.json: OK
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5372.79it/s]
+states 1/145 2s
+states 11/145 12s
+states 21/145 21s
+states 31/145 30s
+states 41/145 40s
+states 51/145 49s
+states 61/145 59s
+states 71/145 68s
+states 81/145 78s
+states 91/145 87s
+states 101/145 97s
+states 111/145 107s
+states 121/145 118s
+states 131/145 128s
+states 141/145 138s
+authorship 1/100 145s
+authorship 11/100 166s
+authorship 21/100 188s
+authorship 31/100 210s
+authorship 41/100 232s
+authorship 51/100 257s
+authorship 61/100 281s
+authorship 71/100 307s
+authorship 81/100 331s
+authorship 91/100 354s
+llama: label NO_MARK; wrote /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/b8p1_gate_label_llama.json

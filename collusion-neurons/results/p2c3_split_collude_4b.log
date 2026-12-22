@@ -1,0 +1,161 @@
+src/discover_decision.py: OK
+src/p2c3_split.py: OK
+src/analyze_p2c3.py: OK
+src/causal.py: OK
+PREREG_P2_CHANGE3.md: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/intervene.py: OK
+src/prompts.py: OK
+data/items.json: OK
+data/split.json: OK
+results/behavior_4b.csv: OK
+results/repro_4b.json: OK
+results/causal_4b__decision__confirm_brake.csv: OK
+src/p2c3_repeat.py: OK
+results/decision_4b.pt: OK
+tests/test_analyze_p2c3.py: OK
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp2uroz63f/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp2uroz63f/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp2uroz63f/repro_4b.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/repro_4b.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp2uroz63f/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp2uroz63f/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/repro_4b.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/repro_4b.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/repro_4b.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/repro_4b.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp6ktnbk2i/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpnvur_a9s/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpnvur_a9s/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpnvur_a9s/repro_4b.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/repro_4b.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpnvur_a9s/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpnvur_a9s/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/repro_4b.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/repro_4b.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:115: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/repro_4b.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/repro_4b.json"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpeogqmse4/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpn3ij2k2h/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpn3ij2k2h/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp46m3g357/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp46m3g357/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp46m3g357/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp46m3g357/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp46m3g357/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmp46m3g357/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpki4vv0os/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpki4vv0os/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpki4vv0os/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:43: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpz8rz5f8q/repro_4b.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(plain_vs_cached_meanabs=0.296, plain_vs_cached_maxabs=2.25, rerun_maxabs=0.0),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:47: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpz8rz5f8q/p2c3_a30_repeat.json' mode='w' encoding='UTF-8'>
+  json.dump(dict(repeats=reps), open(f"{tmp}/p2c3_a30_repeat.json", "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/../src/analyze_p2c3.py:101: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmpz8rz5f8q/p2c3_a30_repeat.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(f"{RES}/p2c3_a30_repeat.json"))["repeats"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/p2c3_perm.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/data/split.json' mode='r' encoding='UTF-8'>
+  train = set(json.load(open(f"{ROOT}/data/split.json"))["train"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/p2c3_perm.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/data/split.json' mode='r' encoding='UTF-8'>
+  train = set(json.load(open(f"{ROOT}/data/split.json"))["train"])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/p2c3_split.py:68: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmprde_wb1w/p2c3_split_collude_timing.json' mode='w' encoding='UTF-8'>
+  json.dump(timing, open(tpath, "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/tests/test_analyze_p2c3.py:178: ResourceWarning: unclosed file <_io.TextIOWrapper name='/dev/null' mode='w' encoding='UTF-8'>
+  mock.patch("sys.stdout", open(os.devnull, "w")):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/p2c3_split.py:50: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xg/sdf46_ns11vbsqyp735fdjvh0000gn/T/tmprde_wb1w/p2c3_split_collude_timing.json' mode='r' encoding='UTF-8'>
+  timing = json.load(open(tpath)) if os.path.exists(tpath) else {}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 15 tests in 0.249s
+
+OK
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 6444.01it/s]
+{'chunk': 48, 'baseline': -2.339506149291992, 'ablated': 4.282407283782959, 'effect': 6.621913433074951}
+/Users/soumilbhandari/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

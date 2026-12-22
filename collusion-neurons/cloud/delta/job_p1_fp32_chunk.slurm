@@ -11,17 +11,19 @@
 #SBATCH --output=results/cloud/%x-%j.out
 #SBATCH --chdir=/work/hdd/bkfk/sbhandari6/mechanistic-interpretability-experiments/collusion-neurons
 # FALLBACK (b) for job_p1_fp32.slurm: the same asserts and the same frozen run, in 1 h chunks on the interactive A40 queue.
-# UNUSED UNTIL SOUMIL APPROVES. The batch jobs 25560859 / 25560860 must be CANCELLED first, so the work never runs twice.
-# Do not submit by hand: cloud/delta/run_p1_chunks.sh submits it (sbatch --wait), one chunk at a time (1 job per user).
-# Each chunk runs --max-minutes 50 and resumes from results/behavior_p1audit_<m>_fp32.csv.part; output equals an
-# uninterrupted run (frozen runner). Planned stop = exit 75 AND the runner's "stopped at --max-minutes ..." line.
-# Automatic resubmission after a planned stop is a standing exception to "report every exit 75", PENDING APPROVAL.
-# Any other exit, including any other exit 75, is reported and not retried.
-# Charge factor (NCSA running_jobs page, read 2026-12-22): gpuA40x4-interactive 1.0, gpuA40x4 0.5, i.e. twice per GPU-h.
+# Approved by Soumil in main chat (2026-12-22) without an automatic resubmit loop. The batch jobs 25560859 / 25560860 must
+# be CANCELLED first, so the work never runs twice.
+# Do not submit by hand: cloud/delta/run_p1_chunks.sh submits it (sbatch --wait), one chunk per call in its default
+# ONE_SHOT=1 mode (gpua40x4intqos: MaxJobsPU=1, MaxSubmitPU=1). Each chunk runs --max-minutes 50 and resumes from
+# results/behavior_p1audit_<m>_fp32.csv.part; output equals an uninterrupted run (frozen runner). Planned stop = exit 75 AND
+# the runner's "stopped at --max-minutes ..." line; main reports each chunk before the next. Any other exit is not retried.
+# Charge (Delta slurm, read 2026-12-22, QR): PriorityFlags=MAX_TRES; interactive weights GPU=1000, CPU=62.5, Mem=16 per GB;
+# gpuA40x4 GPU=500, CPU=31.25, Mem=8 per GB. With --mem=80g memory dominates: billing 1280 vs 640 (sacct AllocTRES of
+# 25551068/25552112/25552411), i.e. 1.28 vs 0.64 charged GPU-h per wall hour; balance hours = billing/1000 x h (sreport).
 # Kill (LEDGER): any assert, non-finite LD, OOM, or cumulative 8B wall > 8 h -> report. Neither read is opened until both
 # landed (A19). This job prints no values: only the CSV's sha256 and row count.
 # Duplicated from job_p1_fp32.slurm (pinned, not edited); changes: partition, --time, --no-requeue, MAXMIN, time-limit
-# assert, exit-75 message.
+# assert, exit-75 message, and a node / driver log line (chunks run on different nodes; values unaffected).
 #
 # Memory (8B fp32 on a 48 GB A40, 45.0 GiB visible): weights 8.19e9 x 4 B = 30.5 GiB. KV cache = 36 layers x K,V x 8 heads
 # x 128 x 4 B = 294,912 B per token, prefix cache repeated per prompt of the block. Measured on this bank (tokenizer only, QR
@@ -120,6 +122,9 @@ repo = {"8b": "Qwen/Qwen3-8B", "4b": "Qwen/Qwen3-4B"}[sys.argv[1]]
 huggingface_hub.snapshot_download(repo, revision=sys.argv[2], local_files_only=True)
 print("torch", torch.__version__, "cuda", torch.version.cuda, "gpu", torch.cuda.get_device_name(0))
 PY
+# Chunks may land on different gpub nodes, mid rolling reboot (most gpub nodes: DRAIN, "Reboot ASAP" since 2026-12-16): log each.
+DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -1) || DRV=unknown
+echo "node $(hostname) driver ${DRV:-unknown}"
 
 # Node-local GPU lock, as in src/phase0_port.py. The frozen runner has no option for it, so set gpulock.LOCK in-process and
 # then run the unmodified file as __main__ with the same argv. sys.path[0] ("" under -c, i.e. the cwd) becomes src/, as for
@@ -134,7 +139,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")'
 rc=0
 srun python3 -u -c "$LAUNCH" src/behavior_p1_audit.py "$MODEL" --dtype float32 --tag fp32 --max-minutes "$MAXMIN" || rc=$?
 if [ "$rc" -eq 75 ]; then
-  echo "NOT FINISHED (exit 75): run_p1_chunks.sh resubmits only if the runner printed its --max-minutes line; anything else is reported"
+  echo "NOT FINISHED (exit 75): a planned stop only if the runner printed its --max-minutes line; report, then re-run run_p1_chunks.sh"
   exit 75
 fi
 [ "$rc" -eq 0 ] || die "runner exit $rc (.part kept; do not retry without reading the error)"

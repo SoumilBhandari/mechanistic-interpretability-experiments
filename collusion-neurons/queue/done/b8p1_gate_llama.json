@@ -21,5 +21,15 @@
     "est: 1480 forwards x 0.355 s (sec_per_resid_prompt, results/b8p0_rates_llama.json, longer prompts than these) + load.",
     "The prereg freezes when the extractor and prose shas are added to it; re-run scripts/b8p1_specs.py then. The cmd refuses to run until the prereg names both shas (grep guards).",
     "Disk: about 6-7 GB of gitignored scratch per model (results/scratch_b8p1/: three D_*.npy + M.npz; <= 14.3 GB for both at the 65-token prose maximum, measured row counts from the real tokenizers)."
-  ]
+  ],
+  "skipped": "2026-12-22T15:30:33",
+  "skip_reason": "dependency not done: b8p1_gen_prose_4b",
+  "started": "2026-12-22T15:50:04",
+  "commit": "71f6901f2eec2c351f3810e22cb69571e2af3638",
+  "runner_pid": 79683,
+  "pid": 86043,
+  "finished": "2026-12-22T15:57:34",
+  "exit": 0,
+  "seconds": 449.8,
+  "missing_outputs": []
 }

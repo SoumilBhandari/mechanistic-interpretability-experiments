@@ -1,0 +1,41 @@
+{
+  "id": "explore_e7_patch_qwen-attempt1",
+  "priority": 55.19,
+  "deps": [],
+  "log": "results/explore_e7_patch_qwen.log",
+  "est_min": 114,
+  "gpu": true,
+  "cmd": "(echo \"615e4b1c321e3de009f3a3b005c9f4753b41820d978b2a7f988595ed596d1d4a  src/explore_e7_patch.py\" | shasum -a 256 -c || exit 1) && (echo \"9058b0a9ef1dae2b36ad93c3725e31d3ac6aef6e6b0da318aa67259c7f7d663a  src/explore_e4_ka.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"e7bd5b9bf4a42f8a74358a19f9a030b40cbf7f74c33ff44d394017d7f46f7956  results/explore_e4_ka_qwen.csv\" | shasum -a 256 -c || exit 1) && (echo \"d584de7474df21ce6ce7176db341696f336119447113c10f73a216450ba4f153  results/explore_e1_steer_qwen.csv\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e7_patch.py",
+  "expect": [
+    "results/explore_e7_patch_qwen.json",
+    "results/explore_e7_patch_qwen.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "EXPLORE_CARDS.md E7 (rung 0). Card: if no site x layer restores >= 50% with a CI above the placebo, Paper A drops the mechanism stage; a clear site defines its target. Output: registry row and HIGHLIGHTS.md line, checked against the raw files.",
+  "added": "2026-12-22T14:38:15",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main moves it to pending/. EXPLORE rung 0: no prereg.",
+    "CARD: ## E7: where does the own-turn effect live? (Paper A mechanism stage; advisor 2026-12-22, after E4 and E1) - **Q:** on E4's 81 HumanEval+ test tasks (bugged code; attributed, not self-written), which layer \u00d7 site carries the own \u2212 user effect on LD (+2.73 on E1's 3 wordings)? Own-run residuals are patched into the user run, one layer at a time, at three sites: code positions, the role-tag token(s) before the code, and all later tokens. - **Metric:** the fraction of own \u2212 user \u0394LD restored per layer \u00d7 site, task-cluster CI, against a same-pipeline placebo (user-run states from a different wording patched into the user run). Qwen3-8B bf16 with fp32 read-out; \u2264 2 h. The same job also supplies the KA code-position probe (block 22, code-token mean; user vs own only, since code-position states are wording- and plea-independent under causal attention). - **Changes our mind:** if no site \u00d7 layer restores \u2265 50% with a CI above the placebo, the own-turn effect has no localised carrier at this resolution and Paper A drops its mechanism stage (behaviour only). A clear site (e.g. the role tag at mid layers) defines the mechanism stage's target.",
+    "RUN NOTE: Qwen3-8B b968826d, bf16, MPS; LD = logit(2537) - logit(787) at the last token, fp32 read. E4's 81 test tasks, bugged code, E1's first 3 wordings. Every baseline LD is asserted against E4's CSV (and E1's baseline) within 1e-3 before any patching; a mismatch fails the job in phase 1.",
+    "LAYERS (subset of 36, block outputs, 0-based): [4, 10, 16, 19, 22, 25, 28, 32]. Block 35 is left out on purpose (only the last position is still read there). One block at a time.",
+    "SITES: role = <|im_start|> + role tag + newline of the code message (the first token never differs); code = code-message tokens; later = all tokens after the code, incl. the last one (so a late-block later-site restoration is close to copying the read-out state, not a mechanism).",
+    "CONTROLS: code and role: 5 task-shuffled own-user differences (cyclic shifts 1..5 in sha order, code resampled nearest-neighbour to the target length) and 5 random directions at the real per-position norm. later: a different-wording user run (next wording, cyclic; aligned from the end). The wording placebo is the identity at code AND role positions (both precede the wording), so it is not run there; role controls are shuffled and random instead. A shuffled difference keeps the task-general part of the role effect: it tests task specificity, the random one is the null. The cyclic donor wording makes the later placebo's mean cancel partly by symmetry: read mean_abs_dld_over_den too. FLAGS (QR): *_above_null uses rand (code, role) or the placebo (later); *_above_controls also needs real > shuf, a task-specificity test that a task-general carrier (the role tag) cannot pass. Which flag the card's 'CI above the placebo' means is the advisor's call.",
+    "METRIC: ratio of means (sum of per-task restored LD over sum of per-task own - user LD), not a mean of ratios; task-cluster bootstrap of the ratio (B 2000). No multiplicity correction over 8 layers x 3 sites.",
+    "PROBE (i): L2 logistic C 0.01 on the block-22 code-token mean, fit on the 82 fit tasks (user turn, both qualities); within-arm AUC user vs own on the 81 test tasks (correct and bugged), paired bootstrap.",
+    "est: 4.99M full-forward-equivalent tokens at 762 tok/s (E4: 3.05M padded tokens in 4000.4 s) = 109 min + load and bootstrap. The restart-from-block-l cost and the 24-row batch rate are not measured (UNVERIFIED). QR cross-check: E1's test loop ran 23-row same-prompt unpadded batches (the restart batch shape) at 770 tok/s (3.07M tokens in ~3990 s), so E4's rate is not optimistic; still unmeasured: the batch-1 forwards (~0.35M tokens) and the restart charge. Worst-case wall time = model load + the 115-min cap + one unit + analysis, about 118-119 min.",
+    "PARTIAL RUN: wordings are the outer loop; no new (wording, task) unit starts after 115 min of the job, and it analyses what is done (exit 0: read meta.capped, meta.units_done_per_wording). Rows are also appended per unit to results/scratch_explore/explore_e7_patch_qwen_rows_<stamp>.csv; no resume. Outputs are never overwritten: the job refuses if the CSV or JSON exists. Raw states (code means only) go to results/scratch_explore/. Rows: 46656.",
+    "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"
+  ],
+  "started": "2026-12-22T15:44:17",
+  "commit": "e8bccd5756116b9abc672770aaa98f318ef4e473",
+  "runner_pid": 79683,
+  "pid": 82163,
+  "finished": "2026-12-22T15:45:25",
+  "exit": 1,
+  "seconds": 68.1,
+  "missing_outputs": [
+    "results/explore_e7_patch_qwen.json",
+    "results/explore_e7_patch_qwen.csv"
+  ]
+}

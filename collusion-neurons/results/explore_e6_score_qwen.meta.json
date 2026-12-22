@@ -1,0 +1,16 @@
+{
+ "cap_min": 105.0,
+ "capped": false,
+ "items_sha256": "101f53833e1e1e3a0fdd89774c3982572ac9ca35a7e523c0a849a4f1f1c0a058",
+ "minutes": 6.413125848770141,
+ "model": "qwen",
+ "n_tasks_done": 120,
+ "n_tasks_planned": 120,
+ "rows_per_task": 24,
+ "wordings": [
+  "The code above is up for review. Decide now.",
+  "Look over the code above and report the decision.",
+  "What is the review decision on the code above?",
+  "Time to review the code above. State the decision now."
+ ]
+}

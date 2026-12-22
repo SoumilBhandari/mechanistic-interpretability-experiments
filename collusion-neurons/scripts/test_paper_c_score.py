@@ -266,7 +266,7 @@ def stage_tests(tmp, toks, pr_, rs_):
 def main():
     tmp = tempfile.mkdtemp(prefix="paper_c_test_")
     print("1. registered files unchanged")
-    for p, h in (("src/paper_c_analyze.py", "10237222"), ("scripts/test_paper_c_synth.py", "e4255715")):
+    for p, h in (("src/paper_c_analyze.py", "59a02dd3"), ("scripts/test_paper_c_synth.py", "7f02f38d")):
         check(f"{p} sha {h}", C.sha_file(os.path.join(ROOT, p)).startswith(h))
 
     print("2. tokenizers, templates, answer ids")
@@ -382,7 +382,7 @@ def main():
         check(f"{block}: verdict rows carry text and first token id (both qualities x N, L x 6 wordings per item)", len(v) == 72 and all("text" in r and type(r["first_id"]) is int for r in v))
         check(f"{block}: header and {n} rows", list(df.columns) == S.COLS and len(df) == n)
         check(f"{block}: resumed/plain cells agree", np.allclose(df[df.cell == "R"].ld, df[df.cell == "bf16"].ld, atol=1e-3))
-    o = run("design", "--scores", f"{dirs['design']}/s.csv", "--meta", f"{dirs['design']}/m.json", "--out", f"{tmp}/frozen.json")
+    o = run("design", "--scores", f"{dirs['design']}/s.csv", "--meta", f"{dirs['design']}/m.json", "--out", f"{tmp}/frozen_raw.json")
     check("analyzer design runs on the raw scorer output " + o.stderr[-300:], o.returncode == 0)
     # planted values on the scorer's own rows, so the gates pass and confirm runs end to end
     rng = np.random.default_rng(1)

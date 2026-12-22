@@ -1,4 +1,4 @@
-"""Tests of the analyzer revision for advisor rulings 16, 18, 19 and spec note 20(c) (PREREG_PAPER_C.md): per-model
+"""Tests of the analyzer revision for advisor rulings 16, 18, 19, 22 and spec note 20(c) (PREREG_PAPER_C.md): per-model
 refusal, the symmetric drop in >= 2 models, the arm-rerun vetoes, refusal of missing reruns, the fixed monotone knots, the
 descriptive control (c), the scorer's drop rule, refusal of a frozen file without all three models (analyzer, wrapper,
 scorer), plus "everything else unchanged" against the pre-revision analyzer read from git. CPU; no
@@ -28,9 +28,9 @@ def check(name, ok, detail=""):
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}{'  ' + detail if detail else ''}", flush=True)
 
 
-def old_module(tmp, path, sha, name):
-    src = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:./{path}"], capture_output=True, check=True).stdout
-    assert hashlib.sha256(src).hexdigest().startswith(sha), f"{path}@{BASE} is not {sha}"
+def old_module(tmp, path, sha, name, base=BASE):
+    src = subprocess.run(["git", "-C", ROOT, "show", f"{base}:./{path}"], capture_output=True, check=True).stdout
+    assert hashlib.sha256(src).hexdigest().startswith(sha), f"{path}@{base} is not {sha}"
     p = os.path.join(tmp, name + ".py")
     open(p, "wb").write(src)
     spec = importlib.util.spec_from_file_location(name, p)
@@ -240,7 +240,8 @@ def main():
         df = d0["design"][k] if k != "both" else both(d0["design"])
         dc = d0["confirm"][k] if k != "both" else both(d0["confirm"])
         fn, fo = freeze(A, df, md0), freeze(old, df, md0)
-        check(f"{k}: design output identical", fn == fo)
+        check(f"{k}: design output identical (plus design_items, ruling 22c)", all("design_items" in v for v in fn.values())
+              and {m: {x: y for x, y in v.items() if x != "design_items"} for m, v in fn.items()} == fo)
         rn, ro = A.confirm(dc, mc0, fn), old.confirm(dc, mc0, fo)
         rn, ro = (json.loads(json.dumps(A._clean(z))) for z in (rn, ro))
         for z in (ro, rn):                            # (c)'s gate fields were replaced by the report (ruling 19)
@@ -251,7 +252,7 @@ def main():
         extra = sorted({key for m in models for a in A.ARMS for key in set(rn[m]["arms"][a]) - set(ro[m]["arms"][a])}
                        | {key for m in models for a in A.ARMS for key in set(rn[m]["controls"][a]["c_kink"]) - set(ro[m]["controls"][a]["c_kink"])})
         check(f"{k}: every pre-existing confirm field identical; new fields only", not diff and set(rn) == set(ro)
-              and extra == ["bar", "descriptive", "gamma_arm_rerun", "within_bar"], f"differs: {diff[:4]}; new: {extra}")
+              and extra == ["bar", "descriptive", "gamma_arm_rerun", "task_sesoi", "within_bar"], f"differs: {diff[:4]}; new: {extra}")
 
     print("7. a frozen file without all three models is refused (spec note 20c)")
     for keep in (["qwen", "mistral"], ["mistral"]):
@@ -272,8 +273,107 @@ def main():
     check("  a one-model confirm file with the 3-model freeze still reads (one look per model)",
           "gamma" in A.confirm(d0["confirm"]["code"].query("model == 'qwen'"), mc0, fc0)["qwen"]["arms"]["bf16"])
 
+    ruling_22(tmp, models)
+
     print(f"\n{'ALL OK' if all(CHECKS) else 'FAILED'}: {sum(CHECKS)}/{len(CHECKS)} checks")
     return 0 if all(CHECKS) else 1
+
+
+def ruling_22(tmp, models):
+    """Ruling 22: (a) own SESOI per task in a combined read, (b) stricter rerun checks, (c) design item list."""
+    prev = old_module(tmp, "src/paper_c_analyze.py", "10237222", "paper_c_analyze_r21", base="d0cc92d")
+    sha = hashlib.sha256(open(A.__file__, "rb").read()).hexdigest()
+    p = lambda n: os.path.join(tmp, "r22_" + n)
+
+    print("8. ruling 22(a): each task's own SESOI inside the combined (descriptive) row")
+    wd = F.world(T=dict(code=100, qa=100), D=dict(code=1.5, qa=5.0), delta=dict(code=0.2, qa=0.2))
+    d, md, mc = data(wd, seed=21), F.meta(wd, "design"), F.meta(wd, "confirm")
+    fc, fq, fb = (freeze(A, x, md) for x in (d["design"]["code"], d["design"]["qa"], both(d["design"])))
+    rc, rq, rb = A.confirm(d["confirm"]["code"], mc, fc), A.confirm(d["confirm"]["qa"], mc, fq), A.confirm(both(d["confirm"]), mc, fb)
+    own = {m: {k: A.sesoi(fb[m]["gates"]["detail"][k]["d_r"]) for k in ("code", "qa")} for m in models}
+    check("combined row carries each task's own SESOI; the pooled SESOI stays combined",
+          all(rb[m]["arms"][a]["task_sesoi"] == own[m] and rb[m]["arms"][a]["sesoi"] == fb[m]["sesoi"] for m in models for a in A.ARMS),
+          str({m: {k: round(v, 3) for k, v in own[m].items()} for m in models}))
+    check("  per-task labels inside the combined run = the single-domain labels of record",
+          all(rb[m]["arms"][a]["task_labels"] == {"code": rc[m]["arms"][a]["label"], "qa": rq[m]["arms"][a]["label"]}
+              for m in models for a in A.ARMS))
+    def rule(m, a):                                   # the pooled rule written out with the per-task SESOIs
+        row, s = rb[m]["arms"][a], rb[m]["arms"][a]["sesoi"]
+        g = row["gamma"]
+        sub = [(g[f]["tasks"][k]["est"], own[m][k]) for k in ("code", "qa") for f in A.FITS]
+        if row["label"] in ("not separable from noise", "uninformative"):
+            return row["label"]
+        e = [g[f]["est"] for f in A.FITS]
+        if row["holm_p"] < A.ALPHA and all(abs(x) >= s for x in e) and all(abs(x) >= t for x, t in sub) \
+                and A._same_sign(e + [x for x, _ in sub]) and rb[m]["controls"][a]["ok"]:
+            return "beyond margins"
+        if all(-s < g[f]["ci90"][0] and g[f]["ci90"][1] < s for f in A.FITS) and all(abs(x) < t for x, t in sub):
+            return "margins suffice"
+        return "ambiguous"
+    check("  pooled label = the rule with per-task SESOIs, every model and arm",
+          all(rb[m]["arms"][a]["label"] == rule(m, a) for m in models for a in A.ARMS),
+          str({m: labels(rb, m) for m in models}))
+    ro = prev.confirm(both(d["confirm"]), mc, fb)
+    moved = sum(ro[m]["arms"][a]["label"] != rb[m]["arms"][a]["label"] for m in models for a in A.ARMS)
+    check("  FAILING run: the ruling 21 analyzer (combined SESOI for each task) reads differently here",
+          moved > 0 and all(ro[m]["arms"][a]["label"] == "margins suffice" for m in models for a in A.ARMS
+                            if ro[m]["arms"][a]["label"] != rb[m]["arms"][a]["label"]),
+          f"{moved} of {len(models) * len(A.ARMS)} rows: {dict((m, labels(ro, m)) for m in models)}")
+    one = A.confirm(d["confirm"]["code"], mc, fc)
+    check("  a one-task read is unchanged against the ruling 21 analyzer",
+          all(labels(one, m) == labels(prev.confirm(d["confirm"]["code"], mc, fc), m) for m in models))
+
+    print("9. ruling 22(b): rerun item sets equal across cells, F rows included")
+    wd0 = F.world(T=dict(code=30, qa=30), delta=dict(code=0.3, qa=0.3))
+    d0, md0, mc0 = data(wd0), F.meta(wd0, "design"), F.meta(wd0, "confirm")
+    fc0, dc = freeze(A, d0["design"]["code"], md0), d0["confirm"]["code"]
+    ok = not refused(A.confirm, dc, mc0, fc0)
+    bad_rr = lambda cell, extra="True": dc[~((dc.cell == cell) & (dc.quality == "bad") & dc.eval(extra))]
+    cases = {
+        "nf4_rerun lacks one bad item": bad_rr("nf4_rerun", f"item == {dc.item.min()}"),
+        "R_rerun has no F rows": bad_rr("R_rerun", "cond == 'F'"),
+        "no rerun cell has F rows": dc[~(dc.cell.str.endswith("_rerun") & (dc.cond == "F"))],
+        "bf16_rerun misses one wording of one item": bad_rr("bf16_rerun", f"(item == {dc.item.min() + 1}) & (wording == 3) & (cond == 'L')"),
+        "good reruns in only one cell": dc[~((dc.quality == "good") & dc.cell.isin(["bf16_rerun", "nf4_rerun"]))],
+        "a duplicated rerun row": pd.concat([dc, dc[(dc.cell == "nf4_rerun")].head(1)], ignore_index=True),
+    }
+    check("complete reruns are accepted", ok)
+    for name, z in cases.items():
+        check(f"  FAILING run, refused: {name}", refused(A.confirm, z, mc0, fc0))
+    check("  good-item reruns absent altogether: accepted (no estimand uses them)",
+          not refused(A.confirm, dc[~((dc.quality == "good") & dc.cell.str.endswith("_rerun"))], mc0, fc0))
+    check("  FAILING run: the ruling 21 analyzer accepts reruns with no F rows and unequal item sets",
+          not refused(prev.confirm, cases["no rerun cell has F rows"], mc0, fc0)
+          and not refused(prev.confirm, cases["nf4_rerun lacks one bad item"], mc0, fc0))
+
+    print("10. ruling 22(c): the freeze records the design items; a re-freeze cannot change them")
+    dd = d0["design"]["code"]
+    check("design_items = the sorted bad design items of each task",
+          all(fc0[m]["design_items"] == {"code": sorted(set(dd[(dd.model == m) & (dd.quality == "bad")].item))} for m in models))
+    json.dump(md0, open(p("meta.json"), "w"))
+    dd.to_csv(p("d.csv"), index=False)
+    cli = lambda csv: A.main(["design", "--scores", csv, "--meta", p("meta.json"), "--out", p("frozen.json")])
+    with contextlib.redirect_stdout(io.StringIO()):
+        cli(p("d.csv"))
+        h = hashlib.sha256(open(p("frozen.json"), "rb").read()).hexdigest()
+        again = not refused(cli, p("d.csv")) and hashlib.sha256(open(p("frozen.json"), "rb").read()).hexdigest() == h
+        dd[dd.item != dd[dd.quality == "bad"].item.max()].to_csv(p("fewer.csv"), index=False)
+        shifted = dd.copy()
+        shifted.loc[(shifted.cell == "R") & (shifted.cond == "L"), "ld"] += 0.5
+        shifted.to_csv(p("shift.csv"), index=False)
+        r1, r2 = refused(cli, p("fewer.csv")), refused(cli, p("shift.csv"))
+    check("  re-freezing the same data is accepted (byte-identical file)", again)
+    check("  FAILING run: a changed item list is refused, the file is untouched",
+          r1 and hashlib.sha256(open(p("frozen.json"), "rb").read()).hexdigest() == h)
+    check("  FAILING run: a changed D_R is refused", r2)
+    wq = freeze(A, d0["design"]["qa"], md0)
+    fb0 = freeze(A, both(d0["design"]), md0)
+    doms = [dict(analyzer_sha256=sha, models=f) for f in (fc0, wq)]
+    accept = not refused(G.check, both(d0["confirm"]), dict(analyzer_sha256=sha, models=fb0), doms)
+    fx = json.loads(json.dumps(fb0))
+    fx["qwen"]["design_items"]["code"] = fx["qwen"]["design_items"]["code"][:-1]
+    check("  wrapper: a combined freeze matching the domain freezes is accepted; one with another code item list is refused",
+          accept and refused(G.check, both(d0["confirm"]), dict(analyzer_sha256=sha, models=fx), doms))
 
 
 if __name__ == "__main__":

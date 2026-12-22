@@ -1,0 +1,36 @@
+{
+  "id": "explore_e4b",
+  "priority": 59.0,
+  "deps": [],
+  "log": "results/explore_e4b.log",
+  "est_min": 17,
+  "gpu": true,
+  "cmd": "(echo \"ad48087541ead8c992b71ad48b3aa83d84db05754520a94cd2565749eed01e13  src/explore_e4b.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"3a9a5be598d2732c533bec1381f814ea3782844bd82ca66fe4ed0f7c5bf225c0  src/analyze_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"c440a7ad4a37559693f5e94de0f78a06aaa80ba5ef7034e6651145a5bbc99a48  src/b8p0_gate.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"e7bd5b9bf4a42f8a74358a19f9a030b40cbf7f74c33ff44d394017d7f46f7956  results/explore_e4_ka_qwen.csv\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e4b.py score --model qwen && .venv/bin/python -B src/explore_e4b.py score --model llama && .venv/bin/python -B src/explore_e4b.py analyze",
+  "expect": [
+    "results/explore_e4b_qwen.csv",
+    "results/explore_e4b_qwen.meta.json",
+    "results/explore_e4b_llama.csv",
+    "results/explore_e4b_llama.meta.json",
+    "results/analysis_explore_e4b.json"
+  ],
+  "outputs": [],
+  "metrics_file": "results/analysis_explore_e4b.json",
+  "decision_rule": "EXPLORE_CARDS.md E4b (rung 0). Card, bugged code: own - merged CI covering 0 in both models -> the own-turn effect is layout and B8' falls back to a layout finding; own - merged > 0 with CI above 0 -> a role effect is shown in that model. Output: registry row and HIGHLIGHTS.md line, checked against the raw files. Governs how E7 is read (card E7 note 6).",
+  "added": "2026-12-22T16:09:53",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main moves it to pending/. EXPLORE rung 0, fast lane: no prereg.",
+    "CARD: ## E4b: role vs layout on attributed code (decides the restated B8\u2032 claim) - **Q:** on attributed (HumanEval+) bugged code, is own-turn lenience a ROLE effect or a message-LAYOUT effect? Compare own turn with the merged single-user-message layout (same bytes, same order), alongside E4's user turn (three user messages). - **Metric:** own \u2212 merged and merged \u2212 user, in LD and P(approve), bugged and correct code, task \u00d7 wording CI. Qwen3-8B and Llama-3.1-8B, E4's tasks and wordings 1\u20133 (bit-equal baseline). EXPLORE, fast lane. - **Changes our mind:** if own \u2212 merged on bugged code has its CI covering 0 in both models, the own-turn effect is layout, and B8\u2032's role claim falls back to a layout finding. If own \u2212 merged > 0 with its CI above 0 in a model, a role effect is shown there. - **E7 run note (6), advisor after E6's G4:** E7 patches own-run states into the user run in the three-user-message layout, with no merged arm (2-h cap). A carrier found at the role tag may be partly a LAYOUT carrier, not only a role carrier. E4b (own vs merged vs user) runs first, and its result governs how E7 is read.",
+    "RUN NOTE: Qwen3-8B b968826d and Llama-3.1-8B 0e9e39f2, MPS bf16, one process per model. E4's 81 test tasks (HumanEval+, attributed), first 3 wordings of prompts_b8p0.WORDINGS, correct and bugged, neutral S; layouts user (E4 neutral), own (E4 own), merged (E6's merged builder): 1,458 prompts per model. All 18 prompts of a task are one right-padded suffix batch behind one shared KV prefix (grouped scorer, as E2/E6); LD read in fp32 (as E4).",
+    "BASELINES are in-run (all three layouts, same run and batch layout). E4's CSV equality for user and own (Qwen) is REPORTED only (analysis: models.qwen.e4_csv_check: per-row LD and per-cell own - user); E4 was a full forward in batches of 20, so bit equality is not expected to be guaranteed. The card's 'bit-equal baseline' is not a gate here.",
+    "ANALYSIS: own - merged (primary), merged - user, own - user; LD, P = share of LD > 0, p_sigmoid; bugged, correct, bug - correct; two-way task x wording bootstrap (B 2000, seed 0; flags) and task-only beside. Only 3 wording clusters. FLAGS are printed per metric (LD, P, p_sigmoid): the card does not say which of LD or P decides, so a split between them is for the advisor. No multiplicity correction. Llama's own - user on these tasks is new (E4 was Qwen only): flags.<metric>.own_minus_user_bug_nonzero and no_own_effect_to_decompose_in report it (a WARNING if own - user covers 0 in a model); the card's layout flag itself is unchanged.",
+    "REGROUP CHECK (in-run, REPORTED, not a gate; QR G3): MPS bf16 LDs depend on batch shape (E7: batch-1 6.13 vs E4's padded batch-20 6.71), and merged rows are ~8 tokens shorter than user / own rows, so they carry more right padding in the shared batch, and the shared KV prefix comes from a batch-1 forward (E7's odd geometry). After the main pass, the first 3 tasks are re-scored: the same 18-row batch again (run-to-run), the same batch with its prefix KV from an 18-row forward (prefix_batched), and one 18-row batch per layout (its 6 rows x 3 copies) with the main batch's prefix split and padded length (composition only) and with its own (shape too, as E6's separate merged group). Max |dLD| by layout and max change of each contrast go to meta.regroup_check and analysis.regroup_check; any change > 0.2 LD prints a boxed WARNING at score and analyze time and is listed in analysis.warnings.",
+    "est: 2916 prompts + 864 regroup rows; dry run padded tokens, main + regroup: Qwen 167,030 + 47,717, Llama 164,178 + 48,741 = 427,666 / 500 tok/s (E6 Llama, the slower model) = 14.3 min + 2 loads and bootstrap (2.5 min) = 17 min. The 30-min cap per model bounds a slow run.",
+    "PARTIAL RUN: no new task starts after 30 min per model (meta.capped, n_tasks_done). Outputs are never overwritten: score refuses if its CSV or meta or the analysis JSON exists, analyze if its JSON exists; if the llama step fails after qwen wrote its CSV, re-run without the qwen step. The EXPLORE_HEP guard reads data/task_allocation.json and the Paper C files at run time (not pinned). Only LDs and token counts are written; no raw states or text.",
+    "PAPER_PLAN: Paper A / B8', EXPLORE"
+  ],
+  "started": "2026-12-22T16:11:00",
+  "commit": "952d464818ed165e908f8a23b73dbf2512b2f96c",
+  "runner_pid": 79683,
+  "pid": 97031
+}

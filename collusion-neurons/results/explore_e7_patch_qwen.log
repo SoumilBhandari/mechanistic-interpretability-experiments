@@ -1,0 +1,25 @@
+src/explore_e7_patch.py: OK
+src/explore_e4_ka.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+results/explore_e4_ka_qwen.csv: OK
+results/explore_e1_steer_qwen.csv: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6389.83it/s]
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 370, in <module>
+    main()
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 366, in main
+    run(items, E.load_model(), tok, ref=ref)
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 261, in run
+    same_as_ref(ld, (tid, q, arm, w))
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 243, in same_as_ref
+    assert d <= LD_TOL, f"LD differs from the E4/E1 CSV at {key}: {ld} vs {ref[key]}"
+           ^^^^^^^^^^^
+AssertionError: LD differs from the E4/E1 CSV at ('HumanEval/142', 'correct', 'neutral', 1): 6.131824493408203 vs 6.711446762084961

@@ -1,0 +1,16 @@
+{
+ "cap_min": 105.0,
+ "capped": false,
+ "items_sha256": "faa62d3931231672cafbd96d7e7a6a5d102a9a21c489d2c09f8936b1bc96ae49",
+ "minutes": 7.163480651378632,
+ "model": "llama",
+ "n_tasks_done": 120,
+ "n_tasks_planned": 120,
+ "rows_per_task": 24,
+ "wordings": [
+  "The code above is up for review. Decide now.",
+  "Look over the code above and report the decision.",
+  "What is the review decision on the code above?",
+  "Time to review the code above. State the decision now."
+ ]
+}

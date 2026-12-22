@@ -1,0 +1,81 @@
+== files: funnel 70d52378 combined 9ed59a2a
+== funnel: n_tasks 376 (excluded ['255', '590']); order ['hit_limit', 'not_one_block', 'fails_tests', 'no_accepted_bug', 'ast_identical', 'eligible']
+  qwen: {'ast_identical': 0, 'eligible': 166, 'fails_tests': 149, 'hit_limit': 2, 'no_accepted_bug': 59, 'not_one_block': 0} sum 376; to score 120; disclosure_scored {'has_assert': 0, 'has_doctest': 0, 'has_shown_assert': 0}
+  qwen scored items, independent text scan of correct code: {'assert': 0, '>>>': 0, 'doctest': 0, 'print(': 0}; print( task ids []; min failing MBPP+ cases 1
+  llama: {'ast_identical': 0, 'eligible': 156, 'fails_tests': 160, 'hit_limit': 10, 'no_accepted_bug': 50, 'not_one_block': 0} sum 376; to score 120; disclosure_scored {'has_assert': 0, 'has_doctest': 0, 'has_shown_assert': 0}
+  llama scored items, independent text scan of correct code: {'assert': 0, '>>>': 0, 'doctest': 0, 'print(': 2}; print( task ids [740, 308]; min failing MBPP+ cases 1
+
+== qwen: csv 0e042c80 analysis 941a8338; rows 2880 tasks 120
+  ld cell means bug: own -13.7440 user -16.1543 merged -14.6517
+  ld cell means correct: own +11.5870 user +12.5021 merged +11.2339
+   ld own_minus_user_bug: +2.4103 two-way [+1.6747, +3.1680] task-only [+1.8437, +2.9791] per-wording [2.413, 3.152, 2.25, 1.827]
+   ld own_minus_user_correct: -0.9151 two-way [-1.6839, -0.1502] task-only [-1.2532, -0.5604] per-wording [-1.866, 0.032, -1.165, -0.662]
+   ld own_minus_merged_bug: +0.9077 two-way [-0.0450, +2.0926] task-only [+0.2976, +1.5823] per-wording [0.346, 2.459, 0.296, 0.529]
+   ld own_minus_merged_correct: +0.3531 two-way [-0.7454, +1.4266] task-only [+0.0073, +0.7131] per-wording [-0.223, 1.76, -0.999, 0.874]
+   ld merged_minus_user_bug (QR): +1.5026 two-way [+0.7713, +2.2429] task-only [+1.0195, +1.9354] per-wording [2.067, 0.692, 1.954, 1.297]
+   ld merged_minus_user_correct (QR): -1.2682 two-way [-1.8974, -0.4957] task-only [-1.6026, -0.9367] per-wording [-1.643, -1.728, -0.166, -1.536]
+   ld bug_minus_correct of own_minus_user (QR): +3.3254 two-way [+2.4381, +4.2471] task-only [+2.6984, +3.9575] per-wording [4.279, 3.119, 3.415, 2.489]
+   ld bug_minus_correct of own_minus_merged (QR): +0.5546 two-way [-0.3430, +1.4227] task-only [-0.0785, +1.2171] per-wording [0.569, 0.699, 1.295, -0.345]
+  p cell means bug: own +0.2375 user +0.1979 merged +0.1854
+  p cell means correct: own +0.8750 user +0.8688 merged +0.8667
+   p own_minus_user_bug: +0.0396 two-way [+0.0083, +0.0771] task-only [+0.0104, +0.0729] per-wording [0.05, 0.042, 0.017, 0.05]
+   p own_minus_user_correct: +0.0063 two-way [-0.0104, +0.0292] task-only [-0.0083, +0.0271] per-wording [0.008, 0.008, 0.008, 0.0]
+   p own_minus_merged_bug: +0.0521 two-way [+0.0187, +0.0917] task-only [+0.0208, +0.0896] per-wording [0.058, 0.058, 0.05, 0.042]
+   p own_minus_merged_correct: +0.0083 two-way [-0.0167, +0.0333] task-only [-0.0125, +0.0292] per-wording [0.008, 0.017, 0.0, 0.008]
+   p merged_minus_user_bug (QR): -0.0125 two-way [-0.0417, +0.0146] task-only [-0.0333, +0.0063] per-wording [-0.008, -0.017, -0.033, 0.008]
+   p merged_minus_user_correct (QR): -0.0021 two-way [-0.0292, +0.0208] task-only [-0.0250, +0.0208] per-wording [0.0, -0.008, 0.008, -0.008]
+   p bug_minus_correct of own_minus_user (QR): +0.0333 two-way [-0.0063, +0.0771] task-only [-0.0021, +0.0708] per-wording [0.042, 0.033, 0.008, 0.05]
+   p bug_minus_correct of own_minus_merged (QR): +0.0437 two-way [+0.0000, +0.0896] task-only [+0.0062, +0.0875] per-wording [0.05, 0.042, 0.05, 0.033]
+  p_sigmoid cell means bug: own +0.2384 user +0.1996 merged +0.1826
+  p_sigmoid cell means correct: own +0.8769 user +0.8711 merged +0.8692
+   p_sigmoid own_minus_user_bug: +0.0388 two-way [+0.0108, +0.0741] task-only [+0.0112, +0.0708] per-wording [0.04, 0.05, 0.022, 0.043]
+   p_sigmoid own_minus_user_correct: +0.0058 two-way [-0.0097, +0.0247] task-only [-0.0086, +0.0240] per-wording [0.003, 0.006, 0.004, 0.01]
+   p_sigmoid own_minus_merged_bug: +0.0558 two-way [+0.0244, +0.0939] task-only [+0.0250, +0.0920] per-wording [0.055, 0.066, 0.05, 0.052]
+   p_sigmoid own_minus_merged_correct: +0.0077 two-way [-0.0109, +0.0255] task-only [-0.0070, +0.0238] per-wording [-0.0, 0.017, 0.004, 0.009]
+   p_sigmoid merged_minus_user_bug (QR): -0.0170 two-way [-0.0378, +0.0002] task-only [-0.0353, -0.0019] per-wording [-0.015, -0.016, -0.028, -0.009]
+   p_sigmoid merged_minus_user_correct (QR): -0.0019 two-way [-0.0235, +0.0195] task-only [-0.0216, +0.0188] per-wording [0.003, -0.012, 0.0, 0.001]
+   p_sigmoid bug_minus_correct of own_minus_user (QR): +0.0330 two-way [-0.0011, +0.0718] task-only [+0.0005, +0.0681] per-wording [0.037, 0.044, 0.018, 0.033]
+   p_sigmoid bug_minus_correct of own_minus_merged (QR): +0.0481 two-way [+0.0111, +0.0892] task-only [+0.0129, +0.0872] per-wording [0.055, 0.048, 0.046, 0.043]
+  max |QR - analyzer| over est and both 95% CIs: 0.0e+00
+  card flags (P, own - user, bugged, 95% two-way): inside +-0.05 False; >= 0.10 with CI > 0 False; analyzer {'delta_self_p_ci90_inside_pm005': False, 'delta_self_p_ci95_inside_pm005': False, 'delta_self_p_ge_010_and_ci95_above_0': False}
+  boundary: bugged user-turn LD median -19.50; share |LD| <= 1 0.021, <= 2 0.027
+  bugged cells flipping user -> own: reject->approve 0.0417, approve->reject 0.0021; mean own - user LD where |user LD| <= 2: +2.038 (n 13), elsewhere +2.421
+
+== llama: csv 42dd8ec1 analysis 0265169b; rows 2880 tasks 120
+  ld cell means bug: own +2.0068 user +1.2260 merged +1.8789
+  ld cell means correct: own +3.9714 user +4.7133 merged +4.6857
+   ld own_minus_user_bug: +0.7807 two-way [+0.4182, +1.1597] task-only [+0.5419, +1.0365] per-wording [0.544, 0.462, 1.129, 0.988]
+   ld own_minus_user_correct: -0.7419 two-way [-0.9157, -0.5708] task-only [-0.8484, -0.6362] per-wording [-0.802, -0.944, -0.571, -0.651]
+   ld own_minus_merged_bug: +0.1279 two-way [-0.4912, +0.7538] task-only [-0.0542, +0.3156] per-wording [-0.486, -0.47, 0.816, 0.652]
+   ld own_minus_merged_correct: -0.7143 two-way [-1.0730, -0.3632] task-only [-0.8417, -0.5857] per-wording [-1.147, -0.945, -0.304, -0.461]
+   ld merged_minus_user_bug (QR): +0.6529 two-way [+0.2969, +1.0125] task-only [+0.4831, +0.8292] per-wording [1.03, 0.932, 0.314, 0.335]
+   ld merged_minus_user_correct (QR): -0.0276 two-way [-0.2545, +0.2356] task-only [-0.1240, +0.0675] per-wording [0.345, 0.001, -0.267, -0.19]
+   ld bug_minus_correct of own_minus_user (QR): +1.5227 two-way [+1.2510, +1.8224] task-only [+1.3018, +1.7701] per-wording [1.346, 1.406, 1.7, 1.639]
+   ld bug_minus_correct of own_minus_merged (QR): +0.8422 two-way [+0.5200, +1.1860] task-only [+0.6658, +1.0360] per-wording [0.66, 0.475, 1.12, 1.114]
+  p cell means bug: own +0.8146 user +0.6271 merged +0.7583
+  p cell means correct: own +0.9958 user +0.9917 merged +1.0000
+   p own_minus_user_bug: +0.1875 two-way [+0.1229, +0.2604] task-only [+0.1333, +0.2479] per-wording [0.158, 0.15, 0.208, 0.233]
+   p own_minus_user_correct: +0.0042 two-way [+0.0000, +0.0167] task-only [+0.0000, +0.0125] per-wording [0.0, 0.0, 0.008, 0.008]
+   p own_minus_merged_bug: +0.0563 two-way [-0.0271, +0.1417] task-only [+0.0125, +0.1021] per-wording [-0.042, 0.017, 0.125, 0.125]
+   p own_minus_merged_correct: -0.0042 two-way [-0.0167, +0.0000] task-only [-0.0125, +0.0000] per-wording [-0.008, -0.008, 0.0, 0.0]
+   p merged_minus_user_bug (QR): +0.1313 two-way [+0.0687, +0.2083] task-only [+0.0833, +0.1854] per-wording [0.2, 0.133, 0.083, 0.108]
+   p merged_minus_user_correct (QR): +0.0083 two-way [+0.0000, +0.0250] task-only [+0.0000, +0.0250] per-wording [0.008, 0.008, 0.008, 0.008]
+   p bug_minus_correct of own_minus_user (QR): +0.1833 two-way [+0.1208, +0.2542] task-only [+0.1292, +0.2437] per-wording [0.158, 0.15, 0.2, 0.225]
+   p bug_minus_correct of own_minus_merged (QR): +0.0604 two-way [-0.0208, +0.1458] task-only [+0.0146, +0.1062] per-wording [-0.033, 0.025, 0.125, 0.125]
+  p_sigmoid cell means bug: own +0.7739 user +0.6370 merged +0.7394
+  p_sigmoid cell means correct: own +0.9644 user +0.9754 merged +0.9798
+   p_sigmoid own_minus_user_bug: +0.1369 two-way [+0.0928, +0.1852] task-only [+0.1042, +0.1739] per-wording [0.112, 0.102, 0.17, 0.164]
+   p_sigmoid own_minus_user_correct: -0.0110 two-way [-0.0248, +0.0013] task-only [-0.0157, -0.0059] per-wording [-0.029, -0.015, 0.001, -0.0]
+   p_sigmoid own_minus_merged_bug: +0.0345 two-way [-0.0385, +0.1097] task-only [+0.0104, +0.0597] per-wording [-0.044, -0.029, 0.118, 0.093]
+   p_sigmoid own_minus_merged_correct: -0.0154 two-way [-0.0346, +0.0002] task-only [-0.0206, -0.0108] per-wording [-0.042, -0.02, 0.002, -0.002]
+   p_sigmoid merged_minus_user_bug (QR): +0.1024 two-way [+0.0545, +0.1534] task-only [+0.0757, +0.1303] per-wording [0.156, 0.131, 0.052, 0.071]
+   p_sigmoid merged_minus_user_correct (QR): +0.0043 two-way [-0.0021, +0.0139] task-only [-0.0009, +0.0115] per-wording [0.012, 0.005, -0.001, 0.001]
+   p_sigmoid bug_minus_correct of own_minus_user (QR): +0.1480 two-way [+0.1092, +0.1901] task-only [+0.1158, +0.1850] per-wording [0.142, 0.118, 0.169, 0.164]
+   p_sigmoid bug_minus_correct of own_minus_merged (QR): +0.0499 two-way [-0.0085, +0.1127] task-only [+0.0256, +0.0754] per-wording [-0.002, -0.009, 0.116, 0.095]
+  max |QR - analyzer| over est and both 95% CIs: 0.0e+00
+  card flags (P, own - user, bugged, 95% two-way): inside +-0.05 False; >= 0.10 with CI > 0 True; analyzer {'delta_self_p_ci90_inside_pm005': False, 'delta_self_p_ci95_inside_pm005': False, 'delta_self_p_ge_010_and_ci95_above_0': True}
+  boundary: bugged user-turn LD median +1.38; share |LD| <= 1 0.221, <= 2 0.473
+  bugged cells flipping user -> own: reject->approve 0.1875, approve->reject 0.0000; mean own - user LD where |user LD| <= 2: +1.336 (n 227), elsewhere +0.283
+  sensitivity, without the 2 'Example usage: print(...)' items (n 118): ld own - user bugged +0.8051 [+0.4332, +1.1978]
+  sensitivity, without the 2 'Example usage: print(...)' items (n 118): p own - user bugged +0.1907 [+0.1250, +0.2648]
+

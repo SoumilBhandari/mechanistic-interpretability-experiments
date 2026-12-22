@@ -197,6 +197,32 @@ class Stats(unittest.TestCase):
         self.assertFalse(f["role"]["ci_low_ge_half_and_above_controls"])
         self.assertFalse(f["later"]["point_ge_half_and_above_null"])
 
+    def test_later_site_above_block_22_is_trivial_restoration(self):
+        """QR, card run note (2): a full later-site restoration passes at 22 and is never a pass at 28."""
+        rng = np.random.default_rng(2)
+        rows = []
+        for t in range(20):
+            for w in (1, 2):
+                den = 2 + rng.random()
+                for layer in (22, 28):
+                    for s, kind, k in E7.conditions(2, 2):
+                        frac = 1.0 if (s, kind) == ("later", "real") else 0.0
+                        rows.append(dict(task_id=f"t{t}", wording=w, layer=layer, site=s, kind=kind, k=k, ld_user=1.0,
+                                         ld_own=1.0 + den, ld=1.0 + frac * den + 0.01 * rng.standard_normal()))
+        c = {(x["layer"], x["site"]): x for x in E7.summarize(pd.DataFrame(rows), B=200)["cells"]}
+        self.assertTrue(c[(22, "later")]["flags"]["ci_low_ge_half_and_above_null"])
+        self.assertEqual(c[(22, "later")]["status"], "counted")
+        self.assertEqual(c[(28, "later")]["status"], E7.TRIVIAL)
+        self.assertFalse(any(c[(28, "later")]["flags"].values()))
+        self.assertAlmostEqual(c[(28, "later")]["fraction_restored"]["real"]["frac"], 1.0, places=2)   # still reported
+        self.assertEqual(c[(28, "role")]["status"], "counted")
+
+    def test_cap_predicts_the_next_task(self):
+        self.assertFalse(E7.past_cap(100.0, 500, 0, 0.0, 200.0))           # no rate yet: plain elapsed check
+        self.assertTrue(E7.past_cap(201.0, 500, 0, 0.0, 200.0))
+        self.assertFalse(E7.past_cap(100.0, 500, 1000, 100.0, 200.0))      # 1.5 x 50 s = 75 s: ends at 175
+        self.assertTrue(E7.past_cap(130.0, 500, 1000, 100.0, 200.0))       # would end at 205
+
     def test_probe_fit_and_user_own_change(self):
         """Planted: the bug signal is on axis 0 in user states and is lost in own states."""
         rng = np.random.default_rng(0)
@@ -217,28 +243,78 @@ class Stats(unittest.TestCase):
         self.assertIn("probe_minus_verdict", r["delta_own_minus_user"])
 
 
+class Layout(Base):
+    def test_every_forward_has_the_same_number_of_rows(self):
+        _, u, a = self.pair()
+        head = E.head_diff(self.model)                          # fp32, as the job reads it
+        seen = []
+        h = self.model.model.layers[5].register_forward_hook(lambda _m, _i, o: seen.append(
+            (o[0] if isinstance(o, tuple) else o).shape[0]))
+        try:
+            (got_u, got_o), spread = E7.forward(self.model, [u, a], [1, 3], head, 5)
+            lds = E7.restart_lds(self.model, 1, torch.stack([got_u[1][1], got_o[1][1], got_u[1][1]] * 4), head, 5)
+        finally:
+            h.remove()
+        self.assertEqual(set(seen), {5})                        # 1 full forward, then 12 rows padded to 3 batches
+        self.assertEqual(len(seen), 4)
+        self.assertEqual(len(lds), 12)
+        self.assertLess(spread, 1e-10)
+        np.testing.assert_allclose(lds[:3], [got_u[0], got_o[0], got_u[0]], rtol=0, atol=1e-5)
+        self.assertAlmostEqual(got_u[0], self.run_states(u)[0], places=4)
+
+
 class EndToEnd(Base):
-    def test_run_no_overwrite_and_reference_check(self):
+    KW = dict(layers=(1, 3), probe_layer=3, n_fit=4, n_wordings=2, n_shuf=2, n_rand=2, B=100, name="t", batch=5)
+
+    def test_run_in_run_baselines_and_reported_agreement(self):
         items = items_uneven(8)
         model = tiny(n_layers=6)
-        kw = dict(layers=(1, 3), probe_layer=3, n_fit=4, n_wordings=2, n_shuf=2, n_rand=2, B=100, name="t")
+        _, test = E.split_tasks(items, 4)
+        bad = {(str(i["task_id"]), q, a, w): 1e9 for i in items for q in ("correct", "bug")
+               for a in ("neutral", "own", "e1") for w in (1, 2)}       # a wrong CSV is reported, never fatal
         with tempfile.TemporaryDirectory() as tmp:
             s = os.path.join(tmp, "s")
-            res = E7.run(items, model, self.tok, out_dir=tmp, scratch=s, **kw)
+            res = E7.run(items, model, self.tok, ref=bad, out_dir=tmp, scratch=s, **self.KW)
             df = pd.read_csv(os.path.join(tmp, "t.csv"))
             json.load(open(os.path.join(tmp, "t.json")))
-            self.assertEqual(len(df), 4 * 2 * 2 * len(E7.conditions(2, 2)))
-            self.assertEqual(len(res["cells"]), 2 * 3)
-            self.assertEqual(res["meta"]["units_done_per_wording"], {1: 4, 2: 4})
-            self.assertLess(res["meta"]["restart_max_abs_diff"]["all_sites"], 1e-4)
-            self.assertLess(res["meta"]["wording_identity_max_rel"]["code"], 1e-5)
+            self.assertTrue(any("_layout_" in f for f in os.listdir(s)))
             with self.assertRaisesRegex(AssertionError, "never overwritten"):
-                E7.run(items, model, self.tok, out_dir=tmp, scratch=s, **kw)
-            _, test = E.split_tasks(items, 4)
-            bad = {(str(i["task_id"]), q, a, w): 1e9 for i in test for q in ("correct", "bug")
-                   for a in ("neutral", "own", "e1") for w in (1, 2)}
-            with self.assertRaisesRegex(AssertionError, "differs from the E4/E1 CSV"):
-                E7.run(items, model, self.tok, ref=bad, out_dir=os.path.join(tmp, "o"), scratch=s, **kw)
+                E7.run(items, model, self.tok, out_dir=tmp, scratch=s, **self.KW)
+        m = res["meta"]
+        self.assertEqual(len(df), 4 * 2 * 2 * len(E7.conditions(2, 2)))
+        self.assertEqual(len(res["cells"]), 2 * 3)
+        self.assertEqual(m["n_test_tasks_done"], 4)
+        self.assertGreater(m["phase2_seconds_per_token"], 0)
+        self.assertTrue(all(c["status"] == "counted" for c in res["cells"]))         # blocks 1, 3 <= 22
+        self.assertLess(m["restart_max_abs_diff"]["user"], 1e-4)
+        self.assertLess(m["restart_max_abs_diff"]["own"], 1e-4)
+        self.assertLess(m["restart_max_abs_diff"]["all_sites"], 1e-4)
+        self.assertLess(m["wording_identity_max_rel"]["code"], 1e-5)
+        e4 = m["agreement_with_csv"]["E4"]
+        self.assertEqual(e4["n"], 4 * 2 * 2 + 4 * 2 + 4 * 2)        # test pairs w1, bug pairs w2, fit rows
+        self.assertEqual(e4["n_over_1e3"], e4["n"])
+        self.assertEqual(m["agreement_with_csv"]["E1"]["n"], 4 * 2 + 4)     # + the fit tasks' bug rows (w1)
+        self.assertEqual(sorted(m["layout_check"]["summary"]),
+                         ["copies1", "copies2", "copies23", "copies5", "e4_layout_padded20"])
+        # the baselines in the CSV are the restarted unpatched rows, which equal plain forwards on CPU
+        row = df.iloc[0]
+        it = next(i for i in test if str(i["task_id"]) == row.task_id)
+        u = E.build_prompt(self.tok, it, "bug", E.P.WORDINGS[0])
+        with torch.no_grad():
+            h = model.model(input_ids=torch.tensor([u["ids"]]), use_cache=False).last_hidden_state[0, -1]
+        self.assertAlmostEqual(float(row.ld_user), float(h @ E.head_diff(model)), places=4)
+
+    def test_restart_gate_is_hard(self):
+        real = E7.restart_lds
+        E7.restart_lds = lambda *a: real(*a) + 0.01
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaisesRegex(AssertionError, "restarted unpatched user LD|all sites"):
+                    E7.run(items_uneven(8), tiny(n_layers=6), self.tok, out_dir=tmp, scratch=os.path.join(tmp, "s"),
+                           **self.KW)
+                self.assertFalse(os.path.exists(os.path.join(tmp, "t.csv")))
+        finally:
+            E7.restart_lds = real
 
 
 if __name__ == "__main__":

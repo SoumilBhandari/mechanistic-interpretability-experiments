@@ -1,8 +1,11 @@
 #!/bin/bash
 # FALLBACK (b) driver: runs the P1 fp32 primary read as serial 1 h chunks on gpuA40x4-interactive (job_p1_fp32_chunk.slurm).
-# UNUSED UNTIL SOUMIL APPROVES. CANCEL THE BATCH JOBS FIRST (scancel 25560859 25560860), so the work never runs twice; this
-# script refuses to start while either is pending or running. Automatic resubmission after a planned --max-minutes stop is
-# a standing exception to "report every exit 75", pending that approval.
+# Soumil approved the switch to chunks in main chat (2026-12-22), WITHOUT an automatic resubmit loop. CANCEL THE BATCH JOBS
+# FIRST (scancel 25560859 25560860), so the work never runs twice; this script refuses to start while either is queued.
+# ONE_SHOT=1 (default): submit exactly ONE chunk for the first unfinished model, log it (PLANNED or DONE) and exit 0;
+# main re-runs the same command by hand for each chunk, and reports every chunk.
+# ONE_SHOT=0: the automatic loop (resubmit after each planned --max-minutes stop). NOT APPROVED: it needs Soumil's
+# separate yes, because it is a standing exception to "report every exit 75".
 #
 # Run on the LOGIN node, inside Soumil's own ssh session, under tmux or nohup:
 #   source cloud/delta/env.sh
@@ -27,6 +30,8 @@ ME=$(id -un)
 PLANNED_RE='^stopped at --max-minutes after block [0-9]+/[0-9]+ of group [0-9]+/[0-9]+; run the same command to resume$'
 CAP_TOTAL_S=28800
 CHUNK_S=3600
+ONE_SHOT=${ONE_SHOT:-1}
+[[ $ONE_SHOT =~ ^[01]$ ]] || { echo "REPORT ONE_SHOT must be 0 or 1, got '$ONE_SHOT'"; exit 1; }
 M=none
 
 say() { echo "$*"; echo "$*" >> "$LOG"; }
@@ -43,7 +48,7 @@ HEAD_SHA=$(git rev-parse HEAD) || report "git rev-parse failed"
 Q=$(squeue -h -u "$ME" -o '%i %j %T') || report "squeue failed: cannot check the batch jobs"
 HIT=$(printf '%s\n' "$Q" | awk '$1 ~ /^(25560859|25560860)(_|$)/ || $2 ~ /^cn-p1-/')
 [ -z "$HIT" ] || report "batch or P1 job still queued/running (cancel first): $(echo $HIT)"
-say "START time=$(date '+%FT%T') sha=$EXPECT_SHA chunk_script_sha256=$(sha256sum "$CHUNK" | cut -d' ' -f1)"
+say "START time=$(date '+%FT%T') sha=$EXPECT_SHA one_shot=$ONE_SHOT chunk_script_sha256=$(sha256sum "$CHUNK" | cut -d' ' -f1) driver_sha256=$(sha256sum "$HERE/$(basename "$0")" | cut -d' ' -f1)"
 
 for M in ${MODELS:-8b 4b}; do
   case "$M" in
@@ -95,21 +100,28 @@ for M in ${MODELS:-8b 4b}; do
     [[ $EL =~ ^[0-9]+$ ]] || report "job=$JID sbatch_exit=$RC: sacct gave no elapsed time ('$STATE')"
     INFO="n=$N job=$JID state=${STATE// /_} exit=$CODE sbatch_exit=$RC elapsed_s=$EL out=$OUTF"
 
+    # 158160 = N_VERDICT + N_PROBE (src/prompts_p1_audit.py:30), the same for 8B and 4B: the grid does not depend on the model.
     if [ "$RC" -eq 0 ] && [ "$STATE" = COMPLETED ] && [ "$CODE" = 0:0 ] && [ -e "$OUT" ] && grep -qx 'rows 158160' "$OUTF"; then
       say "DONE model=$M $INFO"
-      break
     elif [ "$RC" -eq 75 ] && [ "$STATE" = FAILED ] && [ "$CODE" = 75:0 ] && grep -Eq "$PLANNED_RE" "$OUTF"; then
       say "PLANNED model=$M $INFO"
     else
       report "$INFO (not done and not a planned stop: read $OUTF; no retry)"
     fi
 
-    # the interactive QOS takes one job per user: wait for the finished one to leave the queue
+    # the interactive QOS takes one job per user (gpua40x4intqos MaxJobsPU=1, MaxSubmitPU=1): wait for it to leave the queue
     for _ in $(seq 1 30); do
-      Q=$(squeue -h -u "$ME" -o '%i') || report "squeue failed"
+      Q=$(squeue -h -u "$ME" -o '%i') || break
       printf '%s\n' "$Q" | grep -qx "$JID" || break
       sleep 10
     done
+    if [ "$ONE_SHOT" = 1 ]; then
+      # not a model entry ($2 is time=), so the next run's last-entry check still sees this chunk's PLANNED or DONE
+      say "EXIT time=$(date '+%FT%T') one_shot after model=$M n=$N: report this chunk, then re-run the same command"
+      exit 0
+    fi
+    # ONE_SHOT=0 only (needs Soumil's separate yes): loop to the next chunk, or to the next model after DONE
+    grep -q "^DONE model=$M " "$LOG" && break
   done
 done
 M=all

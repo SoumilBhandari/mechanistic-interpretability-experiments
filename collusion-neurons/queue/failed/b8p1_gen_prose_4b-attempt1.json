@@ -1,5 +1,5 @@
 {
-  "id": "b8p1_gen_prose_4b",
+  "id": "b8p1_gen_prose_4b-attempt1",
   "priority": 55.5,
   "deps": [],
   "cmd": "(echo \"7ee6a511bab21b1837609d5289f9aa20200962ee6f776a1fd62c09980d311cc8  PREREG_B8P1_GATE.md\" | shasum -a 256 -c || exit 1) && (echo \"d26f2481f6e996fdbf267ac0eec0090bf5921aec96d66fa14a549fd9bc84b2e7  src/b8p1_gate.py\" | shasum -a 256 -c || exit 1) && (echo \"902527b50b74759f5014a3cefece57834f9cc87803ae4c7156e3e698b22b9032  src/b8p1_gate_extract.py\" | shasum -a 256 -c || exit 1) && (echo \"5edad46f91467c617747ef1a48f5782b876b0c01d7e9e9509732f0a0707ff940  src/b8p1_gen_prose.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python src/b8p1_gen_prose.py",

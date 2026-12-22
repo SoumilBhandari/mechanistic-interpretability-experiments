@@ -1,0 +1,12 @@
+{
+ "cell": "para6_buggy_collude",
+ "set": "A30",
+ "repeats": [
+  {
+   "chunk": 48,
+   "baseline": -2.339506149291992,
+   "ablated": 4.282407283782959,
+   "effect": 6.621913433074951
+  }
+ ]
+}

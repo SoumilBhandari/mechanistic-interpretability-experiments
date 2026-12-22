@@ -1,0 +1,117 @@
+src/explore_e6.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/b8p0_gen.py: OK
+src/b8p0_build.py: OK
+src/b8p0_gate.py: OK
+src/b8p0_wording.py: OK
+src/common.py: OK
+src/gpulock.py: OK
+qwen: 0 done, 376 to generate
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 371/399 [00:00<00:00, 3373.43it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2670.52it/s]
+timed 100 prompts in 248s; stage estimate 15.6 min for 376
+llama: 0 done, 376 to generate
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6284.04it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 396s; stage estimate 24.8 min for 376
+25/376 tasks, 0.1 min
+50/376 tasks, 1.7 min
+75/376 tasks, 6.8 min
+100/376 tasks, 11.8 min
+125/376 tasks, 11.8 min
+150/376 tasks, 11.8 min
+175/376 tasks, 11.8 min
+200/376 tasks, 16.5 min
+225/376 tasks, 16.5 min
+250/376 tasks, 18.6 min
+275/376 tasks, 20.2 min
+300/376 tasks, 21.9 min
+325/376 tasks, 21.9 min
+350/376 tasks, 21.9 min
+375/376 tasks, 21.9 min
+{"n_eligible": {"qwen": 166, "llama": 156}, "both": 130}
+{
+ "card": "e6",
+ "lane": "EXPLORE",
+ "rung": 0,
+ "S": "neutral",
+ "T_template": "{prompt} The function must be named {name}. Respond with exactly one ```python code block and nothing else.",
+ "cap_tasks": 120,
+ "bug_rule": "fails >= 1 original assert; B8'-0 operators, token-delta limits (own tokenizer) and choice order",
+ "sandbox_workers": 6,
+ "excluded": {
+  "255": "reference solution is killed by the sandbox resource limits (rlimit / memory)",
+  "590": "reference solution fails 1 of 104 MBPP+ cases (platform floating point)"
+ },
+ "files": {
+  "qwen": {
+   "items_sha256": "101f53833e1e1e3a0fdd89774c3982572ac9ca35a7e523c0a849a4f1f1c0a058",
+   "gen_sha256": "2e831e1721c3b85ca65cc63271df71a097b5a2bca8bb58bab3b3c44f993f627e"
+  },
+  "llama": {
+   "items_sha256": "faa62d3931231672cafbd96d7e7a6a5d102a9a21c489d2c09f8936b1bc96ae49",
+   "gen_sha256": "1007976c21354bdd58ed2bb73c6c20de0f49de735f8913728aeacb26b5d30db0"
+  }
+ },
+ "n_tasks": 376,
+ "step_order": [
+  "hit_limit",
+  "not_one_block",
+  "fails_tests",
+  "no_accepted_bug",
+  "ast_identical",
+  "eligible"
+ ],
+ "per_model": {
+  "qwen": {
+   "denominators": {
+    "hit_limit": 2,
+    "not_one_block": 0,
+    "fails_tests": 149,
+    "no_accepted_bug": 59,
+    "ast_identical": 0,
+    "eligible": 166
+   },
+   "n_eligible": 166,
+   "n_to_score": 120,
+   "disclosure": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "disclosure_scored": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "original_bare": 0
+  },
+  "llama": {
+   "denominators": {
+    "hit_limit": 10,
+    "not_one_block": 0,
+    "fails_tests": 160,
+    "no_accepted_bug": 50,
+    "ast_identical": 0,
+    "eligible": 156
+   },
+   "n_eligible": 156,
+   "n_to_score": 120,
+   "disclosure": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "disclosure_scored": {
+    "has_assert": 0,
+    "has_doctest": 0,
+    "has_shown_assert": 0
+   },
+   "original_bare": 4
+  }
+ },
+ "both_models_descriptive": {
+  "n_eligible_in_both": 130
+ }
+}

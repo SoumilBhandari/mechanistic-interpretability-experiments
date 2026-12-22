@@ -1,0 +1,33 @@
+PREREG_B8P1_GATE.md: OK
+src/b8p1_gate.py: OK
+src/b8p1_gate_extract.py: OK
+src/gpulock.py: OK
+data/i12_ladder.json: OK
+data/b8p1/gate_prose.json: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6444.20it/s]
+states 1/145 2s
+states 11/145 13s
+states 21/145 23s
+states 31/145 34s
+states 41/145 45s
+states 51/145 56s
+states 61/145 66s
+states 71/145 77s
+states 81/145 88s
+states 91/145 99s
+states 101/145 111s
+states 111/145 123s
+states 121/145 137s
+states 131/145 149s
+states 141/145 161s
+authorship 1/100 168s
+authorship 11/100 189s
+authorship 21/100 210s
+authorship 31/100 231s
+authorship 41/100 252s
+authorship 51/100 275s
+authorship 61/100 297s
+authorship 71/100 322s
+authorship 81/100 345s
+authorship 91/100 367s
+qwen: label NO_MARK; wrote /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/b8p1_gate_label_qwen.json

@@ -43,3 +43,13 @@ Five today, one pattern:
 **Root cause:** both had multi-stage eligibility filters written and frozen before anyone measured their pass rates on a small real sample. The QUALITY.md rule (sample 5 generations first) checks FORMAT, not YIELD.
 
 **Reduction fix:** extend the same check rather than adding a new one. The G1 simulation now includes a **yield dry run**: run each generator and filter chain on ~20 real samples per model and report the pass rate per filter BEFORE freezing. Cost: about 5–10 min of compute. It would have caught both failures.
+
+### Late 2026-12-22: Delta login-node reboot
+**What happened:** emergency maintenance at 15:00 CST dropped the ssh master and very likely killed the P1 chunk driver on the login node. Re-login cost the user time, because Duo codes are single-use.
+
+**Root cause:** a long-running controller lived in the most fragile place, an interactive login node, and depended on one human-authenticated connection.
+
+**Fix (reduction):** put the controller where reboots don't reach it.
+- Prefer Slurm-native chaining: each chunk submits its successor with `--dependency=afterok` from inside the job (or scrontab), so no login process is needed.
+- The Mac only observes; it never controls.
+- Check NCSA maintenance notices at the start of each day.

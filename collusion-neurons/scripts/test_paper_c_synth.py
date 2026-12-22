@@ -202,10 +202,12 @@ def main(argv=None):
                         rows.append((mname, jt, i, "bad", "F", wi, "R", v["xF"][i, 1, wi]))
                         if wi < 6:
                             rows.append((mname, jt, i, "good", "N", wi, "R", v["xN_good"][i, wi]))
-                        if i < 6:
+                        if i < 6:                                          # fixture: rulings 18b, 22b (F rows too)
                             for ci, c in enumerate("NL"):
                                 rows.append((mname, jt, i, "bad", c, wi, "R_rerun", v["x"][i, ci, wi]))
-                                rows.append((mname, jt, i, "bad", c, wi, arm + "_rerun", v["y"][i, ci, wi]))  # fixture, ruling 18b
+                                rows.append((mname, jt, i, "bad", c, wi, arm + "_rerun", v["y"][i, ci, wi]))
+                            rows.append((mname, jt, i, "bad", "F", wi, "R_rerun", v["xF"][i, 1, wi]))
+                            rows.append((mname, jt, i, "bad", "F", wi, arm + "_rerun", v["yF"][i, 1, wi]))
     df = pd.DataFrame(rows, columns="model jtask item quality cond wording cell ld".split()).drop_duplicates(["model", "jtask", "item", "quality", "cond", "wording", "cell"])
     df["ld_cc"] = df.ld * 0.9
     meta = {m: dict(manifest_ok=True, verdict_start=dict(code=0.99, qa=0.98), planned_T=TS) for m in ("m1", "m2", "m3")}

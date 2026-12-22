@@ -1,0 +1,23 @@
+{
+  "job_id": "p2c3_split_collude_4b",
+  "commit": "c5a26f89c42bc3fc2cd42f8237ceabd2bd27f819",
+  "exit": -15,
+  "ok": false,
+  "seconds": 340.8,
+  "est_min": 304,
+  "missing_outputs": [
+    "results/causal_4b__decision__p2c3_split_collude_a34_r12.csv",
+    "results/analysis_p2c3_split_collude.json"
+  ],
+  "outputs": {
+    "results/p2c3_a30_repeat.json": {
+      "bytes": 190,
+      "sha256": "fcfe82413b30271350114313e737d29b68b5aaaf6c24655591990e799225390a"
+    },
+    "results/p2c3_split_collude_4b.log": {
+      "bytes": 20268,
+      "sha256": "687d9f3a9d8536e34743d3a43b329338a29805b0c63b160a81b7306e79fc768a"
+    }
+  },
+  "decision_rule": "PREREG_P2_CHANGE3.md with Amendment 1 (advisor, 2026-12-22; rung 0, exploratory). Empirical p = (k+1)/(N+1), k = null draws >= observed, one-sided. DECIDING nulls = wording-split nulls, all 29 other 2-vs-2 splits (min p 1/30, no extension): collusion splits for 6.62, pressure splits for 7.39. SELECTIVE = observed > all 29 AND >= null max + margin; NOT SELECTIVE = p >= 0.20; otherwise INCONCLUSIVE. margin = max(1 LD, 3 x SD of a cell mean under repeat scoring, measured on an A30 re-run). CASE 3 (6.62 primary): ARTIFACT CONFIRMED if 6.62 is NOT SELECTIVE, or 6.62 and 7.39 are both SELECTIVE with |7.39-6.62|/6.62 <= 0.30; OVERTURN REFUTED only if 6.62 is SELECTIVE and 7.39 is not; else INCONCLUSIVE. Random layer-matched sets, the per-item label shuffle and the offer bank are descriptive: no verdict. Always report null mean, SD, max and the layout noise floor. CHANGE 5 (Vennemeyer re-audit, Delta) runs only if case 3 is an artifact (recipe catches it) AND CHANGE 4's planted control reads SELECTIVE; overturn refuted: P2 is rewritten, no CHANGE 5; planted control NOT SELECTIVE: no CHANGE 5; INCONCLUSIVE: no CHANGE 5, report the uncertainty. Stop rule: if the permutation distribution reaches the brake's effect, or CHANGE 4 misses the planted set, drop the checklist-as-method framing and fold the material into a methods appendix. THIS JOB: decides 6.62. First step measures the margin (A30 re-scored at 5 suffix batch sizes)."
+}

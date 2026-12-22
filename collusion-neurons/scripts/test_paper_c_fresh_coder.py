@@ -2,7 +2,7 @@
 p within 0.002)"). Written by the quality reviewer, 2026-12-22. CPU only; no model. Edits neither analyzer.
 
 Runs, through their CLIs and on the SAME synthetic S.csv / M.json files (data/paper_c/README.md format):
-  frozen  src/paper_c_analyze.py design (10237222) + src/paper_c_confirm.py (the per-domain-freeze wrapper) confirm
+  frozen  src/paper_c_analyze.py design (59a02dd3) + src/paper_c_confirm.py (the per-domain-freeze wrapper) confirm
   reimpl  src/indep/paper_c_reimpl.py design + confirm (3b49a00b: updated blind from the text of rulings 16, 18, 19)
 Pipeline per data set (advisor ruling 5): code design -> code confirm -> QA design -> QA confirm -> 50/50 combination.
 Labels of record are the single-domain runs (ruling 7); the combined "pooled" row is descriptive.
@@ -15,6 +15,7 @@ per-model rerun of the "split" column then only confirms that. N = 232 confirm i
 r3 (2026-12-22): pins moved to the ruling 18/19/20(c) revision. Control (c) is descriptive (ruling 19), so the old
 "control_fail_kink" world is relabelled "kink_descriptive" (same place in WORLDS, so the same seeds): it no longer tests
 a failing control; it checks that a strong-curvature, large-D world reads the same on both sides.
+r4: pins moved to the ruling 22 revision (A6 per-task SESOI in the combined row, A28 rerun checks, A31 item list).
 
   OMP_NUM_THREADS=2 nice -n 15 .venv/bin/python -B scripts/test_paper_c_fresh_coder.py [--seeds 10 --workers 3]
 """
@@ -31,7 +32,7 @@ import test_paper_c_synth as S
 AN = os.path.join(ROOT, "src", "paper_c_analyze.py")
 WR = os.path.join(ROOT, "src", "paper_c_confirm.py")
 RE = os.path.join(ROOT, "src", "indep", "paper_c_reimpl.py")
-PINS = {AN: "10237222", WR: "a44a3be6", RE: "3b49a00b", os.path.join(ROOT, "scripts", "test_paper_c_synth.py"): "e4255715"}
+PINS = {AN: "59a02dd3", WR: "e94e8d74", RE: "3b49a00b", os.path.join(ROOT, "scripts", "test_paper_c_synth.py"): "7f02f38d"}
 MODELS, ARMS, SCOPES = ("qwen", "llama", "mistral"), ("bf16", "nf4"), ("code", "qa", "pooled")
 TOL_G, TOL_P = 0.02, 0.002                      # prereg: gamma and CI within 0.02 LD, p within 0.002
 W, T_DESIGN, N_RERUN = 48, 40, 40
@@ -345,7 +346,7 @@ def main(argv=None):
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--worlds", nargs="*", default=list(WORLDS))
-    ap.add_argument("--json", default=os.path.join(ROOT, "results", "paper_c_fresh_coder_r3.json"))
+    ap.add_argument("--json", default=os.path.join(ROOT, "results", "paper_c_fresh_coder_r4.json"))
     a = ap.parse_args(argv)
     t0 = time.time()
     import hashlib
