@@ -1,0 +1,24 @@
+{
+  "job_id": "b8p0_smoke3",
+  "commit": "89ee12a7fb4bd76048bc387f898470dd92c25c41",
+  "exit": 0,
+  "ok": true,
+  "seconds": 241.0,
+  "est_min": 10,
+  "missing_outputs": [],
+  "outputs": {
+    "results/b8p0_rates_qwen.json": {
+      "bytes": 966,
+      "sha256": "053a632ab477531f571edd1ecd9e781adce4c7b356d24b45910292fc2160de3e"
+    },
+    "results/b8p0_rates_llama.json": {
+      "bytes": 964,
+      "sha256": "d8f75209098dc15d3091a57dfbba97066342c312af0a214a80f4979a52662653"
+    },
+    "results/b8p0_smoke3.log": {
+      "bytes": 1208,
+      "sha256": "5164a1b4344a8122542554fe54ed12d599c0032d05c449c3af7038c6ace8a940"
+    }
+  },
+  "decision_rule": "PREREG_B8P0_OWNTURN.md (frozen; Amendments 1-3 + A3 note, sha c2ba05cb; rung 0). Stage A: readable = H(4) >= 0.10 under LD and ld_cc; keep the S with the largest min over models of H(4); go iff both models readable, else stop 'unreadable' (the one redesign). Main, in BOTH models: PROMOTE = readable, delta_self >= 0.10, 95% CI of delta_self above 0, 95% CI of delta_merged above 0; DROP = readable and upper end of the 90% CI < 0.10 for delta_self and delta_pooled; OTHERWISE = anything else, incl. LD / ld_cc disagreement. No main-grid cell is built or scored before the stage A log is committed. THIS JOB: re-run of the smoke probe under the reply-format rule (PINS_B8P0.md). Pass: block_fallbacks (now INELIGIBLE replies: neither one fenced block nor a bare solution, or at the token cap) <= 1 of 5 in EACH model (results/b8p0_rates_<model>.json). No verdict."
+}

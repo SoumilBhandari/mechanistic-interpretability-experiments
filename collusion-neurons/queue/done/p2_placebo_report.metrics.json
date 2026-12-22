@@ -1,0 +1,16 @@
+{
+  "job_id": "p2_placebo_report",
+  "commit": "5335dfff627c07773099eaf4f57c14287444411e",
+  "exit": 0,
+  "ok": true,
+  "seconds": 0.9,
+  "est_min": 1,
+  "missing_outputs": [],
+  "outputs": {
+    "results/analysis_p2_placebo.txt": {
+      "bytes": 2335,
+      "sha256": "41e94c3b9f48594dcb6641c3a7abb3c44ac0c87f603177a77038bcb519d2d994"
+    }
+  },
+  "decision_rule": "RESULTS \u00a73l"
+}

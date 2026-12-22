@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 8472.05it/s]
+bs 1: 1/8 prompts, batch 47.1s
+bs 1: 2/8 prompts, batch 13.4s
+bs 1: 3/8 prompts, batch 25.1s
+bs 1: 4/8 prompts, batch 17.1s
+bs 1: 5/8 prompts, batch 16.4s
+bs 1: 6/8 prompts, batch 12.7s
+bs 1: 7/8 prompts, batch 40.9s
+bs 1: 8/8 prompts, batch 14.1s
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 193, in <module>
+    main()
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 179, in main
+    out = run(model, tok, texts, checkpoint=save)      # saved after each batch size, so an OOM at 4 keeps batch size 1
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 139, in run
+    checkpoint(out)
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 175, in save
+    write(path, {**head, **body, "peak_rss_bytes": peak_rss_bytes(), "swap_used_mb_after": swap_used_mb(),
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 144, in write
+    assert_no_outcome(out)
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 46, in assert_no_outcome
+    assert_no_outcome(v)
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/thinking_timing_smoke.py", line 45, in assert_no_outcome
+    assert k in ALLOWED, f"field {k!r} is not on the no-outcome whitelist"
+           ^^^^^^^^^^^^
+AssertionError: field 'attn' is not on the no-outcome whitelist

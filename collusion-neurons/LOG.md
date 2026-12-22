@@ -1012,3 +1012,21 @@ APPROVE' and 'No bugs, approve' → APPROVE; comma/newline close the window); AL
   - order control (not_read sidecar).
 - P1 is capped at rung 0 (A25): its items and strata come from v4. P1-C would need bank v5, because no v4 item is unscored.
 - Waiting on Delta 25560859/60, PENDING since 00:30; gpuA40x4 has about 5.6k jobs pending. Decision at 12:00: interactive A40 chunks (prepped, not committed, not G3'd) or keep waiting. gpuA100x8 is ruled out: B3 pins the A40, and the nodes have 40 GB.
+
+## 2026-12-22 06:32 — Mac P1 8B bf16 replication landed (main)
+- p1_audit_8b finished OK in 22,975 s (6.38 h, against an est of 6.4 h). results/behavior_p1audit_8b.csv: 24.1 MB, sha256 bcb0de0327d8a1d6d79132cc861e4b1c05263fb19a51e2d9a231db6ed42fbd79. I hashed the file without opening it. The runner committed it.
+- **Not read.** p1_read_8b requires the fp32 counterpart CSV too (A19). Delta 25560859 is still PENDING.
+- The fillers run next (thinking_timing 70, …), then B8′-0 smoke (59), then P1 4B (60, by priority order).
+
+## 2026-12-22 07:30 — B8′-0 format diagnostic → T change (main)
+- **First smoke** (06:40): Qwen 4.97 s/gen and 0.170 s/scored prompt; Llama 2.81 and 0.053. Peak MPS was 21.6 and 20.2 GB. **Llama block_fallbacks were 5/5; Qwen 0/5.**
+- **Format diagnostic** (07:07, stimuli only; raw replies stay in the gitignored results/scratch_b8p0/): all 5 Llama replies were bare `def …` code with no fence, no prose and no truncation (class i). Qwen fenced all 5 with ```python. The parser has no bug.
+- **Advisor ruling (pre-scoring):** REPLACE the last sentence of T with "Respond with exactly one ```python code block and nothing else.", for both models, in both the generation prompt and the review context. G3 PASS; recorded in PINS_B8P0.md.
+- **smoke2 pass rule:** block_fallbacks ≤ 1/5 for each model. If Llama still fails, stop and report; T is not changed again without the advisor.
+
+## 2026-12-22 08:07 — B8′-0 stage A released (main)
+- **format_diag2** (new T; stimuli only): Llama 5/5 bare code (class i), Qwen 5/5 fenced. Under rule (C) both models are 5/5 eligible, so the condition for rule (C) is met.
+- **smoke3** PASS. Ineligible replies: Qwen 0/5, Llama 0/5 (bar ≤ 1/5 each).
+  - Qwen: 4.86 s/gen, 0.170 s/scored prompt.
+  - Llama: 2.79 s/gen, 0.131 s/scored. The rise from 0.053 is likely because Llama's role turn now carries the uniform fence.
+- **Stage A pins:** all verify. Released stageA_gen (74, est 194 min), stageA_score_qwen (73), stageA_score_llama (72) and stageA_log (71, CPU). Per the prereg, no own-turn cell is scored before the stage A log is committed. The main grid stays held behind the stage A commit gate.

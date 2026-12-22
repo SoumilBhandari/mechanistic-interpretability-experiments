@@ -17,5 +17,13 @@
   "added_by": "main (advisor ~14:00; Soumil 'Selected layers only' as relayed)",
   "notes": [
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)"
-  ]
+  ],
+  "started": "2026-12-22T06:40:36",
+  "commit": "87812be63a87856dbd655596b0cc7ff9233bc431",
+  "runner_pid": 79683,
+  "pid": 62093,
+  "finished": "2026-12-22T06:41:14",
+  "exit": 0,
+  "seconds": 38.5,
+  "missing_outputs": []
 }

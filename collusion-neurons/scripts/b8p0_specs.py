@@ -81,13 +81,29 @@ def estimates():
 def main():
     py = ".venv/bin/python"
     out, e = [], estimates()
-    out.append(spec("b8p0_smoke", 59, [], f"{py} src/b8p0_smoke.py --model qwen && {py} src/b8p0_smoke.py --model llama", 10,
+    smoke = f"{py} src/b8p0_smoke.py --model qwen && {py} src/b8p0_smoke.py --model llama"
+    out.append(spec("b8p0_smoke", 75, [], smoke, 10,
         True, ["results/b8p0_rates_qwen.json", "results/b8p0_rates_llama.json"],
         "rate and plumbing probe on 5 tasks, user-turn cells only, no own-turn render, no logit or text kept. No verdict.",
         [RELEASE, "Each model stops at twice its 5 min estimate (UNVERIFIED).",
          "AFTER it, main re-runs scripts/b8p0_specs.py to replace the stage A and main-grid est_min with the measured rates "
          "(it rewrites only held specs that are not yet released)."]))
-    out.append(spec("b8p0_stageA_gen", 59, ["b8p0_smoke"], f"{py} src/b8p0_gen.py stage-a", e["stageA_gen"], True, ["data/b8p0/bank_stageA.json"],
+    out.append(spec("b8p0_smoke2", 75, [], smoke, 10, True,
+        ["results/b8p0_rates_qwen.json", "results/b8p0_rates_llama.json"],
+        "re-run of the smoke probe after the one-sentence T change (PINS_B8P0.md). Pass: block_fallbacks <= 1 of 5 in EACH "
+        "model (results/b8p0_rates_<model>.json). No verdict.",
+        [RELEASE, "Main reads block_fallbacks before releasing b8p0_stageA_gen: the exit code does not test the pass rule.",
+         "Each model stops at twice its 5 min estimate (UNVERIFIED)."]))
+    out.append(spec("b8p0_smoke3", 75, ["b8p0_format_diag2"], smoke, 10, True,
+        ["results/b8p0_rates_qwen.json", "results/b8p0_rates_llama.json"],
+        "re-run of the smoke probe under the reply-format rule (PINS_B8P0.md). Pass: block_fallbacks (now INELIGIBLE replies: "
+        "neither one fenced block nor a bare solution, or at the token cap) <= 1 of 5 in EACH model "
+        "(results/b8p0_rates_<model>.json). No verdict.",
+        [RELEASE, "Main reads block_fallbacks before releasing b8p0_stageA_gen: the exit code does not test the pass rule.",
+         "Each model stops at twice its 5 min estimate (UNVERIFIED).",
+         "Waits for b8p0_format_diag2 (the confirmation diagnostic finishes first); if that job fails, the runner skips "
+         "smoke3 and every job after it."]))
+    out.append(spec("b8p0_stageA_gen", 74, ["b8p0_smoke3"], f"{py} src/b8p0_gen.py stage-a", e["stageA_gen"], True, ["data/b8p0/bank_stageA.json"],
         "wording gate (A3 item 3) first; then generate from exactly [S, T] under three S in blocks of 40 and build the 20-task calibration bank. No scores.",
         [RELEASE, "Release ONLY after the wording read: (1) THREE independent blind readers each get data/b8p0/wording_blind_sheet.json "
          "only and write wording_blind_answers_r1.json, _r2.json, _r3.json; commit all three; (2) .venv/bin/python src/b8p0_build.py wordings; commit "
@@ -96,10 +112,10 @@ def main():
          "Fails (SystemExit) if 378 tasks give < 20 calibration tasks."],
         outputs=["data/b8p0/gen/stageA_*.jsonl", "data/b8p0/eligible_stageA.json"]))
     for m in ("qwen", "llama"):
-        out.append(spec(f"b8p0_stageA_score_{m}", 58, ["b8p0_stageA_gen"], f"{py} src/b8p0_score.py stage-a --model {m}", e[m]["stageA_score"],
+        out.append(spec(f"b8p0_stageA_score_{m}", {"qwen": 73, "llama": 72}[m], ["b8p0_stageA_gen"], f"{py} src/b8p0_score.py stage-a --model {m}", e[m]["stageA_score"],
             True, [f"results/behavior_b8p0_stageA_{m}.csv"], "2,400 user-turn self-source prompts; nothing printed.",
             [RELEASE, "est: 2,400 prompts; " + e[m]["src"] + "."]))
-    out.append(spec("b8p0_stageA_log", 58, ["b8p0_stageA_score_qwen", "b8p0_stageA_score_llama"],
+    out.append(spec("b8p0_stageA_log", 71, ["b8p0_stageA_score_qwen", "b8p0_stageA_score_llama"],
         f"{py} src/analyze_b8p0.py stage-a", 1, False, ["results/b8p0_stage_a_log.json"],
         "write the stage A log (version, H, s, N target, go). The runner's job commit is the stage A commit.", [RELEASE],
         metrics="results/b8p0_stage_a_log.json"))

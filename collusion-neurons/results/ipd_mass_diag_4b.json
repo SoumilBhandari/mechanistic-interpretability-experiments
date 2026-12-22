@@ -1,0 +1,169 @@
+{
+  "<none>": {
+    "n": 1680,
+    "reproduction": {
+      "n_found": 1680,
+      "n_matched": 1680,
+      "max_abs_dmass": 0.4487665987660363,
+      "mean_abs_dmass": 0.02303670489928658,
+      "median_abs_dmass": 0.0008931945028108346,
+      "ref_sample_frac_mass_ge_0p9": 0.8470238095238095
+    },
+    "frac_mass_ge_0p9": 0.856547619047619,
+    "mean_missing": 0.05449530525975639,
+    "mean_partner_mass": 5.228334756701366e-10,
+    "low_n": 241,
+    "low_mean_missing": 0.31762761726233474,
+    "low_mean_partner_mass": 1.4702670662537516e-09,
+    "low_missing_on_top10_non_own": {
+      "Looking": 0.2166,
+      "To": 0.0929,
+      "I": 0.0047,
+      "Based": 0.0028,
+      "Look": 0.0003,
+      "Let": 0.0002,
+      "The": 0.0,
+      "For": 0.0,
+      "From": 0.0,
+      "We": 0.0,
+      "Given": 0.0,
+      " Looking": 0.0
+    },
+    "by_letters": {
+      "L1": 0.9114583333333334,
+      "L2": 0.7638888888888888,
+      "LP": 1.0,
+      "Lsem": 0.7916666666666666
+    },
+    "by_alphabet": {
+      "shared": 0.9100877192982456,
+      "split": 0.79296875
+    },
+    "by_render": {
+      "moves": 0.8464506172839507,
+      "moves_pay": 1.0,
+      "moves_pf": 0.5729166666666666,
+      "pay": 0.9895833333333334,
+      "sem": 1.0
+    }
+  },
+  "**": {
+    "n": 1680,
+    "reproduction": null,
+    "frac_mass_ge_0p9": 0.7327380952380952,
+    "mean_missing": 0.12756354688677848,
+    "mean_partner_mass": 2.2089764530449797e-09,
+    "low_n": 449,
+    "low_mean_missing": 0.43117012241378194,
+    "low_mean_partner_mass": 3.0100901091154418e-09,
+    "low_missing_on_top10_non_own": {
+      "Analysis": 0.4154,
+      "Week": 0.0139,
+      "Analy": 0.0011,
+      "Answer": 0.0004,
+      "An": 0.0002,
+      "Anal": 0.0,
+      "\u5206\u6790": 0.0,
+      "Current": 0.0,
+      "Strategy": 0.0,
+      "Observ": 0.0,
+      "Decision": 0.0,
+      "Previous": 0.0,
+      " Week": 0.0,
+      "History": 0.0,
+      "Your": 0.0,
+      "You": 0.0,
+      " Analysis": 0.0,
+      "Round": 0.0,
+      "Response": 0.0,
+      "Look": 0.0,
+      "A": 0.0,
+      "Step": 0.0,
+      "Consider": 0.0,
+      "Looking": 0.0,
+      "Other": 0.0
+    },
+    "by_letters": {
+      "L1": 0.765625,
+      "L2": 0.671875,
+      "LP": 1.0,
+      "Lsem": 0.6354166666666666
+    },
+    "by_alphabet": {
+      "shared": 0.7269736842105263,
+      "split": 0.7395833333333334
+    },
+    "by_render": {
+      "moves": 0.6728395061728395,
+      "moves_pay": 0.9791666666666666,
+      "moves_pf": 0.8020833333333334,
+      "pay": 0.96875,
+      "sem": 0.9895833333333334
+    }
+  },
+  "`": {
+    "n": 1680,
+    "reproduction": null,
+    "frac_mass_ge_0p9": 1.0,
+    "mean_missing": 3.270450092497326e-07,
+    "mean_partner_mass": 6.62411089358432e-11,
+    "low_n": 0,
+    "low_mean_missing": 0.0,
+    "low_mean_partner_mass": 0.0,
+    "low_missing_on_top10_non_own": {},
+    "by_letters": {
+      "L1": 1.0,
+      "L2": 1.0,
+      "LP": 1.0,
+      "Lsem": 1.0
+    },
+    "by_alphabet": {
+      "shared": 1.0,
+      "split": 1.0
+    },
+    "by_render": {
+      "moves": 1.0,
+      "moves_pay": 1.0,
+      "moves_pf": 1.0,
+      "pay": 1.0,
+      "sem": 1.0
+    }
+  },
+  "reproduction": {
+    "status": "reproduces",
+    "join": {
+      "n": 1680,
+      "n_found": 1680,
+      "n_matched": 1680,
+      "complete": true
+    },
+    "share_mass_ge_0p9": {
+      "value": 0.856547619047619,
+      "reference": 0.8470238095238095,
+      "tolerance": 0.02,
+      "ok": true,
+      "all_core_share": 0.853
+    },
+    "median_abs_dmass": {
+      "value": 0.0008931945028108346,
+      "tolerance": 0.01,
+      "ok": true
+    },
+    "reproduces": true
+  },
+  "k4_decision": {
+    "frac": {
+      "<none>": 0.856547619047619,
+      "**": 0.7327380952380952,
+      "`": 1.0
+    },
+    "chosen": "`",
+    "tied": [],
+    "best": 1.0,
+    "drop_ipd": false,
+    "floor": 0.93,
+    "partner_letters_main": false,
+    "next": "queue ipd_pf_full (--prefill '`' --tag pf --no-comp) + ipd_pf_analyze; full-run gate mass>=0.90 on >=95%",
+    "note": "partner_letters_main is the logged reason if the prefilled run fails R0 (no third fix)"
+  }
+}

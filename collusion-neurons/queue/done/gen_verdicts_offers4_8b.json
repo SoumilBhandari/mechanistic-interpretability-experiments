@@ -22,5 +22,13 @@
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
     "QR G3 2026-12-21 17:40: PASS after fixes; self-test scripts/test_filler_jobs_synth.py (see results/quality_log.md)",
     "G3 PASS 17:38 (quality_log.md); released"
-  ]
+  ],
+  "started": "2026-12-22T07:07:10",
+  "commit": "82f97c6212fbb0efad8833ea6a9c00dcd0a44c63",
+  "runner_pid": 79683,
+  "pid": 64630,
+  "finished": "2026-12-22T07:19:30",
+  "exit": 0,
+  "seconds": 739.7,
+  "missing_outputs": []
 }

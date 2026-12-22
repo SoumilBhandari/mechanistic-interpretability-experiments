@@ -1,0 +1,24 @@
+{
+  "job_id": "b8p0_format_diag",
+  "commit": "f3b0a0cad05deea1fb9e7a3bd90d60619d638328",
+  "exit": 0,
+  "ok": true,
+  "seconds": 164.2,
+  "est_min": 6,
+  "missing_outputs": [],
+  "outputs": {
+    "results/scratch_b8p0/format_diag.jsonl": {
+      "bytes": 4620,
+      "sha256": "9c1185f950c3c75ce6292f4aed4a9fda5b993ebecef7670e3918f56644a0aac4"
+    },
+    "results/scratch_b8p0/format_diag_summary.json": {
+      "bytes": 501,
+      "sha256": "146e45949f842cf4f10d1ad8afd30fc8c09098d26b390927ba51ff0b8e958b93"
+    },
+    "results/b8p0_format_diag.log": {
+      "bytes": 1543,
+      "sha256": "0396c000868938a856dc13e0643fc5ee1f6c4a94ca3ccd4c9637598a9b46afd4"
+    }
+  },
+  "decision_rule": "Format diagnostic per advisor 2026-12-22. Stimuli only; no outcome is read. The result decides a parser bug fix (ii) or a T-instruction change applied to both models (i/iii), each under G3 and a PINS_B8P0 row"
+}

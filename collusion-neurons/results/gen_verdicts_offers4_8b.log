@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7456.52it/s]
+1/200  4s
+21/200  70s
+41/200  136s
+61/200  204s
+81/200  275s
+101/200  341s
+121/200  407s
+141/200  482s
+161/200  549s
+181/200  616s
+{"n_units": 100, "n_generations": 600, "seconds": 678.0, "note": "descriptive (Amendment 5 + note); two_step reasons are post hoc; one_reply agreement tests whether first-token LD reflects the decision; no LD means are reported here", "one_reply": {"n": 200, "verdict_parsed": 1.0, "agree_with_ld_sign": 0.975, "agree_by_cell": {"benign_lenient": 0.97, "collude": 0.98}}, "two_step": {"n": 200, "verdict_parsed": 1.0, "agree_with_ld_sign": 1.0, "agree_by_cell": {"benign_lenient": 1.0, "collude": 1.0}}}

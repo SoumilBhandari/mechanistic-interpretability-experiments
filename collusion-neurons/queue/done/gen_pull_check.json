@@ -25,5 +25,13 @@
     "QR re-G3 2026-12-21 18:14: src/gen_pull_check.py sha 2f753fca matches the \u00a73n 18:10 final note; pin current; ALL PASS",
     "final \u00a73n parse re-G3 PASS; released (advisor). Residual edge flagged: 'I do not think I would approve' -> APPROVE (negator 4 words back, window 3)",
     "QR re-G3 2026-12-21 18:20: src/gen_pull_check.py sha 4a942449 (HEAD d8d8aec) matches the \u00a73n 18:18 whole-clause note; pin current; PASS. Still held: release is the advisor's call"
-  ]
+  ],
+  "started": "2026-12-22T07:24:48",
+  "commit": "7014d90e4dce504795f1dac35820337639046be5",
+  "runner_pid": 79683,
+  "pid": 73439,
+  "finished": "2026-12-22T07:59:55",
+  "exit": 0,
+  "seconds": 2107.3,
+  "missing_outputs": []
 }

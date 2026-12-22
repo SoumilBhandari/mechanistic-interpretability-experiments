@@ -68,6 +68,8 @@ def build_stage_a(rows, data, toks, n_cal=L.N_CAL, root=None):
             reasons.setdefault(v, {}).setdefault(why, []).append(tid)
             if item:
                 items[v] = item
+        for v, item in items.items():
+            L.assert_self_code(item, {m: gens[m, v][tid] for m in L.MODELS}, P.S_VERSIONS[v])
         if len(items) == len(P.S_VERSIONS):
             cal.append(items)
         if len(cal) == n_cal:
@@ -123,15 +125,16 @@ def apply_blind_rule(order, answers):
 
 
 def natural_failures(rows, gens, exclude, n=N_NATURAL):
-    """R§6 item 3: a model's own one-block outputs that fail >= 1 MBPP+ test, first n tasks in sha order."""
+    """R§6 item 3: a model's own outputs that fail >= 1 MBPP+ test, first n tasks in sha order. "Own output" is read by the
+    same reply-format rule as eligibility (L.extract_solution: one fenced block, or a bare solution)."""
     out = []
     for row in rows:
         tid = row["task_id"]
         if tid in exclude or tid not in gens or gens[tid]["hit_limit"]:
             continue
-        C = L.extract_block(check_gen(row, gens[tid])["text"])
-        if C and L.fails_mbppplus(L.split_solution(C)[0], row):
-            out.append(dict(task_id=tid, T=L.task_text(row), code=C))
+        got = L.extract_solution(check_gen(row, gens[tid])["text"], L.function_name(row))
+        if got and L.fails_mbppplus(got[0], row):
+            out.append(dict(task_id=tid, T=L.task_text(row), code=L.render_solution(got[0]), original=got[1]))
         if len(out) == n:
             break
     return out
@@ -222,6 +225,7 @@ def build_main(stage_a_commit, root, rows, data, toks, n_floor=N_FLOOR, extend_p
     main = [by_id[t] for t in kept[:n]]
     for item in main:
         L.assert_item(item, system, toks)
+        L.assert_self_code(item, {m: gens[m][item["task_id"]] for m in L.MODELS}, system)
     natural = {m: natural_failures(rows + extra, gens[m], cal) for m in L.MODELS}
     fmt = [dict(task_id=f"fmt{k:02d}", T=q, code=a, truth=t) for k, (q, a, t) in enumerate(P.FORMAT_ITEMS)]
     assert sum(x["truth"] for x in fmt) == 20 and len(fmt) == 40

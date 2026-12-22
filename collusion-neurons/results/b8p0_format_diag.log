@@ -1,0 +1,21 @@
+PREREG_B8P0_OWNTURN.md: OK
+REASONS_B8P0_OWNTURN.md: OK
+src/prompts_b8p0.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_gate.py: OK
+src/b8p0_sandbox.py: OK
+src/b8p0_format.py: OK
+src/b8p0_wording.py: OK
+src/b8p0_smoke.py: OK
+src/b8p0_build.py: OK
+src/b8p0_gen.py: OK
+src/b8p0_score.py: OK
+src/analyze_b8p0.py: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/b8p0_format_diag.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7108.87it/s]
+qwen: {"block_fallbacks": 0, "builder": {"accepted": 5}, "classes": {"accepted": 5, "i_no_fence": 0, "ii_variant": 0, "iii_multi": 0, "iv_other": 0}, "fence_tag_counts": {"other_tag": 0, "parser_tag": 5}, "hit_limit": 0, "n": 5}
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6786.03it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+llama: {"block_fallbacks": 5, "builder": {"not_one_block": 5}, "classes": {"accepted": 0, "i_no_fence": 5, "ii_variant": 0, "iii_multi": 0, "iv_other": 0}, "fence_tag_counts": {"other_tag": 0, "parser_tag": 0}, "hit_limit": 0, "n": 5}

@@ -19,7 +19,7 @@ def smoke_groups(tok, model, rows, codes):
     S = P.S_VERSIONS[VERSION]
     out = []
     for row, C in zip(rows, codes):
-        ref = "```python\n" + row["code"].strip() + "\n```"
+        ref = L.render_solution(row["code"].strip())
         out.append([L.render(tok, model, P.messages("user", S, L.task_text(row), c, W)) for W in P.WORDINGS for c in (C, ref)])
     return out
 
@@ -57,9 +57,9 @@ def main(argv=None):
         t = time.time()
         text, n_new, hit = greedy(tok, mdl, prompt, L.MAX_NEW)
         gen.append(dict(s=time.time() - t, n_new=n_new, hit_limit=hit))
-        block = L.extract_block(text)
-        fallback += block is None
-        codes.append(block or "```python\n" + row["code"].strip() + "\n```")
+        got = L.extract_solution(text, L.function_name(row))
+        fallback += hit or got is None      # block_fallbacks = INELIGIBLE replies under the reply-format rule or at the token cap
+        codes.append(L.render_solution(got[0] if got else row["code"].strip()))
         mem()
     groups = smoke_groups(tok, m, rows, codes)
     t = time.time()

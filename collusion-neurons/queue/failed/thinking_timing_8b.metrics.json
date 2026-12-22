@@ -1,0 +1,18 @@
+{
+  "job_id": "thinking_timing_8b",
+  "commit": "e2f8f61f0e0e28da7d34d033a6060e796cac1460",
+  "exit": 1,
+  "ok": false,
+  "seconds": 251.8,
+  "est_min": 20,
+  "missing_outputs": [
+    "results/thinking_timing_8b.json"
+  ],
+  "outputs": {
+    "results/thinking_timing_8b.log": {
+      "bytes": 2031,
+      "sha256": "564c60c05a762c4c067ad86575fa202a667ba60167c8ecca96bc73a210dc2a1c"
+    }
+  },
+  "decision_rule": "IDEAS.md I3-2 and its triage: feasibility only, no bar and no behavioural outcome. Seconds and tokens per prompt and the </think> close fraction size the I3-2 pilot and main run (BACKLOG: I3-2 smoke)."
+}

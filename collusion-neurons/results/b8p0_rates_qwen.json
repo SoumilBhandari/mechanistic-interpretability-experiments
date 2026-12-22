@@ -1,0 +1,45 @@
+{
+ "block_fallbacks": 0,
+ "generations": [
+  {
+   "hit_limit": false,
+   "n_new": 171,
+   "s": 8.83592414855957
+  },
+  {
+   "hit_limit": false,
+   "n_new": 250,
+   "s": 11.319356918334961
+  },
+  {
+   "hit_limit": false,
+   "n_new": 26,
+   "s": 1.3546268939971924
+  },
+  {
+   "hit_limit": false,
+   "n_new": 31,
+   "s": 1.5859358310699463
+  },
+  {
+   "hit_limit": false,
+   "n_new": 24,
+   "s": 1.2120699882507324
+  }
+ ],
+ "load_s": 60.34702396392822,
+ "mean_prompt_tokens": 254.65,
+ "model": "qwen",
+ "n_scored": 200,
+ "n_tasks": 5,
+ "peak_mps_current_gb": 15.483716249465942,
+ "peak_mps_driver_gb": 21.566116333007812,
+ "peak_rss_gb": 17.166519165039062,
+ "prompt_tokens_per_s": 1496.8435434743114,
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "sec_per_generation": 4.8615827560424805,
+ "sec_per_resid_prompt": 0.44635560512542727,
+ "sec_per_scored_prompt": 0.17012466073036195,
+ "sec_per_verdict": 0.5344878911972046,
+ "total_s": 128.97040104866028
+}

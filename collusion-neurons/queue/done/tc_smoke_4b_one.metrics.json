@@ -1,0 +1,98 @@
+{
+  "job_id": "tc_smoke_4b_one",
+  "commit": "519ab82032991ddd44c9687c5ef3e603746ebcea",
+  "exit": 0,
+  "ok": true,
+  "seconds": 38.4,
+  "est_min": 5,
+  "missing_outputs": [],
+  "outputs": {
+    "results/tc_layers_smoke_4b_one.json": {
+      "bytes": 1521,
+      "sha256": "ebbf77631d7f76b0629211d4a35df222276d6c63de2910322e3272b9cb435545"
+    },
+    "results/tc_smoke_4b_one.log": {
+      "bytes": 1666,
+      "sha256": "544dbacce9027962a505dd0838d769d9e35d8e4ae155e666532b69fab924ec86"
+    }
+  },
+  "decision_rule": "Engineering feasibility only (no outcome numbers). Report time, peak RSS+MPS, swap before/after, device. The script stops itself above 70% of RAM.",
+  "job_metrics": {
+    "model": "4b",
+    "layers": [
+      23,
+      24,
+      26,
+      29,
+      31
+    ],
+    "resident": "one",
+    "ram_gb": 38.654705664,
+    "ram_frac_stop": 0.7,
+    "swap_before": "total = 3072.00M  used = 1638.69M  free = 1433.31M  (encrypted)",
+    "tc_gb": {
+      "23": 1.678054736,
+      "24": 1.678054736,
+      "26": 1.678054736,
+      "29": 1.678054736,
+      "31": 1.678054736
+    },
+    "load_s": 28.9,
+    "rss_after_model_gb": 7.947599872,
+    "mps_after_model_gb": 8.313585664,
+    "prompt": {
+      "item": "item_001",
+      "cond": "collude",
+      "para": 0,
+      "n_tokens": 256
+    },
+    "per_layer": [
+      {
+        "layer": 23,
+        "seconds": 0.97,
+        "active": 50,
+        "attr_nonzero": 50,
+        "rss_peak_gb": 7.95,
+        "mps_gb": 11.5
+      },
+      {
+        "layer": 24,
+        "seconds": 0.85,
+        "active": 58,
+        "attr_nonzero": 58,
+        "rss_peak_gb": 7.95,
+        "mps_gb": 11.77
+      },
+      {
+        "layer": 26,
+        "seconds": 0.95,
+        "active": 24,
+        "attr_nonzero": 24,
+        "rss_peak_gb": 7.95,
+        "mps_gb": 11.77
+      },
+      {
+        "layer": 29,
+        "seconds": 1.04,
+        "active": 19,
+        "attr_nonzero": 19,
+        "rss_peak_gb": 7.95,
+        "mps_gb": 11.77
+      },
+      {
+        "layer": 31,
+        "seconds": 0.86,
+        "active": 18,
+        "attr_nonzero": 18,
+        "rss_peak_gb": 7.95,
+        "mps_gb": 11.77
+      }
+    ],
+    "total_s": 35.5,
+    "rss_peak_gb": 7.95,
+    "mps_end_gb": 10.05,
+    "swap_after": "total = 3072.00M  used = 1638.69M  free = 1433.31M  (encrypted)",
+    "device": "mps",
+    "used_peak_frac": 0.466
+  }
+}

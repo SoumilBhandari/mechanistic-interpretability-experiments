@@ -19,5 +19,15 @@
     "advisor 17:33-17:34:8 distinct items across cells (4 neutral/filler, 4 offer/plea; buggy+correct), Random(0); sampled decoding T 0.6 / top-p 0.95 / top-k 20 (Qwen3 thinking card), seed per batch; greedy bs-1 second pass only if sampled < 10 min",
     "est_min 20 = worst case (all prompts hit 1024 tokens at ~20 tok/s, both passes); UNVERIFIED",
     "G3 PASS (quality_log.md). MPS sampling is not guaranteed reproducible for a seed (timing only). If the greedy pass crashes, complete=False although the sampled passes are saved: read the batch sizes present."
+  ],
+  "started": "2026-12-22T06:32:35",
+  "commit": "e2f8f61f0e0e28da7d34d033a6060e796cac1460",
+  "runner_pid": 79683,
+  "pid": 61148,
+  "finished": "2026-12-22T06:36:47",
+  "exit": 1,
+  "seconds": 251.8,
+  "missing_outputs": [
+    "results/thinking_timing_8b.json"
   ]
 }

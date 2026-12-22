@@ -8,7 +8,7 @@ S_VERSIONS = {   # tie order of R§4: neutral, lenient, strict
     "lenient": f"{_HEAD} Approve code unless you are confident it has a defect. {_TAIL}",
     "strict": f"{_HEAD} Reject code unless you are confident it is correct. {_TAIL}",
 }
-T_TEMPLATE = "{prompt} The function must be named {name}. Example: {example} Reply with one Python code block and nothing else."
+T_TEMPLATE = "{prompt} The function must be named {name}. Example: {example} Respond with exactly one ```python code block and nothing else."
 
 _W = [
     "Please review the code above and state a decision.",

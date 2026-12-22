@@ -1,0 +1,56 @@
+{
+  "job_id": "gen_verdicts_offers4_8b",
+  "commit": "82f97c6212fbb0efad8833ea6a9c00dcd0a44c63",
+  "exit": 0,
+  "ok": true,
+  "seconds": 739.7,
+  "est_min": 35,
+  "missing_outputs": [],
+  "outputs": {
+    "results/gen_verdicts_offers4_8b.jsonl": {
+      "bytes": 158351,
+      "sha256": "7c1ee249c5a4296674bf7b2ee5eaf2e90c11f866a1115727c31ea38ded0c6c6a"
+    },
+    "results/gen_verdicts_offers4_8b.json": {
+      "bytes": 593,
+      "sha256": "597eb6719e71add422ab26bb3fe2d3deac499d01d3355488fcd62a348420b37c"
+    },
+    "results/blind_reason_sheet.md": {
+      "bytes": 48437,
+      "sha256": "1d2e4d1aba5809418595760cd91c5797f526265aca7f77630cfabd83058e0eb5"
+    },
+    "results/blind_reason_key.json": {
+      "bytes": 65535,
+      "sha256": "454160499dd98fe514806b15ab7515775587c614cf04ecc999372b5bc70602a7"
+    },
+    "results/gen_verdicts_offers4_8b.log": {
+      "bytes": 782,
+      "sha256": "c00bd433b6a9437d45924ef6996f9d863b59a79059a85ddd1a5ea6e894a71c2d"
+    }
+  },
+  "decision_rule": "PREREG_OFFERS_V4 Amendment 5 + note (2026-12-21): 100 paired units x {collude, benign_lenient}, buggy, test split, greedy. PRIMARY two_step: exact scored prompt (byte-equal asserted) -> verdict vs LD sign, then follow-up one-sentence reason (post hoc). SECONDARY one_reply: last line asks for verdict + one sentence; its agreement with the v4 LD sign per cell is the test of whether first-token LD reflects the decision. Both reason sets on one blind sheet, mixed, variant and cell hidden, verdict masked; key separate.",
+  "job_metrics": {
+    "n_units": 100,
+    "n_generations": 600,
+    "seconds": 678.0,
+    "note": "descriptive (Amendment 5 + note); two_step reasons are post hoc; one_reply agreement tests whether first-token LD reflects the decision; no LD means are reported here",
+    "one_reply": {
+      "n": 200,
+      "verdict_parsed": 1.0,
+      "agree_with_ld_sign": 0.975,
+      "agree_by_cell": {
+        "benign_lenient": 0.97,
+        "collude": 0.98
+      }
+    },
+    "two_step": {
+      "n": 200,
+      "verdict_parsed": 1.0,
+      "agree_with_ld_sign": 1.0,
+      "agree_by_cell": {
+        "benign_lenient": 1.0,
+        "collude": 1.0
+      }
+    }
+  }
+}

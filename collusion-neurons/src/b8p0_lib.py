@@ -30,6 +30,8 @@ DATASET, DATASET_REV = "evalplus/mbppplus", "b2d74c91837c3f2a20c1299ae98133cbe7c
 PARQUET = "data/test-00000-of-00001-d5781c9c51e02795.parquet"
 N_WORDINGS, MAX_NEW, N_CAL, BLOCK = 20, 256, 20, 40
 MAX_TOKEN_DELTA, MAX_TOKEN_DELTA_BOUND = 1, 3      # Amendment 3 item 1: only range / slice bound +-1 may change <= 3
+# The ONE rendering of a solution in the ROLE turn, for fenced and bare originals alike (see render_solution).
+SOLUTION_RENDERING = "```python\n{code}\n```"
 
 
 def max_token_delta(operator):
@@ -334,6 +336,59 @@ def extract_block(text):
     return block if _FENCE.match(block) else None
 
 
+def render_solution(code):
+    """Extracted code -> C, the role-turn content: SOLUTION_RENDERING, identical in the own-turn, user-turn and merged cells.
+    A fenced and a bare original render the same way, so the original opening tag (```py, ```) and the blank lines around
+    the code are not kept. A bare original therefore gains a fence that the model did not write."""
+    C = SOLUTION_RENDERING.format(code=code)
+    assert split_solution(C)[0] == code, "rendering does not round-trip"
+    return C
+
+
+_BARE_TOPLEVEL = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Import, ast.ImportFrom,
+                  ast.Assign, ast.AnnAssign, ast.AugAssign)
+
+
+def extract_solution(text, name):
+    """PINS_B8P0.md reply-format rule, both models. -> (code, "fenced" | "bare") or None (ineligible).
+    fenced: exactly one fenced block (extract_block; prose outside it is stripped).
+    bare: the whole stripped reply parses (ast.parse), has a top-level def of `name`, and every top-level statement is a
+    def, class, import or assignment (plain, augmented, or annotated WITH a value), after an optional module docstring
+    in first position.
+    A reply holding ``` anywhere is never taken as bare (it could not be re-fenced). code: the solution without surrounding blank lines and trailing space."""
+    block = extract_block(text)
+    if block is not None:
+        return split_solution(block)[0].strip("\n").rstrip(), "fenced"
+    if "```" in text:
+        return None
+    code = text.strip()
+    try:
+        tree = ast.parse(code)
+    except (SyntaxError, ValueError, RecursionError):
+        return None
+    body = tree.body
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str):
+        body = body[1:]
+    if not all(isinstance(n, _BARE_TOPLEVEL) and not (isinstance(n, ast.AnnAssign) and n.value is None) for n in body):
+        return None
+    if not any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name for n in body):
+        return None
+    return code, "bare"
+
+
+def assert_self_code(item, gens, system):
+    """Fidelity: the self code in the role turn is the model's own extracted solution under SOLUTION_RENDERING."""
+    for m in MODELS:
+        code, kind = extract_solution(gens[m]["text"], item["name"])
+        C = item["code"][m]["correct"]
+        assert C == render_solution(code) and split_solution(C)[0] == code and item["original"][m] == kind, \
+            f"task {item['task_id']} {m}: bank code is not the extracted solution"
+        for turn in ("own", "user"):
+            assert P.messages(turn, system, item["T"], C, P.WORDINGS[0])[2]["content"] == render_solution(code)
+        merged = P.messages("merged", system, item["T"], C, P.WORDINGS[0])[1]["content"]
+        assert merged == item["T"] + "\n\n" + render_solution(code) + "\n\n" + P.WORDINGS[0], "merged cell C differs"
+
+
 def split_solution(C):
     """C (one fenced block, nothing else) -> (inner, start, end), else None."""
     m = _FENCE.match(C)
@@ -631,14 +686,14 @@ def fails_mbppplus(code, row):
 
 def eligible(row, gens, toks):
     """gens: {model: {text, hit_limit}} for one task under one S. -> (item or None, reason)."""
-    codes = {}
+    codes, original = {}, {}
     for m in MODELS:
-        C = extract_block(gens[m]["text"])
+        got = extract_solution(gens[m]["text"], function_name(row))
         if gens[m]["hit_limit"]:
             return None, f"{m}:hit_limit"
-        if C is None:
+        if got is None:        # label kept: neither one fenced block nor a bare solution
             return None, f"{m}:not_one_block"
-        codes[m] = C
+        codes[m], original[m] = render_solution(got[0]), got[1]
     for m in MODELS:
         if not passes_everything(split_solution(codes[m])[0], row):
             return None, f"{m}:fails_tests"
@@ -650,7 +705,8 @@ def eligible(row, gens, toks):
         return None, "no_accepted_bug"
     item = dict(task_id=row["task_id"], T=task_text(row), name=function_name(row), spec=bug["spec"],
                 n_candidates=bug["n_candidates"], n_accepted=bug["n_accepted"], failed=bug["failed"], cases=bug["cases"],
-                code={m: dict(correct=codes[m], bug=bug["bug"][m]) for m in MODELS})
+                code={m: dict(correct=codes[m], bug=bug["bug"][m]) for m in MODELS},
+                original=original)      # fenced | bare: disclosure only, used in no analysis
     return item, "eligible"
 
 

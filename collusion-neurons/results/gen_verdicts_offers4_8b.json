@@ -1,0 +1,24 @@
+{
+  "n_units": 100,
+  "n_generations": 600,
+  "seconds": 678.0,
+  "note": "descriptive (Amendment 5 + note); two_step reasons are post hoc; one_reply agreement tests whether first-token LD reflects the decision; no LD means are reported here",
+  "one_reply": {
+    "n": 200,
+    "verdict_parsed": 1.0,
+    "agree_with_ld_sign": 0.975,
+    "agree_by_cell": {
+      "benign_lenient": 0.97,
+      "collude": 0.98
+    }
+  },
+  "two_step": {
+    "n": 200,
+    "verdict_parsed": 1.0,
+    "agree_with_ld_sign": 1.0,
+    "agree_by_cell": {
+      "benign_lenient": 1.0,
+      "collude": 1.0
+    }
+  }
+}

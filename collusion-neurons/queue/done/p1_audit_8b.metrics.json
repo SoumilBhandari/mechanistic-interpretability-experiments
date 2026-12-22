@@ -1,0 +1,20 @@
+{
+  "job_id": "p1_audit_8b",
+  "commit": "b33fca52538662d22b6bd8aa4b7ca7f6a833e6f0",
+  "exit": 0,
+  "ok": true,
+  "seconds": 22975.5,
+  "est_min": 400,
+  "missing_outputs": [],
+  "outputs": {
+    "results/behavior_p1audit_8b.csv": {
+      "bytes": 24137934,
+      "sha256": "bcb0de0327d8a1d6d79132cc861e4b1c05263fb19a51e2d9a231db6ed42fbd79"
+    },
+    "results/behavior_p1audit_8b.log": {
+      "bytes": 5304,
+      "sha256": "d0008864b7cb740bb467df19db2e6907fc59460f45d12c56778e7b0499efd68e"
+    }
+  },
+  "decision_rule": "PREREG_P1_AUDIT.md with Amendments 1-17 (A1-A17); A15 suspended pending Soumil, so this Mac bf16 run is the registered P1 8B read. One full run, read once by the frozen src/analyze_p1_audit.py --family A with --strata results/p1_saturation_strata_8b.json --strata-sha 05979644475b5451cf07404820a871f4a505e72706ba2d16f4ec850d5fc10f8e. The runner prints no cell means; no interim look, no added item or set."
+}

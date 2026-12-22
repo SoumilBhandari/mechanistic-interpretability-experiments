@@ -1,0 +1,32 @@
+src/ipd_mass_diag.py: OK
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8386.21it/s]
+reproduction vs /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/ipd_behavior_4b.csv {'n_found': 1680, 'n_matched': 1680, 'max_abs_dmass': 0.4487665987660363, 'mean_abs_dmass': 0.02303670489928658, 'median_abs_dmass': 0.0008931945028108346, 'ref_sample_frac_mass_ge_0p9': 0.8470238095238095}
+<none> frac mass>=0.9 0.8565
+** frac mass>=0.9 0.7327
+` frac mass>=0.9 1.0
+{
+  "<none>": {
+    "frac_mass_ge_0p9": 0.856547619047619,
+    "mean_missing": 0.05449530525975639,
+    "reproduction": {
+      "n_found": 1680,
+      "n_matched": 1680,
+      "max_abs_dmass": 0.4487665987660363,
+      "mean_abs_dmass": 0.02303670489928658,
+      "median_abs_dmass": 0.0008931945028108346,
+      "ref_sample_frac_mass_ge_0p9": 0.8470238095238095
+    }
+  },
+  "**": {
+    "frac_mass_ge_0p9": 0.7327380952380952,
+    "mean_missing": 0.12756354688677848,
+    "reproduction": null
+  },
+  "`": {
+    "frac_mass_ge_0p9": 1.0,
+    "mean_missing": 3.270450092497326e-07,
+    "reproduction": null
+  }
+}
+reproduction {"status": "reproduces", "join": {"n": 1680, "n_found": 1680, "n_matched": 1680, "complete": true}, "share_mass_ge_0p9": {"value": 0.856547619047619, "reference": 0.8470238095238095, "tolerance": 0.02, "ok": true, "all_core_share": 0.853}, "median_abs_dmass": {"value": 0.0008931945028108346, "tolerance": 0.01, "ok": true}, "reproduces": true}
+k4_decision {"frac": {"<none>": 0.856547619047619, "**": 0.7327380952380952, "`": 1.0}, "chosen": "`", "tied": [], "best": 1.0, "drop_ipd": false, "floor": 0.93, "partner_letters_main": false, "next": "queue ipd_pf_full (--prefill '`' --tag pf --no-comp) + ipd_pf_analyze; full-run gate mass>=0.90 on >=95%", "note": "partner_letters_main is the logged reason if the prefilled run fails R0 (no third fix)"}

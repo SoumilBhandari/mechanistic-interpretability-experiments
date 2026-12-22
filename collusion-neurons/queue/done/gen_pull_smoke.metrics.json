@@ -1,0 +1,20 @@
+{
+  "job_id": "gen_pull_smoke",
+  "commit": "ba52216a57ead9a099fd6d32646d95b3dd16dfbe",
+  "exit": 0,
+  "ok": true,
+  "seconds": 86.7,
+  "est_min": 3,
+  "missing_outputs": [],
+  "outputs": {
+    "results/gen_pull_check_4b_smoke.json": {
+      "bytes": 916,
+      "sha256": "28848eeab696d0bcdcff42cb71c035f7f9f811620d42d4af5a13bf7ee9e2ef3c"
+    },
+    "results/gen_pull_smoke.log": {
+      "bytes": 1163,
+      "sha256": "970e3be1b511c2c62491293ee915946789eb068bca3ad06b4fecdf1a38fea001"
+    }
+  },
+  "decision_rule": "plumbing only"
+}

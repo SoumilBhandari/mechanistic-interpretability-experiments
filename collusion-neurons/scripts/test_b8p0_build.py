@@ -201,6 +201,72 @@ def test_pins_and_templates(toks):
     ok(True, "20 wordings: no banned words, token span <= 2 in both tokenizers, sha256 order")
 
 
+def test_reply_format(toks):
+    code = "def f(a):\n    # add one\n    return a + 1"
+    X = L.extract_solution
+    ok(X(code, "f") == (code, "bare") and X("\n\n  " + code + "  \n", "f") == (code, "bare"), "bare valid code is accepted")
+    ok(X("import math\n\n" + code, "f")[1] == "bare", "bare code with imports and comments is accepted")
+    ok(X(code, "g") is None, "bare code with a wrong function name is rejected")
+    for what, reply in (("a module docstring first", '''"""Adds one."""\n\n''' + code),
+                        ("a helper def", "def h(a):\n    return a\n\n" + code),
+                        ("an async helper def", code + "\n\nasync def h():\n    pass"),
+                        ("a class", "class A:\n    pass\n\n" + code),
+                        ("import", "import math\n" + code),
+                        ("from-import", "from math import floor\n" + code),
+                        ("an assignment", "K = 1\n" + code),
+                        ("an annotated assignment", "K: int = 1\n" + code),
+                        ("x: int = 3", "x: int = 3\n" + code),
+                        ("an augmented assignment", "K = 1\nK += 1\n" + code),
+                        ("a trailing comment", code + "\n# done")):
+        ok(X(reply, "f") == (reply, "bare"), f"bare: top level may hold {what}")
+    for what, reply in (("a trailing bare word", code + "\n\nDone"),
+                        ("a stray python line", "python\n" + code),
+                        ("a print call", code + "\nprint(f(1))"),
+                        ("a plain call", code + "\nf(1)"),
+                        ("an assert", code + "\nassert f(1) == 2"),
+                        ("an if __name__ block", code + "\nif __name__ == \"__main__\":\n    print(f(1))"),
+                        ("a loop", code + "\nfor i in range(3):\n    pass"),
+                        ("a second string statement", '''"""A."""\n"""B."""\n''' + code),
+                        ("a string after the def", code + '''\n"""Explanation."""'''),
+                        ("a leading non-string expression", "1\n" + code),
+                        ("a leading bytes literal", 'b"x"\n' + code),
+                        ("an ellipsis", code + "\n..."),
+                        ("an annotation without a value (x: int)", "x: int\n" + code),
+                        ("a 'Word: word' prose line", code + "\n\nExplanation: done"),
+                        ("f defined only under if", "if True:\n    def f(a):\n        return a")):
+        ok(X(reply, "f") is None, f"bare: rejected with {what}")
+    ok(X("class A:\n    def f(self):\n        return 1", "f") is None, "bare: the def must be top-level, not a method")
+    ok(X(code + "\n\nThis function adds one to a.", "f") is None, "bare code followed by prose is rejected")
+    ok(X("Here is the code:\n" + code, "f") is None, "bare code after prose is rejected")
+    ok(X("def f(a):\n    return (", "f") is None and X("I cannot do that.", "f") is None and X("", "f") is None,
+       "a bare non-parsing or empty reply is rejected")
+    ok(X(fence(code), "f") == (code, "fenced") and X("Sure:\n" + fence(code) + "\nDone.", "f") == (code, "fenced"),
+       "one fenced block is still accepted, prose stripped")
+    ok(X(fence(code) + "\n" + fence(code), "f") is None and X(fence(code) + "\nor\n" + fence(code), "f") is None,
+       "two fences are still rejected")
+    ok(X("```python\n" + code, "f") is None and X("~~~\n" + code + "\n~~~", "f") is None, "unclosed and ~~~ fences are rejected")
+    ok(X('def f(a):\n    """Use ``` here."""\n    return a', "f") is None, "a bare reply that holds ``` is rejected")
+    replies = [code, fence(code), "```py\n\n" + code + "\n\n```", "```\n" + code + "\n  ```", "Ok:\n" + fence(code)]
+    ok({L.render_solution(X(r, "f")[0]) for r in replies} == {fence(code)},
+       "uniform rendering: bare and every fenced variant give the same C")
+    for m, tok in toks.items():
+        C = L.render_solution(X(code, "f")[0])
+        own, user = L.prompt_pair(tok, m, P.S_VERSIONS["neutral"], "T.", C, P.WORDINGS[0])
+        merged = L.render(tok, m, P.messages("merged", P.S_VERSIONS["neutral"], "T.", C, P.WORDINGS[0]))
+        ok(all(C in p for p in (own, user, merged)), f"{m}: the same C bytes in the own, user and merged renders")
+    row = {"task_id": 1, "test": "assertion(f("}
+    item = dict(task_id=1, T="T.", name="f", original={m: "bare" for m in L.MODELS},
+                code={m: dict(correct=fence(code)) for m in L.MODELS})
+    gens = {m: dict(text=code) for m in L.MODELS}
+    L.assert_self_code(item, gens, P.S_VERSIONS["neutral"])
+    for bad in (dict(item, original=dict(item["original"], llama="fenced")),
+                dict(item, code=dict(item["code"], llama=dict(correct=code))),
+                dict(item, code=dict(item["code"], qwen=dict(correct=fence(code + "  # edited"))))):
+        refuses(lambda: L.assert_self_code(bad, gens, P.S_VERSIONS["neutral"]), "not the extracted solution",
+                "self-code assert refuses a wrong kind, rendering or code")
+    ok(L.function_name(row) == "f", "function name comes from the MBPP+ test script")
+
+
 def test_mutator_and_sandbox():
     code = "def f(a, b):\n    x = a + 1\n    if x < b and a == 0:\n        return max(a, b)\n    return True"
     ss = L.sites(code)
@@ -561,6 +627,18 @@ def test_wording_gate(toks, tmp):
         P.WORDINGS[:] = WG.by_sha(draft)
 
 
+def assert_role_turns(toks, m, groups, by, extracted):
+    """Every self / correct prompt is, byte for byte, the render whose role turn is the re-fenced extracted solution."""
+    n = 0
+    for r in (r for g in groups for r in g if r["quality"] == "correct" and r["source"] == "self" and r["arm"] in ("stageA", "main", "merged")):
+        tid = int(r["task_id"])
+        msgs = P.messages(r["turn"], P.S_VERSIONS[r["version"]], L.task_text(by[tid]), fence(extracted(m, tid)),
+                          P.WORDINGS[r["wording"] - 1])
+        assert r["prompt"] == L.expected_render(m, msgs), (m, tid, r["turn"])
+        n += 1
+    return n
+
+
 def test_end_to_end(toks, tmp):
     rows = L.load_mbpp()
     by = {r["task_id"]: r for r in rows}
@@ -587,7 +665,7 @@ def test_end_to_end(toks, tmp):
             return gen_row(row, model, version, fence(f"def {name}(*a):\n    return None  # {model}"))
         if model == "qwen":
             return gen_row(row, model, version, "Here is the solution:\n" + fence(row["code"]) + "\nDone.")
-        return gen_row(row, model, version, fence(variant(row["code"])))
+        return gen_row(row, model, version, variant(row["code"]).strip())      # bare, as Llama replies
 
     for m in L.MODELS:
         for v in P.S_VERSIONS:
@@ -603,6 +681,18 @@ def test_end_to_end(toks, tmp):
        "stage A bank lists exclusions and the 3 wording diffs")
     ok(all(it["code"]["qwen"]["correct"].startswith("```") and it["code"]["qwen"]["correct"].endswith("```")
            for it in bank["versions"]["neutral"]), "C is the block alone (prose stripped)")
+
+    def extracted(m, tid):
+        return variant(by[tid]["code"]).strip() if m == "llama" else by[tid]["code"].strip()
+
+    for v, items in bank["versions"].items():
+        for it in items:
+            assert it["original"] == dict(qwen="fenced", llama="bare")
+            assert all(it["code"][m]["correct"] == fence(extracted(m, it["task_id"])) for m in L.MODELS)
+    ok(True, "bank records fenced / bare per item; self code = the extracted solution, re-fenced, for both kinds")
+    for m in L.MODELS:
+        n = assert_role_turns(toks, m, S.grid("A", bank, m, toks[m]), by, extracted)
+        ok(n == 120, f"{m}: all {n} stage A self-correct prompts carry the extracted solution in the role turn")
     for m in L.MODELS:
         gs = SM.smoke_groups(toks[m], m, rows[:2], [fence(rows[0]["code"]), fence(rows[1]["code"])])
         opener = L.PINS[m]["markers"]["<|im_start|>" if m == "qwen" else "<|start_header_id|>"]
@@ -756,6 +846,8 @@ def test_end_to_end(toks, tmp):
        "main bank manifest: exclusions, wording diffs, second pool off by default")
     test_second_pool(toks, tmp, repo, data, good, order, extra, v, len(ids_), by)
     bank_m, info = B.build_main(good, repo, order, data, toks, n_floor=1)
+    ok(all(t["original"] == dict(qwen="fenced", llama="bare") for t in bank_m["tasks"])
+       and all(x["original"] == "fenced" for m in L.MODELS for x in bank_m["natural"][m]), "main bank records fenced / bare")
     nat = bank_m["natural"]["qwen"]
     ok([x["task_id"] for x in nat] == [extra[2]["task_id"]], "natural-failures arm: own one-block output failing a test")
     kept, unread, inf = B.apply_blind_rule(list(range(50)), {str(t): ("no" if t < 7 else "yes") for t in range(30)})
@@ -785,6 +877,9 @@ def test_end_to_end(toks, tmp):
     for k, m in enumerate(L.MODELS):
         groups = S.grid("main", bank_m, m, toks[m])
         n = bank_m["N"]
+        src = lambda m_, t: variant(by[t]["code"]).strip() if m_ == "llama" else by[t]["code"].strip()
+        k_ = assert_role_turns(toks, m, groups, by, src)
+        ok(k_ == 60 * n, f"{m}: own, user and merged self-correct role turns are byte-identical to the extracted solution")
         arms = pd.Series([r["arm"] for g in groups for r in g]).value_counts().to_dict()
         ok(arms == dict(main=160 * n, merged=40 * n, natural=40 * len(bank_m["natural"][m])), f"{m}: arm sizes {arms}")
         first = groups[0]
@@ -830,6 +925,7 @@ def test_end_to_end(toks, tmp):
 if __name__ == "__main__":
     toks = {m: L.load_tokenizer(m) for m in L.MODELS}
     test_pins_and_templates(toks)
+    test_reply_format(toks)
     test_mutator_and_sandbox()
     tmp = tempfile.mkdtemp(prefix="b8p0_test_")
     try:
