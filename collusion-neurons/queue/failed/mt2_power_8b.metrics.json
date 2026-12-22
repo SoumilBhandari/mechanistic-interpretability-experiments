@@ -1,0 +1,18 @@
+{
+  "job_id": "mt2_power_8b",
+  "commit": "24d053bfff63b0dc72bd41d224414c263e371dd1",
+  "exit": 1,
+  "ok": false,
+  "seconds": 0.4,
+  "est_min": 10,
+  "missing_outputs": [
+    "results/mt2_power_8b.json"
+  ],
+  "outputs": {
+    "results/mt2_power_8b.txt": {
+      "bytes": 1406,
+      "sha256": "aa2123674eac8f35b2e74c1130d66c6e8329997ea440b6fa6ab406098050e4fb"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 Amendment 2: the gate reads results/mt2_power_8b.json gate (power_amendment2_row = Holm-level E1' round-3 LD CI lower > 0 AND rate point > 0 AND point |Delta_order|, |Delta_neg| < 0.5 E1'), at E1' = 1.0 LD under pilot-3 variances: >= 0.80 at G 32 -> 32 sets; else G 64; else the test does not run at 8B. Full conjunction and strata-reported-only are reported. Item-pool flag carried through. Decision goes to the advisor."
+}

@@ -17,5 +17,13 @@
     "HELD. A10 is implemented and re-G3'd (QR 2026-12-21, results/quality_log.md); the analyzer pin is re-written to dc63de12 (was f53f5772). Stage 1 refuses any analyzer other than the one recorded by stage 0 (_check_strata), so the analyzer must not change again before stage 1. Commit the pinned files as they are before release.",
     "Pins: behavior, analyzer, common.py, analyze_offers_v4.py (the analyzer imports it and asserts its sha), bank, closure marker (A9). No prompt module is imported: every system / user string comes from the pinned bank. src/gpulock.py (imported by common.load, no outcome effect) is not pinned, as in the i12 specs.",
     "est_min 20 = 789,230 padded tokens / 757 slots per s = 17.4 min scoring (--dry; rate from results/behavior_offers4_8b_s1.log) + ~2 min model load + seconds for the CPU read. No greedy generations in stage 0. Stage 1 for planning: 2,647,800 padded tokens = 0.97 GPU-h + 2,000 bs-1 greedy x 1.5 s (QR planning figure, unmeasured) = 0.83 -> 1.81 GPU-h."
-  ]
+  ],
+  "started": "2026-12-21T23:37:02",
+  "commit": "3d50fb8c79d8183eb78c770bf7425872771ff323",
+  "runner_pid": 79683,
+  "pid": 39973,
+  "finished": "2026-12-21T23:56:28",
+  "exit": 0,
+  "seconds": 1165.7,
+  "missing_outputs": []
 }

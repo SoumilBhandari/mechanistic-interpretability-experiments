@@ -1,0 +1,20 @@
+{
+  "job_id": "mt2_gate_var_8b",
+  "commit": "e4ee360d74a6cf2db64f420cb7e7b9166b32aa3a",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1.3,
+  "est_min": 2,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_ceiling_8b_gate_var.json": {
+      "bytes": 3929,
+      "sha256": "4fa4345c6f155965ac3728bdc1bd3e9a13956031a9222d252d0bcc8947ed0e03"
+    },
+    "results/mt2_gate_var_8b.txt": {
+      "bytes": 2541,
+      "sha256": "f0b4d29a3efe72e00d27c5f6717da65440063ad433f95d8af6f40e412a4b356a"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-7 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: pilot-3 variance components for power_mt2."
+}

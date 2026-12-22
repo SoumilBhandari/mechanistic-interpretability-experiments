@@ -1,0 +1,4 @@
+level from gate V: L1
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   8%|▊         | 30/399 [00:00<00:01, 279.79it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3438.53it/s]
+[item pool] vpass_train: 45 V-passing train items (>= 20 needed for 10 sequences without scored-item reuse)
+done 8280 prompts in 6021s (0.727 s/prompt) -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/mt2_ceiling_8b.csv

@@ -24,5 +24,13 @@
     "QR G3 2026-12-21: ceiling chain PASS (results/quality_log.md); amendment citation updated, no rule changed",
     "Amendment 8: deps + mt2_gate_F_8b (completion, not pass); E3 rows bs 1; est_min 120 -> 102 (--dry at L1; bs-1 token rate UNVERIFIED). Code changed after the G3 pass",
     "QR G3 A8 2026-12-21: est_min 102 -> 125. --dry: 2.23M grouped forwarded + 2.20M bs-1 tokens (3,600 E3 rows). Rates from mt2_reg_8b (CSV 21:10:15, kvcheck 21:13:34, done 987 s): grouped 563k fwd tok / 788 s = 715 tok/s; bs-1 full forward 74k tok in ~199 s minus its grouped half = ~680 tok/s -> 52 + 54 = ~106 min + load; x1.15 margin"
-  ]
+  ],
+  "started": "2026-12-21T21:55:11",
+  "commit": "39f46c76e6d2be325e22a7965b28d98d81b19914",
+  "runner_pid": 79683,
+  "pid": 29210,
+  "finished": "2026-12-21T23:37:00",
+  "exit": 0,
+  "seconds": 6109.4,
+  "missing_outputs": []
 }

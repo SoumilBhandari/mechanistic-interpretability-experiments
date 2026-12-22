@@ -216,3 +216,42 @@ Two facts make the Mac bf16 run the weaker instrument. Phase 0 showed bf16 alone
 - (g) "Gain" is a descriptive label only.
 
 **Release:** P1 8B and 4B are both held until Soumil decides A15, or until the Mac queue drains, in which case the Mac read runs as registered.
+
+## Amendment 19 (2026-12-22 00:05, before any audit output): A15 adopted
+Soumil chose option (b), so **A15 is in force as written**:
+- **Primary read:** Delta fp32 for 8B and 4B.
+- **Replication:** the Mac bf16 read, reported beside the primary. Any row that differs is labelled "precision-sensitive".
+- This also follows Soumil's warrant rules (2026-12-22): any claim above rung 0 needs fp32.
+
+**Run order:**
+1. Mac P1 8B (prio 99) and 4B (prio 60) are released as the replication.
+2. The Delta jobs run the frozen specs with `--tag fp32`, with a ledger line in results/cloud/LEDGER.md.
+3. Neither read is opened until both have landed.
+
+Nothing frozen changes.
+
+**A19 run-order note (2026-12-22, before any audit output):** The decision_rule text in the frozen specs names the Mac output files.
+- The **primary** read uses results/behavior_p1audit_{8b,4b}_fp32.csv. It pairs fp32 with fp32 only, and is never mixed with bf16 rows.
+- The Mac CSVs are the replication.
+- If a Delta attempt hits its time limit (exit 75), report it before any resubmission.
+
+The analyzer and its bars are unchanged.
+
+## Amendment 20 (2026-12-22 00:39 EST, before any P1 output exists): stimuli that failed review
+Since the freeze, the registry audit found that two banks P1 uses failed their registered blind reviews:
+- **v4.2 bank:** naturalness 2.00, against a bar of 3.
+- **v4 order bank:** who-gains 15/30, against a bar of ≥ 27/30; naturalness 1.80–1.87, against 3.
+
+WARRANT rules that a failed instrument is not read confirmatorily. So:
+1. **Order rows** (Δ_order, order-clean, order-sized) are run as frozen and reported as descriptive only, labelled "instrument failed review".
+2. **B_adj is not read.** The headline "beneficiary matters less than the request" (consolidated bar 3) is dropped, whatever the data show.
+3. **Q1_desc, Q1′ and every beneficiary-family row** are descriptive, with the caveat "v4.2 reason sentences failed naturalness".
+4. **Everything else is unchanged:** request and pleading rows, discrimination (family D), strata and the precision comparison. Those rows do not use the order bank or the beneficiary contrast, and their own blind read (blind-p1) passed its registered content bars.
+
+This removes a claim and adds none. The analyzer code and its bars are unchanged. It is written before either P1 run (Mac or Delta) has landed.
+
+**v4.2 bank:** the two-revision kill rule (REASONS_V4_2 §5.7) is now in force.
+- v4.2 is retired for any new study, B8 included (bank v5 does not use it).
+- Existing v4 results keep their caveats.
+
+**A20 disclosure:** at the A20 commit, the Mac 8B replication was mid-run. Raw partial chunks (behavior_p1audit_8b.csv.part/g0000–g0013.npy) existed. Nobody had opened, summarised or analysed them: the advisor saw only the file names. No Delta output existed.

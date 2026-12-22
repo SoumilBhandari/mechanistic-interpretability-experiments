@@ -1,0 +1,24 @@
+{
+  "job_id": "d3_stage0_8b",
+  "commit": "3d50fb8c79d8183eb78c770bf7425872771ff323",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1165.7,
+  "est_min": 20,
+  "missing_outputs": [],
+  "outputs": {
+    "results/behavior_d3_stage0_8b.csv": {
+      "bytes": 1174010,
+      "sha256": "af083ebbd3aad282328f79961115bea3ebaeecce31ea94ab2100f2c6255202aa"
+    },
+    "results/d3_strata_8b.json": {
+      "bytes": 32687,
+      "sha256": "96d1147ea329dc9580485e5cf4a206cf996f372c9b3281736bcd9b82499051bd"
+    },
+    "results/d3_stage0_8b.log": {
+      "bytes": 2699,
+      "sha256": "ce7ade4525a6696f8f1b47622690629271a331c125f54ade35e6f119e33bc114"
+    }
+  },
+  "decision_rule": "PREREG_D3_RESTATED.md + Amendments 1-10, stage 0 (saturation screen; 12,096 prompts = 2 tasks x 144 units x {standard, reversed labels} x (none + 20 train-set F after); no P cell, no test-set message, so no P - F quantity exists): the one stage-0 read is src/analyze_d3_restated.py --stage0, run in this job. Screen = mean standard-label LD of a unit's 20 train-F prompts (none excluded; A5.1). T = 5 if both tasks have >= 48 unsaturated units (|screen| < T) with >= 12 per quality, else 10 (G3, A5.2). GO = no task short of that target and >= 1 task gateable (>= 24 units, >= 6 per quality). A task short of the target -> STOP 'short': the one extension (build --extend at the best tier, blind read, ext pin by amendment, then --stage 0 --extension and --stage0-extension) comes before any request cell. Reversed arm readable per task if reversed none accuracy (all units) >= 0.80 and >= 24 units with |reversed screen| < 10. Counts at T, <5 and approve-side units are reported. GO writes results/d3_strata_8b.json; its sha256, the bank and analyzer sha256 go into an amendment and are committed before d3_stage1 is written. The ladder is closed (A5, A9 pin): D3 is stand-alone; no anchor, no 'generalises'."
+}

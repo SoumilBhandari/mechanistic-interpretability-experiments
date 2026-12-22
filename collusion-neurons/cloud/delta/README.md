@@ -16,7 +16,7 @@
   - 0.6B–14B bf16: 1 × A40 48 GB.
   - 24–32B bf16: 1 × A100 80 GB (or 2 × A40).
   - 70B: 2 × A100 80 GB.
-- **Jobs are short and checkpointed** (≤ 4 h each, resume from per-group .npy), and use arrays across models, so queue waits stall one item rather than a whole chain.
+- **Jobs are short and checkpointed** (≤ 6 h each unless their ledger line states otherwise; resume from a checkpoint), and use arrays across models, so queue waits stall one item rather than a whole chain.
 - **Device:** src/common.py selects cuda > mps > cpu (a CPU fallback raises), with the revision/dtype/device asserts kept.
 - **GPU lock on Delta:** queue/gpu.lock is host-local and unsafe on a shared filesystem. Delta jobs point gpulock.LOCK at node-local /tmp (per SLURM job) and rely on SLURM for exclusivity.
 

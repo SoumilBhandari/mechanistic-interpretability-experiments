@@ -18,5 +18,13 @@
   "notes": [
     "priority per LOCAL_PLAN.md \u00a72 (advisor 17:3x)",
     "QR G3 2026-12-21: ceiling chain PASS (results/quality_log.md); amendment citation updated, no rule changed"
-  ]
+  ],
+  "started": "2026-12-21T23:56:30",
+  "commit": "cf90531de268245d60f0bc5ddfed2f79027a46f0",
+  "runner_pid": 79683,
+  "pid": 41312,
+  "finished": "2026-12-21T23:56:30",
+  "exit": 0,
+  "seconds": 0.3,
+  "missing_outputs": []
 }

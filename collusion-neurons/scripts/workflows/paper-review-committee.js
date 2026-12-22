@@ -55,8 +55,8 @@ const verify = await agent(
   { label: 'verify', phase: 'Verify', agentType: 'quality-reviewer' })
 
 phase('Meta')
-const meta = await agent(
+const metaReview = await agent(
   `${RULES}\nYou are the area chair. Here are the five reviews (structured): ${JSON.stringify(ok)}. Read the verification report at ${ROOT}/reviews/${TAG}_verify.md. Write a meta-review to ${ROOT}/reviews/${TAG}_meta.md with:\n- the decision (accept / weak accept / borderline / reject at NeurIPS main track; also the workshop decision);\n- the 5 changes that would most raise the score, each tagged by type (new experiment, analysis, writing) with a cost estimate;\n- concerns you dismiss as wrong, with the reason;\n- the reviewer spread and why.\nReturn a 10-line summary.`,
   { label: 'area-chair', phase: 'Meta', agentType: 'opus-critic' })
 
-return { reviews: ok.map(r => ({ file: r.review_file, scores: r.scores })), verify, meta }
+return { reviews: ok.map(r => ({ file: r.review_file, scores: r.scores })), verify, meta: metaReview }

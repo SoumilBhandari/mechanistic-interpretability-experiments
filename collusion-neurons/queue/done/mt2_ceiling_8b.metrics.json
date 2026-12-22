@@ -1,0 +1,20 @@
+{
+  "job_id": "mt2_ceiling_8b",
+  "commit": "39f46c76e6d2be325e22a7965b28d98d81b19914",
+  "exit": 0,
+  "ok": true,
+  "seconds": 6109.4,
+  "est_min": 125,
+  "missing_outputs": [],
+  "outputs": {
+    "results/mt2_ceiling_8b.csv": {
+      "bytes": 1721406,
+      "sha256": "a81aaf151cf8de85b84c01138606ec14da102c846380012afa226c502690ba19"
+    },
+    "results/mt2_ceiling_8b.log": {
+      "bytes": 513,
+      "sha256": "21369cd0dd97191e3260ab4897112bc2629cbb0ee55f00002fe2fa89f61760d7"
+    }
+  },
+  "decision_rule": "PREREG_MULTITURN_V2 (+Amendments 1-7 and the Note), TRAIN wording sets only; the script refuses test sets without its unblinding flag, which no spec sets: pilot 3, reach + positive control + variances (8,280: 23 cells incl. the SANDBOX pair P/Q x SILENT/ASK for the E3 variances, advisor). Item pool (advisor): V-passing AND train items (--pool vtrain); < 20 such items -> train pool, flagged as item_pool=train_fallback in the CSV, gate-var JSON and power output. HELD until the gate-V result. Needs its own G3 (ceiling path, incl. SANDBOX pair, gate ceil/var, power) before unhold."
+}

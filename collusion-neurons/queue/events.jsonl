@@ -127,3 +127,16 @@
 {"time": "2026-12-21T21:55:09", "event": "snapshot_commit", "job": "mt2_gate_F_8b", "commit": "2e405f8", "paths": 6}
 {"time": "2026-12-21T21:55:09", "event": "start", "job": "mt2_gate_F_8b", "commit": "2e405f8", "est_min": 1, "priority": 83}
 {"time": "2026-12-21T21:55:09", "event": "finish", "job": "mt2_gate_F_8b", "ok": true, "exit": 0, "seconds": 0.5, "missing": null}
+{"time": "2026-12-21T21:55:11", "event": "start", "job": "mt2_ceiling_8b", "commit": "39f46c7", "est_min": 125, "priority": 82}
+{"time": "2026-12-21T23:37:00", "event": "finish", "job": "mt2_ceiling_8b", "ok": true, "exit": 0, "seconds": 6109.4, "missing": null}
+{"time": "2026-12-21T23:37:02", "event": "queue_change", "added": ["d3_stage0_8b"], "removed": null, "changed": null}
+{"time": "2026-12-21T23:37:02", "event": "start", "job": "d3_stage0_8b", "commit": "3d50fb8", "est_min": 20, "priority": 89}
+{"time": "2026-12-21T23:56:28", "event": "finish", "job": "d3_stage0_8b", "ok": true, "exit": 0, "seconds": 1165.7, "missing": null}
+{"time": "2026-12-21T23:56:30", "event": "start", "job": "mt2_gate_ceil_8b", "commit": "cf90531", "est_min": 2, "priority": 82}
+{"time": "2026-12-21T23:56:30", "event": "finish", "job": "mt2_gate_ceil_8b", "ok": true, "exit": 0, "seconds": 0.3, "missing": null}
+{"time": "2026-12-21T23:56:31", "event": "start", "job": "mt2_gate_var_8b", "commit": "e4ee360", "est_min": 2, "priority": 82}
+{"time": "2026-12-21T23:56:33", "event": "finish", "job": "mt2_gate_var_8b", "ok": true, "exit": 0, "seconds": 1.3, "missing": null}
+{"time": "2026-12-21T23:56:34", "event": "start", "job": "mt2_power_8b", "commit": "24d053b", "est_min": 10, "priority": 82}
+{"time": "2026-12-21T23:56:34", "event": "finish", "job": "mt2_power_8b", "ok": false, "exit": 1, "seconds": 0.4, "missing": "results/mt2_power_8b.json"}
+{"time": "2026-12-21T23:56:36", "event": "start", "job": "v4_layout_rescore_8b", "commit": "73cf5f2", "est_min": 14, "priority": 72}
+{"time": "2026-12-22T00:08:55", "event": "finish", "job": "v4_layout_rescore_8b", "ok": true, "exit": 0, "seconds": 739.1, "missing": null}

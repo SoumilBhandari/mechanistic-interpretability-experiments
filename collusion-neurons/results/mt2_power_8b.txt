@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/power_mt2.py", line 220, in <module>
+    main()
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/power_mt2.py", line 174, in main
+    res[f"G{G}"] = simulate(**P, G=G, I=a.I, eff_ld=a.eff_ld, eff_rate=a.eff_rate, reps=a.reps, B=a.B)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/power_mt2.py", line 68, in simulate
+    base = solve_base(eff_ld, eff_rate, sd_R, sd_P)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/power_mt2.py", line 58, in solve_base
+    return brentq(f, -12 * sd_P, -eff_ld / 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/.venv/lib/python3.12/site-packages/scipy/optimize/_zeros_py.py", line 858, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: f(a) and f(b) must have different signs

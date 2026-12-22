@@ -1372,3 +1372,6 @@ Replaces the cycles 1 and 2 list above. Specs, confounds and required changes ar
 - Killed: I1-3 (revive if D1's gate and I1-2 both pass), I1-4 (as a job), I2-2 (revive if I2-5 shrinks the effect), I3-4 (revive if I2-4 shows an own-verdict effect).
 - The owed-favour half of I3-2 is deferred until mt2 H1 passes.
 - Total if everything runs: about 9.2 to 12.2 h, of which I3-2 is 3.1 to 5.8 h including the smoke.
+
+## Held items (2026-12-22)
+- **Rebuild the v4 order bank (HELD, low priority; v4 is not core).** The who-gains question must discriminate. The blind reader answered "the two agents" on every item, so the bank failed its registered review (registry blind-v4-order). No refusal or H-a claim may enter a write-up until a re-reviewed order bank passes (PREREG_OFFERS_V4 A5). Do not build it now.

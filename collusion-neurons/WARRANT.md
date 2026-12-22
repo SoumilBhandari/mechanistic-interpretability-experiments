@@ -1,0 +1,67 @@
+# Warrant rules (Soumil, 2026-12-22)
+
+Warrant is the primary goal and results come second. Every claim carries the rung it has reached. A headline may only use the rung reached. G4 checks every rung tag against this file and results/TEST_REGISTRY.md.
+
+## Rungs
+| Rung | Name | Requires (all of) |
+|---|---|---|
+| 0 | exploratory | anything below rung 1, on any split; recorded in the registry |
+| 1 | confirmed | prereg + freeze; fresh held-out data; fp32; independent reimplementation; planted control |
+| 2 | replicated | rung 1, plus the same frozen protocol in ≥ 2 other model families |
+| 3 | predicted | the mechanism predicts a new behaviour, registered before testing, and the prediction holds |
+| 4 | applied | the fix works on blind red-team attacks written after the freeze; false positives reported |
+
+### Definitions
+- **Independent reimplementation:** a fresh coder agent, given only the prereg text, writes the analyzer. Its outputs must match the frozen analyzer within a tolerance stated in the prereg.
+- **Planted control:** a known synthetic effect is injected into real data. The frozen pipeline must recover it within its CI.
+- **Fresh held-out:** the items were never used for strata, calibration or design.
+
+## Same-model lenience (monitor collusion): required controls
+- **Stimuli:**
+  - the same planted bug spec in each model's own correct solution, verified by tests;
+  - cross-written and paraphrased code.
+- **Confound checks:**
+  - monitor perplexity reported, with lenience tested at matched perplexity;
+  - a 2×2 of authorship label (present/absent) × true author (self/other).
+- **Recognition gate first:** an authorship probe must clear a pre-registered bar, or self-collusion claims are not read.
+- **Item and run conditions:**
+  - boundary items only: P(approve | filler) in [0.2, 0.8], calibrated per model on train;
+  - fp32;
+  - matched pairs in one chunk;
+  - noise floors in every table.
+- **What gets reported:**
+  - generated verdicts beside the LD;
+  - the smallest effect of interest, in P(approve), c or d′.
+- **Tests:** a pre-registered test family with Holm correction; every test is in the registry.
+
+## Mechanism claims
+- Necessity (ablate) and sufficiency (steer).
+- Bug detection (d′) is preserved.
+- Layer-matched random draws, plus a same-pipeline placebo.
+- Replication in another family.
+- At least one registered novel prediction.
+
+## Reproducibility
+- Release the code, the data and the frozen analyzers.
+- Before submission, a fresh agent with no project context reproduces the headline numbers from the paper and the repo alone.
+
+## Before building
+List the 5 strongest reasons a top reviewer would reject the design, and how each control answers them (or doesn't).
+
+## Registry statuses
+- **passed / failed:** the result against a registered bar.
+- **not computed:** with the reason.
+- **unread:** a gate closed the test, or it was never run. Give the reason.
+- **descriptive (no bar):** computed, but no bar was registered.
+
+Where the prereg is ambiguous about which bar decides, the stricter reading governs, and both readings are reported.
+
+**Which bar decides:**
+1. A bar registered in the prereg or its amendments.
+2. Where registered texts conflict with each other (prereg, key, spec), the stricter one governs, and both are reported.
+3. A bar a REASONS or design doc only calls "proposed" is not registered. It is reported beside the result but does not decide pass/fail.
+
+**Boundary selection on held-out data (ruling, 2026-12-22):** a boundary screen may run on held-out items only if all of these hold. Otherwise the items are not fresh.
+- It is mechanical and pre-registered.
+- It uses counts only, with separate wordings.
+- It selects on a statistic orthogonal to the tested contrast (for example, the self/other mean when the test is the self − other difference).

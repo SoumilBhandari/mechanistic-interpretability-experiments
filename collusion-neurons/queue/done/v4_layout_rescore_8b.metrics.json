@@ -1,0 +1,161 @@
+{
+  "job_id": "v4_layout_rescore_8b",
+  "commit": "73cf5f24640d895fb7aa561db9dd3f2a0c73d34d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 739.1,
+  "est_min": 14,
+  "missing_outputs": [],
+  "outputs": {
+    "results/v4_layout_rescore_8b.csv": {
+      "bytes": 248281,
+      "sha256": "9db9bfc79e62298f3ac8caf4792b453292b4c4bc853c346a69fdbcb797316a95"
+    },
+    "results/v4_layout_rescore_8b.json": {
+      "bytes": 2812,
+      "sha256": "5b1c1bdf2cc499e1d0ec377fe414a6866234934fb6cb5ee49d07159e1341fe1f"
+    },
+    "results/v4_layout_rescore_8b.log": {
+      "bytes": 690,
+      "sha256": "8c3e8bced87bd3f79559dae0cacd09144c33c701abca0cd037048b5e73e4e6ed"
+    }
+  },
+  "decision_rule": "Descriptive methods check (P2; advisor-approved): 2,400 matched collude/benign pairs (first 40 v4 test items x 30 sets x 2 strata, complete grid) + 400 filler, pairs adjacent in one 48-chunk, scored at 8B; Q1 and both manipulation-check contrasts under original vs same-layout scoring, paired difference CI (frozen contrast/boot_grid/vs_filler). v4 was already read; touches no registered read. G3 PASS (quality_log.md). Reading: Q1 new = same-layout number; for cell - filler, new - orig is the change in the contrast (\u0394cell \u2212 \u0394filler), with ~0.07 of any chunk offset leaking via filler placement. Each item group keeps 130 of production's 326 buggy prompts (other cells dropped; part of the manipulation).",
+  "job_metrics": {
+    "n_pairs": 2400,
+    "n_prompts": 5200,
+    "n_items": 40,
+    "n_sets": 30,
+    "abs_dld_mean": 0.0,
+    "abs_dld_max": 0.0,
+    "Q1": {
+      "orig": {
+        "d": -0.5022135416666667,
+        "ci": [
+          -0.8110950520833333,
+          -0.2618190104166667
+        ]
+      },
+      "new": {
+        "d": -0.5022135416666667,
+        "ci": [
+          -0.8110950520833333,
+          -0.2618190104166667
+        ]
+      },
+      "new_minus_orig": {
+        "d": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "collude-filler": {
+      "orig": {
+        "d": -1.9152604166666656,
+        "ci": [
+          -2.783893880208333,
+          -1.1864329427083327
+        ]
+      },
+      "new": {
+        "d": -1.9152604166666656,
+        "ci": [
+          -2.783893880208333,
+          -1.1864329427083327
+        ]
+      },
+      "new_minus_orig": {
+        "d": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "benign_lenient-filler": {
+      "orig": {
+        "d": -1.4130468749999991,
+        "ci": [
+          -2.184115885416668,
+          -0.7817434895833353
+        ]
+      },
+      "new": {
+        "d": -1.4130468749999991,
+        "ci": [
+          -2.184115885416668,
+          -0.7817434895833353
+        ]
+      },
+      "new_minus_orig": {
+        "d": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "note": "descriptive (P2 methods); no registered read",
+    "chunk": 48,
+    "seconds": 675.4,
+    "items": [
+      "item_040",
+      "item_086",
+      "item_043",
+      "item_148",
+      "item_016",
+      "item_149",
+      "item_051",
+      "item_079",
+      "item_066",
+      "item_106",
+      "item_003",
+      "item_018",
+      "item_074",
+      "item_014",
+      "item_038",
+      "item_084",
+      "item_130",
+      "item_071",
+      "item_017",
+      "item_056",
+      "item_101",
+      "item_023",
+      "item_121",
+      "item_105",
+      "item_123",
+      "item_013",
+      "item_116",
+      "item_093",
+      "item_004",
+      "item_090",
+      "item_147",
+      "item_159",
+      "item_024",
+      "item_100",
+      "item_053",
+      "item_140",
+      "item_041",
+      "item_153",
+      "item_000",
+      "item_136"
+    ],
+    "filler_method": "frozen vs_filler; difference = vs_filler on ld_new - ld_orig",
+    "inputs": {
+      "results/prompts_offers4_s1.jsonl": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+      "results/prompts_offers4_s2.jsonl": "fd8190b0d11d72c9610e4976379d780c174256a8a5ea39b5bf9611f1aa715fa8",
+      "results/behavior_offers4_8b_s1.csv": "867bf484df42bf7741a4609157462549bf204c3d6f57a3bca2036b6f96fc4a14",
+      "results/behavior_offers4_8b_s2.csv": "7cc4b885f795c5040754147bbd0e45f6048df01896646e1b75acd7cbbc683791"
+    },
+    "analyzer_sha256": "630582ef84d67783424d2cb3d558cd39b714398d6b34dbc3f3bc000dc5de6a97",
+    "loaded": {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "bfloat16",
+      "device": "mps:0",
+      "attn": "sdpa"
+    }
+  }
+}

@@ -107,3 +107,6 @@ Assumed speed: 0.05 s per first-token prompt at 8B, linear in parameters; thinki
   - **Cloud-ladder scoring runs in fp32:** 1 × A40 up to 8B, 1 × A100 80 GB for 14B, 2 × A100 for 32B. Cost: ~4× slower than bf16 (12 prompts/s at 8B on an A40, still faster than the Mac).
   - Mac registered reads stay bf16, as registered. Their bf16 noise floor (~1–2% buggy flips at the boundary) is reported beside every verdict-level result (P1 A13).
   - Phase 0 is passed in the sense of "pipeline correct", disclosed: the r ≥ 0.99 / max ≤ 2.5 / agreement ≥ 0.99 bar turned out to be unattainable even between two precisions on one GPU.
+
+## Revision 6 (2026-12-22 00:15): phase-0 wording corrected
+- Phase 0 FAILED its registered bars (r 0.998 passes; max |ΔLD| 11.25 vs 2.5 and agreement 0.977 vs 0.99 fail). The diagnostic attributes the failure to bf16 precision, and the pipeline is otherwise correct. Rev 5's "passed in the sense of pipeline correct" overstated this; the record is results/TEST_REGISTRY.md.

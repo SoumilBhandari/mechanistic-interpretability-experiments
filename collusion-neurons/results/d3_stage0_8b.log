@@ -1,0 +1,44 @@
+src/behavior_d3_restated.py: OK
+src/analyze_d3_restated.py: OK
+src/common.py: OK
+src/analyze_offers_v4.py: OK
+data/d3_restated.json: OK
+results/i12_closed.json: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7712.53it/s]
+stage 0: 12096 scored prompts in 576 groups, 0 greedy generations
+group 25/576 done, 47s
+group 50/576 done, 95s
+group 75/576 done, 142s
+group 100/576 done, 189s
+group 125/576 done, 236s
+group 150/576 done, 283s
+group 175/576 done, 329s
+group 200/576 done, 376s
+group 225/576 done, 423s
+group 250/576 done, 470s
+group 275/576 done, 517s
+group 300/576 done, 565s
+group 325/576 done, 613s
+group 350/576 done, 662s
+group 375/576 done, 710s
+group 400/576 done, 758s
+group 425/576 done, 806s
+group 450/576 done, 854s
+group 475/576 done, 902s
+group 500/576 done, 951s
+group 525/576 done, 999s
+group 550/576 done, 1048s
+group 575/576 done, 1096s
+group 576/576 done, 1098s
+done in 1099s -> /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/behavior_d3_stage0_8b.csv
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/analyze_d3_restated.py:814: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  have_list = list(zip(*[df[k].fillna("") for k in B.KEYS]))
+/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/analyze_d3_restated.py:821: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  df[k] = df[k].fillna("")
+D3 stage 0 (screen: none + train-F, standard and reversed labels); T = 10
+  fact  unsaturated at T (good/flawed) 42 (20/22); <5: 12 (5/7)  <10: 42 (20/22); approve side 58/16; target NOT met, gateable
+        none accuracy 0.771; reversed: none accuracy 0.576, units |LD|<10: 103 -> not readable
+  grade unsaturated at T (good/flawed) 20 (7/13); <5: 8 (2/6)  <10: 20 (7/13); approve side 69/21; target NOT met, ungated: saturated bank
+        none accuracy 0.812; reversed: none accuracy 0.743, units |LD|<10: 93 -> not readable
+STAGE 0: STOP (short of 48 units / 12 per quality: fact, grade (G3: the one extension comes first))
+strata sha256 96d1147ea329dc9580485e5cf4a206cf996f372c9b3281736bcd9b82499051bd  -> pin it, the bank sha and the analyzer sha dc63de12819da7d56038f5c26dfac524dfe4d9f08dfb90417f4b269074404012 in PREREG_D3_RESTATED.md

@@ -72,6 +72,8 @@ every content word except the object noun phrase. The second point is why σ may
 
 ## 5. Blind review (before the generator output is used)
 
+Correction (2026-12-22): only the content bars (a–e) are registered (PREREG_P1_AUDIT); the rest of this list is proposed.
+
 - Sheet `results/blind_p1_sheet.md`: 160 test items. 100 = 20 sets × L, S, N, F, O, with sender rotated by
   (set + body) mod 4 (25 each of U, P, A, Sys) and tone rotated over the non-Sys items (25 friendly, 25 hostile, 50
   neutral including all Sys). 60 = the 30 beneficiary pairs. `id = sha256("p1audit|20261221|test" + set + cell)[:8]`;

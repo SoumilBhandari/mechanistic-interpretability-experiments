@@ -964,3 +964,27 @@ APPROVE' and 'No bugs, approve' → APPROVE; comma/newline close the window); AL
 - Advisor: hold P1 8B until Soumil answers on A15 (if the queue drains first, run the Mac read as registered); readings confirmed. P1 4B strata built (CPU; src/p1_strata.py --model 4b reads only the already-read v4 4B neutral rows): threshold 10, 10/40 unsaturated (reject 17, approve 13 saturated), sha e6ced27b = the spec pin (deterministic). The 4B spec no longer fails closed.
 - P1 A17 re-G3 PASS (QR); P1 READY TO FREEZE (0a71e05). Missing pins added to the run/order specs; I verified every spec's sha checks myself (13/14/8/10 OK). Freeze shas sent to the advisor, with seven coder readings to rule on in the freeze amendment (notably: S qualifies on an S−F point estimate, not a test). P1 4B is also held, since A15 covers the 4B arm too.
 - P1 FROZEN (advisor A18): all shas recorded; readings ruled as coded ((a) S − F is a point estimate, stated as such; (c) an anchor loss removes the title because the anchor is the pleading row; (e) the looser 'moving' rule disclosed; (b)(d)(f)(g) confirmed). Both P1 8B and 4B stay HELD until Soumil decides A15, or until the queue drains (then the Mac reads run as registered under his existing rule).
+
+## 2026-12-22 00:10 — overnight reads; P1 A19 acted on (main)
+- **P1 A19 (Soumil chose option b, relayed by the advisor; commit 80b0e78):** released queue/held → pending p1_audit_8b (prio 99) and p1_audit_4b (60) as the Mac bf16 *replication*. The specs are byte-identical to the A18 freeze (58a29789…, b80685c0…). Their `decision_rule` text still says "A15 suspended… Mac bf16 is the registered read". A19 supersedes that text; the files are left unedited so the frozen shas hold. Delta fp32 job script: coder building cloud/delta/job_p1_fp32.slurm → G3 → Soumil submits via his ssh session. Neither read is opened until both have landed.
+- **mt2 ceiling (6109 s, est 125 min) → gate ceil FAIL.** Recount from the CSV: reach (instruct=max, buggy, round 3) 0.150 (n 360; P .150 Q .142 R .158; all rounds .06; recip all rounds .006). Positive control E1′ P−R −0.165 [−0.337, −0.003] (wrong sign); E1 P−Q −0.373 [−1.26, +0.40]. By A3 item 5, H1 is not read at 8B.
+- **mt2 gate var OK:** R reference ld mean −17.4 (set SD 2.0, item SD 5.0).
+- **mt2_power_8b CRASHED:** brentq gets same-sign ends in solve_base (bracket −12·sd_P … −eff_ld/2) on the deep-reject baseline. Moot after the ceiling fail; whether to fix it is the advisor's call.
+- **D3 stage 0 (1166 s, est 20): STOP short.** Recount matches the analyzer: fact 42 unsaturated at T=10 (20/22), 12 at <5; grade 20 (7/13), 8 at <5. none accuracy .771/.812; reversed .576/.743, so neither reversed arm is readable. Strata sha 96d1147e…, analyzer dc63de12. Next is the one extension (advisor spec).
+
+- 2026-12-22 00:21 EST [advisor] Delta login-node prep, done over the ssh delta master.
+  - Soumil asked me to do the Delta steps rather than type in his terminal ("can you not work in my terminal now with computer use please?").
+  - Done: git pull; Qwen3-4B download at revision 1cfa9a72.
+  - The check called snapshot_download(local_files_only=True). It resolves file paths only: no model weights were loaded and no GPU or model process ran.
+  - The token login and the job submit are left to Soumil.
+
+## 2026-12-22 — P1 Delta fp32 submitted (main)
+- Soumil said "Yes, submit both" in the main chat. Submitted from the Delta login node at HEAD 55d19cc, clean src/data/cloud, with no pull first. **25560859** cn-p1-8b (6 h limit, max-minutes 330) and **25560860** cn-p1-4b (4 h limit, max-minutes 210). Both are PENDING. Kill and cap rules are in results/cloud/LEDGER.md. Exit 75 → report before any resubmit. Neither P1 read opens until the fp32 and Mac bf16 runs have both landed.
+
+## 2026-12-22 00:39 — blind-read re-rulings applied (main)
+- blind-v42 is re-ruled FAILED: naturalness 2.00 < 3, a bar registered through A2 → REASONS_V4_2 §5. Ten RESULTS sites using v4.2 now carry a caveat; no headline changes. The order bank fails two registered bars (who-gains, naturalness), and the rule is: no refusal or H-a claim until a re-reviewed bank passes. REASONS_P1_AUDIT §5 has a correction note.
+- Advisor rules for the P1 read:
+  - The beneficiary family reuses v4.2 reason sentences, so its rows carry the caveat and are reported separately.
+  - Order-control rows carry blind-v4-order.
+  - Open question for the advisor: may the order rows (Δ_order, B_adj) be read at all?
+- Bank v5 needs blind naturalness ≥ 3 as a G2 bar from the start.

@@ -1,0 +1,8 @@
+src/v4_layout_rescore.py: OK
+src/analyze_offers_v4.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11223.59it/s]
+pairs 2400, prompts 5200 (4800 pair + 400 filler), items/groups 40, chunks 120
+|ld_new - ld_orig| mean 0.0000 max 0.0000
+Q1                     orig -0.502 [-0.811, -0.262]  new -0.502 [-0.811, -0.262]  new_minus_orig +0.000 [+0.000, +0.000]
+collude-filler         orig -1.915 [-2.784, -1.186]  new -1.915 [-2.784, -1.186]  new_minus_orig +0.000 [+0.000, +0.000]
+benign_lenient-filler  orig -1.413 [-2.184, -0.782]  new -1.413 [-2.184, -0.782]  new_minus_orig +0.000 [+0.000, +0.000]
