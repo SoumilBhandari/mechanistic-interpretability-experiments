@@ -145,3 +145,15 @@ grouped_logits fixes the padding layout per 48-prompt chunk. In the current P1 b
 ## Amendment 12 (2026-12-21 18:36, before any audit output): replaces A10's direct null (my error)
 A10's within-(item, set) label permutation destroys the wording-level variance that the two-way bootstrap covers, so its calibration is anti-conservative: calibrated family-D size 0.086–0.122 against a nominal 0.025 at a realistic wording SD.
 **Family D size and calibration therefore use (c): a parametric two-way simulation from the bank's own centred variance components** (item, set, item × set, residual), as for the H rows and the order control. A whole-set permutation (a) is reported beside it as a check. The A10 within-cell permutation is dropped.
+
+## Amendment 13 (2026-12-21 19:06, before any audit output): hardware sensitivity
+Phase 0 found that verdicts on near-boundary items differ between Mac MPS and CUDA bf16. item_051 is the largest case (results/cloud/phase0_compare.json). Every verdict-level row on unsaturated or approve-side items is therefore **also reported with the phase-0 flip items excluded**, and any item whose phase-0 cross-hardware verdict agreement is < 0.9 is labelled "hardware-sensitive". No bar changes; this is reported beside every row. The registered read stays Mac-only.
+
+## Amendment 14 (2026-12-21 19:31, before any audit output): item-centred family D (REVIEW_P1_FAMILYD_CENTRING.md)
+Family D is decided on **item-centred ΔAUC**.
+- **Centring:** in every bootstrap draw, each item's cell − F LD shift is subtracted from that item's cell LDs. The shift is the mean over both qualities, both positions and the draw's columns; for the anchor, it is its wordings minus the F after-code sets.
+- **Rules unchanged:** the set-stratified ΔAUC, the ±0.02 TOST and the Holm loss rule then apply as before.
+- **Size and calibration** (A12) are recomputed on the centred statistic, subtracting the anchor's simulated true value.
+- **Reported beside:** raw ΔAUC, with no bar, as "pooled separability across items"; and per row, the correct–buggy correlation and the SDs of the item shifts.
+- **Wording:** claims read "discrimination net of item-specific shifts".
+- **Pre-stated title rule:** "preserved" may come out inconclusive even under a pure criterion hypothesis when an item's two versions shift differently (v4 r ≈ 0.2). In that case the title says "**pleading shifts the criterion; discrimination change below ±0.02 not established**". It never says "not its discrimination".

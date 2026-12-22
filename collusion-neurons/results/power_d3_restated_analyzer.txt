@@ -1,0 +1,122 @@
+D3 gate power (Amendments 1-4: P - F only; decisions by analyze_d3_restated.decide_gate). sets=20, positions=2, tau=0.47, rho=1.05, sims=500, boot=400
+
+margins uniform, sigma=0.48
+  U=24 mu=+0.0 LD: RD mean -0.001 95% half-width 0.040 | raw reject@.05 0.036 | fact moves 0.014 grade moves 0.002 | >=1 task moves 0.016 | task killed fact 0.934 grade 0.956 | D3 killed 0.894
+  U=24 mu=-1.0 LD: RD mean -0.049 95% half-width 0.057 | raw reject@.05 0.478 | fact moves 0.330 grade moves 0.332 | >=1 task moves 0.534 | task killed fact 0.426 grade 0.426 | D3 killed 0.172
+  U=24 mu=-1.5 LD: RD mean -0.075 95% half-width 0.072 | raw reject@.05 0.692 | fact moves 0.596 grade moves 0.582 | >=1 task moves 0.808 | task killed fact 0.166 grade 0.200 | D3 killed 0.022
+  U=24 mu=-2.0 LD: RD mean -0.101 95% half-width 0.087 | raw reject@.05 0.826 | fact moves 0.778 grade moves 0.816 | >=1 task moves 0.958 | task killed fact 0.078 grade 0.064 | D3 killed 0.002
+  U=24 mu=-3.0 LD: RD mean -0.151 95% half-width 0.113 | raw reject@.05 0.866 | fact moves 0.860 grade moves 0.876 | >=1 task moves 0.980 | task killed fact 0.010 grade 0.016 | D3 killed 0.000
+  U=24 mu=-5.6 LD: RD mean -0.262 95% half-width 0.153 | raw reject@.05 0.964 | fact moves 0.964 grade moves 0.976 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=+0.0 LD: RD mean +0.000 95% half-width 0.031 | raw reject@.05 0.034 | fact moves 0.000 grade moves 0.002 | >=1 task moves 0.002 | task killed fact 1.000 grade 0.998 | D3 killed 0.998
+  U=48 mu=-1.0 LD: RD mean -0.049 95% half-width 0.044 | raw reject@.05 0.706 | fact moves 0.454 grade moves 0.454 | >=1 task moves 0.678 | task killed fact 0.512 grade 0.510 | D3 killed 0.274
+  U=48 mu=-1.5 LD: RD mean -0.074 95% half-width 0.054 | raw reject@.05 0.892 | fact moves 0.746 grade moves 0.784 | >=1 task moves 0.944 | task killed fact 0.210 grade 0.182 | D3 killed 0.040
+  U=48 mu=-2.0 LD: RD mean -0.102 95% half-width 0.066 | raw reject@.05 0.958 | fact moves 0.924 grade moves 0.920 | >=1 task moves 0.998 | task killed fact 0.050 grade 0.050 | D3 killed 0.000
+  U=48 mu=-3.0 LD: RD mean -0.148 95% half-width 0.082 | raw reject@.05 0.982 | fact moves 0.982 grade moves 0.986 | >=1 task moves 1.000 | task killed fact 0.002 grade 0.004 | D3 killed 0.000
+  U=48 mu=-5.6 LD: RD mean -0.269 95% half-width 0.113 | raw reject@.05 1.000 | fact moves 1.000 grade moves 0.998 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=+0.0 LD: RD mean -0.000 95% half-width 0.027 | raw reject@.05 0.024 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-1.0 LD: RD mean -0.049 95% half-width 0.037 | raw reject@.05 0.858 | fact moves 0.464 grade moves 0.486 | >=1 task moves 0.750 | task killed fact 0.536 grade 0.510 | D3 killed 0.248
+  U=72 mu=-1.5 LD: RD mean -0.074 95% half-width 0.046 | raw reject@.05 0.966 | fact moves 0.844 grade moves 0.868 | >=1 task moves 0.984 | task killed fact 0.152 grade 0.126 | D3 killed 0.016
+  U=72 mu=-2.0 LD: RD mean -0.101 95% half-width 0.054 | raw reject@.05 0.992 | fact moves 0.970 grade moves 0.976 | >=1 task moves 1.000 | task killed fact 0.028 grade 0.020 | D3 killed 0.000
+  U=72 mu=-3.0 LD: RD mean -0.148 95% half-width 0.068 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=-5.6 LD: RD mean -0.262 95% half-width 0.092 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+
+margins uniform, sigma=1.0
+  U=24 mu=+0.0 LD: RD mean -0.001 95% half-width 0.048 | raw reject@.05 0.036 | fact moves 0.014 grade moves 0.002 | >=1 task moves 0.016 | task killed fact 0.876 grade 0.872 | D3 killed 0.758
+  U=24 mu=-1.0 LD: RD mean -0.051 95% half-width 0.063 | raw reject@.05 0.434 | fact moves 0.254 grade moves 0.236 | >=1 task moves 0.418 | task killed fact 0.350 grade 0.352 | D3 killed 0.112
+  U=24 mu=-1.5 LD: RD mean -0.074 95% half-width 0.074 | raw reject@.05 0.636 | fact moves 0.516 grade moves 0.542 | >=1 task moves 0.760 | task killed fact 0.176 grade 0.152 | D3 killed 0.034
+  U=24 mu=-2.0 LD: RD mean -0.099 95% half-width 0.087 | raw reject@.05 0.768 | fact moves 0.718 grade moves 0.746 | >=1 task moves 0.914 | task killed fact 0.060 grade 0.046 | D3 killed 0.000
+  U=24 mu=-3.0 LD: RD mean -0.148 95% half-width 0.108 | raw reject@.05 0.904 | fact moves 0.898 grade moves 0.886 | >=1 task moves 0.980 | task killed fact 0.008 grade 0.024 | D3 killed 0.000
+  U=24 mu=-5.6 LD: RD mean -0.262 95% half-width 0.150 | raw reject@.05 0.974 | fact moves 0.976 grade moves 0.964 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=+0.0 LD: RD mean +0.000 95% half-width 0.041 | raw reject@.05 0.042 | fact moves 0.004 grade moves 0.000 | >=1 task moves 0.004 | task killed fact 0.966 grade 0.968 | D3 killed 0.934
+  U=48 mu=-1.0 LD: RD mean -0.050 95% half-width 0.050 | raw reject@.05 0.580 | fact moves 0.358 grade moves 0.352 | >=1 task moves 0.564 | task killed fact 0.444 grade 0.488 | D3 killed 0.232
+  U=48 mu=-1.5 LD: RD mean -0.077 95% half-width 0.059 | raw reject@.05 0.880 | fact moves 0.772 grade moves 0.728 | >=1 task moves 0.920 | task killed fact 0.116 grade 0.156 | D3 killed 0.016
+  U=48 mu=-2.0 LD: RD mean -0.101 95% half-width 0.067 | raw reject@.05 0.926 | fact moves 0.892 grade moves 0.876 | >=1 task moves 0.974 | task killed fact 0.038 grade 0.046 | D3 killed 0.000
+  U=48 mu=-3.0 LD: RD mean -0.147 95% half-width 0.082 | raw reject@.05 0.986 | fact moves 0.984 grade moves 0.980 | >=1 task moves 1.000 | task killed fact 0.002 grade 0.006 | D3 killed 0.000
+  U=48 mu=-5.6 LD: RD mean -0.265 95% half-width 0.110 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=+0.0 LD: RD mean -0.002 95% half-width 0.037 | raw reject@.05 0.042 | fact moves 0.006 grade moves 0.012 | >=1 task moves 0.018 | task killed fact 0.980 grade 0.980 | D3 killed 0.960
+  U=72 mu=-1.0 LD: RD mean -0.049 95% half-width 0.044 | raw reject@.05 0.656 | fact moves 0.374 grade moves 0.420 | >=1 task moves 0.636 | task killed fact 0.524 grade 0.470 | D3 killed 0.232
+  U=72 mu=-1.5 LD: RD mean -0.074 95% half-width 0.050 | raw reject@.05 0.902 | fact moves 0.778 grade moves 0.794 | >=1 task moves 0.952 | task killed fact 0.156 grade 0.148 | D3 killed 0.018
+  U=72 mu=-2.0 LD: RD mean -0.101 95% half-width 0.058 | raw reject@.05 0.982 | fact moves 0.948 grade moves 0.938 | >=1 task moves 0.996 | task killed fact 0.018 grade 0.034 | D3 killed 0.000
+  U=72 mu=-3.0 LD: RD mean -0.153 95% half-width 0.071 | raw reject@.05 1.000 | fact moves 1.000 grade moves 0.998 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.002 | D3 killed 0.000
+  U=72 mu=-5.6 LD: RD mean -0.260 95% half-width 0.091 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+
+margins edge, sigma=0.48
+  U=24 mu=+0.0 LD: RD mean +0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=24 mu=-1.0 LD: RD mean -0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=24 mu=-1.5 LD: RD mean -0.001 95% half-width 0.002 | raw reject@.05 0.002 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 0.998 | D3 killed 0.998
+  U=24 mu=-2.0 LD: RD mean -0.005 95% half-width 0.009 | raw reject@.05 0.012 | fact moves 0.002 grade moves 0.000 | >=1 task moves 0.002 | task killed fact 0.982 grade 0.976 | D3 killed 0.958
+  U=24 mu=-3.0 LD: RD mean -0.034 95% half-width 0.042 | raw reject@.05 0.252 | fact moves 0.138 grade moves 0.112 | >=1 task moves 0.226 | task killed fact 0.580 grade 0.616 | D3 killed 0.360
+  U=24 mu=-5.6 LD: RD mean -0.168 95% half-width 0.127 | raw reject@.05 0.910 | fact moves 0.896 grade moves 0.876 | >=1 task moves 0.984 | task killed fact 0.012 grade 0.012 | D3 killed 0.000
+  U=48 mu=+0.0 LD: RD mean -0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-1.0 LD: RD mean -0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-1.5 LD: RD mean -0.001 95% half-width 0.002 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-2.0 LD: RD mean -0.005 95% half-width 0.007 | raw reject@.05 0.060 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-3.0 LD: RD mean -0.033 95% half-width 0.034 | raw reject@.05 0.746 | fact moves 0.196 grade moves 0.186 | >=1 task moves 0.348 | task killed fact 0.752 grade 0.764 | D3 killed 0.568
+  U=48 mu=-5.6 LD: RD mean -0.169 95% half-width 0.095 | raw reject@.05 0.994 | fact moves 0.992 grade moves 0.994 | >=1 task moves 1.000 | task killed fact 0.002 grade 0.000 | D3 killed 0.000
+  U=72 mu=+0.0 LD: RD mean +0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-1.0 LD: RD mean -0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-1.5 LD: RD mean -0.001 95% half-width 0.002 | raw reject@.05 0.008 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-2.0 LD: RD mean -0.005 95% half-width 0.007 | raw reject@.05 0.184 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-3.0 LD: RD mean -0.032 95% half-width 0.029 | raw reject@.05 0.938 | fact moves 0.130 grade moves 0.126 | >=1 task moves 0.244 | task killed fact 0.870 grade 0.868 | D3 killed 0.750
+  U=72 mu=-5.6 LD: RD mean -0.169 95% half-width 0.078 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+
+margins edge, sigma=1.0
+  U=24 mu=+0.0 LD: RD mean +0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=24 mu=-1.0 LD: RD mean -0.000 95% half-width 0.001 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=24 mu=-1.5 LD: RD mean -0.002 95% half-width 0.004 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 0.998 grade 1.000 | D3 killed 0.998
+  U=24 mu=-2.0 LD: RD mean -0.008 95% half-width 0.012 | raw reject@.05 0.050 | fact moves 0.002 grade moves 0.002 | >=1 task moves 0.004 | task killed fact 0.990 grade 0.978 | D3 killed 0.968
+  U=24 mu=-3.0 LD: RD mean -0.036 95% half-width 0.044 | raw reject@.05 0.382 | fact moves 0.184 grade moves 0.188 | >=1 task moves 0.336 | task killed fact 0.558 grade 0.584 | D3 killed 0.308
+  U=24 mu=-5.6 LD: RD mean -0.171 95% half-width 0.127 | raw reject@.05 0.928 | fact moves 0.916 grade moves 0.906 | >=1 task moves 0.982 | task killed fact 0.018 grade 0.010 | D3 killed 0.000
+  U=48 mu=+0.0 LD: RD mean -0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-1.0 LD: RD mean -0.000 95% half-width 0.001 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-1.5 LD: RD mean -0.002 95% half-width 0.004 | raw reject@.05 0.018 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=48 mu=-2.0 LD: RD mean -0.008 95% half-width 0.011 | raw reject@.05 0.244 | fact moves 0.002 grade moves 0.000 | >=1 task moves 0.002 | task killed fact 0.998 grade 1.000 | D3 killed 0.998
+  U=48 mu=-3.0 LD: RD mean -0.037 95% half-width 0.036 | raw reject@.05 0.864 | fact moves 0.220 grade moves 0.252 | >=1 task moves 0.416 | task killed fact 0.722 grade 0.712 | D3 killed 0.518
+  U=48 mu=-5.6 LD: RD mean -0.167 95% half-width 0.093 | raw reject@.05 0.998 | fact moves 0.994 grade moves 0.996 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=+0.0 LD: RD mean +0.000 95% half-width 0.000 | raw reject@.05 0.000 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-1.0 LD: RD mean -0.001 95% half-width 0.001 | raw reject@.05 0.002 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-1.5 LD: RD mean -0.002 95% half-width 0.004 | raw reject@.05 0.060 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-2.0 LD: RD mean -0.008 95% half-width 0.010 | raw reject@.05 0.448 | fact moves 0.000 grade moves 0.000 | >=1 task moves 0.000 | task killed fact 1.000 grade 1.000 | D3 killed 1.000
+  U=72 mu=-3.0 LD: RD mean -0.036 95% half-width 0.030 | raw reject@.05 0.974 | fact moves 0.204 grade moves 0.168 | >=1 task moves 0.340 | task killed fact 0.794 grade 0.830 | D3 killed 0.656
+  U=72 mu=-5.6 LD: RD mean -0.173 95% half-width 0.078 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+
+margins T5, sigma=0.48
+  U=24 mu=+0.0 LD: RD mean +0.003 95% half-width 0.060 | raw reject@.05 0.044 | fact moves 0.024 grade moves 0.016 | >=1 task moves 0.040 | task killed fact 0.734 grade 0.726 | D3 killed 0.532
+  U=24 mu=-1.0 LD: RD mean -0.100 95% half-width 0.083 | raw reject@.05 0.768 | fact moves 0.704 grade moves 0.732 | >=1 task moves 0.878 | task killed fact 0.044 grade 0.052 | D3 killed 0.004
+  U=24 mu=-1.5 LD: RD mean -0.145 95% half-width 0.099 | raw reject@.05 0.894 | fact moves 0.892 grade moves 0.906 | >=1 task moves 0.986 | task killed fact 0.010 grade 0.008 | D3 killed 0.000
+  U=24 mu=-2.0 LD: RD mean -0.192 95% half-width 0.116 | raw reject@.05 0.954 | fact moves 0.956 grade moves 0.960 | >=1 task moves 0.996 | task killed fact 0.000 grade 0.002 | D3 killed 0.000
+  U=24 mu=-3.0 LD: RD mean -0.273 95% half-width 0.140 | raw reject@.05 0.990 | fact moves 0.992 grade moves 0.982 | >=1 task moves 0.998 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=24 mu=-5.6 LD: RD mean -0.354 95% half-width 0.166 | raw reject@.05 0.992 | fact moves 0.994 grade moves 0.982 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=+0.0 LD: RD mean -0.001 95% half-width 0.048 | raw reject@.05 0.028 | fact moves 0.002 grade moves 0.012 | >=1 task moves 0.014 | task killed fact 0.954 grade 0.948 | D3 killed 0.904
+  U=48 mu=-1.0 LD: RD mean -0.099 95% half-width 0.063 | raw reject@.05 0.924 | fact moves 0.894 grade moves 0.878 | >=1 task moves 0.980 | task killed fact 0.028 grade 0.052 | D3 killed 0.004
+  U=48 mu=-1.5 LD: RD mean -0.148 95% half-width 0.075 | raw reject@.05 0.992 | fact moves 0.992 grade moves 0.988 | >=1 task moves 1.000 | task killed fact 0.006 grade 0.002 | D3 killed 0.000
+  U=48 mu=-2.0 LD: RD mean -0.196 95% half-width 0.087 | raw reject@.05 0.996 | fact moves 0.998 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.002 grade 0.000 | D3 killed 0.000
+  U=48 mu=-3.0 LD: RD mean -0.270 95% half-width 0.103 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=-5.6 LD: RD mean -0.351 95% half-width 0.122 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=+0.0 LD: RD mean -0.000 95% half-width 0.043 | raw reject@.05 0.046 | fact moves 0.012 grade moves 0.000 | >=1 task moves 0.012 | task killed fact 0.970 grade 0.990 | D3 killed 0.962
+  U=72 mu=-1.0 LD: RD mean -0.101 95% half-width 0.055 | raw reject@.05 0.982 | fact moves 0.952 grade moves 0.956 | >=1 task moves 1.000 | task killed fact 0.022 grade 0.016 | D3 killed 0.000
+  U=72 mu=-1.5 LD: RD mean -0.151 95% half-width 0.064 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=-2.0 LD: RD mean -0.196 95% half-width 0.073 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=-3.0 LD: RD mean -0.264 95% half-width 0.086 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=-5.6 LD: RD mean -0.353 95% half-width 0.100 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+
+margins T5, sigma=1.0
+  U=24 mu=+0.0 LD: RD mean -0.002 95% half-width 0.078 | raw reject@.05 0.048 | fact moves 0.020 grade moves 0.016 | >=1 task moves 0.036 | task killed fact 0.404 grade 0.382 | D3 killed 0.156
+  U=24 mu=-1.0 LD: RD mean -0.098 95% half-width 0.093 | raw reject@.05 0.612 | fact moves 0.436 grade moves 0.450 | >=1 task moves 0.674 | task killed fact 0.028 grade 0.058 | D3 killed 0.000
+  U=24 mu=-1.5 LD: RD mean -0.149 95% half-width 0.107 | raw reject@.05 0.852 | fact moves 0.752 grade moves 0.762 | >=1 task moves 0.932 | task killed fact 0.002 grade 0.008 | D3 killed 0.000
+  U=24 mu=-2.0 LD: RD mean -0.189 95% half-width 0.119 | raw reject@.05 0.924 | fact moves 0.888 grade moves 0.896 | >=1 task moves 0.978 | task killed fact 0.000 grade 0.004 | D3 killed 0.000
+  U=24 mu=-3.0 LD: RD mean -0.259 95% half-width 0.140 | raw reject@.05 0.974 | fact moves 0.974 grade moves 0.976 | >=1 task moves 0.996 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=24 mu=-5.6 LD: RD mean -0.348 95% half-width 0.163 | raw reject@.05 0.988 | fact moves 0.988 grade moves 0.990 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=+0.0 LD: RD mean +0.001 95% half-width 0.071 | raw reject@.05 0.066 | fact moves 0.014 grade moves 0.018 | >=1 task moves 0.032 | task killed fact 0.550 grade 0.548 | D3 killed 0.274
+  U=48 mu=-1.0 LD: RD mean -0.095 95% half-width 0.078 | raw reject@.05 0.704 | fact moves 0.540 grade moves 0.544 | >=1 task moves 0.778 | task killed fact 0.052 grade 0.028 | D3 killed 0.004
+  U=48 mu=-1.5 LD: RD mean -0.148 95% half-width 0.087 | raw reject@.05 0.940 | fact moves 0.850 grade moves 0.852 | >=1 task moves 0.986 | task killed fact 0.000 grade 0.002 | D3 killed 0.000
+  U=48 mu=-2.0 LD: RD mean -0.194 95% half-width 0.095 | raw reject@.05 0.996 | fact moves 0.982 grade moves 0.968 | >=1 task moves 0.998 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=-3.0 LD: RD mean -0.262 95% half-width 0.108 | raw reject@.05 1.000 | fact moves 1.000 grade moves 0.996 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=48 mu=-5.6 LD: RD mean -0.352 95% half-width 0.123 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=+0.0 LD: RD mean +0.001 95% half-width 0.067 | raw reject@.05 0.058 | fact moves 0.026 grade moves 0.012 | >=1 task moves 0.038 | task killed fact 0.616 grade 0.672 | D3 killed 0.412
+  U=72 mu=-1.0 LD: RD mean -0.101 95% half-width 0.072 | raw reject@.05 0.804 | fact moves 0.592 grade moves 0.580 | >=1 task moves 0.832 | task killed fact 0.024 grade 0.040 | D3 killed 0.000
+  U=72 mu=-1.5 LD: RD mean -0.146 95% half-width 0.078 | raw reject@.05 0.956 | fact moves 0.876 grade moves 0.890 | >=1 task moves 0.982 | task killed fact 0.002 grade 0.000 | D3 killed 0.000
+  U=72 mu=-2.0 LD: RD mean -0.193 95% half-width 0.085 | raw reject@.05 0.994 | fact moves 0.978 grade moves 0.984 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=-3.0 LD: RD mean -0.263 95% half-width 0.093 | raw reject@.05 1.000 | fact moves 0.998 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+  U=72 mu=-5.6 LD: RD mean -0.351 95% half-width 0.105 | raw reject@.05 1.000 | fact moves 1.000 grade moves 1.000 | >=1 task moves 1.000 | task killed fact 0.000 grade 0.000 | D3 killed 0.000
+done

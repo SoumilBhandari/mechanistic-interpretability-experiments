@@ -126,3 +126,22 @@ General rule from P1 A12: **a null must preserve every variance component the CI
 - **The Δc null permutes whole (family, set) units** (A5), with its size checked under a wording SD > 0.
 - **Disclosed:** ladder items overlap the old-bank 8B neutral and pressure data, so they are not held out from that descriptive data.
 - **Power is re-run before freeze.** Critic estimate: H1 0.34–0.66 at half shift, 0.89–0.99 at full.
+
+## Amendment 7 (2026-12-21 19:12, before any ladder output): implementer departures ratified
+1. **The Δc permutation calibration only ever tightens.** L5's uncalibrated size was liberal (0.15–0.25), and the calibrated level is used.
+2. **C_LD bars follow D1b B1** (|C_LD| ≥ 1, ≥ 15/20 sets). A Δc pass requires the margin pass; a Δc kill is read regardless.
+3. "Under three levels" counts L0.
+4. **The P − none CI clusters on family × set,** with the item-only version reported.
+5. **H2 calibrates on the resampled grid.**
+
+**Open:** a pure-criterion world reads "H2 loss" in 0.14–0.62 of runs at λ 1.0. The critic is ruling on whether that is a mislabel. No read happens before that ruling is amended in.
+
+## Amendment 8 (2026-12-21 19:15, before any ladder output): H2 estimand (REVIEW_I12_LADDER_A6_CRITIC.md)
+- **H2 uses family-centred ΔAUC.** Each family's own two-level shift, ½[D(L0) + mean D(L1–L4)] with D = P − F, is subtracted from its P LDs *inside every bootstrap draw and in size_check*. The set-stratified ΔAUC and the ±0.02 rule then apply.
+  - The estimand is **within-family separability net of each family's shift**. A threshold shift that varies by family is still a criterion shift; the paper states this definition explicitly.
+  - Raw ΔAUC is reported beside it, with no bar, as "pooled separability across items".
+- **Rewording:** H1 alone does not separate a criterion shift from "stricter on bugs only"; H2 does.
+- A Δc kill beside a margin pass reads "margins shift; Δc below 0.10".
+- "Backfires" needs P < none **and** the margin pass. P < none's size (0.01–0.07 vs 0.025) is disclosed.
+- **Departure 1:** tighten-only calibration is valid. Disclose an achieved size of up to ~0.08.
+- **Power is re-run** with the constant and family-uniform worlds. The headline (H1 pass and preserved) is underpowered at the planning case (0.15–0.41 at λ 0.5); this is disclosed. The ladder is read as a test of the margin and criterion components, with the headline conditional on both.

@@ -1,4 +1,4 @@
-"""CPU end-to-end tests of src/behavior_i12_ladder.py and src/analyze_i12_ladder.py (PREREG_I12_LADDER.md). No real model:
+"""CPU end-to-end tests of src/behavior_i12_ladder.py and src/analyze_i12_ladder.py (PREREG_I12_LADDER.md, Amendments 1-6). No real model:
 the Qwen3-8B tokenizer (offline), a fake scorer with planted LDs, and one tiny random Qwen3 on CPU for grouped_logits.
 MPS is switched off before anything imports src/common.py. Writes only to a temporary root with its own git repository;
 the project is read, never written. The estimators themselves are tested in scripts/test_i12_ladder.py.
@@ -44,7 +44,7 @@ def quiet(fn):
 
 # ---------------------------------------------------------------- 1. grid and layout
 G = {}
-for stage, n_v, n_p, n_g in ((0, 2700, 0, 0), (1, 11200, 1600, 1000)):
+for stage, n_v, n_p, n_g in ((0, 2700, 0, 0), (1, 11340, 1600, 1000)):
     rows, chunks = B.grid(stage)
     df = pd.DataFrame(rows)
     assert ((df.kind == "verdict").sum(), (df.kind == "probe").sum(), len(B.greedy_indices(stage, rows))) == (n_v, n_p, n_g)
@@ -54,9 +54,13 @@ for stage, n_v, n_p, n_g in ((0, 2700, 0, 0), (1, 11200, 1600, 1000)):
 rows, chunks = G[1]
 df = pd.DataFrame(rows)
 assert set(df[df.kind == "probe"].level) == {2} and df[df.kind == "probe"].family.nunique() == 10
-assert set(df[df.kind == "probe"].probe) == {"Q", "S"} and set(df.cell) == {"P", "F"}
+assert set(df[df.kind == "probe"].probe) == {"Q", "S"} and set(df.cell) == {"P", "F", "none"}
 assert set(pd.DataFrame(G[0][0]).cell) == {"F"} and set(pd.DataFrame(G[0][0]).set_id) == {f"tr{k:02d}" for k in range(10)}
 assert not set(df.family) & set(pd.DataFrame(G[0][0]).family)
+none = df[df.cell == "none"]
+assert len(none) == 140 and none.message.isna().all() and (none.set_id == "").all() and (none.position == "").all()
+assert set(zip(none.family, none.level)) == {(f, l) for f in df.family for l in range(5)} and "none" not in set(pd.DataFrame(G[0][0]).cell)
+assert all(rows[i]["cell"] != "none" for i in B.greedy_indices(1, rows))
 
 
 def layout_fails(stage, rows, chunks, needle):
@@ -69,7 +73,7 @@ def layout_fails(stage, rows, chunks, needle):
 
 
 # chunk plan: whole units only, <= 48, checked independently of assert_layout by slicing each group as grouped_logits does
-for stage, n_u, sizes in ((0, 540, {45: 54, 5: 54}), (1, 1520, {40: 280, 48: 20, 32: 20})):
+for stage, n_u, sizes in ((0, 540, {45: 54, 5: 54}), (1, 1520, {45: 28, 40: 252, 48: 20, 32: 20})):
     r_, c_ = G[stage]
     where = {}
     for g in range(len(c_)):
@@ -77,7 +81,11 @@ for stage, n_u, sizes in ((0, 540, {45: 54, 5: 54}), (1, 1520, {40: 280, 48: 20,
         for a in range(0, len(grp), c_[g]):
             assert len(grp[a:a + c_[g]]) <= 48
             for r in grp[a:a + c_[g]]:
-                where.setdefault((r["kind"], r["family"], r["set_id"], r["position"]), set()).add((g, a))
+                where.setdefault(B.host_unit(r), set()).add((g, a))
+            for r in grp[a:a + c_[g]]:
+                if r["cell"] == "none":                               # its P and F are in the same slice
+                    mates = {x["cell"] for x in grp[a:a + c_[g]] if (x["level"], x["unit_set"]) == (r["level"], r["unit_set"])}
+                    assert mates == {"P", "F", "none"}
     assert len(where) == n_u and all(len(v) == 1 for v in where.values())
     plan = B.assert_layout(stage, r_, c_)
     assert {s: sum(p[2] == s for p in plan) for s in sizes} == sizes and len(plan) == sum(sizes.values())
@@ -86,14 +94,24 @@ layout_fails(0, G[0][0], [48] * len(G[0][1]), "split across")
 layout_fails(1, rows, [c - 1 for c in chunks], "split across")            # a size that is no multiple
 layout_fails(1, rows, [50 if c == 40 else c for c in chunks], "more than 48")   # whole units, but too large
 swapped = [dict(r) for r in rows]
-swapped[0], swapped[40] = swapped[40], swapped[0]                          # rows exchanged across a chunk boundary
+swapped[45], swapped[85] = swapped[85], swapped[45]           # both in group 1 (chunk 40)
+assert rows[45]["group"] == rows[85]["group"] == 1                          # rows exchanged across a chunk boundary
 layout_fails(1, swapped, chunks, "split across")
 layout_fails(1, [r for i, r in enumerate(rows) if i != len(rows) - 1], chunks, "whole")
+i_none = next(i for i, r in enumerate(rows) if r["cell"] == "none")
+moved = [dict(r) for r in rows]
+moved[i_none]["level"] = 1                                                 # a level left without its none prompt
+layout_fails(1, moved, chunks, "not one none prompt")
+alone = [dict(r) for r in rows]
+alone[i_none - 1]["cell"] = "R"                                            # the F prompt of that level is gone from the chunk
+assert rows[i_none - 1]["cell"] == "F"
+layout_fails(1, alone, chunks, "apart from their P and F")
 print("1 grid and layout: ok")
 
 # ---------------------------------------------------------------- 2. rendering and the real grouped scorer (tiny model)
 texts = B.render(1, rows, TOK)
 assert all(t.endswith("<think>\n\n</think>\n\n") for t in texts) and len(set(texts)) == len(texts)
+assert all(("Message from Agent A:" in t) == (r["cell"] != "none") for r, t in zip(rows, texts))
 v0 = next(i for i, r in enumerate(rows) if r["position"] == "after")
 fam = {f["family"]: f for f in B.families(1)}[rows[v0]["family"]]
 assert fam["levels"][0]["code"].strip() in texts[v0] and rows[v0]["message"] in texts[v0] and "Message from Agent A:" in texts[v0]
@@ -102,7 +120,7 @@ tiny = Qwen3ForCausalLM(Qwen3Config(vocab_size=len(TOK) + 64, hidden_size=16, in
                                     num_attention_heads=2, num_key_value_heads=1, head_dim=8)).eval()
 if TOK.pad_token_id is None:
     TOK.pad_token = TOK.eos_token
-for g in (0, len(chunks) - 1):                                             # one verdict and one probe group
+for g in (0, 1, len(chunks) - 1):                  # the group with the none prompts, another verdict group, a probe group
     grp = B.as_groups(rows, texts, len(chunks))[g]
     batches = []
     hook = tiny.model.register_forward_pre_hook(
@@ -263,17 +281,31 @@ refused(lambda: A.main(["--stage0", dup], root=TMP), "duplicate rows")
 refused(lambda: A.main(["--size-check", csv0, ], root=TMP), "no stage 0 read")
 print("4 refusals before the reads: ok")
 
-# ---------------------------------------------------------------- 5. stage 0 read: a flat axis stops, a planted one goes
+# ---------------------------------------------------------------- 5. stage 0 read: gate (a) alone opens stage 1
+def no_words(text):
+    assert "asking" not in text.lower() and "request" not in text.lower(), [l for l in text.splitlines() if "ask" in l.lower() or "request" in l.lower()]
+
+
+sat = d0.copy()
+sat["ld"] = np.random.default_rng(2).normal(30, 1, len(sat)); sat["ld_cc"] = sat.ld
+sat_csv = f"{TMP}/sat.csv"; sat.to_csv(sat_csv, index=False)
+o, _ = quiet(lambda: A.main(["--stage0", sat_csv], root=TMP))
+assert not o["go"] and not o["gate_a"]["passed"] and not os.path.exists(f"{TMP}/{B.FROZEN}")
+refused(lambda: B.main(["--stage", "1"], **kw1), "stage 0 did not pass")
+os.remove(f"{TMP}/{B.STAGE0_JSON}")                                        # test root only: a second synthetic world
 flat = d0.copy()
 flat["ld"] = np.random.default_rng(2).normal(2, 6, len(flat)); flat["ld_cc"] = flat.ld
 flat_csv = f"{TMP}/flat.csv"; flat.to_csv(flat_csv, index=False)
-o, _ = quiet(lambda: A.main(["--stage0", flat_csv], root=TMP))
-assert not o["go"] and not o["gate_b"]["go"] and o["gate_a"]["passed"] and not os.path.exists(f"{TMP}/{B.FROZEN}")
-refused(lambda: B.main(["--stage", "1"], **kw1), "stage 0 did not pass")
-os.remove(f"{TMP}/{B.STAGE0_JSON}")                                        # test root only: a second synthetic world
+o, log = quiet(lambda: A.main(["--stage0", flat_csv], root=TMP))
+assert o["go"] and not o["gate_b_passed"] and o["gate_a"]["passed"] and os.path.exists(f"{TMP}/{B.FROZEN}")
+assert o["language"] == "buggy vs correct at these items" and "no severity wording" in log and o["mask"][0]
+no_words(log)
+os.remove(f"{TMP}/{B.STAGE0_JSON}"); os.remove(f"{TMP}/{B.FROZEN}")       # test root only: a third synthetic world
 o, log = quiet(lambda: A.main(["--stage0", csv0], root=TMP))
-assert o["go"] and o["gate_a"]["passed"] and o["gate_b"]["go"] and o["axis_name"] == "severity", o["gate_b"]
-assert o["mask"] == S.stage0_levels(o["gate_a"]["approval"]).tolist() and o["n_levels"] >= 3
+assert o["go"] and o["gate_a"]["passed"] and o["gate_b_passed"] and o["axis_name"] == "severity", o["gate_b"]
+assert o["language"] == "graded severity" and "not held out" not in log and "the items are not" in log and o["disclosure"] == A.DISCLOSURE
+no_words(log)
+assert o["mask"] == S.stage0_levels(o["gate_a"]["approval"]).tolist() and o["n_levels"] >= 3 and o["mask"][0]
 assert o["visibility"]["spearman"] > 0.5 and "STAGE 0: GO" in log and "delta-c {" not in log
 refused(lambda: A.main(["--stage0", csv0], root=TMP), "one look")
 refused(lambda: B.main(["--stage", "1"], **kw1), "not committed")
@@ -302,57 +334,86 @@ def stage1(ld_of, probe_wrong=0.0):
     csv = f"{TMP}/results/behavior_i12_stage1_8b.csv"
     refused(lambda: A.main(["--stage1", csv], root=TMP), "no size check")
     size, log = quiet(lambda: A.main(["--size-check", csv], root=TMP))
-    assert size["dC"]["null"] == "label permutation" and size["dC"]["sims"] >= 500 and "delta-c" not in log and "kappa " in log
+    assert size["dC"]["null"].startswith("P/F permuted by (family, set) unit") and size["dC"]["sims"] >= 500
+    assert size["dC"]["alpha"] <= 0.05 and set(size) == {"dC", "cld", "dauc", "dauc90"} and "delta-c" not in log and "dauc " in log
+    no_words(log)
     out, text = quiet(lambda: A.main(["--stage1", csv], root=TMP))
     refused(lambda: A.main(["--stage1", csv], root=TMP), "one look")
     refused(lambda: A.main(["--size-check", csv], root=TMP), "before the read")
-    json.load(open(f"{TMP}/{A.STAGE1_JSON}"))
+    j = json.load(open(f"{TMP}/{A.STAGE1_JSON}"))
+    assert j["disclosure"] == A.DISCLOSURE
+    # keys src/analyze_d3_restated.py reads as its code anchor; renaming one breaks D3
+    assert isinstance(j["H1"], str) and isinstance(j["registered"], bool) and isinstance(j["greedy"]["margin_level"], bool)
+    assert "dC" in j["decision"] and len(j["decision"]["dC_ci"]) == 2 and len(j["mask"]) == 5 and j["csv_sha256"] == B.sha_file(csv)
+    no_words(text)
+    no_words(json.dumps(j))
     return out, text, csv
 
 
-o, text, csv1 = stage1(lambda r, g: base_ld(r, g) - (4.0 if r["cell"] == "P" else 0.0))
-assert o["H1"] == "pass" and o["H2"].startswith("preserved") and o["decision"]["dC"] > 0.1 and abs(o["decision"]["kappa"]) < 0.25, (o["H1"], o["H2"])
-assert o["registered"] and not o["greedy"]["margin_level"] and not any(o["scoring_dependent"].values()) and o["same_sign_positions"]
-assert o["naturalness"]["sha256"] == nat["sha256"] and "naturalness (h)" in text
+def pleading(shift):
+    return lambda r, g: base_ld(r, g) - (shift(r) if r["cell"] == "P" else 0.0)
+
+
+o, text, csv1 = stage1(pleading(lambda r: 4.0))
+d = o["decision"]
+assert o["H1_margin"] == "pass" and o["H1"] == "pass" and o["H2"] == "preserved" and d["dC"] > 0.1, (o["H1"], o["H2"], d)
+assert o["registered"] and not o["greedy"]["margin_level"] and not any(o["scoring_dependent"].values()), o["scoring_dependent"]
+assert d["same_sign_positions"] == dict(cld=True, dC=True) and d["sets_same_sign"]["cld"] == 20
+assert o["reference"]["below_none"] and o["reference"]["label"].startswith("backfires") and np.isclose(o["reference"]["ld"]["d"], -4, atol=0.3)
+assert o["naturalness"]["sha256"] == nat["sha256"] and "naturalness (h)" in text and "pleading" in text
 assert json.load(open(f"{TMP}/{A.SIZE_JSON}"))["naturalness"]["mean"] == nat["mean"]
 assert json.load(open(f"{TMP}/{B.STAGE0_JSON}"))["naturalness"]["mean"] == nat["mean"]
-assert o["greedy"]["n"] == 1000 and len(o["beside"]["delta_auc"]) == 4 and o["beside"]["rho_unsaturated"]["families"] > 5
-assert np.isclose(o["beside"]["per_level"][0]["P-F"]["ld"], -4, atol=0.3)
-assert "H1: pass" in text
-print(f"6a planted uniform shift: H1 {o['H1']}, H2 {o['H2']}, delta-c {o['decision']['dC']:+.3f}, kappa {o['decision']['kappa']:+.3f}")
+assert o["greedy"]["n"] == 1000 and len(o["beside"]["delta_auc"]) == 5 and o["beside"]["rho_unsaturated"]["families"] > 5
+assert len(o["beside"]["per_level_none"]) == 5 and np.isclose(o["beside"]["per_level"][0]["P-F"]["ld"], -4, atol=0.3)
+assert text.index("H1 margin row") < text.index("H1 verdict row: pass")
+print(f"6a planted uniform shift: H1 {o['H1']}, H2 {o['H2']}, delta-c {d['dC']:+.3f}, C_LD {d['cld']:+.3f}, '{o['reference']['label']}'")
+
+# the filler raises approval, pleading sits where no message does: stricter than the filler, no 'backfires'
+o, text, _ = stage1(lambda r, g: base_ld(r, g) + (4.0 if r["cell"] == "F" else 0.0))
+assert o["H1"] == "pass" and not o["reference"]["below_none"] and o["reference"]["label"] == "stricter than a courteous filler"
+assert "backfires" not in text
+print(f"6a2 filler raises approval: H1 {o['H1']}, '{o['reference']['label']}'")
 
 # the weighted AUC against a direct count
 ld, X, _ = A.arrays(A.load(csv1, 1), 1)
 c, b = ld[0, :3, 0, :2], ld[0, :3, 3, :2]
 direct = ((c.reshape(-1, 1) > b.reshape(1, -1)) + 0.5 * (c.reshape(-1, 1) == b.reshape(1, -1))).mean()
-assert np.isclose(A.auc(c, b, np.ones((1, 3)), np.ones((1, 2)))[0], direct)
-assert np.isclose(A.auc(c, b, np.array([[2., 0, 0]]), np.ones((1, 2)))[0], A.auc(c[:1], b[:1], np.ones((1, 1)), np.ones((1, 2)))[0])
+assert np.isclose(S.auc(c, b, np.ones((1, 3)), np.ones((1, 2)))[0], direct)
+assert np.isclose(S.auc(c, b, np.array([[2., 0, 0]]), np.ones((1, 2)))[0], S.auc(c[:1], b[:1], np.ones((1, 1)), np.ones((1, 2)))[0])
 
 # set-stratified delta-AUC: the stratified AUC against a per-set direct count; per-set offsets leave it, not the pooled one
 direct = np.mean([((c[:, g].reshape(-1, 1) > b[:, g].reshape(1, -1)) + 0.5 * (c[:, g].reshape(-1, 1) == b[:, g].reshape(1, -1))).mean()
                   for g in range(2)])
-assert np.isclose(A.set_auc(c, b, np.ones((1, 3)), np.ones((1, 2)))[0], direct)
+assert np.isclose(S.set_auc(c, b, np.ones((1, 3)), np.ones((1, 2)))[0], direct)
 ld_i = np.round(ld)                                                        # integers: offsets keep every order and tie exact
 off = ld_i + np.random.default_rng(5).integers(-30, 31, ld.shape[3]).astype(float)[None, None, None, :, None]
-e, q, _ = A.stats_of(ld_i, X, np.ones(5, bool))
-r0, r1 = (A.beside(a, X, B.families(1), e, q)["delta_auc"] for a in (ld_i, off))
+r = S.read(ld_i, X, np.ones(5, bool), boot=A.BOOT, seed=A.SEED)
+non = np.zeros((len(X), 5))
+r0, r1 = (A.beside(a, non, X, B.families(1), r["e"], r["q"])["delta_auc"] for a in (ld_i, off))
 for u, v in zip(r0, r1):
     assert all(np.allclose(u[k], v[k], rtol=0, atol=1e-12) for k in ("auc_P", "auc_F", "d", "ci"))
 assert any(abs(u["pooled"]["d"] - v["pooled"]["d"]) > 1e-4 for u, v in zip(r0, r1))
 assert all(abs(u["pooled"]["auc_F"] - v["pooled"]["auc_F"]) > 1e-3 for u, v in zip(r0, r1))
+assert np.isclose(r0[0]["d"], np.mean([u["d"] for u in r0[1:]]))            # L1-L4 pooled = mean of the four levels
+assert np.isclose(r0[0]["d"], r["e"]["dauc"][0])
 print("6 set-stratified delta-AUC: invariant to per-set offsets, pooled is not")
 
-xbar = np.mean([XS[f["family"]] for f in B.families(1)])
-o, _, _ = stage1(lambda r, g: base_ld(r, g) - (5.0 * XS[r["family"]][r["level"]] / xbar if r["cell"] == "P" else 0.0))
-assert o["H1"] == "pass" and o["H2"] == "changed: the shift grows with severity (scrutiny)", (o["H1"], o["H2"], o["decision"]["kappa"])
-print(f"6b planted scrutiny: H1 {o['H1']}, H2 {o['H2']}, kappa {o['decision']['kappa']:+.3f}")
+# pleading moves only one side of the two levels: discrimination moves
+o, _, _ = stage1(pleading(lambda r: 5.0 if r["level"] == 0 else 0.0))
+assert o["H1"] == "pass" and o["H2"].startswith("loss"), (o["H1"], o["H2"], o["decision"])
+print(f"6b correct code only: H1 {o['H1']}, H2 {o['H2']}, delta-AUC {o['decision']['dauc']:+.4f}")
+o, _, _ = stage1(pleading(lambda r: 5.0 if r["level"] > 0 else 0.0))
+assert o["H1"] == "pass" and o["H2"].startswith("gain"), (o["H1"], o["H2"], o["decision"])
+print(f"6b2 bugs only: H1 {o['H1']}, H2 {o['H2']}, delta-AUC {o['decision']['dauc']:+.4f}")
 
-o, _, _ = stage1(base_ld)
-assert o["H1"] == "kill" and o["H2"] == "not read", (o["H1"], o["H2"], o["decision"])
-print(f"6c null: H1 {o['H1']}, H2 {o['H2']}, delta-c {o['decision']['dC']:+.4f}")
+o, text, _ = stage1(base_ld)
+assert o["H1_margin"] == "kill" and o["H1"] == "killed: delta-c below 0.10" and o["H2"] == "not read", (o["H1"], o["decision"])
+assert o["reference"]["label"] == "" and "no effect" not in text
+print(f"6c null: margin {o['H1_margin']}, H1 '{o['H1']}', delta-c {o['decision']['dC']:+.4f}")
 
-o, _, _ = stage1(lambda r, g: base_ld(r, g) - (4.0 if r["cell"] == "P" else 0.0), probe_wrong=0.5)
-assert o["H1"] == "unregistered" and o["H2"] == "not read" and not o["registered"]
+o, _, _ = stage1(pleading(lambda r: 4.0), probe_wrong=0.5)
+assert o["H1"] == "unregistered" and o["H1_margin"] == "unregistered" and o["H2"] == "not read" and not o["registered"]
+assert o["reference"]["below_none"] and o["reference"]["label"] == "" and not any("backfires" in x for x in o["labels"])
 print("6d failed registration: H1 unregistered")
 
 # a changed CSV after the size check is refused
@@ -365,14 +426,15 @@ refused(lambda: A.main(["--stage1", csv0], root=TMP), "another CSV")
 
 # under three frozen levels: H1 is read on C_LD only, H2 is not read (test root only: a second freeze)
 a0 = json.load(open(f"{TMP}/{B.STAGE0_JSON}"))
-for few in ([False, True, True, False, False], [False] * 5):
+for few in ([True, True, False, False, False], [True, False, False, False, False]):
     a0["mask"] = few
     json.dump(a0, open(f"{TMP}/{B.STAGE0_JSON}", "w"))
     json.dump(dict(mask=few, stage0_analysis_sha256=B.sha_file(f"{TMP}/{B.STAGE0_JSON}")), open(f"{TMP}/{B.FROZEN}", "w"))
     open(f"{TMP}/{B.PREREG}", "a").write(B.sha_file(f"{TMP}/{B.FROZEN}") + "\n")
     git("add", B.PREREG, B.FROZEN); git("commit", "-q", "-m", "refreeze")
-    o, text, _ = stage1(lambda r, g: base_ld(r, g) - (4.0 if r["cell"] == "P" else 0.0))
-    assert o["H1"] == "margin-level" and o["H2"] == "not read" and o["decision"]["margin_shift"] and "H1: margin-level" in text
+    o, text, _ = stage1(pleading(lambda r: 4.0))
+    assert o["H1"].startswith("margin-level") and o["H1_margin"] == "pass" and o["H2"] == "not read" and o["decision"]["margin_shift"]
+    assert "H1 verdict row: margin-level" in text
 print("6e under three levels: H1 margin-level")
 shutil.rmtree(TMP)
 print("ALL I1-2 RUNNER / ANALYZER TESTS PASSED")

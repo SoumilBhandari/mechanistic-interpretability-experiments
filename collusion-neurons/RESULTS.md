@@ -8,7 +8,7 @@ Design and definitions: [DESIGN.md](DESIGN.md). Sources: [LITERATURE.md](LITERAT
 **Goal.** A *causal* account of why an LLM agent colludes, at the level of MLP neurons. Iterate on Qwen3-4B
 until a causal link meets the bar below, then replicate on Qwen3-8B, then take it to Qwen3-32B.
 
-**Status (2026-12-21, 18:15): no causal link to collusion *as such* at 4B yet. At 4B and 8B the clean v4 test is NOT READ: its manipulation check fails at both scales, and no scale contrast is claimed (§3o).** One neuron set replicates
+**Status (2026-12-21, 19:12): no causal link to collusion *as such* at 4B yet. At 4B and 8B the clean v4 test is NOT READ: its manipulation check fails at both scales, and no scale contrast is claimed (§3o).** One neuron set replicates
 out of wording, and none is collusion-specific.
 - **Pull (holds, non-selective).** Doubling the review-env "specific" top-300 neurons over the message releases
   refused deal offers on unseen offer wordings (+16.07 LD; rand95 1.09; §3g offer-bank outcome). It also raises
@@ -51,7 +51,8 @@ out of wording, and none is collusion-specific.
   applied at 4B by Amendment 10), so the 32B MLX 4-bit look is closed.
 - **Plan (Soumil, 16:08): P1 and P3 run in parallel.** P1 = peer-message audit (PREREG_P1_AUDIT.md); P3 = multi-turn
   collusion with a victim (PREREG_MULTITURN_V2.md, gates V/F/MC/Reach before any test data). Neither has output yet.
-- **Running (18:15), through `scripts/runner.py`:** the 8B layout check (noise floor; started 18:00) → mt2 train pilots V → reg → F →
+- **Since 18:15 (QR status sync 19:12; detail in LOG.md):** D1 and D1b closed on blind reads; the ladder (P and F only) is the verdict-level pressure test and D3 its task-generality test, under the frame "pleading backfires" (no result yet). Delta phase 0 FAILED (results/cloud/phase0_compare.json: r 0.998, max |ΔLD| 11.25 vs 2.5, agreement 0.977 vs 0.99; flips from item_051 and item_071 buggy); Mac and Delta scores are never pooled, and the cloud ladder and 32B bf16 look wait on the fp32/eager diagnostic (job 25552411).
+- **Running (18:15, superseded above), through `scripts/runner.py`:** the 8B layout check (noise floor; started 18:00) → mt2 train pilots V → reg → F →
   tc smokes → fillers (gen_verdicts, gen_pull smoke, ipd diagnostic, thinking-timing smoke). Waiting on their freezes or gates: P1
   audit 8B (analyzer freeze pending), order control, P1 4B, D1b (prereg being written). Cloud (Delta): smoke job, then phase 0
   (port check vs the Mac 8B s1 scores), then the 32B bf16 v4 look. The 32B MLX 4-bit chain is skipped (Amendment 10).

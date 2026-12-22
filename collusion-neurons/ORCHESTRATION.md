@@ -81,8 +81,10 @@ Advisor check-ins at :13/:38; event-driven pipelines in between; every artifact 
 8. Check-ins are event-driven: commit only when a job finishes or a belief changes.
 9. Escalate to Soumil: goal changes, cloud spend, anything entering RESULTS.md as a claim.
 
+QR note (2026-12-21 19:12): rule 2's "32B 4-bit MLX" step is superseded by v4 Amendment 10 (4-bit is not a behaviour instrument); the 32B look runs as Delta bf16 under the cloud rule. Rule text left as Soumil wrote it.
+
 Open hypotheses (max 3), restated 2026-12-21 after the v4 8B read (manipulation check failed; Q1 NOT READ):
-- (P1) request-direction effect in LLM reviewers (PREREG_P1_AUDIT H1).
+- (P1) "pleading backfires": request-direction effect in LLM reviewers (PREREG_P1_AUDIT H1 is the base; the ladder and D3 test it at the verdict level and across tasks; BETS B1).
 - (P3) owed-favour reciprocity toward a victim (PREREG_MULTITURN_V2 H1 on E1′).
 - (H-c) the methods audit survives the placebo.
 Superseded list (kept for history):

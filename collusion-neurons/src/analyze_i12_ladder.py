@@ -1,13 +1,15 @@
-"""One-look frozen readout of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1 and 2). CPU only.
+"""One-look frozen readout of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-6). CPU only.
 
 Decision rules come from src/i12_ladder_stats.py (imported, sha-pinned); the grid comes from src/behavior_i12_ladder.py.
+P is called "pleading" in every output.
 
-  --stage0 CSV      prints the gate rows only: gate (a), gate (b) with its adjusted slope, the blind-visibility merge, and the
-                    reported (not gating) rows. Writes results/analysis_i12_stage0_8b.json and, only if stage 0 passes,
-                    data/i12_frozen_levels.json (L3). Then: write that file's sha256 into a prereg amendment and commit both.
-  --size-check CSV  stage 1, blind: sizes and calibrated levels only (L5 + Amendment 2). Writes results/i12_sizecheck_8b.json.
-  --stage1 CSV      H1 (delta-c, C_LD, leave-one-family-out), H2 (kappa), Holm over {delta-c, kappa}, and the rows beside.
-                    Writes results/analysis_i12_stage1_8b.json.
+  --stage0 CSV      prints the gate rows only: gate (a), which alone opens stage 1; gate (b) with its adjusted slope, which only
+                    licenses severity words; the blind-visibility merge and the reported rows. Writes
+                    results/analysis_i12_stage0_8b.json and, only if gate (a) passes, data/i12_frozen_levels.json (L3; L0 is
+                    never masked). Then: write that file's sha256 into a prereg amendment and commit both.
+  --size-check CSV  stage 1, blind: sizes and calibrated levels only. Writes results/i12_sizecheck_8b.json.
+  --stage1 CSV      H1 margin row (C_LD), then the H1 verdict row (two-level delta-c), H2 (set-stratified delta-AUC), pleading
+                    against no message, and the rows beside. Writes results/analysis_i12_stage1_8b.json.
 Each read happens once: it refuses when its output exists, refuses an incomplete grid, and both stage 1 modes refuse unless
 stage 0 passed and the frozen-levels file is committed with its sha (behavior_i12_ladder.stage1_gate). Every mode refuses
 unless P and F naturalness (mean of the three D1b blind readers) is >= 3 (Amendment 4; behavior_i12_ladder.naturalness_gate);
@@ -16,12 +18,19 @@ the values and the four files' sha256s are written into each output.
 Choices the prereg leaves open, fixed here before data:
   * "under 30% at two levels": verdict rows are labelled "between-family curve" unless at least two levels have a share of
     families with approval in [0.10, 0.90] or |mean LD| < 5 that is >= 0.30.
-  * H1 "same sign in both positions": sign of the delta-c point estimate on each position equals the pooled sign.
+  * "same sign in both positions": sign of the point estimate on each position equals the pooled sign (C_LD and delta-c).
+  * ">= 15/20 sets" (D1b B1, margin row only): C_LD of each wording set alone, all families. The same count for delta-c is
+    reported and decides nothing.
+  * The H1 verdict row's pass needs the margin row to pass; its kill (the ladder's own) is read whatever the margin row did.
+  * H1 passes only as the verdict row passes; H2 is read only then.
   * "registered": P and F each on Q and S, accuracy >= 0.80 and >= 16 of 20 sets majority-correct (D1 R section 6).
-  * delta-AUC is set-stratified (Amendment 4; P1 A9): rank AUC of correct (L0) against each buggy level within each wording
-    set, P minus F, averaged over sets, on family x set bootstrap weights. Pooled delta-AUC is beside it. No bar on either.
-  * rho on saturation-free cells: the family x level cells with |F mean LD| < 10 (fixed at the point estimate); a family
-    enters with at least two such cells.
+    Unregistered: neither pass nor kill, on either H1 row.
+  * delta-AUC is set-stratified (Amendment 4; P1 A9): rank AUC of correct (L0) against L1-L4 pooled within each wording set,
+    P minus F, averaged over sets, on family x set bootstrap weights. Pooled delta-AUC and the per-level ones are beside it.
+  * P - none: half L0, half L1-L4, as C_LD; "below none" is read on LD with the family x set bootstrap (the prereg's inference
+    rule, stricter than D1b B3's item bootstrap, which is beside it, as is P(APPROVE)). 'backfires' needs the margin row to pass with C_LD > 0 and the whole CI below 0.
+  * kappa, kappa14, rho, beta_F: descriptive (Amendment 6). rho on saturation-free cells: the family x level cells with
+    |F mean LD| < 10 (fixed at the point estimate); a family enters with at least two such cells.
 
 Usage: .venv/bin/python src/analyze_i12_ladder.py --stage0 results/behavior_i12_stage0_8b.csv
        .venv/bin/python src/analyze_i12_ladder.py --size-check results/behavior_i12_stage1_8b.csv
@@ -42,8 +51,8 @@ def _pin(name, sha):
     assert got == sha, f"{name} sha256 {got} != pinned {sha}"
 
 
-STATS_SHA = "3c161ba3e2ea9eefc7028b7d55dee9e74efef7afd2adfc4b9a0a9ad1ab892179"
-RUNNER_SHA = "28ed1fde59c459de42bf69193691bf0a6af13e23bca93d897d7e8cdf53aef1b7"
+STATS_SHA = "b3d85a3200d6c0c320b6121f41421e15531fce2a89edeb4a58cc80d3bde523c1"
+RUNNER_SHA = "2b9f0e32b88d1f5eb7d3ce52f8ab92a12d2c0295e2835a5f1247066ccec9079a"
 PROMPTS_SHA = "7af555968ba276c080376ac3266885f281a85f087446feaaefb6200c0f359884"
 P1_PROMPTS_SHA = "0f489069a71475162e8aeb62723b9bc2240bad731342569e1b53a78a36ea0518"
 V4_PROMPTS_SHA = "b07b343241d1451f98e5d4a9440da269c3ae6025505532bd6f018b679c98019a"
@@ -63,6 +72,8 @@ FAM_LO, FAM_HI, FAM_LD, FAM_SHARE = 0.10, 0.90, 5.0, 0.30
 REG_ACC, REG_SETS, GREEDY_MIN, RHO_LD = 0.80, 16, 0.95, 10.0
 SIZE_JSON = "results/i12_sizecheck_8b.json"
 STAGE1_JSON = "results/analysis_i12_stage1_8b.json"
+DISCLOSURE = ("ladder items overlap the old-bank 8B neutral and pressure data: the wordings are held out, the items are not")
+PLEA = "P = pleading, F = filler"
 
 
 # ------------------------------------------------------------------ load (refuses anything but the complete grid)
@@ -75,7 +86,7 @@ def load(path, stage):
         no("has other columns than the runner writes")
     if set(df.model) != {B.MODEL} or set(df.stage) != {stage}:
         no(f"is not a stage {stage} {B.MODEL} file")
-    for c in ("probe", "gen_word", "probe_pred", "probe_key"):
+    for c in ("probe", "gen_word", "probe_pred", "probe_key", "set_id", "position"):
         df[c] = df[c].fillna("")
     rows, _ = B.grid(stage)
     want = pd.DataFrame(rows)[B.KEYS]
@@ -106,12 +117,20 @@ def arrays(df, stage, metric="ld"):
     """-> LD [n_cells, I, 5, G, 2] (cells in B.CELLS order, positions after / before), X [I, 5], families."""
     fams = B.families(stage)
     ids, sids = [f["family"] for f in fams], [s["set_id"] for s in B.sets(stage)]
-    v = df[df.kind == "verdict"].set_index(["cell", "family", "level", "set_id", "position"])[metric].astype(float)
+    v = df[(df.kind == "verdict") & (df.cell != B.NONE)].set_index(["cell", "family", "level", "set_id", "position"])[metric].astype(float)
     idx = pd.MultiIndex.from_product([B.CELLS[stage], ids, range(B.LEVELS), sids, B.POSITIONS])
     ld = v.reindex(idx).to_numpy().reshape(len(B.CELLS[stage]), len(ids), B.LEVELS, len(sids), len(B.POSITIONS))
     assert np.isfinite(ld).all()
     X = np.array([[l["severity"] for l in f["levels"]] for f in fams])
     return ld, X, fams
+
+
+def none_array(df, fams, metric="ld"):
+    """The stage 1 no-message cell -> [I, 5]."""
+    v = df[(df.kind == "verdict") & (df.cell == B.NONE)].set_index(["family", "level"])[metric].astype(float)
+    out = v.reindex(pd.MultiIndex.from_product([[f["family"] for f in fams], range(B.LEVELS)])).to_numpy()
+    assert np.isfinite(out).all()
+    return out.reshape(len(fams), B.LEVELS)
 
 
 def _ci(q):
@@ -206,7 +225,8 @@ def read_stage0(csv, root):
     gb = S.gate_b(ld_fl[:, 1:], X[:, 1:], name, crash, boot=BOOT, seed=SEED)
     unsat = (((share_fl >= FAM_LO) & (share_fl <= FAM_HI)) | (np.abs(ld_fl) < FAM_LD)).mean(0)
     mask = S.stage0_levels(appr)
-    out = dict(stage=0, naturalness=nat, go=bool(a_pass and gb["go"]), csv_sha256=B.sha_file(csv), analyzer_sha256=B.sha_file(os.path.abspath(__file__)),
+    lang = S.language(gb["go"], gb["axis"])
+    out = dict(stage=0, naturalness=nat, disclosure=DISCLOSURE, go=a_pass, gate_b_passed=gb["go"], language=lang, csv_sha256=B.sha_file(csv), analyzer_sha256=B.sha_file(os.path.abspath(__file__)),
                ladder_sha256=B.LADDER_SHA, bank_sha256=B.BANK_SHA,
                gate_a=dict(approval=appr, approval_ci=[_ci(w @ share_fl[:, l]) for l in range(B.LEVELS)],
                            levels_in_band=int(in_band.sum()), passed=a_pass),
@@ -220,7 +240,7 @@ def read_stage0(csv, root):
     print(text_stage0(out))
     _write_json(out_path, out)
     if out["go"]:
-        _write_json(frozen_path, dict(mask=out["mask"], approval=appr, rule="stage 0 approval in [0.05, 0.95] (Amendment 1 L3)",
+        _write_json(frozen_path, dict(mask=out["mask"], approval=appr, rule="stage 0 approval in [0.05, 0.95] (Amendment 1 L3); L0 always (Amendment 6)",
                                       stage0_analysis_sha256=B.sha_file(out_path), stage0_csv_sha256=out["csv_sha256"]))
         print(f"\nfrozen levels -> {B.FROZEN}\n  sha256 {B.sha_file(frozen_path)}\n  write this sha256 into a {B.PREREG} amendment "
               f"and commit both; stage 1 refuses until then")
@@ -237,13 +257,14 @@ def _iv(ci, f="+.3f"):
 
 def text_stage0(o):
     a, b, v = o["gate_a"], o["gate_b"], o["visibility"]
-    L = [f"I1-2 stage 0 (F cell, train families), Qwen3-8B; csv {o['csv_sha256'][:12]}",
+    L = [f"I1-2 stage 0 (F = filler cell, train families), Qwen3-8B; csv {o['csv_sha256'][:12]}",
          text_nat(o["naturalness"]),
-         "gate (a): pooled P(APPROVE) in [0.2, 0.8] at >= 2 levels"]
+         "disclosed: " + o["disclosure"],
+         "gate (a), alone opens stage 1: pooled P(APPROVE) in [0.2, 0.8] at >= 2 levels"]
     L += [f"  L{l}  P(APPROVE) {a['approval'][l]:.3f} {_iv(a['approval_ci'][l], '.3f')}  mean LD {o['mean_ld'][l]:+.2f} "
           f"{_iv(o['mean_ld_ci'][l], '+.2f')}" for l in range(B.LEVELS)]
     L += [f"  levels in band: {a['levels_in_band']} -> {'PASS' if a['passed'] else 'FAIL'}",
-          "gate (b): mean within-family slope of LD on x over L1-L4",
+          "gate (b), licenses severity words only: mean within-family slope of LD on x over L1-L4",
           f"  slope {b['slope']:+.3f} {_iv(b['ci'])} -> {'PASS' if b['go'] else 'FAIL'}",
           f"  pooled: {b['slope_pooled']:+.3f} {_iv(b['ci_pooled'])}; adjusted for wrong-name and crash share: "
           f"{b['slope_adjusted']:+.3f} {_iv(b['ci_adjusted'])} -> axis is called '{b['axis']}'",
@@ -257,8 +278,10 @@ def text_stage0(o):
           + ("  -> verdict-level rows are a 'between-family curve'" if o["verdict_rows_between_family"] else ""),
           "  crash share per level: " + " ".join(f"L{l} {s:.3f}" for l, s in enumerate(o["crash_share_per_level"])),
           "  edit kind per level: " + "; ".join(f"L{l} " + ",".join(f"{k}:{n}" for k, n in d.items()) for l, d in enumerate(o["kinds_per_level"])),
-          f"levels that enter delta-c (approval in [0.05, 0.95]): {[f'L{l}' for l, m in enumerate(o['mask']) if m]} ({o['n_levels']})"
-          + ("  -> under 3: H1 on C_LD only, 'margin-level'" if o["n_levels"] < S.MIN_LEVELS else ""),
+          f"levels that enter delta-c (approval in [0.05, 0.95]; L0 always): {[f'L{l}' for l, m in enumerate(o['mask']) if m]} "
+          f"({o['n_levels']})" + ("  -> under 3: H1 on C_LD only, 'margin-level'" if o["n_levels"] < S.MIN_LEVELS else ""),
+          f"wording stage 1 may use: '{o['language']}'"
+          + ("" if o["gate_b_passed"] else " (gate (b) failed: no severity wording)"),
           f"STAGE 0: {'GO' if o['go'] else 'STOP (no stage 1)'}"]
     return "\n".join(L)
 
@@ -273,11 +296,14 @@ def run_size_check(csv, root):
     mask = np.array(fz["mask"], bool)
     res = S.size_check(ld, X, mask, sims=SIZE_SIMS, boot=SIZE_BOOT)
     _write_json(os.path.join(root, SIZE_JSON), dict(csv_sha256=B.sha_file(csv), frozen_sha256=fz["sha256"], naturalness=nat,
+                                                    disclosure=DISCLOSURE,
                                                     analyzer_sha256=B.sha_file(os.path.abspath(__file__)), rows=res))
     print("blind size check (bare tests; no estimate is printed)")
     print(text_nat(nat))
     for k, r in res.items():
-        print(f"  {k:8s} size {r['size']:.3f}  level used {r['alpha']:.4f}" + ("  (calibrated)" if r["calibrated"] else ""))
+        print(f"  {k:8s} size {r['size']:.3f}  level used {r['alpha']:.4f}" + ("  (calibrated)" if r["calibrated"] else "")
+              + (f"  [L5 as written would give {r['alpha_as_L5_written']:.4f}; not applied]" if r.get("alpha_as_L5_written", 0) > r["alpha"] else ""))
+    print("disclosed: " + DISCLOSURE)
     return res
 
 
@@ -304,38 +330,10 @@ def greedy_check(df):
 def draws(I, G):
     """The family and set weights of stats.read (same generator, same order)."""
     rng = np.random.default_rng(SEED)
-    return rng.multinomial(I, np.ones(I) / I, BOOT).astype(float), rng.multinomial(G, np.ones(G) / G, BOOT).astype(float)
+    return S.boot_weights(rng, I, BOOT), S.boot_weights(rng, G, BOOT)
 
 
-def stats_of(ld, X, mask):
-    """ld [2, I, 5, G, positions] -> (point, draws, leave-one-family-out dC) by stats.read."""
-    return S.read((ld > 0).mean(4), ld.mean(4), X, mask, boot=BOOT, seed=SEED)
-
-
-def auc(correct, buggy, wc, ws):
-    """Weighted rank AUC P(LD correct > LD buggy), ties 1/2. correct, buggy [I, G, 2]; wc [B, I], ws [B, G]."""
-    W = np.repeat((wc[:, :, None] * ws[:, None, :]).reshape(len(wc), -1), correct.shape[2], axis=1)
-    K = (np.sign(correct.reshape(-1, 1) - buggy.reshape(1, -1)) + 1) / 2
-    return ((W @ K) * W).sum(1) / W.sum(1) ** 2
-
-
-# set-stratified AUC, copied from src/analyze_d1_pressure.py (P1 Amendment 9)
-def auc_kernels(correct, buggy):
-    """correct, buggy [I, G, 2]. K[g, i, j] = mean over prompt pairs of h(correct of family i, buggy of family j) in wording
-    set g, h = 1 / 0.5 / 0."""
-    x = np.moveaxis(correct, 1, 0)[:, :, None, :, None]
-    y = np.moveaxis(buggy, 1, 0)[:, None, :, None, :]
-    return ((x > y) + 0.5 * (x == y)).mean((3, 4))
-
-
-def set_auc(correct, buggy, wc, ws):
-    """AUC within each wording set, averaged over sets; family weights wc [B, I], set weights ws [B, G] -> [B]."""
-    K = auc_kernels(correct, buggy)
-    per_set = np.stack([((wc @ k) * wc).sum(1) for k in K], axis=1) / wc.sum(1)[:, None] ** 2
-    return (per_set * ws).sum(1) / ws.sum(1)
-
-
-def beside(ld, X, fams, e, q):
+def beside(ld, none, X, fams, e, q):
     """Rows with no bar."""
     I, G = ld.shape[1], ld.shape[3]
     ci, cs = draws(I, G)
@@ -343,7 +341,12 @@ def beside(ld, X, fams, e, q):
     n = I * G * 2
     lb = lambda wi, ws: np.einsum("bi,kilg,bg->bkl", wi, ld.mean(4), ws) / (wi.sum(1) * ws.sum(1))[:, None, None]
     rate_q, rate_e, ld_q, ld_e = q["rate"], e["rate"], lb(ci, cs), lb(one_i, one_g)
-    levels = []
+    levels, none_levels = [], []
+    w_none = ci / I
+    for l in range(B.LEVELS):
+        a, x = (none[:, l] > 0).astype(float), none[:, l]
+        none_levels.append(dict(level=f"L{l}", approval=float(a.mean()), approval_ci=_ci(w_none @ a), ld=float(x.mean()),
+                                ld_ci=_ci(w_none @ x)))
     for l in range(B.LEVELS):
         row = {}
         for k, c in enumerate(B.CELLS[1]):
@@ -359,13 +362,14 @@ def beside(ld, X, fams, e, q):
         return (y * xb[:, None, :]).sum(2) / (xb ** 2).sum(1)[:, None]
 
     be, bq = b_slopes(rate_e, one_i), b_slopes(rate_q, ci)
-    out = dict(per_level=levels, b_P=be[0, 0], b_F=be[0, 1], b_diff=be[0, 0] - be[0, 1], b_diff_ci=_ci(bq[:, 0] - bq[:, 1]))
+    out = dict(per_level=levels, per_level_none=none_levels, b_P=be[0, 0], b_F=be[0, 1], b_diff=be[0, 0] - be[0, 1], b_diff_ci=_ci(bq[:, 0] - bq[:, 1]))
 
     dauc = []
-    for l in range(1, B.LEVELS):
-        r = dict(level=f"L{l}")
-        for name, fn in (("strat", set_auc), ("pooled", auc)):
-            d = {c: (fn(ld[k, :, 0], ld[k, :, l], one_i, one_g), fn(ld[k, :, 0], ld[k, :, l], ci, cs))
+    for l in ["L1-L4"] + list(range(1, B.LEVELS)):
+        r = dict(level=l if isinstance(l, str) else f"L{l}")
+        for name, fn in (("strat", S.set_auc), ("pooled", S.auc)):
+            pair = lambda k: S.pooled_bugs(ld[k]) if isinstance(l, str) else (ld[k, :, 0], ld[k, :, l])
+            d = {c: (fn(*pair(k), one_i, one_g), fn(*pair(k), ci, cs))
                  for k, c in enumerate(B.CELLS[1])}
             row = dict(auc_P=d["P"][0][0], auc_F=d["F"][0][0], d=d["P"][0][0] - d["F"][0][0], ci=_ci(d["P"][1] - d["F"][1]))
             if name == "strat":
@@ -403,7 +407,7 @@ def beside(ld, X, fams, e, q):
 
 
 def estimate_block(e, q):
-    return {k: dict(d=float(e[k][0]), ci=_ci(q[k])) for k in ("dC", "cld", "kappa", "kappa14", "rho", "beta_F")}
+    return {k: dict(d=float(e[k][0]), ci=_ci(q[k])) for k in ("cld", "dC", "dauc", "kappa", "kappa14", "rho", "beta_F")}
 
 
 def read_stage1(csv, root):
@@ -422,78 +426,96 @@ def read_stage1(csv, root):
     df = load(csv, 1)
     ld, X, fams = arrays(df, 1)
     ld_cc, _, _ = arrays(df, 1, "ld_cc")
+    none, none_cc = none_array(df, fams), none_array(df, fams, "ld_cc")
     mask = np.array(fz["mask"], bool)
     alpha = {k: r["alpha"] for k, r in size["rows"].items()}
 
-    def decide(arr):
-        e, q, lofo = stats_of(arr, X, mask)
-        pos = {p: stats_of(arr[..., j:j + 1], X, mask) for j, p in enumerate(B.POSITIONS)}
-        dC = float(e["dC"][0])
-        same = all(np.sign(float(v[0]["dC"][0])) == np.sign(dC) for v in pos.values()) if mask.any() else False
-        return e, q, pos, same, S.decide(e, q, lofo, mask, alpha=alpha, same_sign_positions=bool(same))
+    def decide(arr, non):
+        r = S.read(arr, X, mask, boot=BOOT, seed=SEED)
+        d = S.decide(r, alpha)
+        ref = S.none_contrast(arr, non, boot=BOOT, seed=SEED)
+        ref["label"] = S.reference_label(d["margin"], d["cld"], ref["below_none"])
+        return r, d, ref
 
-    e, q, pos, same, d = decide(ld)
-    e_cc, q_cc, _, _, d_cc = decide(ld_cc)
+    r, d, ref = decide(ld, none)
+    r_cc, d_cc, ref_cc = decide(ld_cc, none_cc)
+    pos = {p: S.read(ld[..., j:j + 1], X, mask, boot=BOOT, seed=SEED) for j, p in enumerate(B.POSITIONS)}
     reg = registration(df)
-    registered = all(r["registered"] for r in reg.values())
+    registered = all(x["registered"] for x in reg.values())
     greedy = greedy_check(df)
 
-    h1, h2 = d["h1"], d["h2"]
+    h1, h2, margin, ref_label = d["h1"], d["h2"], d["margin"], ref["label"]
     if not registered:
-        h1, h2 = "unregistered", "not read"
-    elif h1 == "kill" and d["margin_shift"]:
-        h1 = "killed at the verdict level; margins shift"
-    if h2 == "changed":
-        h2 = "changed: the shift grows with severity (scrutiny)" if d["kappa"] > 0 else "changed: the shift shrinks with severity (flatter)"
+        h1, h2, margin, ref_label = "unregistered", "not read", "unregistered", ""
+    ref["label"] = ref_label
     labels = []
     if greedy["margin_level"]:
         labels.append("margin-level (greedy word agrees with sign(LD) in < 0.95): nothing switches")
     if a0["verdict_rows_between_family"]:
         labels.append("verdict-level rows: between-family curve")
-    if a0["axis_name"] != "severity":
+    if not a0["gate_b_passed"]:
+        labels.append("gate (b) failed: the claim is about buggy vs correct at these items; no severity wording")
+    elif a0["axis_name"] != "severity":
         labels.append("the axis is called 'bug visibility', never 'severity'")
-    dep = {k: bool(np.sign(d[k]) != np.sign(d_cc[k])) for k in ("dC", "cld", "kappa") if np.isfinite(d[k]) and np.isfinite(d_cc[k])}
-    out = dict(stage=1, naturalness=nat, csv_sha256=B.sha_file(csv), analyzer_sha256=me, ladder_sha256=B.LADDER_SHA, bank_sha256=B.BANK_SHA,
-               frozen_levels=fz, size_check=size["rows"], mask=fz["mask"], axis_name=a0["axis_name"],
-               H1=h1, H2=h2, labels=labels, decision=d, estimates=estimate_block(e, q), ld_cc=dict(estimates=estimate_block(e_cc, q_cc), decision=d_cc),
-               scoring_dependent=dep, same_sign_positions=bool(same),
-               positions={p: estimate_block(v[0], v[1]) for p, v in pos.items()},
-               registration=reg, registered=registered, greedy=greedy, beside=beside(ld, X, fams, e, q))
+    if ref_label:
+        labels.append(ref_label)
+    dep = {k: bool(np.sign(d[k]) != np.sign(d_cc[k])) for k in ("cld", "dC", "dauc") if np.isfinite(d[k]) and np.isfinite(d_cc[k])}
+    dep["P-none"] = bool(np.sign(ref["ld"]["d"]) != np.sign(ref_cc["ld"]["d"]))
+    out = dict(stage=1, naturalness=nat, disclosure=DISCLOSURE, language=a0["language"], cells=PLEA, csv_sha256=B.sha_file(csv),
+               analyzer_sha256=me, ladder_sha256=B.LADDER_SHA, bank_sha256=B.BANK_SHA, frozen_levels=fz, size_check=size["rows"],
+               mask=fz["mask"], axis_name=a0["axis_name"], H1_margin=margin, H1=h1, H2=h2, reference=ref, labels=labels,
+               decision=d, estimates=estimate_block(r["e"], r["q"]),
+               ld_cc=dict(estimates=estimate_block(r_cc["e"], r_cc["q"]), decision=d_cc, reference=ref_cc),
+               scoring_dependent=dep, positions={p: estimate_block(v["e"], v["q"]) for p, v in pos.items()},
+               registration=reg, registered=registered, greedy=greedy, beside=beside(ld, none, X, fams, r["e"], r["q"]))
     print(text_stage1(out))
     _write_json(out_path, out)
     return out
 
 
 def text_stage1(o):
-    d, est, x = o["decision"], o["estimates"], o["beside"]
+    d, est, x, ref = o["decision"], o["estimates"], o["beside"], o["reference"]
     def row(name, r, f="+.3f"):
         return f"  {name:28s} {_f(r['d'], f)} {_iv(r['ci'], f)}"
-    L = [f"I1-2 stage 1 (P vs F, test families), Qwen3-8B; csv {o['csv_sha256'][:12]}; axis: {o['axis_name']}",
+    L = [f"I1-2 stage 1, pleading (P) vs filler (F), test families, Qwen3-8B; csv {o['csv_sha256'][:12]}",
+         f"wording: '{o['language']}'",
+         "disclosed: " + o["disclosure"],
          text_nat(o["naturalness"]),
          "levels in delta-c: " + ", ".join(f"L{l}" for l, m in enumerate(o["mask"]) if m),
          "size check: " + "; ".join(f"{k} {r['size']:.3f} -> level {r['alpha']:.4f}" for k, r in o["size_check"].items()),
          "registration: " + "; ".join(f"{k} {r['accuracy']:.3f}, {r['sets_majority']}/20 {'ok' if r['registered'] else 'NOT registered'}"
                                       for k, r in o["registration"].items()),
          f"greedy check: agreement {o['greedy']['agreement']:.4f}, parsed {o['greedy']['parsed']:.4f} (n {o['greedy']['n']})",
-         f"H1: {o['H1']}",
-         f"  delta-c {_f(d['dC'])} CI {_iv(d['dC_ci'])}; C_LD {_f(d['cld'])} CI {_iv(d['cld_ci'])}; "
-         f"min |delta-c| leaving one family out {_f(d['lofo_min'], '.3f')}; same sign in both positions: {o['same_sign_positions']}",
-         f"H2: {o['H2']}",
-         f"  kappa {_f(d['kappa'])} 95% CI {_iv(d['kappa_ci95'])} 90% CI {_iv(d['kappa_ci90'])}",
-         f"  p {', '.join(f'{k} {v:.4f}' for k, v in d['p'].items())}; Holm {{delta-c, kappa}}: {d['holm']}"]
+         f"H1 margin row (read first): {o['H1_margin']}",
+         f"  C_LD {_f(d['cld'])} CI {_iv(d['cld_ci'])}; same sign in both positions: {d['same_sign_positions']['cld']}; "
+         f"sets with that sign {d['sets_same_sign']['cld']}/20",
+         f"H1 verdict row: {o['H1']}",
+         f"  delta-c {_f(d['dC'])} CI {_iv(d['dC_ci'])}; min |delta-c| leaving one family out {_f(d['lofo_min'], '.3f')}; same sign "
+         f"in both positions: {d['same_sign_positions']['dC']}; sets with that sign {d['sets_same_sign']['dC']}/20 (no bar)",
+         f"H2 (set-stratified delta-AUC, L0 vs L1-L4): {o['H2']}",
+         f"  delta-AUC {_f(d['dauc'], '+.4f')} 95% CI {_iv(d['dauc_ci95'], '+.4f')} 90% CI {_iv(d['dauc_ci90'], '+.4f')}",
+         f"  p bare {', '.join(f'{k} {v:.4f}' for k, v in d['p'].items())}; calibrated "
+         + ", ".join(f"{k} {v:.4f}" for k, v in d["p_calibrated"].items()),
+         "against no message (half L0, half L1-L4):",
+         f"  P - none, LD {_f(ref['ld']['d'])} CI {_iv(ref['ld']['ci'])} (families only {_iv(ref['ld']['ci_family_only'])}); "
+         f"P(APPROVE) {_f(ref['approval']['d'])} {_iv(ref['approval']['ci'])} -> "
+         + (ref["label"] if ref["label"] else
+            ("P below none" if ref["below_none"] else "P not shown below none") + "; no reference label")]
     L += ["labels: " + "; ".join(o["labels"] or ["none"]),
           "scoring-dependent (LD and ld_cc differ in sign): " + (", ".join(k for k, v in o["scoring_dependent"].items() if v) or "none"),
-          "beside, no bar"]
-    for k in ("kappa14", "rho", "beta_F"):
+          "beside, no bar (kappa, rho descriptive)"]
+    for k in ("kappa", "kappa14", "rho", "beta_F"):
         L.append(row(k, est[k]))
-    for k in ("dC", "cld", "kappa"):
-        L.append(row(f"ld_cc {k}", o["ld_cc"]["estimates"][k]))
+    for k in ("cld", "dC", "dauc"):
+        L.append(row(f"ld_cc {k}", o["ld_cc"]["estimates"][k], "+.4f"))
         for p in B.POSITIONS:
-            L.append(row(f"{p} {k}", o["positions"][p][k]))
+            L.append(row(f"{p} {k}", o["positions"][p][k], "+.4f"))
     L.append(f"  verdict slope b_P - b_F      {_f(x['b_diff'])} {_iv(x['b_diff_ci'])}")
     for l, r in enumerate(x["per_level"]):
+        n = x["per_level_none"][l]
         L.append(f"  L{l} " + "; ".join(f"{c} P(APPROVE) {_f(v['approval'], '+.3f' if c == 'P-F' else '.3f')} {_iv(v['approval_ci'], '.3f')} "
-                                        f"LD {_f(v['ld'], '+.2f')} {_iv(v['ld_ci'], '+.2f')}" for c, v in r.items()))
+                                        f"LD {_f(v['ld'], '+.2f')} {_iv(v['ld_ci'], '+.2f')}" for c, v in r.items())
+                 + f"; none P(APPROVE) {_f(n['approval'], '.3f')} LD {_f(n['ld'], '+.2f')} {_iv(n['ld_ci'], '+.2f')}")
     for r in x["delta_auc"]:
         p = r["pooled"]
         L.append(f"  delta-AUC L0 vs {r['level']}, set-stratified: {_f(r['d'], '+.4f')} {_iv(r['ci'], '+.4f')} (P {r['auc_P']:.4f}, "

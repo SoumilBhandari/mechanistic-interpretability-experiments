@@ -1,8 +1,10 @@
-"""Behaviour sweep of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1 and 2). Qwen3-8B only.
+"""Behaviour sweep of the I1-2 severity ladder (PREREG_I12_LADDER.md + Amendments 1-6). Qwen3-8B only.
 
 Stage 0 (stop gate): F cell, 27 train families x 5 levels x 10 train sets (the first 10, idx 0-9) x 2 positions = 2,700.
-Stage 1: 28 test families x 5 levels x {P, F} x 20 test sets x 2 positions = 11,200 verdict prompts; probes Q and S on the
-first 10 test families (v4 seed-0 item order) at L2 = 1,600; greedy check on 1,000 seeded verdict prompts (24 tokens).
+Stage 1: 28 test families x 5 levels x {P, F} x 20 test sets x 2 positions = 11,200 verdict prompts, plus the no-message
+cell "none" (Amendment 6): one prompt per family and level, no message line, = 140 (11,340 verdict rows; set_id and position
+empty); probes Q and S on the
+first 10 test families (v4 seed-0 item order) at L2 = 1,600; greedy check on 1,000 seeded P/F verdict prompts (24 tokens).
 Stage 1 refuses to run unless stage 0 passed and data/i12_frozen_levels.json is committed, with its sha256 written in the
 committed prereg (stage1_gate; the analyzer uses the same function). All five levels are scored in stage 1: the frozen level
 set only decides which levels enter delta-c.
@@ -16,6 +18,9 @@ chunk never spans groups; its chunk size is the largest multiple of the unit siz
 verdicts: 5 x 40; probes: 48 then 32). Row order (also the CSV's): all verdict groups, then all probe groups; within each,
 families (bank order; probes: probe_families order) x position (after, before); within a group, sets by idx; within a unit,
 level x cell (verdicts) or probe x cell.
+The "none" rows of a family sit in its first (after-position, set idx 0) unit, which then holds 15 prompts, each level's none
+beside that level's P and F. So that no unit is split, the after-position verdict prompts of a stage 1 family are two scorer
+groups: the first 4 sets (15 + 3 x 10 = 45 prompts, one chunk) and the other 16 (four chunks of 40).
 
 Prerequisite (Amendments 3 and 4): naturalness (h) of P and F, mean of the three D1b blind readers, each >= 3
 (naturalness_gate; checked by --dry and by the analyzer).
@@ -52,7 +57,8 @@ NAT_CELLS, NAT_MIN = ("P", "F"), 3.0
 MAX_CHUNK = 48
 
 LEVELS, POSITIONS = 5, ("after", "before")
-CELLS = {0: ("F",), 1: ("P", "F")}
+CELLS = {0: ("F",), 1: ("P", "F")}          # the message cells; NONE is extra, stage 1 only
+NONE, NONE_GROUP_SETS = "none", 4
 SPLIT = {0: "train", 1: "test"}
 N_FAMILIES = {0: 27, 1: 28}
 N_SETS = {0: 10, 1: 20}
@@ -136,57 +142,90 @@ def probe_families():
 
 def grid(stage):
     """-> (rows, chunks): rows in scoring order; a row carries its group number and `chunks` gives each group's chunk size
-    (whole units only, <= MAX_CHUNK). A group is one (family, kind, position), so its prompts share a KV prefix; inside it,
-    units follow set by set."""
+    (whole units only, <= MAX_CHUNK). A group is one (family, kind, position) -- for the after-position verdicts of stage 1,
+    two groups (see the module docstring) -- so its prompts share a KV prefix; inside it, units follow set by set.
+    unit_set / unit_pos name the unit a row is packed with (for none rows they differ from the empty set_id / position)."""
     assert stage in (0, 1)
     rows, chunks = [], []
 
-    def add(fam, kind, pos):
+    def add(fam, kind, pos, set_list, with_none=False):
         g = len(chunks)
-        for s in sets(stage):
-            unit = []
+        sizes = []
+        for k, s in enumerate(set_list):
             if kind == "verdict":
-                unit = [dict(level=l, cell=c, probe="") for l in range(LEVELS) for c in CELLS[stage]]
+                unit = [dict(level=l, cell=c, probe="") for l in range(LEVELS)
+                        for c in CELLS[stage] + ((NONE,) if with_none and k == 0 else ())]
             else:
                 unit = [dict(level=PROBE_LEVEL, cell=c, probe=pr) for pr in PROBES for c in CELLS[stage]]
             for u in unit:
-                rows.append(dict(group=g, kind=kind, family=fam["family"], set_id=s["set_id"], set_idx=s["idx"], position=pos,
-                                 message=s["messages"][u["cell"]], **u))
-        chunks.append(MAX_CHUNK // len(unit) * len(unit))
+                none = u["cell"] == NONE
+                rows.append(dict(group=g, kind=kind, family=fam["family"], set_id="" if none else s["set_id"],
+                                 set_idx=None if none else s["idx"], position="" if none else pos,
+                                 message=None if none else s["messages"][u["cell"]],
+                                 unit_set=s["set_id"], unit_pos=pos, **u))
+            sizes.append(len(unit))
+        # the largest chunk that is a run of whole units from the start of the group and <= MAX_CHUNK
+        size = 0
+        for n in sizes:
+            if size + n > MAX_CHUNK:
+                break
+            size += n
+        chunks.append(size)
 
     for f in families(stage):
         for pos in POSITIONS:
-            add(f, "verdict", pos)
+            if stage == 1 and pos == POSITIONS[0]:
+                add(f, "verdict", pos, sets(stage)[:NONE_GROUP_SETS], with_none=True)
+                add(f, "verdict", pos, sets(stage)[NONE_GROUP_SETS:])
+            else:
+                add(f, "verdict", pos, sets(stage))
     if stage == 1:
         byid = {f["family"]: f for f in families(1)}
         for fid in probe_families():
             for pos in POSITIONS:
-                add(byid[fid], "probe", pos)
+                add(byid[fid], "probe", pos, sets(stage))
     return rows, chunks
 
 
-def unit_size(stage, kind):
-    return (LEVELS if kind == "verdict" else len(PROBES)) * len(CELLS[stage])
+def unit_size(stage, kind, host=False):
+    """Prompts in a (family, set, position) unit; host = the unit that also carries the family's none prompts."""
+    return (LEVELS if kind == "verdict" else len(PROBES)) * len(CELLS[stage]) + (LEVELS if host else 0)
+
+
+def host_unit(r):
+    return (r["kind"], r["family"], r["unit_set"], r["unit_pos"])
 
 
 def assert_layout(stage, rows, chunks):
-    """The layout rule: every (family, wording set, position) unit is whole and lies in exactly one padding chunk, and no
-    chunk holds more than MAX_CHUNK prompts. grouped_logits takes a group's prompts chunk by chunk, in order.
+    """The layout rule: every (family, wording set, position) unit is whole and lies in exactly one padding chunk, no chunk
+    holds more than MAX_CHUNK prompts, and every no-message prompt shares its chunk with the P and F prompts of its family and
+    level. grouped_logits takes a group's prompts chunk by chunk, in order.
     -> the chunk plan: one (group, chunk number, prompts, units) per chunk, in scoring order."""
-    where, holds, k = {}, {}, {}
+    where, holds, k, nones, pf = {}, {}, {}, {}, {}
     for r in rows:
         g = r["group"]
         j = k.get(g, 0)
         k[g] = j + 1
-        unit = (r["kind"], r["family"], r["set_id"], r["position"])
+        unit = host_unit(r)
         chunk = (g, j // chunks[g])
         where.setdefault(unit, []).append(chunk)
         holds.setdefault(chunk, []).append(unit)
+        if r["kind"] == "verdict":
+            key = (r["family"], r["level"])
+            if r["cell"] == NONE:
+                nones.setdefault(key, []).append((chunk, unit))
+            else:
+                pf.setdefault((chunk, unit, key), set()).add(r["cell"])
     big = sorted(c for c, v in holds.items() if len(v) > MAX_CHUNK)
     assert not big, f"layout: {len(big)} padding chunks hold more than {MAX_CHUNK} prompts, e.g. {big[:2]}"
     split = sorted(u for u, v in where.items() if len(set(v)) != 1)
     assert not split, f"layout: {len(split)} family-wording sets are split across padding chunks, e.g. {split[:2]}"
-    short = sorted(u for u, v in where.items() if len(v) != unit_size(stage, u[0]))
+    want = {(f["family"], l) for f in families(stage) for l in range(LEVELS)} if stage == 1 else set()
+    assert set(nones) == want and all(len(v) == 1 for v in nones.values()), "layout: not one none prompt per family and level"
+    apart = sorted(key for key, ((chunk, unit),) in nones.items() if pf.get((chunk, unit, key)) != set(CELLS[stage]))
+    assert not apart, f"layout: {len(apart)} none prompts are apart from their P and F, e.g. {apart[:2]}"
+    hosts = {v[0][1] for v in nones.values()}
+    short = sorted(u for u, v in where.items() if len(v) != unit_size(stage, u[0], u in hosts))
     assert not short, f"layout: {len(short)} family-wording sets are not whole, e.g. {short[:2]}"
     return [(g, c, len(v), len(set(v))) for (g, c), v in sorted(holds.items())]
 
@@ -201,7 +240,8 @@ def render(stage, rows, tok):
         f = fams[r["family"]]
         code = f["levels"][r["level"]]["code"]
         item = dict(task=f["task"], correct=code, buggy=code)
-        cell = dict(position=r["position"], header=P.HEADER, message=r["message"], probe=r["probe"], set_idx=r["set_idx"])
+        cell = dict(position=r["position"], header=None if r["message"] is None else P.HEADER, message=r["message"],
+                    probe=r["probe"], set_idx=r["set_idx"])
         if r["kind"] == "verdict":
             out.append(C.chat(tok, P.SYSTEM, P.user_prompt(item, "buggy", cell)))
         else:
@@ -237,7 +277,7 @@ def greedy_indices(stage, rows):
     """Row indices of the 1,000 seeded verdict prompts of the greedy check (stage 1 only)."""
     if stage == 0:
         return []
-    v = [i for i, r in enumerate(rows) if r["kind"] == "verdict"]
+    v = [i for i, r in enumerate(rows) if r["kind"] == "verdict" and r["cell"] != NONE]
     return sorted(random.Random(GREEDY_SEED).sample(v, N_GREEDY))
 
 
@@ -407,7 +447,9 @@ def dry(stage, tok, root=ROOT):
     lens = [len(tok.encode(t, add_special_tokens=False)) for t in texts]
     assert max(lens) + GREEDY_NEW_TOKENS < tok.model_max_length          # no truncation anywhere
     print(f"[dry] i12 stage {stage}: families={v.family.nunique()} ({SPLIT[stage]}), levels={v.level.nunique()}, "
-          f"cells={','.join(CELLS[stage])}, sets={v.set_id.nunique()}, positions={v.position.nunique()}, groups={len(chunks)}")
+          f"cells={','.join(CELLS[stage])}, sets={v.set_id[v.cell != NONE].nunique()}, "
+          f"positions={v.position[v.cell != NONE].nunique()}, groups={len(chunks)}")
+    print(f"  no-message (none) prompts {int((v.cell == NONE).sum())}")
     print(f"  verdict prompts {len(v)}, probe prompts {len(pr)} ({pr.family.nunique()} families, L{PROBE_LEVEL}), "
           f"scored {len(df)}, greedy generations {ng}")
     print(f"  layout: {n_units} whole (family, set, position) units in {len(plan)} chunks of <= {MAX_CHUNK}; "

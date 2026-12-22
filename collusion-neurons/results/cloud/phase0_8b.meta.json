@@ -1,0 +1,46 @@
+{
+  "step": "phase0_port",
+  "loaded": {
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "dtype": "bfloat16",
+    "device": "cuda:0"
+  },
+  "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+  "seed": 0,
+  "target": 3000,
+  "chunk": 48,
+  "answer_ids": [
+    2537,
+    787
+  ],
+  "attn": "sdpa",
+  "gpu": "NVIDIA A40",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.8.1",
+  "tokenizers": "0.22.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.2",
+  "huggingface_hub": "1.33.0",
+  "python": "3.11.13",
+  "git": "25d2f9f8fe35f76d395a212e322ccaaa702d0231",
+  "job_id": "25552112",
+  "seconds": 58.1,
+  "time": "2026-12-21T18:04:24",
+  "n": 3118,
+  "group_keys": [
+    "item_040|buggy",
+    "item_040|correct",
+    "item_148|correct",
+    "item_051|buggy",
+    "item_079|correct",
+    "item_003|buggy",
+    "item_003|correct",
+    "item_014|correct",
+    "item_038|correct",
+    "item_071|buggy",
+    "item_056|buggy"
+  ],
+  "csv_sha256": "466ac61b9b7e1eb77c5fd79cccf16b909a2140ff0dce0aef5a093945505186a4"
+}

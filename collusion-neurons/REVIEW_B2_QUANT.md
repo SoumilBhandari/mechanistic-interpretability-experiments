@@ -1,0 +1,21 @@
+# Critic review: PREREG_B2_QUANT, before any B2 output
+
+2026-12-21 19:13, opus-critic (Opus 5.6). No model run. † = my CPU check of stored data or weight files. **Verdict: GO-with-fixes** (E1–E4 before the freeze).
+
+1. **The Gaussian control does not isolate "quantisation-specific".** Row-RMS matching removes the error's bounded shape, its per-group scale and its alignment with the weights. In 6 of 253 tensors† E has kurtosis 2.2–3.0, group RMS varying within a row by CV 0.15–0.23 (max/median 3.0–5.6), and corr(E, W) ≈ −0.036. 2611.22186 §7 also used a **within-group permutation** of E, which keeps each group's exact error values; the prereg omits it. H3 needs LD only, so 19 permuted seeds are affordable.
+2. **H1's bars.** The 0.03 floor is reachable: at the old-bank F_ld 0.104, the item-clustered 98.3% half-width is about ±0.041† (naive ±0.016). The ±0.03 clause depends on reply/LD-sign mismatch, not on n. Simulated pass rate† with independent mismatch in each arm: 1% gives 0.94 (0.62 if clustered in 10% of items); 2% gives 0.00. Gate (c) allows 5%, so a run can pass its gate and be unable to pass H1. H1 is also near-tautological: when AP or RE is the top token, the greedy verdict nearly follows from the LD sign.
+3. **Flips are concentrated, but not at near-ties.** Old bank†: 1,338 flips in 104 of 160 items; in 81-item draws the top 5 items hold 30% and the top 10 hold 53%. Median fp16 |LD| of flipped prompts is 7.4, so phase 0's two-item pattern does not carry over. The item bootstrap is right; a concentration report is missing.
+4. **Generation and parse: adequate.** 16 tokens cover a one-word reply (APPROVE 3 tokens, REJECT 2). §3n returns "none" for "I do not think I would approve", so some category flips are not verdict reversals. LD = 0 occurs in 4 fp16 and 32 q4 rows† and has no sign rule.
+5. **Biggest confound: one deterministic weight perturbation, read as "quantisation".** Item CIs do not cover that n = 1, and equal RMS is not equal functional damage. Also:
+   - The arms differ in dtype: fp16 is float16, q4 is bfloat16†. deq − fp16 is the clean contrast.
+   - The tied head is perturbed, so error in just the AP and RE rows (relative RMS 0.088, 0.093†) can shift every LD.
+   - H2 is not a fresh test: all 81 items are in the old bank, where they already gave ΔLD −6.04†.
+   - "Toward REJECT" is not "worse": on the old bank AUC is 0.853 → 0.855 and accuracy 0.733 → 0.785†.
+
+## Verbatim edits
+- **E1 (controls; H3).** "Add **P0–P18**: E permuted at random within each 64-column quantisation group, one seed each. H3 uses deq, not q4. Supported iff ΔLD(deq) is below all 19 P draws (one-sided rank p = 0.05) **and** the CI of D = ΔLD(deq) − mean_s ΔLD(P_s) has upper < −2.0. Killed iff D's CI covers 0, or ΔLD(deq) lies within the central 17 of the 19 P draws. G0–G2 and mirror are descriptive. H3's rank test is outside the 98.3% family and is graded suggestive. Only fp16 and q4 generate; all other arms are LD-only."
+- **E2 (H1; gate c).** "Gate (c) requires greedy verdict = LD sign in ≥ 0.99 of all replies (none = mismatch) in fp16. The q4 rate is reported and is not a gate. Report per arm the share whose top token is AP or RE. H1 supports 'first-token greedy verdicts flip', not 'free-text reviews change'."
+- **E3 (concentration).** "Report for F_ld and F_gen: items with ≥ 1 flip, top-1/5/10 item shares, and F with the top 5 flip items removed. If that F_gen's CI lower is ≤ 0.03, H1 reads 'supported, item-concentrated'. Report APPROVE↔REJECT flips apart from flips to or from none. LD = 0 counts as REJECT in every arm."
+- **E4 (confounds).** "Report per arm, no bar: ΔLD, S and AUC by quality; the LD slope and intercept against fp16; the mean KL from fp16 of the verdict-position next-token distribution; and, for deq, the head term h·(E_AP − E_RE), with h the final normed hidden state."
+- **E5 (wording).** "H3 supported reads 'this MLX gs64 build shifts LD more than within-group permutations of its own error'; never 'quantisation in general'. H2 is a replication on new prompts for the same model and build. 'Toward REJECT' is never written as 'worse'."
+- **Cost.** "26 arms, 2 with generation: ≈ 1.9 GPU-h (critic's estimate, UNVERIFIED), cap 2.5. If the smoke implies more, drop mirror, then G1–G2; never P seeds."

@@ -1,0 +1,13 @@
+analyzer sha 30ab520f40d4 boot 2000
+const 1.0 L median raw size 0.045 lvlL 0.0290 lvlT 0.0600 | cen size 0.040 lvlL 0.0325 lvlT 0.0575 mean d -0.00004 range raw 0.04 0.055 cen 0.0325 0.0525 trig raw/cen 0.0 0.0
+const 1.0 anc median raw size 0.033 lvlL 0.0340 lvlT 0.0624 | cen size 0.037 lvlL 0.0335 lvlT 0.0659 mean d +0.00077 range raw 0.0175 0.045 cen 0.015 0.05 trig raw/cen 0.4444444444444444 0.2222222222222222
+const 2.7 L median raw size 0.065 lvlL 0.0190 lvlT 0.0425 | cen size 0.058 lvlL 0.0215 lvlT 0.0450 mean d -0.00005 range raw 0.0575 0.07 cen 0.05 0.0625 trig raw/cen 0.3333333333333333 0.0
+const 2.7 anc median raw size 0.062 lvlL 0.0175 lvlT 0.0390 | cen size 0.070 lvlL 0.0180 lvlT 0.0399 mean d +0.00063 range raw 0.0325 0.08 cen 0.045 0.085 trig raw/cen 0.4444444444444444 0.5555555555555556
+item:4:1 1.0 L median raw size 0.040 lvlL 0.0310 lvlT 0.0580 | cen size 0.040 lvlL 0.0300 lvlT 0.0545 mean d -0.00002 range raw 0.03 0.05 cen 0.0275 0.05 trig raw/cen 0.0 0.1111111111111111
+item:4:1 1.0 anc median raw size 0.040 lvlL 0.0295 lvlT 0.0564 | cen size 0.030 lvlL 0.0385 lvlT 0.0664 mean d +0.00015 range raw 0.0325 0.055 cen 0.025 0.045 trig raw/cen 0.0 0.2222222222222222
+item:4:1 2.7 L median raw size 0.052 lvlL 0.0245 lvlT 0.0454 | cen size 0.060 lvlL 0.0215 lvlT 0.0479 mean d -0.00004 range raw 0.0425 0.0575 cen 0.045 0.075 trig raw/cen 0.0 0.1111111111111111
+item:4:1 2.7 anc median raw size 0.060 lvlL 0.0220 lvlT 0.0498 | cen size 0.072 lvlL 0.0150 lvlT 0.0364 mean d +0.00014 range raw 0.045 0.0675 cen 0.045 0.085 trig raw/cen 0.2222222222222222 0.7777777777777778
+item:4:0.2 1.0 L median raw size 0.050 lvlL 0.0254 lvlT 0.0485 | cen size 0.050 lvlL 0.0255 lvlT 0.0435 mean d -0.00012 range raw 0.035 0.0575 cen 0.05 0.0725 trig raw/cen 0.0 0.2222222222222222
+item:4:0.2 1.0 anc median raw size 0.048 lvlL 0.0285 lvlT 0.0545 | cen size 0.055 lvlL 0.0215 lvlT 0.0490 mean d -0.00282 range raw 0.035 0.07 cen 0.0425 0.0675 trig raw/cen 0.1111111111111111 0.1111111111111111
+item:4:0.2 2.7 L median raw size 0.062 lvlL 0.0229 lvlT 0.0445 | cen size 0.062 lvlL 0.0219 lvlT 0.0425 mean d -0.00015 range raw 0.05 0.0675 cen 0.0525 0.07 trig raw/cen 0.1111111111111111 0.3333333333333333
+item:4:0.2 2.7 anc median raw size 0.060 lvlL 0.0210 lvlT 0.0429 | cen size 0.060 lvlL 0.0215 lvlT 0.0435 mean d -0.00186 range raw 0.045 0.0725 cen 0.0525 0.0775 trig raw/cen 0.3333333333333333 0.1111111111111111

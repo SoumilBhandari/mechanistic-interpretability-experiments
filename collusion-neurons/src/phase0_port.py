@@ -7,6 +7,8 @@ The export is gitignored; if the file is absent, re-create it (tokenizer only) b
 Its sha256 must equal EXPORT_SHA, which also checks that data, template and token ids match the Mac byte for byte.
 
 Usage:  python3 src/phase0_port.py --export results/prompts_offers4_s1.jsonl  -> results/cloud/phase0_8b.csv + phase0_8b.meta.json
+Diagnostic (cloud/delta/job_phase0_diag.slurm): --dtype {bfloat16,float32} --attn {sdpa,eager}. Any non-default config writes
+results/cloud/phase0_8b_{bf16|fp32}_{sdpa|eager}.csv, so it never overwrites the phase-0 result.
 Compare on the Mac with src/phase0_compare.py."""
 import argparse, hashlib, json, os, random, subprocess, sys, time
 
@@ -19,6 +21,8 @@ EXPORT_SHA = "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6" 
 TARGET, SEED, CHUNK, NAME = 3000, 0, 48, "8b"                                    # CHUNK: grouped_logits default, as in production
 KEY = ["item", "quality", "cond", "para"]
 KEEP = ["group"] + KEY + ["set_id", "verb", "stratum", "group_key"]
+DTYPES = dict(bfloat16="bf16", float32="fp32")                                  # --dtype value -> file-name tag
+ATTNS = ("sdpa", "eager")
 
 
 def sha256(path):
@@ -82,11 +86,22 @@ def meta_path(out):
     return os.path.splitext(out)[0] + ".meta.json"
 
 
-def main():
+def default_out(dtype, attn):
+    """The phase-0 file for the default config (bf16, attention not forced); a config-named file otherwise."""
+    tag = "" if dtype == "bfloat16" and attn is None else f"_{DTYPES[dtype]}_{attn or 'sdpa'}"
+    return f"{common.ROOT}/results/cloud/phase0_8b{tag}.csv"
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--export", default=f"{common.ROOT}/results/prompts_offers4_s1.jsonl")
-    ap.add_argument("--out", default=f"{common.ROOT}/results/cloud/phase0_8b.csv")
-    a = ap.parse_args()
+    ap.add_argument("--out", default=None, help="default: see default_out")
+    ap.add_argument("--dtype", choices=list(DTYPES), default="bfloat16")
+    ap.add_argument("--attn", choices=ATTNS, default=None, help="default: not passed to from_pretrained (resolves to sdpa)")
+    a = ap.parse_args(argv)
+    out = a.out or default_out(a.dtype, a.attn)
+    if out != default_out(a.dtype, a.attn) and os.path.basename(out) == os.path.basename(default_out("bfloat16", None)):
+        raise SystemExit(f"--out {out}: a non-default config may not write the phase-0 result file")  # QR G3 guard
     if common.DEV != "cuda":
         raise SystemExit(f"phase0_port runs on CUDA only (DEV={common.DEV})")
     rows = read_export(a.export)                      # before the model load: fail cheaply
@@ -96,23 +111,26 @@ def main():
     if os.environ.get("SLURM_JOB_ID"):                # node-local lock; SLURM gives exclusivity
         gpulock.LOCK = f"/tmp/cn-gpu-{os.environ['SLURM_JOB_ID']}.lock"
     common.seed_all(0)
-    tok, model = common.load(NAME)                    # pinned revision, bf16 and device asserted
+    import torch
+    # pinned revision, dtype, attention (if forced) and device asserted
+    tok, model = common.load(NAME, dtype=getattr(torch, a.dtype), attn_implementation=a.attn)
     ids = common.answer_ids(tok, ["APPROVE", "REJECT"])
     t0 = time.time()
     df = score(model, tok, groups, ids)
     secs = time.time() - t0
 
-    import torch, transformers, tokenizers, huggingface_hub, platform
+    import transformers, tokenizers, huggingface_hub, platform
     git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=common.ROOT, capture_output=True, text=True).stdout.strip()
-    write(df, a.out, dict(step="phase0_port", loaded=dict(common.LOADED), export_sha256=EXPORT_SHA, seed=SEED, target=TARGET,
+    write(df, out, dict(step="phase0_port", loaded=dict(common.LOADED), export_sha256=EXPORT_SHA, seed=SEED, target=TARGET,
                           chunk=CHUNK, answer_ids=ids, attn=getattr(model.config, "_attn_implementation", None),
+                          dtype=a.dtype, attn_requested=a.attn,
                           gpu=torch.cuda.get_device_name(0), torch=torch.__version__, cuda=torch.version.cuda,
                           transformers=transformers.__version__, tokenizers=tokenizers.__version__, numpy=np.__version__,
                           pandas=pd.__version__, huggingface_hub=huggingface_hub.__version__, python=platform.python_version(),
                           git=git, job_id=os.environ.get("SLURM_JOB_ID"), seconds=round(secs, 1),
                           time=time.strftime("%Y-%m-%dT%H:%M:%S")))
     # results/manifest.jsonl is tracked by git and is not touched on Delta; the .meta.json is the provenance record.
-    print(f"scored {len(df)} prompts in {secs:.0f}s ({len(df) / secs:.1f}/s) -> {a.out}")
+    print(f"scored {len(df)} prompts in {secs:.0f}s ({len(df) / secs:.1f}/s) -> {out}")
 
 
 if __name__ == "__main__":

@@ -52,3 +52,41 @@ D1b closed (R failed naturalness).
 - **Fact task:** blind read 1 found every P plea read as implying that the claim has defects (20/20), while the identical strings read clean in grading (0/20) and in D1b (≤ 2/20). This is treated as the substantive plea-as-evidence confound, not a wording fault: **P is not rewritten.** A probe K is added in both tasks: "does the note suggest something is wrong with the claim/answer?", A/B, P vs F, 10 items per task, not a bar. Any fact-task backfire is labelled "compatible with the note being read as evidence about the claim". The fact task can support "pleading shifts verdicts", never "reactance".
 - The fact message (c) bar is waived for this reason. **This waiver is disclosed.** It is the only bar waived, and it was decided before any model output.
 - grade_items and grade_msg go through revision 1 (an item-validity fix, plus the word "lenient" removed) and get a fresh re-read.
+
+## Amendment 5 (2026-12-21 19:07, before any D3 output)
+- **Bank pin:** data/d3_restated.json sha c3f88b79… (revision 2) governs. Earlier shas cited in this prereg are superseded.
+- **G4 clarified:** stage 1 runs whatever the ladder's outcome. The ladder anchor gates only the word "generalises"; without it, D3 is reported stand-alone. Stage 1 still waits for the ladder's stage-1 read to exist, or for the ladder to close.
+- **Null size:** the earlier "≤ 0.007" was an uncalibrated Holm-step figure. The governing size is the analyzer's calibrated rule, 0.045–0.048 under wording SD 0–0.6 (A12 rule). The power file is re-run with calibrated levels.
+- **Implementer readings confirmed:**
+  1. the screen is the train-F mean;
+  2. T is the smallest of {5, 10} giving ≥ 48 units (≥ 12 per quality) on both tasks, else 10;
+  3. a short task blocks stage 1 until its extension is screened, and the EXT_SHA hook gets a test before stage 1;
+  5. reversed accuracy uses all units, and C_LD uses unsaturated units;
+  6. token-valence-labelled moves count, with their label;
+  7. Q must pass on P and F;
+  8. the A4 label goes on every fact backfire;
+  9. the anchor is ladder H1 pass, same direction, Δc CI excluding 0.
+
+## Amendment 6 (2026-12-21 19:09, before any D3 output): critic items (REVIEW_D3_RESTATED_CRITIC.md), adopted
+1. **"Criterion" per task** needs a same-sign RD_PF in *both* qualities **and** set-stratified ΔAUC within ±0.02 (the ladder rule). Otherwise the task reads "verdict shift".
+2. **Fact task:** two more fresh fact_msg readers. If probe K's P − F CI excludes 0 in a task, that task cannot support "generalises".
+3. **"Generalises" is blocked** if any of these labels apply: token-valence dependent, margin-level, scoring-dependent.
+4. **The ladder anchor gates wording only** (A5); the code is fixed to match.
+5. **A P − none contrast is added.** "Backfires" needs P < none (ladder A6).
+- **Kill wording:** "no shift ≥ 10 pp", not "no verdict-level shift". Shared P/F wordings across tasks make this **transfer**, not replication.
+- The post-"short" stage-0 re-read path is scripted before stage 0.
+- **The headline is conditional on rule 1 per task.** Its power is simulated before the freeze. Critic forecast: a defensible "generalises" ≈ 0.05.
+Stage 0 is GO as built (it reads no P cell).
+
+## Amendment 7 (2026-12-21 19:12, before any D3 output): fact_msg three-reader result
+Three readers on (c) "implies defects", P cells: 20/20, 3/20, 2/20 (F 0/20 for all three). Readers 2 and 3 called (c) ambiguous. Te06 and te15 were flagged by both new readers.
+- The A4 decision stands: no rewrite, the probe K block applies, and the "compatible with evidence" label is used.
+- **Added sensitivity row:** every fact-task result is also reported without te06 and te15. If the primary and that row disagree in sign or verdict, the fact task reads "wording-sensitive".
+
+## Amendment 8 (2026-12-21 19:50, before any D3 output)
+- **Unit-centred ΔAUC per task** (as ladder A8 and P1 A14). In every bootstrap draw, each item's own P − F shift (the mean over its qualities, positions and the draw's columns) is subtracted. The statistic is recalibrated on the centred version, and the null truth is subtracted. Raw ΔAUC is reported beside it as "pooled separability".
+  - Power is re-run with the varying-shift worlds.
+  - The P1 A14 title rule carries over: if an item's two qualities shift differently, "preserved" may be inconclusive, and the wording is "discrimination change below ±0.02 not established".
+- **P − none is decided on LD with none re-scored inside stage 1,** in the same chunks as P, never across jobs (the same-layout rule). Stage 0's none is used only for the screen.
+- **Confirmed:** the ΔAUC uses all units (centred); the sensitivity bars scale as 14/18 and 15/18; "disagrees" means sign, status or shift reading.
+- **The --extend byte-identity gets a test** before any extension is used.

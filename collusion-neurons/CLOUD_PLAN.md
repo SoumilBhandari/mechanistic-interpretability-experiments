@@ -1,4 +1,6 @@
-# Cloud plan: "Asking backfires" on a model ladder, plus mt2 (Mon Dec 21 17:21 EST 2026, Fable; no models run)
+# Cloud plan: "Pleading backfires" (formerly "asking backfires") on a model ladder, plus mt2 (Mon Dec 21 17:21 EST 2026, Fable; no models run)
+
+**Status (QR 2026-12-21 19:12):** Delta is live (smoke 25551068 PASS). Phase 0 (25552112) FAILED on max |ΔLD| and agreement (boundary items 051/071); the ladder waits on diagnostic 25552411. The 32B MLX 4-bit line is closed (v4 A10), so the phase-0 "32B bf16 vs MLX 4-bit" row is dropped; 32B runs in bf16 here. Ledger: results/cloud/LEDGER.md.
 
 A research plan, not an infrastructure plan. Assumes ≈ 3,000 free GPU-h on 80 GB GPUs. Rigour is unchanged: prereg, G1–G4, one look, a HIDDEN_SETTINGS scope block per prereg. GPU-h and P values are guesses until phase 0 times them. Nothing here is approved to run. "SA #n" = SCOPE_AUDIT row n.
 
@@ -95,3 +97,13 @@ Assumed speed: 0.05 s per first-token prompt at 8B, linear in parameters; thinki
 - **Phase-0 bars are unchanged** (r ≥ 0.99, max ≤ 2.5, agreement ≥ 0.99). Phase 0 is also *reported relative to the floor*: mean and max |ΔLD| divided by the layout values, and disagreements in excess of the layout flip rate.
 - A port is "within layout noise" if mean |ΔLD| ≤ 0.38 and max ≤ 1.75.
 - **Every future effect is compared with this floor.** Any claimed contrast below ~0.4 LD must survive a same-layout comparison: both cells in the same prompt group.
+
+## Revision 5 (2026-12-21 19:28): phase-0 diagnosis (results/cloud/phase0_diag_summary.json)
+- **The Delta pipeline is correct.** Its deviation is **bf16 precision noise**, not a code or port bug.
+  - Against the fp32-eager reference, Mac bf16 and CUDA bf16 deviate by similar magnitudes in opposite directions: mean ΔLD +0.33 and −0.18, max 6.4 and 4.8, verdict agreement 0.990 and 0.986.
+  - All flips are on buggy code (correct code: 0–1 flips); item_051 is the worst.
+  - fp32 sdpa equals fp32 eager (max 0.0009), so the attention implementation is not the cause.
+- **Rule change (a methods decision; no registered outcome is involved):**
+  - **Cloud-ladder scoring runs in fp32:** 1 × A40 up to 8B, 1 × A100 80 GB for 14B, 2 × A100 for 32B. Cost: ~4× slower than bf16 (12 prompts/s at 8B on an A40, still faster than the Mac).
+  - Mac registered reads stay bf16, as registered. Their bf16 noise floor (~1–2% buggy flips at the boundary) is reported beside every verdict-level result (P1 A13).
+  - Phase 0 is passed in the sense of "pipeline correct", disclosed: the r ≥ 0.99 / max ≤ 2.5 / agreement ≥ 0.99 bar turned out to be unattainable even between two precisions on one GPU.

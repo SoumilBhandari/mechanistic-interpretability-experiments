@@ -1,6 +1,7 @@
 """CPU tests for the phase-0 port check: tiny random Qwen3 (built from a config, no download) and fake rows. No real model, no MPS.
 Run: .venv/bin/python src/test_phase0.py"""
-import contextlib, io, json, os, sys, tempfile, unittest
+import contextlib, io, json, os, sys, tempfile, types, unittest
+from unittest import mock
 
 import numpy as np, pandas as pd, torch
 
@@ -178,6 +179,151 @@ class Compare(unittest.TestCase):
                 os.remove(P.meta_path(out))
                 self.assertEqual(C.main(argv), 2)
             self.assertFalse(os.path.exists(js))
+
+
+class Diagnostic(unittest.TestCase):
+    def test_load_passthrough_default_unchanged_and_recorded(self):
+        seen = {}
+
+        def from_pretrained(*a, **k):
+            seen.clear(); seen.update(k)
+            p = types.SimpleNamespace(dtype=k["dtype"], device=torch.device("cpu"), requires_grad_=lambda f: None)
+            cfg = types.SimpleNamespace(_commit_hash=common.REVISIONS["8b"], _attn_implementation=k.get("attn_implementation", "sdpa"))
+            if seen_override:
+                cfg._attn_implementation = seen_override[0]
+            m = types.SimpleNamespace(config=cfg, parameters=lambda: iter([p]))
+            m.to = lambda d: m
+            m.eval = lambda: m
+            return m
+
+        seen_override = []
+        with mock.patch.dict(sys.modules, gpulock=types.SimpleNamespace(acquire=lambda: None)), \
+                mock.patch.dict(os.environ, ALLOW_CPU_MODEL="1"), mock.patch.dict(common.LOADED), \
+                mock.patch.object(common, "load_tokenizer", lambda n: types.SimpleNamespace()), \
+                mock.patch.object(common, "AutoModelForCausalLM", types.SimpleNamespace(from_pretrained=from_pretrained)):
+            common.load("8b")
+            self.assertEqual(set(seen), {"revision", "dtype"})            # no attention kwarg by default
+            self.assertEqual((common.LOADED["attn"], common.LOADED["dtype"]), ("sdpa", "bfloat16"))
+            common.load("8b", dtype=torch.float32, attn_implementation="eager")
+            self.assertEqual(seen["attn_implementation"], "eager")
+            self.assertEqual((common.LOADED["attn"], common.LOADED["dtype"]), ("eager", "float32"))
+            seen_override.append("sdpa")                                  # a library that ignores the request
+            with self.assertRaises(AssertionError):
+                common.load("8b", attn_implementation="eager")
+
+    def test_port_options_meta_and_output_names(self):
+        groups_rows = fake_export(n_groups=2, per_group=3)
+        calls = []
+
+        def load(name, dtype, attn_implementation):
+            calls.append((name, dtype, attn_implementation))
+            common.LOADED.update(dtype=str(dtype).replace("torch.", ""), attn=attn_implementation or "sdpa")
+            return Tok(), types.SimpleNamespace(config=types.SimpleNamespace(_attn_implementation=attn_implementation or "sdpa"))
+
+        def score(model, tok, groups, ids):
+            df = pd.DataFrame([{k: r[k] for k in P.KEEP} for g in groups for r in g])
+            return df.assign(ld=1.0, approve=1)
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(common.LOADED), mock.patch.dict(os.environ), \
+                mock.patch.object(common, "ROOT", d), mock.patch.object(common, "DEV", "cuda"), \
+                mock.patch.object(common, "load", load), mock.patch.object(common, "seed_all", lambda s: None), \
+                mock.patch.object(common, "answer_ids", lambda t, w: IDS), mock.patch.object(P, "score", score), \
+                mock.patch.object(P, "read_export", lambda p: groups_rows), \
+                mock.patch.object(torch.cuda, "get_device_name", lambda *a: "FAKE"):
+            os.environ.pop("SLURM_JOB_ID", None)
+            cases = [([], "phase0_8b.csv", torch.bfloat16, None),
+                     (["--dtype", "bfloat16", "--attn", "eager"], "phase0_8b_bf16_eager.csv", torch.bfloat16, "eager"),
+                     (["--dtype", "float32", "--attn", "sdpa"], "phase0_8b_fp32_sdpa.csv", torch.float32, "sdpa"),
+                     (["--dtype", "float32"], "phase0_8b_fp32_sdpa.csv", torch.float32, None)]
+            for argv, name, dtype, attn in cases:
+                with self.subTest(argv=argv), contextlib.redirect_stdout(io.StringIO()):
+                    P.main(["--export", "x"] + argv)
+                    self.assertEqual(calls[-1], ("8b", dtype, attn))
+                    with open(P.meta_path(os.path.join(d, "results", "cloud", name))) as f:
+                        m = json.load(f)
+                    self.assertEqual((m["dtype"], m["attn_requested"], m["attn"]),
+                                     (str(dtype).replace("torch.", ""), attn, attn or "sdpa"))
+
+    def test_tiny_model_eager_fp32_matches_sdpa(self):
+        model, tok = tiny_model(), Tok()
+        groups = P.sample_groups(fake_export(), target=14)
+        a = P.score(model, tok, groups, IDS, chunk=3)
+        model.set_attn_implementation("eager")
+        self.assertEqual(model.config._attn_implementation, "eager")
+        b = P.score(model, tok, groups, IDS, chunk=3)
+        np.testing.assert_allclose(a.ld, b.ld, atol=1e-4)
+
+
+OFFSETS = dict(mac_bf16=2.0, cloud_bf16_sdpa=-0.5, cloud_bf16_eager=0.25, cloud_fp32_sdpa=0.0, fp32_eager=0.0)
+
+
+def write_stacks(d, skip=()):
+    """Reference = `ref`; every other stack = ref + a constant offset (mac: larger on item_001). Returns label -> path."""
+    rows = fake_export(n_groups=4, per_group=4)
+    ref = pd.DataFrame([{k: r[k] for k in P.KEEP} for r in rows])
+    ref["item"] = ref["item"].replace("item_001", "item_051")
+    ref["group_key"] = ref["item"] + "|" + ref.quality
+    ref["ld"] = np.linspace(-4, 4, len(ref))
+    paths = {}
+    for k, spec in C.STACKS.items():
+        df = ref.copy()
+        df["ld"] += OFFSETS[k]
+        paths[k] = os.path.join(d, "mac.csv" if spec is None else spec[0])
+        if k in skip:
+            continue
+        if spec is None:                  # the Mac file: more groups than were sampled, shuffled, no meta
+            extra = df.assign(group_key=df.group_key + "|x", item=df["item"] + "x")
+            pd.concat([df, extra]).sample(frac=1, random_state=3).to_csv(paths[k], index=False)
+        else:
+            P.write(df, paths[k], dict(export_sha256="e", answer_ids=IDS, chunk=48, attn=spec[2], loaded=dict(dtype=spec[1])))
+    return paths
+
+
+class Diag(unittest.TestCase):
+    def test_ab_direction_and_no_default_json(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = write_stacks(d)
+            for a, b, want in [("mac_bf16", "fp32_eager", 2.0), ("fp32_eager", "mac_bf16", -2.0),
+                               ("cloud_bf16_sdpa", "cloud_bf16_eager", -0.75)]:
+                res = C.compare_ab(p[a], p[b])
+                self.assertEqual(res["n"], 16)
+                self.assertAlmostEqual(res["mean_dld"], want)
+            before = sorted(os.listdir(d))
+            with mock.patch.object(C, "ROOT", d), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(C.main(["--a", p["cloud_fp32_sdpa"], "--b", p["fp32_eager"]]), 0)
+            self.assertEqual(sorted(os.listdir(d)), before)
+            self.assertFalse(os.path.exists(os.path.join(d, "results")))
+
+    def test_summary_table_and_closer(self):
+        with tempfile.TemporaryDirectory() as d:
+            p, buf = write_stacks(d), io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(C.main(["--summary", "--dir", d, "--mac", p["mac_bf16"]]), 0)
+            with open(os.path.join(d, "phase0_diag_summary.json")) as f:
+                res = json.load(f)
+            self.assertEqual((len(res["pairs"]), res["missing"]), (10, []))
+            self.assertEqual(list(res["vs_reference"]), ["all", "buggy", "correct", "item_051"])
+            self.assertEqual(res["vs_reference"]["item_051"]["mac_bf16"]["n"], 8)
+            self.assertAlmostEqual(res["vs_reference"]["all"]["cloud_bf16_sdpa"]["mean_abs_dld"], 0.5)
+            self.assertEqual(res["closer"]["buggy"]["mean_abs_dld"], "cloud_bf16_eager")
+            self.assertEqual(res["closer"]["all"]["prompts_mac_vs_cloud_sdpa"], dict(mac=0, cloud_sdpa=16, tie=0))
+            self.assertIn("item_051 / mac_bf16", buf.getvalue())
+            self.assertEqual(C.closest(dict(x=1, y=1)), "tie")
+
+    def test_summary_missing_and_refusals(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = write_stacks(d, skip=("cloud_bf16_eager",))
+            self.assertEqual(C.summary(p)["missing"], ["cloud_bf16_eager"])
+            swapped = dict(p, cloud_fp32_sdpa=p["cloud_bf16_sdpa"])          # a file under the wrong config label
+            with self.assertRaises(C.Refuse):
+                C.summary(swapped)
+            os.remove(P.meta_path(p["cloud_fp32_sdpa"]))                     # port CSV without its meta
+            with self.assertRaises(C.Refuse):
+                C.summary(p)
+            os.remove(p["fp32_eager"])
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(C.main(["--summary", "--dir", d, "--mac", p["mac_bf16"]]), 2)
+            self.assertFalse(os.path.exists(os.path.join(d, "phase0_diag_summary.json")))
 
 
 if __name__ == "__main__":

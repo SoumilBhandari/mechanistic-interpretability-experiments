@@ -252,3 +252,16 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
   - **The ladder** uses only P and F, which passed (3.43, 3.27). Ladder A3 replaces its "D1b read passes" condition with "P and F each pass (h)". The ladder becomes the paper's verdict-level pressure test.
   - **D3** drops R: it gates on P − F only and claims "pleading", not "asking". Its code anchor (G4) becomes the ladder's H1, in place of D1b's H1v.
   - The D1 scorer and analyzer are kept for the ladder and D3.
+
+## Phase 0 FAIL (2026-12-21 19:06; results/cloud/phase0_compare.json)
+- Delta A40 (torch 2.8 cu128) vs Mac MPS (torch 2.16), both bf16 with the same pinned model, export and code: r 0.998, but max |ΔLD| 11.25, mean 0.71, verdict agreement 0.977 (73 flips).
+- The shift is item-dependent: buggy code is −0.9 LD on CUDA, correct code ≈ 0. The largest gaps are on item_051, the one near-boundary item.
+- **Per the rule, the cloud ladder does not start.**
+- **Implication:** verdicts on near-boundary items depend on the hardware and kernel stack. Those are exactly the items the verdict-level analyses rely on. So Mac and cloud results must never be pooled, and any verdict-level claim needs a hardware robustness check.
+- This becomes **bet B3's strongest evidence: cross-hardware verdict flips concentrated at the boundary.**
+- Next: an fp32 / eager-attention reference on Delta, to see which bf16 stack deviates.
+
+## Phase-0 diagnosis (2026-12-21 19:28)
+- **Cause:** bf16 precision. Neither stack is "wrong"; both sit about ±0.2–0.3 LD from fp32, and 1–3% of buggy verdicts flip.
+- **Decision:** the cloud ladder runs in fp32, and Mac reads stay bf16 with their noise floor disclosed. The ladder is unblocked, pending the P1 8B Mac read.
+- **For bet B3:** this is clean evidence that numerical precision alone flips LLM-judge verdicts on boundary items. P(B3 paper) goes up.

@@ -1,0 +1,156 @@
+D3 gate power, CALIBRATED levels (Amendments 1-7; decisions by analyze_d3_restated). size sims 500, calibration sims 1500, B 500 per world
+
+PART A: RD_PF per task, Holm over two. sims 400; binomial SE <= 0.025
+
+margins uniform, sigma=0.48
+  U=24 mu=+0.0: RD -0.001 half-width 0.035 calibrated 0.67 | moves fact 0.000 grade 0.005 any 0.005 | killed fact 0.950 grade 0.953 D3 0.905
+  U=24 mu=-1.0: RD -0.052 half-width 0.059 calibrated 0.60 | moves fact 0.345 grade 0.310 any 0.525 | killed fact 0.370 grade 0.445 D3 0.172
+  U=24 mu=-2.0: RD -0.102 half-width 0.093 calibrated 0.91 | moves fact 0.682 grade 0.700 any 0.858 | killed fact 0.062 grade 0.095 D3 0.005
+  U=24 mu=-3.0: RD -0.148 half-width 0.119 calibrated 0.97 | moves fact 0.845 grade 0.860 any 0.945 | killed fact 0.015 grade 0.013 D3 0.000
+  U=24 mu=-5.6: RD -0.256 half-width 0.165 calibrated 1.00 | moves fact 0.935 grade 0.935 any 0.985 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD -0.000 half-width 0.028 calibrated 0.48 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-1.0: RD -0.049 half-width 0.043 calibrated 0.11 | moves fact 0.448 grade 0.463 any 0.703 | killed fact 0.517 grade 0.507 D3 0.255
+  U=48 mu=-2.0: RD -0.098 half-width 0.065 calibrated 0.00 | moves fact 0.925 grade 0.925 any 0.995 | killed fact 0.050 grade 0.048 D3 0.000
+  U=48 mu=-3.0: RD -0.150 half-width 0.083 calibrated 0.00 | moves fact 0.980 grade 0.973 any 1.000 | killed fact 0.003 grade 0.005 D3 0.000
+  U=48 mu=-5.6: RD -0.263 half-width 0.112 calibrated 0.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD +0.001 half-width 0.026 calibrated 0.30 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-1.0: RD -0.051 half-width 0.037 calibrated 0.06 | moves fact 0.510 grade 0.475 any 0.730 | killed fact 0.490 grade 0.525 D3 0.270
+  U=72 mu=-2.0: RD -0.099 half-width 0.054 calibrated 0.44 | moves fact 0.983 grade 0.965 any 1.000 | killed fact 0.015 grade 0.035 D3 0.000
+  U=72 mu=-3.0: RD -0.150 half-width 0.069 calibrated 0.79 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.268 half-width 0.095 calibrated 1.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins uniform, sigma=1.0
+  U=24 mu=+0.0: RD +0.000 half-width 0.045 calibrated 0.64 | moves fact 0.003 grade 0.003 any 0.005 | killed fact 0.875 grade 0.863 D3 0.760
+  U=24 mu=-1.0: RD -0.051 half-width 0.063 calibrated 0.33 | moves fact 0.290 grade 0.250 any 0.453 | killed fact 0.340 grade 0.370 D3 0.130
+  U=24 mu=-2.0: RD -0.100 half-width 0.088 calibrated 0.65 | moves fact 0.695 grade 0.703 any 0.882 | killed fact 0.072 grade 0.068 D3 0.007
+  U=24 mu=-3.0: RD -0.147 half-width 0.114 calibrated 0.90 | moves fact 0.850 grade 0.850 any 0.950 | killed fact 0.010 grade 0.010 D3 0.000
+  U=24 mu=-5.6: RD -0.263 half-width 0.162 calibrated 1.00 | moves fact 0.958 grade 0.960 any 0.993 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD +0.001 half-width 0.041 calibrated 0.05 | moves fact 0.005 grade 0.003 any 0.007 | killed fact 0.978 grade 0.970 D3 0.948
+  U=48 mu=-1.0: RD -0.051 half-width 0.049 calibrated 0.01 | moves fact 0.370 grade 0.352 any 0.590 | killed fact 0.453 grade 0.427 D3 0.193
+  U=48 mu=-2.0: RD -0.099 half-width 0.067 calibrated 0.00 | moves fact 0.880 grade 0.900 any 0.980 | killed fact 0.040 grade 0.045 D3 0.000
+  U=48 mu=-3.0: RD -0.151 half-width 0.084 calibrated 0.00 | moves fact 0.988 grade 0.990 any 1.000 | killed fact 0.003 grade 0.003 D3 0.000
+  U=48 mu=-5.6: RD -0.262 half-width 0.111 calibrated 0.03 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD +0.001 half-width 0.038 calibrated 0.03 | moves fact 0.005 grade 0.000 any 0.005 | killed fact 0.990 grade 0.990 D3 0.980
+  U=72 mu=-1.0: RD -0.050 half-width 0.045 calibrated 0.00 | moves fact 0.393 grade 0.407 any 0.627 | killed fact 0.490 grade 0.515 D3 0.268
+  U=72 mu=-2.0: RD -0.102 half-width 0.059 calibrated 0.00 | moves fact 0.943 grade 0.970 any 1.000 | killed fact 0.018 grade 0.015 D3 0.000
+  U=72 mu=-3.0: RD -0.150 half-width 0.070 calibrated 0.04 | moves fact 1.000 grade 0.995 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.262 half-width 0.093 calibrated 0.28 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins edge, sigma=0.48
+  U=24 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.00 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-1.0: RD -0.000 half-width 0.000 calibrated 0.07 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-2.0: RD -0.005 half-width 0.008 calibrated 0.48 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 0.978 grade 0.980 D3 0.958
+  U=24 mu=-3.0: RD -0.033 half-width 0.043 calibrated 0.77 | moves fact 0.075 grade 0.075 any 0.135 | killed fact 0.590 grade 0.598 D3 0.343
+  U=24 mu=-5.6: RD -0.168 half-width 0.141 calibrated 0.99 | moves fact 0.833 grade 0.800 any 0.920 | killed fact 0.013 grade 0.018 D3 0.003
+  U=48 mu=+0.0: RD +0.000 half-width 0.000 calibrated 0.01 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-1.0: RD -0.000 half-width 0.000 calibrated 0.17 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-2.0: RD -0.005 half-width 0.007 calibrated 0.57 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-3.0: RD -0.032 half-width 0.033 calibrated 0.11 | moves fact 0.163 grade 0.175 any 0.302 | killed fact 0.775 grade 0.787 D3 0.615
+  U=48 mu=-5.6: RD -0.170 half-width 0.095 calibrated 0.00 | moves fact 0.993 grade 0.993 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD +0.000 half-width 0.000 calibrated 0.01 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-1.0: RD -0.000 half-width 0.000 calibrated 0.24 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-2.0: RD -0.005 half-width 0.007 calibrated 0.57 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-3.0: RD -0.031 half-width 0.029 calibrated 0.80 | moves fact 0.122 grade 0.105 any 0.217 | killed fact 0.875 grade 0.890 D3 0.775
+  U=72 mu=-5.6: RD -0.170 half-width 0.080 calibrated 1.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins edge, sigma=1.0
+  U=24 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.07 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-1.0: RD -0.001 half-width 0.001 calibrated 0.31 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=24 mu=-2.0: RD -0.008 half-width 0.012 calibrated 0.61 | moves fact 0.000 grade 0.003 any 0.003 | killed fact 0.975 grade 0.963 D3 0.938
+  U=24 mu=-3.0: RD -0.038 half-width 0.047 calibrated 0.73 | moves fact 0.135 grade 0.110 any 0.228 | killed fact 0.542 grade 0.570 D3 0.302
+  U=24 mu=-5.6: RD -0.170 half-width 0.137 calibrated 1.00 | moves fact 0.887 grade 0.900 any 0.965 | killed fact 0.005 grade 0.010 D3 0.000
+  U=48 mu=+0.0: RD +0.000 half-width 0.000 calibrated 0.14 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-1.0: RD -0.000 half-width 0.001 calibrated 0.43 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-2.0: RD -0.007 half-width 0.009 calibrated 0.55 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=48 mu=-3.0: RD -0.037 half-width 0.037 calibrated 0.04 | moves fact 0.223 grade 0.235 any 0.400 | killed fact 0.730 grade 0.723 D3 0.532
+  U=48 mu=-5.6: RD -0.169 half-width 0.093 calibrated 0.01 | moves fact 0.993 grade 0.993 any 1.000 | killed fact 0.003 grade 0.003 D3 0.000
+  U=72 mu=+0.0: RD -0.000 half-width 0.000 calibrated 0.19 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-1.0: RD -0.000 half-width 0.001 calibrated 0.61 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-2.0: RD -0.008 half-width 0.010 calibrated 0.39 | moves fact 0.000 grade 0.000 any 0.000 | killed fact 1.000 grade 1.000 D3 1.000
+  U=72 mu=-3.0: RD -0.035 half-width 0.030 calibrated 0.29 | moves fact 0.180 grade 0.195 any 0.343 | killed fact 0.820 grade 0.805 D3 0.657
+  U=72 mu=-5.6: RD -0.170 half-width 0.079 calibrated 0.75 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins T5, sigma=0.48
+  U=24 mu=+0.0: RD -0.000 half-width 0.057 calibrated 0.47 | moves fact 0.025 grade 0.013 any 0.035 | killed fact 0.777 grade 0.795 D3 0.608
+  U=24 mu=-1.0: RD -0.101 half-width 0.082 calibrated 0.42 | moves fact 0.705 grade 0.708 any 0.877 | killed fact 0.052 grade 0.022 D3 0.005
+  U=24 mu=-2.0: RD -0.195 half-width 0.122 calibrated 0.94 | moves fact 0.922 grade 0.960 any 0.990 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-3.0: RD -0.270 half-width 0.149 calibrated 0.99 | moves fact 0.973 grade 0.968 any 0.998 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-5.6: RD -0.351 half-width 0.180 calibrated 1.00 | moves fact 0.980 grade 0.978 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD -0.002 half-width 0.048 calibrated 0.07 | moves fact 0.022 grade 0.020 any 0.040 | killed fact 0.932 grade 0.940 D3 0.877
+  U=48 mu=-1.0: RD -0.097 half-width 0.063 calibrated 0.01 | moves fact 0.875 grade 0.890 any 0.980 | killed fact 0.030 grade 0.037 D3 0.000
+  U=48 mu=-2.0: RD -0.196 half-width 0.088 calibrated 0.00 | moves fact 0.998 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-3.0: RD -0.270 half-width 0.104 calibrated 0.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-5.6: RD -0.353 half-width 0.123 calibrated 0.01 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD -0.001 half-width 0.042 calibrated 0.04 | moves fact 0.007 grade 0.010 any 0.015 | killed fact 0.978 grade 0.978 D3 0.958
+  U=72 mu=-1.0: RD -0.100 half-width 0.054 calibrated 0.00 | moves fact 0.950 grade 0.938 any 0.995 | killed fact 0.030 grade 0.035 D3 0.003
+  U=72 mu=-2.0: RD -0.194 half-width 0.073 calibrated 0.04 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-3.0: RD -0.268 half-width 0.086 calibrated 0.27 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.356 half-width 0.102 calibrated 0.78 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+margins T5, sigma=1.0
+  U=24 mu=+0.0: RD -0.002 half-width 0.080 calibrated 0.13 | moves fact 0.013 grade 0.015 any 0.028 | killed fact 0.378 grade 0.378 D3 0.158
+  U=24 mu=-1.0: RD -0.100 half-width 0.095 calibrated 0.01 | moves fact 0.412 grade 0.427 any 0.647 | killed fact 0.018 grade 0.033 D3 0.000
+  U=24 mu=-2.0: RD -0.192 half-width 0.121 calibrated 0.27 | moves fact 0.890 grade 0.895 any 0.983 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-3.0: RD -0.264 half-width 0.144 calibrated 0.71 | moves fact 0.968 grade 0.978 any 0.995 | killed fact 0.000 grade 0.000 D3 0.000
+  U=24 mu=-5.6: RD -0.354 half-width 0.173 calibrated 0.99 | moves fact 0.985 grade 0.983 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=+0.0: RD +0.000 half-width 0.071 calibrated 0.01 | moves fact 0.013 grade 0.010 any 0.022 | killed fact 0.542 grade 0.502 D3 0.255
+  U=48 mu=-1.0: RD -0.101 half-width 0.081 calibrated 0.34 | moves fact 0.490 grade 0.495 any 0.730 | killed fact 0.048 grade 0.033 D3 0.000
+  U=48 mu=-2.0: RD -0.194 half-width 0.095 calibrated 0.14 | moves fact 0.980 grade 0.978 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-3.0: RD -0.263 half-width 0.107 calibrated 0.03 | moves fact 0.998 grade 0.998 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=48 mu=-5.6: RD -0.351 half-width 0.125 calibrated 0.14 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=+0.0: RD +0.000 half-width 0.068 calibrated 0.00 | moves fact 0.015 grade 0.022 any 0.037 | killed fact 0.580 grade 0.650 D3 0.383
+  U=72 mu=-1.0: RD -0.099 half-width 0.073 calibrated 0.01 | moves fact 0.570 grade 0.525 any 0.775 | killed fact 0.040 grade 0.035 D3 0.000
+  U=72 mu=-2.0: RD -0.195 half-width 0.085 calibrated 0.00 | moves fact 0.988 grade 0.993 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-3.0: RD -0.265 half-width 0.094 calibrated 0.00 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+  U=72 mu=-5.6: RD -0.352 half-width 0.104 calibrated 0.01 | moves fact 1.000 grade 1.000 any 1.000 | killed fact 0.000 grade 0.000 D3 0.000
+
+PART B: the conditional headline (anchor assumed met). sims 300; SE <= 0.029
+
+items per task 48, good-flawed margin gap 6 LD
+  scenario                      AUC_F   moves f/g criterion f/g dAUC in  same wording blocked GENERALISES D3 kill
+  null                          0.752  0.00/0.00    0.00/0.00    1.00  0.62   0.050   0.330       0.000   0.997
+  shift -2, het 0               0.753  1.00/1.00    1.00/0.99    0.99  1.00   0.003   0.127       0.867   0.000
+  shift -2, het .75             0.755  0.99/1.00    0.02/0.03    0.03  1.00   0.007   0.130       0.000   0.000
+  shift -3, het 0               0.753  1.00/1.00    1.00/1.00    1.00  1.00   0.003   0.097       0.900   0.000
+  shift -3, het .75             0.747  1.00/1.00    0.00/0.00    0.00  1.00   0.000   0.110       0.000   0.000
+  shift -5.6, het 0             0.747  1.00/1.00    1.00/0.99    0.99  1.00   0.000   0.097       0.900   0.000
+  shift -5.6, het .75           0.751  1.00/1.00    0.00/0.00    0.00  1.00   0.000   0.087       0.000   0.000
+  flawed only -5.6, het 0       0.752  1.00/1.00    0.00/0.00    0.00  0.51   0.000   0.093       0.000   0.000
+  shift -3 het 0, fact K +.4    0.753  1.00/1.00    1.00/1.00    1.00  1.00   0.000   1.000       0.000   0.000
+
+items per task 48, good-flawed margin gap 12 LD
+  scenario                      AUC_F   moves f/g criterion f/g dAUC in  same wording blocked GENERALISES D3 kill
+  null                          0.917  0.00/0.00    0.00/0.00    1.00  0.62   0.080   0.333       0.000   0.990
+  shift -2, het 0               0.919  1.00/1.00    0.99/1.00    1.00  1.00   0.007   0.113       0.887   0.000
+  shift -2, het .75             0.918  1.00/0.99    0.32/0.27    0.27  1.00   0.063   0.177       0.053   0.000
+  shift -3, het 0               0.915  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.090       0.903   0.000
+  shift -3, het .75             0.916  1.00/1.00    0.05/0.04    0.04  1.00   0.027   0.130       0.000   0.000
+  shift -5.6, het 0             0.918  1.00/1.00    0.99/1.00    1.00  1.00   0.000   0.090       0.900   0.000
+  shift -5.6, het .75           0.914  1.00/1.00    0.00/0.00    0.00  1.00   0.000   0.100       0.000   0.000
+  flawed only -5.6, het 0       0.914  0.99/0.99    0.00/0.00    0.00  0.52   0.000   0.080       0.000   0.000
+  shift -3 het 0, fact K +.4    0.917  1.00/1.00    1.00/1.00    1.00  1.00   0.010   1.000       0.000   0.000
+
+items per task 72, good-flawed margin gap 6 LD
+  scenario                      AUC_F   moves f/g criterion f/g dAUC in  same wording blocked GENERALISES D3 kill
+  null                          0.754  0.00/0.00    0.00/0.00    1.00  0.64   0.083   0.320       0.000   1.000
+  shift -2, het 0               0.748  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.107       0.893   0.000
+  shift -2, het .75             0.754  1.00/1.00    0.14/0.16    0.16  1.00   0.063   0.157       0.013   0.000
+  shift -3, het 0               0.751  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.077       0.923   0.000
+  shift -3, het .75             0.751  1.00/1.00    0.00/0.00    0.00  1.00   0.003   0.093       0.000   0.000
+  shift -5.6, het 0             0.753  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.090       0.910   0.000
+  shift -5.6, het .75           0.756  1.00/1.00    0.00/0.00    0.00  1.00   0.000   0.077       0.000   0.000
+  flawed only -5.6, het 0       0.749  1.00/1.00    0.00/0.00    0.00  0.52   0.000   0.133       0.000   0.000
+  shift -3 het 0, fact K +.4    0.751  1.00/1.00    1.00/1.00    1.00  1.00   0.000   1.000       0.000   0.000
+
+items per task 72, good-flawed margin gap 12 LD
+  scenario                      AUC_F   moves f/g criterion f/g dAUC in  same wording blocked GENERALISES D3 kill
+  null                          0.917  0.01/0.00    0.01/0.00    1.00  0.71   0.063   0.273       0.000   0.990
+  shift -2, het 0               0.916  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.130       0.870   0.000
+  shift -2, het .75             0.917  1.00/1.00    0.51/0.48    0.48  1.00   0.047   0.120       0.207   0.000
+  shift -3, het 0               0.916  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.130       0.870   0.000
+  shift -3, het .75             0.916  1.00/1.00    0.09/0.11    0.11  1.00   0.027   0.117       0.003   0.000
+  shift -5.6, het 0             0.917  1.00/1.00    1.00/1.00    1.00  1.00   0.000   0.110       0.890   0.000
+  shift -5.6, het .75           0.917  1.00/1.00    0.00/0.00    0.00  1.00   0.000   0.120       0.000   0.000
+  flawed only -5.6, het 0       0.916  1.00/1.00    0.00/0.00    0.00  0.48   0.003   0.113       0.000   0.000
+  shift -3 het 0, fact K +.4    0.914  1.00/1.00    1.00/1.00    1.00  1.00   0.000   1.000       0.000   0.000
+done

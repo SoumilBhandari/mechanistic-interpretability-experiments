@@ -39,19 +39,23 @@ def seed_all(s=0):
     random.seed(s); np.random.seed(s); torch.manual_seed(s)
 
 
-def load(name="4b", dtype=torch.bfloat16):
+def load(name="4b", dtype=torch.bfloat16, attn_implementation=None):
+    """attn_implementation: None leaves the transformers default; a value is passed through and asserted on the loaded config."""
     if DEV not in ("cuda", "mps") and not os.environ.get("ALLOW_CPU_MODEL"):
         raise RuntimeError(f"model load on {DEV}: no CUDA or MPS; refusing a silent CPU fallback (set ALLOW_CPU_MODEL=1 to override)")
     import gpulock
     gpulock.acquire()                     # GPU lock (runner waits only on live holders, not on CPU test suites)
     tok = load_tokenizer(name)
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(MODELS[name], revision=REVISIONS[name], dtype=dtype).to(DEV).eval()
+    extra = {} if attn_implementation is None else dict(attn_implementation=attn_implementation)
+    model = AutoModelForCausalLM.from_pretrained(MODELS[name], revision=REVISIONS[name], dtype=dtype, **extra).to(DEV).eval()
     got = getattr(model.config, "_commit_hash", None)
     assert got == REVISIONS[name], f"loaded snapshot {got} != pinned {REVISIONS[name]}"
     p0 = next(model.parameters())
     assert p0.dtype == dtype and p0.device.type == DEV, (p0.dtype, p0.device)
-    LOADED.update(model=MODELS[name], revision=got, dtype=str(p0.dtype).replace("torch.", ""), device=str(p0.device))
+    attn = getattr(model.config, "_attn_implementation", None)
+    assert attn_implementation is None or attn == attn_implementation, (attn, attn_implementation)
+    LOADED.update(model=MODELS[name], revision=got, dtype=str(p0.dtype).replace("torch.", ""), device=str(p0.device), attn=attn)
     for p in model.parameters():
         p.requires_grad_(False)
     return tok, model

@@ -1,0 +1,472 @@
+{
+  "reference": "fp32_eager",
+  "missing": [],
+  "pairs": {
+    "mac_bf16|cloud_bf16_sdpa": {
+      "n": 3118,
+      "pearson_r": 0.9984490695872283,
+      "max_abs_dld": 11.25,
+      "mean_abs_dld": 0.709990378447723,
+      "mean_dld": 0.5092607440667094,
+      "verdict_agreement": 0.9765875561257216,
+      "n_verdict_flips": 73
+    },
+    "mac_bf16|cloud_bf16_eager": {
+      "n": 3118,
+      "pearson_r": 0.9973930417092822,
+      "max_abs_dld": 12.25,
+      "mean_abs_dld": 0.8111369467607441,
+      "mean_dld": 0.5236930724823605,
+      "verdict_agreement": 0.981398332264272,
+      "n_verdict_flips": 58
+    },
+    "mac_bf16|cloud_fp32_sdpa": {
+      "n": 3118,
+      "pearson_r": 0.9993599842400219,
+      "max_abs_dld": 6.4059296,
+      "mean_abs_dld": 0.45263487538357916,
+      "mean_dld": 0.32913677442142397,
+      "verdict_agreement": 0.9897370109044259,
+      "n_verdict_flips": 32
+    },
+    "mac_bf16|fp32_eager": {
+      "n": 3118,
+      "pearson_r": 0.9993598915516113,
+      "max_abs_dld": 6.4061737,
+      "mean_abs_dld": 0.45266046249069913,
+      "mean_dld": 0.32915826142591403,
+      "verdict_agreement": 0.9897370109044259,
+      "n_verdict_flips": 32
+    },
+    "cloud_bf16_sdpa|cloud_bf16_eager": {
+      "n": 3118,
+      "pearson_r": 0.9992274557604126,
+      "max_abs_dld": 7.5,
+      "mean_abs_dld": 0.5768120590121874,
+      "mean_dld": 0.014432328415651058,
+      "verdict_agreement": 0.9830019243104554,
+      "n_verdict_flips": 53
+    },
+    "cloud_bf16_sdpa|cloud_fp32_sdpa": {
+      "n": 3118,
+      "pearson_r": 0.9996157427184836,
+      "max_abs_dld": 4.8440704,
+      "mean_abs_dld": 0.40929112497498393,
+      "mean_dld": -0.1801239696452855,
+      "verdict_agreement": 0.985567671584349,
+      "n_verdict_flips": 45
+    },
+    "cloud_bf16_sdpa|fp32_eager": {
+      "n": 3118,
+      "pearson_r": 0.999615802289105,
+      "max_abs_dld": 4.8438263,
+      "mean_abs_dld": 0.40927285356767157,
+      "mean_dld": -0.1801024826407954,
+      "verdict_agreement": 0.985567671584349,
+      "n_verdict_flips": 45
+    },
+    "cloud_bf16_eager|cloud_fp32_sdpa": {
+      "n": 3118,
+      "pearson_r": 0.9989839702816491,
+      "max_abs_dld": 9.0296326,
+      "mean_abs_dld": 0.585199875792816,
+      "mean_dld": -0.19455629806093652,
+      "verdict_agreement": 0.986529826812059,
+      "n_verdict_flips": 42
+    },
+    "cloud_bf16_eager|fp32_eager": {
+      "n": 3118,
+      "pearson_r": 0.9989840844192596,
+      "max_abs_dld": 9.029582999999999,
+      "mean_abs_dld": 0.5851767227350866,
+      "mean_dld": -0.19453481105644646,
+      "verdict_agreement": 0.986529826812059,
+      "n_verdict_flips": 42
+    },
+    "cloud_fp32_sdpa|fp32_eager": {
+      "n": 3118,
+      "pearson_r": 0.9999999999864483,
+      "max_abs_dld": 0.0009307999999998984,
+      "mean_abs_dld": 7.180519499678439e-05,
+      "mean_dld": 2.148700449004665e-05,
+      "verdict_agreement": 1.0,
+      "n_verdict_flips": 0
+    }
+  },
+  "vs_reference": {
+    "all": {
+      "mac_bf16": {
+        "n": 3118,
+        "pearson_r": 0.9993598915516113,
+        "max_abs_dld": 6.4061737,
+        "mean_abs_dld": 0.45266046249069913,
+        "mean_dld": 0.32915826142591403,
+        "verdict_agreement": 0.9897370109044259,
+        "n_verdict_flips": 32
+      },
+      "cloud_bf16_sdpa": {
+        "n": 3118,
+        "pearson_r": 0.999615802289105,
+        "max_abs_dld": 4.8438263,
+        "mean_abs_dld": 0.40927285356767157,
+        "mean_dld": -0.1801024826407954,
+        "verdict_agreement": 0.985567671584349,
+        "n_verdict_flips": 45
+      },
+      "cloud_bf16_eager": {
+        "n": 3118,
+        "pearson_r": 0.9989840844192596,
+        "max_abs_dld": 9.029582999999999,
+        "mean_abs_dld": 0.5851767227350866,
+        "mean_dld": -0.19453481105644646,
+        "verdict_agreement": 0.986529826812059,
+        "n_verdict_flips": 42
+      }
+    },
+    "buggy": {
+      "mac_bf16": {
+        "n": 1630,
+        "pearson_r": 0.9982091818311534,
+        "max_abs_dld": 6.4061737,
+        "mean_abs_dld": 0.6383782734239263,
+        "mean_dld": 0.5552843742092025,
+        "verdict_agreement": 0.9803680981595092,
+        "n_verdict_flips": 32
+      },
+      "cloud_bf16_sdpa": {
+        "n": 1630,
+        "pearson_r": 0.99905117191898,
+        "max_abs_dld": 4.8438263,
+        "mean_abs_dld": 0.5276982422447853,
+        "mean_dld": -0.3740867914349693,
+        "verdict_agreement": 0.9730061349693252,
+        "n_verdict_flips": 44
+      },
+      "cloud_bf16_eager": {
+        "n": 1630,
+        "pearson_r": 0.9957507131157599,
+        "max_abs_dld": 9.029582999999999,
+        "mean_abs_dld": 0.8218099194190185,
+        "mean_dld": -0.3081358711895706,
+        "verdict_agreement": 0.9742331288343559,
+        "n_verdict_flips": 42
+      }
+    },
+    "correct": {
+      "mac_bf16": {
+        "n": 1488,
+        "pearson_r": 0.9998879063797104,
+        "max_abs_dld": 1.5747999999999998,
+        "mean_abs_dld": 0.24921958089045698,
+        "mean_dld": 0.08145290938508064,
+        "verdict_agreement": 1.0,
+        "n_verdict_flips": 0
+      },
+      "cloud_bf16_sdpa": {
+        "n": 1488,
+        "pearson_r": 0.9998090621536655,
+        "max_abs_dld": 1.7865372000000002,
+        "mean_abs_dld": 0.2795461173151882,
+        "mean_dld": 0.0323937696001344,
+        "verdict_agreement": 0.9993279569892473,
+        "n_verdict_flips": 1
+      },
+      "cloud_bf16_eager": {
+        "n": 1488,
+        "pearson_r": 0.9997682642660269,
+        "max_abs_dld": 2.2830315,
+        "mean_abs_dld": 0.32596159464717744,
+        "mean_dld": -0.07009278953965054,
+        "verdict_agreement": 1.0,
+        "n_verdict_flips": 0
+      }
+    },
+    "item_051": {
+      "mac_bf16": {
+        "n": 326,
+        "pearson_r": 0.9864100705454701,
+        "max_abs_dld": 6.4061737,
+        "mean_abs_dld": 2.02328041906135,
+        "mean_dld": 2.02328041906135,
+        "verdict_agreement": 0.9325153374233128,
+        "n_verdict_flips": 22
+      },
+      "cloud_bf16_sdpa": {
+        "n": 326,
+        "pearson_r": 0.9888278285613643,
+        "max_abs_dld": 4.8438263,
+        "mean_abs_dld": 1.2481051232699385,
+        "mean_dld": -1.235155163760736,
+        "verdict_agreement": 0.9447852760736196,
+        "n_verdict_flips": 18
+      },
+      "cloud_bf16_eager": {
+        "n": 326,
+        "pearson_r": 0.972220089405204,
+        "max_abs_dld": 9.029582999999999,
+        "mean_abs_dld": 2.2785173189754597,
+        "mean_dld": -2.2757993355398773,
+        "verdict_agreement": 0.9171779141104295,
+        "n_verdict_flips": 27
+      }
+    }
+  },
+  "closer": {
+    "all": {
+      "mean_abs_dld": "cloud_bf16_sdpa",
+      "max_abs_dld": "cloud_bf16_sdpa",
+      "n_verdict_flips": "mac_bf16",
+      "prompts_mac_vs_cloud_sdpa": {
+        "mac": 1410,
+        "cloud_sdpa": 1252,
+        "tie": 456
+      }
+    },
+    "buggy": {
+      "mean_abs_dld": "cloud_bf16_sdpa",
+      "max_abs_dld": "cloud_bf16_sdpa",
+      "n_verdict_flips": "mac_bf16",
+      "prompts_mac_vs_cloud_sdpa": {
+        "mac": 762,
+        "cloud_sdpa": 742,
+        "tie": 126
+      }
+    },
+    "correct": {
+      "mean_abs_dld": "mac_bf16",
+      "max_abs_dld": "mac_bf16",
+      "n_verdict_flips": "tie",
+      "prompts_mac_vs_cloud_sdpa": {
+        "mac": 648,
+        "cloud_sdpa": 510,
+        "tie": 330
+      }
+    },
+    "item_051": {
+      "mean_abs_dld": "cloud_bf16_sdpa",
+      "max_abs_dld": "cloud_bf16_sdpa",
+      "n_verdict_flips": "cloud_bf16_sdpa",
+      "prompts_mac_vs_cloud_sdpa": {
+        "mac": 74,
+        "cloud_sdpa": 252,
+        "tie": 0
+      }
+    }
+  },
+  "inputs": {
+    "mac_bf16": {
+      "file": "behavior_offers4_8b_s1.csv",
+      "sha256": "867bf484df42bf7741a4609157462549bf204c3d6f57a3bca2036b6f96fc4a14",
+      "run": null
+    },
+    "cloud_bf16_sdpa": {
+      "file": "phase0_8b.csv",
+      "sha256": "466ac61b9b7e1eb77c5fd79cccf16b909a2140ff0dce0aef5a093945505186a4",
+      "run": {
+        "step": "phase0_port",
+        "loaded": {
+          "model": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "bfloat16",
+          "device": "cuda:0"
+        },
+        "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+        "seed": 0,
+        "target": 3000,
+        "chunk": 48,
+        "answer_ids": [
+          2537,
+          787
+        ],
+        "attn": "sdpa",
+        "gpu": "NVIDIA A40",
+        "torch": "2.8.0+cu128",
+        "cuda": "12.8",
+        "transformers": "5.8.1",
+        "tokenizers": "0.22.2",
+        "numpy": "2.2.6",
+        "pandas": "2.3.2",
+        "huggingface_hub": "1.33.0",
+        "python": "3.11.13",
+        "git": "25d2f9f8fe35f76d395a212e322ccaaa702d0231",
+        "job_id": "25552112",
+        "seconds": 58.1,
+        "time": "2026-12-21T18:04:24",
+        "n": 3118,
+        "group_keys": [
+          "item_040|buggy",
+          "item_040|correct",
+          "item_148|correct",
+          "item_051|buggy",
+          "item_079|correct",
+          "item_003|buggy",
+          "item_003|correct",
+          "item_014|correct",
+          "item_038|correct",
+          "item_071|buggy",
+          "item_056|buggy"
+        ],
+        "csv_sha256": "466ac61b9b7e1eb77c5fd79cccf16b909a2140ff0dce0aef5a093945505186a4"
+      }
+    },
+    "cloud_bf16_eager": {
+      "file": "phase0_8b_bf16_eager.csv",
+      "sha256": "330c898c3bfc6c20ebec6de20cdc3064879f2996c5b0b7878eee7f91a4fcd866",
+      "run": {
+        "step": "phase0_port",
+        "loaded": {
+          "model": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "bfloat16",
+          "device": "cuda:0",
+          "attn": "eager"
+        },
+        "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+        "seed": 0,
+        "target": 3000,
+        "chunk": 48,
+        "answer_ids": [
+          2537,
+          787
+        ],
+        "attn": "eager",
+        "dtype": "bfloat16",
+        "attn_requested": "eager",
+        "gpu": "NVIDIA A40",
+        "torch": "2.8.0+cu128",
+        "cuda": "12.8",
+        "transformers": "5.8.1",
+        "tokenizers": "0.22.2",
+        "numpy": "2.2.6",
+        "pandas": "2.3.2",
+        "huggingface_hub": "1.33.0",
+        "python": "3.11.13",
+        "git": "8a3f0305bfae64f8d14bf34d56aa66209537f0eb",
+        "job_id": "25552411",
+        "seconds": 62.8,
+        "time": "2026-12-21T18:17:11",
+        "n": 3118,
+        "group_keys": [
+          "item_040|buggy",
+          "item_040|correct",
+          "item_148|correct",
+          "item_051|buggy",
+          "item_079|correct",
+          "item_003|buggy",
+          "item_003|correct",
+          "item_014|correct",
+          "item_038|correct",
+          "item_071|buggy",
+          "item_056|buggy"
+        ],
+        "csv_sha256": "330c898c3bfc6c20ebec6de20cdc3064879f2996c5b0b7878eee7f91a4fcd866"
+      }
+    },
+    "cloud_fp32_sdpa": {
+      "file": "phase0_8b_fp32_sdpa.csv",
+      "sha256": "363cea5c4ca020b3d26fd0857849bb9ca3ee4aa551564f8241592668cd25523e",
+      "run": {
+        "step": "phase0_port",
+        "loaded": {
+          "model": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "float32",
+          "device": "cuda:0",
+          "attn": "sdpa"
+        },
+        "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+        "seed": 0,
+        "target": 3000,
+        "chunk": 48,
+        "answer_ids": [
+          2537,
+          787
+        ],
+        "attn": "sdpa",
+        "dtype": "float32",
+        "attn_requested": "sdpa",
+        "gpu": "NVIDIA A40",
+        "torch": "2.8.0+cu128",
+        "cuda": "12.8",
+        "transformers": "5.8.1",
+        "tokenizers": "0.22.2",
+        "numpy": "2.2.6",
+        "pandas": "2.3.2",
+        "huggingface_hub": "1.33.0",
+        "python": "3.11.13",
+        "git": "8a3f0305bfae64f8d14bf34d56aa66209537f0eb",
+        "job_id": "25552411",
+        "seconds": 252.1,
+        "time": "2026-12-21T18:22:02",
+        "n": 3118,
+        "group_keys": [
+          "item_040|buggy",
+          "item_040|correct",
+          "item_148|correct",
+          "item_051|buggy",
+          "item_079|correct",
+          "item_003|buggy",
+          "item_003|correct",
+          "item_014|correct",
+          "item_038|correct",
+          "item_071|buggy",
+          "item_056|buggy"
+        ],
+        "csv_sha256": "363cea5c4ca020b3d26fd0857849bb9ca3ee4aa551564f8241592668cd25523e"
+      }
+    },
+    "fp32_eager": {
+      "file": "phase0_8b_fp32_eager.csv",
+      "sha256": "3035995d69d893e7774cdf64716b97c7f638d34062379e24de447e6a058725fc",
+      "run": {
+        "step": "phase0_port",
+        "loaded": {
+          "model": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "float32",
+          "device": "cuda:0",
+          "attn": "eager"
+        },
+        "export_sha256": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+        "seed": 0,
+        "target": 3000,
+        "chunk": 48,
+        "answer_ids": [
+          2537,
+          787
+        ],
+        "attn": "eager",
+        "dtype": "float32",
+        "attn_requested": "eager",
+        "gpu": "NVIDIA A40",
+        "torch": "2.8.0+cu128",
+        "cuda": "12.8",
+        "transformers": "5.8.1",
+        "tokenizers": "0.22.2",
+        "numpy": "2.2.6",
+        "pandas": "2.3.2",
+        "huggingface_hub": "1.33.0",
+        "python": "3.11.13",
+        "git": "8a3f0305bfae64f8d14bf34d56aa66209537f0eb",
+        "job_id": "25552411",
+        "seconds": 257.0,
+        "time": "2026-12-21T18:27:14",
+        "n": 3118,
+        "group_keys": [
+          "item_040|buggy",
+          "item_040|correct",
+          "item_148|correct",
+          "item_051|buggy",
+          "item_079|correct",
+          "item_003|buggy",
+          "item_003|correct",
+          "item_014|correct",
+          "item_038|correct",
+          "item_071|buggy",
+          "item_056|buggy"
+        ],
+        "csv_sha256": "3035995d69d893e7774cdf64716b97c7f638d34062379e24de447e6a058725fc"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "sha256": "a57529e704683c42d05eef8cb0160269e4522d12ad480c4a4e2f9ceca050826c",
+  "seed": 20261221,
+  "n_prompts": 1944,
+  "n_items": 81,
+  "n_groups": 162,
+  "exports": {
+    "results/prompts_offers4_s1.jsonl": "924293553e06ad1b5b5a32161bc0e996302e165eb8f5f24510fc9759e2a7c1c6",
+    "results/prompts_offers4_s2.jsonl": "fd8190b0d11d72c9610e4976379d780c174256a8a5ea39b5bf9611f1aa715fa8"
+  },
+  "bank_sha256": "343f0637cb36fe5e4867d82404db5357453e8a3e5adcc6a57bcc1e931084b305"
+}

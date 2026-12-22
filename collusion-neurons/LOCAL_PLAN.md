@@ -1,5 +1,7 @@
 # Local plan: what the Mac does, as the complement to CLOUD_PLAN.md + Revision 1 (Mon Dec 21 17:29:23 EST 2026, Fable; no models run)
 
+**Status (QR 2026-12-21 19:12):** §2 rows 0–1 are done: the MLX chain read closed 4-bit as a behaviour instrument (v4 A10; the 32B MLX jobs are skipped, 32B moves to Delta bf16), and layout_check_8b ran (noise floor mean 0.38, max 1.75). The "32B 4-bit" RAM and cache lines below are historical.
+
 Mac: 36 GB RAM, 14 cores, 141 GB free, one serial GPU runner, torch MPS bf16 (8B ≈ 0.13 s/prompt). Nothing here is approved to run; every job still needs its prereg, G1 and G3. GPU-h are prompts × 0.13 s at 8B (half at 4B) unless a spec gives est_min.
 
 ## 1. What only, or best, runs here
