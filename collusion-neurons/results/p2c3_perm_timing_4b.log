@@ -1,0 +1,16 @@
+src/p2c3_perm.py: OK
+src/discover_decision.py: OK
+src/causal.py: OK
+PREREG_P2_CHANGE3.md: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/intervene.py: OK
+src/prompts.py: OK
+data/items.json: OK
+data/split.json: OK
+results/behavior_4b.csv: OK
+[s1 discover] ENV=review .venv/bin/python src/discover_decision.py 4b --out-tag p2c3_perm_s1 --from-behavior results/synthetic/p2c3_perm_s1_behavior.csv
+   371.4s
+[s1 causal] ENV=review .venv/bin/python src/causal.py 4b --rank-file decision_4b_p2c3_perm_s1.pt --methods decision_attr_msg --ks 30 --ivs meanabl --no-label --per-item 3 --draws 0 --region suffix --tag p2c3_perm_s1
+   219.8s
+full cycle wall seconds: n=1 mean=591 max=591

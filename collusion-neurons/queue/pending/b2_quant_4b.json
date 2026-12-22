@@ -1,6 +1,6 @@
 {
  "id": "b2_quant_4b",
- "priority": 58,
+ "priority": 49,
  "deps": [
   "b2_convert_q4gs32",
   "b2_smoke_4b"

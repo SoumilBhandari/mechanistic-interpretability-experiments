@@ -55,3 +55,40 @@ A missing or duplicated row in a grid you use is an error.
 | `verdict_start` | per `jtask`: share of generations in cell `R` that start with a verdict word |
 | `manifest_ok` | true if every scope assert of the run passed |
 | `planned_T` | per `jtask`: planned number of confirm items (planning numbers only) |
+
+## QA item files (`items_qa_design.json`, `items_qa_confirm.json`)
+
+**Licence: CC BY-NC 3.0.** The questions and answers come from SciQ (`allenai/sciq`, revision
+`2c94ad3e1aafab77146f384e23536f97a4849815`). The item files and key-check sheets hold that text, so any release of them,
+or of items derived from them, is **non-commercial (NC)** and must attribute SciQ. JSON has no comments: the licence is
+the `source` key at the top of each item file.
+
+Built by `src/paper_c_qa.py build` (deterministic, no model). Design = 40 questions from `train`; confirm = 232 (code's
+confirm N before the AST drop, while the projected core cost fits the 28 GPU-h cap; else 150) from `validation` + `test`,
+none of whose questions occurs in `train`. Each item has `item` (string id, `sciq-` + 16 hex of
+sha256 of the question), `good` (keyed answer) and `bad` (one shipped distractor picked by sha), both as
+`Question: ...` / `Proposed answer: ...`. All text has whitespace runs collapsed and invisible format characters
+(SciQ's U+200B) removed; Answer text (not the question) is normalised the same way in good and bad, design and confirm (ruling 15(b)): every word
+is lower-cased unless it has two or more upper-case letters (acronyms, kept exactly), and `' s` / `’ s` becomes `'s`.
+Words with one capital are lowered too, so `pH` ships as `ph`. Questions with either answer's words in them are dropped.
+No support text.
+
+**Disclosed, not altered:**
+- Answers ending in -s (confirm, 232 each): good 73, bad 60. This is natural language (ruling 15(b)).
+- 11 of 232 confirm questions are close paraphrases of a SciQ train question (word overlap >= 0.7); none is close to
+  the 40 design items. Ruling 15(c) gives a maximum of 0.23 against design; its overlap definition is not recorded, and
+  plain Jaccard on normalised words gives 11 (matching) and a maximum of 0.43 against design.
+
+`qa_surface_baseline.json` (descriptive): a character-n-gram logistic classifier of good vs bad from the answer text
+alone, trained on design, AUC on confirm; flagged if above 0.75. `difficulty` (design only) is null until there are
+design-block scores. Filter counts: `qa_filter_log.json`.
+
+The committed key-check sheets and answers were read on the first design set (commit bb87dc8). One item was later dropped
+by the answer-in-question filter; its replacement (sciq-3dde2babefced00b) was read by 2 fresh readers on one-item
+sheets, both versions agreeing with the key (`qa_key_check_answers_c.json`; totals good 1/31 disagree, bad 0/31).
+`build` never overwrites the sheets.
+
+Key check: give `qa_key_check_sheet.json` (40 entries) and `qa_key_check_sheet_b.json` (20 entries) each to a reader
+that has not seen the other sheet, the item files or `qa_key_check_key.json`; then
+`src/paper_c_qa.py keycheck ANSWERS.json ...`. Disagreement on good items estimates the key error rate (it also
+includes the reader's own errors).

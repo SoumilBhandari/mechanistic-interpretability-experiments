@@ -23,5 +23,15 @@
     "Release ONLY after the wording read: (1) THREE independent blind readers each get data/b8p0/wording_blind_sheet.json only and write wording_blind_answers_r1.json, _r2.json, _r3.json; commit all three; (2) .venv/bin/python src/b8p0_build.py wordings; commit wordings_final.json. The job refuses otherwise (and a refusal skips every dependent job).",
     "est: worst case 376 tasks x 3 S x 2 models plus reloads and CPU eligibility. Rates: measured (results/b8p0_rates_qwen.json).",
     "Fails (SystemExit) if 378 tasks give < 20 calibration tasks."
+  ],
+  "started": "2026-12-22T08:20:47",
+  "commit": "4e16f2d73fb092666f547d6ca3a967964d1def47",
+  "runner_pid": 79683,
+  "pid": 99143,
+  "finished": "2026-12-22T10:46:00",
+  "exit": 1,
+  "seconds": 8713.3,
+  "missing_outputs": [
+    "data/b8p0/bank_stageA.json"
   ]
 }

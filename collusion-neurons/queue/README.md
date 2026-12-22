@@ -30,3 +30,4 @@ Status: `.venv/bin/python scripts/runner.py --status`. Every event is in `queue/
   inside the job also carries `job_id` and `run_commit`.
 - After each job: `done/` or `failed/` gets the spec and `<id>.metrics.json` (exit code, seconds, sha256 of outputs).
   Then one commit is made.
+- cancelled/: specs withdrawn by a ruling (the runner never reads this folder). 2026-12-22: the B8′-0 main grid, scoring and analysis (stage A stopped on yield; advisor ruling).

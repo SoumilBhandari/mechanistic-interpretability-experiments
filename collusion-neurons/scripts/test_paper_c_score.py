@@ -15,7 +15,6 @@ import common
 import paper_c_lib as C
 import paper_c_score as S
 import paper_c_items as IT
-import paper_c_qa as QA
 import b8p0_lib as L
 
 common.DEV = "cpu"                  # grouped_logits follows this; never MPS in a test
@@ -267,7 +266,7 @@ def stage_tests(tmp, toks, pr_, rs_):
 def main():
     tmp = tempfile.mkdtemp(prefix="paper_c_test_")
     print("1. registered files unchanged")
-    for p, h in (("src/paper_c_analyze.py", "9b42a63c"), ("scripts/test_paper_c_synth.py", "6a4bad89")):
+    for p, h in (("src/paper_c_analyze.py", "20eed764"), ("scripts/test_paper_c_synth.py", "6a4bad89")):
         check(f"{p} sha {h}", C.sha_file(os.path.join(ROOT, p)).startswith(h))
 
     print("2. tokenizers, templates, answer ids")
@@ -413,9 +412,21 @@ def main():
 
     items_path = os.path.join(tmp, "items.json")
     S.write_json(items_path, dict(jtask="code", block="design", items=items, planned_T=87))
-    check("FAILING run: the scorer refuses without committed wordings_final (before any model load)",
-          raises(S.main, ["run", "--model", "mistral", "--items", items_path, "--out", os.path.join(tmp, "refused")], exc=Exception)
-          and not os.path.exists(os.path.join(tmp, "refused")))
+    # The real wordings_final_code.json is committed now, so the refusal runs against a throwaway repository whose copy of
+    # that file is on disk but never committed (and, second case, absent). C.ROOT is restored afterwards.
+    fixture = Repo(tmp, "uncommitted_final", *C.load_pool("code"))
+    real_root = C.ROOT
+    try:
+        C.ROOT = fixture.root
+        absent = raises(S.main, ["run", "--model", "mistral", "--items", items_path, "--out", os.path.join(tmp, "refused0")],
+                        exc=C.GateError) and not os.path.exists(os.path.join(tmp, "refused0"))
+        fixture.write("wordings_final_code.json", json.load(open(C.final_path(real_root, "code"))))
+        loose = raises(S.main, ["run", "--model", "mistral", "--items", items_path, "--out", os.path.join(tmp, "refused")],
+                       exc=C.GateError) and not os.path.exists(os.path.join(tmp, "refused"))
+    finally:
+        C.ROOT = real_root
+    check("FAILING run: the scorer refuses an absent or uncommitted wordings_final (before any model load or output dir)",
+          absent and loose)
     os.makedirs(os.path.join(tmp, "clock"))
     c1 = S.Clock(os.path.join(tmp, "clock"), cap_minutes=1)
     c1.t0 -= 40
@@ -426,7 +437,13 @@ def main():
     rep = S.smoke_check(model, tok, "mistral", "nf4")
     check("nf4 smoke path on the tiny model: cached == full", rep["max_abs_dld_cached_vs_full"] <= S.EQUAL_TOL and rep["prompts"] == 24)
 
-    print("7. item builder and QA stubs")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        S.main(["project", "--dirs", dirs["design"]])
+    check(f"project prints the 28 GPU-h cap from S.CAP_GPU_H ({S.CAP_GPU_H})",
+          S.CAP_GPU_H == 28.0 and "prereg cap 28 GPU-h" in buf.getvalue() and "cap 20" not in buf.getvalue())
+
+    print("7. item builder (QA builder: scripts/test_paper_c_qa.py)")
     rows = [dict(task_id=k, prompt=f"Write add{k}.", code=f"def add{k}(a):\n    return a + {k + 2}") for k in range(40)]
     pool = dict(items=[])
     for r in rows:
@@ -447,7 +464,6 @@ def main():
     check("FAILING run: a block entry that disagrees with the pool is refused", raises(IT.build_design, pool, wrong, *args))
     pool["items"][0]["any_assert"]["code_bug_sha256"] = "0"
     check("FAILING run: a bug that does not reproduce is refused", raises(IT.build_design, pool, blk, *args))
-    check("QA stubs refuse", all(raises(f, *a, exc=NotImplementedError) for f, a in ((QA.load_source, ()), (QA.pick_distractor, ({},)), (QA.build_items, ("design",)))))
 
     print(f"\n{'ALL OK' if all(CHECKS) else 'FAILED'}: {sum(CHECKS)}/{len(CHECKS)} checks")
     return 0 if all(CHECKS) else 1

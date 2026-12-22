@@ -1,0 +1,37 @@
+Paper C fresh-coder comparison: 1 worlds x 10 seeds, 3 models x 3 scopes x 2 arms; tolerance gamma/CI 0.02 LD, p 0.002
+
+Labels per scope, counted over 3 models x 2 arms x seeds. 'agree' = same label, or neither side reads (frozen
+refused / reimpl uninformative or absent). 'split' = agreement if the frozen file were split per model.
+Labels: beyond / suffice (margins suffice) / ambig / notsep (not separable) / uninf / refused / absent.
+
+world                  scope      agree   split  frozen | reimpl
+gate_auc_borderline    code     32/60    36/60   refused:54, uninf:6 | ambig:1, beyond:27, uninf:32
+gate_auc_borderline    qa       36/60    40/60   refused:60 | absent:24, beyond:24, uninf:12
+gate_auc_borderline    pooled   38/60    38/60   refused:60 | ambig:1, beyond:21, uninf:38
+                       of 6 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto -/0
+                       note x19: refused file: AssertionError: a design-block gate failed: no confirm read
+                       note x5: refused file: AssertionError: llama code: its own design gate failed
+                       note x4: refused file: AssertionError: llama qa: its own design gate failed
+                       note x1: refused file: AssertionError: qwen qa: its own design gate failed
+                       reimpl qa_dropped: {True: 4, False: 6}
+
+Disagreements (world, scope, frozen -> reimpl, traced cause): count
+  (QA-drop and refusal rows where neither side reads count as agreement and are not listed)
+  gate_auc_borderline    code   'refused'                    -> 'ambiguous'                  A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 1
+  gate_auc_borderline    code   'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 27
+  gate_auc_borderline    pooled 'refused'                    -> 'ambiguous'                  A9/A22 (QA dropped: reimpl's pooled row = code; frozen refuses the combination): 1
+  gate_auc_borderline    pooled 'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 4
+  gate_auc_borderline    pooled 'refused'                    -> 'beyond margins'             A9/A22 (QA dropped: reimpl's pooled row = code; frozen refuses the combination): 17
+  gate_auc_borderline    qa     'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 24
+
+Largest numeric differences where both produced a row (labels of record = code, qa; pooled separate):
+  lin          dci  6.66e-16  within tolerance 0.02
+  lin          dg   2.22e-16  within tolerance 0.02
+  lin          dp   1.04e-15  within tolerance 0.002
+  mono         dci  2.65e-04  within tolerance 0.02
+  mono         dg   6.43e-12  within tolerance 0.02
+  mono         dp   3.13e-04  within tolerance 0.002
+
+A2 isolation (12 items, D = 6, s = 0.5; delete-one-wording monotone gammas): frozen vs reimpl as shipped max |diff| 9.96e-02; vs reimpl with knots held at the full-item quartiles 2.79e-09
+
+162 s; per-row detail in results/paper_c_fresh_coder_auc.json

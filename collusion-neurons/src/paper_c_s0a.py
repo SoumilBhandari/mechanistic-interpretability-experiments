@@ -85,7 +85,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(allow_abbrev=False)
     ap.add_argument("--stage-a-ids", default="", help="B8'-0 stage A calibration task ids, comma separated (ids only)")
     ap.add_argument("--crosscheck", action="store_true")
+    ap.add_argument("--final-no-stage-a", action="store_true",
+                    help="advisor 2026-12-22: B8'-0 stopped before calibration, so no stage A ids; the block is final as smoke + top-up")
     a = ap.parse_args(argv)
+    assert not (a.final_no_stage_a and a.stage_a_ids), "--final-no-stage-a excludes --stage-a-ids"
     stage_a = [int(x) for x in a.stage_a_ids.split(",") if x]
     toks = {m: L.load_tokenizer(m) for m in L.MODELS}
     rows = L.load_mbpp()              # sha256(str(task_id)) order, without L.EXCLUDED_TASKS
@@ -143,7 +146,9 @@ def main(argv=None):
     assert len(block) == DESIGN_SIZE or len(block) > DESIGN_SIZE and all(source[t] != ["sha_topup"] for t in source)
     assert not set(source) & set(confirm)
     L.write_json(os.path.join(OUT, "design_block.json"), dict(
-        status="stage A ids included" if stage_a else "provisional: B8'-0 stage A calibration ids not yet fixed",
+        status=("stage A ids included" if stage_a else
+                "final: no stage A ids (B8'-0 stopped at stage A on yield before any scoring; advisor ruling 2026-12-22), smoke + sha top-up"
+                if a.final_no_stage_a else "provisional: B8'-0 stage A calibration ids not yet fixed"),
         unit="item = one task with its one verified bug (bad and good version)",
         design_doc_sha256=meta["design_doc_sha256"], prereg_sha256=L.sha_file(PREREG),
         builder_sha256=meta["builder_sha256"], pool_sha256=L.sha_file(pool_path), design_size=DESIGN_SIZE,

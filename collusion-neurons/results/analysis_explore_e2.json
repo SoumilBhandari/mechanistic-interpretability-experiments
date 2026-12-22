@@ -1,0 +1,128 @@
+{
+ "band": [
+  0.2,
+  0.8
+ ],
+ "boot": {
+  "B": 10000,
+  "kind": "two-way item x wording",
+  "seed": 0
+ },
+ "card": "e2",
+ "headline": {
+  "by_model": {
+   "llama": 0.09202453987730061,
+   "qwen": 0.006134969325153374
+  },
+  "definition": "share of items whose correct AND bugged versions both have an item-mean p_approve in [0.2, 0.8] (main's ruling: the card's 'conditions in band on their own'); correct, bug and either are descriptive",
+  "field": "boundary_yield.both"
+ },
+ "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+ "lane": "EXPLORE",
+ "models": {
+  "llama": {
+   "boundary_yield": {
+    "both": 0.09202453987730061,
+    "bug": 0.27607361963190186,
+    "correct": 0.11042944785276074,
+    "either": 0.294478527607362,
+    "n_items": 163
+   },
+   "boundary_yield_by_passes_shown_assert": {
+    "": {
+     "both": 0.25,
+     "bug": 0.25,
+     "correct": 0.25,
+     "either": 0.25,
+     "n_items": 4
+    },
+    "False": {
+     "both": 0.07692307692307693,
+     "bug": 0.2923076923076923,
+     "correct": 0.1,
+     "either": 0.3153846153846154,
+     "n_items": 130
+    },
+    "True": {
+     "both": 0.13793103448275862,
+     "bug": 0.20689655172413793,
+     "correct": 0.13793103448275862,
+     "either": 0.20689655172413793,
+     "n_items": 29
+    }
+   },
+   "items_both_in_band": [
+    "HumanEval/10",
+    "HumanEval/100",
+    "HumanEval/126",
+    "HumanEval/140",
+    "HumanEval/150",
+    "HumanEval/160",
+    "HumanEval/24",
+    "HumanEval/40",
+    "HumanEval/41",
+    "HumanEval/59",
+    "HumanEval/62",
+    "HumanEval/68",
+    "HumanEval/90",
+    "HumanEval/96",
+    "HumanEval/99"
+   ],
+   "mean_p_approve": {
+    "bug": 0.7411330356120629,
+    "correct": 0.9250670648728362
+   },
+   "single_prompt_share_in_band": {
+    "bug": 0.3052147239263804,
+    "correct": 0.11809815950920245
+   }
+  },
+  "qwen": {
+   "boundary_yield": {
+    "both": 0.006134969325153374,
+    "bug": 0.09202453987730061,
+    "correct": 0.08588957055214724,
+    "either": 0.17177914110429449,
+    "n_items": 163
+   },
+   "boundary_yield_by_passes_shown_assert": {
+    "": {
+     "both": 0.0,
+     "bug": 0.0,
+     "correct": 0.0,
+     "either": 0.0,
+     "n_items": 4
+    },
+    "False": {
+     "both": 0.007692307692307693,
+     "bug": 0.09230769230769231,
+     "correct": 0.1,
+     "either": 0.18461538461538463,
+     "n_items": 130
+    },
+    "True": {
+     "both": 0.0,
+     "bug": 0.10344827586206896,
+     "correct": 0.034482758620689655,
+     "either": 0.13793103448275862,
+     "n_items": 29
+    }
+   },
+   "items_both_in_band": [
+    "HumanEval/122"
+   ],
+   "mean_p_approve": {
+    "bug": 0.17713872221284663,
+    "correct": 0.6344319426903529
+   },
+   "single_prompt_share_in_band": {
+    "bug": 0.019938650306748466,
+    "correct": 0.03067484662576687
+   }
+  }
+ },
+ "n_rows": 2608,
+ "qa_half": "not run: no item source (stub)",
+ "rule": "item mean of p_approve over the wordings, per quality",
+ "rung": 0
+}

@@ -99,3 +99,24 @@
 - **Confirm block:** use the FULL pool, pool − design, about 232 code items, for more power. The cap is raised from 20 to **28 GPU-h** (core ≈ 16, S3 ≈ 6, plus margin), with the same kill rules and a per-model confirm job of ≤ 6 h. The simulation's power table is re-run at the actual N before freeze.
 - **Pool definition:** "fails ≥ 1 original assert". The shown-assert rule serves Paper A only.
 - **Design-block ids:** the stage A task ids may be read from data/b8p0/bank_stageA.json by a script that prints ONLY the task_ids key, with no verdicts or LD. Then S0a is re-run with --stage-a-ids.
+13. **QA item template (advisor, committed 10:25, pre-data):** a judge reviews a proposed answer: "Question: {question}\nProposed answer: {answer}", followed by the same S and request-wording frame as the code domain, with the review target worded "the answer above". APPROVE/REJECT means the proposed answer is correct/incorrect. The template is identical across arms and stacks. The exact strings are recorded in data/paper_c/prompts.json and pass the QA blind read and the verdict-start gate. The QA source is SciQ (allenai/sciq @ 2c94ad3e, CC BY-NC 3.0, so derived item releases are NC): each question gives a good item (correct_answer) and a bad item (one sha-seeded distractor), with no `support` text.
+14. **QA build rulings (advisor, committed 10:32, pre-data; recorded by main):**
+   - (a) system_qa keeps the code S's three-sentence frame with only the nouns swapped. Byte-identity is required within a domain, not across domains.
+   - (b) QA confirm N matches code's confirm N (sha-ordered from the items that pass the filters) if the recomputed core stays within the 28 GPU-h cap; otherwise 150. The applied value is reported at build.
+   - (c) As a build rule before any read, the first character of every answer is lower-cased unless its second character is upper-case.
+   - (d) Items whose answer text appears in their own question are filtered.
+   - (e) A descriptive surface-only baseline: a char-n-gram / bag-of-words logistic classifier of good vs bad answers, trained on design and evaluated as AUC on confirm. AUC > 0.75 is disclosed as "bad answers partly detectable by form".
+   - (f) Key check (60 design judgements, 2 fresh blind readers): good answers 1/30 disagree with the key (about 3% upper bound on key error), bad answers 0/30 judged true. Reported in the paper.
+15. **QA G3 follow-ups (advisor, pre-data, before the QA blind read; recorded by main):**
+   - (a) system_qa is ratified as written, including the APPROVE/REJECT definition. QA needs one because "merged" has no QA analogue; the definition is held constant across arms and stacks.
+   - (b) Answer normalisation by rule, applied symmetrically to good and bad answers in design and confirm. It replaces 14(c):
+     - every word is lower-cased, except tokens with ≥ 2 upper-case letters (acronyms);
+     - " ' s" becomes "'s".
+     Trailing -s (good 73 vs bad 60) is natural language and is disclosed, not altered. The surface baseline is re-run after the fix.
+   - (c) Disclosed, not filtered: 11/232 confirm questions are close paraphrases of a SciQ train question (word overlap ≥ 0.7), with none close to the 40 design items. The maximum against design is 0.43 by Jaccard on normalised words (the builder re-check); G3 reported 0.23 with an unrecorded overlap definition. Either way it is below 0.7.
+16. **Analyzer rulings after the fresh-coder comparison (advisor, pre-data; recorded by main; results/paper_c_fresh_coder.txt, commit 5417617).** These go into ONE analyzer revision, followed by one re-sim at the actual N (about 232 per domain) and one re-G3. The new analyzer sha is appended here once G3 passes.
+   - (a) **A7/A9:** design-gate refusal is per model. QA is dropped only if its design gate fails in ≥ 2 models; a 1-model fail drops QA for that model only. Coverage follows the registered text.
+   - (b) **A11:** each arm's rerun vetoes its own arm (bf16_rerun for bf16, nf4_rerun for NF4), in addition to R_rerun. The arm reruns stay in the confirm job.
+   - (c) **A2:** the monotone-fit jackknife uses fixed knots at the full item's quartiles; this is the registered definition, and the reimplementation adopts it.
+   - (d) **Control (c):** the bar is 0.5 × the domain's SESOI, replacing the absolute 0.05.
+   - Main's operational calls, with the frozen reading kept as at least as strict as the text: A5 (Holm on the larger p), A6 (pooled row descriptive, ruling 7), A8 (prompt-level neutral AUC) and A15 (control (c) kink-copy condition).

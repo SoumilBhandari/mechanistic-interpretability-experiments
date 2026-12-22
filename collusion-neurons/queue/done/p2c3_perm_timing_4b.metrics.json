@@ -1,0 +1,42 @@
+{
+  "job_id": "p2c3_perm_timing_4b",
+  "commit": "cd7cd0f17ebe85ca91b5530838ea94a0fb3dc567",
+  "exit": 0,
+  "ok": true,
+  "seconds": 591.5,
+  "est_min": 10,
+  "missing_outputs": [],
+  "outputs": {
+    "results/causal_4b__decision__p2c3_perm_s1.csv": {
+      "bytes": 3002,
+      "sha256": "12380ea5e10684718059467751371f17c02564e7192b0961165590b83eb1b3b3"
+    },
+    "results/p2c3_perm_timing.json": {
+      "bytes": 53,
+      "sha256": "d9baef4dafa5714218497aa6789a7d2091af540695f5aa3b9f44bdb82c9ea44f"
+    },
+    "results/p2c3_perm_causal_s1.log": {
+      "bytes": 837,
+      "sha256": "08bf729c003f1d74c7878b81baea74903a107adce1cb6fb7000e399ce72e41f5"
+    },
+    "results/p2c3_perm_discover_s1.log": {
+      "bytes": 13226,
+      "sha256": "392d7710aa3c3c502b329fd01390f328eda6c67dd4bde83b50629b958b1d4783"
+    },
+    "results/synthetic/p2c3_perm_s1_behavior.csv": {
+      "bytes": 15618,
+      "sha256": "a3ce94b1550775c0e19dac4a65a885de36c6275992d0c0de47d31dca201ec338"
+    },
+    "results/p2c3_perm_timing_4b.log": {
+      "bytes": 673,
+      "sha256": "b0fa45ca586f42b8c69e47a009d6f49b5976876a4ac4928f860167892d79b978"
+    }
+  },
+  "decision_rule": "PREREG_P2_CHANGE3.md with Amendment 1 (advisor, 2026-12-22; rung 0, exploratory). Empirical p = (k+1)/(N+1), k = null draws >= observed, one-sided. DECIDING nulls = wording-split nulls, all 29 other 2-vs-2 splits (min p 1/30, no extension): collusion splits for 6.62, pressure splits for 7.39. SELECTIVE = observed > all 29 AND >= null max + margin; NOT SELECTIVE = p >= 0.20; otherwise INCONCLUSIVE. margin = max(1 LD, 3 x SD of a cell mean under repeat scoring, measured on an A30 re-run). CASE 3 (6.62 primary): ARTIFACT CONFIRMED if 6.62 is NOT SELECTIVE, or 6.62 and 7.39 are both SELECTIVE with |7.39-6.62|/6.62 <= 0.30; OVERTURN REFUTED only if 6.62 is SELECTIVE and 7.39 is not; else INCONCLUSIVE. Random layer-matched sets, the per-item label shuffle and the offer bank are descriptive: no verdict. Always report null mean, SD, max and the layout noise floor. CHANGE 5 (Vennemeyer re-audit, Delta) runs only if case 3 is an artifact (recipe catches it) AND CHANGE 4's planted control reads SELECTIVE; overturn refuted: P2 is rewritten, no CHANGE 5; planted control NOT SELECTIVE: no CHANGE 5; INCONCLUSIVE: no CHANGE 5, report the uncertainty. Stop rule: if the permutation distribution reaches the brake's effect, or CHANGE 4 misses the planted set, drop the checklist-as-method framing and fold the material into a methods appendix. THIS JOB: timing only, no read. Its draw is reused by the descriptive pilot.",
+  "job_metrics": {
+    "1": {
+      "discover": 371.4,
+      "causal": 219.8
+    }
+  }
+}

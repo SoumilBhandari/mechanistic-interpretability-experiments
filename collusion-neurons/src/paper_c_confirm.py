@@ -21,7 +21,8 @@ DESCRIPTIVE = "descriptive (single-domain labels are of record)"
 
 
 def check(df, frozen, domain_frozen=()):
-    """df: scores; frozen / domain_frozen: loaded design files. Raises AssertionError on a domain or D_R mismatch."""
+    """df: scores; frozen / domain_frozen: loaded design files. Raises AssertionError on a domain, gate or D_R mismatch.
+    A failed design gate is NOT refused here: the analyzer refuses it per model (ruling 16a)."""
     domains = set(df.jtask)
     single = {}
     for d in domain_frozen:
@@ -29,15 +30,17 @@ def check(df, frozen, domain_frozen=()):
         for m, v in d["models"].items():
             assert len(v["gates"]["task"]) == 1, "a --domain-frozen file holds one domain"
             single[m, next(iter(v["gates"]["task"]))] = v
+    drops = A.design_drops(frozen["models"])[1]
     for m in sorted(set(df.model)):
         have = set(df[df.model == m].jtask)
-        assert have == domains, f"{m}: domains differ between models"
+        assert domains - have <= set(drops[m]), f"{m}: domains differ between models"
         got = frozen["models"][m]["gates"]
         assert set(got["task"]) == domains, f"{m}: frozen for {sorted(got['task'])}, scores hold {sorted(domains)}"
         if len(domains) > 1:
             for k in domains:
                 assert (m, k) in single, f"{m}: the {k} design freeze is missing: no combination before both are frozen"
-                assert single[m, k]["gates_ok"], f"{m} {k}: its own design gate failed"
+                assert A.gates_ok(single[m, k]["gates"], k) == A.gates_ok(got, k), \
+                    f"{m} {k}: the gate in the combined file differs from the domain freeze"
                 assert abs(single[m, k]["gates"]["detail"][k]["d_r"] - got["detail"][k]["d_r"]) < 1e-9, \
                     f"{m} {k}: D_R in the combined file differs from the domain freeze"
 

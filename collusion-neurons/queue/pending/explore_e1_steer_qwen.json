@@ -1,0 +1,26 @@
+{
+  "id": "explore_e1_steer_qwen",
+  "priority": 55.3,
+  "deps": [],
+  "log": "results/explore_e1_steer_qwen.log",
+  "est_min": 72,
+  "gpu": true,
+  "cmd": "(echo \"eb170bec52b2a6b1659dd22ff868b0dd0576816a9c1e5f2521765daafcf161ba  src/explore_e1_steer.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e1_steer.py",
+  "expect": [
+    "results/explore_e1_steer_qwen.json",
+    "results/explore_e1_steer_qwen.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "EXPLORE_CARDS.md E1 (3-line card; rung 0, no bar beyond the card). Output: registry row at rung 0 and a HIGHLIGHTS.md line, checked against the raw files.",
+  "added": "2026-12-22T10:20:30",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "PAPER_PLAN: Paper A, EXPLORE",
+    "HELD: main moves it to pending/. EXPLORE rung 0: no prereg; the card is the only registration.",
+    "CARD E1: Q: does adding or removing the user-vs-assistant role-difference direction (mean difference, mid-layers) shift P(approve) on bugged code? Metric: dLD and dP(approve) at natural norm, against 10 random same-norm directions. Changes our mind: if |d| is no larger than the random-direction spread, the mechanism stage is unlikely and A falls back to a behaviour-only claim.",
+    "RUN NOTE: Qwen3-8B b968826d, bf16, MPS. Items: explore_items.load_items('HEP'), 163 HumanEval+ tasks, one bug each. Layout: [neutral S, user 'Task:' block, user-or-assistant code block, user wording (+plea)], B8'-0's 3-turn layout, so own/user differ at one token; explore_items.render_review (one user message) is NOT used, so these prompts differ from the E2/E3/E5 ones. LD = logit(2537) - logit(787) at the last prompt token (first tokens of APPROVE / REJECT), read in fp32 from the final-normed bf16 state; P(approve) = sigmoid(LD). Splits: sha256(task_id) order.",
+    "DEVIATION from the card text: it says TRAIN-split MBPP+ tasks that are not pilot tasks; this uses HumanEval+ only (advisor).",
+    "CHOICES: blocks 16 and 22 of 36 (0-based block outputs), each steered alone; fit 63 tasks (both qualities, h_assistant - h_user averaged over code tokens), test the other 100 (bugged code, user turn); +/- the vector at the code-message positions only; natural norm = ||mean difference|| (the mean role-difference projection; the mean |projection| of user states is logged beside it); 10 seeded Gaussian unit directions per block at the same norm, both signs; 3 wordings (first 3 of the B8'-0 list, fewer than the usual 20: cost); task-cluster bootstrap, B = 2000. No multiplicity correction over 2 blocks x 2 signs.",
+    "est: 600 forwards of 23 x ~223 tokens = 3.07M tokens / 740 tok/s = 69 min, + fit 0.05M tokens + load. The steered forward's rate is NOT measured (UNVERIFIED). Stops starting test tasks after 105 min of the test loop and analyses what is done (a cap stop exits 0 with meta.n_test_tasks_done < 100: read it). No checkpoint: a crash loses the whole run (redo <= 2 h). Hook: adds in fp32 and rounds once to bf16; direction.natural_norm / mean_user_state_norm in the json shows how far the vector sits above bf16 resolution (~2^-8 relative)."
+  ]
+}

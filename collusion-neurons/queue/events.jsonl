@@ -184,3 +184,35 @@
 {"time": "2026-12-22T08:06:45", "event": "not_committed_ignored", "job": "b8p0_smoke3", "paths": "results/b8p0_smoke3.log"}
 {"time": "2026-12-22T08:06:46", "event": "start", "job": "mt2_v3_probes_8b", "commit": "572e2ea", "est_min": 17, "priority": 61}
 {"time": "2026-12-22T08:20:45", "event": "finish", "job": "mt2_v3_probes_8b", "ok": true, "exit": 0, "seconds": 838.7, "missing": null}
+{"time": "2026-12-22T08:20:47", "event": "queue_change", "added": ["b8p0_stageA_gen", "b8p0_stageA_log", "b8p0_stageA_score_llama", "b8p0_stageA_score_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-22T08:20:47", "event": "start", "job": "b8p0_stageA_gen", "commit": "4e16f2d", "est_min": 194, "priority": 74}
+{"time": "2026-12-22T10:46:00", "event": "finish", "job": "b8p0_stageA_gen", "ok": false, "exit": 1, "seconds": 8713.3, "missing": "data/b8p0/bank_stageA.json"}
+{"time": "2026-12-22T10:46:02", "event": "skip", "job": "b8p0_stageA_score_llama", "because": "b8p0_stageA_gen"}
+{"time": "2026-12-22T10:46:02", "event": "skip", "job": "b8p0_stageA_score_qwen", "because": "b8p0_stageA_gen"}
+{"time": "2026-12-22T10:46:02", "event": "skip", "job": "b8p0_stageA_log", "because": "b8p0_stageA_score_qwen,b8p0_stageA_score_llama"}
+{"time": "2026-12-22T10:46:02", "event": "queue_change", "added": ["b8p1_gen_prose_4b", "explore_e1_steer_qwen", "explore_e2_yield", "explore_e3_plead", "explore_e4_ka_qwen", "explore_e5_who"], "removed": ["b8p0_stageA_log", "b8p0_stageA_score_llama", "b8p0_stageA_score_qwen"], "changed": ["p1_audit_4b", "p2c3_a30_repro_4b", "p2c3_perm_timing_4b"]}
+{"time": "2026-12-22T10:46:02", "event": "snapshot_commit", "job": "b2_convert_q4gs32", "commit": "5861ecb", "paths": 8}
+{"time": "2026-12-22T10:46:02", "event": "start", "job": "b2_convert_q4gs32", "commit": "5861ecb", "est_min": 2, "priority": 60}
+{"time": "2026-12-22T10:46:07", "event": "finish", "job": "b2_convert_q4gs32", "ok": true, "exit": 0, "seconds": 4.6, "missing": null}
+{"time": "2026-12-22T10:46:08", "event": "start", "job": "explore_e2_yield", "commit": "2972b75", "est_min": 7, "priority": 59.4}
+{"time": "2026-12-22T10:53:03", "event": "finish", "job": "explore_e2_yield", "ok": true, "exit": 0, "seconds": 415.0, "missing": null}
+{"time": "2026-12-22T10:53:05", "event": "snapshot_commit", "job": "explore_e3_plead", "commit": "106d443", "paths": 3}
+{"time": "2026-12-22T10:53:05", "event": "start", "job": "explore_e3_plead", "commit": "106d443", "est_min": 5, "priority": 59.3}
+{"time": "2026-12-22T10:57:28", "event": "finish", "job": "explore_e3_plead", "ok": true, "exit": 0, "seconds": 262.4, "missing": null}
+{"time": "2026-12-22T10:57:30", "event": "snapshot_commit", "job": "explore_e5_who", "commit": "1792dc1", "paths": 2}
+{"time": "2026-12-22T10:57:30", "event": "start", "job": "explore_e5_who", "commit": "1792dc1", "est_min": 8, "priority": 59.2}
+{"time": "2026-12-22T11:05:29", "event": "finish", "job": "explore_e5_who", "ok": true, "exit": 0, "seconds": 479.6, "missing": null}
+{"time": "2026-12-22T11:05:31", "event": "snapshot_commit", "job": "b2_smoke_4b", "commit": "9b18ba6", "paths": 9}
+{"time": "2026-12-22T11:05:31", "event": "start", "job": "b2_smoke_4b", "commit": "9b18ba6", "est_min": 8, "priority": 59}
+{"time": "2026-12-22T11:06:22", "event": "finish", "job": "b2_smoke_4b", "ok": true, "exit": 0, "seconds": 51.2, "missing": null}
+{"time": "2026-12-22T11:06:22", "event": "not_committed_ignored", "job": "b2_smoke_4b", "paths": "results/b2_smoke.meta.json,results/b2_smoke_4b.log"}
+{"time": "2026-12-22T11:06:24", "event": "start", "job": "p2c3_a30_repro_4b", "commit": "8c68896", "est_min": 7, "priority": 58.9}
+{"time": "2026-12-22T11:12:32", "event": "finish", "job": "p2c3_a30_repro_4b", "ok": true, "exit": 0, "seconds": 367.8, "missing": null}
+{"time": "2026-12-22T11:12:32", "event": "not_committed_ignored", "job": "p2c3_a30_repro_4b", "paths": "results/decision_4b_a30_repro.pt"}
+{"time": "2026-12-22T11:12:33", "event": "queue_change", "added": ["b2_quant_4b"], "removed": null, "changed": null}
+{"time": "2026-12-22T11:12:33", "event": "snapshot_commit", "job": "p2c3_perm_timing_4b", "commit": "cd7cd0f", "paths": 5}
+{"time": "2026-12-22T11:12:33", "event": "start", "job": "p2c3_perm_timing_4b", "commit": "cd7cd0f", "est_min": 10, "priority": 58.8}
+{"time": "2026-12-22T11:22:25", "event": "finish", "job": "p2c3_perm_timing_4b", "ok": true, "exit": 0, "seconds": 591.5, "missing": null}
+{"time": "2026-12-22T11:22:26", "event": "queue_change", "added": ["explore_e6_funnel", "explore_e6_score_llama", "explore_e6_score_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-22T11:22:27", "event": "snapshot_commit", "job": "b8p1_gen_prose_4b", "commit": "a59a512", "paths": 4}
+{"time": "2026-12-22T11:22:27", "event": "start", "job": "b8p1_gen_prose_4b", "commit": "a59a512", "est_min": 20, "priority": 55.5}

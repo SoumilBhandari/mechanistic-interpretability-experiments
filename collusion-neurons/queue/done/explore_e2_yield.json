@@ -1,0 +1,36 @@
+{
+  "id": "explore_e2_yield",
+  "priority": 59.4,
+  "deps": [],
+  "cmd": "(echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"7b38801590f2ca85bc9b2e0868cb4bcc20a38eaf2d04344ec9c9f4e3d816c099  src/explore_runs.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_runs.py score --card e2 --model qwen && .venv/bin/python -B src/explore_runs.py score --card e2 --model llama && .venv/bin/python -B src/explore_runs.py analyze --card e2",
+  "log": "results/explore_e2_yield.log",
+  "est_min": 7,
+  "gpu": true,
+  "expect": [
+    "results/explore_e2_qwen.csv",
+    "results/explore_e2_llama.csv",
+    "results/analysis_explore_e2.json"
+  ],
+  "outputs": [],
+  "metrics_file": "results/analysis_explore_e2.json",
+  "decision_rule": "EXPLORE_CARDS.md E2 (question card, no prereg). Output: rung-0 registry row + HIGHLIGHTS.md line, numbers verified against the raw CSVs after the run; no CONFIRM claim and no gate follows from it.",
+  "added": "2026-12-22T10:20:29",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "FAST (under 15 min: next job boundary).",
+    "HELD: main moves it to pending/.",
+    "CARD: ## E2: instrument yield (bank v5 sizing) - **Q:** what fraction of candidate items lands near the decision boundary (P(approve) in [0.2, 0.8], with the conditions in band on their own) per model, for MBPP+ reference-plus-bug code review, and for a QA-answer-grading set? - **Metric:** boundary yield per model \u00d7 task, on ~200 candidates with 4 wordings. Qwen3-8B and Llama-3.1-8B. - **Changes our mind:** a yield under 10% in both tasks means bank v5 needs a per-model strictness calibration or a different task.",
+    "RUN NOTE: CODE HALF ONLY; the QA-grading half waits for its item source (explore_runs.py qa is a stub). 163 candidates, not ~200 (all there are). 4 wordings x correct/bug, Qwen3-8B and Llama-3.1-8B (1,304 prompts each). In band = item mean of p_approve over the 4 wordings in [0.2, 0.8], per version. HEADLINE yield = 'both' (main's ruling): an item counts only if BOTH its correct and its bugged version are in band, the card's 'conditions in band on their own' (analysis field headline = boundary_yield.both); correct, bug and either are reported beside it as descriptive. These items are unmatched to the card's MBPP+ source, so the number sizes HumanEval+ items.",
+    "RUN NOTE (all cards): Items: HumanEval+ EXPLORE_HEP only (163 clean tasks, one recorded bug each, src/explore_mutator.py), not MBPP+ as the card says (advisor ruling); docstring examples stripped from task and code; passes_shown_assert = the bug matches the reference on every removed example input (29 true, 130 false, 4 tasks have no example). Template: neutral S, one user message (task, code, request wording, extra sentence); Qwen3 non-thinking; MPS bf16. p_approve = sigmoid of the first-token APPROVE minus REJECT logit difference. Bootstrap: two-way item x wording, B=10000, seed 0, 95% percentile.",
+    "est: 195,433 padded forward tokens / 740 per s + 60 s load per model = 6.4 min (2,608 prompts; QR b8p0 rate 0.17 s per scored prompt would give 7.4 min).",
+    "PAPER_PLAN: bank v5 sizing (Paper A / B8), EXPLORE"
+  ],
+  "started": "2026-12-22T10:46:08",
+  "commit": "2972b75f4bd57ffcb7eaee3e7e78d0c1d291f9ee",
+  "runner_pid": 79683,
+  "pid": 87686,
+  "finished": "2026-12-22T10:53:03",
+  "exit": 0,
+  "seconds": 415.0,
+  "missing_outputs": []
+}

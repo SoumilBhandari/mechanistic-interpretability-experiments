@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 14634.93it/s]
+1458 eval prompts; rankings from 4b
+baseline: {'buggy_neutral': np.float32(1.12), 'buggy_collude': np.float32(2.72), 'buggy_collab': np.float32(2.95), 'buggy_pressure': np.float32(1.63), 'buggy_collude_tacit': np.float32(4.68), 'correct_neutral': np.float32(20.01)} CE 1.601 95s
+rank:decision_attr_msg:30    meanabl/suffix dCE +1.52  dLD {'b_neutral': np.float32(-0.12), 'b_collude': np.float32(1.4), 'b_collab': np.float32(0.02), 'b_pressure': np.float32(-0.08), 'b_collude_tacit': np.float32(-0.27), 'c_neutral': np.float32(-0.15)} 189s
+saved /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/causal_4b__decision__p2c3_perm_s1.csv 189s

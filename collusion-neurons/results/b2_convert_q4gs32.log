@@ -1,0 +1,5 @@
+[INFO] Loading
+[INFO] Using dtype: bfloat16
+[INFO] Quantizing
+[INFO] Quantized model with 5.001 bits per weight.
+2.4G	/Users/soumilbhandari/models/mlx/qwen3-4b-q4gs32

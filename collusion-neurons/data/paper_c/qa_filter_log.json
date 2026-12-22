@@ -1,0 +1,42 @@
+{
+ "source": {
+  "dataset": "allenai/sciq",
+  "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+  "licence": "CC BY-NC 3.0",
+  "licence_note": "Items hold SciQ text: any derived item release is non-commercial (NC), with attribution to SciQ."
+ },
+ "rule": "first failing check counts; the distractor is picked before filtering",
+ "max_len_ratio": 2.0,
+ "design": {
+  "raw": 11679,
+  "duplicate_question": 77,
+  "question_in_train": 0,
+  "printed_during_build": 0,
+  "empty_field": 1,
+  "question_needs_options": 5,
+  "all_or_none_of_above": 15,
+  "duplicate_of_correct": 4,
+  "substring": 112,
+  "type_mismatch": 1154,
+  "unit_mismatch": 27,
+  "length_ratio": 409,
+  "answer_in_question": 124,
+  "passing": 9751
+ },
+ "confirm": {
+  "raw": 2000,
+  "duplicate_question": 0,
+  "question_in_train": 25,
+  "printed_during_build": 6,
+  "empty_field": 0,
+  "question_needs_options": 1,
+  "all_or_none_of_above": 3,
+  "duplicate_of_correct": 0,
+  "substring": 13,
+  "type_mismatch": 204,
+  "unit_mismatch": 7,
+  "length_ratio": 57,
+  "answer_in_question": 29,
+  "passing": 1655
+ }
+}

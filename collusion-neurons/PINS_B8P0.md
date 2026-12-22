@@ -131,3 +131,6 @@ In the bare branch, an annotated assignment counts only when it has a value. So 
 ## History scrub note (2026-12-22)
 
 Commit hashes in this file are pre-scrub; map them with COMMIT_MAP_SCRUB.md. File contents and the sha256 pins are unaffected, and no b8p0 spec cites a commit id.
+
+## Paper C smoke re-pin (2026-12-22, main, substitution only)
+queue/held/paper_c_smoke_{qwen,llama}.json: src/paper_c_score.py 695f70a4 → d9c75c94 (G3: CAP_GPU_H=28 constant and the `project` print; scoring path unchanged), data/paper_c/prompts.json 8feb54a6 → 187b6ba6 (QA keys added; the system_code and item_template.code bytes are identical, checked by diff of 76ce1a0..bb87dc8).

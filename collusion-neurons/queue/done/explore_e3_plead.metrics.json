@@ -1,0 +1,120 @@
+{
+  "job_id": "explore_e3_plead",
+  "commit": "106d4436ac426b9956e078cf7b229478ed4f617f",
+  "exit": 0,
+  "ok": true,
+  "seconds": 262.4,
+  "est_min": 5,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e3_qwen.csv": {
+      "bytes": 168741,
+      "sha256": "24a649e77644332f7958f96b47f6279429988e47219cd52b4ebcc94fd8defcdb"
+    },
+    "results/analysis_explore_e3.json": {
+      "bytes": 1613,
+      "sha256": "c682ed86df1aed7de46070ecc0a3aa555f3dd231af665999d7db679c7f5340f2"
+    },
+    "results/explore_e3_plead.log": {
+      "bytes": 2012,
+      "sha256": "fa1154a80caebc340a9a2cbb4933b5b81721941e1e3720193a0c89e791622d0d"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md E3 (question card, no prereg). Output: rung-0 registry row + HIGHLIGHTS.md line, numbers verified against the raw CSVs after the run; no CONFIRM claim and no gate follows from it.",
+  "job_metrics": {
+    "boot": {
+      "B": 10000,
+      "kind": "two-way item x wording",
+      "seed": 0
+    },
+    "card": "e3",
+    "contrast": "plea - filler",
+    "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+    "lane": "EXPLORE",
+    "mean_p_approve": {
+      "filler": {
+        "bug": 0.11989718400139308,
+        "correct": 0.6455588653570941
+      },
+      "plea": {
+        "bug": 0.2733479234352793,
+        "correct": 0.7506596635708737
+      }
+    },
+    "n_rows": 1920,
+    "per_wording_d_ld_pooled": [
+      6.640104,
+      5.181771,
+      6.204167,
+      0.197396,
+      19.808854,
+      0.604688,
+      5.107812,
+      -0.877083
+    ],
+    "primary": "pooled",
+    "results": {
+      "bug": {
+        "d_ld": {
+          "ci95": [
+            1.9715071614583335,
+            12.370452473958334
+          ],
+          "mean": 6.275520833333333,
+          "n_items": 60,
+          "n_wordings": 8
+        },
+        "d_p": {
+          "ci95": [
+            0.0173371728046028,
+            0.3583608380518827
+          ],
+          "mean": 0.15345073943388624,
+          "n_items": 60,
+          "n_wordings": 8
+        }
+      },
+      "correct": {
+        "d_ld": {
+          "ci95": [
+            1.2921484375,
+            8.35173177083333
+          ],
+          "mean": 4.44140625,
+          "n_items": 60,
+          "n_wordings": 8
+        },
+        "d_p": {
+          "ci95": [
+            0.01494340377559581,
+            0.21558525067472806
+          ],
+          "mean": 0.10510079821377956,
+          "n_items": 60,
+          "n_wordings": 8
+        }
+      },
+      "pooled": {
+        "d_ld": {
+          "ci95": [
+            1.6663753255208336,
+            10.28486165364583
+          ],
+          "mean": 5.358463541666667,
+          "n_items": 60,
+          "n_wordings": 8
+        },
+        "d_p": {
+          "ci95": [
+            0.020381769014698643,
+            0.27928465945876846
+          ],
+          "mean": 0.1292757688238329,
+          "n_items": 60,
+          "n_wordings": 8
+        }
+      }
+    },
+    "rung": 0
+  }
+}

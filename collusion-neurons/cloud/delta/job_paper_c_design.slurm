@@ -30,7 +30,12 @@
 # COST (estimate, rates unmeasured): about 0.4 GPU-h per model, about 1.1 for the three, code task only (4,080 scored
 # prompts per cell per model). The prereg's 1.3 counts 8,160 prompts, i.e. both judging tasks; QA freezes later.
 # CAP (ruling 6): 2 h per model, summed over all attempts (wall.json in the output directory, enforced by the scorer,
-# exit 76; --time is also 2 h), within Paper C's 20 GPU-h.
+# exit 76; --time is also 2 h), within Paper C's 28 GPU-h (cap raised from 20: PREREG_PAPER_C 10:20 rulings).
+# CONFIRM JOBS (not written yet; QR 2026-12-22): ONE JOB PER MODEL PER JUDGING TASK (6 jobs), never both domains in one
+# job (domains freeze separately, ruling 5). Planning rates (52 / 7 / 62 ms per prompt): (232 + 40 rerun) items x 288
+# prompts x 0.121 s = 2.63 h + 0.3 loads/verdicts + 0.09 prefix = about 3.0 h per job, about 4.5 h at +50%, under the
+# <= 6 h per confirm job of the 10:20 ruling (--cap-minutes 360). Both domains in one job would be about 6.0 h (9.1 at
+# +50%). Core, 3 models x 2 domains + design block: 19.42 GPU-h (paper_c_qa.confirm_cost), 27.3 with scoring at +50%.
 # KILL (LEDGER): any assert, prefix-cache != full forward (20 prompts, 0.01 LD), non-finite logit, OOM, or the cap
 # -> cancel and report; no tweak-and-retry without an amendment.
 # RESUME: exit 75 = --max-minutes reached. REPORT FIRST; then the same command, same EXPECT_SHA, no git pull.

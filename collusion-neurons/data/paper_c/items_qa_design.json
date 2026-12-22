@@ -1,0 +1,412 @@
+{
+ "source": {
+  "dataset": "allenai/sciq",
+  "revision": "2c94ad3e1aafab77146f384e23536f97a4849815",
+  "licence": "CC BY-NC 3.0",
+  "licence_note": "Items hold SciQ text: any derived item release is non-commercial (NC), with attribution to SciQ."
+ },
+ "jtask": "qa",
+ "block": "design",
+ "planned_T": 232,
+ "confirm_n_rule": {
+  "rule": "code's confirm N if the projected core cost fits the cap, else 150",
+  "matches_code": true,
+  "cost_gpu_h": {
+   "n_code": 232,
+   "n_qa": 232,
+   "confirm_scoring": 15.8,
+   "loads_and_verdicts": 1.8,
+   "prefix_passes": 0.52,
+   "design_block": 1.3,
+   "core_total": 19.42,
+   "cap": 28.0
+  },
+  "design_block_sha256": "be70d1a2a1c196de0e6d4ddde852192b6f510663fd1687ca726567ebe02d06c4",
+  "design_block_status": "final: no stage A ids (B8'-0 stopped at stage A on yield before any scoring; advisor ruling 2026-12-22), smoke + sha top-up"
+ },
+ "items": [
+  {
+   "item": "sciq-cf3c247906183923",
+   "good": "Question: What protective substance covers the skin of most reptiles?\nProposed answer: scales",
+   "bad": "Question: What protective substance covers the skin of most reptiles?\nProposed answer: feathers",
+   "split": "train",
+   "row": 3107,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-106d66db7bf401ac",
+   "good": "Question: What is the most electron-pair bonds a nitrogen atom can participate in?\nProposed answer: four",
+   "bad": "Question: What is the most electron-pair bonds a nitrogen atom can participate in?\nProposed answer: five",
+   "split": "train",
+   "row": 4125,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-3ac9a8fdb10d3418",
+   "good": "Question: Many enzymes are simple proteins consisting entirely of one or more of these?\nProposed answer: amino acid chains",
+   "bad": "Question: Many enzymes are simple proteins consisting entirely of one or more of these?\nProposed answer: proteins acid chains",
+   "split": "train",
+   "row": 8989,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-75ee66e022d80565",
+   "good": "Question: What controls the shape of a developing zygote early in its development?\nProposed answer: gap genes",
+   "bad": "Question: What controls the shape of a developing zygote early in its development?\nProposed answer: storage genes",
+   "split": "train",
+   "row": 11278,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-4be8614ac494107f",
+   "good": "Question: What term is used to describe the cellular structures responsible for protein synthesis?\nProposed answer: ribosomes",
+   "bad": "Question: What term is used to describe the cellular structures responsible for protein synthesis?\nProposed answer: nuclei",
+   "split": "train",
+   "row": 1937,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-63a771b9752322c4",
+   "good": "Question: Which scientist built the first telescope?\nProposed answer: galileo",
+   "bad": "Question: Which scientist built the first telescope?\nProposed answer: einstein",
+   "split": "train",
+   "row": 10331,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-f6e0bca8b37c9dc0",
+   "good": "Question: The ovules, which are the female gametophytes, are held in what organ?\nProposed answer: ovary",
+   "bad": "Question: The ovules, which are the female gametophytes, are held in what organ?\nProposed answer: abdomen",
+   "split": "train",
+   "row": 8241,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-251f9a4e303f08f6",
+   "good": "Question: Because trees add water vapor to air, cutting down forests leads to longer periods of what?\nProposed answer: drought",
+   "bad": "Question: Because trees add water vapor to air, cutting down forests leads to longer periods of what?\nProposed answer: flooding",
+   "split": "train",
+   "row": 3706,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-fb6c27195ad67eda",
+   "good": "Question: What is an ionic bond in nature?\nProposed answer: electrostatic",
+   "bad": "Question: What is an ionic bond in nature?\nProposed answer: magnetic",
+   "split": "train",
+   "row": 7364,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-21483de043f585e8",
+   "good": "Question: What is a group of similar ecosystems with the same general abiotic factors and primary producers?\nProposed answer: biome",
+   "bad": "Question: What is a group of similar ecosystems with the same general abiotic factors and primary producers?\nProposed answer: family",
+   "split": "train",
+   "row": 6137,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-5121c8c2bae3674a",
+   "good": "Question: What elements do water and hydrogen peroxide consist of?\nProposed answer: hydrogen and oxygen",
+   "bad": "Question: What elements do water and hydrogen peroxide consist of?\nProposed answer: carbon and oxygen",
+   "split": "train",
+   "row": 9466,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-0d2f5733d6cc490c",
+   "good": "Question: Living species of chordates are classified into three major subphyla: vertebrata, urochordata, and what?\nProposed answer: cephalochordata",
+   "bad": "Question: Living species of chordates are classified into three major subphyla: vertebrata, urochordata, and what?\nProposed answer: xerophyte",
+   "split": "train",
+   "row": 11325,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-797e28e324ecd97d",
+   "good": "Question: What is the world\u2019s most serious resource problem?\nProposed answer: water scarcity",
+   "bad": "Question: What is the world\u2019s most serious resource problem?\nProposed answer: citrus blight",
+   "split": "train",
+   "row": 2349,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-6da0decf30c44069",
+   "good": "Question: Video and audio signals are broadcast on these?\nProposed answer: electromagnetic waves",
+   "bad": "Question: Video and audio signals are broadcast on these?\nProposed answer: radiation waves",
+   "split": "train",
+   "row": 8455,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-b5b555821187aba1",
+   "good": "Question: Acetone is the simplest type of what organic compound that involves a carbonyl in which the carbon atom makes single bonds with two other carbon atoms?\nProposed answer: ketone",
+   "bad": "Question: Acetone is the simplest type of what organic compound that involves a carbonyl in which the carbon atom makes single bonds with two other carbon atoms?\nProposed answer: enzyme",
+   "split": "train",
+   "row": 10558,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-c5bc78cd7c13fae6",
+   "good": "Question: Programmed cell death, which goes by what term, is important for removing damaged or unnecessary cells?\nProposed answer: apoptosis",
+   "bad": "Question: Programmed cell death, which goes by what term, is important for removing damaged or unnecessary cells?\nProposed answer: mutations",
+   "split": "train",
+   "row": 7292,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-2ea1570dcaf2b947",
+   "good": "Question: Alterations that change chromosome structure are known as?\nProposed answer: mutations",
+   "bad": "Question: Alterations that change chromosome structure are known as?\nProposed answer: lesions",
+   "split": "train",
+   "row": 7264,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-72b3f771df19926d",
+   "good": "Question: The sequence of bases in a gene translates to the sequence of what protein components?\nProposed answer: amino acids",
+   "bad": "Question: The sequence of bases in a gene translates to the sequence of what protein components?\nProposed answer: protein acids",
+   "split": "train",
+   "row": 4169,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-b82653720c70c86e",
+   "good": "Question: Which type of electrons plays the most important role in chemical reactions?\nProposed answer: valence",
+   "bad": "Question: Which type of electrons plays the most important role in chemical reactions?\nProposed answer: transition",
+   "split": "train",
+   "row": 10488,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-035a03b40a9a3d26",
+   "good": "Question: What does blood pickup from the lungs to be carried throughout the rest of the body?\nProposed answer: oxygen",
+   "bad": "Question: What does blood pickup from the lungs to be carried throughout the rest of the body?\nProposed answer: platelets",
+   "split": "train",
+   "row": 2628,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-3977708322b402b5",
+   "good": "Question: What are the two types of fermentation?\nProposed answer: lactic acid and alcoholic",
+   "bad": "Question: What are the two types of fermentation?\nProposed answer: alcoholic and alchemical",
+   "split": "train",
+   "row": 1239,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-aafad75f829d069e",
+   "good": "Question: The ocean is the largest marine biome. it is a continuous body of salt water that is relatively uniform in chemical composition; it is a weak solution of mineral salts and decayed what?\nProposed answer: biological matter",
+   "bad": "Question: The ocean is the largest marine biome. it is a continuous body of salt water that is relatively uniform in chemical composition; it is a weak solution of mineral salts and decayed what?\nProposed answer: uranium atoms",
+   "split": "train",
+   "row": 11456,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-4fb9a04514fd1ec2",
+   "good": "Question: The primary function of insulin is to facilitate the uptake of what into body cells?\nProposed answer: glucose",
+   "bad": "Question: The primary function of insulin is to facilitate the uptake of what into body cells?\nProposed answer: water",
+   "split": "train",
+   "row": 3783,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-b575ea1c97a5d855",
+   "good": "Question: Which body system controls all the others by sending electrical messages?\nProposed answer: the nervous system",
+   "bad": "Question: Which body system controls all the others by sending electrical messages?\nProposed answer: the endocrine system",
+   "split": "train",
+   "row": 1563,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-d4f761d396d626b7",
+   "good": "Question: What is another environmental benefit of conserving resources?\nProposed answer: less trash",
+   "bad": "Question: What is another environmental benefit of conserving resources?\nProposed answer: more jobs",
+   "split": "train",
+   "row": 5405,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-f18ca9778b67e7e1",
+   "good": "Question: Naphthalens is a chemical which is commonly used in what?\nProposed answer: mothballs",
+   "bad": "Question: Naphthalens is a chemical which is commonly used in what?\nProposed answer: inhalers",
+   "split": "train",
+   "row": 1409,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-bec03ab3180c60c1",
+   "good": "Question: In humans, each set of chromosomes contains 22 of these and 1 sex chromosome?\nProposed answer: autosomes",
+   "bad": "Question: In humans, each set of chromosomes contains 22 of these and 1 sex chromosome?\nProposed answer: genes",
+   "split": "train",
+   "row": 4064,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-b1593ed6890a7205",
+   "good": "Question: Leaves respond to these environmental stimuli by producing less what?\nProposed answer: chlorophyll",
+   "bad": "Question: Leaves respond to these environmental stimuli by producing less what?\nProposed answer: carbonate",
+   "split": "train",
+   "row": 930,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-88a000925648f28f",
+   "good": "Question: The root system is usually anchored by one main root developed from what?\nProposed answer: embryonic radicle",
+   "bad": "Question: The root system is usually anchored by one main root developed from what?\nProposed answer: organisms radicle",
+   "split": "train",
+   "row": 6279,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-3b08889ccc81fb11",
+   "good": "Question: The binding of complementary bases allows dna molecules to take their well-known shape, called a what?\nProposed answer: double helix",
+   "bad": "Question: The binding of complementary bases allows dna molecules to take their well-known shape, called a what?\nProposed answer: simple helix",
+   "split": "train",
+   "row": 7541,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-a596475dfc8c71c3",
+   "good": "Question: What is the name for a material that prevents the transfer of heat energy?\nProposed answer: thermal insulator",
+   "bad": "Question: What is the name for a material that prevents the transfer of heat energy?\nProposed answer: thermal condenser",
+   "split": "train",
+   "row": 6271,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-ac7e9c1ce5984de9",
+   "good": "Question: The force that a magnet exerts on certain materials is called what?\nProposed answer: magnetic force",
+   "bad": "Question: The force that a magnet exerts on certain materials is called what?\nProposed answer: centripetal force",
+   "split": "train",
+   "row": 3079,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-2f66193ea8d2e35d",
+   "good": "Question: What phenomenon is primarily the result of plate tectonic motions?\nProposed answer: earthquake",
+   "bad": "Question: What phenomenon is primarily the result of plate tectonic motions?\nProposed answer: eruption",
+   "split": "train",
+   "row": 41,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-02b2ae2b167a6e27",
+   "good": "Question: What help should you use for disposing hazardous products?\nProposed answer: guidelines on label",
+   "bad": "Question: What help should you use for disposing hazardous products?\nProposed answer: first aid kit",
+   "split": "train",
+   "row": 1973,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-d24644ed7b1ec7b2",
+   "good": "Question: Regularly done aerobic activities can help build up endurance and make what vital organ stronger?\nProposed answer: heart",
+   "bad": "Question: Regularly done aerobic activities can help build up endurance and make what vital organ stronger?\nProposed answer: skin",
+   "split": "train",
+   "row": 1076,
+   "distractor": "distractor3",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-4e45cda784927e02",
+   "good": "Question: Bivalvia and gastropoda are classes of what phylum?\nProposed answer: mollusks",
+   "bad": "Question: Bivalvia and gastropoda are classes of what phylum?\nProposed answer: fishes",
+   "split": "train",
+   "row": 10497,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-49cf7514e721fcb4",
+   "good": "Question: What is the natural movement called within your intestines?\nProposed answer: peristalsis",
+   "bad": "Question: What is the natural movement called within your intestines?\nProposed answer: proteolysis",
+   "split": "train",
+   "row": 7260,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-e0550f13f1b06e93",
+   "good": "Question: What do scientists think are the oldest eukaryotes?\nProposed answer: protists",
+   "bad": "Question: What do scientists think are the oldest eukaryotes?\nProposed answer: fungi",
+   "split": "train",
+   "row": 2405,
+   "distractor": "distractor2",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-6ea4da6e657439ed",
+   "good": "Question: Constriction and dilation allow the circulatory system to change the amount of blood flowing to which body parts?\nProposed answer: organs",
+   "bad": "Question: Constriction and dilation allow the circulatory system to change the amount of blood flowing to which body parts?\nProposed answer: arteries",
+   "split": "train",
+   "row": 8053,
+   "distractor": "distractor1",
+   "difficulty": null
+  },
+  {
+   "item": "sciq-3dde2babefced00b",
+   "good": "Question: What is the addition of oxygen to a molecule or the removal of hydrogen from a molecule called?\nProposed answer: oxidation",
+   "bad": "Question: What is the addition of oxygen to a molecule or the removal of hydrogen from a molecule called?\nProposed answer: ionization",
+   "split": "train",
+   "row": 8559,
+   "distractor": "distractor3",
+   "difficulty": null
+  }
+ ],
+ "filter_counts": {
+  "raw": 11679,
+  "duplicate_question": 77,
+  "question_in_train": 0,
+  "printed_during_build": 0,
+  "empty_field": 1,
+  "question_needs_options": 5,
+  "all_or_none_of_above": 15,
+  "duplicate_of_correct": 4,
+  "substring": 112,
+  "type_mismatch": 1154,
+  "unit_mismatch": 27,
+  "length_ratio": 409,
+  "answer_in_question": 124,
+  "passing": 9751
+ },
+ "source_sha256": {
+  "train": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+  "validation": "455dd9f1d725cd3ecbce369799a2fbbdbbfecf51ab84a86d56ba3370dc847b8a",
+  "test": "3a719356a29b127fc54ef3c7f51a034db4bd105d5717215e8c85d2aa58d60667"
+ },
+ "builder_sha256": "36abaf54356fd260957c0554c6b4d9af8a7af96b6da7d39aee5d58048acebb4f",
+ "prompts_sha256": "187b6ba6c6b981dd03d35889d1faa2439ae4c5a373fe0dc46b307d304285795e"
+}

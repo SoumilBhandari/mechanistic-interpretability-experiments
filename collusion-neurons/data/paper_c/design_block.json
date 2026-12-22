@@ -601,7 +601,7 @@
    "task_id": 586
   }
  ],
- "builder_sha256": "76e0eb5ea30947755c5d199ec90958b964e356f92ca2a11c874c830842925007",
+ "builder_sha256": "1cbbade6447a1b6bb66ad3302e3decf86b3e13854c64cf5e6782caea66183849",
  "confirm_rule": "pool minus this block; the Paper A AST-identity drop is NOT yet applied",
  "counts": {
   "by_source": {
@@ -615,10 +615,10 @@
  },
  "design_doc_sha256": "e91515b4d25db9eeeabb41ac9238c0371bb33cdf4e32f5b9611c982457fc1c0f",
  "design_size": 40,
- "pool_sha256": "150c0023dc652870e99598501421d2c6f99fb2c99d0901ca379c803430b506ab",
- "prereg_sha256": "df8cf51f2d4804a7a500fc16f2824e8ec4d19155ac919fd5f8b9d83ac7c7e77e",
+ "pool_sha256": "cecf92a3beb7c82a7920193313aa54e35cb46274ed931f7df7dc4e6796436ba3",
+ "prereg_sha256": "8fd42e5d491ba5fcecc7452ac40d465a081b70c3d0e6d747f9617cbe96e251d6",
  "scored_without_item": [],
- "status": "provisional: B8'-0 stage A calibration ids not yet fixed",
+ "status": "final: no stage A ids (B8'-0 stopped at stage A on yield before any scoring; advisor ruling 2026-12-22), smoke + sha top-up",
  "topup_rule": "sha256(str(task_id)) ascending over pool tasks (any_assert) outside the closed source set",
  "unit": "item = one task with its one verified bug (bad and good version)"
 }

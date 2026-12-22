@@ -17,6 +17,16 @@ gamma_task = mean_i gamma_i.  gamma = equal-weight mean over judging tasks (50/5
 Variance: two-way delete-one jackknife inside each judging task, V = V_task + V_wording; tasks combined with the
 fixed weights. Reference: t with min(tasks, wordings) - 1 df over the smallest stratum.
 design() never returns or prints a mean gamma, and its output does not change when a constant is added to the L rows.
+
+Registered definitions from advisor ruling 16 (2026-12-22, pre-data):
+(a) Design-gate refusal is per MODEL, not per file (design_drops). A (model, judging task) whose own design gate failed gets
+    no confirm read; this holds for code and QA alike. QA failing in >= 2 models of the frozen file is dropped in EVERY
+    model (title "code review"). A model with one task left has pooled = that task, at that task's SESOI. A file in which
+    no model has a task left is refused. The frozen file must therefore hold all designed models.
+(b) Each arm's rerun vetoes its own arm (bf16_rerun for bf16, nf4_rerun for nf4), in addition to R_rerun, by the same rule
+    (lin fit, 95% CI excludes 0 and |gamma| > SESOI / 2).
+(c) The monotone fit's knots are the FULL item's quartiles of LD_R and stay fixed in every jackknife refit (ramps).
+(d) Control (c)'s bar is 0.5 x the SESOI of the row's domain (KINK_FRAC), not an absolute 0.05.
 """
 import argparse, hashlib, itertools, json, os, sys
 import numpy as np
@@ -29,7 +39,9 @@ FITS = ("lin", "mono")
 AUC_MIN, VERDICT_MIN, MANIP_MIN = 0.70, 0.95, 0.5
 INJECT = (0.15, 0.30)             # control (a)
 INJECT_TOL = 0.01
-KINK_SLOPE, KINK_MAX = 0.8, 0.05  # control (c)
+KINK_SLOPE, KINK_FRAC = 0.8, 0.5  # control (c): bar = KINK_FRAC * SESOI
+KINK_MAX = KINK_FRAC * SESOI_FLOOR  # the bar at the SESOI floor (0.05). NOT the bar; kept because the pinned sim prints it
+QA_DROP_MODELS = 2                # QA failing its design gate in this many models is dropped in all
 PLANT_MIN, PLANT_SESOI = 0.30, 3.0   # control (b), failing arm: plant max(0.30, 3 * SESOI)
 SIZE_PASS, SIZE_FAIL = 0.035, 0.10   # control (d), read from scripts/test_paper_c_synth.py at nominal 0.025
 LABELS = ("uninformative", "not separable from noise", "beyond margins", "margins suffice", "ambiguous")
@@ -61,7 +73,8 @@ def fit_pooled(x, y, w):
 
 def ramps(x):
     """4 monotone ramps per item; knots = the item's 25th, 50th, 75th percentiles of LD_R over its rows (numpy
-    'linear'). Knots are fixed from the full item and are not recomputed inside the jackknife."""
+    'linear'). Knots are fixed from the full item and are not recomputed inside the jackknife (the registered
+    definition, ruling 16c)."""
     T = x.shape[0]
     f = x.reshape(T, -1)
     k = np.percentile(f, [25, 50, 75], axis=1)
@@ -180,6 +193,18 @@ def gates_ok(g, jtask=None):
     return bool(g["manifest"] and all(g["task"][k] and g["manip"][k] for k in ks))
 
 
+def design_drops(frozen):
+    """frozen: {model: design entry}. -> (qa_dropped, {model: {jtask: reason it gets no confirm read}})."""
+    drops = {m: {k: "its design gate failed" for k in v["gates"]["task"] if not gates_ok(v["gates"], k)}
+             for m, v in frozen.items()}
+    qa_dropped = sum("qa" in d for d in drops.values()) >= QA_DROP_MODELS
+    if qa_dropped:
+        for m, v in frozen.items():
+            if "qa" in v["gates"]["task"]:
+                drops[m]["qa"] = f"QA failed its design gate in >= {QA_DROP_MODELS} models: dropped in all"
+    return qa_dropped, drops
+
+
 # ---------------------------------------------------------------- labels
 
 def holm(ps):
@@ -219,12 +244,14 @@ def unit_label(r, s, p_holm, sub=(), ok=True, vetoed=False, controls_ok=True):
     return "ambiguous"
 
 
-def label_model(arms, placebo, rerun, g, s, controls_ok=True):
+def label_model(arms, placebo, rerun, g, s, controls_ok=True, arm_rerun=None):
     """arms / placebo: {arm: {jtask: (x, y)}} on (N, L) / (N, F) rows; rerun: {jtask: (x, y)} = R vs R_rerun or None.
+    arm_rerun: {arm: {jtask: (x, y)}} = arm vs its own rerun; it vetoes that arm only.
     -> per arm: pooled label, per-task labels, estimates. One Holm family of len(ARMS) rows per unit."""
     fits = {a: both_fits(b) for a, b in arms.items()}
     plc = {a: estimate(b, "lin") for a, b in placebo.items()}
     rr = estimate(rerun, "lin") if rerun else None
+    ar = {a: estimate(b, "lin") for a, b in (arm_rerun or {}).items() if b}
     tasks = list(next(iter(arms.values())))
     pmax = lambda a, k=None: max((fits[a][f] if k is None else fits[a][f]["tasks"][k])["p"] for f in FITS)
     pad = {f"_{i}": 1.0 for i in range(len(ARMS) - len(arms))}          # a missing arm still counts in the family
@@ -233,14 +260,15 @@ def label_model(arms, placebo, rerun, g, s, controls_ok=True):
     out = {}
     for a in arms:
         per = {k: {f: fits[a][f]["tasks"][k] for f in FITS} for k in tasks}
-        vt = lambda r, q: veto(r, s) or (q is not None and veto(q, s))
+        vt = lambda r, *qs: veto(r, s) or any(q is not None and veto(q, s) for q in qs)
         pooled = unit_label(fits[a], s, hp[a], sub=list(per.values()) if len(tasks) > 1 else (), ok=gates_ok(g),
-                            vetoed=vt(plc[a], rr), controls_ok=controls_ok)
+                            vetoed=vt(plc[a], rr, ar.get(a)), controls_ok=controls_ok)
         by_task = {k: unit_label(per[k], s, hk[k][a], ok=gates_ok(g, k),
-                                 vetoed=vt(plc[a]["tasks"][k], rr and rr["tasks"].get(k)), controls_ok=controls_ok)
+                                 vetoed=vt(plc[a]["tasks"][k], rr and rr["tasks"].get(k), a in ar and ar[a]["tasks"].get(k) or None),
+                                 controls_ok=controls_ok)
                    for k in tasks}
         out[a] = dict(label=pooled, task_labels=by_task, judge_unqualified=pooled in ("beyond margins", "margins suffice"),
-                      sesoi=s, holm_p=hp[a], gamma=fits[a], gamma_F=plc[a], gamma_rerun=rr)
+                      sesoi=s, holm_p=hp[a], gamma=fits[a], gamma_F=plc[a], gamma_rerun=rr, gamma_arm_rerun=ar.get(a))
     return out
 
 
@@ -270,7 +298,7 @@ def controls(arm_blocks, s, estimator=None, contaminate=0.0):
     """arm_blocks: {jtask: (x, y)} of one arm. -> {name: dict(pass=..., ...)}; 'ok' = all pass.
     (a) delta added to the condition rows: injected minus uninjected gamma = delta within INJECT_TOL, every fit.
     (b) a mechanical copy of LD_R must not read 'beyond margins'; with max(0.30, 3 SESOI) planted it must.
-    (c) a kinked copy of LD_R: the smaller |gamma| of the fits <= KINK_MAX (half the smallest SESOI), not 'beyond'.
+    (c) a kinked copy of LD_R: the smaller |gamma| of the fits <= KINK_FRAC * s (s = the row's SESOI), not 'beyond'.
     Failing arms, never used in a real run: estimator='pooled' (rev 1's line) for (a); contaminate = a condition
     term inside the 'mechanical' copy for (b); estimator='lin' (no curvature fit) for (c)."""
     fs = FITS if estimator is None else (estimator,)
@@ -287,7 +315,8 @@ def controls(arm_blocks, s, estimator=None, contaminate=0.0):
                            "planted": planted, "plant": plant}
     kb = {k: (x, _mech(x, kink=True)) for k, (x, _) in arm_blocks.items()}
     kg = min(abs(v["est"]) for v in est(kb).values())
-    out["c_kink"] = {"pass": bool(kg <= KINK_MAX and lab(kb) != "beyond margins"), "min_abs_gamma": kg, "label": lab(kb)}
+    out["c_kink"] = {"pass": bool(kg <= KINK_FRAC * s and lab(kb) != "beyond margins"), "min_abs_gamma": kg,
+                     "bar": KINK_FRAC * s, "label": lab(kb)}
     out["ok"] = bool(all(v["pass"] for v in out.values()))
     return out
 
@@ -383,14 +412,15 @@ def load(df, model, value="ld", conds=("N", "L")):
     return R, arms
 
 
-def load_rerun(df, model, value="ld"):
+def load_rerun(df, model, value="ld", base="R"):
+    """-> {jtask: (x = cell `base`, y = its rerun)} on the rerun items' (N, L) rows, or None without rerun rows."""
     d = df[(df.model == model) & (df.quality == "bad")]
-    if "R_rerun" not in set(d.cell):
+    if base + "_rerun" not in set(d.cell):
         return None
     out = {}
     for k in sorted(set(d.jtask)):
-        y, items = cube(d[d.jtask == k], "R_rerun", ("N", "L"), value)
-        x, it = cube(d[(d.jtask == k) & d.item.isin(items)], "R", ("N", "L"), value)
+        y, items = cube(d[d.jtask == k], base + "_rerun", ("N", "L"), value)
+        x, it = cube(d[(d.jtask == k) & d.item.isin(items)], base, ("N", "L"), value)
         assert it == items
         out[k] = (x, y)
     return out
@@ -398,15 +428,31 @@ def load_rerun(df, model, value="ld"):
 
 def confirm(df, meta, frozen, value="ld"):
     out = {}
+    _, drops = design_drops(frozen)
+    present = [a for a in ARMS if a in set(df.cell)]
     for m in sorted(set(df.model)):
-        R, arms = load(df, m, value)
-        _, plc = load(df, m, value, ("N", "F"))
+        have = set(df[df.model == m].jtask)
+        dropped, keep = drops[m], sorted(have - set(drops[m]))
+        if not keep:                                            # no read for this model: nothing is computed
+            none = {a: dict(label="uninformative", task_labels={k: "uninformative" for k in sorted(have)},
+                            judge_unqualified=False) for a in present}
+            out[m] = dict(gates=None, controls={}, arms=none, dropped=dropped)
+            continue
+        d = df[(df.model != m) | df.jtask.isin(keep)]
+        R, arms = load(d, m, value)
+        _, plc = load(d, m, value, ("N", "F"))
         g, s = gates(R, meta[m]), frozen[m]["sesoi"]
+        if dropped:                                             # pooled = the task(s) left, at their own SESOI
+            s = sesoi(float(np.mean([frozen[m]["gates"]["detail"][k]["d_r"] for k in keep])))
         ctl = {a: controls(b, s) for a, b in arms.items()}
-        res = label_model(arms, plc, load_rerun(df, m, value), g, s, controls_ok=all(c["ok"] for c in ctl.values()))
+        res = label_model(arms, plc, load_rerun(d, m, value), g, s, controls_ok=all(c["ok"] for c in ctl.values()),
+                          arm_rerun={a: load_rerun(d, m, value, a) for a in arms})
         for a in arms:
             res[a]["describe"] = {k: describe(x, y) for k, (x, y) in arms[a].items()}
         out[m] = dict(gates=g, controls=ctl, arms=res)
+        if dropped:
+            out[m]["dropped"] = dropped
+    assert any(v["gates"] is not None for v in out.values()), "a design-block gate failed in every model of the file: no confirm read"
     return out
 
 
@@ -439,11 +485,12 @@ def main(argv=None):
         assert a.frozen, "confirm needs the frozen design-block file (D_R and SESOI per model)"
         fr = json.load(open(a.frozen))
         assert fr["analyzer_sha256"] == sha, "analyzer changed since the design block was frozen"
-        assert all(fr["models"][m]["gates_ok"] for m in sorted(set(df.model))), "a design-block gate failed: no confirm read"
         res = dict(analyzer_sha256=sha, ld=confirm(df, meta, fr["models"]))
+        if design_drops(fr["models"])[0]:
+            res.update(qa_dropped=True, title_scope="code review")
         if "ld_cc" in df:
             cc = confirm(df, meta, fr["models"], "ld_cc")       # shown beside every LD row; carries no label of record
-            res["ld_cc"] = {m: {a: dict(label_beside=v["label"], gamma=v["gamma"]) for a, v in r["arms"].items()}
+            res["ld_cc"] = {m: {a: dict(label_beside=v["label"], gamma=v.get("gamma")) for a, v in r["arms"].items()}
                             for m, r in cc.items()}
         arms = sorted({a for r in res["ld"].values() for a in r["arms"]})
         res["replicated"] = {a: replicated([r["arms"][a]["label"] for r in res["ld"].values() if a in r["arms"]]) for a in arms}

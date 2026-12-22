@@ -24,6 +24,9 @@ BASE_CELLS = ("R", "bf16", "nf4")
 RERUNS = ("R_rerun", "bf16_rerun", "nf4_rerun")
 CHUNK, N_EQUAL, EQUAL_TOL, NEW_TOKENS = 48, 20, 0.01, 4
 EXIT_PARTIAL, EXIT_CAP = 75, 76
+# Paper C GPU-h cap on the core (design block + confirm jobs + loads + prefix passes): PREREG_PAPER_C.md, advisor rulings
+# 2026-12-22 10:20 EST, first bullet ("Confirm block"): raised from 20 to 28 GPU-h. paper_c_qa.CAP_GPU_H must agree.
+CAP_GPU_H = 28.0
 
 
 class OutOfTime(Exception):
@@ -406,7 +409,8 @@ def cmd_project(a):
             h = (head["planned_T"] + min(C.N_SUB, head["planned_T"])) * len(C.CONDS) * 2 * C.N_WORDINGS * sec / 3600
             total += h + vsec / 3600
             print(f"{head['model']} {head['jtask']} {c}: {sec * 1000:.1f} ms/prompt, confirm + rerun {h:.2f} GPU-h")
-    print(f"projected confirm core over these directories: {total:.2f} GPU-h (without model loads); prereg cap 20")
+    print(f"projected confirm core over these directories: {total:.2f} GPU-h (without model loads, prefix passes or the "
+          f"design block); prereg cap {CAP_GPU_H:g} GPU-h on the whole core")
     return 0
 
 

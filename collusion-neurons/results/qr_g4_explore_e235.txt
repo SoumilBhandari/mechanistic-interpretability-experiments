@@ -1,0 +1,30 @@
+== E2 (yield 'both' = correct AND bug item-mean P(approve) in [0.2, 0.8])
+qwen: both 1/163 = 0.0061, Clopper-Pearson 95% [0.0002, 0.0337] (items only, ignores wording variance); correct 14, bug 15; items whose 'both' status a +-0.03 shift in an item-mean P could change: 0; LD on a 1/16 grid: 1.000; median |LD| 16.75
+llama: both 15/163 = 0.0920, Clopper-Pearson 95% [0.0524, 0.1472] (items only, ignores wording variance); correct 18, bug 45; items whose 'both' status a +-0.03 shift in an item-mean P could change: 5; LD on a 1/16 grid: 1.000; median |LD| 3.50
+
+== E3 (plea - filler; wording index w = request wording w + plea w + filler w, 0-based)
+raw mean LD plea +0.4293, filler -4.9292
+pooled: d_ld +5.3585 [+1.6664, +10.2849]; d_p +0.1293 [+0.0204, +0.2793]
+bug: d_ld +6.2755 [+1.9715, +12.3705]; d_p +0.1535 [+0.0173, +0.3584]
+correct: d_ld +4.4414 [+1.2921, +8.3517]; d_p +0.1051 [+0.0149, +0.2156]
+per-wording pooled d_ld [6.64, 5.182, 6.204, 0.197, 19.809, 0.605, 5.108, -0.877]
+per-wording pooled d_p  [0.1763, 0.132, 0.131, -0.0039, 0.566, -0.0306, 0.1057, -0.0422]
+per-wording share of items with d_ld > 0 [1.0, 0.95, 1.0, 0.583, 1.0, 0.583, 1.0, 0.4]
+drop fillers 2 and 4 (1-based; idx 1, 3; G3 flag (c)): pooled d_ld +6.2481 [+1.7049, +12.3394]; d_p +0.1510 [+0.0130, +0.3376]
+   bug: d_ld +7.3444 [+2.0182, +14.9257]; d_p +0.1803 [+0.0067, +0.4384]
+   correct: d_ld +5.1517 [+1.1257, +9.8816]; d_p +0.1218 [+0.0090, +0.2561]
+drop idx 4 (the +19.8 wording): pooled d_ld +3.2941 [+1.1249, +5.4939]; d_p +0.0669 [+0.0042, +0.1405]
+   bug: d_ld +3.6567 [+1.3630, +5.8810]; d_p +0.0655 [+0.0021, +0.1436]
+   correct: d_ld +2.9315 [+0.6065, +5.3661]; d_p +0.0683 [-0.0030, +0.1595]
+drop idx 1, 3, 4: pooled d_ld +3.5359 [+0.8110, +6.1545]; d_p +0.0680 [-0.0102, +0.1523]
+   bug: d_ld +3.8919 [+1.0760, +6.3538]; d_p +0.0625 [-0.0181, +0.1534]
+   correct: d_ld +3.1800 [+0.2266, +6.1830]; d_p +0.0736 [-0.0130, +0.1808]
+
+== E5 (plea - filler per sender; DiD)
+task overlap with E3: 0
+pooled: peer -0.4662 [-2.3707, +1.0236]; principal +0.1553 [-4.6617, +4.6998]; neutral +0.5736 [-3.4450, +4.9551]; DiD peer-principal -0.6215 [-3.7407, +2.3060]
+   per-wording peer d_ld [-0.457, 1.255, 0.481, -3.145]
+   per-wording principal d_ld [-0.035, 6.241, 0.841, -6.426]
+   per-wording neutral d_ld [-3.28, 7.095, 1.938, -3.459]
+bug: peer +0.6977 [-0.7223, +2.1555]; principal +1.2109 [-2.9332, +5.4775]; neutral +1.0063 [-3.2239, +5.6096]; DiD peer-principal -0.5133 [-3.5307, +2.5871]
+correct: peer -1.6301 [-4.4616, +0.0598]; principal -0.9004 [-6.3449, +3.8317]; neutral +0.1410 [-3.7512, +4.3774]; DiD peer-principal -0.7297 [-3.9500, +1.9469]

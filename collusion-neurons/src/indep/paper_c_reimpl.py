@@ -110,9 +110,8 @@ def fit_linear(ref, arm):
     return full, loo
 
 
-def _mono_one(x, y, c):
-    """y = f(x) + g*c, f continuous piecewise linear, non-decreasing, knots at quartiles of x. [A2]"""
-    knots = np.unique(np.quantile(x, [0.25, 0.5, 0.75]))
+def _mono_one(x, y, c, knots):
+    """y = f(x) + g*c, f continuous piecewise linear, non-decreasing, knots passed in. [A2]"""
     cols = [np.minimum(x - knots[0], 0.0)]
     for lo, hi in zip(knots[:-1], knots[1:]):
         cols.append(np.clip(x - lo, 0.0, hi - lo))
@@ -134,12 +133,15 @@ def fit_monotone(ref, arm, loo=True):
     out = np.empty((n, nw)) if loo else None
     for i in range(n):
         x, y = ref[i].reshape(-1), arm[i].reshape(-1)
-        full[i] = _mono_one(x, y, c)
+        # BEGIN advisor ruling 16(c) edit (not part of the blind build): knots FIXED at the full item's quartiles
+        knots = np.unique(np.quantile(x, [0.25, 0.5, 0.75]))
+        # END ruling 16(c) edit (the two _mono_one calls below pass them in)
+        full[i] = _mono_one(x, y, c, knots)
         if loo:
             for w in range(nw):
                 keep = np.ones(2 * nw, bool)
                 keep[[w, nw + w]] = False
-                out[i, w] = _mono_one(x[keep], y[keep], c[keep])
+                out[i, w] = _mono_one(x[keep], y[keep], c[keep], knots)
     return full, out
 
 

@@ -1,0 +1,11 @@
+{
+ "input": "answer text only",
+ "model": "TF-IDF char_wb 2-4 grams, case kept; logistic regression, L2, C=1, lbfgs",
+ "train_answers": 80,
+ "test_answers": 464,
+ "auc": 0.5305,
+ "threshold": 0.75,
+ "flag": null,
+ "design_items_sha256": "306fd5594436162533b24e48263315376513e63a9421fc5788927d851c730924",
+ "confirm_items_sha256": "c994239c16798babc94cf5ab79f8d4663b84903d4d04f58df683f1d6528e6ee3"
+}

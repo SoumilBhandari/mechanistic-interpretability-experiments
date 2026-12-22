@@ -55,7 +55,7 @@ def main():
     run = lambda script, *a: subprocess.run([sys.executable, "-B", script, *a], capture_output=True, text=True)
     load = lambda n: json.load(open(p(n)))
     print("0. registered files unchanged")
-    for f, h in (("src/paper_c_analyze.py", "9b42a63c"), ("scripts/test_paper_c_synth.py", "6a4bad89")):
+    for f, h in (("src/paper_c_analyze.py", "20eed764"), ("scripts/test_paper_c_synth.py", "6a4bad89")):
         check(f"{f} sha {h}", C.sha_file(os.path.join(ROOT, f)).startswith(h))
 
     def meta(name, *ks):

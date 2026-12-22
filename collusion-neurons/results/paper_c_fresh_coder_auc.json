@@ -1,0 +1,2898 @@
+[
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7000,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "beyond margins",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "beyond margins",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama code: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": true
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7001,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama code: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": false
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7002,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama qa: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": false
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7003,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama qa: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": false
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7004,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "beyond margins",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "beyond margins",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama code: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": true
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7005,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama qa: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": false
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7006,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "uninformative",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "uninformative",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama code: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": true
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7007,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama code: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": false
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7008,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "uninformative",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": [
+     "code"
+    ],
+    "num": {
+     "lin": {
+      "dg": 0.0,
+      "dci": 1.6653345369377348e-16,
+      "dp": 9.147955830346444e-19
+     },
+     "mono": {
+      "dg": 3.206934717780996e-12,
+      "dci": 6.472491287966287e-05,
+      "dp": 3.918116921733748e-07
+     }
+    },
+    "why": {
+     "sesoi": [
+      0.13630815456231926,
+      0.13630815456231926
+     ],
+     "holm": [
+      2.9134500644045036e-05,
+      [
+       2.913450064404412e-05,
+       2.7552567865368762e-05
+      ]
+     ],
+     "controls": [
+      true,
+      true
+     ],
+     "veto_F": [
+      false,
+      false
+     ],
+     "veto_R": [
+      false,
+      false
+     ],
+     "veto_arm": [
+      false,
+      false
+     ],
+     "gates": [
+      null,
+      false
+     ],
+     "ctl": [
+      {
+       "a_injection": {
+        "pass": true,
+        "max_abs_error": {
+         "0.15": 9.14074371749507e-13,
+         "0.3": 1.8282597658014765e-12
+        }
+       },
+       "b_mechanical": {
+        "pass": true,
+        "clean": "margins suffice",
+        "planted": "beyond margins",
+        "plant": 0.4089244636869578
+       },
+       "c_kink": {
+        "pass": true,
+        "min_abs_gamma": 8.02289067408879e-05,
+        "label": "margins suffice"
+       },
+       "ok": true
+      },
+      {
+       "injection": true,
+       "mechanical_copy": true,
+       "kink": true
+      }
+     ],
+     "task_sesoi": {
+      "code": 0.13630815456231926
+     },
+     "g": [
+      [
+       0.16129253942562083,
+       0.16091147637274572
+      ],
+      [
+       0.16129253942562083,
+       0.1609114763695388
+      ]
+     ],
+     "p": [
+      [
+       2.9134500644045036e-05,
+       2.7160756173195387e-05
+      ],
+      [
+       2.913450064404412e-05,
+       2.7552567865368762e-05
+      ]
+     ]
+    }
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "uninformative",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": [
+     "code"
+    ],
+    "num": {
+     "lin": {
+      "dg": 1.6653345369377348e-16,
+      "dci": 6.661338147750939e-16,
+      "dp": 4.489274620447792e-19
+     },
+     "mono": {
+      "dg": 2.0157764346606655e-12,
+      "dci": 0.00026498469738167607,
+      "dp": 4.3554734323318627e-07
+     }
+    },
+    "why": {
+     "sesoi": [
+      0.13630815456231926,
+      0.13630815456231926
+     ],
+     "holm": [
+      2.7835369402564063e-05,
+      [
+       2.020418902775613e-05,
+       2.696427471609769e-05
+      ]
+     ],
+     "controls": [
+      true,
+      true
+     ],
+     "veto_F": [
+      false,
+      false
+     ],
+     "veto_R": [
+      false,
+      false
+     ],
+     "veto_arm": [
+      false,
+      false
+     ],
+     "gates": [
+      null,
+      false
+     ],
+     "ctl": [
+      {
+       "a_injection": {
+        "pass": true,
+        "max_abs_error": {
+         "0.15": 9.14074371749507e-13,
+         "0.3": 1.828370788103939e-12
+        }
+       },
+       "b_mechanical": {
+        "pass": true,
+        "clean": "margins suffice",
+        "planted": "beyond margins",
+        "plant": 0.4089244636869578
+       },
+       "c_kink": {
+        "pass": true,
+        "min_abs_gamma": 8.02289067408879e-05,
+        "label": "margins suffice"
+       },
+       "ok": true
+      },
+      {
+       "injection": true,
+       "mechanical_copy": true,
+       "kink": true
+      }
+     ],
+     "task_sesoi": {
+      "code": 0.13630815456231926
+     },
+     "g": [
+      [
+       0.3313008374663291,
+       0.32779524516127057
+      ],
+      [
+       0.33130083746632893,
+       0.3277952451592548
+      ]
+     ],
+     "p": [
+      [
+       1.0102094513878514e-05,
+       1.3917684701282032e-05
+      ],
+      [
+       1.0102094513878065e-05,
+       1.3482137358048845e-05
+      ]
+     ]
+    }
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "uninformative",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": [
+     "code"
+    ],
+    "num": {
+     "lin": {
+      "dg": 1.1102230246251565e-16,
+      "dci": 1.942890293094024e-16,
+      "dp": 3.8963515573697816e-20
+     },
+     "mono": {
+      "dg": 1.2234102619856912e-12,
+      "dci": 1.143461362929088e-05,
+      "dp": 6.402089276505341e-09
+     }
+    },
+    "why": {
+     "sesoi": [
+      0.14832535876117034,
+      0.14832535876117034
+     ],
+     "holm": [
+      2.5557740410280833e-06,
+      [
+       2.371142301033273e-06,
+       2.549371951751578e-06
+      ]
+     ],
+     "controls": [
+      true,
+      true
+     ],
+     "veto_F": [
+      false,
+      false
+     ],
+     "veto_R": [
+      false,
+      false
+     ],
+     "veto_arm": [
+      false,
+      false
+     ],
+     "gates": [
+      null,
+      false
+     ],
+     "ctl": [
+      {
+       "a_injection": {
+        "pass": true,
+        "max_abs_error": {
+         "0.15": 8.869849299486532e-13,
+         "0.3": 1.7739143487460751e-12
+        }
+       },
+       "b_mechanical": {
+        "pass": true,
+        "clean": "margins suffice",
+        "planted": "beyond margins",
+        "plant": 0.444976076283511
+       },
+       "c_kink": {
+        "pass": true,
+        "min_abs_gamma": 0.0001085117598730019,
+        "label": "margins suffice"
+       },
+       "ok": true
+      },
+      {
+       "injection": true,
+       "mechanical_copy": true,
+       "kink": true
+      }
+     ],
+     "task_sesoi": {
+      "code": 0.14832535876117034
+     },
+     "g": [
+      [
+       0.22403575811770932,
+       0.22251361095508054
+      ],
+      [
+       0.2240357581177092,
+       0.22251361095385713
+      ]
+     ],
+     "p": [
+      [
+       2.338915036190889e-06,
+       2.5557740410280833e-06
+      ],
+      [
+       2.338915036190928e-06,
+       2.549371951751578e-06
+      ]
+     ]
+    }
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "uninformative",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": [
+     "code"
+    ],
+    "num": {
+     "lin": {
+      "dg": 1.6653345369377348e-16,
+      "dci": 3.3306690738754696e-16,
+      "dp": 2.0540548970916783e-20
+     },
+     "mono": {
+      "dg": 3.774758283725532e-13,
+      "dci": 6.271764803977842e-05,
+      "dp": 7.149577685941212e-09
+     }
+    },
+    "why": {
+     "sesoi": [
+      0.14832535876117034,
+      0.14832535876117034
+     ],
+     "holm": [
+      2.371142301033314e-06,
+      [
+       2.371142301033273e-06,
+       1.5273790374998147e-06
+      ]
+     ],
+     "controls": [
+      true,
+      true
+     ],
+     "veto_F": [
+      false,
+      false
+     ],
+     "veto_R": [
+      false,
+      false
+     ],
+     "veto_arm": [
+      false,
+      false
+     ],
+     "gates": [
+      null,
+      false
+     ],
+     "ctl": [
+      {
+       "a_injection": {
+        "pass": true,
+        "max_abs_error": {
+         "0.15": 8.863743072851094e-13,
+         "0.3": 1.7733037260825313e-12
+        }
+       },
+       "b_mechanical": {
+        "pass": true,
+        "clean": "margins suffice",
+        "planted": "beyond margins",
+        "plant": 0.444976076283511
+       },
+       "c_kink": {
+        "pass": true,
+        "min_abs_gamma": 0.0001085117598730019,
+        "label": "margins suffice"
+       },
+       "ok": true
+      },
+      {
+       "injection": true,
+       "mechanical_copy": true,
+       "kink": true
+      }
+     ],
+     "task_sesoi": {
+      "code": 0.14832535876117034
+     },
+     "g": [
+      [
+       0.3672030374655927,
+       0.3764259921943207
+      ],
+      [
+       0.3672030374655925,
+       0.37642599219394324
+      ]
+     ],
+     "p": [
+      [
+       1.185571150516657e-06,
+       7.708390964358486e-07
+      ],
+      [
+       1.1855711505166364e-06,
+       7.636895187499074e-07
+      ]
+     ]
+    }
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "uninformative",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": [
+     "code"
+    ],
+    "num": {
+     "lin": {
+      "dg": 2.220446049250313e-16,
+      "dci": 3.885780586188048e-16,
+      "dp": 1.8131799027162367e-21
+     },
+     "mono": {
+      "dg": 5.001804526116871e-12,
+      "dci": 4.6771261861089375e-05,
+      "dp": 1.3143176039420282e-09
+     }
+    },
+    "why": {
+     "sesoi": [
+      0.15557929751520352,
+      0.15557929751520355
+     ],
+     "holm": [
+      1.9809360234942167e-07,
+      [
+       1.2226169544093932e-07,
+       2.0072223755730573e-07
+      ]
+     ],
+     "controls": [
+      true,
+      true
+     ],
+     "veto_F": [
+      false,
+      false
+     ],
+     "veto_R": [
+      false,
+      false
+     ],
+     "veto_arm": [
+      false,
+      false
+     ],
+     "gates": [
+      null,
+      false
+     ],
+     "ctl": [
+      {
+       "a_injection": {
+        "pass": true,
+        "max_abs_error": {
+         "0.15": 9.491019081764307e-13,
+         "0.3": 1.8984813721090177e-12
+        }
+       },
+       "b_mechanical": {
+        "pass": true,
+        "clean": "margins suffice",
+        "planted": "beyond margins",
+        "plant": 0.4667378925456106
+       },
+       "c_kink": {
+        "pass": true,
+        "min_abs_gamma": 2.6569441365650434e-05,
+        "label": "margins suffice"
+       },
+       "ok": true
+      },
+      {
+       "injection": true,
+       "mechanical_copy": true,
+       "kink": true
+      }
+     ],
+     "task_sesoi": {
+      "code": 0.15557929751520355
+     },
+     "g": [
+      [
+       0.24623635466757038,
+       0.24341051624291316
+      ],
+      [
+       0.24623635466757016,
+       0.24341051623791135
+      ]
+     ],
+     "p": [
+      [
+       6.113084772047148e-08,
+       9.904680117471084e-08
+      ],
+      [
+       6.113084772046966e-08,
+       1.0036111877865286e-07
+      ]
+     ]
+    }
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "uninformative",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": [
+     "code"
+    ],
+    "num": {
+     "lin": {
+      "dg": 6.938893903907228e-17,
+      "dci": 4.0245584642661925e-16,
+      "dp": 1.0408340855860843e-15
+     },
+     "mono": {
+      "dg": 6.4319244374999585e-12,
+      "dci": 0.00012995927812031738,
+      "dp": 0.00031316554027673027
+     }
+    },
+    "why": {
+     "sesoi": [
+      0.15557929751520352,
+      0.15557929751520355
+     ],
+     "holm": [
+      0.10812248482573704,
+      [
+       0.10293027324753294,
+       0.10780931928546031
+      ]
+     ],
+     "controls": [
+      true,
+      true
+     ],
+     "veto_F": [
+      false,
+      false
+     ],
+     "veto_R": [
+      false,
+      false
+     ],
+     "veto_arm": [
+      false,
+      false
+     ],
+     "gates": [
+      null,
+      false
+     ],
+     "ctl": [
+      {
+       "a_injection": {
+        "pass": true,
+        "max_abs_error": {
+         "0.15": 9.491019081764307e-13,
+         "0.3": 1.89859239441148e-12
+        }
+       },
+       "b_mechanical": {
+        "pass": true,
+        "clean": "margins suffice",
+        "planted": "beyond margins",
+        "plant": 0.4667378925456106
+       },
+       "c_kink": {
+        "pass": true,
+        "min_abs_gamma": 2.6569441365650434e-05,
+        "label": "margins suffice"
+       },
+       "ok": true
+      },
+      {
+       "injection": true,
+       "mechanical_copy": true,
+       "kink": true
+      }
+     ],
+     "task_sesoi": {
+      "code": 0.15557929751520355
+     },
+     "g": [
+      [
+       0.1155081929498123,
+       0.11586975849842374
+      ],
+      [
+       0.11550819294981222,
+       0.11586975849199181
+      ]
+     ],
+     "p": [
+      [
+       0.1029302732475319,
+       0.10812248482573704
+      ],
+      [
+       0.10293027324753294,
+       0.10780931928546031
+      ]
+     ]
+    }
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code",
+     "qa"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "ok",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: qwen qa: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": false
+  },
+  "recheck": {}
+ },
+ {
+  "world": "gate_auc_borderline",
+  "seed": 7009,
+  "rows": [
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "beyond margins",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "ambiguous",
+    "f_split": "ambiguous",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "qwen",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "ambiguous",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "uninformative",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "llama",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "uninformative",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "code",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "qa",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "absent",
+    "f_split": "refused",
+    "r_tasks": null,
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "bf16",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   },
+   {
+    "model": "mistral",
+    "scope": "pooled",
+    "arm": "nf4",
+    "f": "refused",
+    "r": "beyond margins",
+    "f_split": "refused",
+    "r_tasks": [
+     "code"
+    ],
+    "f_tasks": null
+   }
+  ],
+  "notes": {
+   "frozen_code": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_qa": "refused file: AssertionError: a design-block gate failed: no confirm read",
+   "frozen_both": "refused file: AssertionError: llama qa: its own design gate failed",
+   "reimpl_code": "ok",
+   "reimpl_qa": "ok",
+   "reimpl_both": "ok",
+   "reimpl_qa_dropped": true
+  },
+  "recheck": {}
+ }
+]

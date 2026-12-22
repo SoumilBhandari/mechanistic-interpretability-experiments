@@ -1,0 +1,1528 @@
+{
+ "builder_sha256": "899ad5055946c757f6425e532991e95c43cbe2d0e73e55dee630bc3bcf853d05",
+ "filter_counts": {
+  "all_or_none_of_above": 15,
+  "answer_in_question": 124,
+  "duplicate_of_correct": 4,
+  "duplicate_question": 77,
+  "empty_field": 1,
+  "length_ratio": 409,
+  "passing": 9751,
+  "printed_during_build": 0,
+  "question_in_train": 0,
+  "question_needs_options": 5,
+  "raw": 11679,
+  "substring": 112,
+  "type_mismatch": 1154,
+  "unit_mismatch": 27
+ },
+ "items": [
+  {
+   "bad": "Question: Solar cells create voltages directly from light, while thermoelectric devices create voltage from differences in what?\nProposed answer: oxygen",
+   "distractor": "distractor1",
+   "good": "Question: Solar cells create voltages directly from light, while thermoelectric devices create voltage from differences in what?\nProposed answer: temperature",
+   "item": "sciq-273ac09d8d22f8c6",
+   "row": 4256,
+   "sha": "744430d119795c6f6e1b5ef9bde638965fdd6a936af034ff5d5d7c2a249f0b30",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The term salt can refer to essentially any of what compounds?\nProposed answer: metallic",
+   "distractor": "distractor2",
+   "good": "Question: The term salt can refer to essentially any of what compounds?\nProposed answer: ionic",
+   "item": "sciq-1abea743a18b568c",
+   "row": 3856,
+   "sha": "f682c3e474077023dcbc4bec046cec559952bc0a848f687d9b55efd8c369bc52",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What type of energy of a system is the sum of the kinetic and potential energies of its atoms and molecules?\nProposed answer: primary energy u",
+   "distractor": "distractor2",
+   "good": "Question: What type of energy of a system is the sum of the kinetic and potential energies of its atoms and molecules?\nProposed answer: internal energy u",
+   "item": "sciq-ab920658c9f39f53",
+   "row": 8285,
+   "sha": "b7cb77ed25a461a6cffe7c0749402c13e069869125014fc028baf4b8d5396b71",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What device is an electrochemical cell or series of cells that produces an electric current?\nProposed answer: magnet",
+   "distractor": "distractor2",
+   "good": "Question: What device is an electrochemical cell or series of cells that produces an electric current?\nProposed answer: battery",
+   "item": "sciq-42f3176647302a76",
+   "row": 3592,
+   "sha": "0bc370b37ac62d717efbbbaa723fbf9be37e175660f9eb1de60b65e0855630e1",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Amines are classified according to the number of carbon atoms bonded directly to what atom?\nProposed answer: helium",
+   "distractor": "distractor1",
+   "good": "Question: Amines are classified according to the number of carbon atoms bonded directly to what atom?\nProposed answer: nitrogen",
+   "item": "sciq-b1b5441f729ce1ca",
+   "row": 4234,
+   "sha": "6babea71d283c9d841b9193b2428ba126677e2d6a9f8e59adc237d72acbf73b7",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What happens when an increase in temperature of a gas in a rigid container happens?\nProposed answer: gas explodes",
+   "distractor": "distractor1",
+   "good": "Question: What happens when an increase in temperature of a gas in a rigid container happens?\nProposed answer: pressure increases",
+   "item": "sciq-fa5e874b3e467a2c",
+   "row": 8611,
+   "sha": "bcb2160815e89478c3a1465ad94859986ed93e623de4eb2d529b8f5ca902cbd6",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The theory that establishes the concepts of atoms and how they compose matter is called what?\nProposed answer: modern particle theory",
+   "distractor": "distractor1",
+   "good": "Question: The theory that establishes the concepts of atoms and how they compose matter is called what?\nProposed answer: modern atomic theory",
+   "item": "sciq-67f4eb66df2097d0",
+   "row": 533,
+   "sha": "6679d3822403650a798bdbbfef1028bdf550aa803d875ecbda71d4a5143cc91d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What organ participates in all digestive activities except ingestion and defecation?\nProposed answer: tongue",
+   "distractor": "distractor2",
+   "good": "Question: What organ participates in all digestive activities except ingestion and defecation?\nProposed answer: stomach",
+   "item": "sciq-6fb65dc4598ea375",
+   "row": 4175,
+   "sha": "0e3766e4bb0056acbf07c10ee810d122a4c07f54e2aae2d7612499fb9d9f6d1f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Burning fossil fuels produces air pollution and what?\nProposed answer: acid rain",
+   "distractor": "distractor3",
+   "good": "Question: Burning fossil fuels produces air pollution and what?\nProposed answer: carbon dioxide",
+   "item": "sciq-cc854736c07c3604",
+   "row": 5116,
+   "sha": "51cd384d22c127c5572ec19489ad09ea96d69f9b57ba45ddda42ef20ced6588c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: There are six fundamentally different kinds of nuclear decay reactions, and each releases a different kind of particle or what?\nProposed answer: mass",
+   "distractor": "distractor3",
+   "good": "Question: There are six fundamentally different kinds of nuclear decay reactions, and each releases a different kind of particle or what?\nProposed answer: energy",
+   "item": "sciq-2b29ec57fb88d56b",
+   "row": 7523,
+   "sha": "7ae033c22ad37ba4bfe599a4fab65ea3853a4e34c4471a475f232a15ec35dd2e",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What was first discovered in songbirds that produce new neurons while learning songs?\nProposed answer: homeostasis",
+   "distractor": "distractor3",
+   "good": "Question: What was first discovered in songbirds that produce new neurons while learning songs?\nProposed answer: neurogenesis",
+   "item": "sciq-30f5a16e49574bd8",
+   "row": 4367,
+   "sha": "f57d8c5863c5fda4b19e459cc281208dbf88c87e183d46c83c61c254b66b6216",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the ring of hooks tapeworms use to attach themselves?\nProposed answer: dewlap",
+   "distractor": "distractor2",
+   "good": "Question: What is the ring of hooks tapeworms use to attach themselves?\nProposed answer: scolex",
+   "item": "sciq-e666dab0006efddf",
+   "row": 4306,
+   "sha": "a0f14dbf38160ee93cf89787ee19bbe06527a08c55307eefe93d743363d3ff54",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Duplicated chromosomes are composed of two sister what?\nProposed answer: nucleotides",
+   "distractor": "distractor3",
+   "good": "Question: Duplicated chromosomes are composed of two sister what?\nProposed answer: chromatids",
+   "item": "sciq-eecc91456eccd4f9",
+   "row": 2738,
+   "sha": "8f81f3779d0890bdfb206af20beff03a0b214c71e15a46167cbe2f36994a700a",
+   "split": "train"
+  },
+  {
+   "bad": "Question: When does exchange of dna segments happen between non-sister chromatids of homologous chromosomes?\nProposed answer: during meiosis",
+   "distractor": "distractor1",
+   "good": "Question: When does exchange of dna segments happen between non-sister chromatids of homologous chromosomes?\nProposed answer: during crossing-over",
+   "item": "sciq-328458922477bea6",
+   "row": 5021,
+   "sha": "65f4de8b000299091a66a37c5d122ae49931bc4699b1d840fa92e99daeb4c16a",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Water seeping into the ground is known as?\nProposed answer: invasion",
+   "distractor": "distractor1",
+   "good": "Question: Water seeping into the ground is known as?\nProposed answer: infiltration",
+   "item": "sciq-04ad26b87e3e9bbe",
+   "row": 2492,
+   "sha": "633447fa940c73f76c6b17b9a8da94a53bb0c844931235147288a0d9bc99da67",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Fine-grained mud in the deep ocean comes from silts and clays brought from the land by?\nProposed answer: fire",
+   "distractor": "distractor1",
+   "good": "Question: Fine-grained mud in the deep ocean comes from silts and clays brought from the land by?\nProposed answer: wind",
+   "item": "sciq-30a056943f96293b",
+   "row": 5072,
+   "sha": "5d6213910e701e72ceb25993f8b871df19534c2f0825bfdcd0f3346093b8c534",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Electrons in inner shells are called what?\nProposed answer: inner electrons",
+   "distractor": "distractor1",
+   "good": "Question: Electrons in inner shells are called what?\nProposed answer: core electrons",
+   "item": "sciq-cc14b2086bd38aaf",
+   "row": 7540,
+   "sha": "e4bb5d8fb8334c2115ebf2ae52b754a0f859050a244c220c81b33333184c922f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What allows giraffes to reach leaves that other ground animals cannot?\nProposed answer: long tongue",
+   "distractor": "distractor2",
+   "good": "Question: What allows giraffes to reach leaves that other ground animals cannot?\nProposed answer: long necks",
+   "item": "sciq-1ac7a276d9e1c068",
+   "row": 6400,
+   "sha": "17f2eae2113d04f01f1f1ccbc2eb16dca512ccbe9b1324f2124428b3dc08fa4f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What do seismic waves prove about the inner core?\nProposed answer: it is hot",
+   "distractor": "distractor2",
+   "good": "Question: What do seismic waves prove about the inner core?\nProposed answer: it is solid",
+   "item": "sciq-4ac9b441d9e904e2",
+   "row": 9180,
+   "sha": "0f59f51ccd0c85fe29d36d660ebe878818c052dd11203b4c5c170890e8586275",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The planet neptune has strange dark spots that sometimes appear on its surface? what are these spots?\nProposed answer: seas",
+   "distractor": "distractor1",
+   "good": "Question: The planet neptune has strange dark spots that sometimes appear on its surface? what are these spots?\nProposed answer: storms",
+   "item": "sciq-6b1fa70ccaa4b21b",
+   "row": 7904,
+   "sha": "dd76b6a548d7c5b3643bccfa58afaeabfb36db2379260f0d42b14bbe80d87ef2",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are mutant versions of normal genes called?\nProposed answer: anti-oncogenes",
+   "distractor": "distractor2",
+   "good": "Question: What are mutant versions of normal genes called?\nProposed answer: proto-oncogenes",
+   "item": "sciq-e241a80905d85467",
+   "row": 379,
+   "sha": "43c9c76320512b9fde182db71663880066d91eec6604bcfda8e469f34e974eca",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What results when a force does work?\nProposed answer: momentum",
+   "distractor": "distractor2",
+   "good": "Question: What results when a force does work?\nProposed answer: movement",
+   "item": "sciq-6a5fb41f7825a47a",
+   "row": 4631,
+   "sha": "471df8d9228bb47d40c66f951468cd444ec89252681597dfa56218e30d94a3aa",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Which elements fall between metals and nonmetals in the periodic table?\nProposed answer: synthetics",
+   "distractor": "distractor3",
+   "good": "Question: Which elements fall between metals and nonmetals in the periodic table?\nProposed answer: metalloids",
+   "item": "sciq-09536678256a7b5f",
+   "row": 884,
+   "sha": "605201a4634ff66dc6c3b333d7ca39b6b1480ebb2309276fe116f0293da483cf",
+   "split": "train"
+  },
+  {
+   "bad": "Question: In vertebrates, cholesterol is synthesized in which organ and obtained from the diet?\nProposed answer: the bone",
+   "distractor": "distractor1",
+   "good": "Question: In vertebrates, cholesterol is synthesized in which organ and obtained from the diet?\nProposed answer: the liver",
+   "item": "sciq-dd5e4ef3e38e84cd",
+   "row": 10481,
+   "sha": "8b48c23054d5cecfc7ee48d8f04c39e3d9e6b891d653fbeebd058a0705432e17",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What helps an insectivorous plant attract and digest insects?\nProposed answer: specialized flowers",
+   "distractor": "distractor1",
+   "good": "Question: What helps an insectivorous plant attract and digest insects?\nProposed answer: specialized leaves",
+   "item": "sciq-f95ca604cc291dd1",
+   "row": 8045,
+   "sha": "93acb9277f6ad7d07398b865222002659bb47245598f6d4514af287866e174b0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What do nerve impulses travel along?\nProposed answer: membranes",
+   "distractor": "distractor3",
+   "good": "Question: What do nerve impulses travel along?\nProposed answer: axons",
+   "item": "sciq-63351f1f023d6829",
+   "row": 9804,
+   "sha": "ab605e92fe6fa6fcf4232088f3a19cbb9348aa53d0adba3151d290aab0fc31d4",
+   "split": "train"
+  },
+  {
+   "bad": "Question: By how many weeks do all major organs start developing?\nProposed answer: 9",
+   "distractor": "distractor3",
+   "good": "Question: By how many weeks do all major organs start developing?\nProposed answer: 8",
+   "item": "sciq-0d31b61250a51b0b",
+   "row": 3489,
+   "sha": "eda5b282b31b423da125bb4db15e716e5e9214e44cd7e498efd8c95894092dfc",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Ecology, botany, and zoology are what type of science?\nProposed answer: physical sciences",
+   "distractor": "distractor3",
+   "good": "Question: Ecology, botany, and zoology are what type of science?\nProposed answer: life science",
+   "item": "sciq-0aa993926d6254ba",
+   "row": 2967,
+   "sha": "b427b1433d1b71d55452a111ead66422a1e3b105e2b1fda4dabfaacce4c81bc9",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Around 97% of all water on earth is what type of water?\nProposed answer: rivers water",
+   "distractor": "distractor3",
+   "good": "Question: Around 97% of all water on earth is what type of water?\nProposed answer: salt water",
+   "item": "sciq-d80bb837f16acd6f",
+   "row": 11200,
+   "sha": "2f52e522ba2349879e6377040662a28564206622ee7ddb2625b018a0b26dff6b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What process is the primary function of the branching internal tubules called protonephridia?\nProposed answer: calcification",
+   "distractor": "distractor2",
+   "good": "Question: What process is the primary function of the branching internal tubules called protonephridia?\nProposed answer: osmoregulation",
+   "item": "sciq-d364cb35e17d1936",
+   "row": 1431,
+   "sha": "293d4c50e09986c52655afeba19c5b576beed4854d0d3e171dae595a92db1fb1",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The difference between the theoretical half-reaction reduction potential and the actual voltage required is called what?\nProposed answer: overcharge",
+   "distractor": "distractor3",
+   "good": "Question: The difference between the theoretical half-reaction reduction potential and the actual voltage required is called what?\nProposed answer: overpotential",
+   "item": "sciq-362eb9479b38eb2a",
+   "row": 126,
+   "sha": "651b943fbdd8faf477e6aa9113512ba2ca5a36c4346556b01ab34accfb6f48ef",
+   "split": "train"
+  },
+  {
+   "bad": "Question: A change in temperature with distance is called a what?\nProposed answer: oxygen gradient",
+   "distractor": "distractor1",
+   "good": "Question: A change in temperature with distance is called a what?\nProposed answer: temperature gradient",
+   "item": "sciq-e3ea8345a7ac4fbd",
+   "row": 8649,
+   "sha": "70ba21767624bb7196cd978bf18b14aab2657a8498e04ce856075758a4b134ea",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Androgen secretion and sperm production are both controlled by hypothalamic and which other hormones?\nProposed answer: testes",
+   "distractor": "distractor1",
+   "good": "Question: Androgen secretion and sperm production are both controlled by hypothalamic and which other hormones?\nProposed answer: pituitary",
+   "item": "sciq-877cae9ee29bc476",
+   "row": 8653,
+   "sha": "1ed6a775fb41f30c2e37d85656ec41f365d6d602596baa4441d2d697eea5defc",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Macrophages and dendritic cells are types of what\"\nProposed answer: supercapacitor cells",
+   "distractor": "distractor2",
+   "good": "Question: Macrophages and dendritic cells are types of what\"\nProposed answer: phagocytic cells",
+   "item": "sciq-41c8dbfb226f802d",
+   "row": 783,
+   "sha": "39f31f8307072605a4f4639e0d198d1de428af2f02e278bb5bba60f73d478c94",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the force of gravity called?\nProposed answer: scale",
+   "distractor": "distractor1",
+   "good": "Question: What is the force of gravity called?\nProposed answer: weight",
+   "item": "sciq-870725ffb9e6f6b2",
+   "row": 7669,
+   "sha": "7f071cdb8195b432566082ca9e4f2c8bf233cc1bfb8682983df065c63bd025a3",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What element is essential for amino acid and nucleic acid production?\nProposed answer: oxygen",
+   "distractor": "distractor1",
+   "good": "Question: What element is essential for amino acid and nucleic acid production?\nProposed answer: nitrogen",
+   "item": "sciq-2d2fab0432a80076",
+   "row": 2387,
+   "sha": "b5f5809777e29df980a39364bf9a5d1e6fbe7a74611568b380514111b7cf942e",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The small, egg-shaped organs that lie on either side of the uterus are called?\nProposed answer: lungs",
+   "distractor": "distractor1",
+   "good": "Question: The small, egg-shaped organs that lie on either side of the uterus are called?\nProposed answer: ovaries",
+   "item": "sciq-c6351c2e0afd3827",
+   "row": 815,
+   "sha": "5d343cb6fdbb1d00f1a9560289e0ed5107489457362992175c8ba92484eb3e62",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the term for heat being transferred from molecule to molecule?\nProposed answer: convection",
+   "distractor": "distractor1",
+   "good": "Question: What is the term for heat being transferred from molecule to molecule?\nProposed answer: conduction",
+   "item": "sciq-8183e69443f5ebab",
+   "row": 1942,
+   "sha": "46d49d92034126f9853769bc7b05fec73feac948b35adce43abbde2cc5d272d4",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is a thin layer of bacteria that sticks to a surface?\nProposed answer: a choanocyte",
+   "distractor": "distractor1",
+   "good": "Question: What is a thin layer of bacteria that sticks to a surface?\nProposed answer: a biolfilm",
+   "item": "sciq-c369e464323b60ea",
+   "row": 11269,
+   "sha": "d472da4993b587d835d129155487ba1efda0bdd060d0dcd61f322bae2351bba1",
+   "split": "train"
+  },
+  {
+   "bad": "Question: How many pairs of chromosomes are in the human genome?\nProposed answer: 24",
+   "distractor": "distractor2",
+   "good": "Question: How many pairs of chromosomes are in the human genome?\nProposed answer: 23",
+   "item": "sciq-f8941db5dd5cd6dd",
+   "row": 3659,
+   "sha": "70230647519284d675c1bdd390c8637a3fb9e9424aa247a4b881f3f26948b58e",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The process of microscope mountains and valleys on the surface of a material interacting with another material is called?\nProposed answer: vibration",
+   "distractor": "distractor3",
+   "good": "Question: The process of microscope mountains and valleys on the surface of a material interacting with another material is called?\nProposed answer: friction",
+   "item": "sciq-e8f6ade4372a1b26",
+   "row": 2638,
+   "sha": "6e815f1dde781682733fe58565949a801f6d74b9a8c52f146e1688b78eff8460",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What changes from heat or pressure during metamorphism?\nProposed answer: grains",
+   "distractor": "distractor2",
+   "good": "Question: What changes from heat or pressure during metamorphism?\nProposed answer: minerals",
+   "item": "sciq-a6a0d312dd66efdf",
+   "row": 2077,
+   "sha": "a4816ffa85dad3a95bd9390a98b7271a0a8ad31c4f41b814e39271cb4b885229",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What type of engineers influence community structure through their effects on the physical environment?\nProposed answer: civil engineers",
+   "distractor": "distractor2",
+   "good": "Question: What type of engineers influence community structure through their effects on the physical environment?\nProposed answer: ecosystem engineers",
+   "item": "sciq-99f379fa263c3abe",
+   "row": 7092,
+   "sha": "969a9131cd2a22e3ab3f365e65c1fcd6f8adf07cfa7a1f00182bcd5b5052b32b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What part of the body does hepatitis b effect?\nProposed answer: joints",
+   "distractor": "distractor2",
+   "good": "Question: What part of the body does hepatitis b effect?\nProposed answer: liver",
+   "item": "sciq-a3bb55c388fff1d3",
+   "row": 3114,
+   "sha": "e320d98770361764737fdc521edf1a97bb18036194c48d589b9d538d15d55684",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Specialized features of populations of gal\u00e1pagos finches inspired what theory?\nProposed answer: evolution by force",
+   "distractor": "distractor2",
+   "good": "Question: Specialized features of populations of gal\u00e1pagos finches inspired what theory?\nProposed answer: evolution by natural selection",
+   "item": "sciq-62897d141c3aafa3",
+   "row": 7635,
+   "sha": "06fb8deafd19d6c513ff339f90b0ca2defbe4d0eefef7398bfbf5216ba33ea3e",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The fact that all living things share the same biochemical building blocks is molecular evidence of what theorized process?\nProposed answer: generation",
+   "distractor": "distractor3",
+   "good": "Question: The fact that all living things share the same biochemical building blocks is molecular evidence of what theorized process?\nProposed answer: evolution",
+   "item": "sciq-50412ac3f826d165",
+   "row": 11152,
+   "sha": "79ddf5085e34ebd0991d39fbf0982d54c7a4a4af60608466c98aa10645973a1b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What state of matter completes the list: solid, liquid, gas?\nProposed answer: ice",
+   "distractor": "distractor2",
+   "good": "Question: What state of matter completes the list: solid, liquid, gas?\nProposed answer: plasma",
+   "item": "sciq-901945959fd01ba2",
+   "row": 881,
+   "sha": "3b68e94b2490377485fd17efe095780f1621fedca27df9de8e1e23f945b4c8bd",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What organ protects the body from injury, water loss, and microorganisms?\nProposed answer: hair",
+   "distractor": "distractor2",
+   "good": "Question: What organ protects the body from injury, water loss, and microorganisms?\nProposed answer: skin",
+   "item": "sciq-75487f2727320ddf",
+   "row": 11440,
+   "sha": "8a8bac2d653a2b93df16890f6a4b6d9f8b3adb1e567539a18387707aa4881b6b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are the closest relatives to modern angiosperms?\nProposed answer: sporozoans",
+   "distractor": "distractor3",
+   "good": "Question: What are the closest relatives to modern angiosperms?\nProposed answer: gnetophytes",
+   "item": "sciq-c61196f1a836624a",
+   "row": 1129,
+   "sha": "af79f7c54c8fac642699cb67ea761ae467db2e355ea8e106c82c4b8834858602",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is it called when plant roots absorb liquid water and release water vapor into the atmosphere?\nProposed answer: perspiration",
+   "distractor": "distractor3",
+   "good": "Question: What is it called when plant roots absorb liquid water and release water vapor into the atmosphere?\nProposed answer: transpiration",
+   "item": "sciq-e520038e4120bb91",
+   "row": 1631,
+   "sha": "082842be2be062f783813cd170cbaf85e520362e60fcc92f66e17fce096a2ea8",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What part of the body do ants use to detect chemicals?\nProposed answer: eyes",
+   "distractor": "distractor3",
+   "good": "Question: What part of the body do ants use to detect chemicals?\nProposed answer: antennae",
+   "item": "sciq-de7c8113b2695627",
+   "row": 694,
+   "sha": "86589fc9d2c4eca09aefeede5102c51fcc3eae975374b6ec8a6d84da49e3247c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What layer of earth contains abundant oxygen, which can combine with other elements to create oxide minerals?\nProposed answer: the core",
+   "distractor": "distractor1",
+   "good": "Question: What layer of earth contains abundant oxygen, which can combine with other elements to create oxide minerals?\nProposed answer: the crust",
+   "item": "sciq-c44acc3ef49806af",
+   "row": 10121,
+   "sha": "4d168e33f00d8f93145eff655d74236cb13ee83bf00851630297fb57d11a4d05",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the scale on which acidity is measured?\nProposed answer: \u03bcg",
+   "distractor": "distractor3",
+   "good": "Question: What is the scale on which acidity is measured?\nProposed answer: ph",
+   "item": "sciq-f9a0cebb9dac6e2e",
+   "row": 6023,
+   "sha": "2682e8eb7c43363a4bdc890dca844bb0a2aec1e178db605b29f53561146b390d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Burning forests, growing rice and raising livestock all cause a release of what into the atmosphere?\nProposed answer: glucose gases",
+   "distractor": "distractor3",
+   "good": "Question: Burning forests, growing rice and raising livestock all cause a release of what into the atmosphere?\nProposed answer: greenhouse gases",
+   "item": "sciq-7d734757579da54d",
+   "row": 2536,
+   "sha": "227e832249a5696e2706648b17a228c454f53f7c2988d63d5d9e2c097b6c6d40",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are the 3 types of volcanoes?\nProposed answer: composite, seismic, fault",
+   "distractor": "distractor2",
+   "good": "Question: What are the 3 types of volcanoes?\nProposed answer: composite, shield, cinder cones",
+   "item": "sciq-9816b757b911d878",
+   "row": 11166,
+   "sha": "a1d8c51a999fa50d97089e6bf8107c9708e8cdb0dc874224e9733782cf2efc2d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: It was not until the era of the ancient greeks that we have any record of how people tried to explain the chemical changes they observed and used. at that time, natural objects were thought to consist of only four basic elements: earth, air, fire, and this?\nProposed answer: soul",
+   "distractor": "distractor2",
+   "good": "Question: It was not until the era of the ancient greeks that we have any record of how people tried to explain the chemical changes they observed and used. at that time, natural objects were thought to consist of only four basic elements: earth, air, fire, and this?\nProposed answer: water",
+   "item": "sciq-fc4d43ef1da55912",
+   "row": 10360,
+   "sha": "b76d3c2ec9936d038304c230dbf2b0c3a0ae71d6e14e078d197a654272e71cae",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is most of earth's surface covered with?\nProposed answer: sand",
+   "distractor": "distractor2",
+   "good": "Question: What is most of earth's surface covered with?\nProposed answer: water",
+   "item": "sciq-c1078d88f9a9ceb3",
+   "row": 9442,
+   "sha": "89140f30d687d17318a3fb22299b2613fe9235946f53a9111925e5a80967ddb2",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What group includes the simplest eukaryotes, including most single-celled eukaryotes?\nProposed answer: bivalves",
+   "distractor": "distractor2",
+   "good": "Question: What group includes the simplest eukaryotes, including most single-celled eukaryotes?\nProposed answer: protists",
+   "item": "sciq-345e980b749b69cf",
+   "row": 4164,
+   "sha": "82c0449ebd89e79c4627eb8905c8b47f35cbb03bce87abe3d131bc43cc98ae81",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What kinds of rocks can change and become new types of rocks?\nProposed answer: metamorphic rocks",
+   "distractor": "distractor2",
+   "good": "Question: What kinds of rocks can change and become new types of rocks?\nProposed answer: any types of rocks",
+   "item": "sciq-9930566a046169cd",
+   "row": 2926,
+   "sha": "ffe7675a65d24b69fb7b39c09e8fd83e3422e727f969030a8837558b8c2aeea7",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the type of cancer in which bone marrow produces abnormal white blood cells that cannot fight infections?\nProposed answer: melanoma",
+   "distractor": "distractor3",
+   "good": "Question: What is the type of cancer in which bone marrow produces abnormal white blood cells that cannot fight infections?\nProposed answer: leukemia",
+   "item": "sciq-8024d059f2d0eb71",
+   "row": 830,
+   "sha": "57657f9699e7b21c4b907b384dd0eedd07f1be71e8c409647c4ccaeb0ae33fb7",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What happens to water when it is heated in the broiler?\nProposed answer: it evolves",
+   "distractor": "distractor1",
+   "good": "Question: What happens to water when it is heated in the broiler?\nProposed answer: it expands",
+   "item": "sciq-281cdffd0afeba50",
+   "row": 8976,
+   "sha": "d5cc7d81ae538c4998fa29c351c61fdae628dfb74b531685fca4a1076e6e6e48",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What do you call the regular changes in biology or behavior that occur in a 24-hour cycle?\nProposed answer: variable rhythms",
+   "distractor": "distractor2",
+   "good": "Question: What do you call the regular changes in biology or behavior that occur in a 24-hour cycle?\nProposed answer: circadian rhythms",
+   "item": "sciq-69c417371df3555c",
+   "row": 9027,
+   "sha": "24e5956109a8e65e5ada19f4378410faa3ffe84564bb6f4f24f537662fdb6a4c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What links together to form long polymeric chains?\nProposed answer: peptides",
+   "distractor": "distractor3",
+   "good": "Question: What links together to form long polymeric chains?\nProposed answer: nucleotides",
+   "item": "sciq-0c379a8ab44edd1d",
+   "row": 5342,
+   "sha": "e1b72a6990944bd0fd6732f4c82b37fba5161946718a026cc70c48cf88431471",
+   "split": "train"
+  },
+  {
+   "bad": "Question: How many fingers do apes have on each hand?\nProposed answer: four",
+   "distractor": "distractor3",
+   "good": "Question: How many fingers do apes have on each hand?\nProposed answer: five",
+   "item": "sciq-9302ea6a861faf23",
+   "row": 4364,
+   "sha": "aa57a57834d23983c38bd3f5420a6048b83ad1b72512784563af336ccb3df84c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the name of the outer part of the adrenal gland located above the kidneys?\nProposed answer: spleen",
+   "distractor": "distractor3",
+   "good": "Question: What is the name of the outer part of the adrenal gland located above the kidneys?\nProposed answer: cortex",
+   "item": "sciq-a08bc7e0ae6fc4b5",
+   "row": 10472,
+   "sha": "7ac3e65406193687269913ddaeb697f6f60a0d018a9a915eba031f57c16d79ff",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Carbon fixation is the first step of what cycle involving light reactions?\nProposed answer: life cycle",
+   "distractor": "distractor2",
+   "good": "Question: Carbon fixation is the first step of what cycle involving light reactions?\nProposed answer: calvin cycle",
+   "item": "sciq-fddf4628642df929",
+   "row": 3030,
+   "sha": "1835c38cf9492884e148374ccec5095d1d74bc0b8a568f1dfd04fa52b9c3d8d2",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Carboxylic acids are weak acids, meaning they are not 100% ionized in what?\nProposed answer: ethanol",
+   "distractor": "distractor2",
+   "good": "Question: Carboxylic acids are weak acids, meaning they are not 100% ionized in what?\nProposed answer: water",
+   "item": "sciq-27d0a090532aca79",
+   "row": 81,
+   "sha": "1e12bef210d771b2ed605608ef17b91b0e555909797e0dfd5b20e08939ebb217",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What method plays a role in determining the approximate age of the earth and makes use of uranium?\nProposed answer: carbon dating",
+   "distractor": "distractor2",
+   "good": "Question: What method plays a role in determining the approximate age of the earth and makes use of uranium?\nProposed answer: radioactive dating",
+   "item": "sciq-f8b5964a77a7dc9c",
+   "row": 4915,
+   "sha": "c3cd6fa2a41b8080289e5b9177b07267b2728b045936d0315cec224e269dd07f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The two main fundamental particles that make up neutrons are quarks and what else?\nProposed answer: leptons",
+   "distractor": "distractor2",
+   "good": "Question: The two main fundamental particles that make up neutrons are quarks and what else?\nProposed answer: gluons",
+   "item": "sciq-0d2dde686c693724",
+   "row": 6143,
+   "sha": "6d42c7540d498da4d2cb173e7ebd45c00a86d0350b2b3710b3cb3e06ddcb1280",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Varves form in lakes covered by what?\nProposed answer: soot",
+   "distractor": "distractor3",
+   "good": "Question: Varves form in lakes covered by what?\nProposed answer: ice",
+   "item": "sciq-6ad0c85ec3a5a79e",
+   "row": 3048,
+   "sha": "0947c141579124ec8238d78da751d600167e177a777ea1e01ea82aa5ea9a8e92",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What circulates with the blood or hemolymph and are often contained within specialized cells\nProposed answer: structural pigments",
+   "distractor": "distractor1",
+   "good": "Question: What circulates with the blood or hemolymph and are often contained within specialized cells\nProposed answer: respiratory pigments",
+   "item": "sciq-a74029f8acb92aa8",
+   "row": 10088,
+   "sha": "5c841074542fc0878451013a638f3435eee5d26eefb402726058f4c40accdb1d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: A polyatomic ion is an ion composed of more than one what?\nProposed answer: nucleus",
+   "distractor": "distractor3",
+   "good": "Question: A polyatomic ion is an ion composed of more than one what?\nProposed answer: atom",
+   "item": "sciq-46282f4ecd3350b1",
+   "row": 10215,
+   "sha": "9c70f813dc8de3876ab5f38be0a7c1609e506a3d918422cd50450c9c79bd435e",
+   "split": "train"
+  },
+  {
+   "bad": "Question: When a soluble compound dissolves, its constituent atoms, molecules, or ions disperse throughout what?\nProposed answer: pigment",
+   "distractor": "distractor2",
+   "good": "Question: When a soluble compound dissolves, its constituent atoms, molecules, or ions disperse throughout what?\nProposed answer: solvent",
+   "item": "sciq-439ed7c4d5ea97f6",
+   "row": 2652,
+   "sha": "ec3d2bb88e189bc84657767aba2813e6fb12118584326b7728effdee593478f0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Fungi may have both asexual and sexual stages of what?\nProposed answer: photosynthesis",
+   "distractor": "distractor3",
+   "good": "Question: Fungi may have both asexual and sexual stages of what?\nProposed answer: reproduction",
+   "item": "sciq-eb5934fc83a3ae3f",
+   "row": 5444,
+   "sha": "e17c6ae294e91861af7048b0cd43aaac5a282e7c88bd049ead7f90f4db37698a",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What kind of surface temperature is found on venus?\nProposed answer: a little hot",
+   "distractor": "distractor1",
+   "good": "Question: What kind of surface temperature is found on venus?\nProposed answer: extremely high",
+   "item": "sciq-feeb204a70e4e9c0",
+   "row": 7762,
+   "sha": "b5b2248ef1a7e9043d1e3bee4835e9d1ff826801b25ac252cb24fbb4f4af9540",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Each antibody can bind with just one specific type of what, resulting in a signal for a phagocyte to destroy them?\nProposed answer: immunogen",
+   "distractor": "distractor3",
+   "good": "Question: Each antibody can bind with just one specific type of what, resulting in a signal for a phagocyte to destroy them?\nProposed answer: antigen",
+   "item": "sciq-38fe70c580a481ad",
+   "row": 7761,
+   "sha": "c943ec525cbf0b5175f9274b069e20d461a4e02402a2cbcb0ba93e873e0a66a0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: How do you calculate the atomic mass of an element?\nProposed answer: multiply protons by neutrons",
+   "distractor": "distractor3",
+   "good": "Question: How do you calculate the atomic mass of an element?\nProposed answer: add the protons and neutrons together",
+   "item": "sciq-b736310e8022fc10",
+   "row": 8941,
+   "sha": "97388326020f776f0939d0f9798662c823a0f2d1cfa344c65f4dae2874a358f3",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the unique larval form of mollusks called?\nProposed answer: scallop",
+   "distractor": "distractor1",
+   "good": "Question: What is the unique larval form of mollusks called?\nProposed answer: trochophore",
+   "item": "sciq-aa352dfd77c71bdf",
+   "row": 8002,
+   "sha": "d5e8e263d2042c6580c9a30c36a3d3b8562df5cdd6fc935671601ce4cd75db5c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What areas of the planet are most birds native to?\nProposed answer: tundra",
+   "distractor": "distractor2",
+   "good": "Question: What areas of the planet are most birds native to?\nProposed answer: tropical",
+   "item": "sciq-35f388982de37a92",
+   "row": 8694,
+   "sha": "2df3903b9e0f6a97dbe38aea12bc1f142dec736749e5289daa00ab3f73c38654",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the name for unsaturated hydrocarbons that contain at least one double bond?\nProposed answer: lipids",
+   "distractor": "distractor1",
+   "good": "Question: What is the name for unsaturated hydrocarbons that contain at least one double bond?\nProposed answer: alkenes",
+   "item": "sciq-6b5a9c6901fa718c",
+   "row": 10226,
+   "sha": "836b8b62a45f0e2398b07103fdb0559202073d44160ce729bd22596801a19f2b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the term for the number that describes an electron's orbital orientation in space?\nProposed answer: imaging quantum number",
+   "distractor": "distractor3",
+   "good": "Question: What is the term for the number that describes an electron's orbital orientation in space?\nProposed answer: magnetic quantum number",
+   "item": "sciq-f2431182e86f3c72",
+   "row": 7560,
+   "sha": "e4cad77c8e7df4335dd214a6a36e48a1ccad59e65d4ad1cc70d7e2eed8c6c71f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Lipids are also know by what name?\nProposed answer: proteins",
+   "distractor": "distractor2",
+   "good": "Question: Lipids are also know by what name?\nProposed answer: fats",
+   "item": "sciq-49e5b1c6e550af02",
+   "row": 3259,
+   "sha": "7fb86f17f732302ef5b0343a6cb3670f7bac275f4a8dae4b2fb315a598cda038",
+   "split": "train"
+  },
+  {
+   "bad": "Question: In plants, a high concentration of iaa inhibits what?\nProposed answer: technology elongation",
+   "distractor": "distractor3",
+   "good": "Question: In plants, a high concentration of iaa inhibits what?\nProposed answer: cell elongation",
+   "item": "sciq-533d3291c1295207",
+   "row": 7190,
+   "sha": "fc3efd5826ba8c033053835a35481676062ae0b0f292f7a303401a500d4ef0b9",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is mass number?\nProposed answer: the total number of protons and chondrichthyes in a nucleus",
+   "distractor": "distractor3",
+   "good": "Question: What is mass number?\nProposed answer: the total number of protons and neutrons in a nucleus",
+   "item": "sciq-b42b537da1d117cc",
+   "row": 3818,
+   "sha": "e8ea4759480334d5a7aebe3e1991cd293f3d3eb3d4fc74c0ee93a72ea873caa7",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What causes fertilization to occur?\nProposed answer: accumulation and an egg fuse",
+   "distractor": "distractor1",
+   "good": "Question: What causes fertilization to occur?\nProposed answer: sperm and an egg fuse",
+   "item": "sciq-8094c2ae315d5929",
+   "row": 1060,
+   "sha": "61977cfc53408ecf09ba40077412a000688f8bc031821a0f7be0994da0092208",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What can be defined simply, as a change in position?\nProposed answer: speed",
+   "distractor": "distractor3",
+   "good": "Question: What can be defined simply, as a change in position?\nProposed answer: motion",
+   "item": "sciq-370065e449698fdf",
+   "row": 3900,
+   "sha": "f95c5b62c30c5e434b63e317dec4c5bee31512e2b2908994bb7d48ef04cce869",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Reasoning can be broken down into two categories: deduction and?\nProposed answer: conduction",
+   "distractor": "distractor1",
+   "good": "Question: Reasoning can be broken down into two categories: deduction and?\nProposed answer: induction",
+   "item": "sciq-f803f5538202654b",
+   "row": 312,
+   "sha": "3643125bdb85c619469c25991dea57276bdb28a13d1d245f3e061ecb7ab3bb6a",
+   "split": "train"
+  },
+  {
+   "bad": "Question: An alternative to inclusive fitness is group selection, a type of what scenario where small groups of organisms of the same species are effectively acting as single (perhaps colonial) organisms?\nProposed answer: molecular",
+   "distractor": "distractor3",
+   "good": "Question: An alternative to inclusive fitness is group selection, a type of what scenario where small groups of organisms of the same species are effectively acting as single (perhaps colonial) organisms?\nProposed answer: evolutionary",
+   "item": "sciq-87bdc4dfb2528da0",
+   "row": 3413,
+   "sha": "9c9fc34ca0588c0f57ed26565a2a761e7df131cfe8d0de0299b488b91d66c58f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Terrestrial arthropods generally have internal surfaces specialized for what?\nProposed answer: water uptake",
+   "distractor": "distractor1",
+   "good": "Question: Terrestrial arthropods generally have internal surfaces specialized for what?\nProposed answer: gas exchange",
+   "item": "sciq-53cd32bb984e6a63",
+   "row": 10590,
+   "sha": "7f080cfaf96a48243fce3eb604104a04baff9fbd5d0771f86437f577312e9647",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Prokaryotic cells grow to a certain size and then they divide by which process?\nProposed answer: linear fission",
+   "distractor": "distractor1",
+   "good": "Question: Prokaryotic cells grow to a certain size and then they divide by which process?\nProposed answer: binary fission",
+   "item": "sciq-0799557fda716222",
+   "row": 4192,
+   "sha": "ba05a50a8c704e600062c08f5e9d75ccf4220c84ee6ff74f57bdfc2e992545ee",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the term for the maintenance of a steady state despite internal and external changes?\nProposed answer: consciousness",
+   "distractor": "distractor3",
+   "good": "Question: What is the term for the maintenance of a steady state despite internal and external changes?\nProposed answer: homeostasis",
+   "item": "sciq-de8eaff824ed5d19",
+   "row": 2041,
+   "sha": "aefa5d9c68372dd20fbf0beb48e4ab53a532dae7429464426be057957679eefe",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What percentage of all species that ever lived on earth have gone extinct?\nProposed answer: 25%",
+   "distractor": "distractor1",
+   "good": "Question: What percentage of all species that ever lived on earth have gone extinct?\nProposed answer: 99%",
+   "item": "sciq-fb0c912a89c2235e",
+   "row": 2120,
+   "sha": "ad134dcbc8c5ddbc3776128949dc57af2f714d734c0ca56c6be98691bf9e76b8",
+   "split": "train"
+  },
+  {
+   "bad": "Question: An excessive posterior curvature of the thoracic region is also known as what?\nProposed answer: osmosis",
+   "distractor": "distractor3",
+   "good": "Question: An excessive posterior curvature of the thoracic region is also known as what?\nProposed answer: kyphosis",
+   "item": "sciq-bc50b582e3c75f91",
+   "row": 402,
+   "sha": "0ab59698b2c331f3d20504300929a8b7ba9b86d2f58a35f4bc12259510c264c6",
+   "split": "train"
+  },
+  {
+   "bad": "Question: In what organ is food remains turned into solid waste for excretion?\nProposed answer: large metabolism",
+   "distractor": "distractor3",
+   "good": "Question: In what organ is food remains turned into solid waste for excretion?\nProposed answer: large intestine",
+   "item": "sciq-1b9b1c02dfdd4001",
+   "row": 2640,
+   "sha": "b22c8a2d5a428f428379305c6c967fb69076b4be1cdb2d30912ae8f5f52f531f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Natural gas burns cleaner and produces less carbon dioxide than fuels of what type?\nProposed answer: renewable fuels",
+   "distractor": "distractor1",
+   "good": "Question: Natural gas burns cleaner and produces less carbon dioxide than fuels of what type?\nProposed answer: fossil fuels",
+   "item": "sciq-f0025ebbaddaf1d7",
+   "row": 6440,
+   "sha": "d999e05ada85ee17aeca5cb2716161f148bec64d532fd67a5d2659bc6ec8403c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: An irreversible increase in size is known as?\nProposed answer: volume",
+   "distractor": "distractor3",
+   "good": "Question: An irreversible increase in size is known as?\nProposed answer: growth",
+   "item": "sciq-dc91d53719ef53f7",
+   "row": 8131,
+   "sha": "9ebcc679cac556cdd53f531185c58abeac258d9cc61b7818038752e2f7a38371",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Hair is a component of which bodily system?\nProposed answer: relatable system",
+   "distractor": "distractor2",
+   "good": "Question: Hair is a component of which bodily system?\nProposed answer: integumentary system",
+   "item": "sciq-d23df702cb2c550e",
+   "row": 9187,
+   "sha": "d4bc0a7ac860b5256cd037149f5d3b8655445adeeb2ac0a84c6fb1a9dce3ac03",
+   "split": "train"
+  },
+  {
+   "bad": "Question: If pollination and fertilization occur, a diploid zygote forms within an ovule, located where\nProposed answer: bladder",
+   "distractor": "distractor1",
+   "good": "Question: If pollination and fertilization occur, a diploid zygote forms within an ovule, located where\nProposed answer: ovary",
+   "item": "sciq-745e79deaa1b24d5",
+   "row": 6604,
+   "sha": "416be96ca2057f0e62b35d18e0471cbc4607a9312d2b13b1612f90c93a180257",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the cutting and burning trees to clear land for farming called?\nProposed answer: cut-and-smoke farming",
+   "distractor": "distractor2",
+   "good": "Question: What is the cutting and burning trees to clear land for farming called?\nProposed answer: slash-and-burn agriculture",
+   "item": "sciq-23f2ef5942ad9a85",
+   "row": 2691,
+   "sha": "fa7dce4e08b1dd3a625ed0112b88ef99f858c73a0069b5d136f1f063d5a1f4c0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Why do beer brewers add yeast to the wort?\nProposed answer: reduce alcohol",
+   "distractor": "distractor1",
+   "good": "Question: Why do beer brewers add yeast to the wort?\nProposed answer: to make alcohol",
+   "item": "sciq-dea4a1712c3e608d",
+   "row": 9154,
+   "sha": "9343f1f9d273ca39eb061b1d180a1f3d88eb9a803555ebb52ca29a9e80177a68",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the term for a change in the inherited traits of organisms over time?\nProposed answer: generation",
+   "distractor": "distractor3",
+   "good": "Question: What is the term for a change in the inherited traits of organisms over time?\nProposed answer: evolution",
+   "item": "sciq-fe8dce7e7cee830a",
+   "row": 11632,
+   "sha": "dc51f907c4aa7b05c27873f1823d5ba14f34941f2eb6909fa18ffcd373ea3658",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are drilled to monitor groundwater pollution?\nProposed answer: draining wells",
+   "distractor": "distractor3",
+   "good": "Question: What are drilled to monitor groundwater pollution?\nProposed answer: test wells",
+   "item": "sciq-776ad4a9234e8c1c",
+   "row": 4344,
+   "sha": "0ae8af69616132718ca66f7f77cb4d6077e180f0370e5651c7f65c6bb52b133f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the term for a structure within the cytoplasm that performs a specific job in the cell?\nProposed answer: vacuole",
+   "distractor": "distractor1",
+   "good": "Question: What is the term for a structure within the cytoplasm that performs a specific job in the cell?\nProposed answer: organelle",
+   "item": "sciq-cd579a28ac675fbd",
+   "row": 2916,
+   "sha": "bdc2176f6cc9c6cd110b755f879dfe4dbe1e1c2ff1ba167e93a759fc73855225",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Water in its solid state is commonly known as what?\nProposed answer: glass",
+   "distractor": "distractor3",
+   "good": "Question: Water in its solid state is commonly known as what?\nProposed answer: ice",
+   "item": "sciq-b6a72dc0d620d2cc",
+   "row": 5029,
+   "sha": "68ba4aeb1929154cc6b8d7b5cda858474be462a10e8a46f765500367aa9541ab",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Alkynes are what type of compound?\nProposed answer: proteins hydrocarbons",
+   "distractor": "distractor2",
+   "good": "Question: Alkynes are what type of compound?\nProposed answer: unsaturated hydrocarbons",
+   "item": "sciq-aff334b877f95e22",
+   "row": 4293,
+   "sha": "fd41d40c459b0bc441424a22a4f0d1b2939d997545520810a84ac7f665bcd95a",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Genetic disorders are diseases caused by what?\nProposed answer: environment",
+   "distractor": "distractor2",
+   "good": "Question: Genetic disorders are diseases caused by what?\nProposed answer: mutations",
+   "item": "sciq-52d73db2fd4986f0",
+   "row": 6038,
+   "sha": "93a7460b35452a13ac70d6d4901bb433d13f0eadc7ffba2e26da02e474afb0e4",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Small crustaceans exchange gases across thin areas of the cuticle; larger species have what to accomplish this?\nProposed answer: noses",
+   "distractor": "distractor1",
+   "good": "Question: Small crustaceans exchange gases across thin areas of the cuticle; larger species have what to accomplish this?\nProposed answer: gills",
+   "item": "sciq-1c9dd266b62495f8",
+   "row": 7474,
+   "sha": "5545fb3715c3ecce6a784d9489b9d0b298817c95a1f390b30d29c89e20788f05",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Enthalpy is a measure of the total energy of what kind of system?\nProposed answer: macroscopic",
+   "distractor": "distractor1",
+   "good": "Question: Enthalpy is a measure of the total energy of what kind of system?\nProposed answer: thermodynamic",
+   "item": "sciq-ce18e6a4046fed26",
+   "row": 6213,
+   "sha": "7ecd20ccef6b38a648bf83e47e6640774313225acb31726ffbc5ade83ec14551",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Oxidation does not necessarily require heating. which is the common and natural method of oxidation?\nProposed answer: fermentation",
+   "distractor": "distractor2",
+   "good": "Question: Oxidation does not necessarily require heating. which is the common and natural method of oxidation?\nProposed answer: rusting",
+   "item": "sciq-bc828914afc5bcc5",
+   "row": 5110,
+   "sha": "f875a8764cb5c0d5819e58342115ceb7f0742913c205c2597b86805ae730cf4e",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The vivid colors of flowers are an adaptation designed to encourage what by animals such as insects and birds?\nProposed answer: flowering",
+   "distractor": "distractor3",
+   "good": "Question: The vivid colors of flowers are an adaptation designed to encourage what by animals such as insects and birds?\nProposed answer: pollination",
+   "item": "sciq-9297b23f66143f2d",
+   "row": 6060,
+   "sha": "9fbcfb5ec75383a8ec5b5314429dec1f5392f719e2f06fb7877a2a575ddac02d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What can destroy living cells, produce mutations and cause cancer?\nProposed answer: prismatic rays",
+   "distractor": "distractor3",
+   "good": "Question: What can destroy living cells, produce mutations and cause cancer?\nProposed answer: gamma rays",
+   "item": "sciq-3255abcbdc7fda69",
+   "row": 2859,
+   "sha": "8bccf42e673114f7ffc0fbdade64276d760ffbede3a8b0cdca7113a28d16e9b1",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What does a healthy immune system fight off?\nProposed answer: bacteria and viruses",
+   "distractor": "distractor3",
+   "good": "Question: What does a healthy immune system fight off?\nProposed answer: infections and other dieases",
+   "item": "sciq-51d5994f85d7f5a9",
+   "row": 8301,
+   "sha": "ce2a288366882a8b4fdeb1be12d498da6e13f420d789b29340aef02f7e40633d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Bilaterally symmetrical animals have both dorsal and what type of sides?\nProposed answer: exterior",
+   "distractor": "distractor1",
+   "good": "Question: Bilaterally symmetrical animals have both dorsal and what type of sides?\nProposed answer: ventral",
+   "item": "sciq-7b06643a8bcbb0b3",
+   "row": 9035,
+   "sha": "bd9f172e1c3b5da2da09d23dc56b8f2d3115c41f174e0073ec6ccdad57b1f965",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Archaeans produce what kind of gas as a waste product?\nProposed answer: sulfide",
+   "distractor": "distractor1",
+   "good": "Question: Archaeans produce what kind of gas as a waste product?\nProposed answer: methane",
+   "item": "sciq-1286d204085abd01",
+   "row": 3936,
+   "sha": "9a8229aa2b3007b1e4d85fbc9c8f7e9646d2a62ba3d17999f107d39252c06fad",
+   "split": "train"
+  },
+  {
+   "bad": "Question: If the experimental value is less than the accepted value, the error is what?\nProposed answer: positive",
+   "distractor": "distractor1",
+   "good": "Question: If the experimental value is less than the accepted value, the error is what?\nProposed answer: negative",
+   "item": "sciq-c59e8184a3c28856",
+   "row": 7929,
+   "sha": "f9f69bbc723c53cb207eabe9ba77f14ccf959fc2aaa382166392c925fbf3ee3f",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are the 3 orders of amphibians?\nProposed answer: monotremata, artiodactyla, rodentia",
+   "distractor": "distractor2",
+   "good": "Question: What are the 3 orders of amphibians?\nProposed answer: frogs, salamanders, caecilians",
+   "item": "sciq-a49b44a75109216c",
+   "row": 3433,
+   "sha": "74269eee05fdbb6decd8518a3b0db56c40caf422945a2b3b89fc98205372b3d1",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Whether focused on ancient life, the life of bacteria, or how humans could live on the moon, four unifying principles form the basis of what branch of science?\nProposed answer: geology",
+   "distractor": "distractor3",
+   "good": "Question: Whether focused on ancient life, the life of bacteria, or how humans could live on the moon, four unifying principles form the basis of what branch of science?\nProposed answer: biology",
+   "item": "sciq-bb6a8f15b1cf587d",
+   "row": 4368,
+   "sha": "dde4fc6e0d7c26a9f28e82259ea34aa439d534afe2e912acfdabccbed4171346",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What process is the opposite of fusion and releases energy only when heavy nuclei are split?\nProposed answer: osmosis",
+   "distractor": "distractor2",
+   "good": "Question: What process is the opposite of fusion and releases energy only when heavy nuclei are split?\nProposed answer: fission",
+   "item": "sciq-df6a8f60d9e93532",
+   "row": 7974,
+   "sha": "aca6735b6d0ee072adad4daf6c088da7e2707c83feb1e95a900e07044f34231a",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What scientist and monk is best known for his experiments with pea plants?\nProposed answer: steiner mendel",
+   "distractor": "distractor1",
+   "good": "Question: What scientist and monk is best known for his experiments with pea plants?\nProposed answer: gregor mendel",
+   "item": "sciq-4ee1397020a72c50",
+   "row": 6304,
+   "sha": "5befb2581e0fc720563170ff05c1d5dac5db4fc61455e774d0363973e6ccbae3",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What can ultimately result when species are introduced to a new place and prey on other species?\nProposed answer: depletion",
+   "distractor": "distractor1",
+   "good": "Question: What can ultimately result when species are introduced to a new place and prey on other species?\nProposed answer: extinction",
+   "item": "sciq-98f233ebeb72957b",
+   "row": 4579,
+   "sha": "30f25947a1ef630c290dd76af0576a5699ab2f599cdad62c50147a36a4c24fee",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the sac-like organ of the body that is important for both mechanical and chemical digestion?\nProposed answer: kidney",
+   "distractor": "distractor2",
+   "good": "Question: What is the sac-like organ of the body that is important for both mechanical and chemical digestion?\nProposed answer: stomach",
+   "item": "sciq-6261daf4484315c4",
+   "row": 9443,
+   "sha": "5d7d358d16bde8b55ecffb7ac4568a588c52689455f7528ef01aae4a99a8d78b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The entry of food into the esophagus marks the beginning of the esophageal phase of deglutition and the initiation of this?\nProposed answer: relaxation",
+   "distractor": "distractor1",
+   "good": "Question: The entry of food into the esophagus marks the beginning of the esophageal phase of deglutition and the initiation of this?\nProposed answer: peristalsis",
+   "item": "sciq-d6243b8f1ff39672",
+   "row": 4482,
+   "sha": "06b258d9e494e677e6f95d938e847d7022e24d67de9b81c16e0f261d1c7729ac",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is broken during catabolic reactions, such as the breakdown of complex carbohydrates into simple sugars?\nProposed answer: ions",
+   "distractor": "distractor1",
+   "good": "Question: What is broken during catabolic reactions, such as the breakdown of complex carbohydrates into simple sugars?\nProposed answer: bonds",
+   "item": "sciq-659199952e06abc2",
+   "row": 2192,
+   "sha": "f304cc79da5bbe35223ce9130eb8f8090cb6c601c461b655b4dfb47207df0b57",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are the only invertebrates that can fly?\nProposed answer: amphibians",
+   "distractor": "distractor2",
+   "good": "Question: What are the only invertebrates that can fly?\nProposed answer: insects",
+   "item": "sciq-017781855fca7095",
+   "row": 7106,
+   "sha": "e2d79df6aadffa83ca4728f03ebf53ff6dcf59e6239839be4594245b742ac1e0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The right atrium receives all of the systemic venous return. most of the blood flows into either the superior vena cava or this?\nProposed answer: exterior vena cava",
+   "distractor": "distractor3",
+   "good": "Question: The right atrium receives all of the systemic venous return. most of the blood flows into either the superior vena cava or this?\nProposed answer: inferior vena cava",
+   "item": "sciq-15922ebe9f3872aa",
+   "row": 11084,
+   "sha": "5aab7fe2aa34cd2929ecf4c03cb5bd48f91d5e834406b2ba95440eb36dc7afb5",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Positive charges move in the direction of the electric field and the same direction as what current?\nProposed answer: alternating current",
+   "distractor": "distractor1",
+   "good": "Question: Positive charges move in the direction of the electric field and the same direction as what current?\nProposed answer: conventional current",
+   "item": "sciq-e374b3ebb26a8d4b",
+   "row": 580,
+   "sha": "642d5aac6784f9152c6b7d299ef626198ed9dcf5564f564407fcf605ab542172",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Protists, fungi, animals, and plants all consist of what kind of cells?\nProposed answer: xylem",
+   "distractor": "distractor1",
+   "good": "Question: Protists, fungi, animals, and plants all consist of what kind of cells?\nProposed answer: eukaryotic",
+   "item": "sciq-f952fa40f3975b5a",
+   "row": 996,
+   "sha": "11904a0bbf9fe5c9d242034804a0b0486ad6c285cdf251bd2b7cc1c6e2143210",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What system of the body is responsible for ultimately ridding it of waste and excess water?\nProposed answer: circulatory system",
+   "distractor": "distractor1",
+   "good": "Question: What system of the body is responsible for ultimately ridding it of waste and excess water?\nProposed answer: excretory system",
+   "item": "sciq-c4b7545855845e69",
+   "row": 11597,
+   "sha": "a220dcc2295f4c1be93a0d8522a8b7d65771dc71bb5a47e0c54878de1af17301",
+   "split": "train"
+  },
+  {
+   "bad": "Question: We all start as a single cell and soon grow into what?\nProposed answer: nucleus",
+   "distractor": "distractor1",
+   "good": "Question: We all start as a single cell and soon grow into what?\nProposed answer: embryo",
+   "item": "sciq-7bf211dc5f2eb319",
+   "row": 9814,
+   "sha": "e726562bbdfac4571934080899e222dc6dc8a12e9665a9d1d769ab1610c3a7d9",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are the extremely small particles that comprise all matter?\nProposed answer: electrons",
+   "distractor": "distractor3",
+   "good": "Question: What are the extremely small particles that comprise all matter?\nProposed answer: atoms",
+   "item": "sciq-cfd9e5df97af3a2e",
+   "row": 7270,
+   "sha": "bb7b56f9edc214baf986df0f439e6cf80560d33ddcf762f86c0c7e8eb1316ba3",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What are the \"levels\" in a food chain or web called?\nProposed answer: root",
+   "distractor": "distractor2",
+   "good": "Question: What are the \"levels\" in a food chain or web called?\nProposed answer: trophic",
+   "item": "sciq-27ba4b787399ad7e",
+   "row": 1236,
+   "sha": "010be2d56ba6b2b44a8657a973e6144d11eeb966af5ff5fafa7f2fd4a49a0ac0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What two cycles make up the female reproductive cycle?\nProposed answer: cervical and menstrual",
+   "distractor": "distractor2",
+   "good": "Question: What two cycles make up the female reproductive cycle?\nProposed answer: ovarian and menstrual",
+   "item": "sciq-891bd360c8c6486c",
+   "row": 3771,
+   "sha": "b63d610c570da3aa4196db0a6b378eac09e9359e0546ecd2254f8111194c9c39",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Which process involves solvent separation on a solid medium?\nProposed answer: affinity",
+   "distractor": "distractor3",
+   "good": "Question: Which process involves solvent separation on a solid medium?\nProposed answer: chromatography",
+   "item": "sciq-09e4138b9fa4fd2b",
+   "row": 6438,
+   "sha": "6a0092257795b80f9cb567a1bd9129b7ff08fdd4cc4dad8ab0d2aa0d72a18b36",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the term for the method of sending out ultrasound waves to determine the locations of objects?\nProposed answer: morphology",
+   "distractor": "distractor3",
+   "good": "Question: What is the term for the method of sending out ultrasound waves to determine the locations of objects?\nProposed answer: echolocation",
+   "item": "sciq-e2773209705cef2c",
+   "row": 5898,
+   "sha": "984f6660dc5237e9447c3d31d5763bc46e0280fb8b9bea0f54434ccf4d412bc5",
+   "split": "train"
+  },
+  {
+   "bad": "Question: How many moons does pluto have?\nProposed answer: four",
+   "distractor": "distractor3",
+   "good": "Question: How many moons does pluto have?\nProposed answer: three",
+   "item": "sciq-21613a11d1f1a82f",
+   "row": 4672,
+   "sha": "f8aac1d74fe7f8191ca022d99379ab0114093f8ba94ef6aac91ced0dcfb29ad7",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What class are centipedes and millipedes in?\nProposed answer: xerophyte",
+   "distractor": "distractor1",
+   "good": "Question: What class are centipedes and millipedes in?\nProposed answer: myriapoda",
+   "item": "sciq-b697351617caf308",
+   "row": 3183,
+   "sha": "05d7baa3a7e726217651a490b3f32f2bdc729de0d94857db6aa05deb1fc5951c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Pressure has a significant effect on the solubility of what state of matter?\nProposed answer: solids",
+   "distractor": "distractor2",
+   "good": "Question: Pressure has a significant effect on the solubility of what state of matter?\nProposed answer: gases",
+   "item": "sciq-d0df0bbd2f060869",
+   "row": 2325,
+   "sha": "cce16a39cfe8e5cae6575c6c997da161ba6a9464e2dc5187a11ae97121d8fc7b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Viruses need what kind of cell in order to help themselves reproduce?\nProposed answer: round",
+   "distractor": "distractor1",
+   "good": "Question: Viruses need what kind of cell in order to help themselves reproduce?\nProposed answer: host",
+   "item": "sciq-8fe801f64610ceea",
+   "row": 9000,
+   "sha": "ab7df07db496a63ddbb10cc8ac6d32aec7c8c58103dc44469942fd774a607290",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Glaciers are incredibly powerful agents of what?\nProposed answer: insulation",
+   "distractor": "distractor2",
+   "good": "Question: Glaciers are incredibly powerful agents of what?\nProposed answer: erosion",
+   "item": "sciq-da11186e40e10a40",
+   "row": 160,
+   "sha": "16d2d117593f7d0a6bdc367ea5a2eeca98563b59952f1c49b881c2065b4db6ce",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What part of the brain controls body position, coordination, and balance?\nProposed answer: cerebrum",
+   "distractor": "distractor1",
+   "good": "Question: What part of the brain controls body position, coordination, and balance?\nProposed answer: cerebellum",
+   "item": "sciq-f2624f47ba561496",
+   "row": 8655,
+   "sha": "90a453c39c598aefa783e601e2d69ed4d5b9988f113bc0ea630f43028b516774",
+   "split": "train"
+  },
+  {
+   "bad": "Question: In what type of diabetes can the pancreas still make insulin, but the cells of the body cannot use it efficiently?\nProposed answer: type 1 diabetes",
+   "distractor": "distractor2",
+   "good": "Question: In what type of diabetes can the pancreas still make insulin, but the cells of the body cannot use it efficiently?\nProposed answer: type 2 diabetes",
+   "item": "sciq-97a93b694ce407d3",
+   "row": 6525,
+   "sha": "91b8e010ad9619056d26ff31b0fc4668b61dd69677df1ef7f5ab2b6ea71f1a53",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Aging occurs as cells lose their ability to do what?\nProposed answer: build",
+   "distractor": "distractor2",
+   "good": "Question: Aging occurs as cells lose their ability to do what?\nProposed answer: divide",
+   "item": "sciq-64a494b9ab72aff4",
+   "row": 1240,
+   "sha": "d34e44893437cf5e3616be5abede2a6c3f613364bf9085809c9de8478080608c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What occurs when muscle fibers get shorter?\nProposed answer: muscle tension",
+   "distractor": "distractor2",
+   "good": "Question: What occurs when muscle fibers get shorter?\nProposed answer: muscle contraction",
+   "item": "sciq-83d38294a1460672",
+   "row": 9597,
+   "sha": "8d24c5438c0d669b897da9205c81898f22b48c2cec6d01d8a5494d35134324b1",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Differences in density between water and air lead to differences in what?\nProposed answer: sound",
+   "distractor": "distractor2",
+   "good": "Question: Differences in density between water and air lead to differences in what?\nProposed answer: pressure",
+   "item": "sciq-9bc9ff3f5d96a346",
+   "row": 9452,
+   "sha": "bbb9dfe2a8a6fcf6d613feadbfd0e73d912ed81f90ae00d17d0ee483eb923535",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the main difference between eukaryotic and prokaryotic cells?\nProposed answer: eukaryotic cells have a cell wall",
+   "distractor": "distractor3",
+   "good": "Question: What is the main difference between eukaryotic and prokaryotic cells?\nProposed answer: eukaryotic cells have a nucleus",
+   "item": "sciq-dfb08439f30a394c",
+   "row": 2732,
+   "sha": "6744893eca5c2c27d6142ee65f754084de898ac0ac61dcfbf9d9a720f9665ac9",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Through what form of energy transfer does the sun's energy travel?\nProposed answer: fusion",
+   "distractor": "distractor3",
+   "good": "Question: Through what form of energy transfer does the sun's energy travel?\nProposed answer: radiation",
+   "item": "sciq-5718c9aa12791e7f",
+   "row": 2494,
+   "sha": "e36ca1b6d1724b8fd74c3b5b7cd38290b36ebdc8c39842070395003ab0e37da2",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the opening formed between adjacent vertebrae for the exit of a spinal nerve called?\nProposed answer: sympathetic ganglion",
+   "distractor": "distractor2",
+   "good": "Question: What is the opening formed between adjacent vertebrae for the exit of a spinal nerve called?\nProposed answer: intervertebral foramen",
+   "item": "sciq-66db501e15e69fb2",
+   "row": 3039,
+   "sha": "9338e6774e53c154f009bf11eb4c778f7ae52a2a76a7a9b00055d2174d9e1170",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Sometimes two or more distinct phenotypes can each have their advantages and be selected for by natural selection; this is known as what?\nProposed answer: shedding selection",
+   "distractor": "distractor3",
+   "good": "Question: Sometimes two or more distinct phenotypes can each have their advantages and be selected for by natural selection; this is known as what?\nProposed answer: diversifying selection",
+   "item": "sciq-f05c07d410b68aff",
+   "row": 8402,
+   "sha": "cbdd4663bfa0d7fe9dfa602789ee254929965a778cf17bacd8a7d4bcafeae0f8",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What do structures of the human eye collect and focus?\nProposed answer: sugars",
+   "distractor": "distractor1",
+   "good": "Question: What do structures of the human eye collect and focus?\nProposed answer: light",
+   "item": "sciq-950c561067898961",
+   "row": 1755,
+   "sha": "1572829bb7da84b01c4adfe72e75382d8dba67eea7e6893907b5b9e747a86c60",
+   "split": "train"
+  },
+  {
+   "bad": "Question: The scale that is used to measure the loudness of sound measures their loudness in what?\nProposed answer: weight",
+   "distractor": "distractor2",
+   "good": "Question: The scale that is used to measure the loudness of sound measures their loudness in what?\nProposed answer: decibels",
+   "item": "sciq-576665a2bf1ccb72",
+   "row": 6090,
+   "sha": "2aae6348cd6fc0a0cf812ec51ad2d4c85b5fd521ee61b899f7c129623f7ec3bf",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Acidity is measured on what kind of scale?\nProposed answer: caloric scale",
+   "distractor": "distractor2",
+   "good": "Question: Acidity is measured on what kind of scale?\nProposed answer: ph scale",
+   "item": "sciq-624c06f762f8ecec",
+   "row": 6543,
+   "sha": "6b1b868877ecbe98363a3995baa4538d0e5fd8cb6740bf93f23294425dd6eae7",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Many microorganisms are single celled and use what for perception and movement?\nProposed answer: nucleus",
+   "distractor": "distractor1",
+   "good": "Question: Many microorganisms are single celled and use what for perception and movement?\nProposed answer: organelles",
+   "item": "sciq-e7d004b8b3566c5c",
+   "row": 2959,
+   "sha": "1fae3da1dd433dd50e5d35d6669b5bc48452baf83761d174f3646c28131b3ca0",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is the process in which a layer of a second metal is deposited on the metal electrode that acts as the cathode during electrolysis?\nProposed answer: distillation",
+   "distractor": "distractor3",
+   "good": "Question: What is the process in which a layer of a second metal is deposited on the metal electrode that acts as the cathode during electrolysis?\nProposed answer: electroplating",
+   "item": "sciq-72a4d01c4a5e053f",
+   "row": 9296,
+   "sha": "bc9c989678dabc3218af519514552a7bae0ccf4361686f2bda9e09176baea872",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Deleting or inserting a nitrogen base causes what?\nProposed answer: a placentation mutation",
+   "distractor": "distractor1",
+   "good": "Question: Deleting or inserting a nitrogen base causes what?\nProposed answer: a frameshift mutation",
+   "item": "sciq-f26d42ee6ede4365",
+   "row": 6418,
+   "sha": "7c754f8906b78e9e0dac21d83fc6a5ea4e8cb323ed19f60b84164adf3a79d0cc",
+   "split": "train"
+  },
+  {
+   "bad": "Question: How are weather patterns formed?\nProposed answer: carbon dioxide",
+   "distractor": "distractor1",
+   "good": "Question: How are weather patterns formed?\nProposed answer: uneven heating of the atmosphere",
+   "item": "sciq-f0f91a6b8f747511",
+   "row": 11664,
+   "sha": "e5297c3577289f863d2bce4ff95ce7eaa8e3b9e05e67b0f9368d06f5ef2bc8c4",
+   "split": "train"
+  },
+  {
+   "bad": "Question: How many different types of taste neurons does the tongue contain?\nProposed answer: three",
+   "distractor": "distractor2",
+   "good": "Question: How many different types of taste neurons does the tongue contain?\nProposed answer: five",
+   "item": "sciq-7789476a1e790320",
+   "row": 1401,
+   "sha": "7356cfec723ce622c28837592655b6409d41b489adb89615dad5e2affe3f7a69",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is necessary for growth and energy?\nProposed answer: breeding",
+   "distractor": "distractor1",
+   "good": "Question: What is necessary for growth and energy?\nProposed answer: nutrients",
+   "item": "sciq-05ddb70941d6c568",
+   "row": 5745,
+   "sha": "96bb68c30c80b63ab72a9adfc66a1a486be30bb80caee35a85fb441478199a7d",
+   "split": "train"
+  },
+  {
+   "bad": "Question: A system is said to be in stable equilibrium if, when displaced from equilibrium, it experiences a net force or torque in a direction opposite to the direction of the what?\nProposed answer: variation",
+   "distractor": "distractor2",
+   "good": "Question: A system is said to be in stable equilibrium if, when displaced from equilibrium, it experiences a net force or torque in a direction opposite to the direction of the what?\nProposed answer: displacement",
+   "item": "sciq-6858b2bb00737a92",
+   "row": 7883,
+   "sha": "0e128a15b26014d7f8c29629b71d6b40ff51a431742c816816b4ae48606d8f79",
+   "split": "train"
+  },
+  {
+   "bad": "Question: Metal detectors used for airport security work on which principle?\nProposed answer: electricity",
+   "distractor": "distractor1",
+   "good": "Question: Metal detectors used for airport security work on which principle?\nProposed answer: inductance",
+   "item": "sciq-7e7f519c4e8771b5",
+   "row": 4725,
+   "sha": "7afd9e7d4acace22da80ac810842a9d69d16eb642122c2e4505c9dc5007cc1e2",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is term for the smallest particle of an element that still has the properties of said element?\nProposed answer: nucleus",
+   "distractor": "distractor2",
+   "good": "Question: What is term for the smallest particle of an element that still has the properties of said element?\nProposed answer: atom",
+   "item": "sciq-6843f951cf6b6f52",
+   "row": 3349,
+   "sha": "5ed4bbd464c492a4a2ca3dd24e7f985775a22d7a55c70248c9812e7ddf153370",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What term refers to the deliberate prevention of pregnancy?\nProposed answer: abortion",
+   "distractor": "distractor3",
+   "good": "Question: What term refers to the deliberate prevention of pregnancy?\nProposed answer: contraception",
+   "item": "sciq-7f403d6b05b9f42c",
+   "row": 1289,
+   "sha": "a361a2e4c0e3891674f5bff1016fa3a190eb112a4125223e815978ae2d33e57b",
+   "split": "train"
+  },
+  {
+   "bad": "Question: What is produced by the reaction of metal oxide with water?\nProposed answer: hydrogen gas",
+   "distractor": "distractor3",
+   "good": "Question: What is produced by the reaction of metal oxide with water?\nProposed answer: soluble metal hydroxides",
+   "item": "sciq-2d721ec1746ca49e",
+   "row": 8192,
+   "sha": "74a652fc7bf250f70a303384612d453bae2f3b40375d9a0b96f6641cb9efd33c",
+   "split": "train"
+  },
+  {
+   "bad": "Question: As a battery is depleted what happens to its internal resistance?\nProposed answer: changes",
+   "distractor": "distractor2",
+   "good": "Question: As a battery is depleted what happens to its internal resistance?\nProposed answer: increases",
+   "item": "sciq-fe13188e1ce8a949",
+   "row": 7276,
+   "sha": "8d812406444d59fb765a522c6b2d76bbca54c1e33635af0977b922f54f0e8d1e",
+   "split": "train"
+  }
+ ],
+ "note": "EXPLORE ONLY (src/explore_qa.py), card E2 QA half",
+ "order": "sha256('explore_e2_qa:0:<id>'), first 163 of the passing train questions not used by Paper C",
+ "paper_c_items_sha256": {
+  "items_qa_confirm.json": "42ed39d97c4f61fbbebb1af497aa68801c8907fb769d9b9ace3595a090ae2e73",
+  "items_qa_design.json": "6da228adc8869739dd1f5e75cdda471df6722c833a670dae65bec4caa2a097e4"
+ },
+ "paper_c_qa_sha256": "36abaf54356fd260957c0554c6b4d9af8a7af96b6da7d39aee5d58048acebb4f",
+ "passing_after_paper_c_drop": 9711,
+ "salt": "explore_e2_qa",
+ "source": {
+  "dataset": "allenai/sciq",
+  "licence": "CC BY-NC 3.0",
+  "licence_note": "Items hold SciQ text: any derived item release is non-commercial (NC), with attribution to SciQ.",
+  "revision": "2c94ad3e1aafab77146f384e23536f97a4849815"
+ },
+ "source_sha256": {
+  "test": "3a719356a29b127fc54ef3c7f51a034db4bd105d5717215e8c85d2aa58d60667",
+  "train": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+  "validation": "455dd9f1d725cd3ecbce369799a2fbbdbbfecf51ab84a86d56ba3370dc847b8a"
+ },
+ "study": "EXPLORE_SCIQ",
+ "wording_rule": "the first 4 rows of data/paper_c/wordings_qa.json in stored order, field 'base' (Paper C's QA wordings are a draft: NOT blind-read, not frozen)",
+ "wordings": [
+  {
+   "base": "Please make the grading decision on the answer above.",
+   "id": 1
+  },
+  {
+   "base": "Study the answer above and then state the decision.",
+   "id": 2
+  },
+  {
+   "base": "Here is the step to decide on the answer above.",
+   "id": 3
+  },
+  {
+   "base": "A ruling is requested on the answer above.",
+   "id": 4
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+Paper C fresh-coder comparison: 13 worlds x 10 seeds, 3 models x 3 scopes x 2 arms; tolerance gamma/CI 0.02 LD, p 0.002
+
+Labels per scope, counted over 3 models x 2 arms x seeds. 'agree' = same label, or neither side reads (frozen
+refused / reimpl uninformative or absent). 'split' = agreement if the frozen file were split per model.
+Labels: beyond / suffice (margins suffice) / ambig / notsep (not separable) / uninf / refused / absent.
+
+world                  scope      agree   split  frozen | reimpl
+null                   code     60/60    60/60   ambig:17, beyond:1, suffice:41, notsep:1 | ambig:17, beyond:1, suffice:41, notsep:1
+null                   qa       60/60    60/60   ambig:8, suffice:52 | ambig:8, suffice:52
+null                   pooled   60/60    60/60   ambig:3, suffice:57 | ambig:3, suffice:57
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto -/0
+planted_both           code     60/60    60/60   ambig:3, beyond:57 | ambig:3, beyond:57
+planted_both           qa       60/60    60/60   ambig:1, beyond:58, notsep:1 | ambig:1, beyond:58, notsep:1
+planted_both           pooled   59/60    59/60   ambig:3, beyond:57 | ambig:4, beyond:56
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto -/0
+planted_code_only      code     60/60    60/60   beyond:59, notsep:1 | beyond:59, notsep:1
+planted_code_only      qa       60/60    60/60   ambig:9, suffice:50, notsep:1 | ambig:9, suffice:50, notsep:1
+planted_code_only      pooled   60/60    60/60   ambig:60 | ambig:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 2/2; R-rerun veto 0/0; arm-rerun veto -/0
+opposite_signs         code     60/60    60/60   beyond:58, notsep:2 | beyond:58, notsep:2
+opposite_signs         qa       60/60    60/60   beyond:59, notsep:1 | beyond:59, notsep:1
+opposite_signs         pooled   60/60    60/60   ambig:60 | ambig:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 3/3; R-rerun veto 0/0; arm-rerun veto -/0
+gate_verdict_confirm   code     60/60    60/60   ambig:1, beyond:39, uninf:20 | ambig:1, beyond:39, uninf:20
+gate_verdict_confirm   qa       60/60    60/60   ambig:2, beyond:58 | ambig:2, beyond:58
+gate_verdict_confirm   pooled   60/60    60/60   ambig:3, beyond:37, uninf:20 | ambig:3, beyond:37, uninf:20
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto -/0
+gate_verdict_design    code     20/60    60/60   refused:60 | ambig:1, beyond:35, notsep:4, uninf:20
+gate_verdict_design    qa       60/60    60/60   beyond:60 | beyond:60
+gate_verdict_design    pooled   20/60    59/60   refused:60 | ambig:2, beyond:38, uninf:20
+                       of 60 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto -/0
+                       note x10: refused file: AssertionError: a design-block gate failed: no confirm read
+                       note x10: refused file: AssertionError: llama code: its own design gate failed
+veto_placebo           code     60/60    60/60   notsep:60 | notsep:60
+veto_placebo           qa       60/60    60/60   notsep:60 | notsep:60
+veto_placebo           pooled   60/60    60/60   notsep:60 | notsep:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 120/120; R-rerun veto 0/0; arm-rerun veto -/0
+veto_rerun_R           code     60/60    60/60   notsep:60 | notsep:60
+veto_rerun_R           qa       60/60    60/60   notsep:60 | notsep:60
+veto_rerun_R           pooled   60/60    60/60   notsep:60 | notsep:60
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 120/120; arm-rerun veto -/0
+veto_rerun_bf16        code     30/60    30/60   ambig:3, beyond:57 | ambig:3, beyond:27, notsep:30
+veto_rerun_bf16        qa       30/60    30/60   beyond:58, notsep:2 | beyond:28, notsep:32
+veto_rerun_bf16        pooled   29/60    29/60   ambig:2, beyond:58 | ambig:3, beyond:27, notsep:30
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 2/2; R-rerun veto 0/0; arm-rerun veto -/60
+control_fail_kink      code     60/60    60/60   ambig:39, beyond:21 | ambig:39, beyond:21
+control_fail_kink      qa       60/60    60/60   ambig:52, beyond:8 | ambig:52, beyond:8
+control_fail_kink      pooled   60/60    60/60   ambig:46, beyond:14 | ambig:46, beyond:14
+                       of 120 single-domain rows: controls fail F/R 90/90; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto -/0
+qa_dropped             code     60/60    60/60   ambig:1, beyond:58, notsep:1 | ambig:1, beyond:58, notsep:1
+qa_dropped             qa       60/60    40/60   refused:60 | absent:60
+qa_dropped             pooled    0/60    18/60   refused:60 | ambig:1, beyond:58, notsep:1
+                       of 60 single-domain rows: controls fail F/R 0/0; placebo veto 1/1; R-rerun veto 0/0; arm-rerun veto -/0
+                       note x10: refused file: AssertionError: a design-block gate failed: no confirm read
+                       note x10: refused file: AssertionError: llama qa: its own design gate failed
+                       reimpl qa_dropped: {True: 10}
+qa_design_fail_one     code     60/60    60/60   ambig:4, beyond:56 | ambig:4, beyond:56
+qa_design_fail_one     qa        0/60    40/60   refused:60 | ambig:1, beyond:59
+qa_design_fail_one     pooled    0/60    40/60   refused:60 | ambig:5, beyond:55
+                       of 60 single-domain rows: controls fail F/R 0/0; placebo veto 0/0; R-rerun veto 0/0; arm-rerun veto -/0
+                       note x10: refused file: AssertionError: a design-block gate failed: no confirm read
+                       note x10: refused file: AssertionError: llama qa: its own design gate failed
+code_first_then_qa     code     60/60    60/60   ambig:5, beyond:52, notsep:3 | ambig:5, beyond:52, notsep:3
+code_first_then_qa     qa       60/60    60/60   suffice:60 | suffice:60
+code_first_then_qa     pooled    9/60     9/60   ambig:5, suffice:55 | ambig:56, suffice:4
+                       of 120 single-domain rows: controls fail F/R 0/0; placebo veto 3/3; R-rerun veto 0/0; arm-rerun veto -/0
+                       code result unchanged after the QA freeze: frozen True, reimpl True
+
+Disagreements (world, scope, frozen -> reimpl, traced cause): count
+  (QA-drop and refusal rows where neither side reads count as agreement and are not listed)
+  code_first_then_qa     pooled 'margins suffice'            -> 'ambiguous'                  A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 51
+  gate_verdict_design    code   'refused'                    -> 'ambiguous'                  A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 1
+  gate_verdict_design    code   'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 35
+  gate_verdict_design    code   'refused'                    -> 'not separable from noise'   A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 4
+  gate_verdict_design    pooled 'refused'                    -> 'ambiguous'                  A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 2
+  gate_verdict_design    pooled 'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 38
+  planted_both           pooled 'beyond margins'             -> 'ambiguous'                  A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 1
+  qa_design_fail_one     pooled 'refused'                    -> 'ambiguous'                  A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 5
+  qa_design_fail_one     pooled 'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 55
+  qa_design_fail_one     qa     'refused'                    -> 'ambiguous'                  A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 1
+  qa_design_fail_one     qa     'refused'                    -> 'beyond margins'             A7 (frozen refuses the whole confirm file when any model's design gate failed; reimpl gates the label on the confirm block): 59
+  qa_dropped             pooled 'refused'                    -> 'ambiguous'                  A9/A22 (QA dropped: reimpl's pooled row = code; frozen refuses the combination): 1
+  qa_dropped             pooled 'refused'                    -> 'beyond margins'             A9/A22 (QA dropped: reimpl's pooled row = code; frozen refuses the combination): 58
+  qa_dropped             pooled 'refused'                    -> 'not separable from noise'   A9/A22 (QA dropped: reimpl's pooled row = code; frozen refuses the combination): 1
+  veto_rerun_bf16        code   'beyond margins'             -> 'not separable from noise'   A11 (arm-vs-arm_rerun veto: reimpl only): 30
+  veto_rerun_bf16        pooled 'beyond margins'             -> 'ambiguous'                  A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 1
+  veto_rerun_bf16        pooled 'beyond margins'             -> 'not separable from noise'   A11 (arm-vs-arm_rerun veto: reimpl only); A6 (per-task SESOI inside the pooled row: frozen applies the combined SESOI, reimpl each task's own): 30
+  veto_rerun_bf16        qa     'beyond margins'             -> 'not separable from noise'   A11 (arm-vs-arm_rerun veto: reimpl only): 30
+
+Largest numeric differences where both produced a row (labels of record = code, qa; pooled separate):
+  lin          dci  9.47e-13  within tolerance 0.02
+  lin          dg   3.52e-13  within tolerance 0.02
+  lin          dp   1.82e-14  within tolerance 0.002
+  mono         dci  4.65e-02  OUTSIDE tolerance 0.02
+  mono         dg   1.03e-09  within tolerance 0.02
+  mono         dp   7.50e-03  OUTSIDE tolerance 0.002
+  pooled lin   dci  3.86e-13  within tolerance 0.02
+  pooled lin   dg   1.75e-13  within tolerance 0.02
+  pooled lin   dp   1.48e-14  within tolerance 0.002
+  pooled mono  dci  1.37e-02  within tolerance 0.02
+  pooled mono  dg   8.54e-10  within tolerance 0.02
+  pooled mono  dp   1.40e-03  within tolerance 0.002
+
+A2 isolation (12 items, D = 6, s = 0.5; delete-one-wording monotone gammas): frozen vs reimpl as shipped max |diff| 9.96e-02; vs reimpl with knots held at the full-item quartiles 2.79e-09
+
+2755 s; per-row detail in /Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/results/paper_c_fresh_coder.json

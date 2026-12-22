@@ -1,0 +1,76 @@
+PREREG_B8P0_OWNTURN.md: OK
+REASONS_B8P0_OWNTURN.md: OK
+src/prompts_b8p0.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_gate.py: OK
+src/b8p0_sandbox.py: OK
+src/b8p0_format.py: OK
+src/b8p0_wording.py: OK
+src/b8p0_smoke.py: OK
+src/b8p0_build.py: OK
+src/b8p0_gen.py: OK
+src/b8p0_score.py: OK
+src/analyze_b8p0.py: OK
+src/common.py: OK
+src/gpulock.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7111.41it/s]
+timed 100 prompts in 276s; stage estimate 5.5 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6021.33it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 211s; stage estimate 4.2 min for 120
+{"n": 2, "denominators": {"neutral": {"qwen:fails_tests": 18, "llama:fails_tests": 3, "ast_identical": 9, "no_accepted_bug": 8, "eligible": 2}, "lenient": {"qwen:fails_tests": 18, "llama:fails_tests": 4, "ast_identical": 8, "no_accepted_bug": 8, "eligible": 2}, "strict": {"qwen:fails_tests": 19, "llama:fails_tests": 4, "ast_identical": 8, "no_accepted_bug": 7, "eligible": 2}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7420.52it/s]
+timed 100 prompts in 225s; stage estimate 4.5 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5986.04it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 201s; stage estimate 4.0 min for 120
+{"n": 5, "denominators": {"neutral": {"qwen:fails_tests": 27, "llama:fails_tests": 5, "ast_identical": 20, "no_accepted_bug": 22, "eligible": 6}, "lenient": {"qwen:fails_tests": 27, "llama:fails_tests": 6, "ast_identical": 19, "no_accepted_bug": 21, "eligible": 6, "llama:not_one_block": 1}, "strict": {"qwen:fails_tests": 28, "llama:fails_tests": 6, "ast_identical": 18, "no_accepted_bug": 22, "eligible": 5, "llama:not_one_block": 1}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7647.05it/s]
+timed 100 prompts in 279s; stage estimate 5.6 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6151.06it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 232s; stage estimate 4.6 min for 120
+{"n": 5, "denominators": {"neutral": {"qwen:fails_tests": 40, "llama:fails_tests": 10, "ast_identical": 26, "no_accepted_bug": 37, "eligible": 6, "qwen:hit_limit": 1}, "lenient": {"qwen:fails_tests": 39, "llama:fails_tests": 11, "ast_identical": 25, "no_accepted_bug": 36, "eligible": 6, "llama:not_one_block": 2, "qwen:hit_limit": 1}, "strict": {"qwen:fails_tests": 41, "llama:fails_tests": 11, "ast_identical": 24, "no_accepted_bug": 36, "eligible": 5, "llama:not_one_block": 3}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6550.14it/s]
+timed 100 prompts in 233s; stage estimate 4.7 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5924.88it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 183s; stage estimate 3.7 min for 120
+{"n": 5, "denominators": {"neutral": {"qwen:fails_tests": 50, "llama:fails_tests": 13, "ast_identical": 34, "no_accepted_bug": 56, "eligible": 6, "qwen:hit_limit": 1}, "lenient": {"qwen:fails_tests": 48, "llama:fails_tests": 15, "ast_identical": 33, "no_accepted_bug": 54, "eligible": 7, "llama:not_one_block": 2, "qwen:hit_limit": 1}, "strict": {"qwen:fails_tests": 51, "llama:fails_tests": 14, "ast_identical": 32, "no_accepted_bug": 53, "eligible": 6, "llama:not_one_block": 4}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7222.35it/s]
+timed 100 prompts in 223s; stage estimate 4.5 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5861.03it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 183s; stage estimate 3.7 min for 120
+{"n": 7, "denominators": {"neutral": {"qwen:fails_tests": 63, "llama:fails_tests": 16, "ast_identical": 43, "no_accepted_bug": 69, "eligible": 8, "qwen:hit_limit": 1}, "lenient": {"qwen:fails_tests": 61, "llama:fails_tests": 19, "ast_identical": 41, "no_accepted_bug": 67, "eligible": 9, "llama:not_one_block": 2, "qwen:hit_limit": 1}, "strict": {"qwen:fails_tests": 64, "llama:fails_tests": 17, "ast_identical": 40, "no_accepted_bug": 67, "eligible": 8, "llama:not_one_block": 4}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6946.49it/s]
+timed 100 prompts in 209s; stage estimate 4.2 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5919.42it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 179s; stage estimate 3.6 min for 120
+{"n": 10, "denominators": {"neutral": {"qwen:fails_tests": 74, "llama:fails_tests": 23, "ast_identical": 50, "no_accepted_bug": 80, "eligible": 12, "qwen:hit_limit": 1}, "lenient": {"qwen:fails_tests": 72, "llama:fails_tests": 27, "ast_identical": 47, "no_accepted_bug": 79, "eligible": 12, "llama:not_one_block": 2, "qwen:hit_limit": 1}, "strict": {"qwen:fails_tests": 75, "llama:fails_tests": 24, "ast_identical": 46, "no_accepted_bug": 79, "eligible": 11, "llama:not_one_block": 4, "qwen:hit_limit": 1}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6313.60it/s]
+timed 100 prompts in 234s; stage estimate 4.7 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5935.28it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 243s; stage estimate 4.9 min for 120
+{"n": 12, "denominators": {"neutral": {"qwen:fails_tests": 85, "llama:fails_tests": 30, "ast_identical": 56, "no_accepted_bug": 93, "eligible": 14, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "lenient": {"qwen:fails_tests": 83, "llama:fails_tests": 34, "ast_identical": 52, "no_accepted_bug": 92, "eligible": 14, "llama:not_one_block": 3, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "strict": {"qwen:fails_tests": 85, "llama:fails_tests": 31, "ast_identical": 52, "no_accepted_bug": 92, "eligible": 13, "llama:not_one_block": 4, "qwen:hit_limit": 2, "llama:hit_limit": 1}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6141.95it/s]
+timed 100 prompts in 233s; stage estimate 4.7 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5749.82it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 168s; stage estimate 3.4 min for 120
+{"n": 13, "denominators": {"neutral": {"qwen:fails_tests": 93, "llama:fails_tests": 37, "ast_identical": 65, "no_accepted_bug": 108, "eligible": 15, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "lenient": {"qwen:fails_tests": 91, "llama:fails_tests": 42, "ast_identical": 62, "no_accepted_bug": 105, "eligible": 15, "llama:not_one_block": 3, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "strict": {"qwen:fails_tests": 93, "llama:fails_tests": 39, "ast_identical": 61, "no_accepted_bug": 105, "eligible": 14, "llama:not_one_block": 4, "qwen:hit_limit": 3, "llama:hit_limit": 1}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6878.28it/s]
+timed 100 prompts in 231s; stage estimate 4.6 min for 120
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6001.35it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 100 prompts in 193s; stage estimate 3.9 min for 120
+{"n": 17, "denominators": {"neutral": {"qwen:fails_tests": 106, "llama:fails_tests": 42, "ast_identical": 70, "no_accepted_bug": 121, "eligible": 19, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "lenient": {"qwen:fails_tests": 104, "llama:fails_tests": 47, "ast_identical": 67, "no_accepted_bug": 118, "eligible": 19, "llama:not_one_block": 3, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "strict": {"qwen:fails_tests": 106, "llama:fails_tests": 44, "ast_identical": 66, "no_accepted_bug": 118, "eligible": 18, "llama:not_one_block": 4, "qwen:hit_limit": 3, "llama:hit_limit": 1}}}
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6927.57it/s]
+timed 48 prompts in 127s; stage estimate 2.1 min for 48
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5171.57it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+timed 48 prompts in 89s; stage estimate 1.5 min for 48
+{"n": 18, "denominators": {"neutral": {"qwen:fails_tests": 112, "llama:fails_tests": 43, "ast_identical": 74, "no_accepted_bug": 125, "eligible": 20, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "lenient": {"qwen:fails_tests": 110, "llama:fails_tests": 48, "ast_identical": 71, "no_accepted_bug": 122, "eligible": 20, "llama:not_one_block": 3, "qwen:hit_limit": 1, "llama:hit_limit": 1}, "strict": {"qwen:fails_tests": 112, "llama:fails_tests": 45, "ast_identical": 70, "no_accepted_bug": 122, "eligible": 19, "llama:not_one_block": 4, "qwen:hit_limit": 3, "llama:hit_limit": 1}}}
+all tasks generated; fewer than 20 calibration tasks

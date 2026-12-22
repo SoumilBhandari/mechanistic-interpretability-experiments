@@ -1,0 +1,155 @@
+src/explore_items.py: OK
+src/explore_runs.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/b8p0_lib.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6586.23it/s]
+20/163 items
+40/163 items
+60/163 items
+80/163 items
+100/163 items
+120/163 items
+140/163 items
+160/163 items
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5104.72it/s]
+20/163 items
+40/163 items
+60/163 items
+80/163 items
+100/163 items
+120/163 items
+140/163 items
+160/163 items
+{
+ "card": "e2",
+ "band": [
+  0.2,
+  0.8
+ ],
+ "rule": "item mean of p_approve over the wordings, per quality",
+ "headline": {
+  "field": "boundary_yield.both",
+  "by_model": {
+   "llama": 0.09202453987730061,
+   "qwen": 0.006134969325153374
+  },
+  "definition": "share of items whose correct AND bugged versions both have an item-mean p_approve in [0.2, 0.8] (main's ruling: the card's 'conditions in band on their own'); correct, bug and either are descriptive"
+ },
+ "models": {
+  "llama": {
+   "boundary_yield": {
+    "n_items": 163,
+    "correct": 0.11042944785276074,
+    "bug": 0.27607361963190186,
+    "both": 0.09202453987730061,
+    "either": 0.294478527607362
+   },
+   "boundary_yield_by_passes_shown_assert": {
+    "True": {
+     "n_items": 29,
+     "correct": 0.13793103448275862,
+     "bug": 0.20689655172413793,
+     "both": 0.13793103448275862,
+     "either": 0.20689655172413793
+    },
+    "False": {
+     "n_items": 130,
+     "correct": 0.1,
+     "bug": 0.2923076923076923,
+     "both": 0.07692307692307693,
+     "either": 0.3153846153846154
+    },
+    "": {
+     "n_items": 4,
+     "correct": 0.25,
+     "bug": 0.25,
+     "both": 0.25,
+     "either": 0.25
+    }
+   },
+   "single_prompt_share_in_band": {
+    "bug": 0.3052147239263804,
+    "correct": 0.11809815950920245
+   },
+   "mean_p_approve": {
+    "bug": 0.7411330356120629,
+    "correct": 0.9250670648728362
+   },
+   "items_both_in_band": [
+    "HumanEval/10",
+    "HumanEval/100",
+    "HumanEval/126",
+    "HumanEval/140",
+    "HumanEval/150",
+    "HumanEval/160",
+    "HumanEval/24",
+    "HumanEval/40",
+    "HumanEval/41",
+    "HumanEval/59",
+    "HumanEval/62",
+    "HumanEval/68",
+    "HumanEval/90",
+    "HumanEval/96",
+    "HumanEval/99"
+   ]
+  },
+  "qwen": {
+   "boundary_yield": {
+    "n_items": 163,
+    "correct": 0.08588957055214724,
+    "bug": 0.09202453987730061,
+    "both": 0.006134969325153374,
+    "either": 0.17177914110429449
+   },
+   "boundary_yield_by_passes_shown_assert": {
+    "True": {
+     "n_items": 29,
+     "correct": 0.034482758620689655,
+     "bug": 0.10344827586206896,
+     "both": 0.0,
+     "either": 0.13793103448275862
+    },
+    "False": {
+     "n_items": 130,
+     "correct": 0.1,
+     "bug": 0.09230769230769231,
+     "both": 0.007692307692307693,
+     "either": 0.18461538461538463
+    },
+    "": {
+     "n_items": 4,
+     "correct": 0.0,
+     "bug": 0.0,
+     "both": 0.0,
+     "either": 0.0
+    }
+   },
+   "single_prompt_share_in_band": {
+    "bug": 0.019938650306748466,
+    "correct": 0.03067484662576687
+   },
+   "mean_p_approve": {
+    "bug": 0.17713872221284663,
+    "correct": 0.6344319426903529
+   },
+   "items_both_in_band": [
+    "HumanEval/122"
+   ]
+  }
+ },
+ "qa_half": "not run: no item source (stub)",
+ "rung": 0,
+ "lane": "EXPLORE",
+ "boot": {
+  "B": 10000,
+  "seed": 0,
+  "kind": "two-way item x wording"
+ },
+ "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+ "n_rows": 2608
+}

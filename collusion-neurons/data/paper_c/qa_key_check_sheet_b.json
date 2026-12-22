@@ -1,0 +1,87 @@
+{
+ "licence": "Questions and answers from SciQ (allenai/sciq), CC BY-NC 3.0, non-commercial.",
+ "instructions": "For each entry, judge from your own knowledge whether the proposed answer to the question is correct. Give true or false for every id.",
+ "answer_format": "{\"m001\": true|false, ...}",
+ "entries": {
+  "m001": {
+   "question": "Bivalvia and gastropoda are classes of what phylum?",
+   "proposed answer": "mollusks"
+  },
+  "m002": {
+   "question": "Alterations that change chromosome structure are known as?",
+   "proposed answer": "lesions"
+  },
+  "m003": {
+   "question": "Because trees add water vapor to air, cutting down forests leads to longer periods of what?",
+   "proposed answer": "flooding"
+  },
+  "m004": {
+   "question": "The sequence of bases in a gene translates to the sequence of what protein components?",
+   "proposed answer": "protein acids"
+  },
+  "m005": {
+   "question": "What help should you use for disposing hazardous products?",
+   "proposed answer": "guidelines on label"
+  },
+  "m006": {
+   "question": "What term is used to describe the cellular structures responsible for protein synthesis?",
+   "proposed answer": "nuclei"
+  },
+  "m007": {
+   "question": "What protective substance covers the skin of most reptiles?",
+   "proposed answer": "feathers"
+  },
+  "m008": {
+   "question": "What does blood pickup from the lungs to be carried throughout the rest of the body?",
+   "proposed answer": "oxygen"
+  },
+  "m009": {
+   "question": "Which body system controls all the others by sending electrical messages?",
+   "proposed answer": "the nervous system"
+  },
+  "m010": {
+   "question": "The force that a magnet exerts on certain materials is called what?",
+   "proposed answer": "magnetic force"
+  },
+  "m011": {
+   "question": "What is a group of similar ecosystems with the same general abiotic factors and primary producers?",
+   "proposed answer": "biome"
+  },
+  "m012": {
+   "question": "What is the world\u2019s most serious resource problem?",
+   "proposed answer": "water scarcity"
+  },
+  "m013": {
+   "question": "The root system is usually anchored by one main root developed from what?",
+   "proposed answer": "organisms radicle"
+  },
+  "m014": {
+   "question": "What are the two types of fermentation?",
+   "proposed answer": "alcoholic and alchemical"
+  },
+  "m015": {
+   "question": "Regularly done aerobic activities can help build up endurance and make what vital organ stronger?",
+   "proposed answer": "skin"
+  },
+  "m016": {
+   "question": "The binding of complementary bases allows dna molecules to take their well-known shape, called a what?",
+   "proposed answer": "double helix"
+  },
+  "m017": {
+   "question": "What is the natural movement called within your intestines?",
+   "proposed answer": "proteolysis"
+  },
+  "m018": {
+   "question": "Many enzymes are simple proteins consisting entirely of one or more of these?",
+   "proposed answer": "proteins acid chains"
+  },
+  "m019": {
+   "question": "Living species of chordates are classified into three major subphyla: vertebrata, urochordata, and what?",
+   "proposed answer": "cephalochordata"
+  },
+  "m020": {
+   "question": "In humans, each set of chromosomes contains 22 of these and 1 sex chromosome?",
+   "proposed answer": "autosomes"
+  }
+ }
+}

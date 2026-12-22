@@ -1,0 +1,28 @@
+{
+  "job_id": "b2_smoke_4b",
+  "commit": "9b18ba60ad3499c6ef3f16d9abf5dbf69283c84a",
+  "exit": 0,
+  "ok": true,
+  "seconds": 51.2,
+  "est_min": 8,
+  "missing_outputs": [],
+  "outputs": {
+    "results/b2_smoke.meta.json": {
+      "bytes": 896,
+      "sha256": "14a94c2cae26ad40ecd64dba395862f4947c84ddc682e5fb6854e01d5dc367c4"
+    },
+    "results/b2_sample.jsonl": {
+      "bytes": 5224831,
+      "sha256": "a57529e704683c42d05eef8cb0160269e4522d12ad480c4a4e2f9ceca050826c"
+    },
+    "results/b2_sample.meta.json": {
+      "bytes": 479,
+      "sha256": "6f3b9ea2e3b5f21058a2d116318f877062c30baf8e20d00b778e099fb429ec10"
+    },
+    "results/b2_smoke_4b.log": {
+      "bytes": 2157,
+      "sha256": "1423a74955ae4dce9c96a0965e2c62f5e37a4abebb6cb472a798a2d9ef3994dc"
+    }
+  },
+  "decision_rule": "PREREG_B2_QUANT.md 'One look, cost': 40-prompt timing smoke (seconds and peak memory only). If it implies > 2.5 GPU-h, add `--drop mirror` (then mirror,G1,G2) to b2_quant_4b before releasing it; never P seeds."
+}

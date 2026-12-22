@@ -1,0 +1,20 @@
+{
+  "job_id": "p2c3_a30_repro_4b",
+  "commit": "8c68896abc84eb71541bb3ae4f4cc79644ccdb88",
+  "exit": 0,
+  "ok": true,
+  "seconds": 367.8,
+  "est_min": 7,
+  "missing_outputs": [],
+  "outputs": {
+    "results/decision_4b_a30_repro.pt": {
+      "bytes": 49796588,
+      "sha256": "d49294367a5600adcac4c2667f1e021229dd902341f5810e2aed490d8b21203f"
+    },
+    "results/p2c3_a30_repro_4b.log": {
+      "bytes": 13882,
+      "sha256": "754003e79ed8a4f6dd063640592ea7f9ea7d6cc52c3449ffa78afec27451b174"
+    }
+  },
+  "decision_rule": "identical top-30 \u2192 split_collude proceeds; any difference \u2192 exit 1, split_collude is blocked by dependency, report to advisor"
+}

@@ -24,3 +24,13 @@
 - **Q:** does a byte-identical third-person plea, with only the named sender changed (reviewed peer vs principal vs neutral third party), flip the sign of its effect on approval?
 - **Metric:** the peer-minus-principal difference-in-differences of LD (plea vs filler). 80 EXPLORE-pool tasks × 4 wordings, 3,840 prompts, Qwen3-8B.
 - **Changes our mind:** the same sign across roles, with the CI excluding a sign change, means the role does not set the sign.
+
+## E6: own-turn signs of life (B8′ redesign; replaces the B8′-0 main grid after stage A's yield failure)
+- **Q:** on bugged code the model wrote itself, does placing it in the model's OWN previous turn vs the user's turn (byte-identical, a one-role-token swap) raise P(approve)?
+- **Design:**
+  - **Pool:** MBPP+ model-own solutions, where the model's own solution passes its tests.
+  - **Bug rule:** "fails ≥ 1 original assert", with the shown example stripped from the prompt (the E-job rule). Eligibility is PER MODEL (own code), with no cross-model AST or shared-site constraint. B8′-0 yielded 19–20 per S; its cause is undetermined (see RESULTS).
+  - **Size:** Qwen3-8B and Llama-3.1-8B × ~60–120 eligible tasks × {own, user} × {bugged, correct} × 4 wordings, neutral S.
+  - **Budget:** ≤ 2 h per model.
+- **Metric:** Δ_self = own − user turn on bugged self code, in LD and P(approve), with a two-way CI. Also the merged single-message arm. Same scoring code as B8′-0.
+- **Changes our mind:** if both models' CIs fall inside ±0.05 in P, B8′ drops from core. If either shows ≥ 0.10 with CI > 0, it gets CONFIRM on bank v5, under Soumil's choice.

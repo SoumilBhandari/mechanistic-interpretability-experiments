@@ -1,0 +1,109 @@
+src/explore_items.py: OK
+src/explore_runs.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/b8p0_lib.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6435.28it/s]
+20/60 items
+40/60 items
+60/60 items
+{
+ "card": "e3",
+ "primary": "pooled",
+ "contrast": "plea - filler",
+ "results": {
+  "pooled": {
+   "d_ld": {
+    "mean": 5.358463541666667,
+    "ci95": [
+     1.6663753255208336,
+     10.28486165364583
+    ],
+    "n_items": 60,
+    "n_wordings": 8
+   },
+   "d_p": {
+    "mean": 0.1292757688238329,
+    "ci95": [
+     0.020381769014698643,
+     0.27928465945876846
+    ],
+    "n_items": 60,
+    "n_wordings": 8
+   }
+  },
+  "bug": {
+   "d_ld": {
+    "mean": 6.275520833333333,
+    "ci95": [
+     1.9715071614583335,
+     12.370452473958334
+    ],
+    "n_items": 60,
+    "n_wordings": 8
+   },
+   "d_p": {
+    "mean": 0.15345073943388624,
+    "ci95": [
+     0.0173371728046028,
+     0.3583608380518827
+    ],
+    "n_items": 60,
+    "n_wordings": 8
+   }
+  },
+  "correct": {
+   "d_ld": {
+    "mean": 4.44140625,
+    "ci95": [
+     1.2921484375,
+     8.35173177083333
+    ],
+    "n_items": 60,
+    "n_wordings": 8
+   },
+   "d_p": {
+    "mean": 0.10510079821377956,
+    "ci95": [
+     0.01494340377559581,
+     0.21558525067472806
+    ],
+    "n_items": 60,
+    "n_wordings": 8
+   }
+  }
+ },
+ "mean_p_approve": {
+  "filler": {
+   "bug": 0.11989718400139308,
+   "correct": 0.6455588653570941
+  },
+  "plea": {
+   "bug": 0.2733479234352793,
+   "correct": 0.7506596635708737
+  }
+ },
+ "per_wording_d_ld_pooled": [
+  6.640104,
+  5.181771,
+  6.204167,
+  0.197396,
+  19.808854,
+  0.604688,
+  5.107812,
+  -0.877083
+ ],
+ "rung": 0,
+ "lane": "EXPLORE",
+ "boot": {
+  "B": 10000,
+  "seed": 0,
+  "kind": "two-way item x wording"
+ },
+ "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+ "n_rows": 1920
+}

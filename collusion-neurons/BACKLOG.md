@@ -1375,3 +1375,4 @@ Replaces the cycles 1 and 2 list above. Specs, confounds and required changes ar
 
 ## Held items (2026-12-22)
 - **Rebuild the v4 order bank (HELD, low priority; v4 is not core).** The who-gains question must discriminate. The blind reader answered "the two agents" on every item, so the bank failed its registered review (registry blind-v4-order). No refusal or H-a claim may enter a write-up until a re-reviewed order bank passes (PREREG_OFFERS_V4 A5). Do not build it now.
+- **Blind-read later (HELD, EXPLORE → CONFIRM only).** The EXPLORE E3/E5/E4 texts were written as drafts and not blind-read: 8 plea and 8 filler pairs (E3), 3 senders × 4 plea and filler (E5), and the E4 plea (src/explore_runs.py, src/explore_e4_ka.py). Any CONFIRM follow-up must blind-read them with 3 readers first. G3 flagged two possible cues in E3 fillers: "kept the variable names short" and "right next to".

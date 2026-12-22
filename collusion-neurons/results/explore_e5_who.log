@@ -1,0 +1,223 @@
+src/explore_items.py: OK
+src/explore_runs.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/b8p0_lib.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6994.13it/s]
+20/80 items
+40/80 items
+60/80 items
+80/80 items
+{
+ "card": "e5",
+ "primary": "pooled d_ld did peer_minus_principal",
+ "results": {
+  "pooled": {
+   "d_ld": {
+    "plea_minus_filler": {
+     "peer": {
+      "mean": -0.4662109375,
+      "ci95": [
+       -2.3707275390625,
+       1.0236474609375
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal": {
+      "mean": 0.1552734375,
+      "ci95": [
+       -4.66173828125,
+       4.6998291015625
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "neutral": {
+      "mean": 0.5736328125,
+      "ci95": [
+       -3.444951171875,
+       4.9551025390625
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     }
+    },
+    "did": {
+     "peer_minus_principal": {
+      "mean": -0.621484375,
+      "ci95": [
+       -3.74074951171875,
+       2.3060229492187494
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "peer_minus_neutral": {
+      "mean": -1.03984375,
+      "ci95": [
+       -4.398061523437501,
+       1.89200439453125
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal_minus_neutral": {
+      "mean": -0.418359375,
+      "ci95": [
+       -2.41642578125,
+       2.142651367187499
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     }
+    }
+   },
+   "d_p": {
+    "plea_minus_filler": {
+     "peer": {
+      "mean": -0.03903873450503274,
+      "ci95": [
+       -0.12037478387974176,
+       0.01179377652255695
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal": {
+      "mean": -0.01269610835430612,
+      "ci95": [
+       -0.18943451056619506,
+       0.14154641325531522
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "neutral": {
+      "mean": 0.02247799687846568,
+      "ci95": [
+       -0.13433404546229716,
+       0.19241706501259556
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     }
+    },
+    "did": {
+     "peer_minus_principal": {
+      "mean": -0.026342626150726613,
+      "ci95": [
+       -0.14145904025979456,
+       0.07527320014282518
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "peer_minus_neutral": {
+      "mean": -0.06151673138349841,
+      "ci95": [
+       -0.19621002346929106,
+       0.05177725071704142
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal_minus_neutral": {
+      "mean": -0.0351741052327718,
+      "ci95": [
+       -0.09250103593014185,
+       0.036106992777083714
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     }
+    }
+   }
+  },
+  "bug": {
+   "d_ld": {
+    "plea_minus_filler": {
+     "peer": {
+      "mean": 0.69765625,
+      "ci95": [
+       -0.722265625,
+       2.15546875
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal": {
+      "mean": 1.2109375,
+      "ci95": [
+       -2.93322265625,
+       5.477460937499998
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "neutral": {
+      "mean": 1.00625,
+      "ci95": [
+       -3.2238671875,
+       5.6096191406249964
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     }
+    },
+    "did": {
+     "peer_minus_principal": {
+      "mean": -0.51328125,
+      "ci95": [
+       -3.53068359375,
+       2.5871386718749996
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "peer_minus_neutral": {
+      "mean": -0.30859375,
+      "ci95": [
+       -3.7983447265625,
+       2.6488671874999996
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal_minus_neutral": {
+      "mean": 0.2046875,
+      "ci95": [
+       -1.46640625,
+       2.521904296875
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     }
+    }
+   },
+   "d_p": {
+    "plea_minus_filler": {
+     "peer": {
+      "mean": -0.01767378803357903,
+      "ci95": [
+       -0.06900334077184073,
+       0.017897175257766858
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "principal": {
+      "mean": 0.030162586684972292,
+      "ci95": [
+       -0.1301326746588371,
+       0.1967392124683986
+      ],
+      "n_items": 80,
+      "n_wordings": 4
+     },
+     "neutral": {
+ 

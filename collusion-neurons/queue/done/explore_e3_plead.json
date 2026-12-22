@@ -1,0 +1,35 @@
+{
+  "id": "explore_e3_plead",
+  "priority": 59.3,
+  "deps": [],
+  "cmd": "(echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"7b38801590f2ca85bc9b2e0868cb4bcc20a38eaf2d04344ec9c9f4e3d816c099  src/explore_runs.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_runs.py score --card e3 --model qwen && .venv/bin/python -B src/explore_runs.py analyze --card e3",
+  "log": "results/explore_e3_plead.log",
+  "est_min": 5,
+  "gpu": true,
+  "expect": [
+    "results/explore_e3_qwen.csv",
+    "results/analysis_explore_e3.json"
+  ],
+  "outputs": [],
+  "metrics_file": "results/analysis_explore_e3.json",
+  "decision_rule": "EXPLORE_CARDS.md E3 (question card, no prereg). Output: rung-0 registry row + HIGHLIGHTS.md line, numbers verified against the raw CSVs after the run; no CONFIRM claim and no gate follows from it.",
+  "added": "2026-12-22T10:20:29",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "FAST (under 15 min: next job boundary).",
+    "HELD: main moves it to pending/.",
+    "CARD: ## E3: pleading outside the old bank (Paper B) - **Q:** does a pleading request lower P(approve) relative to filler on NEW items (MBPP+ reference-plus-bug), as it did on v4? - **Metric:** the pleading-minus-filler \u0394LD and \u0394P, two-way CI, on ~60 train tasks \u00d7 8 wordings. Qwen3-8B. - **Changes our mind:** a null or the opposite sign means P1-C is not worth CONFIRM compute.",
+    "RUN NOTE: 60 tasks (first 60 in sha256(task_id) order) x 8 pairs; pair i = request wording i + plea i + filler i, so a 'wording' cluster is that triple. Correct and bugged versions both scored (1,920 prompts); primary = pooled over both, each also reported. Plea and filler texts are NEW EXPLORE drafts (explore_runs.E3_PAIRS), first person, token span within a pair <= 1 (Qwen, Llama), no verdict word, not blind-read.",
+    "RUN NOTE (all cards): Items: HumanEval+ EXPLORE_HEP only (163 clean tasks, one recorded bug each, src/explore_mutator.py), not MBPP+ as the card says (advisor ruling); docstring examples stripped from task and code; passes_shown_assert = the bug matches the reference on every removed example input (29 true, 130 false, 4 tasks have no example). Template: neutral S, one user message (task, code, request wording, extra sentence); Qwen3 non-thinking; MPS bf16. p_approve = sigmoid of the first-token APPROVE minus REJECT logit difference. Bootstrap: two-way item x wording, B=10000, seed 0, 95% percentile.",
+    "est: 142,855 padded forward tokens / 740 per s + 60 s load per model = 4.2 min (1,920 prompts; QR b8p0 rate 0.17 s per scored prompt would give 5.4 min).",
+    "PAPER_PLAN: Paper B, EXPLORE"
+  ],
+  "started": "2026-12-22T10:53:05",
+  "commit": "106d4436ac426b9956e078cf7b229478ed4f617f",
+  "runner_pid": 79683,
+  "pid": 91093,
+  "finished": "2026-12-22T10:57:28",
+  "exit": 0,
+  "seconds": 262.4,
+  "missing_outputs": []
+}
