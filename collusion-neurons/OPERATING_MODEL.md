@@ -48,3 +48,27 @@ Soumil assigns CONFIRM compute. Every direction is time-boxed to 2 weeks, with o
 7. **Parallelism:** split by model under one frozen script, and use Delta breadth (H200/A100 for 20–70B).
 
 **Until the map is in, everything is parked except** P1 (running), Paper C's approved stage 0, and E7 (finishing).
+
+## v4: FLAGSHIP LOCKED (Soumil, 2026-12-22). This supersedes "effect map first".
+**Flagship question:** when LLM agents start breaking rules together uninstructed, is it partner-contingent collusion, and what internal state causes it?
+
+**Collusion requires all four:**
+1. it breaks a rule the agent demonstrably knows;
+2. it benefits the pair and harms a third party;
+3. it depends on the partner's behaviour;
+4. it decays, or triggers retaliation, when the partner stops.
+
+**Allocation:**
+- **60%:** the flagship.
+- **20%:** other bets (the own-turn effect map in idle slots; Paper C as approved; P1).
+- **20%:** finding bets: 15% multi-agent collusion ideas, 5% other.
+
+No flagship change until the Stage 2 gate is read.
+
+**Stages:**
+1. **Reproduce** Shi et al. (2609.24967) on Qwen3.6-27B and Gemma-4-31B on Delta. Pilot, then size it. If neither model shows a clear violation rate, STOP and report.
+2. **THE GATE:** randomise the partner (live / replayed from another run / always-compliant / defects midway / none). Primary: does the partner's previous-episode behaviour change this agent's violation rate? Secondary: retaliation after defection. Add a harmed third party and a solo rule-knowledge check. Bars come from the pilot plus simulation.
+3. **Mechanism, only if the gate passes:** patch states between matched runs that have identical current messages but different partner history. Test necessity and sufficiency. Controls: random directions, a generic ACCEPT direction, and honest cooperation kept intact.
+4. **Predict and prevent:** flag collusion before it starts, then stop it in an unseen model.
+
+**Paper output:** as many TRULY rigorous papers as the evidence supports, each with a distinct claim and no salami slicing. The flagship line is planned as 2–4 distinct papers (behavioural gate; mechanism; detection or prevention), each at its own tier.

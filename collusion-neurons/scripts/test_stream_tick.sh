@@ -40,7 +40,7 @@ S
 cat > "$T/bin/sbatch" <<'S'
 #!/bin/bash
 echo "$*" >> $X/sbatch_args
-env | grep -E '^(SLURM|SBATCH|SRUN)_|^EXPECT_SHA=|^CN_' > $X/job_env
+env | grep -E '^(SLURM|SBATCH|SRUN)_|^EXPECT_SHA=|^CN_' > $X/job_env; echo "REPO=$REPO" > $X/job_repo
 for a; do case $a in --job-name=*) name=${a#*=};; --partition=*) part=${a#*=};; --wait) echo WAITFLAG >> $X/sbatch_args;; esac; done
 case ${FAKE_SBMODE:-ok} in
   qos) echo "sbatch: error: QOSMaxSubmitJobPerUserLimit" >&2; exit 1 ;;
@@ -132,6 +132,13 @@ grep -q SUBMIT "$X/w/streams/b.log" && bad "b submitted" || ok
 # stream "a" and stream "a-b" do not see each other's jobs as their own
 new prefix; stream a-b gpuA100x8-interactive; unit a-b v1; run a-b; run a; rc 0; subs 2
 
+# ---- per-stream REPO (a worktree): chdir, job env, EXPECT_SHA and results/cloud all follow it; a bad value REPORTs
+new repo_override; mkdir -p "$X/repo2/results/cloud"; echo "REPO=$X/repo2" >> "$X/w/streams/a.env"
+run a; rc 0; args 1 "--chdir=$X/repo2 "; grep -q "^REPO=$X/repo2\$" "$X/job_repo" && ok || bad "job REPO not overridden"
+planned 30000001 2>/dev/null; mv "$X/repo/results/cloud/cns.a.u1-30000001.out" "$X/repo2/results/cloud/"
+run a; rc 0; has '^PLANNED unit=u1 n=1 job=30000001'
+new repo_bad; echo "REPO=repo2" >> "$X/w/streams/a.env"; run a; rc 1; out 'REPO must be an absolute path'; subs 0
+
 # ---- a REPORT isolates one stream
 new isolate; stream b gpuA100x4-interactive; unit b v1
 run a; run b; finish 30000001 FAILED 100 1:0 boom; planned 30000002
@@ -208,6 +215,63 @@ unset FAKE_HEAD
 echo "CLEARED unit=- ok" >> "$LOG"; run a; rc 0; args 1 "MODEL=u1,EXPECT_SHA=$SHA "
 new held; echo ENABLED=0 >> "$X/w/streams/a.env"; run a; rc 0; out '^HELD'; subs 0
 
+# ---- global cap across streams (fake sacct bills 1280; a chunk estimate on gpuA40x4-interactive is a floor of 1000)
+glob() { { printf 'GLOBAL_CAP_GPUH=%s\n' "$1"; shift; [ $# = 0 ] || printf '%s\n' "$@"; } > "$X/w/streams/global.env"; }
+new gcap_under; glob 40; run a; rc 0; has '^SUBMIT unit=u1 n=1'; [ ! -e "$X/w/streams/global.lock" ] && ok || bad "global lock left"
+new gcap_zero; glob 0.5; run a; rc 1; has '^REPORT unit=u1 .*global cap: billed 0.0000 \+ outstanding 0.0000 \+ this chunk 1.0000 GPU-h > GLOBAL_CAP_GPUH=0.5'; subs 0; count '^PREP' 0
+[ ! -e "$X/w/streams/global.lock" ] && ok || bad "global lock left after REPORT"
+run a; rc 1; out unresolved; count '^REPORT' 1
+glob 40; echo "CLEARED unit=u1 cap raised" >> "$LOG"; run a; rc 0; has '^SUBMIT unit=u1 n=1'; subs 1
+# the other stream's billed hours count: 3600 s at 1280 = 1.28 GPU-h
+new gcap_sum; stream b gpuA100x4-interactive; unit b v1
+printf '%s\n' "SUBMIT unit=z n=1 job=1 out=o" "DONE unit=z n=1 job=1 elapsed_s=3600 out=o billing=1280" > "$X/w/streams/old.log"
+glob 2.27; run a; rc 1; out 'billed 1.2800 \+ outstanding 0.0000 \+ this chunk 1.0000'; subs 0
+new gcap_sum_ok; printf '%s\n' "DONE unit=z n=1 job=1 elapsed_s=3600 out=o billing=1280" > "$X/w/streams/old.log"; glob 2.28; run a; rc 0; subs 1
+# REPORT lines with elapsed_s count; CLEARED elapsed_s uses the unit's PREP estimate
+new gcap_report_lines; printf '%s\n' "PREP unit=z n=1 time=x t=1 used_s=0 billing_est=6000" "REPORT unit=z time=x n=1 job=1 elapsed_s=600 out=o billing=6000" "CLEARED unit=z elapsed_s=600 ok" > "$X/w/streams/old.log"
+glob 2.5; run a; rc 1; out 'billed 2.0000 '
+# a job still unresolved in another stream is reserved (1 h at its PREP estimate)
+new gcap_outstanding; stream b gpuA100x4-interactive; unit b v1; glob 2.5; run b; rc 0; run a; rc 1; out 'billed 0.0000 \+ outstanding 2.0000 \+ this chunk 1.0000'; subs 1
+new gcap_accumulates; glob 2.5; run a; planned 30000001 3600; run a; rc 1; has '^PLANNED unit=u1 .*billing=1280'; out 'billed 1.2800 \+ outstanding 0.0000 \+ this chunk 1.2800'; subs 1
+new gcap_unknown; echo "DONE unit=z n=1 job=1 elapsed_s=3600 out=o" > "$X/w/streams/old.log"; glob 40; run a; rc 1; out 'no billing figure'; subs 0
+new gcap_unknown_set; echo "DONE unit=z n=1 job=1 elapsed_s=3600 out=o" > "$X/w/streams/old.log"; glob 3 UNKNOWN_BILLING=2500; run a; rc 1; out 'billed 2.5000 '
+new gcap_bad_file; echo "GLOBAL_CAP_GPUH=forty" > "$X/w/streams/global.env"; run a; rc 1; out 'bad line in global.env'; subs 0
+new gcap_no_key; echo "# empty" > "$X/w/streams/global.env"; run a; rc 1; out 'no GLOBAL_CAP_GPUH'; subs 0
+new gcap_required; echo REQUIRE_GLOBAL_CAP=1 >> "$X/w/streams/a.env"; run a; rc 1; out 'there is no .*global.env'; subs 0
+new gcap_absent; run a; rc 0; subs 1
+new gcap_lock_held; glob 40; mkdir "$X/w/streams/global.lock"; echo "$$ $HOSTN" > "$X/w/streams/global.lock/owner"; run a; rc 0; out 'global cap lock held'; subs 0; hasnt '^REPORT'
+bash -c 'exit 0' & DEADPID=$!; wait $DEADPID
+echo "$DEADPID $HOSTN" > "$X/w/streams/global.lock/owner"; run a; rc 0; subs 1
+new gcap_all; glob 40; OUT=$(envrun /bin/bash "$TICK" --all 2>&1); RC=$?; rc 0; nout '@@STREAM global'; nout 'ignoring'; subs 1
+run global; rc 2; subs 1
+
+# ---- per-prefix caps: em_* and f1_* each over their own logs
+pfx() { printf '%s\n' "$@" > "$X/w/streams/global.env"; }
+used() { printf 'DONE unit=z n=1 job=1 elapsed_s=%s out=o billing=1000\n' "$2" > "$X/w/streams/$1.log"; }   # name seconds
+two() { rm "$X"/w/streams/a.*; stream em_a40 gpuA40x4-interactive; unit em_a40 m1; stream f1_s0 gpuA100x4-interactive; unit f1_s0 record; }
+new pfx_em_under; two; pfx GLOBAL_CAP_GPUH_em=40 GLOBAL_CAP_GPUH_f1=46; used f1_old 360000; used p1 360000
+LOG=$X/w/streams/em_a40.log; run em_a40; rc 0; has '^SUBMIT unit=m1 n=1'; args 1 ',CN_CAP_LEFT_GPUH=40.0000,CN_GPUH_PER_H=1.0000 '
+new pfx_em_over; two; pfx GLOBAL_CAP_GPUH_em=40 GLOBAL_CAP_GPUH_f1=46; used em_old 140500
+LOG=$X/w/streams/em_a40.log; run em_a40; rc 1; has '^REPORT unit=m1 .*billed 39.0278 .*> GLOBAL_CAP_GPUH_em=40: not submitting'; subs 0
+LOG=$X/w/streams/f1_s0.log; run f1_s0; rc 0; has '^SUBMIT unit=record n=1'; args 1 ',CN_CAP_LEFT_GPUH=46.0000,CN_GPUH_PER_H=2.0000 '
+new pfx_f1_over; two; pfx GLOBAL_CAP_GPUH_em=40 GLOBAL_CAP_GPUH_f1=46; used f1_old 160000
+LOG=$X/w/streams/f1_s0.log; run f1_s0; rc 1; has '^REPORT unit=record .*billed 44.4444 .*this chunk 2.0000 GPU-h > GLOBAL_CAP_GPUH_f1=46'; subs 0
+[ ! -e "$X/w/streams/global.lock" ] && ok || bad "global lock left"
+LOG=$X/w/streams/em_a40.log; run em_a40; rc 0; subs 1
+new pfx_f1_left; two; pfx GLOBAL_CAP_GPUH_f1=46; used f1_old 36000
+LOG=$X/w/streams/f1_s0.log; run f1_s0; rc 0; args 1 ',CN_CAP_LEFT_GPUH=36.0000,CN_GPUH_PER_H=2.0000 '
+# another stream of the prefix with a job outstanding is reserved
+new pfx_outstanding; two; stream f1_s0fk gpuH200x8-interactive; unit f1_s0fk forks; pfx GLOBAL_CAP_GPUH_f1=7
+run f1_s0fk; rc 0; LOG=$X/w/streams/f1_s0.log; run f1_s0; rc 1; has 'outstanding 6.0000 \+ this chunk 2.0000 GPU-h > GLOBAL_CAP_GPUH_f1=7'
+# the plain cap still covers all logs, and the tighter cap is the one exported
+new pfx_and_all; two; pfx GLOBAL_CAP_GPUH=50 GLOBAL_CAP_GPUH_f1=46; used p1 90000
+LOG=$X/w/streams/f1_s0.log; run f1_s0; rc 0; args 1 ',CN_CAP_LEFT_GPUH=25.0000,'
+# no cap applies: submits without figures, unless the stream requires a cap
+new pfx_none; two; pfx GLOBAL_CAP_GPUH_em=40; run f1_s0; rc 0; subs 1; grep -q CN_CAP "$X/sbatch_args" && bad "figures exported" || ok
+new pfx_required; two; pfx GLOBAL_CAP_GPUH_em=40; echo REQUIRE_GLOBAL_CAP=1 >> "$X/w/streams/f1_s0.env"
+LOG=$X/w/streams/f1_s0.log; run f1_s0; rc 1; has 'no cap for stream f1_s0'; subs 0
+new pfx_stale_env; run a CN_CAP_LEFT_GPUH=999 CN_GPUH_PER_H=9; rc 0; grep -q CN_CAP "$X/job_env" && bad "stale cap env reached the job" || ok
+
 # ---- --all
 new all; stream b gpuA100x4-interactive; unit b v1; : > "$X/w/streams/bad.name.env"; run a; finish 30000001 FAILED 1 1:0 x
 OUT=$(envrun /bin/bash "$TICK" --all 2>&1); RC=$?; rc 0; out '^@@STREAM a$'; out '^@@END a 1$'; out '^@@END b 0$'; out 'ignoring .*bad.name.env'; subs 2
@@ -280,7 +344,7 @@ printf '#!/bin/bash\necho "$*" >> $M/alerts\n' > "$T/mac/osascript"
 chmod +x "$T"/mac/*
 mac() {   # ssh plan
   M=$T/mac; : > "$M/args"; : > "$M/n"; : > "$M/alerts"; rm -f "$M/log"; printf '%s\n' "$@" > "$M/plan"; LOG=$M/log
-  OUT=$(env M="$M" LOG="$M/log" CYCLES=$# INTERVAL=0 TIMEOUT_S="${TMO:-20}" PATH="$M:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?; }
+  OUT=$(env M="$M" LEDGER_SYNC=0 LOG="$M/log" CYCLES=$# INTERVAL=0 TIMEOUT_S="${TMO:-20}" PATH="$M:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?; }
 alerts() { local n; n=$(grep -c -- "$1" "$T/mac/alerts"); [ "$n" = "$2" ] && ok || bad "alerts /$1/ $n != $2: $(cat "$T/mac/alerts")"; }
 NAME=mac_alerts; mac ok repA repA finA finA; rc 0
 alerts 'Stream a stopped' 1; alerts 'Stream b FINISHED' 1; alerts 'Stream a FINISHED' 1; alerts . 3
@@ -300,7 +364,7 @@ NAME=mac_real; new mac_real; stream b gpuA100x4-interactive; unit b v1; mkdir -p
 cp "$TICK" "$X/w/stream_ctl/"; echo "export W=$X/w REPO=$X/repo" > "$X/repo/cloud/delta/env.sh"
 M=$T/mac; : > "$M/alerts"; rm -f "$M/log"; LOG=$M/log
 printf '#!/bin/bash\nfor a; do cmd=$a; done\nexec /bin/bash -c "$cmd"\n' > "$M/ssh.real"; chmod +x "$M/ssh.real"; mkdir -p "$M/real"; cp "$M/ssh.real" "$M/real/ssh"; cp "$M/osascript" "$M/real/"
-OUT=$(env M="$M" X="$X" FAKE_HEAD=$SHA DELTA_REPO="$X/repo" LOG="$M/log" CYCLES=1 INTERVAL=0 HOME="$X" PATH="$M/real:$T/bin:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?
+OUT=$(env M="$M" LEDGER_SYNC=0 X="$X" FAKE_HEAD=$SHA DELTA_REPO="$X/repo" LOG="$M/log" CYCLES=1 INTERVAL=0 HOME="$X" PATH="$M/real:$T/bin:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?
 rc 0; has '@@END a 0'; has '@@END b 0'
 
 echo "passed $PASS failed $FAIL"

@@ -357,7 +357,7 @@ S
 chmod +x "$T/mac/ssh"
 mac() {   # $1 = script argument ('' = observe), rest = ssh plan
   local arg=$1; shift; M=$T/mac; : > "$M/args"; : > "$M/log"; printf '%s\n' "$@" > "$M/plan"; LOG=$M/log
-  OUT=$(env M="$M" S="$S" DELTA_REPO="${DR:-/work/hdd/bkfk/sbhandari6/mechanistic-interpretability-experiments/collusion-neurons}" LOG="$M/log" \
+  OUT=$(env M="$M" S="$S" LEDGER_SYNC=0 DELTA_REPO="${DR:-/work/hdd/bkfk/sbhandari6/mechanistic-interpretability-experiments/collusion-neurons}" LOG="$M/log" \
         INTERVAL=0 TIMEOUT_S="${TMO:-20}" PATH="$M:$PATH" bash "$R/scripts/p1_chunk_tick_mac.sh" $arg 2>&1); RC=$?; }
 new mac_tick; mac --tick fail ok report; rc 1; log '^20..-..-..T..:..:.. Permission denied'; log 'ssh exit 255\), retry'; log ' WAIT model=8b'; log ' REPORT tick exit 1: loop stops'; out 'REPORT model=8b boom'
 [ "$(grep -c BatchMode=yes "$T/mac/args")" -eq 3 ] && ok || bad "ssh calls"

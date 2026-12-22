@@ -1,0 +1,2 @@
+# unit	script	export	chunk_cap	seconds_cap	done_check	planned_stop_regex   (2 chunks x 2.0 = 4.0 charged GPU-h, 2 x A40)
+qwen13	cloud/delta/job_s1_pilot_qwen.slurm	-	2	7200	file:$W/s1_pilot/qwen/DONE.json;line:S1 PILOT COMPLETE	^S1 PILOT PLANNED STOP: 

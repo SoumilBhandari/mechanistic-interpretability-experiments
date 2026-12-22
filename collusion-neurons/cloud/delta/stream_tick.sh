@@ -16,6 +16,20 @@
 #   SINCE                           optional sacct -S for recovering a job id (default: the date on the PREP line)
 #   ENABLED                         0 = held: the tick does nothing. Default 1
 #   GUARD_FILE GUARD_SHA256         optional: submit only while that file still has that sha256 (p1_to_stream.sh)
+#   REQUIRE_GLOBAL_CAP              1 = refuse to submit while $W/streams/global.env is missing. Default 0
+#   REPO                            optional absolute path: this stream's checkout (e.g. a worktree), replacing the
+#                                   caller's $REPO for EXPECT_SHA, script and file: paths, --chdir, and the job's $REPO
+# $W/streams/global.env (optional; not a stream)   GLOBAL_CAP_GPUH=<charged GPU-h>, optional UNKNOWN_BILLING=<billing>.
+#   If present, no chunk of any stream is submitted unless billed + outstanding + this chunk <= the cap: billed = sum of
+#   billing x elapsed_s over the result lines of ALL $W/streams/*.log; outstanding = 1 h per job still unresolved in any
+#   log; billing units are 1000 per charged GPU-h per hour. A log line without billing= takes its PREP line's estimate,
+#   else UNKNOWN_BILLING, else the tick REPORTs.
+#   PER-PREFIX caps, same file: GLOBAL_CAP_GPUH_<prefix>=<charged GPU-h> covers the streams named <prefix>_*, summed over
+#   $W/streams/<prefix>_*.log only (e.g. GLOBAL_CAP_GPUH_em=40, GLOBAL_CAP_GPUH_f1=46). The prefix is the stream name up to
+#   its first "_". The plain GLOBAL_CAP_GPUH stays optional and still covers ALL logs; a stream must pass every cap that
+#   applies to it. A stream to which none applies is not capped, unless it says REQUIRE_GLOBAL_CAP=1 (then it REPORTs).
+#   A capped submit also exports CN_CAP_LEFT_GPUH (the tightest cap minus billed and outstanding, this chunk included in
+#   what is left) and CN_GPUH_PER_H (this chunk's rate) to the job.
 # $W/streams/<stream>.queue  one unit per line, run in order, 7 TAB-separated non-empty fields (# comments allowed):
 #   unit_id  script  export_vars  chunk_cap  total_seconds_cap  done_check  planned_stop_regex
 #   script: absolute, or relative to $REPO; a leading $W/ or $REPO/ is expanded. export_vars: K=V,K=V or "-".
@@ -50,6 +64,7 @@ if [ "$1" = --all ]; then
   for f in "$SDIR"/*.env; do
     [ -f "$f" ] || continue
     s=${f##*/}; s=${s%.env}
+    [ "$s" != global ] || continue
     if ! [[ $s =~ $NAME_RE ]]; then echo "NOTE ignoring $f: bad stream name"; continue; fi
     any=1
     echo "@@STREAM $s"
@@ -61,7 +76,7 @@ if [ "$1" = --all ]; then
 fi
 
 S=$1
-[[ $S =~ $NAME_RE ]] || usage
+[[ $S =~ $NAME_RE ]] && [ "$S" != global ] || usage
 [ -f "$SDIR/$S.env" ] || { echo "REPORT unit=- stream=$S no $SDIR/$S.env"; exit 1; }
 
 # The tick runs as a child with its output in a file (see run_p1_chunks.sh: writing straight to a dropped ssh session can
@@ -85,7 +100,13 @@ HOST=$(hostname)
 PREFIX=cns.$S.
 U=-
 PARTITION="" ACCOUNT="" GPUS="" QUEUE=$SDIR/$S.queue MEM="" CPUS="" TIME="" E_SHA="" SINCE="" ENABLED=1 GUARD_FILE="" GUARD_SHA256=""
+REQUIRE_GLOBAL_CAP=0
+CAP_LEFT="" RATE_H=""
+unset CN_CAP_LEFT_GPUH CN_GPUH_PER_H          # only this tick's own figures may reach a job
 QUNITS=""
+GLOBAL=$SDIR/global.env
+GLOCK=$SDIR/global.lock
+GHELD=0
 
 now() { date '+%FT%T'; }
 say() { local rc=0; echo "$*" >> "$LOG" || rc=1; echo "$*"; return $rc; }
@@ -119,9 +140,91 @@ write_state() {
 }
 
 on_exit() {
+  global_unlock
   write_state
   rm -f "$LOCKDIR/owner"; rmdir "$LOCKDIR"
 }
+global_unlock() { [ "$GHELD" = 1 ] || return 0; rm -f "$GLOCK/owner"; rmdir "$GLOCK"; GHELD=0; }
+# One submission at a time across streams: held from the cap check until this chunk's PREP line (which reserves it).
+global_lock() {
+  local o opid ohost
+  if ! mkdir "$GLOCK" 2>/dev/null; then
+    o=$(cat "$GLOCK/owner" 2>/dev/null)
+    read -r opid ohost <<< "$o"
+    if [[ $opid =~ ^[0-9]+$ ]] && [ "$ohost" = "$HOST" ] && ! kill -0 "$opid" 2>/dev/null; then
+      rm -f "$GLOCK/owner"; rmdir "$GLOCK" 2>/dev/null
+    elif [ -n "$(find "$GLOCK" -maxdepth 0 -mmin +30 2>/dev/null)" ]; then
+      echo "REPORT unit=- stream=$S $GLOCK is over 30 min old (owner '${o:-none}'): if no tick is running, remove it by hand"
+      exit 1
+    fi
+    mkdir "$GLOCK" 2>/dev/null || wait_tick "global cap lock held by another tick"
+  fi
+  GHELD=1
+  echo "$$ $HOST" > "$GLOCK/owner"
+}
+
+global_check() {   # $1 = billing estimate of the chunk about to be submitted ("" = unknown partition weight)
+  local line cap="" ub="" pfx="" pcap="" any=0
+  [[ $S =~ ^([A-Za-z0-9-]+)_ ]] && pfx=${BASH_REMATCH[1]}
+  while IFS= read -r line || [ -n "$line" ]; do
+    [[ $line =~ ^[[:space:]]*(#|$) ]] && continue
+    if [[ $line =~ ^GLOBAL_CAP_GPUH=([0-9]+(\.[0-9]+)?)$ ]]; then cap=${BASH_REMATCH[1]}; any=1
+    elif [[ $line =~ ^GLOBAL_CAP_GPUH_([A-Za-z0-9-]+)=([0-9]+(\.[0-9]+)?)$ ]]; then
+      any=1; [ "${BASH_REMATCH[1]}" != "$pfx" ] || pcap=${BASH_REMATCH[2]}
+    elif [[ $line =~ ^UNKNOWN_BILLING=([0-9]+)$ ]]; then ub=${BASH_REMATCH[1]}
+    else report "bad line in global.env: $line"
+    fi
+  done < "$GLOBAL"
+  [ "$any" = 1 ] || report "global.env has no GLOBAL_CAP_GPUH"
+  if [ -z "$cap$pcap" ]; then
+    [ "$REQUIRE_GLOBAL_CAP" = 0 ] || report "REQUIRE_GLOBAL_CAP=1 but global.env has no cap for stream $S"
+    return 0
+  fi
+  [ -n "$1" ] || report "global cap: partition $PARTITION has no billing weight here, so the chunk cannot be counted"
+  global_lock
+  [ -z "$cap" ] || cap_check "$1" "$ub" "GLOBAL_CAP_GPUH" "$cap" "$SDIR"/*.log
+  [ -z "$pcap" ] || cap_check "$1" "$ub" "GLOBAL_CAP_GPUH_$pfx" "$pcap" "$SDIR/${pfx}"_*.log
+}
+
+cap_check() {   # billing estimate, UNKNOWN_BILLING, cap's name, cap, then the logs it sums over
+  local bill=$1 ub=$2 key=$3 cap=$4 out used res nxt over unknown left
+  shift 4
+  out=$(awk -v ub="$ub" -v chunk=$CHUNK_S -v nxt="$bill" -v cap="$cap" -v me="$LOG" '
+    function val(p,   i) { for (i = 3; i <= NF; i++) if (index($i, p) == 1) return substr($i, length(p) + 1); return "" }
+    $1 ~ /^(PREP|SUBMIT|NOSUBMIT|PLANNED|DONE|REPORT|CLEARED)$/ && $2 ~ /^unit=/ {
+      k = FILENAME SUBSEP $2; last[k] = $1
+      b = val("billing=")
+      if (b != "" && b + 0 > top[FILENAME]) top[FILENAME] = b + 0
+      if ($1 == "PREP") { e = val("billing_est="); if (e == "") e = val("billing_floor="); prep[k] = e }
+      s = val("elapsed_s=")
+      if (s != "" && $1 != "PREP" && $1 != "SUBMIT") {
+        if (b == "") b = prep[k]
+        if (b == "") b = ub
+        if (b == "") unknown++
+        used += b * s
+      }
+    }
+    END {
+      for (k in last) {
+        if (last[k] != "PREP" && last[k] != "SUBMIT") continue
+        split(k, a, SUBSEP)
+        r = prep[k]
+        if (top[a[1]] > r + 0) r = top[a[1]]
+        if (r == "") r = ub
+        if (r == "") unknown++
+        res += r * chunk
+      }
+      if (top[me] > nxt + 0) nxt = top[me]     # a floor estimate can be low: never below what this stream was billed
+      used /= 3600000; res /= 3600000; n = nxt * chunk / 3600000
+      printf "%.4f %.4f %.4f %d %d %.4f\n", used, res, n, (used + res + n > cap + 1e-9), unknown, cap - used - res
+    }' "$@") || report "global cap: cannot read the stream logs"
+  read -r used res nxt over unknown left <<< "$out"
+  [ "$unknown" = 0 ] || report "global cap: $unknown log entries have no billing figure: set UNKNOWN_BILLING in global.env"
+  [ "$over" = 0 ] || report "global cap: billed $used + outstanding $res + this chunk $nxt GPU-h > $key=$cap: not submitting"
+  if [ -z "$CAP_LEFT" ] || awk -v a="$left" -v b="$CAP_LEFT" 'BEGIN {exit !(a + 0 < b + 0)}'; then CAP_LEFT=$left; fi
+  RATE_H=$nxt
+}
+
 take_lock() {
   mkdir "$LOCKDIR" 2>/dev/null || return 1
   trap on_exit EXIT
@@ -157,12 +260,14 @@ read_env() {
     [[ $line =~ ^([A-Z_0-9]+)=(.*)$ ]] || report "bad line in $S.env: $line"
     k=${BASH_REMATCH[1]}; v=${BASH_REMATCH[2]}
     case $k in
-      PARTITION|ACCOUNT|GPUS|QUEUE|MEM|CPUS|TIME|SINCE|ENABLED|GUARD_FILE|GUARD_SHA256) printf -v "$k" '%s' "$v" ;;
+      PARTITION|ACCOUNT|GPUS|QUEUE|MEM|CPUS|TIME|SINCE|ENABLED|GUARD_FILE|GUARD_SHA256|REQUIRE_GLOBAL_CAP) printf -v "$k" '%s' "$v" ;;
+      REPO) [[ $v =~ ^/[A-Za-z0-9_./-]+$ && $v != *..* ]] || report "REPO must be an absolute path in $S.env"; REPO=$v ;;
       EXPECT_SHA) E_SHA=$v ;;
       *) report "unknown key $k in $S.env" ;;
     esac
   done < "$SDIR/$S.env"
   [[ $ENABLED =~ ^[01]$ ]] || report "ENABLED must be 0 or 1"
+  [[ $REQUIRE_GLOBAL_CAP =~ ^[01]$ ]] || report "REQUIRE_GLOBAL_CAP must be 0 or 1"
   [[ $PARTITION =~ ^[A-Za-z0-9_-]+-interactive$ ]] || report "PARTITION missing, bad or not *-interactive in $S.env"
   [[ $ACCOUNT =~ ^[A-Za-z0-9_-]+$ ]] || report "ACCOUNT missing or bad in $S.env"
   [[ $GPUS =~ ^[1-8]$ ]] || report "GPUS must be 1-8"
@@ -357,7 +462,7 @@ n=$((n + 1))
 # billing under PriorityFlags=MAX_TRES = the largest of GPUs x gpu weight, CPUs x cpu weight, GB x mem weight
 # (TRESBillingWeights from `scontrol show partition`, QR 2026-12-22; cw is per CPU x 10). billing_est when MEM and CPUS are
 # both set here, else billing_floor (the job script's own --mem / --cpus-per-task may add). Exact: billing= on result lines.
-est=""
+est="" b=""
 case $PARTITION in
   gpuA40x4-interactive) gw=1000 cw=625 mw=16 ;;
   gpuA100x4-interactive) gw=2000 cw=1250 mw=32 ;;
@@ -372,9 +477,14 @@ if [ -n "$gw" ]; then
   if [ -n "$MEM" ] && [ -n "$CPUS" ]; then est=" billing_est=$b"; else est=" billing_floor=$b"; fi
 fi
 
+if [ -f "$GLOBAL" ]; then global_check "$b"
+elif [ "$REQUIRE_GLOBAL_CAP" = 1 ]; then report "REQUIRE_GLOBAL_CAP=1 but there is no $GLOBAL"
+fi
+
 exports=ALL
 [ "$U_EXPORT" = - ] || exports="$exports,$U_EXPORT"
 [ -z "$E_SHA" ] || exports="$exports,EXPECT_SHA=$E_SHA"
+[ -z "$CAP_LEFT" ] || exports="$exports,CN_CAP_LEFT_GPUH=$CAP_LEFT,CN_GPUH_PER_H=$RATE_H"
 opts=(--parsable --partition="$PARTITION" --account="$ACCOUNT" --gpus-per-node="$GPUS" --job-name="$PREFIX$U"
       --dependency=singleton --chdir="$REPO" --output="results/cloud/%x-%j.out")
 [ -z "$MEM" ] || opts+=(--mem="$MEM")
@@ -384,6 +494,7 @@ mkdir -p "$REPO/results/cloud" || report "cannot make results/cloud"
 
 say "START time=$(now) unit=$U script_sha256=$(sha256sum "$script" | cut -d' ' -f1) driver_sha256=$(sha256sum "$SELF" | cut -d' ' -f1)"
 say "PREP unit=$U n=$n time=$(now) t=$(date +%s) used_s=$used$est" || { echo "REPORT unit=$U cannot write $LOG: not submitting"; exit 1; }
+global_unlock
 errf=$LOCKDIR.sbatch.err
 jid=$(sbatch "${opts[@]}" --export="$exports" "$script" 2>"$errf")
 rc=$?

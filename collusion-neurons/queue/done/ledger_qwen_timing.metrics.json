@@ -1,0 +1,24 @@
+{
+  "job_id": "ledger_qwen_timing",
+  "commit": "bad5297b100f7350735bc008fa71e5cff2c130e4",
+  "exit": 0,
+  "ok": true,
+  "seconds": 221.1,
+  "est_min": 10.0,
+  "missing_outputs": [],
+  "outputs": {
+    "papers/ledger_test/qwen_run/timing4.jsonl": {
+      "bytes": 16249,
+      "sha256": "e916a228848eeb6b4ce2d9d40f2f7f46d42607ef83e0cd181fedd7b985231cfc"
+    },
+    "papers/ledger_test/qwen_run/timing4.jsonl.meta.json": {
+      "bytes": 2150,
+      "sha256": "c31a443566caa5edc461826f3186d6ea122a6772b696954d67736364ed6b5652"
+    },
+    "results/ledger_qwen_timing.log": {
+      "bytes": 567,
+      "sha256": "3ad9eb349b7bec790a01ed9bef211336e9c88b12a910123d73fc238779877845"
+    }
+  },
+  "decision_rule": "Secondary LLM rater (prereg amendment): generation only; no rating is parsed and no bar is read here."
+}

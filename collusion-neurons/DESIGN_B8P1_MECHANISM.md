@@ -207,3 +207,8 @@ K = 1, 2, 4, 8, 16, 64; 8-layer windows × position groups; leave one direction 
 4. The pilot's paired SD, then a CPU power simulation for the absolute test and the task count.
 5. Timing of one model on Delta before the second.
 6. The mechanism prereg as executable code with a simulation (QUALITY.md G1), written before any verdict is edited.
+
+## Mechanism-stage target (advisor ruling, 2026-12-22, after E7; registry explore-e7-patch-8B)
+- **Primary target: the code positions at block 19** in Qwen3-8B (E7: 69% [58, 83] of the own − user effect restored; random null 6%; task-specific, real − shuffled +0.41). It has the largest margin over its null.
+- **Secondary: the role tag at block 10** (64% [52, 75], random 15%). It is task-general (real − shuffled +0.02, CI covers 0) and marginal under a 13-cell Bonferroni check; it may be partly a layout carrier, pending E4c.
+- No mechanism run now: Paper A is in the 20% lane, and its mechanism stage follows the effect map.

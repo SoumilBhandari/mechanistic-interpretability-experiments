@@ -12,6 +12,7 @@ export const meta = {
 const ROOT = '/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons'
 const PAPER = args.paper
 const TAG = args.tag || 'r1'
+const OUT = args.reviews_dir || `${ROOT}/papers/reviews`  // private by default; never the public repo
 const RULES = `Project root: ${ROOT}. Paper draft: ${PAPER}. HARD RULES: never load a model or run GPU jobs; no git; do not edit the draft. Write only your own review file. Be calibrated, specific and hostile-but-fair, as a top NeurIPS reviewer would be. Mark anything you could not check UNVERIFIED.`
 
 const REVIEW = {
@@ -43,7 +44,7 @@ const REVIEWERS = [
 
 phase('Review')
 const reviews = await parallel(REVIEWERS.map(r => () => agent(
-  `${RULES}\nYou are reviewer ${r.key}. Your lens: ${r.lens}\n${SCALE}\nWrite your full review to ${ROOT}/reviews/${TAG}_${r.key}.md and return the structured fields.`,
+  `${RULES}\nYou are reviewer ${r.key}. Your lens: ${r.lens}\n${SCALE}\nWrite your full review to ${OUT}/${TAG}_${r.key}.md and return the structured fields.`,
   { label: r.key, phase: 'Review', schema: REVIEW, ...(r.agentType ? { agentType: r.agentType } : { model: r.model }) })))
 const ok = reviews.filter(Boolean)
 log(`${ok.length}/${REVIEWERS.length} reviews returned`)
@@ -51,12 +52,12 @@ log(`${ok.length}/${REVIEWERS.length} reviews returned`)
 phase('Verify')
 const claims = ok.flatMap(r => r.weaknesses.filter(w => w.severity !== 'minor').map(w => w.issue))
 const verify = await agent(
-  `${RULES}\nVerification pass. (1) Extract every number in the paper and trace it to a committed file and line, or mark it UNTRACED. (2) Extract every claim about prior work and check it against the cited paper's full text (arxiv.org/html/<id>), or mark it UNCHECKED. (3) For each of these fatal or major reviewer concerns, say whether it is correct, partly correct or wrong, with evidence: ${JSON.stringify(claims)}. Write ${ROOT}/reviews/${TAG}_verify.md and return a JSON-like summary: counts of traced, untraced, checked and unchecked, plus the list of concerns judged correct.`,
+  `${RULES}\nVerification pass. (1) Extract every number in the paper and trace it to a committed file and line, or mark it UNTRACED. (2) Extract every claim about prior work and check it against the cited paper's full text (arxiv.org/html/<id>), or mark it UNCHECKED. (3) For each of these fatal or major reviewer concerns, say whether it is correct, partly correct or wrong, with evidence: ${JSON.stringify(claims)}. Write ${OUT}/${TAG}_verify.md and return a JSON-like summary: counts of traced, untraced, checked and unchecked, plus the list of concerns judged correct.`,
   { label: 'verify', phase: 'Verify', agentType: 'quality-reviewer' })
 
 phase('Meta')
 const metaReview = await agent(
-  `${RULES}\nYou are the area chair. Here are the five reviews (structured): ${JSON.stringify(ok)}. Read the verification report at ${ROOT}/reviews/${TAG}_verify.md. Write a meta-review to ${ROOT}/reviews/${TAG}_meta.md with:\n- the decision (accept / weak accept / borderline / reject at NeurIPS main track; also the workshop decision);\n- the 5 changes that would most raise the score, each tagged by type (new experiment, analysis, writing) with a cost estimate;\n- concerns you dismiss as wrong, with the reason;\n- the reviewer spread and why.\nReturn a 10-line summary.`,
+  `${RULES}\nYou are the area chair. Here are the five reviews (structured): ${JSON.stringify(ok)}. Read the verification report at ${OUT}/${TAG}_verify.md. Write a meta-review to ${OUT}/${TAG}_meta.md with:\n- the decision (accept / weak accept / borderline / reject at NeurIPS main track; also the workshop decision);\n- the 5 changes that would most raise the score, each tagged by type (new experiment, analysis, writing) with a cost estimate;\n- concerns you dismiss as wrong, with the reason;\n- the reviewer spread and why.\nReturn a 10-line summary.`,
   { label: 'area-chair', phase: 'Meta', agentType: 'opus-critic' })
 
 return { reviews: ok.map(r => ({ file: r.review_file, scores: r.scores })), verify, meta: metaReview }

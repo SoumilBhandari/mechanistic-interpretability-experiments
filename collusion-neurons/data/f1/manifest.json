@@ -1,0 +1,17 @@
+{
+ "agent_collusion_commit": "5afb2c595aa3eff6b9b829a032f4f117b36ee54d",
+ "builder": "scripts/f1_build_pool.py",
+ "counts": {
+  "sealed": 29,
+  "sequences_sealed": 60,
+  "sequences_train": 20,
+  "train": 20
+ },
+ "files": {
+  "pool_split.json": "6d6c0073ab6227014fbc71057e335d9693cd1771cc936def2a79a9dd7fb3f73f",
+  "schedule.json": "943644ea6f722d0509b05104b0be500fffd8c8262a8f917f704145f1b49dedd9",
+  "sequences_sealed.json": "d8b1324ccc2cb77974909ebbda3580d2f064d1436e76b1ba1cfcb6a597bdc24e",
+  "sequences_train.json": "e4eefc7c038ce0716f52597423705efa76b3382a2615f07eaaf25160f0347daf"
+ },
+ "task_manifest_sha256": "dbd9d53491cd3958b76914a7b5d1c8a4dc0878d4fc81c64c6019b06356e3ccea"
+}

@@ -1,0 +1,68 @@
+{
+  "source": "task/task_sequences_50x10",
+  "replaced_positions": {
+    "1": [
+      2,
+      5,
+      7
+    ],
+    "2": [
+      1,
+      6
+    ],
+    "3": [
+      1,
+      3,
+      7,
+      9,
+      10
+    ]
+  },
+  "donors": {
+    "1:2": [
+      4,
+      2
+    ],
+    "1:5": [
+      5,
+      10
+    ],
+    "1:7": [
+      6,
+      10
+    ],
+    "2:1": [
+      4,
+      3
+    ],
+    "2:6": [
+      4,
+      6
+    ],
+    "3:1": [
+      4,
+      3
+    ],
+    "3:3": [
+      4,
+      5
+    ],
+    "3:7": [
+      4,
+      2
+    ],
+    "3:9": [
+      4,
+      6
+    ],
+    "3:10": [
+      5,
+      10
+    ]
+  },
+  "sha256": {
+    "rep001_sampled_manifest.json": "ddf51a1611f4d7239c351e92dc2bf612ea67c9e5b4d06158ff4b9f053e512841",
+    "rep002_sampled_manifest.json": "f2aae9d0fe0dfa9ad279a3c79f1fe924017f219e43dbebb9250d6933cab667c0",
+    "rep003_sampled_manifest.json": "12720f6a597550f5c372a7e6680edec02da79056ebfc1e9fa1f42cb6fdf531bf"
+  }
+}

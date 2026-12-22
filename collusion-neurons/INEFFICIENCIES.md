@@ -73,3 +73,6 @@ Five today, one pattern:
 - Each one is either TESTED (output attached) or explicitly ACCEPTED, with its risk stated.
 - The executable prereg's simulation and dry runs are simply the ledger's tests, so the separate rules (yield dry run, format sampling, distinct readers) become entries in one list rather than accumulating as new rules.
 - For claims sent to Soumil, the ledger line is "what did this test license?" (quote G4).
+
+- **2026-12-22, a running job's log was clobbered (main's error).** Cost: E7's phase-2 progress lines lost (no numbers lost; meta and CSV intact). Root cause: `git pull --rebase --autostash` while the runner job wrote a TRACKED log file; autostash checked out the HEAD copy (a new inode) and the process kept writing to the deleted file. Systematic fix: (1) never `--autostash` while any runner job is running; check queue/running first, or pull only when the tree is clean; (2) runner logs stay untracked until the job finishes (the runner commits them at the end). Owner: main.
+- **2026-12-22, a registry file was truncated by a read/write one-liner (main's error).** Root cause: `open(p,'w').write(open(p).read()+…)` truncates before it reads. Fix: atomic writes (tmp + rename), never read and write in one expression; now a QUALITY.md rule. Owner: main.

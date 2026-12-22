@@ -111,3 +111,5 @@ Assumed speed: 0.05 s per first-token prompt at 8B, linear in parameters; thinki
 
 ## Revision 6 (2026-12-22 00:15): phase-0 wording corrected
 - Phase 0 FAILED its registered bars (r 0.998 passes; max |ΔLD| 11.25 vs 2.5 and agreement 0.977 vs 0.99 fail). The diagnostic attributes the failure to bf16 precision, and the pipeline is otherwise correct. Rev 5's "passed in the sense of pipeline correct" overstated this; the record is results/TEST_REGISTRY.md.
+
+**Correction to Revision 4 (2026-12-22):** the layout_check_8b differences mix batch size, padding and prefix path. They are not "batch layout alone". Current reading: LD depends on batch size, clearest at batch 1, and the cause is undetermined (registry row 233, re-G4).

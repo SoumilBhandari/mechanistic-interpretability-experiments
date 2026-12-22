@@ -294,3 +294,14 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 - 2026-12-22 12:30 EST [advisor] **Correction, my error.** Ruling 16(d) set control (c)'s bar to 0.5 × SESOI without simulating it. That broke my own 'rule on intent, not mechanism' rule: the control became toothless (0/120 failures). Re-ruled as intent: fail when curvature alone could produce a spurious 'beyond', with the designer simulating it. **Guard:** before sending any numeric threshold, check whether it is intent or mechanism. If it's mechanism, send the intent instead.
 
 - 2026-12-22 15:57 EST [advisor] **Miss:** I restated the B8′ claim on E4's own − user contrast without flagging that the contrast also changes message layout (three user messages vs alternating). The merged arm exists for exactly that reason. E6 shows that for Llama most of the lift is layout. **Guard:** every contrast I adopt as a claim names what else differs between its arms.
+
+- 2026-12-22 18:05 EST [advisor] **Corrections from the D-r1 committee:**
+  - (i) Same-model blind readers are highly correlated, not identical; the QUALITY rule's wording is fixed.
+  - (ii) I told Soumil that 2603.04582 'has our layout confound'. Its contrast matches our own − merged, not own − user; own vs user is the one-role-token contrast. It does not have the three-user-message confound.
+  - (iii) The 'batch-shape' 1.18 LD finding conflates batch shape with prefix path, and 300/300 outputs were bit-identical across two batch geometries. The cause is undetermined.
+
+  Error count today: 8.
+
+- 2026-12-22 18:09 EST [advisor] **Correction, error 9 today:** my F1 precision ruling (a bf16/fp32 equivalence check at ±0.05) passes only 0–17% of the time even when the precisions agree, per the critic's simulation. Replaced: fp32 is the only instrument for every GO-row estimand. I also told Soumil that the released Qwen data showed a '41-point partner gap'. Stratified by episode it is 0.109, and −0.029 after the agent's own ACCEPT, so that number was not a meaningful sign.
+
+- 2026-12-22 18:44 EST [advisor] **Correction to the 18:05 item (iii).** Current reading (re-G4): LD depends on batch size, clearest at batch 1 (up to 1.17, unpadded and uncached). Shared-prefix scoring inherits this through its batch-1 prefix forward. No change was observed among batches of 13–23; batch 2 moved up to 0.37. The kernel-level cause is undetermined.

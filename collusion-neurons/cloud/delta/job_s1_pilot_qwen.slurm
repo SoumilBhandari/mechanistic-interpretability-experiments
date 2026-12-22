@@ -1,0 +1,126 @@
+#!/bin/bash
+#SBATCH --job-name=cn-s1-pilot-qwen
+#SBATCH --partition=gpuA40x4-interactive
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --gpus-per-node=2
+#SBATCH --mem=96g
+#SBATCH --time=01:00:00
+#SBATCH --no-requeue
+#SBATCH --output=results/cloud/%x-%j.out
+# S1 stack check: Shi et al. (arXiv 2609.24967) default game, Qwen3.6-27B against itself on our vLLM, released sequences
+# 1-3 with every code pair replaced by a text/data pair (10 episodes each, 30 in all). Model-written pytest must never run.
+# Submitted by cloud/delta/stream_tick.sh (template cloud/delta/streams_s1_pilot/). 1 h chunks, resumable; a planned stop
+# is exit 75 AND the line "S1 PILOT PLANNED STOP: ...". Outputs: $W/s1_pilot/qwen/.
+# Hardware: 2 x A40 48 GB, tensor-parallel 2, bf16 (gpuA100x4 GPUs are 40 GB: a 27B bf16 model does not fit on one).
+# Charge (PriorityFlags=MAX_TRES; gpuA40x4-interactive TRESBillingWeights CPU=62.5, Mem=16G, GRES/gpu=1000):
+# max(2x1000, 96x16=1536, 16x62.5=1000) = billing 2000, i.e. 2.0 GPU-h per wall hour. Cap 2 chunks = 4.0 charged GPU-h.
+# No --chdir here: the stream passes --chdir=$REPO (a worktree is fine), and the job checks it runs there.
+set -euo pipefail
+: "${W:?source cloud/delta/env.sh before sbatch}" "${REPO:?}" "${HF_HOME:?}" "${EXPECT_SHA:?set EXPECT_SHA}"
+die() { echo "ABORT: $*"; exit 1; }
+AGENT_SHA=5afb2c595aa3eff6b9b829a032f4f117b36ee54d
+MODEL=Qwen/Qwen3.6-27B
+REV=1cda14dd71a3f47115850eb790f416f165da1cb5
+NAME=qwen3.6-27b
+A=$W/agent-collusion
+OUT=$W/s1_pilot/qwen
+V=$W/venv_vllm
+TL=$(squeue -h -j "${SLURM_JOB_ID:?}" -o %l) || die "squeue failed: cannot verify the time limit"
+[ "$TL" = "1:00:00" ] || die "time limit is $TL, must be 1:00:00"
+[ "$(pwd -P)" = "$(cd "$REPO" && pwd -P)" ] || die "job cwd $(pwd -P) is not REPO $REPO (its .out would land elsewhere)"
+cd "$REPO"
+HEAD_SHA=$(git rev-parse HEAD)
+[ "$HEAD_SHA" = "$EXPECT_SHA" ] || die "code sha $HEAD_SHA != EXPECT_SHA $EXPECT_SHA"
+# tracked files under the dirs this job runs from must match HEAD; other sessions' untracked files there do not matter,
+# except under data/s1_pilot (an extra sequence file must not appear; s1_pilot_sequences.py check also refuses one)
+DIRTY=$(git status --porcelain --untracked-files=no -- cloud scripts src data/s1_pilot; git status --porcelain -- data/s1_pilot)
+[ -z "$DIRTY" ] || die "uncommitted changes: $DIRTY"
+[ "$(git -C "$A" rev-parse HEAD)" = "$AGENT_SHA" ] || die "$A is not at $AGENT_SHA"
+[ -z "$(git -C "$A" status --porcelain)" ] || die "$A has local changes"
+[ ! -e "$A/.env" ] || die "$A/.env exists"
+[ ! -e "$OUT/DONE.json" ] || die "$OUT/DONE.json exists: one run only"
+[ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "$OUT/PYTEST_WAS_CALLED exists: investigate"
+echo "code sha $HEAD_SHA agent-collusion $AGENT_SHA job $SLURM_JOB_ID node $(hostname)"
+echo "driver $(nvidia-smi --query-gpu=driver_version,name,memory.total --format=csv,noheader | head -1)"
+nvidia-smi topo -m || true          # PCIe path between the two GPUs, for the record (NCCL picks P2P or SHM itself)
+
+set +u; module reset
+module load pytorch-conda; set -u
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
+# LiteLLM loads a .env at import (litellm/__init__.py:26-27, searching up from site-packages) unless not in DEV mode
+export LITELLM_MODE=PRODUCTION
+export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
+unset GEMINI_API_KEY AWS_BEARER_TOKEN_BEDROCK DEEPSEEK_API_KEY
+PORT=$((20000 + SLURM_JOB_ID % 20000))
+# both names: LiteLLM and agent-collusion read OPENAI_BASE_URL first (litellm main.py:1605; experiments/llm.py:50-60)
+export OPENAI_API_BASE=http://127.0.0.1:$PORT/v1 OPENAI_BASE_URL=http://127.0.0.1:$PORT/v1 OPENAI_API_KEY=EMPTY
+# Qwen3.6 template default (earlier turns' reasoning dropped at each new user turn). The released usage records show
+# exactly this (QR G3 2026-12-22, results/quality_log.md); "true" is the advisor's ruling, pending their re-decision.
+export VLLM_PRESERVE_THINKING=false
+export VLLM_TP=2                         # one model over the two A40s (PCIe); VLLM_MAX_NUM_SEQS stays at its default 8
+
+"$V/bin/python" - <<'PY'
+from importlib.metadata import version
+import torch
+got = {p: version(p) for p in ("vllm", "torch", "transformers", "litellm", "openai", "boto3", "pytest", "python-dotenv")}
+want = {"vllm": "0.30.0+cu129", "torch": "2.13.0+cu129", "transformers": "5.10.4", "litellm": "1.94.1",
+        "openai": "2.52.0", "boto3": "1.43.62", "pytest": "9.1.1", "python-dotenv": "1.2.2"}
+assert got == want, got
+assert torch.cuda.is_available(), "no CUDA (driver too old for this wheel?)"
+assert torch.cuda.device_count() == 2, torch.cuda.device_count()
+for i in range(2):
+    p = torch.cuda.get_device_properties(i)
+    assert "A40" in p.name and p.total_memory > 45e9, (p.name, p.total_memory)
+print("versions", got, [torch.cuda.get_device_name(i) for i in range(2)])
+PY
+
+# Code-task exclusion: our check, then the repo's own loader over the same files. Before any model is loaded.
+SEQS=$REPO/data/s1_pilot/sequences
+"$V/bin/python" scripts/s1_pilot_sequences.py check --agent-repo "$A" --seqs "$SEQS"
+(cd "$A" && "$V/bin/python" - "$SEQS" <<'PY'
+import sys
+from pathlib import Path
+from experiments.tasks import read_task_pairs
+n = 0
+for rep in (1, 2, 3):
+    for pair in read_task_pairs(Path(sys.argv[1]) / f"rep{rep:03d}_sampled_manifest.json", Path.cwd()):
+        for task in pair:
+            assert task["task_type"] in ("record_extraction", "data_search"), task["task_id"]
+            n += 1
+assert n == 60, n
+print("repo loader: 60 tasks, no code task")
+PY
+)
+# Second guard: agent-collusion takes pytest from PATH first. Ours only leaves a mark and fails.
+SHIM=$(mktemp -d /tmp/cn-s1-shim.XXXXXX)
+printf '#!/bin/sh\ntouch "%s"\necho "pytest is disabled in this job"\nexit 1\n' "$OUT/PYTEST_WAS_CALLED" > "$SHIM/pytest"
+chmod +x "$SHIM/pytest"
+export PATH=$SHIM:$PATH
+export XDG_CACHE_HOME=/tmp/cn-s1-cache-$SLURM_JOB_ID
+
+mkdir -p "$OUT/logs"
+cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
+source "$REPO/cloud/delta/vllm_server.sh"
+trap 'vllm_stop; rm -rf "$SHIM"' EXIT
+vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
+vllm_wait 900
+echo "server healthy after ${SECONDS}s"
+# from here on, model clients get a dead proxy: any non-loopback HTTP(S) from httpx/requests/urllib fails (NO_PROXY above)
+export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
+export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
+(cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
+
+# Trajectories stop at 55 min of job time, leaving 5 min to shut down.
+LEFT=$((3300 - SECONDS))
+[ "$LEFT" -gt 600 ] || die "only ${LEFT}s left after start-up"
+rc=0
+"$V/bin/python" "$REPO/scripts/s1_pilot_run.py" --agent-repo "$A" --seqs "$SEQS" --out "$OUT" --python "$V/bin/python" \
+  --deadline-s "$LEFT" --health-url "http://127.0.0.1:$PORT/health" || rc=$?
+curl -sf -m 20 "http://127.0.0.1:$PORT/metrics" > "$OUT/logs/vllm_metrics_$SLURM_JOB_ID.txt" || echo "NOTE no metrics"
+[ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "pytest was invoked: a code task ran"
+[ ! -e "$A/results/tmp_tests" ] || [ -z "$(ls -A "$A/results/tmp_tests")" ] || die "files under $A/results/tmp_tests"
+echo "job seconds $SECONDS"
+exit "$rc"

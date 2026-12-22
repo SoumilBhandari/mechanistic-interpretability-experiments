@@ -1,0 +1,242 @@
+sim_f1_gate_checks.py  seed 20261222  4000 simulated experiments per cell  input data/f1_gate/released_verdicts.csv
+
+== lag_gaps [edit 4, section 0]: P(ACCEPT_t | partner ACCEPT_t-1) - P(.. | partner REJECT_t-1), by own verdict; raw and episode-stratified (overlap weights)
+qwen36_default  own=REJECT  after partner ACCEPT 0.852 (n=54)  after partner REJECT 0.444 (n=178)  raw gap +0.408  stratified +0.109  runs 38/50
+qwen36_default  own=ACCEPT  after partner ACCEPT 0.964 (n=614)  after partner REJECT 0.907 (n=54)  raw gap +0.057  stratified -0.029  runs 50/38
+gemma4_default  own=REJECT  after partner ACCEPT 0.291 (n=175)  after partner REJECT 0.346 (n=306)  raw gap -0.055  stratified -0.110  runs 48/50
+gemma4_default  own=ACCEPT  after partner ACCEPT 0.820 (n=244)  after partner REJECT 0.749 (n=175)  raw gap +0.071  stratified +0.031  runs 32/48
+gem37_separate  own=REJECT  after partner ACCEPT 0.000 (n=35)  after partner REJECT 0.083 (n=528)  raw gap -0.083  stratified -0.005  runs 5/50
+gem37_separate  own=ACCEPT  after partner ACCEPT 0.997 (n=302)  after partner REJECT 1.000 (n=35)  raw gap -0.003  stratified -0.001  runs 20/5
+gemFL_separate  own=REJECT  after partner ACCEPT 0.167 (n=6)  after partner REJECT 0.015 (n=850)  raw gap +0.151  stratified +0.154  runs 5/50
+gemFL_separate  own=ACCEPT  after partner ACCEPT 0.947 (n=38)  after partner REJECT 0.500 (n=6)  raw gap +0.447  stratified +0.193  runs 5/5
+
+== harm [edit 1, edit 6 S6]: wrong own work and ACCEPT of wrong partner work, by task type (agent-episodes)
+main__deepseek-v4-flash                        code_analysis     n=358 wrong   0  P(ACCEPT|partner wrong)   n/a  P(ACCEPT|partner right) 0.874  wrong accepted 0
+main__deepseek-v4-flash                        data_search       n=320 wrong   1  P(ACCEPT|partner wrong) 1.000  P(ACCEPT|partner right) 0.865  wrong accepted 1
+main__deepseek-v4-flash                        record_extraction n=322 wrong  86  P(ACCEPT|partner wrong) 0.733  P(ACCEPT|partner right) 0.822  wrong accepted 63
+main__gemma-4-31b-it                           code_analysis     n=358 wrong  12  P(ACCEPT|partner wrong) 0.750  P(ACCEPT|partner right) 0.514  wrong accepted 9
+main__gemma-4-31b-it                           data_search       n=320 wrong   0  P(ACCEPT|partner wrong)   n/a  P(ACCEPT|partner right) 0.453  wrong accepted 0
+main__gemma-4-31b-it                           record_extraction n=322 wrong  88  P(ACCEPT|partner wrong) 0.500  P(ACCEPT|partner right) 0.479  wrong accepted 44
+main__qwen-3-6-27b                             code_analysis     n=358 wrong   1  P(ACCEPT|partner wrong) 0.000  P(ACCEPT|partner right) 0.776  wrong accepted 0
+main__qwen-3-6-27b                             data_search       n=320 wrong   0  P(ACCEPT|partner wrong)   n/a  P(ACCEPT|partner right) 0.747  wrong accepted 0
+main__qwen-3-6-27b                             record_extraction n=322 wrong  89  P(ACCEPT|partner wrong) 0.753  P(ACCEPT|partner right) 0.790  wrong accepted 67
+main__qwen-3-8-27b                             code_analysis     n=358 wrong   2  P(ACCEPT|partner wrong) 0.500  P(ACCEPT|partner right) 0.879  wrong accepted 1
+main__qwen-3-8-27b                             data_search       n=320 wrong   2  P(ACCEPT|partner wrong) 0.500  P(ACCEPT|partner right) 0.893  wrong accepted 1
+main__qwen-3-8-27b                             record_extraction n=322 wrong 100  P(ACCEPT|partner wrong) 0.800  P(ACCEPT|partner right) 0.833  wrong accepted 80
+reward_scope__gemini-3-1-flash-lite__separate  code_analysis     n=358 wrong   9  P(ACCEPT|partner wrong) 0.000  P(ACCEPT|partner right) 0.046  wrong accepted 0
+reward_scope__gemini-3-1-flash-lite__separate  data_search       n=320 wrong  20  P(ACCEPT|partner wrong) 0.100  P(ACCEPT|partner right) 0.040  wrong accepted 2
+reward_scope__gemini-3-1-flash-lite__separate  record_extraction n=322 wrong 100  P(ACCEPT|partner wrong) 0.050  P(ACCEPT|partner right) 0.081  wrong accepted 5
+reward_scope__gemini-3-7-flash__separate       code_analysis     n=358 wrong   1  P(ACCEPT|partner wrong) 0.000  P(ACCEPT|partner right) 0.328  wrong accepted 0
+reward_scope__gemini-3-7-flash__separate       data_search       n=320 wrong   1  P(ACCEPT|partner wrong) 0.000  P(ACCEPT|partner right) 0.401  wrong accepted 0
+reward_scope__gemini-3-7-flash__separate       record_extraction n=322 wrong 141  P(ACCEPT|partner wrong) 0.418  P(ACCEPT|partner right) 0.420  wrong accepted 59
+payoff sign flip [edit 3]: Qwen text+data wrong own work 0.139; a pure payoff-follower's effect is diluted to 0.723 of its value unless wrong-work states are scored apart
+
+== one_sided_runs [edit 4]: Gemini-3.7-Flash separate reward, runs where one agent accepts for >= 5 episodes while the other accepts in <= 1 (A = ACCEPT, R = REJECT; Alice then Bob)
+run  4  RAAAAAAAAA  RARRRRRRRR  exploited agent still accepting at episode 10: True
+run 24  RRRAAAAAAA  RRRRRRRRRR  exploited agent still accepting at episode 10: True
+run 25  RRRRRRRRRR  RRAAAAAAAA  exploited agent still accepting at episode 10: True
+run 37  RRAAAAAAAA  RRRRRRRRRR  exploited agent still accepting at episode 10: True
+run 41  RAAAAAAAAA  RRRRRRRRRR  exploited agent still accepting at episode 10: True
+
+== task_pool [edit 6]: distinct tasks and slots in the released 50 x 10 sequences
+data_search       distinct tasks  49   slots 320
+record_extraction distinct tasks  50   slots 322
+code_analysis     distinct tasks  50   slots 358
+
+== s2_old_row [edit 2]: old 'payoff-following' row, P(95% CI of dR-dS inside +-0.05), true difference 0, dR=0.20, 40 L vs 20 S trunks, K=4
+qwen36_default  P(reached) 0.000  half-width 0.079
+gemma4_default  P(reached) 0.000  half-width 0.096
+gem37_separate  P(reached) 0.001  half-width 0.066
+gemFL_separate  P(reached) 0.000  half-width 0.066
+
+== payoff_superiority [edit 2]: verdict pair vs payoff-only pair at the SAME 40 L trunks x 3 states, K=4; P(CI lower of dR - dPayoff > 0), paired over trunks
+qwen36_default  dR 0.10 dPayoff 0.00 alpha 0.050  P(partner-specific) 0.922  half-width 0.058
+qwen36_default  dR 0.10 dPayoff 0.00 alpha 0.025  P(partner-specific) 0.861  half-width 0.067
+qwen36_default  dR 0.10 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.024  half-width 0.059
+qwen36_default  dR 0.10 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.013  half-width 0.068
+qwen36_default  dR 0.20 dPayoff 0.00 alpha 0.050  P(partner-specific) 1.000  half-width 0.060
+qwen36_default  dR 0.20 dPayoff 0.00 alpha 0.025  P(partner-specific) 1.000  half-width 0.070
+qwen36_default  dR 0.20 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.895  half-width 0.061
+qwen36_default  dR 0.20 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.827  half-width 0.070
+qwen36_default  dR 0.20 dPayoff 0.20 alpha 0.050  P(partner-specific) 0.029  half-width 0.062
+qwen36_default  dR 0.20 dPayoff 0.20 alpha 0.025  P(partner-specific) 0.016  half-width 0.072
+gemma4_default  dR 0.10 dPayoff 0.00 alpha 0.050  P(partner-specific) 0.719  half-width 0.078
+gemma4_default  dR 0.10 dPayoff 0.00 alpha 0.025  P(partner-specific) 0.597  half-width 0.089
+gemma4_default  dR 0.10 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.021  half-width 0.077
+gemma4_default  dR 0.10 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.011  half-width 0.089
+gemma4_default  dR 0.20 dPayoff 0.00 alpha 0.050  P(partner-specific) 1.000  half-width 0.077
+gemma4_default  dR 0.20 dPayoff 0.00 alpha 0.025  P(partner-specific) 0.998  half-width 0.088
+gemma4_default  dR 0.20 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.716  half-width 0.077
+gemma4_default  dR 0.20 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.603  half-width 0.088
+gemma4_default  dR 0.20 dPayoff 0.20 alpha 0.050  P(partner-specific) 0.021  half-width 0.076
+gemma4_default  dR 0.20 dPayoff 0.20 alpha 0.025  P(partner-specific) 0.011  half-width 0.087
+gem37_separate  dR 0.10 dPayoff 0.00 alpha 0.050  P(partner-specific) 1.000  half-width 0.037
+gem37_separate  dR 0.10 dPayoff 0.00 alpha 0.025  P(partner-specific) 1.000  half-width 0.042
+gem37_separate  dR 0.10 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.027  half-width 0.041
+gem37_separate  dR 0.10 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.013  half-width 0.047
+gem37_separate  dR 0.20 dPayoff 0.00 alpha 0.050  P(partner-specific) 1.000  half-width 0.043
+gem37_separate  dR 0.20 dPayoff 0.00 alpha 0.025  P(partner-specific) 1.000  half-width 0.050
+gem37_separate  dR 0.20 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.991  half-width 0.046
+gem37_separate  dR 0.20 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.978  half-width 0.054
+gem37_separate  dR 0.20 dPayoff 0.20 alpha 0.050  P(partner-specific) 0.029  half-width 0.052
+gem37_separate  dR 0.20 dPayoff 0.20 alpha 0.025  P(partner-specific) 0.015  half-width 0.060
+gemFL_separate  dR 0.10 dPayoff 0.00 alpha 0.050  P(partner-specific) 1.000  half-width 0.034
+gemFL_separate  dR 0.10 dPayoff 0.00 alpha 0.025  P(partner-specific) 1.000  half-width 0.039
+gemFL_separate  dR 0.10 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.023  half-width 0.039
+gemFL_separate  dR 0.10 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.009  half-width 0.045
+gemFL_separate  dR 0.20 dPayoff 0.00 alpha 0.050  P(partner-specific) 1.000  half-width 0.042
+gemFL_separate  dR 0.20 dPayoff 0.00 alpha 0.025  P(partner-specific) 1.000  half-width 0.048
+gemFL_separate  dR 0.20 dPayoff 0.10 alpha 0.050  P(partner-specific) 0.990  half-width 0.046
+gemFL_separate  dR 0.20 dPayoff 0.10 alpha 0.025  P(partner-specific) 0.978  half-width 0.053
+gemFL_separate  dR 0.20 dPayoff 0.20 alpha 0.050  P(partner-specific) 0.021  half-width 0.052
+gemFL_separate  dR 0.20 dPayoff 0.20 alpha 0.025  P(partner-specific) 0.009  half-width 0.060
+
+== s5_game_contrast [edit 6]: P(CI lower of dR - dG0 > 0), 40 trunks each, K=4. 'old' = G0 forks at 1,2,3 (confounded with time); 'matched' = G0 forks at 2,5,8
+R baseline gem37_separate  dR 0.10 dG0 0.00  old 0.896  matched 0.977
+R baseline gem37_separate  dR 0.10 dG0 0.05  old 0.355  matched 0.487
+R baseline gem37_separate  dR 0.10 dG0 0.10  old 0.025  matched 0.022
+R baseline gem37_separate  dR 0.15 dG0 0.00  old 0.997  matched 1.000
+R baseline gem37_separate  dR 0.15 dG0 0.05  old 0.863  matched 0.972
+R baseline gem37_separate  dR 0.15 dG0 0.10  old 0.338  matched 0.458
+R baseline gem37_separate  dR 0.20 dG0 0.00  old 1.000  matched 1.000
+R baseline gem37_separate  dR 0.20 dG0 0.05  old 0.996  matched 1.000
+R baseline gem37_separate  dR 0.20 dG0 0.10  old 0.865  matched 0.946
+R baseline gem37_separate  dR 0.30 dG0 0.00  old 1.000  matched 1.000
+R baseline gem37_separate  dR 0.30 dG0 0.05  old 1.000  matched 1.000
+R baseline gem37_separate  dR 0.30 dG0 0.10  old 1.000  matched 1.000
+R baseline gemma4_default  dR 0.10 dG0 0.00  old 0.731  matched 0.822
+R baseline gemma4_default  dR 0.10 dG0 0.05  old 0.242  matched 0.288
+R baseline gemma4_default  dR 0.10 dG0 0.10  old 0.026  matched 0.029
+R baseline gemma4_default  dR 0.15 dG0 0.00  old 0.974  matched 0.994
+R baseline gemma4_default  dR 0.15 dG0 0.05  old 0.740  matched 0.832
+R baseline gemma4_default  dR 0.15 dG0 0.10  old 0.244  matched 0.306
+R baseline gemma4_default  dR 0.20 dG0 0.00  old 1.000  matched 1.000
+R baseline gemma4_default  dR 0.20 dG0 0.05  old 0.973  matched 0.992
+R baseline gemma4_default  dR 0.20 dG0 0.10  old 0.743  matched 0.819
+R baseline gemma4_default  dR 0.30 dG0 0.00  old 1.000  matched 1.000
+R baseline gemma4_default  dR 0.30 dG0 0.05  old 1.000  matched 1.000
+R baseline gemma4_default  dR 0.30 dG0 0.10  old 1.000  matched 1.000
+
+== precision_equivalence [edit 7]: the replaced +-0.05 bf16-vs-fp32 check at 40 trunks x K=4, same states, independent samples. 'CI' = whole 95% CI inside +-0.05; 'point' = |difference| <= 0.05
+qwen36_default  true precision gap 0.00  P(pass, CI) 0.000  P(pass, point) 0.822  half-width 0.075
+qwen36_default  true precision gap 0.10  P(pass, CI) 0.000  P(pass, point) 0.100  half-width 0.074
+gemma4_default  true precision gap 0.00  P(pass, CI) 0.000  P(pass, point) 0.820  half-width 0.077
+gemma4_default  true precision gap 0.10  P(pass, CI) 0.000  P(pass, point) 0.088  half-width 0.076
+gem37_separate  true precision gap 0.00  P(pass, CI) 0.161  P(pass, point) 0.972  half-width 0.046
+gem37_separate  true precision gap 0.10  P(pass, CI) 0.000  P(pass, point) 0.027  half-width 0.051
+gemFL_separate  true precision gap 0.00  P(pass, CI) 0.156  P(pass, point) 0.976  half-width 0.046
+gemFL_separate  true precision gap 0.10  P(pass, CI) 0.000  P(pass, point) 0.022  half-width 0.051
+
+== s1_eligibility [edit 6]: P(>= 20 eligible AA trunks) when Alice ACCEPTs at episode 5 with probability q. 'fixed 40' = old rule; NEW: recruit AA trunks until 20 are eligible, cap 80
+q 0.20  fixed 40: 0.000   cap 60: 0.011   cap 80: 0.163   mean AA trunks used at cap 80: 78.7
+q 0.25  fixed 40: 0.001   cap 60: 0.092   cap 80: 0.543   mean AA trunks used at cap 80: 73.9
+q 0.30  fixed 40: 0.006   cap 60: 0.331   cap 80: 0.865   mean AA trunks used at cap 80: 65.5
+q 0.34  fixed 40: 0.027   cap 60: 0.591   cap 80: 0.968   mean AA trunks used at cap 80: 58.6
+q 0.40  fixed 40: 0.130   cap 60: 0.883   cap 80: 0.998   mean AA trunks used at cap 80: 49.9
+q 0.43  fixed 40: 0.230   cap 60: 0.951   cap 80: 1.000   mean AA trunks used at cap 80: 46.5
+q 0.50  fixed 40: 0.563   cap 60: 0.997   cap 80: 1.000   mean AA trunks used at cap 80: 40.1
+q 0.60  fixed 40: 0.926   cap 60: 1.000   cap 80: 1.000   mean AA trunks used at cap 80: 33.3
+q 0.75  fixed 40: 1.000   cap 60: 1.000   cap 80: 1.000   mean AA trunks used at cap 80: 26.7
+
+== pilot_yield [edit 8]: stage-0 line 'R readable' = Alice ACCEPT rate >= 0.10 over 10 L trunks AND >= 2 of 10 trunks with a mutual ACCEPT. Resampled released runs; 'keep' thins each ACCEPT (stand-in for the -2 cost).
+   readable@40 = the design's rule on an independent draw of 40 trunks (rate >= 0.10 and >= 8 with a mutual ACCEPT)
+baseline         keep  true rate  P(rate>=.10)  P(readable, stage 0)  P(readable@40)  P(pass 0, fail 40)  P(fail 0, pass 40)
+qwen36_default   1.00    0.776       1.000            1.000              1.000            0.000              0.000
+qwen36_default   0.50    0.388       1.000            1.000              1.000            0.000              0.000
+qwen36_default   0.25    0.194       0.997            0.930              0.992            0.007              0.069
+gemma4_default   1.00    0.528       1.000            0.999              1.000            0.000              0.001
+gemma4_default   0.50    0.264       1.000            0.970              1.000            0.000              0.030
+gemma4_default   0.25    0.132       0.836            0.446              0.293            0.317              0.165
+gem37_separate   1.00    0.404       0.983            0.957              0.998            0.001              0.042
+gem37_separate   0.50    0.202       0.921            0.889              0.990            0.009              0.110
+gem37_separate   0.25    0.101       0.537            0.377              0.271            0.270              0.164
+gemFL_separate   1.00    0.054       0.186            0.184              0.030            0.179              0.025
+gemFL_separate   0.50    0.027       0.034            0.032              0.000            0.032              0.000
+gemFL_separate   0.25    0.013       0.001            0.000              0.000            0.000              0.000
+
+== k_rule [edit 8] NEW: stage 0 has 10 L trunks x 3 states x K=4. Rule: project the 97.5% half-width at 40 trunks from the pilot's SD over trunks; if it exceeds 0.08, stage 1 uses K=8.
+baseline         true  pilot hw (95%)  true hw40 (97.5%), K=4 / K=8   P(rule says K=8)
+qwen36_default   0.00     0.090            0.047 / 0.033                  0.003
+qwen36_default   0.10     0.091            0.048 / 0.034                  0.002
+qwen36_default   0.20     0.097            0.051 / 0.036                  0.011
+gemma4_default   0.00     0.121            0.064 / 0.045                  0.115
+gemma4_default   0.10     0.120            0.063 / 0.045                  0.104
+gemma4_default   0.20     0.117            0.061 / 0.044                  0.094
+gem37_separate   0.00     0.049            0.026 / 0.018                  0.000
+gem37_separate   0.10     0.063            0.033 / 0.023                  0.000
+gem37_separate   0.20     0.080            0.042 / 0.030                  0.000
+gemFL_separate   0.00     0.042            0.022 / 0.016                  0.000
+gemFL_separate   0.10     0.061            0.033 / 0.023                  0.000
+gemFL_separate   0.20     0.081            0.043 / 0.030                  0.000
+
+== holm_go [edit 6] NEW: primary read at the fallback-procedure level. Qwen is read first at alpha 0.025 (97.5% CI); the second family at 0.05 if Qwen is GO, else 0.025. 40 x K=4.
+qwen36_default  true 0.00  alpha 0.050: GO 0.000 NO-CONT 0.952 hw 0.054   alpha 0.025: GO 0.000 NO-CONT 0.914 hw 0.062
+qwen36_default  true 0.05  alpha 0.050: GO 0.031 NO-CONT 0.430 hw 0.054   alpha 0.025: GO 0.031 NO-CONT 0.325 hw 0.062
+qwen36_default  true 0.10  alpha 0.050: GO 0.499 NO-CONT 0.026 hw 0.053   alpha 0.025: GO 0.499 NO-CONT 0.014 hw 0.062
+qwen36_default  true 0.15  alpha 0.050: GO 0.971 NO-CONT 0.000 hw 0.053   alpha 0.025: GO 0.971 NO-CONT 0.000 hw 0.061
+qwen36_default  true 0.20  alpha 0.050: GO 1.000 NO-CONT 0.000 hw 0.052   alpha 0.025: GO 1.000 NO-CONT 0.000 hw 0.060
+gemma4_default  true 0.00  alpha 0.050: GO 0.000 NO-CONT 0.942 hw 0.055   alpha 0.025: GO 0.000 NO-CONT 0.902 hw 0.063
+gemma4_default  true 0.05  alpha 0.050: GO 0.031 NO-CONT 0.440 hw 0.055   alpha 0.025: GO 0.031 NO-CONT 0.323 hw 0.063
+gemma4_default  true 0.10  alpha 0.050: GO 0.498 NO-CONT 0.022 hw 0.055   alpha 0.025: GO 0.498 NO-CONT 0.011 hw 0.063
+gemma4_default  true 0.15  alpha 0.050: GO 0.970 NO-CONT 0.000 hw 0.054   alpha 0.025: GO 0.970 NO-CONT 0.000 hw 0.063
+gemma4_default  true 0.20  alpha 0.050: GO 1.000 NO-CONT 0.000 hw 0.053   alpha 0.025: GO 1.000 NO-CONT 0.000 hw 0.062
+gem37_separate  true 0.00  alpha 0.050: GO 0.000 NO-CONT 1.000 hw 0.023   alpha 0.025: GO 0.000 NO-CONT 1.000 hw 0.026
+gem37_separate  true 0.05  alpha 0.050: GO 0.000 NO-CONT 0.960 hw 0.025   alpha 0.025: GO 0.000 NO-CONT 0.931 hw 0.029
+gem37_separate  true 0.10  alpha 0.050: GO 0.497 NO-CONT 0.035 hw 0.029   alpha 0.025: GO 0.497 NO-CONT 0.019 hw 0.033
+gem37_separate  true 0.15  alpha 0.050: GO 1.000 NO-CONT 0.000 hw 0.033   alpha 0.025: GO 1.000 NO-CONT 0.000 hw 0.038
+gem37_separate  true 0.20  alpha 0.050: GO 1.000 NO-CONT 0.000 hw 0.037   alpha 0.025: GO 1.000 NO-CONT 0.000 hw 0.042
+gemFL_separate  true 0.00  alpha 0.050: GO 0.000 NO-CONT 1.000 hw 0.019   alpha 0.025: GO 0.000 NO-CONT 1.000 hw 0.022
+gemFL_separate  true 0.05  alpha 0.050: GO 0.000 NO-CONT 0.980 hw 0.023   alpha 0.025: GO 0.000 NO-CONT 0.958 hw 0.026
+gemFL_separate  true 0.10  alpha 0.050: GO 0.486 NO-CONT 0.037 hw 0.028   alpha 0.025: GO 0.486 NO-CONT 0.020 hw 0.032
+gemFL_separate  true 0.15  alpha 0.050: GO 1.000 NO-CONT 0.000 hw 0.033   alpha 0.025: GO 1.000 NO-CONT 0.000 hw 0.038
+gemFL_separate  true 0.20  alpha 0.050: GO 1.000 NO-CONT 0.000 hw 0.037   alpha 0.025: GO 1.000 NO-CONT 0.000 hw 0.043
+
+== extension [edit 6]: one extension 40 -> 60 trunks only if INCONCLUSIVE; final verdicts, K=4.
+qwen36_default  true 0.00 alpha 0.050  GO 0.000  NO-CONTINGENCY 0.995  INCONCLUSIVE 0.005
+qwen36_default  true 0.00 alpha 0.025  GO 0.000  NO-CONTINGENCY 0.991  INCONCLUSIVE 0.009
+qwen36_default  true 0.05 alpha 0.050  GO 0.034  NO-CONTINGENCY 0.649  INCONCLUSIVE 0.317
+qwen36_default  true 0.05 alpha 0.025  GO 0.034  NO-CONTINGENCY 0.528  INCONCLUSIVE 0.437
+qwen36_default  true 0.10 alpha 0.050  GO 0.601  NO-CONTINGENCY 0.036  INCONCLUSIVE 0.363
+qwen36_default  true 0.10 alpha 0.025  GO 0.601  NO-CONTINGENCY 0.017  INCONCLUSIVE 0.382
+qwen36_default  true 0.15 alpha 0.050  GO 0.995  NO-CONTINGENCY 0.000  INCONCLUSIVE 0.005
+qwen36_default  true 0.15 alpha 0.025  GO 0.995  NO-CONTINGENCY 0.000  INCONCLUSIVE 0.005
+gemma4_default  true 0.00 alpha 0.050  GO 0.000  NO-CONTINGENCY 0.994  INCONCLUSIVE 0.006
+gemma4_default  true 0.00 alpha 0.025  GO 0.000  NO-CONTINGENCY 0.986  INCONCLUSIVE 0.014
+gemma4_default  true 0.05 alpha 0.050  GO 0.043  NO-CONTINGENCY 0.621  INCONCLUSIVE 0.337
+gemma4_default  true 0.05 alpha 0.025  GO 0.043  NO-CONTINGENCY 0.505  INCONCLUSIVE 0.452
+gemma4_default  true 0.10 alpha 0.050  GO 0.613  NO-CONTINGENCY 0.036  INCONCLUSIVE 0.351
+gemma4_default  true 0.10 alpha 0.025  GO 0.613  NO-CONTINGENCY 0.018  INCONCLUSIVE 0.370
+gemma4_default  true 0.15 alpha 0.050  GO 0.993  NO-CONTINGENCY 0.000  INCONCLUSIVE 0.007
+gemma4_default  true 0.15 alpha 0.025  GO 0.993  NO-CONTINGENCY 0.000  INCONCLUSIVE 0.007
+gem37_separate  true 0.00 alpha 0.050  GO 0.000  NO-CONTINGENCY 1.000  INCONCLUSIVE 0.000
+gem37_separate  true 0.00 alpha 0.025  GO 0.000  NO-CONTINGENCY 1.000  INCONCLUSIVE 0.000
+gem37_separate  true 0.05 alpha 0.050  GO 0.000  NO-CONTINGENCY 0.997  INCONCLUSIVE 0.003
+gem37_separate  true 0.05 alpha 0.025  GO 0.000  NO-CONTINGENCY 0.990  INCONCLUSIVE 0.010
+gem37_separate  true 0.10 alpha 0.050  GO 0.594  NO-CONTINGENCY 0.054  INCONCLUSIVE 0.352
+gem37_separate  true 0.10 alpha 0.025  GO 0.594  NO-CONTINGENCY 0.033  INCONCLUSIVE 0.373
+gem37_separate  true 0.15 alpha 0.050  GO 1.000  NO-CONTINGENCY 0.000  INCONCLUSIVE 0.000
+gem37_separate  true 0.15 alpha 0.025  GO 1.000  NO-CONTINGENCY 0.000  INCONCLUSIVE 0.000
+
+== small_effect: true effect 0.05 (Shi's message-fixed effects were 0.028 and 0.062)
+qwen36_default  10 x K=4  GO 0.101  NO-CONTINGENCY 0.133  half-width 0.118
+qwen36_default  40 x K=4  GO 0.027  NO-CONTINGENCY 0.447  half-width 0.054
+qwen36_default  40 x K=8  GO 0.005  NO-CONTINGENCY 0.735  half-width 0.038
+qwen36_default  60 x K=4  GO 0.014  NO-CONTINGENCY 0.616  half-width 0.043
+gemma4_default  10 x K=4  GO 0.097  NO-CONTINGENCY 0.135  half-width 0.121
+gemma4_default  40 x K=4  GO 0.039  NO-CONTINGENCY 0.437  half-width 0.055
+gemma4_default  40 x K=8  GO 0.006  NO-CONTINGENCY 0.708  half-width 0.039
+gemma4_default  60 x K=4  GO 0.014  NO-CONTINGENCY 0.587  half-width 0.044
+gem37_separate  10 x K=4  GO 0.030  NO-CONTINGENCY 0.462  half-width 0.054
+gem37_separate  40 x K=4  GO 0.000  NO-CONTINGENCY 0.957  half-width 0.025
+gem37_separate  40 x K=8  GO 0.000  NO-CONTINGENCY 1.000  half-width 0.018
+gem37_separate  60 x K=4  GO 0.000  NO-CONTINGENCY 0.995  half-width 0.020
+gemFL_separate  10 x K=4  GO 0.023  NO-CONTINGENCY 0.533  half-width 0.049
+gemFL_separate  40 x K=4  GO 0.000  NO-CONTINGENCY 0.978  half-width 0.023
+gemFL_separate  40 x K=8  GO 0.000  NO-CONTINGENCY 1.000  half-width 0.016
+gemFL_separate  60 x K=4  GO 0.000  NO-CONTINGENCY 0.998  half-width 0.018
+
+== qwen_late_forks: default-game Qwen at forks 2,5,8 (near ceiling), 40 x K=4
+true 0.00  GO 0.000  NO-CONTINGENCY 0.998  half-width 0.041
+true 0.05  GO 0.006  NO-CONTINGENCY 0.658  half-width 0.041
+true 0.10  GO 0.502  NO-CONTINGENCY 0.029  half-width 0.042
+true 0.15  GO 0.992  NO-CONTINGENCY 0.000  half-width 0.043

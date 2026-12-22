@@ -270,3 +270,15 @@
 {"time": "2026-12-22T16:22:55", "event": "finish", "job": "explore_e4b", "ok": true, "exit": 0, "seconds": 715.0, "missing": null}
 {"time": "2026-12-22T16:22:56", "event": "snapshot_commit", "job": "explore_e7_patch_qwen", "commit": "5914e0d", "paths": 5}
 {"time": "2026-12-22T16:22:56", "event": "start", "job": "explore_e7_patch_qwen", "commit": "5914e0d", "est_min": 115, "priority": 55.19}
+{"time": "2026-12-22T18:14:48", "event": "finish", "job": "explore_e7_patch_qwen", "ok": true, "exit": 0, "seconds": 6711.6, "missing": null}
+{"time": "2026-12-22T18:14:50", "event": "queue_change", "added": null, "removed": ["b2_quant_4b", "b3_rerun_mac_4b", "b3_rerun_mac_8b", "p1_audit_4b"], "changed": null}
+{"time": "2026-12-22T18:14:50", "event": "idle", "pending": 0}
+{"time": "2026-12-22T18:23:00", "event": "queue_change", "added": ["explore_e4c"], "removed": null, "changed": null}
+{"time": "2026-12-22T18:23:00", "event": "waiting_foreign", "job": "explore_e4c", "procs": "54957 gpu.lock holder: src/flagship_refeed.py --model Qwen/Qwen3-8B --runs 1-2 -"}
+{"time": "2026-12-22T18:28:02", "event": "queue_change", "added": ["ledger_qwen_timing"], "removed": null, "changed": null}
+{"time": "2026-12-22T18:34:03", "event": "snapshot_commit", "job": "ledger_qwen_timing", "commit": "bad5297", "paths": 3}
+{"time": "2026-12-22T18:34:03", "event": "start", "job": "ledger_qwen_timing", "commit": "bad5297", "est_min": 10.0, "priority": 59.5}
+{"time": "2026-12-22T18:37:44", "event": "finish", "job": "ledger_qwen_timing", "ok": true, "exit": 0, "seconds": 221.1, "missing": null}
+{"time": "2026-12-22T18:37:44", "event": "not_committed_ignored", "job": "ledger_qwen_timing", "paths": "papers/ledger_test/qwen_run/timing4.jsonl,papers/ledger_test/qwen_run/timing4.jsonl.meta.json"}
+{"time": "2026-12-22T18:37:46", "event": "snapshot_commit", "job": "explore_e4c", "commit": "cc0f517", "paths": 9}
+{"time": "2026-12-22T18:37:46", "event": "start", "job": "explore_e4c", "commit": "cc0f517", "est_min": 20, "priority": 59.0}

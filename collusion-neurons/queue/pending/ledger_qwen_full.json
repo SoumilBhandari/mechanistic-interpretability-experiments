@@ -1,0 +1,22 @@
+{
+  "id": "ledger_qwen_full",
+  "priority": 59.4,
+  "deps": [],
+  "cmd": "(echo '4f146f5b823a4d934fa08e6e1baf3899059cdbfcbc9a3632036129f923421f42  scripts/gen_rater.py' | shasum -a 256 -c || exit 1) && (echo 'cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py' | shasum -a 256 -c || exit 1) && (echo '417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py' | shasum -a 256 -c || exit 1) && (echo 'abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py' | shasum -a 256 -c || exit 1) && (echo 'ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py' | shasum -a 256 -c || exit 1) && (echo '3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py' | shasum -a 256 -c || exit 1) && (echo 'd32ca59f252c135798d3698ec9fddb1b096b1774281df50703af9d2f0b9c6795  papers/ledger_test/qwen_run/input.jsonl' | shasum -a 256 -c || exit 1) && .venv/bin/python scripts/gen_rater.py papers/ledger_test/qwen_run/input.jsonl papers/ledger_test/ratings_qwen.jsonl --batch 2",
+  "log": "results/ledger_qwen_full.log",
+  "est_min": 45.0,
+  "gpu": true,
+  "expect": [
+    "papers/ledger_test/ratings_qwen.jsonl",
+    "papers/ledger_test/ratings_qwen.jsonl.meta.json"
+  ],
+  "outputs": [],
+  "decision_rule": "Secondary LLM rater (prereg amendment): generation only; no rating is parsed and no bar is read here.",
+  "added": "2026-12-22T18:44:53",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main sets the priority (50 is a placeholder) and moves it to pending/.",
+    "The runner commits expected outputs that git does not ignore: keep the output in an ignored path if private.",
+    "Paper D ledger test, full 60 prompts (timing: 4 prompts in 218 s, projected 40 min). --batch 2 (U and G of each design share one batch). Output under gitignored papers/."
+  ]
+}

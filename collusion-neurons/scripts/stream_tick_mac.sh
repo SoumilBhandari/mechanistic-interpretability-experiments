@@ -52,6 +52,11 @@ scan() {
   done < "$TMP"
 }
 
+# compute accounting, never part of the tick: in the background; ledger_sync itself keeps to one sacct per 15 min
+ledger() {
+  [ "${LEDGER_SYNC:-1}" = 0 ] && return 0
+  { python3 scripts/ledger_sync.py --min-interval 900; python3 scripts/ledger_mac.py; } </dev/null >> results/cloud/ledger_sync.log 2>&1 &
+}
 DOWN=0 BROKEN=0 N=0
 while :; do
   ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$DELTA_HOST" "$REMOTE" > "$TMP" 2>&1 &
@@ -62,6 +67,7 @@ while :; do
   kill "$DOG" 2>/dev/null; wait "$DOG" 2>/dev/null
   stamp < "$TMP"
   scan
+  ledger
   case "$RC" in
     0) [ "$DOWN" = 0 ] || notify "Delta ssh is back; the stream loop continues"
        DOWN=0 BROKEN=0 ;;

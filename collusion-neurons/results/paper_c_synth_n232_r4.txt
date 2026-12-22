@@ -1,0 +1,88 @@
+src/paper_c_analyze.py sha256 59a02dd36a0393f54af6bdbd09f7bf9300d72abdab9a8ab26ca877105547eb24
+scripts/test_paper_c_synth.py sha256 7f02f38d88e214b3814c631952ddbe0e897c8826deb7bb5cac5e0402de970d69
+
+=== Part 1: the registered sim, N = 232 per domain ('87' / '150' in its texts mean 232, except 'code only (87)', which is 87)
+
+1. Estimator and jackknife (exact checks)
+  [PASS] noise-free planted 0.300 recovered by 'lin'  0.300000
+  [PASS] noise-free planted 0.300 recovered by 'mono'  0.300000
+  [PASS] monotone fit equals bounded least squares (scipy BVLS), 9 items  max diff 4.2e-10
+  [PASS] task part = delete-one-task jackknife
+  [PASS] no RNG: two runs identical and the global RNG state untouched
+  [PASS] invariant to item and wording order
+  [PASS] Holm over 2 rows
+2. Controls: one passing and one failing run each
+  [PASS] (a) pass: injected minus uninjected gamma = delta under both fits  {0.15: 8.695266728864226e-13, 0.3: 1.739219879226539e-12}
+  [PASS] (a) FAILING run: rev 1 pooled line misses delta  0.30 comes back as 0.271
+  [PASS] (b) pass: mechanical copy not 'beyond margins'; planted copy 'beyond margins'  margins suffice / beyond margins
+  [PASS] (b) FAILING run: a condition term of 0.30 in the 'mechanical' copy  beyond margins
+      control (c), DESCRIPTIVE (ruling 19: curvature sensitivity; no check, gates nothing). |gamma| on the 0.8-slope kink copy of LD_R:
+        kink world (D 6, noise 1.0)                SESOI 0.60, reference bar 0.30: two fits 0.037 (within: True), lin only 0.098 (within: True); copy reads margins suffice / margins suffice
+        control_fail_kink world (D 6, noise 0.5)   SESOI 0.60, reference bar 0.30: two fits 0.056 (within: True), lin only 0.086 (within: True); copy reads margins suffice / margins suffice
+        mild curvature (D 1, noise 1.5)            SESOI 0.10, reference bar 0.05: two fits 0.000 (within: True), lin only 0.005 (within: True); copy reads margins suffice / margins suffice
+        mild curvature (D 3, noise 1.5)            SESOI 0.30, reference bar 0.15: two fits 0.000 (within: True), lin only 0.000 (within: True); copy reads margins suffice / margins suffice
+  [PASS] a failed control withdraws 'beyond margins'
+3. Control (d): size of the test at nominal 0.025, true null, wording SD 0.1 (2000 data sets, lin fit)
+  [PASS] (d) pass, code only (87): two-way jackknife <= 0.035  0.0140
+  [PASS] (d) FAILING run, code only (87): task-only variance >= 0.1  0.3160
+  [PASS] (d) pass, code 87 + QA 150: two-way jackknife <= 0.035  0.0175
+  [PASS] (d) FAILING run, code 87 + QA 150: task-only variance >= 0.1  0.4980
+4. Worlds, full read with both fits (200 data sets each; code 87 + QA 150; 48 wordings; D_R = 1 so SESOI = 0.10)
+  [PASS] bf16-like null: 'beyond' <= 0.05 and 'suffice' >= 0.90  {'margins suffice': 1.0}
+  [PASS] bf16-like gamma 0.25: 'beyond' >= 0.90  {'uninformative': 0.005, 'beyond margins': 0.995}
+  [PASS] bf16-like gamma = SESOI (the boundary; nominal error 0.05): 'suffice' <= 0.10  {'beyond margins': 0.2, 'margins suffice': 0.035, 'ambiguous': 0.765}
+  [PASS] OPPOSITE SIGNS (+0.20 code, -0.12 QA): pooled never 'suffice' nor 'beyond'  {'ambiguous': 1.0}
+  [PASS]   per task: code reads 'beyond' >= 0.80; QA 'suffice' <= 0.05  {'code': {'beyond margins': 1.0}, 'qa': {'beyond margins': 0.845, 'margins suffice': 0.01, 'ambiguous': 0.145}}
+  [PASS] opposite signs +0.40 / -0.40: pooled 'ambiguous', both tasks 'beyond'  {'ambiguous': 1.0} {'code': {'beyond margins': 1.0}, 'qa': {'beyond margins': 1.0}}
+  [PASS] gamma 0.25 in code only, QA 0: pooled neither 'suffice' nor 'beyond' (<= 0.05); code 'beyond', QA 'suffice'  {'ambiguous': 1.0} {'code': {'beyond margins': 1.0}, 'qa': {'margins suffice': 0.995, 'ambiguous': 0.005}}
+      bf16-like gamma 0.15 in both tasks: {'beyond margins': 0.965, 'ambiguous': 0.035}
+  [PASS] QA dropped (fallback), code only: null 'beyond' <= 0.05; gamma 0.25 'beyond' >= 0.80  {'beyond margins': 0.01, 'margins suffice': 0.76, 'ambiguous': 0.23} {'beyond margins': 1.0}
+  [PASS] kinked margin law, no condition term: 'beyond' <= 0.05 (D = 1 and D = 6)  {'uninformative': 0.01, 'margins suffice': 0.99} {'margins suffice': 1.0}
+  [PASS] NF4-like null: 'beyond' <= 0.05 and 'suffice' <= 0.05 (reads 'ambiguous')  {'uninformative': 0.005, 'not separable from noise': 0.08, 'beyond margins': 0.01, 'ambiguous': 0.905}
+      NF4-like gamma 0.5: {'uninformative': 0.005, 'not separable from noise': 0.055, 'beyond margins': 0.875, 'ambiguous': 0.065}
+      NF4-like gamma 1.0: {'uninformative': 0.005, 'not separable from noise': 0.055, 'beyond margins': 0.94}
+      NF4-like gamma 2.0: {'uninformative': 0.005, 'not separable from noise': 0.055, 'beyond margins': 0.94}
+  [PASS] NF4-like gamma 1.0: 'beyond' >= 0.80
+  [PASS] placebo veto: passing run (gamma_F = 0) fires <= 0.05; FAILING run (gamma_F = 0.20) fires >= 0.90  {'beyond margins': 1.0} {'not separable from noise': 1.0}
+  [PASS] gates: FAILING runs (AUC < 0.70; D_R bound <= 0.5; verdict start 0.90) all 'uninformative'
+  [PASS] rerun pair: bit-identical reruns do not veto; a rerun with a 0.20 condition drift does (FAILING run)
+  [PASS] replication: same decisive label in all three models only
+5. Design block and CLI: gates and variances only, never a mean gamma
+  [PASS] design mode runs; output has no gamma field
+  [PASS] design output unchanged when every arm's L rows move by +0.7 (no mean gamma can leak)
+  [PASS] SESOI frozen as max(0.10, 0.10 |D_R|)
+  [PASS] confirm mode runs end to end from the CSV (labels, controls, ld_cc, replication)
+      toy CLI labels (14 + 16 items, 8 wordings): {'m1': {'bf16': 'beyond margins', 'nf4': 'beyond margins'}, 'm2': {'bf16': 'ambiguous', 'nf4': 'ambiguous'}, 'm3': {'bf16': 'ambiguous', 'nf4': 'ambiguous'}}
+  [PASS] confirm refuses a frozen file from another analyzer sha
+  [PASS] an incomplete grid is refused
+
+ALL OK: 37/37 checks, 425 s
+
+=== Part 2: single-domain reads, 232 items (200 data sets per world; D_R = 1, SESOI 0.10)
+  code bf16-like gamma 0.0 : beyond 0.000  suffice 0.995  ambiguous 0.005  not separable 0.000  uninformative 0.000
+  code bf16-like gamma 0.1 : beyond 0.505  suffice 0.035  ambiguous 0.460  not separable 0.000  uninformative 0.000
+  code bf16-like gamma 0.15: beyond 0.985  suffice 0.000  ambiguous 0.010  not separable 0.000  uninformative 0.005
+  code bf16-like gamma 0.25: beyond 1.000  suffice 0.000  ambiguous 0.000  not separable 0.000  uninformative 0.000
+  code NF4-like  gamma 0.0 : beyond 0.005  suffice 0.000  ambiguous 0.945  not separable 0.045  uninformative 0.005
+  code NF4-like  gamma 0.5 : beyond 0.565  suffice 0.000  ambiguous 0.365  not separable 0.070  uninformative 0.000
+  code NF4-like  gamma 1.0 : beyond 0.945  suffice 0.000  ambiguous 0.005  not separable 0.050  uninformative 0.000
+  code NF4-like  gamma 2.0 : beyond 0.945  suffice 0.000  ambiguous 0.000  not separable 0.050  uninformative 0.005
+  qa   bf16-like gamma 0.0 : beyond 0.000  suffice 0.995  ambiguous 0.005  not separable 0.000  uninformative 0.000
+  qa   bf16-like gamma 0.1 : beyond 0.470  suffice 0.055  ambiguous 0.470  not separable 0.000  uninformative 0.005
+  qa   bf16-like gamma 0.15: beyond 0.995  suffice 0.000  ambiguous 0.000  not separable 0.000  uninformative 0.005
+  qa   bf16-like gamma 0.25: beyond 1.000  suffice 0.000  ambiguous 0.000  not separable 0.000  uninformative 0.000
+  qa   NF4-like  gamma 0.0 : beyond 0.015  suffice 0.000  ambiguous 0.935  not separable 0.050  uninformative 0.000
+  qa   NF4-like  gamma 0.5 : beyond 0.580  suffice 0.000  ambiguous 0.360  not separable 0.055  uninformative 0.005
+  qa   NF4-like  gamma 1.0 : beyond 0.945  suffice 0.000  ambiguous 0.000  not separable 0.055  uninformative 0.000
+  qa   NF4-like  gamma 2.0 : beyond 0.970  suffice 0.000  ambiguous 0.000  not separable 0.030  uninformative 0.000
+
+  size of the lin-fit test at nominal 0.025, true null, wording SD 0.1 (2000 data sets; bar 0.035)
+  code: 0.0190
+  qa  : 0.0160
+
+  gating controls (a), (b): share passing; (c) descriptive: share within its reference bar. Single domain, 232 items, 50 data sets per row
+  D 1, gamma 0.25        SESOI 0.10, (c) reference bar 0.05: a_injection 1.00, b_mechanical 1.00, ok (gating) 1.00, (c) within bar 1.00; kink |gamma| max, two fits 0.001, lin alone 0.007
+  D 6, gamma 0           SESOI 0.60, (c) reference bar 0.30: a_injection 1.00, b_mechanical 1.00, ok (gating) 1.00, (c) within bar 1.00; kink |gamma| max, two fits 0.046, lin alone 0.129
+  D 6, s 0.5, gamma 1.2  SESOI 0.60, (c) reference bar 0.30: a_injection 1.00, b_mechanical 1.00, ok (gating) 1.00, (c) within bar 1.00; kink |gamma| max, two fits 0.085, lin alone 0.135
+
+registered sim exit code 0; total 726 s

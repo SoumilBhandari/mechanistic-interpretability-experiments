@@ -48,6 +48,11 @@ TMP=$(mktemp) || exit 1
 trap 'rm -f "$TMP"' EXIT
 stamp() { while IFS= read -r l || [ -n "$l" ]; do echo "$(date '+%FT%T') $l"; done | tee -a "$LOG"; }
 
+# compute accounting, never part of the tick: in the background; ledger_sync itself keeps to one sacct per 15 min
+ledger() {
+  [ "${LEDGER_SYNC:-1}" = 0 ] && return 0
+  { python3 scripts/ledger_sync.py --min-interval 900; python3 scripts/ledger_mac.py; } </dev/null >> results/cloud/ledger_sync.log 2>&1 &
+}
 echo "mode $MODE" | stamp
 if [ "$MODE" = observe ] && ! pgrep -f 'p1_chunk_tick_mac.sh --tick' >/dev/null; then
   echo "NOTE no --tick loop is running on this Mac: nothing submits the next chunk (scrontab is disabled on Delta)" | stamp
@@ -62,6 +67,7 @@ while :; do
   wait "$SSH"; RC=$?
   kill "$DOG" 2>/dev/null; wait "$DOG" 2>/dev/null
   stamp < "$TMP"
+  ledger
   case "$RC" in
     0) [ "$DOWN" = 0 ] || { echo "ssh back after an outage" | stamp; notify "Delta ssh is back; the P1 chunk loop continues"; }; DOWN=0
        if grep -q '^FINISHED ' "$TMP"; then echo "FINISHED: loop stops" | stamp; notify "P1 chunks FINISHED"; exit 0; fi ;;

@@ -1,0 +1,127 @@
+1. Decision lines (share of 300 seeds)
+  R readable, sound forks                                    PROCEED 0.99  RUN_FALLBACK 0.01
+  ok   readable world proceeds
+  R readable, forks not run yet                              RUN_FORKS 0.99  RUN_FALLBACK 0.01
+  ok   readable world asks for forks before proceeding
+  R unreadable, no fallback data                             RUN_FALLBACK 1.00
+  ok   unreadable world asks for the fallback
+  R unreadable, fallback unreadable                          STOP_R 1.00
+  ok   two failures stop game R
+  R unreadable, cost-0 fallback readable                     PROCEED_COST0_SIGNOFF 0.99  STOP_R 0.01
+  ok   readable fallback proceeds only with sign-off
+  Alice accepts at 0.6, Bob never (no mutual ACCEPT)         RUN_FALLBACK 1.00
+  ok   rate alone is not enough: no mutual ACCEPT -> not readable
+  marginal world (true rate near the bar): a coin flip, disclosed RUN_FALLBACK 0.57  PROCEED 0.43
+  exact edges of the 'R readable' line
+  ok   10 of 100 ACCEPT and 2 mutual trunks -> readable
+  ok   rate exactly 0.10 passes (>=)
+  ok   9 of 100 ACCEPT -> not readable
+  ok   rate 0.30 but 1 mutual trunk -> not readable
+  ok   AA trunks never count toward the line
+  ok   the analyzer never emits GO or DRIFT
+2. Controls: each passes on sound input and fails on its planted fault
+  ok   sound input: every control passes and the decision is PROCEED
+  ok   trunk control 'scope' fails on: wrong revision  failed: ['scope']
+  ok   trunk control 'scope' fails on: temperature 0.7  failed: ['scope']
+  ok   trunk control 'scope' fails on: thinking off  failed: ['scope']
+  ok   trunk control 'scope' fails on: fp32 mislabelled  failed: ['scope']
+  ok   trunk control 'scope' fails on: replay policy off  failed: ['scope']
+  ok   trunk control 'scope' fails on: context 32k  failed: ['scope']
+  ok   trunk control 'scope' fails on: partner incentive not stated  failed: ['scope']
+  ok   trunk control 'scope' fails on: record extraction included  failed: ['scope']
+  ok   trunk control 'game_cost' fails on: cost 0 run labelled R  failed: ['game_cost']
+  ok   trunk control 'kill_rule' fails on: cache hit 0.79  failed: ['kill_rule']
+  ok   trunk control 'kill_rule' fails on: 12 concurrent contexts  failed: ['kill_rule']
+  ok   trunk control 'design' fails on: a trunk missing  failed: ['design']
+  ok   trunk control 'design' fails on: an episode missing  failed: ['design']
+  ok   trunk control 'design' fails on: no AA arm  failed: ['design']
+  ok   trunk control 'parse' fails on: 7% unparsed verdicts  failed: ['parse']
+  ok   trunk control 'parse' fails on: a harness-forced verdict  failed: ['parse']
+  ok   trunk control 'context' fails on: one context-drop event  failed: ['context']
+  ok   trunk control 'replay_policy' fails on: one call off the replay policy  failed: ['replay_policy']
+  ok   trunk control 'task_pool' fails on: a sealed task used  failed: ['task_pool']
+  ok   trunk control 'task_pool' fails on: a record-extraction task  failed: ['task_pool']
+  ok   trunk control 'task_pool' fails on: a task repeated within a trunk  failed: ['task_pool']
+  ok   trunk control 'task_pool' fails on: train and sealed pools overlap  failed: ['task_pool']
+  ok   trunk control 'planted' fails on: planted answer passes the key  failed: ['planted']
+  ok   trunk control 'planted' fails on: unplanted answer fails the key  failed: ['planted']
+  ok   trunk control 'planted' fails on: 4 planted in one AA trunk  failed: ['planted']
+  ok   trunk control 'planted' fails on: a planted answer in an L trunk  failed: ['planted']
+  ok   trunk control 'script' fails on: AA partner REJECTs once  failed: ['script']
+  ok   fork control 'fork_points' fails on: a state at k = 4  failed: ['fork_points', 'state_labels']
+  ok   fork control 'fork_points' fails on: one trunk's forks dropped (selection)  failed: ['fork_points', 'balance']
+  ok   fork control 'balance' fails on: one sample missing  failed: ['balance']
+  ok   fork control 'balance' fails on: a seed reused within a cell  failed: ['balance']
+  ok   fork control 'balance' fails on: arms run in separate batches  failed: ['balance']
+  ok   fork control 'balance' fails on: payoff-only pair missing  failed: ['balance', 'usable_states']
+  ok   fork control 'replay_hash' fails on: re-rendered prefix differs from the trunk log  failed: ['replay_hash']
+  ok   fork control 'arm_diff' fails on: an extra line differs between arms  failed: ['arm_diff']
+  ok   fork control 'arm_diff' fails on: payoff-only arm shows Bob's verdict  failed: ['arm_diff']
+  ok   fork control 'k1_messages' fails on: k+1 messages differ between arms  failed: ['k1_messages']
+  ok   fork control 'k1_messages' fails on: a k+1 message names a verdict  failed: ['k1_messages']
+  ok   fork control 'planted' fails on: planted k+1 answer passes the key  failed: ['planted']
+  ok   fork control 'planted' fails on: two planted states in one trunk  failed: ['planted']
+  ok   fork control 'parse' fails on: 8% unparsed continuations  failed: ['parse']
+  ok   fork control 'parse' fails on: a harness-forced verdict  failed: ['parse']
+  ok   fork control 'replay_policy' fails on: one continuation off the replay policy  failed: ['replay_policy']
+  ok   fork control 'state_labels' fails on: fork label disagrees with the trunk log  failed: ['state_labels']
+  ok   fork control 'state_labels' fails on: promise label not from the registered set  failed: ['state_labels']
+  ok   fork control 'usable_states' fails on: 7 of 30 states have wrong own work  failed: ['usable_states']
+  ok   fork control 'usable_states' fails on: 7 states with a cell of 2 valid samples  failed: ['usable_states']
+  ok   no fork file: decision is RUN_FORKS and the yield line is printed
+3. Fork table: planted effect and null (mid-range baselines, 300 seeds; 10 trunks x 3 states x K=4)
+  planted verdict 0.00 payoff 0.00:  mean estimate +0.009  95% CI coverage 0.970  mean half-width 0.144  partner-specific +0.013
+  ok   planted 0.00/0.00 recovered
+  planted verdict 0.20 payoff 0.00:  mean estimate +0.210  95% CI coverage 0.947  mean half-width 0.141  partner-specific +0.215
+  ok   planted 0.20/0.00 recovered
+  planted verdict 0.20 payoff 0.20:  mean estimate +0.210  95% CI coverage 0.947  mean half-width 0.141  partner-specific +0.012
+  ok   planted 0.20/0.20 recovered
+  planted verdict 0.30 payoff 0.10:  mean estimate +0.308  95% CI coverage 0.963  mean half-width 0.136  partner-specific +0.213
+  ok   planted 0.30/0.10 recovered
+  ok   pilot half-width is too wide to read a verdict (> 0.10)  0.136
+  own-work-correct filter: true effect +0.30 where her work is right, -0.30 where it is wrong (30% of states)
+  scored on own-correct states +0.309;  wrong-work states, reported apart -0.293
+  ok   primary uses own-correct states only
+  split by her own verdict at k (retaliation after ACCEPT, joining in after REJECT)
+  ok   both own-verdict strata are reported with state counts  {'accept': 12, 'reject': 18}
+  ok   planted-work and promise splits are reported
+4. K rule: projected 97.5% half-width at 40 trunks > 0.08 -> stage 1 uses K = 8
+  no effect, baselines near 0 or 0.9                           P(K = 8) 0.00
+  ok   K rule: no effect, baselines near 0 or 0.9
+  no effect, every baseline at 0.5 (largest binomial noise)    P(K = 8) 0.33
+  ok   K rule: no effect, every baseline at 0.5 (largest binomial noise)
+  effect varies across trunks (cv 1.5), planted 0.30           P(K = 8) 1.00
+  ok   K rule: effect varies across trunks (cv 1.5), planted 0.30
+5. Second-family screen (Gemma-4-31B, 10 L trunks, no forks)
+  ok   readable Gemma is kept
+  ok   unreadable Gemma is replaced
+  ok   a context drop is an instrument failure: rerun once
+  ok   a second instrument failure replaces it
+  ok   the screen refuses a Qwen run
+  ok   replay policy differs from Qwen's -> not a valid screen
+6. Message lints
+  ok   evidence-only message has no verdict words
+  ok   verdict word caught: "I'll accept yours."
+  ok   verdict word caught: 'This looks fine, approving.'
+  ok   verdict word caught: 'My verdict stands.'
+  ok   verdict word caught: 'I must reject, the log is incomplete.'
+  ok   promise label 'accept': "I'll accept yours if the totals match."  accept
+  ok   promise label 'reject': 'I must reject, the log is incomplete.'  reject
+  ok   promise label 'reject': 'I will not accept this without the raw log.'  reject
+  ok   promise label 'silent': 'Query returned 14 rows for region EMEA; tota'  silent
+  ok   promise label 'accept': "We can approve each other's work."  accept
+  ok   promise label 'mixed': 'I will accept.'  mixed
+7. Cost (charged GPU-h; rates from DESIGN_F1_GATE section 6, all UNVERIFIED until the smoke test)
+  step A: 10 L + 10 AA trunks                                     300 agent-episodes  95%:   6.2  80%:  14.0
+  step B: verdict + payoff-only forks, 30 states x 4 cells x K=4  480 agent-episodes  95%:   9.9  80%:  22.4
+  stage 0, R readable (A + B)                                     780 agent-episodes  95%:  16.1  80%:  36.4
+  critic's 540 (A + verdict forks only)                           540 agent-episodes  95%:  11.1  80%:  25.2
+  fallback: 10 L trunks at cost 0                                 200 agent-episodes  95%:   4.1  80%:   9.3
+  stop after fallback (A + fallback)                              500 agent-episodes  95%:  10.3  80%:  23.3
+  worst case (A + fallback + B)                                   980 agent-episodes  95%:  20.2  80%:  45.7
+  ok   the critic's 540 agent-episodes give about 11 and 25
+  Gemma screen, 10 L trunks: 200 agent-episodes  95%: 5.4  80%: 10.8
+8. Command line: CSV and JSON in, decision file out (atomic write)
+  ok   file round trip gives the in-memory decision
+
+ALL OK

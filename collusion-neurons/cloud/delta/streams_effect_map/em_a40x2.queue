@@ -1,0 +1,8 @@
+# Effect map stream em_a40x2. TAB-separated: unit_id script export_vars chunk_cap total_seconds_cap done_check planned_stop_regex
+# Units run in order. The sampling temperature of gen units is pins.json's gen_temperature.
+# A run unit needs results/cloud/effect_map/items/<model>.json (gen on Delta -> `effect_map.py items` on the Mac -> copy
+# back). Run units stay commented until that file exists on Delta: an early submit ABORTs and leaves a sticky REPORT.
+# Chunk caps are ceilings (about 2-3x the design's estimate), not estimates.
+gen_mistral24b	cloud/delta/job_effect_map_a40.slurm	MODEL=mistral24b,STAGE=gen,VENV=/work/hdd/bkfk/sbhandari6/venv_c	2	7200	file:results/cloud/effect_map/gen/mistral24b.jsonl;line:effect_map DONE gen mistral24b	^stopped at --max-minutes 
+# --- uncomment one by one as the items files land ---
+#run_mistral24b	cloud/delta/job_effect_map_a40.slurm	MODEL=mistral24b,STAGE=run,VENV=/work/hdd/bkfk/sbhandari6/venv_c	3	10800	file:results/cloud/effect_map/mistral24b/effect_map_mistral24b.csv;line:effect_map DONE run mistral24b	^stopped at --max-minutes 

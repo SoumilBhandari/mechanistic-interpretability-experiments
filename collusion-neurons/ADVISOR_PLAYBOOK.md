@@ -108,3 +108,6 @@ Every day, write a dated entry in INEFFICIENCIES.md: each inefficiency with its 
 
 ## Rule on intent, not mechanism (2026-12-22)
 State the goal and the constraints of a control or a claim. The designer chooses the mechanism and proves it in simulation; I then ratify or reject it. I write no untested mechanism into a prereg.
+
+## Ledger use (after the Paper D blind test, 2026-12-22)
+The ledger's value is in EXECUTING each assumption's cheapest falsifying test: dry runs, simulations, format and yield samples. Model reviewers reading the ledger as a checklist did not find failures better, and became more lenient (0.31 vs 0.51 flag rate). Long, prereg-heavy designs on untested questions are a red flag: 14 of 15 failed. Explore cheaply first.

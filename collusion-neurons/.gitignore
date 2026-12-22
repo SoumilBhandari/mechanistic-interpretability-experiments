@@ -7,3 +7,7 @@ papers/
 
 # EXPLORE raw activations
 results/scratch_explore/
+
+# ledger_sync lock, rate-limit stamp and hook log
+results/cloud/.ledger*
+results/cloud/ledger_sync.log

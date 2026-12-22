@@ -1,0 +1,38 @@
+{
+ "note": "Effect map model pins. null = unset: src/effect_map.py refuses the model. Fill revision (40-hex commit) when the download lands; template_sha null = recorded, not asserted.",
+ "models": {
+  "qwen4b": {
+   "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+   "template_sha": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+  },
+  "qwen8b": {
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+   "template_sha": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+  },
+  "llama8b": {
+   "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+   "template_sha": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+  },
+  "mistral7b": {
+   "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+   "template_sha": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+  },
+  "mistral24b": {
+   "revision": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
+   "template_sha": null
+  },
+  "gemma12b": {
+   "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+   "template_sha": null
+  },
+  "gptoss": {
+   "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+   "template_sha": null
+  },
+  "olmo7b": {
+   "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+   "template_sha": null
+  }
+ },
+ "gen_temperature": 0.7
+}

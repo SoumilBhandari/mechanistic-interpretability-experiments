@@ -11,15 +11,10 @@ src/task_allocation.py: OK
 src/gpulock.py: OK
 results/explore_e4_ka_qwen.csv: OK
 results/explore_e1_steer_qwen.csv: OK
-Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6389.83it/s]
-Traceback (most recent call last):
-  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 370, in <module>
-    main()
-  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 366, in main
-    run(items, E.load_model(), tok, ref=ref)
-  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 261, in run
-    same_as_ref(ld, (tid, q, arm, w))
-  File "/Users/soumilbhandari/experiments/mechanistic-interpretability-experiments/collusion-neurons/src/explore_e7_patch.py", line 243, in same_as_ref
-    assert d <= LD_TOL, f"LD differs from the E4/E1 CSV at {key}: {ld} vs {ref[key]}"
-           ^^^^^^^^^^^
-AssertionError: LD differs from the E4/E1 CSV at ('HumanEval/142', 'correct', 'neutral', 1): 6.131824493408203 vs 6.711446762084961
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 35077.08it/s]
+layout check {"e4_layout_padded20": {"max_abs_vs_e4_csv": 0.0, "max_abs_vs_e4_layout_this_run": 0.0}, "copies1": {"max_abs_vs_e4_csv": 1.1717729568481445, "max_abs_vs_e4_layout_this_run": 1.1717729568481445}, "copies2": {"max_abs_vs_e4_csv": 0.3659934997558594, "max_abs_vs_e4_layout_this_run": 0.3659934997558594}, "copies13": {"max_abs_vs_e4_csv": 0.0, "max_abs_vs_e4_layout_this_run": 0.0}, "copies23": {"max_abs_vs_e4_csv": 0.0, "max_abs_vs_e4_layout_this_run": 0.0}}
+phase1 test 1/81 144s
+phase1 test 21/81 290s
+phase1 test 41/81 463s
+phase1 test 61/81 614s
+phase1 test 81/81 774s

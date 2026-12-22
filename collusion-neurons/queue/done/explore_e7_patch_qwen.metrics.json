@@ -1,0 +1,24 @@
+{
+  "job_id": "explore_e7_patch_qwen",
+  "commit": "5914e0df76ed189106c9a7fd4e7ba9e6ad7cd6ad",
+  "exit": 0,
+  "ok": true,
+  "seconds": 6711.6,
+  "est_min": 115,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e7_patch_qwen.json": {
+      "bytes": 27251,
+      "sha256": "9cfea965e9af5ad4f44e5531dc46fbe98d32a7ed0bfe79ee78aca05d5039f873"
+    },
+    "results/explore_e7_patch_qwen.csv": {
+      "bytes": 2575045,
+      "sha256": "5b0c0731827ec378efae3b90aeca08584ea35ad1414529bb5876bfec1d7608b3"
+    },
+    "results/explore_e7_patch_qwen.log": {
+      "bytes": 1085,
+      "sha256": "42e51bd64f8f2276a25c836588a906022bf62aa476e7df8090eaaa7119d03a2f"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md E7 (rung 0). Card: if no site x layer restores >= 50% with a CI above the placebo, Paper A drops the mechanism stage; a clear site defines its target. Output: registry row and HIGHLIGHTS.md line, checked against the raw files."
+}

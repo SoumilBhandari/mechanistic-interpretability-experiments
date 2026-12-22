@@ -141,3 +141,17 @@
    - (d) **A26:** the frozen refusal of fewer than 3 models stays. **A27/A29:** no action.
    - One batched analyzer edit, then re-sim and re-G3. **Standing delegation from now on:** any future stricter-side adoption from a reimplementation comparison is main's operational call, recorded in this block.
 23. **"Unseen" wording note (advisor, 2026-12-22; recorded by main).** In "the confirm block is unseen by any model before the freeze", unseen means that NO model has scored C's items before the freeze: neither C's reference or bugged code nor any score of them. Models DID see the MBPP+ task TEXT of C's confirm tasks, through EXPLORE E6's solution generation (all 376 MBPP+ tasks; model-written code, not C's items). This is disclosed and covered by the A/C no-wall ruling. Paper C keeps its registered MBPP+ pool.
+24. **Ruling 22 implemented; independent re-G3 PASS (2026-12-22; recorded by main).** It supersedes ruling 21's shas:
+   - analyzer src/paper_c_analyze.py **59a02dd36a0393f54af6bdbd09f7bf9300d72abdab9a8ab26ca877105547eb24**;
+   - wrapper src/paper_c_confirm.py **e94e8d74ff344d32e47e39311dd15b6a2f747ecdb50206f30dd9ecd6136ab0e2**;
+   - registered sim scripts/test_paper_c_synth.py **7f02f38d88e214b3814c631952ddbe0e897c8826deb7bb5cac5e0402de970d69** (a fixture-only change: F rows in reruns);
+   - scorer 6b3032ce and blind reimpl 3b49a00b unchanged.
+   Sim at N = 232: 37/37 (results/paper_c_synth_n232_r4.txt). Fresh-coder r4: code 840/840, QA 840/840, pooled 840/840 (results/paper_c_fresh_coder_r4.txt). Old vs new on the sim worlds: 0 fields differ; single-domain labels of record never changed.
+   **Extras beyond ruling 22's literal text** (the stricter readings, under main's standing delegation from ruling 22):
+   - (1) in a combined read, per-task labels, per-task vetoes and control (b)'s copy label also use each task's own SESOI;
+   - (2) each rerun cell must repeat its base cell's rows with no duplicates (good-item reruns follow the same rule if present);
+   - (3) re-freezing also refuses a changed D_R or gate result;
+   - (4) the wrapper compares item lists between the combined freeze and the domain freezes;
+   - (5) a task that is read but absent from the freeze is refused.
+   **Operational rule (main):** each domain's design freeze uses its OWN --out file, because the re-freeze guard compares only tasks present in both files.
+   **Disclosures:** 22(a) is not uniformly stricter on the descriptive combined row (a pooled "ambiguous" can become "beyond"; labels of record are unaffected). The sim does not exercise 22(a); the rulings suite and r4 cover it. The ruling-21 analyzer read QA with a code-only freeze using code's SESOI (only the wrapper refused); it did not crash.

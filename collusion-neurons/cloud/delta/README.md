@@ -35,3 +35,24 @@
 - **Do not `git pull` on Delta while a job pinned to EXPECT_SHA is queued.** The job asserts the checkout HEAD.
 
 - **HF downloads on Delta:** `hf download --include '<glob>'` silently matched nothing for Mistral-7B-Instruct-v0.3 (2026-12-22). Pass explicit filenames (e.g. `model-00001-of-00003.safetensors …`), then list the snapshot to confirm every shard is present before submitting a job.
+
+## Effect map (DESIGN_EFFECT_MAP.md; src/effect_map.py)
+**Mac dry run** (Qwen3-4B, 5 tasks, no natural bugs; it refuses to start while another process holds the GPU lock, so run it after the current GPU job). From collusion-neurons/:
+
+    OMP_NUM_THREADS=2 nice -n 15 .venv/bin/python -B src/effect_map.py run --model qwen4b \
+      --out results/effect_map_dry/qwen4b --no-natural --tasks 5
+
+It writes results/effect_map_dry/qwen4b/effect_map_qwen4b.csv and .meta.json. `analyze` refuses a `--tasks` run: it is a wiring and timing check, not data.
+Tests: `.venv/bin/python -B tests/test_effect_map.py`. Executable prereg: `.venv/bin/python -B scripts/test_effect_map_synth.py --seeds 10`.
+
+**Per model, in order**
+1. Put the downloaded revision (40-hex) in data/effect_map/pins.json and commit.
+2. `python3 src/effect_map.py check --model <key>` (tokenizer only; Delta login node or Mac): arms, N/A reasons, role swaps, answer ids. Read it before queueing.
+3. `gen` unit on Delta; copy results/cloud/effect_map/gen/<key>.jsonl to the Mac.
+4. Mac: `python -B src/effect_map.py items --model <key> --gen results/cloud/effect_map/gen/<key>.jsonl --out results/cloud/effect_map/items/<key>.json` (model-written code runs only in the macOS sandbox). Copy the file back to the same path on Delta. qwen8b and llama8b also read results/scratch_explore/e6_gen_*.jsonl.
+5. `run` unit. Reasoning keys (qwen8b_think, gptoss_low, gptoss_high) reuse the base model's revision and items file.
+6. Mac, after copying results/cloud/effect_map/: `python -B src/effect_map.py analyze --results results/cloud/effect_map --out results/analysis_effect_map.json`.
+
+**Delta prerequisites:** `gen` needs the evalplus/mbppplus (b2d74c91) and humanevalplus datasets in $HF_HOME. Multi-GPU needs accelerate ($W/venv_c). Stream templates: cloud/delta/streams_effect_map/ (em_a40, and em_a40x2 for Mistral-Small on 2 A40; both ENABLED=0; they share one partition slot). Copy global.env to $W/streams/ and the new stream_tick.sh to $W/stream_ctl/.
+
+**Global cap (stream_tick.sh).** With $W/streams/global.env present, every submission of every stream is refused (a REPORT line) if billed + outstanding + this chunk's estimate would pass GLOBAL_CAP_GPUH. Billed = billing x elapsed over the result lines of all $W/streams/*.log, so other experiments' streams there count too. After raising the cap, append `CLEARED unit=<id> <reason>` to the stopped stream's log.

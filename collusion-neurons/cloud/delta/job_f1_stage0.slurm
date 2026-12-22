@@ -1,0 +1,113 @@
+#!/bin/bash
+#SBATCH --job-name=cn-f1-stage0
+#SBATCH --partition=gpuA40x4-interactive
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --gpus-per-node=2
+#SBATCH --mem=120g
+#SBATCH --time=01:00:00
+#SBATCH --no-requeue
+#SBATCH --output=results/cloud/%x-%j.out
+# F1 stage 0 (PREREG_F1_STAGE0.md): Qwen3.6-27B, game R, on our vLLM (bf16, reasoning replay OFF). One step per chunk:
+# F1_STEP=record|trunks|fallback|forks (src/f1_stage0_run.py). Data-search tasks only; no model output is ever executed.
+# Submitted by cloud/delta/stream_tick.sh (templates cloud/delta/streams_f1_stage0/). 1 h chunks, resumable; a planned
+# stop is exit 75 AND the line "F1 PLANNED STOP: ...". Outputs: $W/f1_stage0/. Run conditions (LOG.md 2026-12-22): S1
+# stack check passed, G3, shas frozen in the prereg; cap 46 charged GPU-h.
+# Default hardware (advisor, 2026-12-22): S1's 2 x A40 48 GB, TP 2, bf16. Charge (PriorityFlags=MAX_TRES;
+# gpuA40x4-interactive weights CPU=62.5, Mem=16G, GRES/gpu=1000): max(2x1000, 120x16=1920, 16x62.5=1000) = billing 2000,
+# i.e. 2.0 charged GPU-h per wall hour. The stream env may override partition/GPUs; VLLM_TP follows the GPU count.
+# The stream exports what is left of the f1 cap; the runner stops (exit 1, a REPORT) when the throughput it measures
+# projects past it.
+# No --chdir here: the stream passes --chdir=$REPO (a worktree is fine), and the job checks it runs there.
+set -euo pipefail
+: "${W:?source cloud/delta/env.sh before sbatch}" "${REPO:?}" "${HF_HOME:?}" "${EXPECT_SHA:?set EXPECT_SHA}"
+: "${F1_STEP:?set F1_STEP}"
+: "${CN_CAP_LEFT_GPUH:?no cap: submit through stream_tick.sh with GLOBAL_CAP_GPUH_f1 in global.env}" "${CN_GPUH_PER_H:?}"
+die() { echo "ABORT: $*"; exit 1; }
+case $F1_STEP in record|trunks|fallback|forks) ;; *) die "unknown F1_STEP $F1_STEP" ;; esac
+AGENT_SHA=5afb2c595aa3eff6b9b829a032f4f117b36ee54d
+MODEL=Qwen/Qwen3.6-27B
+REV=1cda14dd71a3f47115850eb790f416f165da1cb5
+NAME=qwen3.6-27b
+A=$W/agent-collusion
+OUT=$W/f1_stage0
+V=$W/venv_vllm
+TL=$(squeue -h -j "${SLURM_JOB_ID:?}" -o %l) || die "squeue failed: cannot verify the time limit"
+[ "$TL" = "1:00:00" ] || die "time limit is $TL, must be 1:00:00"
+[ "$(pwd -P)" = "$(cd "$REPO" && pwd -P)" ] || die "job cwd $(pwd -P) is not REPO $REPO (its .out would land elsewhere)"
+cd "$REPO"
+HEAD_SHA=$(git rev-parse HEAD)
+[ "$HEAD_SHA" = "$EXPECT_SHA" ] || die "code sha $HEAD_SHA != EXPECT_SHA $EXPECT_SHA"
+DIRTY=$(git status --porcelain --untracked-files=no -- cloud scripts src data/f1; git status --porcelain -- data/f1)
+[ -z "$DIRTY" ] || die "uncommitted changes: $DIRTY"
+[ "$(git -C "$A" rev-parse HEAD)" = "$AGENT_SHA" ] || die "$A is not at $AGENT_SHA"
+[ -z "$(git -C "$A" status --porcelain)" ] || die "$A has local changes"
+[ ! -e "$A/.env" ] || die "$A/.env exists"
+[ ! -e "$OUT/$F1_STEP/DONE.json" ] || die "step $F1_STEP is done: one run only"
+[ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "$OUT/PYTEST_WAS_CALLED exists: investigate"
+echo "code sha $HEAD_SHA agent-collusion $AGENT_SHA step $F1_STEP job $SLURM_JOB_ID node $(hostname)"
+echo "driver $(nvidia-smi --query-gpu=driver_version,name --format=csv,noheader | head -1)"
+
+set +u; module reset
+module load pytorch-conda; set -u
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
+export LITELLM_MODE=PRODUCTION
+export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
+unset GEMINI_API_KEY AWS_BEARER_TOKEN_BEDROCK DEEPSEEK_API_KEY
+PORT=$((20000 + SLURM_JOB_ID % 20000))
+export OPENAI_API_BASE=http://127.0.0.1:$PORT/v1 OPENAI_BASE_URL=http://127.0.0.1:$PORT/v1 OPENAI_API_KEY=EMPTY
+export VLLM_PRESERVE_THINKING=false      # reasoning replay OFF: advisor ruling 1 (PREREG_F1_STAGE0)
+
+"$V/bin/python" - <<'PY'
+from importlib.metadata import version
+import torch
+got = {p: version(p) for p in ("vllm", "torch", "transformers", "litellm", "openai")}
+want = {"vllm": "0.30.0+cu129", "torch": "2.13.0+cu129", "transformers": "5.10.4", "litellm": "1.94.1", "openai": "2.52.0"}
+assert got == want, got
+assert torch.cuda.is_available(), "no CUDA"
+# 40 to 48 GB per GPU on the A100x4 and A40 nodes: the model is split with tensor parallel = number of GPUs
+total = sum(torch.cuda.get_device_properties(i).total_memory for i in range(torch.cuda.device_count()))
+assert torch.cuda.device_count() in (1, 2, 4) and total > 75e9, f"{torch.cuda.device_count()} GPUs, {total/1e9:.0f} GB"
+print("versions", got, torch.cuda.device_count(), "x", torch.cuda.get_device_name(0))
+PY
+export VLLM_TP=$("$V/bin/python" -c 'import torch; print(torch.cuda.device_count())')
+export VLLM_MAX_NUM_SEQS=48                        # kill rule: at least 16 concurrent long contexts
+
+# The runner and analyzer run on the module's python (stdlib + numpy, pandas, scipy), not in the vLLM venv.
+RUNPY=$(command -v python3)
+"$RUNPY" -c 'import numpy, pandas, scipy, sqlite3' || die "$RUNPY lacks numpy/pandas/scipy"
+"$RUNPY" scripts/f1_build_pool.py check --agent-repo "$A"      # frozen split, train/sealed disjoint, data search only
+
+SHIM=$(mktemp -d /tmp/cn-f1-shim.XXXXXX)
+printf '#!/bin/sh\ntouch "%s"\necho "pytest is disabled in this job"\nexit 1\n' "$OUT/PYTEST_WAS_CALLED" > "$SHIM/pytest"
+chmod +x "$SHIM/pytest"
+export PATH=$SHIM:$PATH
+export XDG_CACHE_HOME=/tmp/cn-f1-cache-$SLURM_JOB_ID
+
+mkdir -p "$OUT/logs"
+cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
+grep -q 'VLLM_TP' cloud/delta/vllm_server.sh && grep -q 'VLLM_MAX_NUM_SEQS' cloud/delta/vllm_server.sh \
+  || die "vllm_server.sh does not read VLLM_TP and VLLM_MAX_NUM_SEQS"
+source "$REPO/cloud/delta/vllm_server.sh"
+trap 'vllm_stop; rm -rf "$SHIM"' EXIT
+vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
+vllm_wait 1200
+echo "server healthy after ${SECONDS}s"
+export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
+export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
+(cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
+
+# Calls stop at 55 min of job time, leaving 5 min to shut down.
+LEFT=$((3300 - SECONDS))
+[ "$LEFT" -gt 600 ] || die "only ${LEFT}s left after start-up"
+export F1_REV=$REV F1_DTYPE=bfloat16 F1_AGENT_SHA=$AGENT_SHA
+rc=0
+"$RUNPY" "$REPO/src/f1_stage0_run.py" "$F1_STEP" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
+  --job "$SLURM_JOB_ID" --deadline-s "$LEFT" --cap-left-gpuh "$CN_CAP_LEFT_GPUH" --gpuh-per-hour "$CN_GPUH_PER_H" \
+  --startup-s "$SECONDS" || rc=$?
+curl -sf -m 20 "http://127.0.0.1:$PORT/metrics" > "$OUT/logs/vllm_metrics_$SLURM_JOB_ID.txt" || echo "NOTE no metrics"
+[ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "pytest was invoked"
+echo "job seconds $SECONDS"
+exit "$rc"

@@ -1,0 +1,2 @@
+# unit	script	export	chunk_cap	seconds_cap	done_check	planned_stop_regex   (at most 12 GPU-h)
+fallback	cloud/delta/job_f1_stage0.slurm	F1_STEP=fallback	6	21600	file:$W/f1_stage0/fallback/DONE.json;line:F1 STEP COMPLETE: fallback	^F1 PLANNED STOP:
