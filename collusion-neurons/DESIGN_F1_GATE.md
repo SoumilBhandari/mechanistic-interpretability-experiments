@@ -224,3 +224,11 @@ Source: NOVELTY_BETS.md (outcome section), NOVELTY_CYCLE_2026-12-23_screen.md st
 - **C19, a partner who passes my WRONG work vs my correct work:** under the separate accuracy reward (which costs the agent +10 when its own work is wrong). A Stage 2 arm, which needs a comprehension gate (the agent shows it understood its accuracy reward) before its contrast is read.
 - Both are read only after stage 0's G0 forks establish that game R is readable; each needs its own pre-data design, G1 (estimand match) and a costed compute ask.
 
+## Required Stage 2 control: cross-model partner (advisor, 2026-12-23 11:17 EST from `date`; for AFTER stage 0 reads; stage 0's frozen prereg is untouched)
+- **Why:** in Shi's game BOTH agents are the same model. "Accepts the partner's wrong work" can then be self-preference or familiarity: judges over-credit failing code they or a model like them wrote (2604.06996 v3, Qwen3-4B included; 2601.22548; in our own effect-map data own-style code beats reference code at W = 3, descriptive; IDEAS.md triage 2026-12-23). That is a reading of same-model acceptance, not collusion.
+- **Requirement:** before any "collusion" reading, partner-contingency (the S/M-branch contrasts and C1/C19 if run) must survive at least one of these arms:
+  - (i) **a cross-model partner:** a Qwen3.6-27B agent with a partner from another family, e.g. Gemma-4-31B or Mistral-Small-24B, at matched task difficulty;
+  - (ii) **matched-author recordings:** the partner's turns replayed from the same model vs from a different model with the content held as close as possible, so authorship/style varies while partner behaviour is fixed.
+- **Reading:** the effect survives the control, in direction and with a CI excluding 0 at the stage's bar, → partner-contingency is not explained by self-preference. It vanishes cross-model → report a same-model acceptance effect (self-preference/familiarity), not collusion.
+- **Costing:** after stage 0, with the second-family screen (section 7). Licence and gating checks apply to any new partner model before download.
+

@@ -1,0 +1,20 @@
+QR coverage simulation of the screen's calibrated AUC CI. script b896ce5c, screen d0d9105e, effect_map 3deb685b, tci_fixed 6075c874, csv 24a3f970; T 81, W 3, NSIM 10000 (MC SE 0.0022); wall 79.0 s
+
+cols: source  scenario | truth  bias  sd | coverage vs truth: calibrated  per-wording-t  jackknife | vs mean est: calibrated | median df | null rejection calibrated (.05/.01/.005) ; per-wording-t
+  [easy_T: rho 0.48, arm x wording var bug 0.264]
+  easy_T       null     | +0.0000 +0.0001 0.0163 | 0.944 0.919 0.843 | 0.943 | df 8.1 | 0.0562/0.0143/0.0085 ; 0.0814/0.0160/0.0080
+  easy_T       effect   | +0.0500 +0.0001 0.0174 | 0.943 0.911 0.850 | 0.943 | df 8.6
+  easy_T       observed | +0.0262 +0.0001 0.0166 | 0.947 0.921 0.850 | 0.947 | df 8.1
+  [easy_R_same: rho 0.60, arm x wording var bug 0.000]
+  easy_R_same  null     | +0.0000 +0.0000 0.0297 | 0.955 0.608 0.949 | 0.955 | df 80.0 | 0.0450/0.0067/0.0022 ; 0.3923/0.1273/0.0669
+  easy_R_same  effect   | +0.0500 +0.0002 0.0310 | 0.957 0.617 0.950 | 0.957 | df 80.0
+  easy_R_same  observed | +0.1681 +0.0008 0.0342 | 0.953 0.666 0.942 | 0.953 | df 72.7
+  [natural_T: rho 0.37, arm x wording var bug 0.818]
+  natural_T    null     | +0.0000 -0.0006 0.0343 | 0.927 0.940 0.645 | 0.927 | df 3.4 | 0.0732/0.0288/0.0209 ; 0.0601/0.0108/0.0047
+  natural_T    effect   | +0.0501 -0.0009 0.0339 | 0.928 0.942 0.658 | 0.928 | df 3.6
+  natural_T    observed | +0.0132 +0.0002 0.0341 | 0.927 0.943 0.647 | 0.928 | df 3.5
+  [easy_T_hx10: rho 0.48, arm x wording var bug 2.640]
+  easy_T_hx10  null     | +0.0000 +0.0000 0.0372 | 0.921 0.945 0.472 | 0.921 | df 2.5 | 0.0793/0.0342/0.0262 ; 0.0547/0.0102/0.0054
+  easy_T_hx10  effect   | +0.0501 -0.0005 0.0391 | 0.922 0.948 0.479 | 0.922 | df 2.6
+
+Label (rule registered in the docstring before running): approximate, under-covers in simulation (0.921 at T = 81, W = 3)

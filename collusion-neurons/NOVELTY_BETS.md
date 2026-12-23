@@ -53,3 +53,4 @@ Cycle 2 runs 2026-12-23.
   - send ≤ 3 finalists straight to a full-text check, with the generator required to name the 2 closest papers it knows for each idea;
   - weight generation toward ideas that need OUR instruments (patching, the baseline identity, the fork estimand), where crowding is structurally lower.
 - **Files:** NOVELTY_CYCLE_2026-12-23.md and NOVELTY_CYCLE_2026-12-23_screen.md.
+- **Seed (2026-12-23, effect map, Qwen3-4B, W = 3, descriptive):** natural-bug AUC is below 0.5 in every arm (0.29–0.43). The model approves ITS OWN failing natural code more than the reference correct code. It's a possible self-preference signal in monitors. It needs a check that natural failing items aren't easier-looking by surface features (length/style), plus a W ≥ 17 follow-up.

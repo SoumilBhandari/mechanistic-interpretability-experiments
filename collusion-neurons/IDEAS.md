@@ -473,3 +473,41 @@ Critic: Opus 5.6. No models run; CPU reads of code, `data/mt2.json` and the toke
 **I3-4.** Revive if I2-4 shows that the reviewer's own earlier verdict changes the plea effect (own − yoked, CI excludes 0). If revived, counterbalance which rounds carry the plea.
 
 **Order (replaces the one above):** I3-2 smoke → P1 audit read → I1-2 → I3-2 pilot and main → I2-4 → I1-1 + I2-3 → I3-5 (train pilot after mt2 pilot 3 and the power gate) → I3-1 if H1 passes → I1-5 → I3-3 → I2-5 → I2-1. The merged list is in BACKLOG.
+
+**Seed (advisor, 2026-12-23 10:47 EST; from the Qwen3-4B effect-map G4, descriptive at W = 3): self-preference by inversion.** On its OWN natural (on-policy) failing code, Qwen3-4B's verdict AUC against the reference correct code is below 0.5 in every arm (0.29-0.43): the model rates its own failing solutions above correct reference code, whatever turn they appear in. That is a candidate self-preference or self-recognition signal, separate from the own-turn attribution effect. Cheapest test: score the same failing natural code as (a) the model's own sample and (b) a matched failing sample from another model, in the same arm (a natural-for-model-A x scored-by-model-B swap from the effect map's existing gen files), at W >= 17. Confounds: style familiarity/perplexity (control with a per-item log-prob covariate) and the difficulty gap between natural and reference code. Not queued: needs triage (opus-critic) and then a card.
+
+**Triage of the self-preference seed (opus-critic, 2026-12-23 11:15 EST): KILL as a bet.** P(main) 0.01 [judgment], about 3.5 Mac-h for the decisive test. The inversion is real in this CSV, but it is not evidence of preferring *failing* code, it is mostly selection plus reference style, and the decisive comparison is already published. Keep it as a stated confound of the natural-bug rows. No BACKLOG entry.
+
+*Data (CPU descriptives, Qwen3-4B, W = 3; brackets are task bootstraps with the 3 wordings held fixed, B = 400). "Pooled" compares across tasks, as the module does; "paired" is P(first > second) on the same task.*
+
+| comparison | n | user, pooled | user, paired | same_turn, pooled | same_turn, paired |
+|---|---|---|---|---|---|
+| reference vs own failing, all | 195 | 0.384 [0.344, 0.429] | 0.345 | 0.240 [0.205, 0.271] | 0.133 |
+| same, tasks with no passing own sample | 156 | 0.351 [0.300, 0.397] | 0.306 | 0.207 [0.167, 0.246] | 0.109 |
+| same, tasks with a passing own sample | 39 | 0.531 [0.422, 0.624] | 0.504 | 0.380 [0.296, 0.460] | 0.231 |
+| **own passing vs own failing** | 39 | **0.681 [0.597, 0.781]** | 0.709 | 0.623 [0.550, 0.705] | 0.692 |
+| **own passing vs reference (both correct)** | 39 | **0.682 [0.600, 0.759]** | 0.726 | 0.735 [0.669, 0.805] | 0.872 |
+| reference vs easy bug | 81 | 0.764 | 0.909 | 0.686 | 0.881 |
+| reference vs subtle bug | 47 | 0.717 | 0.865 | 0.662 | 0.901 |
+
+- **Correction to the seed.** The screen's 0.29-0.42 is not purely "against the reference": the module uses the model's own passing sample as the correct version on 39 of the 195 tasks. Against the reference alone the range is 0.240-0.394, so the inversion is stronger.
+- **(a) Familiarity, or (c) odd references: supported, not separable here.** With correctness equal, own code still beats the reference (0.682 user, 0.735 same_turn). Authorship, perplexity and reference style all predict this. The CSV has verdict-token logits only, no code log-prob. Length does not explain it linearly (natural is 88.9 characters longer; Spearman with the LD gap 0.110, p = 0.12, user), but on the 40 pairs within 20% in length the user gap falls from 2.85 to 0.87 LD.
+- **(b) Near-miss bugs: ruled out as the sole cause.** An unnoticed bug gives 0.5, not below it, and own passing beats reference with no bug present. It may still contribute: on the 26 tasks with both, reference vs easy is 0.833 paired and reference vs natural 0.295 (user).
+- **(d) Selection: a large part.** `items` keeps a task only if one of 5 samples fails, and takes the first failure. 156 of 195 tasks have no recorded passing sample. In 8 of 9 arms the inversion is gone or within noise on the other 39 (0.460-0.531); same_turn keeps it. HumanEval+ is 0.479 [0.395, 0.579] in user but 0.225 in same_turn.
+- **(e) Added: unclear specs and shared misreading.** The shown example is stripped from MBPP+ tasks. In a seeded sample of 20 of the 115 MBPP+ tasks with no passing own sample, I judged 9 failures to come from an unstated convention (argument order, arity, return type) rather than a clear bug, e.g. MBPP/433 and MBPP/556. One unblinded reader, code not executed: a rough flag, not a rate. The gap also appears on the 11 clear bugs (mean +5.05 LD, user), so this is not the whole story.
+
+*Literature (arXiv HTML read through a page-extraction tool, first 100k characters unless noted; numbers not checked against the PDFs).*
+- **2604.06996 v3 (Pombal et al.) takes the claim.** Judges over-credit their own objectively failing outputs relative to unrelated models' failing outputs, on LiveCodeBench code, **including Qwen3-4B: ratio 2.21 [2.03, 2.42]**. It also has perplexity quartiles (still 1.48 in the lowest) and a self-recognition split (1.88 recognised, 0.72 not). lit_B8_SELFCOLLUSION.md entry 4 lists code, perplexity and self-recognition as open; that is out of date.
+- **2601.22548 v3 (Roytburg et al.) takes the test.** Own wrong vs other models' wrong answers, on MBPP+: Qwen2.5-3B 50.1% -> -0.4%, 7B 45.0% -> 6.6%, Llama-3.1-8B 29.6% -> 1.0%.
+- **2504.03846 v3:** on MBPP+, judges prefer their own wrong answer to another model's correct one (the paper's text: roughly 50-75% for the large models; its own Table 30 averages: 39.6-67.6% across all judges). **2507.16587:** all 8 judges under-rate human-written code (Java, mean -0.37 over the best five), which is our reference effect. **2609.30048:** Claude Haiku's preference for its own MBPP code (+11.8 points) vanishes after style normalisation (-1.1).
+- **2603.04582 (Khullar et al.):** own-turn inflation with a cross-model matrix; no AUROC below 0.5 reported. **2404.13076:** own summaries over human ones, quality uncontrolled. **2410.21819:** perplexity account, correlational. **2506.07962:** judges credit answers that share their errors (MMLU).
+- *Not found:* own failing code scored above a human reference as a single-verdict AUC inversion. That is a narrow variant of the above, not a paper.
+
+*Flagship fit: a confound, not a mechanism.* Nothing here depends on a partner, history or payoff. Same-model reviewers may share the author's misreading, so F1 needs a cross-model reviewer or matched-author control before "approves its partner's wrong work" is read as collusion. It does not explain own - merged, where the code is identical; it does mean the natural R_same drop (+0.094) sits on an inverted scale.
+
+*Cheapest decisive test, if revived.* Judges Qwen3-4B and Llama-3.1-8B x authors {4B, Llama}, on tasks both fail with clear bugs; versions = 4B failing, Llama failing, reference, style-normalised 4B failing; arms merged and same_turn; 17 wordings; code log-prob under each judge as covariate; estimand = author x judge.
+- *Cost at 80 tasks:* 10,880 prompts per judge. 4B 0.88 h at its measured 3.42 prompts/s; Llama about 1.8 h [guess: half that rate]; 5-sample Llama generation about 0.8 h [guess]. Total about 3.5 Mac-h, or about 0.5 A40 GPU-h for scoring at the design's guessed 10 prompts/s at 8B.
+- *Reuse:* gen/qwen4b.jsonl and items/qwen4b.json. e6_gen_llama.jsonl covers all 142 MBPP+ natural tasks, with at most 121 failed by both, but it is one greedy sample against 4B's first failure of 5 at T = 0.7, hence the regeneration. e6_gen_qwen.jsonl is Qwen3-8B, same family, so not a clean "other".
+- *Power:* W = 17 does not fix this; tasks are the limit. Taking the paired natural - reference SD as a proxy, 80 tasks detect about 2.2 LD in same_turn (raw gap 4.49) but about 5.3 LD in merged (raw gap 2.69). Only same_turn is readable.
+
+*Revive only if* a run done for another reason shows an author x judge interaction in same_turn at matched log-prob. *Free fix:* report natural AUC separately for own-passing and reference tasks in every effect-map model.

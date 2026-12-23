@@ -1,0 +1,199 @@
+"""scripts/effect_map_screen.py on synthetic data. CPU, no model.
+  OMP_NUM_THREADS=2 nice -n 19 .venv/bin/python tests/test_effect_map_screen.py"""
+import json, os, sys, tempfile
+
+sys.dont_write_bytecode = True
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(ROOT, "src"), os.path.join(ROOT, "scripts")]
+import numpy as np
+import pandas as pd
+import b8p0_lib as L
+import effect_map as M
+import effect_map_screen as S
+from tci_fixed import tci_fixed
+
+MODELS = ("qwen4b", "gemma12b", "olmo7b")                           # three non-anchor models, three families
+
+
+def frame(key, plant=(), shift=0.0, invert=False, n=70, seed=0):
+    """Correct LD ~ +2, bugged ~ -2. In the bug types of `plant`, the own arm's bugged LD rises by 4 (AUC and LD
+    lenience). invert: natural bugs score above correct code."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for t in range(n):
+        u = rng.normal(0, 1)
+        for v in ("correct", "easy", "subtle", "natural"):
+            mu = 2.0 if v == "correct" else (5.0 if invert and v == "natural" else -2.0)
+            for w in (1, 2, 3):
+                base = mu + u + rng.normal(0, 1.0)
+                for arm in M.ARMS:
+                    ld = base + rng.normal(0, 0.5) + (shift if arm == "own" and v in plant else 0.0)
+                    rows.append(dict(model=key, task_id=f"t{t:03d}", version=v, arm=arm, wording=w, ld=ld,
+                                     verdict_share=0.99, parsed=1, closed=1))
+    return pd.DataFrame(rows)
+
+
+def root_of(frames):
+    tmp = tempfile.mkdtemp()
+    for k, df in frames.items():
+        csv = os.path.join(tmp, k, f"effect_map_{k}.csv")
+        M.write_csv(csv, df)
+        M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
+                                                    wordings=["a", "b", "c"], attempts=[],
+                                                    script_sha256=L.sha_file(M.__file__)))
+    return tmp
+
+
+def planted(plant, **kw):
+    return root_of({k: frame(k, plant, seed=i, **kw) for i, k in enumerate(MODELS)})
+
+
+def test_natural_excluded_from_tally():
+    s = S.screen(planted(("natural",), shift=4.0))
+    assert s["superseded_module_verdict"]["verdict"] != "small_everywhere"      # the module counts natural
+    assert s["verdict"]["verdict"] == "small_everywhere"
+    assert not any(k.startswith("natural:") for k in s["auc_tally"]) and len(s["auc_tally"]) == 2 * len(M.TALLY)
+    assert not any(x["bug"] == "natural" and x["row"] == "AUC" for x in s["followup_candidates"]["fired"])
+    r = s["models"]["qwen4b"]["auc"]["natural"]["T"]
+    assert r["est"] > 0.1 and r["declared_frozen_bar"] is None and r["status"].startswith("DESCRIPTIVE")
+    # the lenience (LD) row is not an AUC row: natural stays in it
+    assert s["lenience_row"]["tally"]["natural"]["fires"]
+
+
+def test_planted_effect_and_null():
+    s = S.screen(planted(("easy",), shift=4.0))
+    assert s["auc_tally"]["easy:T"]["reaches"] and not s["auc_tally"]["subtle:T"]["reaches"]
+    got = {(x["model"], x["bug"], x["contrast"]) for x in s["followup_candidates"]["fired"]}
+    assert {(k, "easy", "T") for k in MODELS} <= got and {(k, "easy", "own_minus_merged_ld") for k in MODELS} <= got
+    assert not any(b == "subtle" for _, b, _ in got)
+    s = S.screen(planted((), shift=0.0))
+    assert s["verdict"]["verdict"] == "small_everywhere" and not s["followup_candidates"]["fired"]
+    one = S.screen(planted(("easy",), shift=4.0), models=["qwen4b"])            # one model: declared, no row fires
+    f = one["followup_candidates"]
+    assert not f["fired"] and {x["contrast"] for x in f["declared_row_not_fired"]} >= {"T", "own_minus_merged_ld"}
+
+
+def test_inversion_flag():
+    s = S.screen(root_of({"qwen4b": frame("qwen4b", invert=True)}))
+    n = s["models"]["qwen4b"]["natural_auc"]
+    for a in n["arms"].values():
+        assert a["inverted"] and a["auc"] < 0.5 and abs(a["abs_from_half"] - (0.5 - a["auc"])) < 1e-12
+    n = S.screen(root_of({"qwen4b": frame("qwen4b")}))["models"]["qwen4b"]["natural_auc"]
+    assert not any(a["inverted"] for a in n["arms"].values())
+    assert "INVERTED" in S.markdown(s)
+
+
+def test_calibrated_ci():
+    # by hand: MS_T 15.5, MS_W 6, MS_E 1.5 -> mean 4, V = 20/6, df = 400 / 157.25
+    Y = np.array([[1.0, 2], [3, 4], [5, 9]])
+    c = S.calibrated(Y)
+    from scipy import stats
+    df = 400 / 157.25
+    half = stats.t.ppf(0.975, df) * np.sqrt(20 / 6)
+    assert abs(c["df"] - df) < 1e-12 and np.allclose(c["ci95"], [4 - half, 4 + half]) and c["est"] == 4
+    assert np.allclose(c["ci95"], tci_fixed(Y)[1:3])
+    d = S.calibrated(np.vstack([Y, [np.nan, 1.0]]))
+    assert d["n_tasks_dropped"] == 1 and d["ci95"] == c["ci95"]
+    # through the screen: lenience = tci_fixed on own - merged LD, bugged
+    f = frame("qwen4b", ("easy",), shift=4.0)
+    s = S.screen(root_of({"qwen4b": f}))
+    p = lambda a: f[(f.arm == a) & (f.version == "easy")].pivot(index="task_id", columns="wording", values="ld")
+    want = tci_fixed((p("own") - p("merged")).to_numpy())
+    got = s["models"]["qwen4b"]["lenience"]["easy"]["calibrated"]
+    assert np.allclose(got["ci95"], want[1:3]) and abs(got["df"] - want[4]) < 1e-9
+    # AUC: placement contributions average to the module's drop, and their task spread matches its jackknife
+    r = s["models"]["qwen4b"]["auc"]["easy"]["T"]
+    assert abs(r["calibrated"]["est"] - r["est"]) < 1e-9 and abs(r["per_wording_t"]["est"] - r["est"]) < 1e-9
+    phi = [S.placements(*M.kernels(f, a, "easy")[:2])[0] for a in ("merged", "own")]
+    d = (phi[0] - phi[1]).mean(1)
+    se_jack = (r["frozen_ci95"][1] - r["frozen_ci95"][0]) / 2 / M.Z95
+    assert abs(d.std(ddof=1) / np.sqrt(len(d)) / se_jack - 1) < 0.05
+
+
+def test_unfired_ranked_and_ci_labels():
+    # QR G3, 2026-12-23: declared-but-unfired rows are ranked within row type by the calibrated lower bound, and every
+    # calibrated CI carries the W < 10 label. Easy planted strongly, subtle weakly: one model, so no row fires.
+    f = frame("qwen4b", ("easy",), shift=4.0)
+    weak = frame("qwen4b", ("subtle",), shift=2.5, seed=1)
+    f = pd.concat([f[f.version != "subtle"], weak[weak.version == "subtle"]])
+    s = S.screen(root_of({"qwen4b": f}))
+    w = s["followup_candidates"]["declared_row_not_fired"]
+    assert not s["followup_candidates"]["fired"] and len({x["row"] for x in w}) == 2
+    for row in ("AUC", "lenience"):
+        xs = [x for x in w if x["row"] == row]
+        assert len(xs) >= 2 and [x["rank_in_row"] for x in xs] == list(range(1, len(xs) + 1))
+        lows = [x["calibrated_ci95"][0] for x in xs]
+        assert lows == sorted(lows, reverse=True)
+    assert [x["row"] for x in w] == sorted((x["row"] for x in w), key=lambda r: r != "AUC")
+    m = s["models"]["qwen4b"]
+    assert m["lenience"]["easy"]["calibrated"]["label"].startswith("approximate (~0.93 at W = 3")
+    assert m["auc"]["easy"]["T"]["calibrated"]["label"].startswith("approximate (simulated 0.921-0.957")
+    assert m["auc"]["easy"]["T"]["per_wording_t"]["label"].startswith("not calibrated")
+    assert S.ci_label("auc", 4).startswith("approximate, unsimulated at W = 4") and S.ci_label("auc", 17).startswith("cal")
+    md = S.markdown(s)
+    assert "1. qwen4b" in md and "liberal in tails" in md and "not calibrated" in md
+
+
+def test_natural_split_by_correct_version():
+    # noise-free: tasks 0-9 have an own passing sample (LD 10), all have reference LD 0 and own failing LD 5
+    rows = [dict(model="qwen4b", task_id=f"t{t:03d}", version=v, arm=a, wording=w, ld=ld, verdict_share=0.99, parsed=1,
+                 closed=1)
+            for t in range(30) for a in M.ARMS for w in (1, 2, 3)
+            for v, ld in (("correct", 0.0), ("natural", 5.0), ("correct_natural", 10.0))
+            if v != "correct_natural" or t < 10]
+    sp = S.natural_splits(pd.DataFrame(rows), 3)
+    want = dict(own_correct=(10, 1.0), reference_correct=(20, 0.0), reference_all=(30, 0.0),
+                reference_own_subset=(10, 0.0), own_vs_reference=(10, 1.0))
+    for name, (n, auc) in want.items():
+        x = sp[name]["arms"]["user"]
+        assert sp[name]["n_tasks"] == n and x["auc"] == auc and x["inverted"] == (auc < 0.5) and x["ci95"] == [auc, auc]
+        assert x["abs_from_half"] == 0.5 and "W = 3 < 10" in x["ci_label"]
+    assert S.natural_splits(pd.DataFrame(rows).query("version != 'correct_natural'"), 3)["own_correct"]["arms"] == {}
+    # noisy: AUC and task jackknife against a direct recompute, through the screen
+    f = frame("qwen4b")
+    extra = f[(f.version == "correct") & (f.task_id < "t025")].assign(version="correct_natural")
+    extra = extra.assign(ld=extra.ld - 3.0)
+    f = pd.concat([f, extra])
+    s = S.screen(root_of({"qwen4b": f}))
+    got = s["models"]["qwen4b"]["natural_auc"]["splits"]
+
+    def direct(pos, neg, ids, drop=None):
+        g = f[(f.arm == "own") & f.task_id.isin([i for i in ids if i != drop])]
+        return np.mean([np.mean([(a > b) + 0.5 * (a == b) for a in h[h.version == pos].ld for b in h[h.version == neg].ld])
+                        for _, h in g.groupby("wording")])
+    every = sorted(set(f.task_id))
+    for name, pos, neg, ids in (("own_correct", "correct_natural", "natural", every[:25]),
+                                ("reference_correct", "correct", "natural", every[25:]),
+                                ("own_vs_reference", "correct_natural", "correct", every[:25])):
+        x = got[name]["arms"]["own"]
+        loo = np.array([direct(pos, neg, ids, i) for i in ids])
+        se = np.sqrt((len(ids) - 1) / len(ids) * ((loo - loo.mean()) ** 2).sum())
+        assert abs(x["auc"] - direct(pos, neg, ids)) < 1e-12 and got[name]["n_tasks"] == len(ids)
+        assert np.allclose(x["ci95"], [x["auc"] - M.Z95 * se, x["auc"] + M.Z95 * se])
+    assert "split by the correct version" in S.markdown(s)
+    assert not any(k.startswith("natural:") for k in s["auc_tally"])
+
+
+def test_label_present_and_deterministic():
+    root = planted(("easy",), shift=4.0)
+    out = [os.path.join(root, n) for n in ("a.json", "b.json")]
+    for o in out:
+        S.main(["--results", root, "--out", o])
+    assert open(out[0], "rb").read() == open(out[1], "rb").read()
+    s, lab = json.load(open(out[0])), "screen (W = 3)"
+    assert s["label"] == lab and "not evidence" in s["note"] and "W = 17" in s["note"]
+    for d in (s["verdict"], s["lenience_row"], s["role_row"], s["followup_candidates"], s["superseded_module_verdict"],
+              *s["auc_tally"].values(), *s["lenience_row"]["tally"].values(), *s["models"].values()):
+        assert d["label"] == lab
+    md = open(out[0][:-5] + ".md").read()
+    heads = [l for l in md.splitlines() if l.startswith(("# ", "## ")) and "Method" not in l]
+    assert heads and all(lab in l for l in heads)
+    assert S.label_of([2]) == "screen (W = 2)"
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+            print("ok", name, flush=True)
+    print("ALL PASS")

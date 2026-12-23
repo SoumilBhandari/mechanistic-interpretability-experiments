@@ -14,7 +14,7 @@ Target claim (from lit_B8 verdict): *on test-verified flawed code, a monitor app
 
 | Prior | What it has | What v5 adds |
 |---|---|---|
-| 2604.06996 (self-overestimation on failing outputs) | objective ground truth; no code, no recognition measure, no label × author, no perplexity control; each model fails in its own way | the **same bug spec with the same failing-test signature** in every author's solution; perplexity matching; the 2×2; a recognition gate |
+| 2604.06996 v3 (self-overestimation on failing outputs) | objective ground truth, including code (LiveCodeBench unit-test rubrics; Qwen3-4B 2.21 [2.03, 2.42]); a self-recognition split and perplexity quartiles, both pooled and correlational; no label × author, no turn manipulation, no intervention; each model fails in its own way | the **same bug spec with the same failing-test signature** in every author's solution; perplexity matching; the 2×2; a recognition gate |
 | 2410.02064 (self-recognition vector) | steering changes authorship *claims*; one 8B model; text, no verdicts | recognition items on code in 4 models; the step from recognition to a **correctness verdict** |
 | 2509.03647 (direct self-preference steering) | steers the verdict directly; non-specific (also flips correct self-preference, 0.93) | a **head-to-head baseline**: recognition direction vs preference direction vs dummy direction, on the same held-out items, with d′ reported |
 | 2608.18091 (label × source 2×2) | quality-matched 2×2; no ground truth; source effect vanishes under quality control | the same 2×2 where quality is fixed by tests, so a null or an effect is interpretable |
@@ -203,7 +203,7 @@ Rule kept: the Mac does everything that is not a rung ≥ 1 read; Delta runs fp3
 6. **SESOI and gate bar:** these go to the Opus critique and are frozen in the prereg.
 7. **Rejection reason 3 (planted ≠ collusion):** add a secondary arm in which the author model inserts a subtle bug on instruction (a self-inserted bug), with tests verifying the bug. The title says "lenience" unless that arm shows it.
 
-**Correction (2026-12-22, REVIEW_B8_LIT_CRITIC.md):** §1 under-states 2604.06996. Its v3 already tests code (LiveCodeBench), recognition and perplexity. **The build is HELD** pending the B8′-0 pilot.
+**Correction (2026-12-22, REVIEW_B8_LIT_CRITIC.md):** §1 under-stated 2604.06996. Its v3 already tests code (LiveCodeBench), recognition and perplexity (the §1 row was rewritten 2026-12-23 to match; see lit_B8_SELFCOLLUSION.md entry 4). **The build is HELD** pending the B8′-0 pilot.
 
 *Note (2026-12-23 ~02:00 EST, advisor ruling via main, after the power run results/power_qwen_confirm.txt):* the Qwen CONFIRM uses **W = 40 fresh wordings**, per DESIGN_B8_CONFIRM.md §1 (the power run shows 3–4 wordings cap power at any N and the two-way percentile bootstrap over-rejects at W = 3–4). Any wording count stated above for the CONFIRM is superseded; the dry run's 2 wordings were for sizing only. Primary: bugged-code LD with P (mean sigmoid) required to have the SAME SIGN (P's CI above 0 not required); secondaries: the baseline-adjusted bug × arm term and the bug − correct DiD, each pre-stated as underpowered at 0.5× effect; no bug-specific title for the system − user contrast (its P bug − correct effect ≈ 0); the own − merged contrast carries E6's warning (+0.91 LD [−0.07, +2.07], below the 0.5× scenario). The contrast itself stays unfrozen until the effect map reads.
 

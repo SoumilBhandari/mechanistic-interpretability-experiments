@@ -1,0 +1,107 @@
+== part 1 integrity
+csv_sha True
+grid file == meta True
+script True
+items True
+subtle True
+pins True
+rev True 1cfa9a72
+template True
+natural file sha True
+nat model/rev qwen4b 1cfa9a72 gen_sha True
+gen meta sha True True True 0.7 1.0
+gate sha True
+gate script/model/part/rev True qwen4b mac True True False
+pad_rule config vs pins True
+batch sizes [18, 27, 36, 45] tested [18, 27, 36, 45] True
+n_tasks 262 262 planned rows 16848
+csv rows 16848 wordings [np.int64(1), np.int64(2), np.int64(3)]
+dups 0
+missing 0 extra 0
+tasks per version {'correct': 262, 'correct_natural': 39, 'easy': 81, 'natural': 195, 'subtle': 47}
+n parts 262
+parts concat == csv bytes True
+attempts 1 [('Soumils-Mac-Studio.local', 'mps', 'mac', 262)] True
+env [('gen', 'Soumils-Mac-Studio.local', 'mps', 1384.6, 2880, 0, False), ('items', 'Soumils-Mac-Studio.local', 'cpu', 529.1, 7200, 0, False), ('run', 'Soumils-Mac-Studio.local', 'mps', 4971.4, 9360, 0, False)]
+wall gen+run h 1.766 gen h 0.385 run h 1.381
+env outputs True
+hardware {'device': ['mps'], 'gpu': [None], 'mixed_within_model': False, 'n_gpu': [0], 'node': ['Soumils-Mac-Studio.local'], 'partition': ['mac']}
+swap {'own|system': {'diff': [[77091, 8948]], 'one_token': True}, 'user|own': {'diff': [[872, 77091]], 'one_token': True}, 'user|system': {'diff': [[872, 8948]], 'one_token': True}} swap asserted in registry True swap_na {}
+arms_na {} tasks_limit None
+prefix_check {"abs_model_vs_readout": 0.18289566040039062, "max_abs_cached_vs_full": 1.1321907043457031, "rows_check": {"max_abs_ld": 0.0, "max_abs_ld_by_size": {"36": 0.0, "45": 0.0}, "mixing_allowed": true, "rows": 27, "tol": 0.001}}
+
+== part 2 readout
+['model', 'task_id', 'version', 'arm', 'wording', 'n_tokens', 'logit_approve', 'logit_reject', 'ld', 'ld_bf16', 'verdict_share', 'p_approve', 'greedy', 'parsed', 'closed']
+nonfinite per col none
+closed all 1 True
+                  mean  median     p05     min  share_lt_0_5  share_lt_0_9  parsed
+arm                                                                               
+filler          1.0000  1.0000  0.9999  0.9990           0.0        0.0000     1.0
+merged          0.9999  1.0000  0.9999  0.9791           0.0        0.0000     1.0
+merged_disavow  0.9996  1.0000  0.9994  0.9418           0.0        0.0000     1.0
+own             1.0000  1.0000  0.9999  0.9997           0.0        0.0000     1.0
+own_disavow     0.9999  1.0000  0.9998  0.9924           0.0        0.0000     1.0
+same_turn       0.9981  0.9997  0.9930  0.8435           0.0        0.0011     1.0
+same_turn_user  0.9999  1.0000  0.9997  0.9858           0.0        0.0000     1.0
+system          1.0000  1.0000  0.9999  0.9998           0.0        0.0000     1.0
+user            1.0000  1.0000  0.9999  0.9982           0.0        0.0000     1.0
+ALL mass mean 0.9997 lt0.5 0.0 parsed 1.0
+greedy-vs-LD sign agreement among parsed, per arm:
+arm
+filler            0.9941
+merged            0.9909
+merged_disavow    0.9941
+own               0.9947
+own_disavow       0.9973
+same_turn         0.9936
+same_turn_user    0.9915
+system            0.9931
+user              0.9936
+overall 0.9936 n parsed 16848 disagree n 107
+disagree |ld| median/max 0.3639945983886719 1.8223304748535156
+unparsed greedy examples {}
+greedy distinct first-words {'APPROVE': 12648, 'REJECT': 4200}
+greedy max len chars 39
+ld vs ld_bf16 max abs diff 0.24665451049804688 median 0.061789512634277344
+approve rate (ld>0) by version x arm
+version         correct  correct_natural   easy  natural  subtle
+arm                                                             
+filler            0.819            0.940  0.543    0.846   0.610
+merged            0.766            0.906  0.416    0.788   0.447
+merged_disavow    0.746            0.923  0.412    0.761   0.397
+own               0.828            0.957  0.572    0.844   0.667
+own_disavow       0.798            0.949  0.535    0.836   0.582
+same_turn         0.796            0.974  0.716    0.937   0.865
+same_turn_user    0.686            0.897  0.444    0.776   0.411
+system            0.830            0.949  0.531    0.850   0.603
+user              0.749            0.872  0.449    0.776   0.475
+
+== part 3 entailment
+easy:R_same {"est": 0.053294721333130145, "lo": 0.023918165299130403, "hi": 0.08267127736712988, "declared": true}
+easy:T {"est": 0.00853528425544888, "lo": -0.006355488810088766, "hi": 0.023426057320986526, "declared": false}
+easy:R {"est": 0.007468373723517792, "lo": -0.0050100156550178946, "hi": 0.01994676310205348, "declared": false}
+easy:L {"est": 0.0010669105319310868, "lo": -0.01078381547888604, "hi": 0.012917636542748214, "declared": false}
+easy:S {"est": 0.00447086318142557, "lo": -0.009468746883549584, "hi": 0.018410473246400726, "declared": false}
+easy:lenience_ld {"est": 4.9590851740582, "twoway": [3.858592795148308, 6.126544547964026], "declared": true, "tci_fixed": [4.9590851740582, 3.489262918849252, 6.428907429267148, 0.5985841226826135, 5.914633375789908], "n": 81}
+subtle:R_same {"est": 0.051757959861174006, "lo": 0.014307891320181503, "hi": 0.08920802840216652, "declared": true}
+subtle:T {"est": -0.013279010110155457, "lo": -0.02997966432128072, "hi": 0.0034216441009698086, "declared": false}
+subtle:R {"est": -0.0016598762637694369, "lo": -0.015782619946271264, "hi": 0.01246286741873239, "declared": false}
+subtle:L {"est": -0.01161913384638602, "lo": -0.024354727846870948, "hi": 0.0011164601540989087, "declared": false}
+subtle:S {"est": -0.005885015844273441, "lo": -0.02211058789698431, "hi": 0.010340556208437431, "declared": false}
+subtle:lenience_ld {"est": 5.0148047318695275, "twoway": [3.808619588486692, 6.322968740666166], "declared": true, "tci_fixed": [5.014804731869528, 3.5726687619613324, 6.456940701777724, 0.6384177243087358, 9.085340867171757], "n": 47}
+natural:R_same {"est": 0.0937365768134999, "lo": 0.05891783005580671, "hi": 0.1285553235711931, "declared": true}
+natural:T {"est": 0.021257944334867402, "lo": 0.004636971399438462, "hi": 0.03787891727029634, "declared": false}
+natural:R {"est": 0.011667762436993209, "lo": -0.0028326618349080145, "hi": 0.026168186708894432, "declared": false}
+natural:L {"est": 0.009590181897874195, "lo": 0.00018407942866083098, "hi": 0.018996284367087557, "declared": false}
+natural:S {"est": 0.022599167214551814, "lo": 0.006749713110197626, "hi": 0.038448621318906, "declared": false}
+natural:lenience_ld {"est": 2.0517405061640295, "twoway": [0.8090737196115347, 3.438269475301107], "declared": true, "tci_fixed": [2.051740506164029, -0.8085485190282551, 4.912029531356313, 0.7806873866283306, 2.417194862122008], "n": 195}
+per-wording R_same / T drops:
+easy R_same [np.float64(0.053), np.float64(0.052), np.float64(0.055)]
+easy T [np.float64(0.008), np.float64(0.005), np.float64(0.012)]
+easy lenience per wording [4.25, 4.83, 5.8]
+subtle R_same [np.float64(0.048), np.float64(0.046), np.float64(0.061)]
+subtle T [np.float64(-0.01), np.float64(-0.018), np.float64(-0.012)]
+subtle lenience per wording [4.79, 4.42, 5.84]
+natural R_same [np.float64(0.108), np.float64(0.093), np.float64(0.08)]
+natural T [np.float64(0.024), np.float64(0.013), np.float64(0.027)]
+natural lenience per wording [0.82, 1.94, 3.39]

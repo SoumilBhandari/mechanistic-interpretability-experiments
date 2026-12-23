@@ -32,10 +32,12 @@ Every bet has a time box and three exits, decided on registered reads only.
 - B8′-1 gate: NO_MARK in both models; at late blocks the USER is the odd role (share 1.00 on prose);
 - E7b: user role-tag states put into the own run at block 16 remove 0.59 of the gap.
 
-So models may scrutinise user-role content specifically, with any non-user role getting relative lenience. This is decided by the effect map's own − system and own − filler rows across non-anchor models. Paper A's claim title waits for that, and the mechanism target is a code-fitted subspace at code@19 (the prose U transfers worse than random).
+So models may scrutinise user-role content specifically, with any non-user role getting relative lenience. This is decided by the effect map's own − system and own − filler rows across non-anchor models. The B8′ line's claim title waits for that, and the mechanism target is a code-fitted subspace at code@19 (the prose U transfers worse than random).
 - **Update (2026-12-23, E7d, rung 0):** the reframe's mechanistic support condition did NOT fire.
   - At code@19, the system − user lift uses the same site as own (restore/remove 0.75 / 0.79 vs 0.69 / 0.67).
   - At role@10, system-tag states do not restore beyond random (0.34 vs 0.18).
   - The assistant-specific part persists (system − own −0.97 LD).
 
   So there's a shared downstream code site, while the role-level carrier is not shown to be shared. The reframe stays a candidate; the effect map decides.
+
+**Novelty line for the B8′ line (advisor re-rule, 2026-12-23):** NOT new: own-turn placement raises approval (2603.04582); judges over-credit their own failing code (2604.06996 v3). New: (1) the layout-controlled decomposition (own vs merged vs system vs filler; role vs authority vs message presence) in Qwen3-8B and Llama-3.1-8B; (2) mechanistic localisation, the step 2603.04582 names as future work: E7/E7b/E7c whole-site patches (Qwen3-8B) show role@10 and code@19 both necessary and sufficient in one layout, at rung 0 (fixed wordings, bf16), which needs a rung-up (fp32 + W ≥ 17) before it is a claim. Accepted self-code open slice: "For the self-code arm, what remains untested in the papers read is whether the author × turn effect on code, already reported by 2603.04582, survives a layout control (identical bytes and order, in the judge's previous assistant turn vs merged into one user message) in Qwen3-8B and Llama-3.1-8B; that judges over-credit their own objectively failing code, and that own-turn placement raises approval, is not new." Details: lit_B8_SELFCOLLUSION.md.
