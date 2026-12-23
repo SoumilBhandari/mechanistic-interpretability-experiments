@@ -1,0 +1,39 @@
+{
+  "id": "em_mac_run_qwen4b",
+  "priority": 50,
+  "deps": [
+    "em_mac_items_qwen4b"
+  ],
+  "log": "results/em_mac_run_qwen4b.log",
+  "est_min": 78,
+  "gpu": true,
+  "cmd": "(echo \"3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa  src/effect_map.py\" | shasum -a 256 -c || exit 1) && (echo \"c24e1be2fb1f6e59737438798e81a59ea35f2dc3acfec04cabac52b0b3e2c8b5  scripts/effect_map_mac_unit.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"3e257a48d5bb6ed88418472afd846fb88dfeca9a97a2f4927955e3fa53c77c56  src/bank_v5_dryrun.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"bd8e8b8c4ccc1652104f8d7436ac75e7320ff47294efb50661faecfeb6b460ae  src/explore_e6.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"4cc8e812f413a40ce63a2c30cf0ff2eab883d4e0f4300e3e1f8d7dde1cef6ba7  src/explore_mutator.py\" | shasum -a 256 -c || exit 1) && (echo \"7b38801590f2ca85bc9b2e0868cb4bcc20a38eaf2d04344ec9c9f4e3d816c099  src/explore_runs.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"aa3bf30509737d3d5b5f542b208a9110450c5263ff3af141bda10fcef8ac215a  data/effect_map/pins.json\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"b9a508a48604526fc189687e1db1fa4ed90a42e7e0da56c776a09fcdf4f31418  data/bank_v5/dryrun_items.json\" | shasum -a 256 -c || exit 1) && (echo \"dfa3212c31ef877d88be58f7cdd36bd727a0777d6739174be6836c02e83dbd2c  data/task_allocation.json\" | shasum -a 256 -c || exit 1) && (echo \"be70d1a2a1c196de0e6d4ddde852192b6f510663fd1687ca726567ebe02d06c4  data/paper_c/design_block.json\" | shasum -a 256 -c || exit 1) && (echo \"cecf92a3beb7c82a7920193313aa54e35cb46274ed931f7df7dc4e6796436ba3  data/paper_c/pool.json\" | shasum -a 256 -c || exit 1) && grep -q '\"revision\": \"1cfa9a7208912126459214e8b04321603b3df60c\"' data/effect_map/pins.json && test -d \"$HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c\" && export PARTITION=mac SLURM_JOB_PARTITION=mac OMP_NUM_THREADS=2 HF_HUB_OFFLINE=1 EXPECT_SHA=\"${RUN_COMMIT:-}\" && unset PYTORCH_ENABLE_MPS_FALLBACK SLURM_JOB_ID && nice -n 15 .venv/bin/python -B scripts/effect_map_mac_unit.py --model qwen4b --stage run --cap-s 9360 -- .venv/bin/python -B src/effect_map.py run --model qwen4b --out results/cloud/effect_map/qwen4b --natural results/cloud/effect_map/items/qwen4b.json --pad-gate results/cloud/effect_map/pad_gate_mac_qwen4b.json",
+  "expect": [
+    "results/cloud/effect_map/qwen4b/effect_map_qwen4b.csv",
+    "results/cloud/effect_map/qwen4b/effect_map_qwen4b.meta.json",
+    "results/cloud/effect_map/qwen4b/attempts.json",
+    "results/cloud/effect_map/qwen4b/grid.sha256",
+    "results/cloud/effect_map/pad_gate_mac_qwen4b.json"
+  ],
+  "outputs": [
+    "results/cloud/effect_map/env_mac_qwen4b.json"
+  ],
+  "metrics_file": "results/cloud/effect_map/qwen4b/attempts.json",
+  "decision_rule": "DESIGN_EFFECT_MAP.md (sections 5-6, rulings and addenda; 'Mac partition' 2026-12-23). No LD value is read or printed by this unit; the read is `effect_map.py analyze`.",
+  "added": "2026-12-23T08:29:53",
+  "added_by": "agent (spec only; HELD; advisor-approved move to the Mac 2026-12-23)",
+  "notes": [
+    "HELD: main moves it to pending/. Mac primary under the first-run rule; Delta = cross-check only, copied back to another results root.",
+    "Cap: 9360 s wall, summed over every attempt of this unit. Model total (gen + run) = 3.4 h = 2 x the feasibility central 1.7 h, split 2 x central per stage: gen 2880 s, run 9360 s.",
+    "Partial runs: no --max-minutes. A killed, capped or failed unit goes to failed/ and its dependents to skipped/. To resume on this Mac: read the log, then MOVE failed/<id>.json and the skipped specs back to pending/ (same command); finished parts are reused. Never copy Delta parts in. A spent cap needs a ruling.",
+    "Editing any pinned file (scripts/effect_map_mac_unit.py included) needs re-pinning all six specs."
+  ],
+  "started": "2026-12-23T09:16:44",
+  "commit": "e91ef8e29f7dc27e3fd9831b56174c2a33d0b2f2",
+  "runner_pid": 53081,
+  "pid": 12916,
+  "finished": "2026-12-23T10:39:37",
+  "exit": 0,
+  "seconds": 4972.6,
+  "missing_outputs": []
+}

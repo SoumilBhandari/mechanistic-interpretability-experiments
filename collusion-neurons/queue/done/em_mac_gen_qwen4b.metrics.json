@@ -1,0 +1,54 @@
+{
+  "job_id": "em_mac_gen_qwen4b",
+  "commit": "60efbff7e5958fe3c54d1e01a9e097d8dbb2533d",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1386.1,
+  "est_min": 24,
+  "missing_outputs": [],
+  "outputs": {
+    "results/cloud/effect_map/env_mac_qwen4b.json": {
+      "bytes": 520,
+      "sha256": "d653791b6f40fa9cbcff9db1ecd69c7e6d3b4e4f624078d1c2e2e0986046e033"
+    },
+    "results/cloud/effect_map/gen/qwen4b.jsonl": {
+      "bytes": 987810,
+      "sha256": "7423526f83ff2d8e4d659623015d655fbfdb375b1e28f8a39dd8ea0589651904"
+    },
+    "results/cloud/effect_map/gen/qwen4b.meta.json": {
+      "bytes": 757,
+      "sha256": "ce6695428e0616a270d3a9d601d46b1dc978550a92cc70caa17ed18c0a30694b"
+    },
+    "results/em_mac_gen_qwen4b.log": {
+      "bytes": 746,
+      "sha256": "2e15fd57cc5ae6a948a1aeacd50d5a6ec9b9c030fe31604dd7d28500de1b6eee"
+    }
+  },
+  "decision_rule": "DESIGN_EFFECT_MAP.md (sections 5-6, rulings and addenda; 'Mac partition' 2026-12-23). No LD value is read or printed by this unit; the read is `effect_map.py analyze`.",
+  "job_metrics": {
+    "info": {
+      "device": "mps",
+      "device_map": null,
+      "host": "Soumils-Mac-Studio.local",
+      "job_id": null,
+      "n_gpu": 0,
+      "node": "Soumils-Mac-Studio.local",
+      "numpy": "2.5.5",
+      "partition": "mac",
+      "run_commit": "60efbff7e5958fe3c54d1e01a9e097d8dbb2533d",
+      "tokenizers": "0.22.2",
+      "torch": "2.16.0",
+      "transformers": "5.8.1"
+    },
+    "max_new": 256,
+    "model": "qwen4b",
+    "n_samples": 5,
+    "n_tasks": 539,
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "script_sha256": "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa",
+    "sha256": "7423526f83ff2d8e4d659623015d655fbfdb375b1e28f8a39dd8ea0589651904",
+    "system_sha256": "93c5597117e53d4b060ec6a32c0122f25623f178e620e4d90734d85873173d46",
+    "temperature": 0.7,
+    "top_p": 1.0
+  }
+}

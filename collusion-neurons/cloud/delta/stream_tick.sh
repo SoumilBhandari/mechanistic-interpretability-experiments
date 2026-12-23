@@ -17,6 +17,8 @@
 #   ENABLED                         0 = held: the tick does nothing. Default 1
 #   GUARD_FILE GUARD_SHA256         optional: submit only while that file still has that sha256 (p1_to_stream.sh)
 #   REQUIRE_GLOBAL_CAP              1 = refuse to submit while $W/streams/global.env is missing. Default 0
+#   STOP_FILE                       optional: while this file exists (a job writes it to stop its experiment) nothing is
+#                                   submitted and the tick REPORTs, also after CLEARED. A leading $W/ or $REPO/ expands
 #   REPO                            optional absolute path: this stream's checkout (e.g. a worktree), replacing the
 #                                   caller's $REPO for EXPECT_SHA, script and file: paths, --chdir, and the job's $REPO
 # $W/streams/global.env (optional; not a stream)   GLOBAL_CAP_GPUH=<charged GPU-h>, optional UNKNOWN_BILLING=<billing>.
@@ -101,6 +103,7 @@ PREFIX=cns.$S.
 U=-
 PARTITION="" ACCOUNT="" GPUS="" QUEUE=$SDIR/$S.queue MEM="" CPUS="" TIME="" E_SHA="" SINCE="" ENABLED=1 GUARD_FILE="" GUARD_SHA256=""
 REQUIRE_GLOBAL_CAP=0
+STOP_FILE=""
 CAP_LEFT="" RATE_H=""
 unset CN_CAP_LEFT_GPUH CN_GPUH_PER_H          # only this tick's own figures may reach a job
 QUNITS=""
@@ -260,7 +263,7 @@ read_env() {
     [[ $line =~ ^([A-Z_0-9]+)=(.*)$ ]] || report "bad line in $S.env: $line"
     k=${BASH_REMATCH[1]}; v=${BASH_REMATCH[2]}
     case $k in
-      PARTITION|ACCOUNT|GPUS|QUEUE|MEM|CPUS|TIME|SINCE|ENABLED|GUARD_FILE|GUARD_SHA256|REQUIRE_GLOBAL_CAP) printf -v "$k" '%s' "$v" ;;
+      PARTITION|ACCOUNT|GPUS|QUEUE|MEM|CPUS|TIME|SINCE|ENABLED|GUARD_FILE|GUARD_SHA256|REQUIRE_GLOBAL_CAP|STOP_FILE) printf -v "$k" '%s' "$v" ;;
       REPO) [[ $v =~ ^/[A-Za-z0-9_./-]+$ && $v != *..* ]] || report "REPO must be an absolute path in $S.env"; REPO=$v ;;
       EXPECT_SHA) E_SHA=$v ;;
       *) report "unknown key $k in $S.env" ;;
@@ -433,7 +436,10 @@ if [ "$U" = - ]; then
   if [ -n "$old" ]; then echo "$old"; else say "FINISHED time=$(now) units=$units"; fi
   exit 0
 fi
-next=$U; U=-                          # guard and HEAD are stream-level: unit=-
+next=$U; U=-                          # stop file, guard and HEAD are stream-level: unit=-
+if [ -n "$STOP_FILE" ] && [ -e "$(expand "$STOP_FILE")" ]; then
+  report "stop file $(expand "$STOP_FILE") exists: the experiment stopped itself; not submitting"
+fi
 if [ -n "$GUARD_FILE" ]; then
   [ "$(sha256sum "$(expand "$GUARD_FILE")" 2>/dev/null | cut -d' ' -f1)" = "$GUARD_SHA256" ] \
     || report "guard file $GUARD_FILE changed or missing since this stream was written: is another controller running it?"

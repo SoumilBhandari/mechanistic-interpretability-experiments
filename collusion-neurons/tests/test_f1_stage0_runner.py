@@ -640,6 +640,404 @@ def test_preflight_does_not_start_the_projection_clock():
     assert c.stats["max_model_len"] >= S.SCOPE["min_context"]          # kept: META's context comes from it
 
 
+def test_every_runner_request_passes_the_seed_check():
+    """The frozen runner's own preflight under cloud/delta/f1_seeded_run.py's guard: every generating request it sends is
+    seeded (the guard would end the process otherwise) and is recorded."""
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+
+    class Steps:                                    # a probe that saw one native step per reply
+        n = 0
+
+        def __call__(self, _):
+            self.n += 1
+            return {"processes": 2, "native": self.n, "flashinfer": 0, "no_seed": 0, "partly_seeded": 0}
+
+    old = L.read_probe
+    L.read_probe = Steps()
+    with tempfile.TemporaryDirectory() as d:
+        lock = L.Lock("probe", 2, Path(d) / "requests.jsonl", Path(d) / "STOP.json")
+        undo = L.install(lock)
+        try:
+            c = client()
+            R.preflight(c)
+        finally:
+            undo()
+            L.read_probe = old
+        rows = [json.loads(x) for x in (Path(d) / "requests.jsonl").read_text().splitlines()]
+        assert len(rows) == 4 and [x["seed"] for x in rows] == [1, 2, 3, 4], rows
+        assert not (Path(d) / "STOP.json").exists()
+
+
+class FitClient:
+    """What the fit check reads of a runner client at the end of a chunk: `seconds` busy at a rate."""
+
+    def __init__(self, tokens_per_s, per_weight=200.0, done_weight=1000.0, seconds=600):
+        self.first_call, self.done_weight, self.done_tokens = 1000.0, done_weight, int(done_weight * per_weight)
+        self.stats = {"prompt_tokens": int(tokens_per_s * seconds), "completion_tokens": 0}
+
+
+def fit_chunk(d, step, tokens_per_s, rc=75, now=1600.0, **kw):
+    """Judge one chunk that ran `step` from t = 1000 to 1600. -> (exit code, fit file or None, stop marker or None)."""
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+    d = Path(d)
+    fit = L.Fit(R, d / "FIT.json", d / "STOP.json")
+    fit.undo()                                      # only judge() is under test here
+    ran(fit, d, step, tokens_per_s, **kw)
+    code = fit.judge(rc, now=now)
+    read = lambda n: json.loads((d / n).read_text()) if (d / n).exists() else None
+    return code, read("FIT.json"), read("STOP.json")
+
+
+def ran(fit, d, step, tokens_per_s, cap_left=1e6, waves=1, startup_s=0.0, calls=None, first=None, states=None,
+        deadline=None, job="j", **kw):
+    """What `fit` holds after a chunk that ran `step`, with `waves` answered lockstep waves of all 16 arms."""
+    budget = {"cap_left": cap_left, "rate": 2.0, "startup_s": startup_s, "t0": 1000.0}
+    fake = FitClient(tokens_per_s, **kw)
+    fake.deadline = deadline
+    fit.run, fit.units = (step, fake, d, job, budget), []
+    # a fork chunk's states: (id, first send, last answer or None, written in this chunk); by default one that fits
+    if states is None:
+        states = [("R-L-00-k2", 1000.0, 1600.0, True)] if step == "forks" else []
+    rows = [{"state": s, "sent": a, "answered": b} for s, a, b, _ in states]
+    rows += [{"state": None, "sent": 0.0, "answered": 9e9}]           # a request outside any state is not one
+    fit.log = d / f"requests_{job}.jsonl"
+    fit.log.write_text("".join(json.dumps(x) + "\n" for x in rows))
+    fit.completed = [s for s, _, _, done in states if done]
+    fit.sent = 1 if step == "forks" else 0
+    fit.calls = calls or [(1000.0, 1400.0), (1200.0, 1600.0)]           # answered: 600 busy and 600 wall seconds
+    fit.first = min(a for a, _ in fit.calls) if first is None else first
+    fit.waves = {(1, w): 16 for w in range(waves)} | {(1, 99): 15}      # the last wave is short of one reply
+
+
+FORK_TOKENS = 1000 * R.state_weight(8)              # the released runs' size of the largest state: 13.7M tokens
+NEED = FORK_TOKENS / 2400                           # 5,721 tokens per wall-clock second
+
+
+def test_fit_check_b_is_not_judged_before_fork_arms_run():
+    assert max(R.state_weight(k) for k in R.FORK_K) == R.state_weight(8) and 13.7e6 < FORK_TOKENS < 13.8e6
+    with tempfile.TemporaryDirectory() as d:
+        for step in ("record", "trunks"):           # far too slow for a fork state: not judged here
+            code, fit, stop = fit_chunk(d, step, NEED / 100, waves=0)
+            assert code == 75 and fit["b"] is None and fit["a"]["passed"] and stop is None, fit
+            assert fit["a"]["method"] == "the runner's projection"
+        assert set(fit["phases"]) == {"record", "trunks"} and fit["phases"]["record"]["wall_s"] == 600
+
+
+def state(name, seconds, done=True, start=1000.0):
+    return (name, start, None if seconds is None else start + seconds, done)
+
+
+def test_fit_check_b_is_the_measured_wall_time_of_a_state():
+    for seconds, want in ((2400.0, True), (2400.5, False)):
+        with tempfile.TemporaryDirectory() as d:
+            code, fit, stop = fit_chunk(d, "forks", NEED * 10, states=[state("R-L-00-k8", seconds)])
+            b = fit["b"]
+            assert b["passed"] is want and b["seconds"] == seconds and b["state"] == "R-L-00-k8", b
+            assert (code, stop is None) == ((75, True) if want else (1, False))
+            assert want or ("(b)" in stop["reason"] and "(a)" not in stop["reason"])
+    # the aggregate figure is information only: a rate far too slow does not fail a state that fitted
+    with tempfile.TemporaryDirectory() as d:
+        code, fit, stop = fit_chunk(d, "forks", NEED / 10, states=[state("R-L-00-k2", 500)])
+        assert code == 75 and fit["b"]["passed"] and fit["b_aggregate"]["fork_state_seconds"] > 2400 and stop is None
+        # judged once; a later slow state is (a)'s business
+        code, fit, stop = fit_chunk(d, "forks", NEED, states=[state("R-L-00-k5", 3000)], job="j2")
+        assert code == 75 and fit["b"]["passed"] and fit["b"]["job"] == "j" and fit["phases"]["forks"]["chunks"] == 2
+    # several completed states: the MAX
+    with tempfile.TemporaryDirectory() as d:
+        code, fit, stop = fit_chunk(d, "forks", NEED, states=[state("a", 100), state("b", 2500, start=1100),
+                                                              state("c", 200, start=3600)])
+        assert code == 1 and fit["b"]["state"] == "b" and fit["b"]["seconds"] == 2500
+        assert fit["b"]["completed_states"] == {"a": 100, "b": 2500, "c": 200}
+    # a state not completed in the chunk is not counted, however long it ran
+    with tempfile.TemporaryDirectory() as d:
+        code, fit, stop = fit_chunk(d, "forks", NEED, states=[state("a", 100), state("cut", 3000, done=False)])
+        assert code == 75 and fit["b"]["passed"] and fit["b"]["completed_states"] == {"a": 100}
+
+
+def test_fit_check_b_deferral():
+    early, late = state("e", None, done=False), state("l", None, done=False, start=2700.0)
+    kw = dict(rc=1, waves=0, done_weight=0.0, deadline=4000.0)          # the 50% mark: t = 2500
+    with tempfile.TemporaryDirectory() as d:                            # no late start: fail
+        code, fit, stop = fit_chunk(d, "forks", NEED, states=[early], **kw)
+        assert code == 1 and fit["b"]["verdict"] == "fail" and "none started late" in stop["reason"], fit
+        assert fit["b"]["mark_seconds"] == 1500 and "forks" not in fit["phases"]
+    for second, passed in ((state("n", 1000), True), (state("n", None, done=False, start=3000.0), False)):
+        with tempfile.TemporaryDirectory() as d:                        # a late start: deferred one chunk
+            code, fit, stop = fit_chunk(d, "forks", NEED, states=[early, late], **kw)
+            assert code == 1 and stop is None and fit["b"]["verdict"] == "defer" and fit["b"]["passed"] is None
+            assert fit["b"]["late_started"] == ["l"]
+            code, fit, stop = fit_chunk(d, "forks", NEED, states=[second], job="j2",
+                                        **(dict(kw, rc=75, waves=1, done_weight=1000.0) if passed else kw))
+            assert fit["b"]["passed"] is passed and fit["b"]["deferred_once"]      # defer then pass / no second deferral
+            assert (code, stop is None) == ((75, True) if passed else (1, False))
+            assert passed or "after one deferral" in stop["reason"]
+    with tempfile.TemporaryDirectory() as d:                            # a chunk that sends no request is not a fork chunk
+        sys.path.insert(0, str(ROOT / "cloud/delta"))
+        import f1_seeded_run as L
+        fit = L.Fit(R, Path(d) / "FIT.json", Path(d) / "STOP.json")
+        fit.undo()
+        idle = FitClient(0)
+        fit.run = ("forks", idle, d, "j", {"cap_left": 46.0, "rate": 2.0, "startup_s": 0.0, "t0": 1000.0})
+        assert fit.judge(1, now=1600.0) == 1 and not (Path(d) / "FIT.json").exists()
+
+
+def chunk(d, how, job, step="forks", tokens_per_s=NEED, **kw):
+    """One chunk through f1_seeded_run.run_chunk. how: "normal" (the runner returns), "error" (a unit or arm raised),
+    "raise" (the runner itself raised), "kill" (the process is gone before the chunk's end).
+    -> (exit code or None, FIT_STATE, fit file or None, stop marker or None)."""
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+    d = Path(d)
+    fit = L.Fit(R, d / "FIT.json", d / "STOP.json")
+    fit.undo()
+    state = L.ChunkState(d / "FIT_STATE.json", job, L.PHASE[step], d / "STOP.json")
+
+    def call():
+        ran(fit, d, step, tokens_per_s, job=job, **kw)
+        if how == "kill":
+            raise SystemExit("killed")                   # stands for SIGKILL: nothing below the call runs
+        if how == "raise":
+            raise RuntimeError("server gone")
+        if how == "error":
+            fit.errors = ["RuntimeError('model server failed 4 times')"]
+            return 1
+        return 75
+
+    code = None
+    if how == "kill":
+        assert state.start()                            # the marker is written at the start, and nothing after it
+    else:
+        try:
+            code = L.run_chunk(fit, state, call)
+        except RuntimeError:
+            code = 1
+    read = lambda n: json.loads((d / n).read_text()) if (d / n).exists() else None
+    return code, read("FIT_STATE.json"), read("FIT.json"), read("STOP.json")
+
+
+SLOW = [("R-L-00-k8", 1000.0, 4000.0, True)]             # a completed state of 3000 s: (b) fails if judged
+
+
+def test_an_abnormal_fork_chunk_is_not_measured_and_the_next_is_judged():
+    for how in ("error", "raise", "kill"):
+        with tempfile.TemporaryDirectory() as d:
+            code, st, fit, stop = chunk(d, how, "j1", states=SLOW)
+            assert fit is None and stop is None and code == (None if how == "kill" else 1), (how, code, fit, stop)
+            assert st["in_progress"] == (how == "kill") and st["phase"] == "forks"
+            code, st, fit, stop = chunk(d, "normal", "j2")
+            assert code == 75 and fit["b"]["passed"] and fit["b"]["job"] == "j2" and stop is None, (how, fit)
+            assert st == dict(st, in_progress=False, ended="normal", consecutive_abnormal=0, chunk="j2")
+            assert fit["phases"]["forks"]["chunks"] == 1
+
+
+def test_two_consecutive_abnormal_fork_chunks_stop():
+    for first, second in (("error", "error"), ("kill", "raise"), ("raise", "kill"), ("kill", "kill")):
+        with tempfile.TemporaryDirectory() as d:
+            _, _, _, stop = chunk(d, first, "j1")
+            assert stop is None
+            code, st, _, stop = chunk(d, second, "j2")
+            if second == "kill":                         # seen when the next chunk starts, which then does not run
+                assert stop is None
+                code, st, fit, stop = chunk(d, "normal", "j3")
+                assert fit is None and st["chunk"] == "j2" and st["ended"] == "abnormal"
+            assert code == 1 and stop["reason"] == "2 consecutive abnormal fork chunks", (first, second, code, stop)
+            assert st["consecutive_abnormal"] == 2 and not st["in_progress"]
+
+
+def test_a_normal_fork_chunk_resets_the_count_and_other_phases_do_not_count():
+    with tempfile.TemporaryDirectory() as d:
+        for job, how in (("j1", "error"), ("j2", "normal"), ("j3", "error"), ("j4", "normal"), ("j5", "kill"), ("j6", "normal")):
+            code, st, _, stop = chunk(d, how, job)
+            assert stop is None, (job, stop)
+        assert st["consecutive_abnormal"] == 0
+    with tempfile.TemporaryDirectory() as d:                     # record and trunk chunks: neither counted nor resetting
+        for job, how, step in (("j1", "error", "trunks"), ("j2", "kill", "record"), ("j3", "error", "trunks")):
+            code, st, _, stop = chunk(d, how, job, step=step, waves=0)
+            assert stop is None and st["consecutive_abnormal"] == 0
+        chunk(d, "error", "j4")
+        code, st, _, stop = chunk(d, "normal", "j5", step="trunks", waves=0)
+        assert st["consecutive_abnormal"] == 1 and stop is None
+        code, st, _, stop = chunk(d, "error", "j6")
+        assert stop["reason"] == "2 consecutive abnormal fork chunks" and code == 1
+
+
+def test_errors_are_seen_behind_the_runner_but_a_deadline_is_not_one():
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+    with tempfile.TemporaryDirectory() as d:
+        fit = L.Fit(R, Path(d) / "FIT.json", Path(d) / "STOP.json")
+        fit.undo()
+
+        def raising(e):
+            def fn():
+                raise e
+            return fn
+
+        for e, noted in ((R.Deadline("deadline"), 0), (RuntimeError("model server HTTP 500"), 1), (KeyError("x"), 2)):
+            try:
+                fit.watched(raising(e))()
+            except type(e):
+                pass
+            assert len(fit.errors) == noted, fit.errors
+        # QR: one agent's error hidden behind the other's Deadline in the runner's both(); the wrapper is installed
+        fit = L.Fit(R, Path(d) / "FIT.json", Path(d) / "STOP.json")
+        try:
+            try:
+                R.both([raising(R.Deadline("deadline")), raising(RuntimeError("HTTP 500"))])
+            except R.Deadline:
+                pass
+            assert fit.errors == ["RuntimeError('HTTP 500')"], fit.errors
+            try:                                        # forks: state ids need one state at a time
+                R.run_step("forks", None, None, d, "j", 2)
+                raise AssertionError("ran with 2 workers")
+            except AssertionError as e:
+                assert "one at a time" in str(e), e
+        finally:
+            fit.undo()
+        log = Path(d) / "r.jsonl"                       # a hung server's mark in a (b) failure: failed sends, no answer
+        log.write_text("".join(json.dumps(x) + "\n" for x in [{"state": "s", "answered": None}] * 3 +
+                               [{"state": None, "answered": 5.0}]))
+        assert L.request_counts(log) == {"answered": 0, "failed": 3}
+
+
+def test_fit_check_uses_the_wall_clock_rate():
+    gaps = [(1000.0, 1100.0), (1500.0, 1600.0)]                  # 200 busy seconds in 600 of wall clock
+    with tempfile.TemporaryDirectory() as d:
+        code, fit, _ = fit_chunk(d, "forks", NEED, calls=gaps)
+        a, c = fit["a"]["phases"]["forks"], fit["last_chunk"]
+        assert c["wall_s"] == 600 and c["busy_s"] == 200 and abs(c["busy_tokens_per_s"] - 3 * c["tokens_per_s"]) < 1e-6
+        assert abs(a["tokens_per_s"] - c["tokens_per_s"]) < 1e-6 and abs(a["busy_tokens_per_s"] - 3 * a["tokens_per_s"]) < 1e-6
+    with tempfile.TemporaryDirectory() as d:                     # a first request that was cut still starts the clock
+        _, fit, _ = fit_chunk(d, "forks", NEED, calls=gaps, first=700.0)
+        assert fit["last_chunk"]["wall_s"] == 900
+    with tempfile.TemporaryDirectory() as d:                     # summed over chunks, gaps between chunks not counted
+        fit_chunk(d, "forks", NEED * 2, calls=gaps)
+        _, fit, _ = fit_chunk(d, "forks", NEED * 2, calls=[(9000.0, 9600.0)], now=9600.0, job="j2")
+        assert fit["phases"]["forks"]["wall_s"] == 1200 and fit["phases"]["forks"]["busy_s"] == 800
+    with tempfile.TemporaryDirectory() as d:                     # before fork data: rate to the last answer, spend to now
+        _, fit, _ = fit_chunk(d, "record", NEED, waves=0, now=2500.0)
+        assert abs(fit["a"]["tokens_per_s"] - NEED) < 1 and abs(fit["a"]["gpuh_spent_this_chunk"] - 1500 * 2 / 3600) < 1e-9
+
+
+def test_fit_check_a_projects_each_phase_at_its_own_rate():
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+    budget = {"cap_left": 46.0, "rate": 2.0, "startup_s": 300.0, "t0": 1000.0}
+    m = lambda rate, unit: {"tokens": rate * 100, "wall_s": 100.0, "busy_s": 50.0, "done_tokens": unit * 10, "done_weight": 10.0 if unit else 0}
+    left = {"record": 1000.0, "trunks": 2000.0, "forks": 3000.0}
+    p = L.project_phases(left, {"record": m(1000, 100), "forks": m(4000, 2000)}, budget, 1600.0, 3300)
+    # record 1000 x 100 / 1000 = 100 s; trunks unmeasured: 2000 x max(1000, 2000) / min rate 1000 = 4000 s;
+    # forks 3000 x 2000 / 4000 = 1500 s; reloads 5600/3000 x 300 = 560 s; (5600 + 560) x 2 / 3600 GPU-h
+    assert [p["phases"][k]["seconds_left"] for k in ("record", "trunks", "forks")] == [100, 4000, 1500]
+    assert not p["phases"]["trunks"]["rate_measured"] and p["phases"]["trunks"]["tokens_per_s"] == 1000
+    assert abs(p["gpuh_left"] - 6160 * 2 / 3600) < 1e-9 and abs(p["gpuh_spent_this_chunk"] - 0.5) < 1e-9
+    assert not p["exceeds"] and L.project_phases(left, {"record": m(1000, 100), "forks": m(4000, 2000)},
+                                                 dict(budget, cap_left=3.9), 1600.0, 3300)["exceeds"]
+    # unmeasured tokens per unit are never taken below the released runs' size
+    assert L.project_phases(left, {"forks": m(4000, 0)}, budget, 1600.0, 3300)["phases"]["forks"]["tokens_per_unit"] == 1000
+    # the split of the work left is the runner's own total
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        split = L.work_left(R, "record", d)
+        assert abs(sum(split.values()) - R.remaining_weight("record", d, [])) < 1e-6 and split["record"] == 126.5 * 130
+        for sub in ("record", "trunks_R", "forks_R"):
+            (d / sub).mkdir()
+        (d / "record/DONE.json").write_text("{}")
+        (d / "trunks_R/R-L-00.json").write_text(json.dumps({"arm": "L", "rows": [0] * 3}))
+        units = [(f"R-{a}-{i:02d}", None, lambda: False) for a in ("L", "AA") for i in range(10)]
+        split = L.work_left(R, "trunks", d)
+        assert split["record"] == 0 and abs(sum(split.values()) - R.remaining_weight("trunks", d, units)) < 1e-6
+        (d / "trunks/DONE.json").parent.mkdir()
+        (d / "trunks/DONE.json").write_text("{}")
+        (d / "forks_R/R-L-00-k8.json").write_text("{}")
+        split = L.work_left(R, "forks", d)
+        want = 10 * sum(R.state_weight(k) for k in R.FORK_K) - R.state_weight(8)
+        assert split["trunks"] == 0 and abs(split["forks"] - want) < 1e-6
+    # in a chunk: a cap the phase projection passes stops F1
+    with tempfile.TemporaryDirectory() as d:
+        code, fit, stop = fit_chunk(d, "forks", NEED * 2, cap_left=1.0)
+        assert code == 1 and fit["b"]["passed"] and fit["a"]["method"] == "phase rates" and "(a)" in stop["reason"]
+        assert abs(fit["a"]["phases"]["forks"]["weight_left"] - 10 * sum(R.state_weight(k) for k in R.FORK_K)) < 1e-6
+    with tempfile.TemporaryDirectory() as d:        # and before any fork data, the runner's projection does
+        code, fit, stop = fit_chunk(d, "record", NEED * 2, cap_left=1e-6, rc=0, waves=0)
+        assert code == 1 and fit["b"] is None and "(a)" in stop["reason"]
+
+
+def run_main(L, d, step, cap="1000000"):
+    args = ["--probe-dir", "p", "--tp", "2", "--request-log", str(d / "r.jsonl"), "--stop-marker", str(d / "STOP.json"),
+            "--fit-file", str(d / "FIT.json"), "--", step, "--agent-repo", str(REPO), "--out", str(d / "out"), "--url",
+            client().url.removesuffix("/chat/completions"), "--cap-left-gpuh", cap, "--gpuh-per-hour", "2"]
+    return L.main(args)
+
+
+def test_fit_check_around_the_frozen_runner():
+    """f1_seeded_run.main drives the real runner through record, trunks and forks on the mock server: its hooks see the
+    step, the runner's projection, the answered requests and the lockstep waves."""
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+    n = [0]
+
+    def steps(_):
+        n[0] += 1
+        return {"processes": 2, "native": n[0], "flashinfer": 0, "no_seed": 0, "partly_seeded": 0}
+
+    hooks = lambda: (R.plan, R.projection, R.run_step, R.run_state, R.continue_cell, G.ChatClient.__init__)
+    old, plain = L.read_probe, hooks()
+    L.read_probe = steps
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            read = lambda: json.loads((d / "FIT.json").read_text())
+            for step in ("record", "trunks"):
+                assert run_main(L, d, step) == 0
+                fit = read()
+                m = fit["phases"][step]
+                assert fit["b"] is None and fit["a"]["passed"] and m["wall_s"] >= m["busy_s"] > 0, fit
+                assert fit["last_chunk"]["full_waves"] == 0
+            # a fork chunk in which one arm raises: not measured, no stop, exit 1; the next chunk is judged
+            real, boom = R.continue_cell, [1]
+
+            def once(*args):
+                if boom:
+                    boom.pop()
+                    args[-1].leave()                        # the arm's place in the lockstep gate
+                    raise RuntimeError("model server HTTP 500")
+                return real(*args)
+
+            R.continue_cell = once
+            try:
+                assert run_main(L, d, "forks") == 1
+            finally:
+                R.continue_cell = real
+            state = json.loads((d / "FIT_STATE.json").read_text())
+            assert state["ended"] == "abnormal" and state["consecutive_abnormal"] == 1 and state["phase"] == "forks"
+            assert read()["b"] is None and "forks" not in read()["phases"] and not (d / "STOP.json").exists()
+            (d / "r.jsonl").unlink()                        # each job has its own request log
+            assert run_main(L, d, "forks") == 0
+            assert json.loads((d / "FIT_STATE.json").read_text())["consecutive_abnormal"] == 0
+            fit = read()
+            b = fit["b"]
+            assert b["passed"] and fit["last_chunk"]["full_waves"] > 30 and len(b["completed_states"]) == 30, b
+            # the state times are those of the request log, by the runner's unit name
+            rows = [json.loads(x) for x in (d / "r.jsonl").read_text().splitlines()]
+            mine = [x for x in rows if x["state"] == b["state"]]
+            assert abs(max(x["answered"] for x in mine) - min(x["sent"] for x in mine) - b["seconds"]) < 1e-9
+            state_file = json.loads((d / "out/forks_R" / f"{b['state']}.json").read_text())
+            assert len(mine) == len(state_file["requests"]) + len(state_file["probes"])
+            assert {x["state"] for x in rows} == set(b["completed_states"]) | {None}
+            assert fit["a"]["method"] == "phase rates" and all(p["rate_measured"] for p in fit["a"]["phases"].values())
+            assert sum(p["weight_left"] for p in fit["a"]["phases"].values()) == 0 and not (d / "STOP.json").exists()
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            assert run_main(L, d, "record", cap="0.000000001") == 1 and (d / "STOP.json").exists()
+            assert run_main(L, d, "record") == 1            # stopped: the runner is not reached
+    finally:
+        L.read_probe = old
+    assert hooks() == plain
+
+
 def test_no_slot_is_recorded_after_the_stop():
     pool = R.Pool(REPO)
     (seq, episode), need = sorted(pool.slots().items())[0]

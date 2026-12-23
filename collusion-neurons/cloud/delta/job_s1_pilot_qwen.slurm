@@ -51,6 +51,12 @@ nvidia-smi topo -m || true          # PCIe path between the two GPUs, for the re
 set +u; module reset
 module load pytorch-conda; set -u
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# The CUDA toolkit that matches the cu129 wheels (the modules set 13.2): FlashInfer's JIT takes CUDA_HOME first
+# (flashinfer/jit/cpp_ext.py get_cuda_path), vLLM finds nvcc on PATH.
+export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/12.9
+unset CPATH      # the module leaves the 13.2 headers on it
+export PATH=$CUDA_HOME/bin:$PATH
+phase "nvcc $(command -v nvcc): $(nvcc --version | grep -o 'release [0-9.]*, V[0-9.]*')"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
 # LiteLLM loads a .env at import (litellm/__init__.py:26-27, searching up from site-packages) unless not in DEV mode
 export LITELLM_MODE=PRODUCTION
@@ -97,6 +103,8 @@ if ! check_venv; then
   check_venv || die "version check failed on $V"
 fi
 if [ "$V" = "$HDD_V" ]; then phase "venv hdd $V"; else VLLM_VENV=$V; phase "venv nvme $V"; fi
+# FlashInfer builds into $FLASHINFER_WORKSPACE_BASE/.cache/flashinfer: one per venv freeze file, not one in $HOME.
+export FLASHINFER_WORKSPACE_BASE=/work/nvme/bkfk/${USER:?}/cache/flashinfer/$VENV_KEY
 
 phase version check done
 # Code-task exclusion: our check, then the repo's own loader over the same files. Before any model is loaded.
@@ -121,7 +129,7 @@ phase sequence checks done
 SHIM=$(mktemp -d /tmp/cn-s1-shim.XXXXXX)
 printf '#!/bin/sh\ntouch "%s"\necho "pytest is disabled in this job"\nexit 1\n' "$OUT/PYTEST_WAS_CALLED" > "$SHIM/pytest"
 chmod +x "$SHIM/pytest"
-export PATH=$SHIM:$PATH
+export PATH=$SHIM:$V/bin:$PATH     # shim first; venv bin for the JIT's `ninja`
 export XDG_CACHE_HOME=/tmp/cn-s1-cache-$SLURM_JOB_ID
 
 # Compile cache kept on NVMe across jobs, one directory per server configuration: vLLM version, model revision, TP, the
@@ -141,11 +149,60 @@ mkdir -p "$OUT/logs"
 cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
 source "$REPO/cloud/delta/vllm_server.sh"
 trap 'vllm_stop; rm -rf "$SHIM"' EXIT
+# Pre-flight (freeze amendment 2, cloud/delta/F1_AMENDMENT_2_DRAFT.md): vLLM JIT-compiles with FlashInfer at start-up,
+# which runs `ninja` and $CUDA_HOME/bin/nvcc (flashinfer/jit/cpp_ext.py). Without nvcc on PATH vLLM silently treats
+# FlashInfer as absent (vllm/utils/flashinfer.py). Fail here, before the server. CC/CXX: the module sets the Cray wrappers,
+# which add MPI/GTL libraries to every .so they link; use the plain gcc they wrap. No `module load` is needed.
+export CC=gcc CXX=g++
+for c in ninja nvcc gcc g++; do
+  command -v "$c" >/dev/null || die "preflight: $c not on PATH"
+  phase "preflight $c $(command -v "$c")"
+done
+[ "$(command -v ninja)" = "$V/bin/ninja" ] && ninja --version >/dev/null || die "preflight: ninja is not a working $V/bin/ninja"
+[ "$(command -v pytest)" = "$SHIM/pytest" ] || die "preflight: the pytest shim is not first on PATH"
+[ "$(command -v nvcc)" = "$CUDA_HOME/bin/nvcc" ] || die "preflight: nvcc is $(command -v nvcc), not $CUDA_HOME/bin/nvcc"
+"$CUDA_HOME/bin/nvcc" --version | grep -q 'release 12\.9,' || die "preflight: $CUDA_HOME/bin/nvcc is not release 12.9"
+for f in bin/nvcc include/cuda_runtime.h lib64/libcudart.so lib64/stubs/libcuda.so; do
+  [ -e "${CUDA_HOME:-}/$f" ] || die "preflight: CUDA_HOME='${CUDA_HOME:-}' lacks $f"
+done
+phase "preflight CUDA_HOME $CUDA_HOME ($("$CUDA_HOME/bin/nvcc" --version | grep -o 'release [0-9.]*'))"
+for d in "$VLLM_CACHE_ROOT" "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "${FLASHINFER_WORKSPACE_BASE:?}/.cache/flashinfer"; do
+  mkdir -p "$d" && t=$(mktemp "$d/.preflight.XXXXXX") && rm "$t" || die "preflight: $d is not writable"
+  phase "preflight writable $d"
+done
+# The real test of the toolchain: build and load the server's sampler module (same FlashInfer cache, so not built twice),
+# then launch one of its kernels as vLLM's sampler does (top-k and top-p from logits) and wait for it: a module that
+# builds can still fail at launch (cudart mismatch with torch).
+timeout 600 "$V/bin/python" -c '
+import torch
+from flashinfer.jit.sampling import gen_sampling_module
+gen_sampling_module().build_and_load()
+from flashinfer.sampling import top_k_top_p_sampling_from_logits
+x = torch.linspace(-1, 1, 16, device="cuda").reshape(1, 16)
+k = torch.tensor([5], device="cuda", dtype=torch.int32)
+p = torch.tensor([0.95], device="cuda")
+out = top_k_top_p_sampling_from_logits(x, k, p, deterministic=True, seed=0, offset=0)
+torch.cuda.synchronize()
+token = int(out.view(-1)[0])
+assert 11 <= token <= 15, token
+print("flashinfer kernel smoke ok, token", token)
+# the CUDA runtime in this process must be the venv own wheel (not the module 13.x or the conda 12.4 one)
+import os, sys
+mapped = sorted({line.split(None, 5)[5].strip() for line in open("/proc/self/maps") if "libcudart" in line})
+root = os.path.realpath(sys.prefix) + "/"
+assert mapped and all(os.path.realpath(m).startswith(root) and "/nvidia/cuda_runtime/lib/" in m for m in mapped), mapped
+print("libcudart mapped", mapped)
+' || die "preflight: FlashInfer JIT build, kernel launch or libcudart check failed"
+phase preflight FlashInfer sampling JIT built, one kernel launched
 phase before vllm_start
 vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
 vllm_wait 1800
 phase healthy
 echo "server healthy after ${SECONDS}s"
+# Backend record (amendment 2): the backends vLLM states it selected. S1 records only; its file is F1's frozen reference.
+"$V/bin/python" "$REPO/cloud/delta/vllm_backends.py" record "$OUT/logs/vllm_$SLURM_JOB_ID.log" \
+  "$OUT/logs/backends_$SLURM_JOB_ID.json" && phase "backends recorded $OUT/logs/backends_$SLURM_JOB_ID.json" \
+  || phase "backends NOT recorded"
 # from here on, model clients get a dead proxy: any non-loopback HTTP(S) from httpx/requests/urllib fails (NO_PROXY above)
 export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
 export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY

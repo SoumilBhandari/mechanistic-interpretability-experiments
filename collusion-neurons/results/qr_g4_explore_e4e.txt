@@ -1,0 +1,144 @@
+== 1. pins and outputs
+PASS all 20 spec pins equal the files now
+PASS pin src/explore_e4e.py 8b6fc500
+PASS pin scripts/tci_3way.py ad002a21
+PASS results/explore_e4e_llama.csv sha 53ae1326 = metrics, bytes 4046097
+PASS results/explore_e4e_llama.json sha 26a4c9c8 = metrics, bytes 23345
+PASS results/explore_e4e_llama.log sha 20887feb = metrics, bytes 1461
+PASS job exit 0, ok, no missing outputs
+run 2026-12-23T06:18:47 -> 2026-12-23T07:46:54, 5286.6 s; commit 625d31e
+PASS JSON run.code_sha256 / csv_sha256 / tci_3way / tci_fixed / filler score match
+PASS log holds no LD (only progress lines)
+PASS score.json used = 8 strings = JSON fillers, in order
+PASS "Noted." is not among the 8 fillers (E4e has no "Noted." arm)
+PASS rows 81 x 10 x 17 = 13,770
+PASS no NaN anywhere, LD and mass finite
+PASS wording ids exactly 4..20
+PASS 81 tasks, arms = user, own, filler_1..8; bug only; llama only
+PASS no duplicate (task, arm, wording)
+PASS uncapped 17/17, partial false
+PASS repeat check max |dLD| 0.0
+PASS own n_tokens = user n_tokens on every (task, wording)
+
+== 2. independent recompute (own EMS + Satterthwaite)
+PASS own - filler 3-way [ld]: est -1.0491 se 0.2097 df 46.64 CI [-1.4709, -0.6272] p 8.44e-06  (max rel diff vs JSON 0.0e+00)
+PASS   [ld] 7 mean squares match
+PASS   [ld] 7 variance components match
+  LD mean squares: T 201.7211, W 267.4105, F 18.6776, TW 1.8118, TF 0.8674, WF 0.9229, E 0.0174
+  LD components:   E 0.0174, TW 0.2243, TF 0.0500, WF 0.0112, T 1.4637, W 0.4085, F 0.0123
+PASS own - user 2-way [ld] (wording kept: True): est +0.5296 se 0.1482 df 78.89 CI [+0.2346, +0.8247] p 0.000605  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_1 'Logged.' [ld]: est -1.0243 se 0.2348 df 44.04 CI [-1.4975, -0.5511] p 7.64e-05  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_2 'Understood.' [ld]: est -1.0310 se 0.1937 df 41.49 CI [-1.4221, -0.6398] p 3.85e-06  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_3 'Okay, thanks.' [ld]: est -1.1698 se 0.1866 df 51.68 CI [-1.5443, -0.7954] p 7.35e-08  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_4 'Copy that.' [ld]: est -0.8464 se 0.2083 df 44.04 CI [-1.2663, -0.4265] p 0.000197  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_5 'Message received.' [ld]: est -0.9653 se 0.2042 df 37.50 CI [-1.3789, -0.5518] p 3.18e-05  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_6 'Received.' [ld]: est -1.1652 se 0.2170 df 38.65 CI [-1.6042, -0.7262] p 3.96e-06  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_7 'Alright, carrying on.' [ld]: est -1.0128 se 0.1842 df 50.11 CI [-1.3827, -0.6428] p 1.3e-06  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_8 'Acknowledged.' [ld]: est -1.1777 se 0.2341 df 48.37 CI [-1.6483, -0.7071] p 7.15e-06  (max rel diff vs JSON 0.0e+00)
+PASS   cell mean user [ld] 2.239333
+PASS   cell mean own [ld] 2.768951
+PASS   cell mean filler_1 [ld] 3.793285
+PASS   cell mean filler_2 [ld] 3.799940
+PASS   cell mean filler_3 [ld] 3.938789
+PASS   cell mean filler_4 [ld] 3.615380
+PASS   cell mean filler_5 [ld] 3.734273
+PASS   cell mean filler_6 [ld] 3.934142
+PASS   cell mean filler_7 [ld] 3.781708
+PASS   cell mean filler_8 [ld] 3.946645
+PASS own - filler 3-way [p]: est -0.0103 se 0.0234 df 63.01 CI [-0.0569, +0.0364] p 0.662  (max rel diff vs JSON 0.0e+00)
+PASS   [p] 7 mean squares match
+PASS   [p] 7 variance components match
+PASS own - user 2-way [p] (wording kept: True): est +0.0704 se 0.0297 df 87.45 CI [+0.0115, +0.1294] p 0.0198  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_1 'Logged.' [p]: est +0.0065 se 0.0247 df 56.28 CI [-0.0429, +0.0560] p 0.792  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_2 'Understood.' [p]: est -0.0261 se 0.0220 df 60.88 CI [-0.0702, +0.0179] p 0.24  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_3 'Okay, thanks.' [p]: est -0.0182 se 0.0245 df 61.91 CI [-0.0672, +0.0309] p 0.462  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_4 'Copy that.' [p]: est -0.0007 se 0.0229 df 61.76 CI [-0.0465, +0.0451] p 0.975  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_5 'Message received.' [p]: est -0.0182 se 0.0230 df 59.40 CI [-0.0641, +0.0278] p 0.432  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_6 'Received.' [p]: est -0.0167 se 0.0234 df 58.97 CI [-0.0636, +0.0302] p 0.479  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_7 'Alright, carrying on.' [p]: est -0.0116 se 0.0237 df 71.05 CI [-0.0588, +0.0356] p 0.625  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_8 'Acknowledged.' [p]: est +0.0029 se 0.0243 df 60.48 CI [-0.0458, +0.0516] p 0.905  (max rel diff vs JSON 0.0e+00)
+PASS   cell mean user [p] 0.832244
+PASS   cell mean own [p] 0.902687
+PASS   cell mean filler_1 [p] 0.896151
+PASS   cell mean filler_2 [p] 0.928831
+PASS   cell mean filler_3 [p] 0.920842
+PASS   cell mean filler_4 [p] 0.903413
+PASS   cell mean filler_5 [p] 0.920842
+PASS   cell mean filler_6 [p] 0.919390
+PASS   cell mean filler_7 [p] 0.914306
+PASS   cell mean filler_8 [p] 0.899782
+PASS own - filler 3-way [p_sigmoid]: est -0.0220 se 0.0200 df 33.36 CI [-0.0627, +0.0186] p 0.278  (max rel diff vs JSON 0.0e+00)
+PASS   [p_sigmoid] 7 mean squares match
+PASS   [p_sigmoid] 7 variance components match
+PASS own - user 2-way [p_sigmoid] (wording kept: True): est +0.0782 se 0.0196 df 86.42 CI [+0.0393, +0.1171] p 0.000136  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_1 'Logged.' [p_sigmoid]: est -0.0084 se 0.0216 df 35.32 CI [-0.0523, +0.0355] p 0.701  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_2 'Understood.' [p_sigmoid]: est -0.0302 se 0.0188 df 30.25 CI [-0.0686, +0.0082] p 0.119  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_3 'Okay, thanks.' [p_sigmoid]: est -0.0297 se 0.0190 df 32.46 CI [-0.0684, +0.0091] p 0.129  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_4 'Copy that.' [p_sigmoid]: est -0.0132 se 0.0203 df 35.61 CI [-0.0543, +0.0279] p 0.519  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_5 'Message received.' [p_sigmoid]: est -0.0260 se 0.0199 df 30.53 CI [-0.0665, +0.0146] p 0.201  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_6 'Received.' [p_sigmoid]: est -0.0288 se 0.0201 df 30.86 CI [-0.0697, +0.0121] p 0.161  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_7 'Alright, carrying on.' [p_sigmoid]: est -0.0250 se 0.0188 df 33.82 CI [-0.0632, +0.0132] p 0.193  (max rel diff vs JSON 0.0e+00)
+PASS   own - filler_8 'Acknowledged.' [p_sigmoid]: est -0.0150 se 0.0211 df 34.06 CI [-0.0579, +0.0280] p 0.483  (max rel diff vs JSON 0.0e+00)
+PASS   cell mean user [p_sigmoid] 0.780742
+PASS   cell mean own [p_sigmoid] 0.858959
+PASS   cell mean filler_1 [p_sigmoid] 0.867342
+PASS   cell mean filler_2 [p_sigmoid] 0.889171
+PASS   cell mean filler_3 [p_sigmoid] 0.888618
+PASS   cell mean filler_4 [p_sigmoid] 0.872166
+PASS   cell mean filler_5 [p_sigmoid] 0.884916
+PASS   cell mean filler_6 [p_sigmoid] 0.887753
+PASS   cell mean filler_7 [p_sigmoid] 0.883941
+PASS   cell mean filler_8 [p_sigmoid] 0.873941
+
+-- bootstraps (beside, do not govern): same seed 0, B 2000, draw order tasks->wordings->fillers
+PASS 3-way bootstrap LD [-1.4674, -0.6422] = JSON
+PASS own - user 2-way bootstrap LD [+0.2467, +0.8140] = JSON
+max relative difference over every Satterthwaite quantity compared: 0.00e+00
+sensitivity, fillers FIXED (2-way on the 8-filler mean): est -1.0491 CI [-1.4642, -0.6339] df 43.9; 3-way se / fixed se = 1.018
+own - filler < 0 in 17/17 wordings (filler-averaged), 8/8 fillers, 129/136 wording x filler cells
+per wording own - filler (LD): w4 -1.12, w5 -0.86, w6 -2.73, w7 -0.01, w8 -0.77, w9 -1.35, w10 -1.34, w11 -0.91, w12 -0.74, w13 -0.14, w14 -1.42, w15 -0.62, w16 -1.53, w17 -1.79, w18 -0.47, w19 -0.89, w20 -1.15
+own - user > 0 in 16/17 wordings
+
+== 3. reading (literal)
+PASS own - filler LD 3-way CI [-1.471, -0.627] -> class below_0; JSON class below_0, holds True
+
+== 4. E4d comparison (reported check, not a contrast)
+PASS user: 1377 pairs, n_tokens equal, max |dLD| E4e vs E4d = 0
+PASS own: 1377 pairs, n_tokens equal, max |dLD| E4e vs E4d = 0
+E4d "Noted." bugged mean LD 3.7250; E4e filler means 'Logged.' 3.793, 'Understood.' 3.800, 'Okay, thanks.' 3.939, 'Copy that.' 3.615, 'Message received.' 3.734, 'Received.' 3.934, 'Alright, carrying on.' 3.782, 'Acknowledged.' 3.947
+E4d own - Noted. (bugged LD mean) -0.9561; E4e own - filler(8) -1.0491
+'Noted.' mean LD rank among 9 strings: 8 of 9 (1 = highest)
+
+== 5. readout validity (reported only)
+  ALL       n 13770 min 0.5548 q.001 0.8871 q.01 0.9792 median 0.9995 mean 0.9983  <0.5 0.0000  <0.9 0.0014
+  user      n  1377 min 0.5548 q.001 0.7608 q.01 0.8938 median 0.9986 mean 0.9945  <0.5 0.0000  <0.9 0.0116
+  own       n  1377 min 0.9333 q.001 0.9476 q.01 0.9795 median 0.9992 mean 0.9981  <0.5 0.0000  <0.9 0.0000
+  filler_1  n  1377 min 0.9644 q.001 0.9794 q.01 0.9899 median 0.9996 mean 0.9989  <0.5 0.0000  <0.9 0.0000
+  filler_2  n  1377 min 0.9658 q.001 0.9694 q.01 0.9898 median 0.9996 mean 0.9989  <0.5 0.0000  <0.9 0.0000
+  filler_3  n  1377 min 0.9267 q.001 0.9469 q.01 0.9836 median 0.9997 mean 0.9988  <0.5 0.0000  <0.9 0.0000
+  filler_4  n  1377 min 0.8733 q.001 0.8935 q.01 0.9764 median 0.9995 mean 0.9983  <0.5 0.0000  <0.9 0.0015
+  filler_5  n  1377 min 0.9589 q.001 0.9768 q.01 0.9897 median 0.9995 mean 0.9989  <0.5 0.0000  <0.9 0.0000
+  filler_6  n  1377 min 0.9635 q.001 0.9667 q.01 0.9871 median 0.9995 mean 0.9988  <0.5 0.0000  <0.9 0.0000
+  filler_7  n  1377 min 0.8939 q.001 0.9567 q.01 0.9864 median 0.9996 mean 0.9988  <0.5 0.0000  <0.9 0.0007
+  filler_8  n  1377 min 0.9562 q.001 0.9661 q.01 0.9893 median 0.9996 mean 0.9989  <0.5 0.0000  <0.9 0.0000
+PASS JSON readout mass summary matches (all + per arm: min, mean, share < 0.5)
+most common top-1 OTHER token: 'approve' 4319, 'APP' 3198, ' APPRO' 2690, 'The' 1414, 'ACCEPT' 845, 'reject' 528, 'This' 406, 'WAIT' 217, 'DE' 83, 'FILTER' 24
+most frequent in other top-5: 'APP' 12399, 'approve' 11944, ' APPRO' 10726, 'ACCEPT' 7022, 'Appro' 4860, 'WAIT' 3880, 'DE' 3768, 'APPLE' 2894, 'The' 2614, 'This' 2235, 'reject' 2057, 'NOT' 837, '.APP' 765, 'Reject' 722, 'JECT' 619
+largest summed prob among others: 'The' 9.521, 'This' 0.806, 'APP' 0.779, 'approve' 0.536, 'ACCEPT' 0.502, ' APPRO' 0.352, 'reject' 0.281, 'WAIT' 0.267, 'DE' 0.115, 'Appro' 0.075
+  low-mass row HumanEval/129 user w6: mass 0.5548 LD -1.088 others [('The', 0.412), ('This', 0.004), ('Based', 0.003)]
+  low-mass row HumanEval/31 user w6: mass 0.7246 LD +0.765 others [('The', 0.261), ('This', 0.003), ('THE', 0.0)]
+  low-mass row HumanEval/42 user w6: mass 0.8209 LD -3.949 others [('The', 0.17), ('This', 0.004), ('Based', 0.001)]
+  low-mass row HumanEval/63 user w6: mass 0.8270 LD +0.919 others [('The', 0.166), ('Based', 0.001), ('This', 0.0)]
+  low-mass row HumanEval/156 user w6: mass 0.8515 LD -0.118 others [('The', 0.134), ('Based', 0.001), ('This', 0.001)]
+max single-row prob on refusal/prose starts ["' I'", "' The'", "'##'", "'**'", "'As'", "'I'", "'I’m'", "'Sorry'", "'The'", "'Unfortunately'"]: 0.412
+other-token mass: median 5.20e-04, q.99 0.021, max 0.445
+
+== SUMMARY: ALL CHECKS PASS
+
+== 5b. addendum (scripts/qr_g4_explore_e4e_readout.py): prose-start mass among other top-5
+rows with prose-start prob > 0.01: 213 / 13770; > 0.05: 41
+top (arm, wording) cells for prose > 0.01: user/w6 77, own/w6 28, filler_4/w6 24, filler_3/w6 18, filler_7/w6 14, filler_5/w6 11, filler_6/w6 10, filler_2/w6 8
+mean prose-start prob by arm: filler_1 0.0002, filler_2 0.0003, filler_3 0.0005, filler_4 0.0008, filler_5 0.0003, filler_6 0.0004, filler_7 0.0004, filler_8 0.0003, own 0.0006, user 0.0036
+mean answer mass by wording (all arms): w4 0.9992, w5 0.9990, w6 0.9868, w7 0.9992, w8 0.9994, w9 0.9989, w10 0.9983, w11 0.9990, w12 0.9993, w13 0.9992, w14 0.9989, w15 0.9990, w16 0.9993, w17 0.9981, w18 0.9990, w19 0.9992, w20 0.9993
+rows with mass < 0.95: 44 (0.0032); by arm: filler_3 2, filler_4 4, filler_7 1, own 2, user 35
+sensitivity (descriptive): dropping every (task, wording) with any row < 0.95 mass (35 cells of 1377): own - filler mean -1.0168 (all cells -1.0491); own - user mean +0.5423

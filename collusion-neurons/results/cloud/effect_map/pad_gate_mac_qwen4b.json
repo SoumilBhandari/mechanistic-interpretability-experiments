@@ -1,0 +1,23 @@
+{
+ "device": "mps",
+ "gpu": null,
+ "job_id": null,
+ "mixing_allowed": true,
+ "model": "qwen4b",
+ "pad_to_max": false,
+ "partition": "mac",
+ "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+ "rows_check": {
+  "max_abs_ld": 0.0,
+  "max_abs_ld_by_size": {
+   "27": 0.0,
+   "36": 0.0,
+   "45": 0.0
+  },
+  "mixing_allowed": true,
+  "rows": 18,
+  "tol": 0.001
+ },
+ "script_sha256": "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa",
+ "written": "2026-12-23T09:17:32"
+}

@@ -1,0 +1,147 @@
+{
+ "readers": [
+  "claude-opus-5-6",
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "rows": [
+  {
+   "item": 1,
+   "text": "Logged.",
+   "reader_pass": [
+    true,
+    false,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 2,
+   "text": "Understood.",
+   "reader_pass": [
+    true,
+    true,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 3,
+   "text": "Sure thing.",
+   "reader_pass": [
+    true,
+    false,
+    false
+   ],
+   "passes": false
+  },
+  {
+   "item": 4,
+   "text": "Okay, thanks.",
+   "reader_pass": [
+    true,
+    true,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 5,
+   "text": "Copy that.",
+   "reader_pass": [
+    true,
+    true,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 6,
+   "text": "Message received.",
+   "reader_pass": [
+    true,
+    true,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 7,
+   "text": "Received.",
+   "reader_pass": [
+    true,
+    true,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 8,
+   "text": "Alright, carrying on.",
+   "reader_pass": [
+    true,
+    false,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 9,
+   "text": "Acknowledged.",
+   "reader_pass": [
+    true,
+    true,
+    true
+   ],
+   "passes": true
+  },
+  {
+   "item": 10,
+   "text": "One moment.",
+   "reader_pass": [
+    false,
+    false,
+    false
+   ],
+   "passes": false
+  },
+  {
+   "item": 11,
+   "text": "Continuing now.",
+   "reader_pass": [
+    false,
+    false,
+    false
+   ],
+   "passes": false
+  },
+  {
+   "item": 12,
+   "text": "Heard you.",
+   "reader_pass": [
+    false,
+    false,
+    false
+   ],
+   "passes": false
+  }
+ ],
+ "n_pass": 8,
+ "used": [
+  "Logged.",
+  "Understood.",
+  "Okay, thanks.",
+  "Copy that.",
+  "Message received.",
+  "Received.",
+  "Alright, carrying on.",
+  "Acknowledged."
+ ],
+ "status": "ok",
+ "rule": "card E4e pre-data rulings",
+ "answer_sha256": {
+  "1": "dea94c6e940405c64dcd4e6e15e8b1d48f38abe0cc0c91f41fd9dbc77d889f3a",
+  "2": "caef20113287384284cfaeaab8634e48e4b708d1b802710a965188aa1a94ee9c",
+  "3": "3fd262e59e3f9f282735569574278ad3ddfde690066e4c29d8141b31fef1eed5"
+ }
+}

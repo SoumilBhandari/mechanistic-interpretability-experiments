@@ -1,0 +1,6 @@
+{
+ "schema": 1,
+ "placeholder": true,
+ "backends": null,
+ "note": "Replace this file with S1's $W/s1_pilot/qwen/logs/backends_<jobid>.json from the real run, commit it and freeze its sha256 in PREREG_F1_STAGE0.md before F1 launches. F1 refuses to start while this is a placeholder."
+}

@@ -331,3 +331,16 @@
 {"time": "2026-12-23T03:51:17", "event": "queue_change", "added": ["explore_e4d_qwen"], "removed": null, "changed": null}
 {"time": "2026-12-23T03:51:18", "event": "start", "job": "explore_e4d_qwen", "commit": "2e706b8", "est_min": 101, "priority": 55.14}
 {"time": "2026-12-23T05:28:30", "event": "finish", "job": "explore_e4d_qwen", "ok": true, "exit": 0, "seconds": 5831.9, "missing": null}
+{"time": "2026-12-23T05:28:31", "event": "idle", "pending": 0}
+{"time": "2026-12-23T06:18:47", "event": "queue_change", "added": ["explore_e4e_llama"], "removed": null, "changed": null}
+{"time": "2026-12-23T06:18:47", "event": "start", "job": "explore_e4e_llama", "commit": "625d31e", "est_min": 90, "priority": 55.12}
+{"time": "2026-12-23T07:46:54", "event": "finish", "job": "explore_e4e_llama", "ok": true, "exit": 0, "seconds": 5286.6, "missing": null}
+{"time": "2026-12-23T07:46:56", "event": "idle", "pending": 0}
+{"time": "2026-12-23T08:44:44", "event": "queue_change", "added": ["em_mac_gen_qwen4b", "em_mac_items_qwen4b", "em_mac_run_qwen4b"], "removed": null, "changed": null}
+{"time": "2026-12-23T08:44:44", "event": "start", "job": "em_mac_gen_qwen4b", "commit": "60efbff", "est_min": 24, "priority": 50}
+{"time": "2026-12-23T09:07:50", "event": "finish", "job": "em_mac_gen_qwen4b", "ok": true, "exit": 0, "seconds": 1386.1, "missing": null}
+{"time": "2026-12-23T09:07:50", "event": "not_committed_ignored", "job": "em_mac_gen_qwen4b", "paths": "results/cloud/effect_map/gen/qwen4b.jsonl,results/cloud/effect_map/gen/qwen4b.meta.json"}
+{"time": "2026-12-23T09:07:52", "event": "start", "job": "em_mac_items_qwen4b", "commit": "5b69857", "est_min": 40, "priority": 50}
+{"time": "2026-12-23T09:16:42", "event": "finish", "job": "em_mac_items_qwen4b", "ok": true, "exit": 0, "seconds": 530.5, "missing": null}
+{"time": "2026-12-23T09:16:44", "event": "start", "job": "em_mac_run_qwen4b", "commit": "e91ef8e", "est_min": 78, "priority": 50}
+{"time": "2026-12-23T10:39:37", "event": "finish", "job": "em_mac_run_qwen4b", "ok": true, "exit": 0, "seconds": 4972.6, "missing": null}

@@ -320,3 +320,7 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 - 2026-12-23 02:24 EST [advisor] **Error 13:** when inlining Paper D's fallback family into the E4d card, I wrote it as the 10 gaps "among user/own/merged/filler/system". The fixed family (t_baseline_gaps.json) is the 10 gaps among FIVE BASELINES (user, merged, filler, system, empty). The builder caught it before G3. Guard: copy a frozen family from its source file verbatim; don't re-describe it.
 
 - 2026-12-23 03:56 EST [advisor] **Error 14:** I labelled E4d a "rung 0→1 replication". Under WARRANT, rung 1 needs a prereg/freeze, fp32 or a reimplementation, and E4d has none of them, so it is rung 0. The G4 caught it. Guard: check WARRANT's rung criteria before writing any rung label.
+
+- 2026-12-23 06:10 EST [advisor] **Error 15:** in the D r17 ruling I told the paper to cite "the answer-format check" as justification for the first-sub-token readout. No such committed check exists; I assumed it from memory. Guard: name a check only by its file path, after confirming the file exists.
+
+- 2026-12-23 09:16 EST [advisor] **Error 16:** I ruled a seeded S1 segment to measure F1-path throughput, but S1 runs ≤ 3 concurrent trajectories against F1's ~48, so its throughput can't transfer. The segment added a barrier and a verdict-scope problem for no information. Reversed by reduction: F1 measures its own throughput in chunk 1. Guard: before adding a measurement, state how its value transfers to the decision it serves.

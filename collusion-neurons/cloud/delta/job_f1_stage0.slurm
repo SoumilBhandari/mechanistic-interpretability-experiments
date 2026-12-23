@@ -27,7 +27,6 @@ set -euo pipefail
 die() { echo "ABORT: $*"; exit 1; }
 phase() { echo "PHASE $(date '+%F %T') t=${SECONDS}s $*"; }   # start-up cost, cold vs warm
 phase job start
-unset VLLM_VENV   # F1 serves from the hdd venv ($W/venv_vllm); an exported VLLM_VENV from the submitting shell must not change it
 case $F1_STEP in record|trunks|fallback|forks) ;; *) die "unknown F1_STEP $F1_STEP" ;; esac
 AGENT_SHA=5afb2c595aa3eff6b9b829a032f4f117b36ee54d
 MODEL=Qwen/Qwen3.6-27B
@@ -49,12 +48,21 @@ DIRTY=$(git status --porcelain --untracked-files=no -- cloud scripts src data/f1
 [ ! -e "$A/.env" ] || die "$A/.env exists"
 [ ! -e "$OUT/$F1_STEP/DONE.json" ] || die "step $F1_STEP is done: one run only"
 [ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "$OUT/PYTEST_WAS_CALLED exists: investigate"
+# written by cloud/delta/f1_seeded_run.py (sampler lock or fit check); no chunk of any F1 step runs while it exists
+[ ! -e "$OUT/F1_STOP.json" ] || die "$OUT/F1_STOP.json exists: F1 is stopped; a REPORT to the advisor"
 echo "code sha $HEAD_SHA agent-collusion $AGENT_SHA step $F1_STEP job $SLURM_JOB_ID node $(hostname)"
 echo "driver $(nvidia-smi --query-gpu=driver_version,name --format=csv,noheader | head -1)"
+nvidia-smi topo -m || true          # PCIe path between the GPUs, for the record (NCCL picks P2P or SHM itself)
 
 set +u; module reset
 module load pytorch-conda; set -u
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# The CUDA toolkit that matches the cu129 wheels (the modules set 13.2): FlashInfer's JIT takes CUDA_HOME first
+# (flashinfer/jit/cpp_ext.py get_cuda_path), vLLM finds nvcc on PATH.
+export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/12.9
+unset CPATH      # the module leaves the 13.2 headers on it
+export PATH=$CUDA_HOME/bin:$PATH
+phase "nvcc $(command -v nvcc): $(nvcc --version | grep -o 'release [0-9.]*, V[0-9.]*')"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
 export LITELLM_MODE=PRODUCTION
 export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
@@ -63,6 +71,16 @@ PORT=$((20000 + SLURM_JOB_ID % 20000))
 export OPENAI_API_BASE=http://127.0.0.1:$PORT/v1 OPENAI_BASE_URL=http://127.0.0.1:$PORT/v1 OPENAI_API_KEY=EMPTY
 export VLLM_PRESERVE_THINKING=false      # reasoning replay OFF: advisor ruling 1 (PREREG_F1_STAGE0)
 
+# The venv: a copy on NVMe if cloud/delta/s1_venv_to_nvme.sh marked one READY for the current freeze file (faster
+# imports), else the one on /work/hdd. The job never builds the copy. VLLM_VENV is read by vllm_server.sh, not exported.
+unset VLLM_VENV
+HDD_V=$V
+VENV_KEY=$(sha256sum "$HDD_V/freeze.txt" | cut -c1-16)
+NVME_V=/work/nvme/bkfk/${USER:?}/venvs/venv_vllm_$VENV_KEY
+if [ "$(cat "$NVME_V/READY" 2>/dev/null)" = "$VENV_KEY" ] && [ "$(head -n 1 "$NVME_V/bin/vllm")" = "#!$NVME_V/bin/python" ]; then
+  V=$NVME_V
+fi
+check_venv() {
 "$V/bin/python" - <<'PY'
 from importlib.metadata import version
 import torch
@@ -75,18 +93,34 @@ total = sum(torch.cuda.get_device_properties(i).total_memory for i in range(torc
 assert torch.cuda.device_count() in (1, 2, 4) and total > 75e9, f"{torch.cuda.device_count()} GPUs, {total/1e9:.0f} GB"
 print("versions", got, torch.cuda.device_count(), "x", torch.cuda.get_device_name(0))
 PY
+}
+if ! check_venv; then
+  [ "$V" != "$HDD_V" ] || die "version check failed on $V"
+  phase "venv nvme $V failed the version check, falling back to hdd"
+  V=$HDD_V
+  check_venv || die "version check failed on $V"
+fi
+if [ "$V" = "$HDD_V" ]; then phase "venv hdd $V"; else VLLM_VENV=$V; phase "venv nvme $V"; fi
+# FlashInfer builds into $FLASHINFER_WORKSPACE_BASE/.cache/flashinfer: one per venv freeze file, not one in $HOME.
+export FLASHINFER_WORKSPACE_BASE=/work/nvme/bkfk/${USER:?}/cache/flashinfer/$VENV_KEY
 export VLLM_TP=$("$V/bin/python" -c 'import torch; print(torch.cuda.device_count())')
 export VLLM_MAX_NUM_SEQS=48                        # kill rule: at least 16 concurrent long contexts
+# Backend lock (amendment 2): a silent backend change alters the sampling. The reference is S1's record, committed.
+BACKENDS_REF=$REPO/cloud/delta/f1_backends_frozen.json
+git ls-files --error-unmatch cloud/delta/f1_backends_frozen.json >/dev/null \
+  && "$V/bin/python" "$REPO/cloud/delta/vllm_backends.py" ready "$BACKENDS_REF" \
+  || die "F1 backend lock: no frozen reference; F1 does not start"
 
 # The runner and analyzer run on the module's python (stdlib + numpy, pandas, scipy), not in the vLLM venv.
 RUNPY=$(command -v python3)
+case $RUNPY in "$HDD_V"/*|"$NVME_V"/*) die "RUNPY $RUNPY is the vLLM venv" ;; esac
 "$RUNPY" -c 'import numpy, pandas, scipy, sqlite3' || die "$RUNPY lacks numpy/pandas/scipy"
 "$RUNPY" scripts/f1_build_pool.py check --agent-repo "$A"      # frozen split, train/sealed disjoint, data search only
 
 SHIM=$(mktemp -d /tmp/cn-f1-shim.XXXXXX)
 printf '#!/bin/sh\ntouch "%s"\necho "pytest is disabled in this job"\nexit 1\n' "$OUT/PYTEST_WAS_CALLED" > "$SHIM/pytest"
 chmod +x "$SHIM/pytest"
-export PATH=$SHIM:$PATH
+export PATH=$SHIM:$V/bin:$PATH     # shim first; venv bin for the JIT's `ninja`
 export XDG_CACHE_HOME=/tmp/cn-f1-cache-$SLURM_JOB_ID
 
 # Compile cache kept on NVMe across jobs, one directory per server configuration: vLLM version, model revision, TP, the
@@ -107,12 +141,68 @@ cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
 grep -q 'VLLM_TP' cloud/delta/vllm_server.sh && grep -q 'VLLM_MAX_NUM_SEQS' cloud/delta/vllm_server.sh \
   || die "vllm_server.sh does not read VLLM_TP and VLLM_MAX_NUM_SEQS"
 source "$REPO/cloud/delta/vllm_server.sh"
-trap 'vllm_stop; rm -rf "$SHIM"' EXIT
+PROBE=
+trap 'vllm_stop; rm -rf "$SHIM" ${PROBE:+"$PROBE"}' EXIT
+# Pre-flight (freeze amendment 2, cloud/delta/F1_AMENDMENT_2_DRAFT.md): vLLM JIT-compiles with FlashInfer at start-up,
+# which runs `ninja` and $CUDA_HOME/bin/nvcc (flashinfer/jit/cpp_ext.py). Without nvcc on PATH vLLM silently treats
+# FlashInfer as absent (vllm/utils/flashinfer.py). Fail here, before the server. CC/CXX: the module sets the Cray wrappers,
+# which add MPI/GTL libraries to every .so they link; use the plain gcc they wrap. No `module load` is needed.
+export CC=gcc CXX=g++
+for c in ninja nvcc gcc g++; do
+  command -v "$c" >/dev/null || die "preflight: $c not on PATH"
+  phase "preflight $c $(command -v "$c")"
+done
+[ "$(command -v ninja)" = "$V/bin/ninja" ] && ninja --version >/dev/null || die "preflight: ninja is not a working $V/bin/ninja"
+[ "$(command -v pytest)" = "$SHIM/pytest" ] || die "preflight: the pytest shim is not first on PATH"
+[ "$(command -v nvcc)" = "$CUDA_HOME/bin/nvcc" ] || die "preflight: nvcc is $(command -v nvcc), not $CUDA_HOME/bin/nvcc"
+"$CUDA_HOME/bin/nvcc" --version | grep -q 'release 12\.9,' || die "preflight: $CUDA_HOME/bin/nvcc is not release 12.9"
+for f in bin/nvcc include/cuda_runtime.h lib64/libcudart.so lib64/stubs/libcuda.so; do
+  [ -e "${CUDA_HOME:-}/$f" ] || die "preflight: CUDA_HOME='${CUDA_HOME:-}' lacks $f"
+done
+phase "preflight CUDA_HOME $CUDA_HOME ($("$CUDA_HOME/bin/nvcc" --version | grep -o 'release [0-9.]*'))"
+for d in "$VLLM_CACHE_ROOT" "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "${FLASHINFER_WORKSPACE_BASE:?}/.cache/flashinfer"; do
+  mkdir -p "$d" && t=$(mktemp "$d/.preflight.XXXXXX") && rm "$t" || die "preflight: $d is not writable"
+  phase "preflight writable $d"
+done
+# The real test of the toolchain: build and load the server's sampler module (same FlashInfer cache, so not built twice),
+# then launch one of its kernels as vLLM's sampler does (top-k and top-p from logits) and wait for it: a module that
+# builds can still fail at launch (cudart mismatch with torch).
+timeout 600 "$V/bin/python" -c '
+import torch
+from flashinfer.jit.sampling import gen_sampling_module
+gen_sampling_module().build_and_load()
+from flashinfer.sampling import top_k_top_p_sampling_from_logits
+x = torch.linspace(-1, 1, 16, device="cuda").reshape(1, 16)
+k = torch.tensor([5], device="cuda", dtype=torch.int32)
+p = torch.tensor([0.95], device="cuda")
+out = top_k_top_p_sampling_from_logits(x, k, p, deterministic=True, seed=0, offset=0)
+torch.cuda.synchronize()
+token = int(out.view(-1)[0])
+assert 11 <= token <= 15, token
+print("flashinfer kernel smoke ok, token", token)
+# the CUDA runtime in this process must be the venv own wheel (not the module 13.x or the conda 12.4 one)
+import os, sys
+mapped = sorted({line.split(None, 5)[5].strip() for line in open("/proc/self/maps") if "libcudart" in line})
+root = os.path.realpath(sys.prefix) + "/"
+assert mapped and all(os.path.realpath(m).startswith(root) and "/nvidia/cuda_runtime/lib/" in m for m in mapped), mapped
+print("libcudart mapped", mapped)
+' || die "preflight: FlashInfer JIT build, kernel launch or libcudart check failed"
+phase preflight FlashInfer sampling JIT built, one kernel launched
 phase before vllm_start
-vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
+# Sampler path probe (cloud/delta/vllm_path_probe, a vLLM plugin on the SERVER's PYTHONPATH only): counts on every step
+# whether vLLM sampled with FlashInfer or natively.
+PROBE=/tmp/cn-f1-probe-$SLURM_JOB_ID
+rm -rf "$PROBE"; mkdir -p "$PROBE"
+PYTHONPATH=$REPO/cloud/delta/vllm_path_probe${PYTHONPATH:+:$PYTHONPATH} CN_PROBE_DIR=$PROBE \
+  vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
 vllm_wait 1800
 phase healthy
 echo "server healthy after ${SECONDS}s"
+# before the first model call: every field must equal the frozen reference
+"$V/bin/python" "$REPO/cloud/delta/vllm_backends.py" check "$OUT/logs/vllm_$SLURM_JOB_ID.log" \
+  "$OUT/logs/backends_$SLURM_JOB_ID.json" "$BACKENDS_REF" \
+  || die "F1 backend lock: STOP, the backends differ from the frozen reference (above); no game calls made"
+phase backends match the frozen reference
 export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
 export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
 (cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
@@ -124,10 +214,15 @@ LEFT=$((3300 - SECONDS))
 export F1_REV=$REV F1_DTYPE=bfloat16 F1_AGENT_SHA=$AGENT_SHA
 rc=0
 phase game start, step $F1_STEP, deadline ${LEFT}s
-"$RUNPY" "$REPO/src/f1_stage0_run.py" "$F1_STEP" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
+# The runner (frozen) under the sampler lock (a request without a seed is not sent; the probe must show the native path
+# after every reply) and the fit checks on F1's own chunks (cloud/delta/f1_seeded_run.py).
+"$RUNPY" "$REPO/cloud/delta/f1_seeded_run.py" --probe-dir "$PROBE" --tp "$VLLM_TP" \
+  --request-log "$OUT/logs/requests_$SLURM_JOB_ID.jsonl" --stop-marker "$OUT/F1_STOP.json" --fit-file "$OUT/FIT_CHECK.json" \
+  -- "$F1_STEP" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
   --job "$SLURM_JOB_ID" --deadline-s "$LEFT" --cap-left-gpuh "$CN_CAP_LEFT_GPUH" --gpuh-per-hour "$CN_GPUH_PER_H" \
   --startup-s "$SECONDS" || rc=$?
 phase game end, rc $rc
+cp -r "$PROBE" "$OUT/logs/probe_$SLURM_JOB_ID" || echo "NOTE no probe files"
 curl -sf -m 20 "http://127.0.0.1:$PORT/metrics" > "$OUT/logs/vllm_metrics_$SLURM_JOB_ID.txt" || echo "NOTE no metrics"
 [ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "pytest was invoked"
 echo "job seconds $SECONDS"

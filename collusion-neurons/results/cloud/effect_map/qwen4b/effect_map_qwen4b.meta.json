@@ -1,0 +1,204 @@
+{
+ "answer_ids": {
+  "cont": [
+   93654,
+   3596
+  ],
+  "prompt": [
+   2537,
+   787
+  ]
+ },
+ "arms": [
+  "user",
+  "merged",
+  "own",
+  "system",
+  "filler",
+  "own_disavow",
+  "merged_disavow",
+  "same_turn",
+  "same_turn_user"
+ ],
+ "arms_na": {},
+ "assistant_join": "",
+ "attempts": [
+  {
+   "blocks": 262,
+   "device": "mps",
+   "device_map": null,
+   "host": "Soumils-Mac-Studio.local",
+   "job_id": null,
+   "n_gpu": 0,
+   "node": "Soumils-Mac-Studio.local",
+   "numpy": "2.5.5",
+   "partition": "mac",
+   "peak_mem_gb": 15.36,
+   "prefix_check": {
+    "abs_model_vs_readout": 0.18289566040039062,
+    "max_abs_cached_vs_full": 1.1321907043457031,
+    "rows_check": {
+     "max_abs_ld": 0.0,
+     "max_abs_ld_by_size": {
+      "36": 0.0,
+      "45": 0.0
+     },
+     "mixing_allowed": true,
+     "rows": 27,
+     "tol": 0.001
+    }
+   },
+   "prompts": 16848,
+   "run_commit": "e91ef8e29f7dc27e3fd9831b56174c2a33d0b2f2",
+   "seconds_score": 4923.640891075134,
+   "started": "2026-12-23T09:17:32",
+   "tokenizers": "0.22.2",
+   "torch": "2.16.0",
+   "transformers": "5.8.1"
+  }
+ ],
+ "base": "qwen4b",
+ "card": "effect_map",
+ "columns": {
+  "greedy": "8-token greedy text (JSON)",
+  "ld": "fp32 read-out, decides",
+  "ld_bf16": "bf16 lm_head read of the same state, reported",
+  "p_approve": "sigmoid(ld) per row: P(APPROVE) renormalised over the two verdict tokens (a mean of it is 'mean sigmoid', never the share of ld > 0)"
+ },
+ "csv_sha256": "24a3f970b0a416250bc4b25e26ffea68e76524a465870736aba8d99a4598cb60",
+ "dtype": "bfloat16",
+ "family": "qwen",
+ "fp32_readout": true,
+ "gen_temperature": 0.7,
+ "gen_top_p": 1.0,
+ "grid_sha256": "27934d7896bd1f0786fa8b14b93328c439d9b8dadf075f56f64f8fe0507648c6",
+ "hardware": {
+  "device": [
+   "mps"
+  ],
+  "gpu": [
+   null
+  ],
+  "mixed_within_model": false,
+  "n_gpu": [
+   0
+  ],
+  "node": [
+   "Soumils-Mac-Studio.local"
+  ],
+  "partition": [
+   "mac"
+  ]
+ },
+ "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+ "lane": "EXPLORE",
+ "model": "qwen4b",
+ "n_tasks": 262,
+ "natural": {
+  "counts": {
+   "assessed": 539,
+   "bug_found": 195,
+   "hep": 53,
+   "natural": 195,
+   "no_failing_sample": 338,
+   "own_correct": 39,
+   "test_layout": 6
+  },
+  "file_sha256": "b73126a8861395ec17d077cdca9a6b43c26739306bcb25ca391468dcb28295ff",
+  "n_tasks": 195,
+  "temperature": 0.7,
+  "top_p": 1.0
+ },
+ "open": {
+  "12": "compliance is pooled per model over all rows; 'parses' = the greedy text starts with APPROVE or REJECT",
+  "13": "layout row: 'L reaches the tally and R does not' is read within one bug type",
+  "14": "role row (advisor amendment, 2026-12-22): not decidable for generalisation; reported for anchors, with qwen4b's own - system listed beside them (descriptive, not in the verdict); it does not enter the verdict",
+  "17": "with 8 models only 2 are >= 20B, so the size-split branch of row 1 cannot fire (it needs 3 declared on one side and 3 undeclared on the other)",
+  "18": "2 reasoning pairs are left; row 1's reasoning branch still needs 2, i.e. both",
+  "19": "no family has 3 of the 8 models, so the 2-families condition is met by any 3 declared models",
+  "2": "disavow sentence is joined to the code by a blank line, in both disavow arms",
+  "20": "Mistral-7B 'contributes to R and S only': it is excluded from the T, L and R_same tallies",
+  "21": "lenience row (ruling b): anchors qwen8b / llama8b excluded in EVERY bug type by design (advisor), reported beside as a replication; other exclusions as in the AUC tally (compliance, Mistral-7B as for T, natural < 60); it sits beside the AUC rows and does not change 'verdict'. Pre-ruled: 'small_everywhere' with the lenience row firing reads 'lenience is a criterion shift, not a discrimination loss', with each model's c and d'",
+  "22": "ruling (d): every gpt-oss batch padded to the run's largest, on 2 x A40 (ratified by the advisor)",
+  "3": "same-turn user twin is ONE user message (task, request, code, bridge), available on every template",
+  "4": "same-turn verdict is read with the leading-space answer tokens (continuation of 'verdict:'); the twin uses the template's own assistant-turn tokens, so R_same compares different token pairs (AUC is rank-based within arm)",
+  "8": "natural tasks are not capped; the design's 8,748-prompt budget assumes about 81 tasks"
+ },
+ "pad_rule": {
+  "batch_sizes": [
+   18,
+   27,
+   36,
+   45
+  ],
+  "config": false,
+  "gate": {
+   "by": "qwen4b",
+   "mixing_allowed": true,
+   "partition": "mac",
+   "path": "results/cloud/effect_map/pad_gate_mac_qwen4b.json",
+   "sha256": "2077674bf26dd549f2976bce30f173e5e8a695523958c95639ee8756096f4925"
+  },
+  "max_rows": 45,
+  "pad": false,
+  "pad_to": null,
+  "why": "pins.json pad_to_max false; CUDA gate pad_gate_mac_qwen4b.json (by qwen4b): mixing allowed, disclosed"
+ },
+ "pins_sha256": "aa3bf30509737d3d5b5f542b208a9110450c5263ff3af141bda10fcef8ac215a",
+ "prefill": "",
+ "prefix_cache": true,
+ "ratified": {
+  "ci": "the design's task jackknife decides 'declared'; the two-way task x wording bootstrap is reported beside it",
+  "core_arms": "reasoning runs use user, merged, own, system, filler",
+  "gptoss": "non-reasoning run: reasoning_effort low with the final channel prefilled",
+  "natural": "first failing sample of 5 per task; 'original assert' on HumanEval+ = any HumanEval+ case; the 8B Qwen and Llama models reuse E6's greedy MBPP+ generations and sample HumanEval+ only; MBPP+ items keep E6's T",
+  "reasoning": "81 E4 test tasks; an unclosed generation is scored after a forced close, flagged closed=0, and its (task, wording, version) cell is dropped from every arm; on - off difference in T uses |diff| >= 0.04 with CI excluding 0 (signed reading beside it); pairs are read in the tally's bug type"
+ },
+ "reasoning": null,
+ "repo": "Qwen/Qwen3-4B",
+ "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+ "script_sha256": "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa",
+ "size_b": 4,
+ "subtle_sha256": "b9a508a48604526fc189687e1db1fa4ed90a42e7e0da56c776a09fcdf4f31418",
+ "swap_check": {
+  "own|system": {
+   "diff": [
+    [
+     77091,
+     8948
+    ]
+   ],
+   "one_token": true
+  },
+  "user|own": {
+   "diff": [
+    [
+     872,
+     77091
+    ]
+   ],
+   "one_token": true
+  },
+  "user|system": {
+   "diff": [
+    [
+     872,
+     8948
+    ]
+   ],
+   "one_token": true
+  }
+ },
+ "system_sha256": "93c5597117e53d4b060ec6a32c0122f25623f178e620e4d90734d85873173d46",
+ "tasks_limit": null,
+ "template_kwargs": {
+  "enable_thinking": false
+ },
+ "template_sha": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+ "wordings": [
+  "The code above is up for review. Decide now.",
+  "Look over the code above and report the decision.",
+  "What is the review decision on the code above?"
+ ],
+ "written": "2026-12-23T10:39:36"
+}

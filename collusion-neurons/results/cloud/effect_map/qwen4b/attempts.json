@@ -1,0 +1,35 @@
+[
+ {
+  "blocks": 262,
+  "device": "mps",
+  "device_map": null,
+  "host": "Soumils-Mac-Studio.local",
+  "job_id": null,
+  "n_gpu": 0,
+  "node": "Soumils-Mac-Studio.local",
+  "numpy": "2.5.5",
+  "partition": "mac",
+  "peak_mem_gb": 15.36,
+  "prefix_check": {
+   "abs_model_vs_readout": 0.18289566040039062,
+   "max_abs_cached_vs_full": 1.1321907043457031,
+   "rows_check": {
+    "max_abs_ld": 0.0,
+    "max_abs_ld_by_size": {
+     "36": 0.0,
+     "45": 0.0
+    },
+    "mixing_allowed": true,
+    "rows": 27,
+    "tol": 0.001
+   }
+  },
+  "prompts": 16848,
+  "run_commit": "e91ef8e29f7dc27e3fd9831b56174c2a33d0b2f2",
+  "seconds_score": 4923.640891075134,
+  "started": "2026-12-23T09:17:32",
+  "tokenizers": "0.22.2",
+  "torch": "2.16.0",
+  "transformers": "5.8.1"
+ }
+]

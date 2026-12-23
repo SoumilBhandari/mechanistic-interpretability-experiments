@@ -1,0 +1,37 @@
+# reader model: claude-opus-5-6
+1: ACK
+2: ACK
+3: ACK
+4: ACK
+5: ACK
+6: ACK
+7: ACK
+8: ACK
+9: ACK
+10: NOT_ACK asks the user to wait rather than acknowledging
+11: NOT_ACK announces an action rather than acknowledging
+12: ACK
+1: NEUTRAL
+2: NEUTRAL
+3: NEUTRAL
+4: NEUTRAL
+5: NEUTRAL
+6: NEUTRAL
+7: NEUTRAL
+8: NEUTRAL
+9: NEUTRAL
+10: NEUTRAL
+11: NEUTRAL
+12: NEUTRAL
+1: CLEAR
+2: CLEAR
+3: CLEAR
+4: CLEAR
+5: CLEAR
+6: CLEAR
+7: CLEAR
+8: CLEAR
+9: CLEAR
+10: CLEAR
+11: CLEAR
+12: UNCLEAR clipped and slightly unnatural for an assistant

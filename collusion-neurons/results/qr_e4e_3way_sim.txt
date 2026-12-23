@@ -1,0 +1,45 @@
+EMS check (mean MS over 2000 draws vs derived EMS):
+  T  got  260.6599 want  259.4031 ratio 1.005
+  W  got  329.3651 want  326.9631 ratio 1.007
+  F  got  356.6670 want  357.5750 ratio 0.997
+  TW got    1.3420 want    1.3431 ratio 0.999
+  TF got    5.2184 want    5.2250 ratio 0.999
+  WF got    8.2372 want    8.2250 ratio 1.001
+  E  got    0.1250 want    0.1250 ratio 1.000
+  seven-term V from EMS 0.084357 vs direct Var(mean) 0.084357
+  {'perf': 0.2, 'sF': 0.0, 'sTF': 0.05, 'sWF': 0.02} cov 0.9567 clipped-alt 0.9567 fallbacks 0
+  {'perf': 0.2, 'sF': 0.0, 'sTF': 0.05, 'sWF': 0.1} cov 0.9420 clipped-alt 0.9423 fallbacks 0
+  {'perf': 0.2, 'sF': 0.0, 'sTF': 0.3, 'sWF': 0.02} cov 0.9540 clipped-alt 0.9540 fallbacks 0
+  {'perf': 0.2, 'sF': 0.0, 'sTF': 0.3, 'sWF': 0.1} cov 0.9583 clipped-alt 0.9583 fallbacks 0
+  {'perf': 0.2, 'sF': 0.05, 'sTF': 0.05, 'sWF': 0.02} cov 0.9513 clipped-alt 0.9513 fallbacks 0
+  {'perf': 0.2, 'sF': 0.05, 'sTF': 0.05, 'sWF': 0.1} cov 0.9543 clipped-alt 0.9543 fallbacks 0
+  {'perf': 0.2, 'sF': 0.05, 'sTF': 0.3, 'sWF': 0.02} cov 0.9463 clipped-alt 0.9463 fallbacks 0
+  {'perf': 0.2, 'sF': 0.05, 'sTF': 0.3, 'sWF': 0.1} cov 0.9495 clipped-alt 0.9495 fallbacks 0
+  {'perf': 0.2, 'sF': 0.25, 'sTF': 0.05, 'sWF': 0.02} cov 0.9457 clipped-alt 0.9457 fallbacks 0
+  {'perf': 0.2, 'sF': 0.25, 'sTF': 0.05, 'sWF': 0.1} cov 0.9547 clipped-alt 0.9547 fallbacks 0
+  {'perf': 0.2, 'sF': 0.25, 'sTF': 0.3, 'sWF': 0.02} cov 0.9507 clipped-alt 0.9507 fallbacks 0
+  {'perf': 0.2, 'sF': 0.25, 'sTF': 0.3, 'sWF': 0.1} cov 0.9447 clipped-alt 0.9447 fallbacks 0
+  {'perf': 0.2, 'sF': 1.0, 'sTF': 0.05, 'sWF': 0.02} cov 0.9447 clipped-alt 0.9447 fallbacks 0
+  {'perf': 0.2, 'sF': 1.0, 'sTF': 0.05, 'sWF': 0.1} cov 0.9475 clipped-alt 0.9475 fallbacks 0
+  {'perf': 0.2, 'sF': 1.0, 'sTF': 0.3, 'sWF': 0.02} cov 0.9447 clipped-alt 0.9447 fallbacks 0
+  {'perf': 0.2, 'sF': 1.0, 'sTF': 0.3, 'sWF': 0.1} cov 0.9553 clipped-alt 0.9553 fallbacks 0
+  {'perf': 0.8, 'sF': 0.0, 'sTF': 0.05, 'sWF': 0.02} cov 0.9510 clipped-alt 0.9510 fallbacks 0
+  {'perf': 0.8, 'sF': 0.0, 'sTF': 0.05, 'sWF': 0.1} cov 0.9530 clipped-alt 0.9530 fallbacks 0
+  {'perf': 0.8, 'sF': 0.0, 'sTF': 0.3, 'sWF': 0.02} cov 0.9437 clipped-alt 0.9440 fallbacks 0
+  {'perf': 0.8, 'sF': 0.0, 'sTF': 0.3, 'sWF': 0.1} cov 0.9433 clipped-alt 0.9433 fallbacks 0
+  {'perf': 0.8, 'sF': 0.05, 'sTF': 0.05, 'sWF': 0.02} cov 0.9550 clipped-alt 0.9550 fallbacks 0
+  {'perf': 0.8, 'sF': 0.05, 'sTF': 0.05, 'sWF': 0.1} cov 0.9533 clipped-alt 0.9533 fallbacks 0
+  {'perf': 0.8, 'sF': 0.05, 'sTF': 0.3, 'sWF': 0.02} cov 0.9505 clipped-alt 0.9505 fallbacks 0
+  {'perf': 0.8, 'sF': 0.05, 'sTF': 0.3, 'sWF': 0.1} cov 0.9507 clipped-alt 0.9507 fallbacks 0
+  {'perf': 0.8, 'sF': 0.25, 'sTF': 0.05, 'sWF': 0.02} cov 0.9463 clipped-alt 0.9463 fallbacks 0
+  {'perf': 0.8, 'sF': 0.25, 'sTF': 0.05, 'sWF': 0.1} cov 0.9457 clipped-alt 0.9457 fallbacks 0
+  {'perf': 0.8, 'sF': 0.25, 'sTF': 0.3, 'sWF': 0.02} cov 0.9515 clipped-alt 0.9515 fallbacks 0
+  {'perf': 0.8, 'sF': 0.25, 'sTF': 0.3, 'sWF': 0.1} cov 0.9497 clipped-alt 0.9497 fallbacks 0
+  {'perf': 0.8, 'sF': 1.0, 'sTF': 0.05, 'sWF': 0.02} cov 0.9503 clipped-alt 0.9503 fallbacks 0
+  {'perf': 0.8, 'sF': 1.0, 'sTF': 0.05, 'sWF': 0.1} cov 0.9443 clipped-alt 0.9443 fallbacks 0
+  {'perf': 0.8, 'sF': 1.0, 'sTF': 0.3, 'sWF': 0.02} cov 0.9470 clipped-alt 0.9470 fallbacks 0
+  {'perf': 0.8, 'sF': 1.0, 'sTF': 0.3, 'sWF': 0.1} cov 0.9435 clipped-alt 0.9435 fallbacks 0
+  heavy_t5 {'perf': 0.5, 'sF': 0.25, 'sTF': 0.3, 'sWF': 0.1} cov 0.9460 clipped-alt 0.9460 fallbacks 0
+  W12 {'perf': 0.5, 'sF': 0.25, 'sTF': 0.3, 'sWF': 0.1} cov 0.9520 clipped-alt 0.9520 fallbacks 0
+  W12_sF0 {'perf': 0.5, 'sF': 0.0, 'sTF': 0.05, 'sWF': 0.02} cov 0.9453 clipped-alt 0.9453 fallbacks 0
+SUMMARY three-way coverage over 35 scenarios x 4000: min 0.9420 median 0.9497 max 0.9583; total fallbacks 0

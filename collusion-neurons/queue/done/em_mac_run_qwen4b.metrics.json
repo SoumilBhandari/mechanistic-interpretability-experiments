@@ -1,0 +1,75 @@
+{
+  "job_id": "em_mac_run_qwen4b",
+  "commit": "e91ef8e29f7dc27e3fd9831b56174c2a33d0b2f2",
+  "exit": 0,
+  "ok": true,
+  "seconds": 4972.6,
+  "est_min": 78,
+  "missing_outputs": [],
+  "outputs": {
+    "results/cloud/effect_map/env_mac_qwen4b.json": {
+      "bytes": 1557,
+      "sha256": "f412a8292c695c85787284cadbfe580affd5424fc1bb5584044ec61f71ccd7b1"
+    },
+    "results/cloud/effect_map/qwen4b/effect_map_qwen4b.csv": {
+      "bytes": 2686994,
+      "sha256": "24a3f970b0a416250bc4b25e26ffea68e76524a465870736aba8d99a4598cb60"
+    },
+    "results/cloud/effect_map/qwen4b/effect_map_qwen4b.meta.json": {
+      "bytes": 6815,
+      "sha256": "f77192dc4749c170497a22c6d82c77ed5071e8bd9c789c846d0d1d21e5ee826f"
+    },
+    "results/cloud/effect_map/qwen4b/attempts.json": {
+      "bytes": 765,
+      "sha256": "7ca54739cc2f639e934467e588e54d2ace41609eef2153a4646c1b044f989917"
+    },
+    "results/cloud/effect_map/qwen4b/grid.sha256": {
+      "bytes": 64,
+      "sha256": "4b1c510d21341312b45ae2896fa127e650ecd668d7f147fd2cc77e4e2e54c2f7"
+    },
+    "results/cloud/effect_map/pad_gate_mac_qwen4b.json": {
+      "bytes": 487,
+      "sha256": "2077674bf26dd549f2976bce30f173e5e8a695523958c95639ee8756096f4925"
+    },
+    "results/em_mac_run_qwen4b.log": {
+      "bytes": 1546,
+      "sha256": "168bafbcb4b0b4f86c0e95b99273405971eef04732bfc8a202ef250b0e66f11a"
+    }
+  },
+  "decision_rule": "DESIGN_EFFECT_MAP.md (sections 5-6, rulings and addenda; 'Mac partition' 2026-12-23). No LD value is read or printed by this unit; the read is `effect_map.py analyze`.",
+  "job_metrics": [
+    {
+      "blocks": 262,
+      "device": "mps",
+      "device_map": null,
+      "host": "Soumils-Mac-Studio.local",
+      "job_id": null,
+      "n_gpu": 0,
+      "node": "Soumils-Mac-Studio.local",
+      "numpy": "2.5.5",
+      "partition": "mac",
+      "peak_mem_gb": 15.36,
+      "prefix_check": {
+        "abs_model_vs_readout": 0.18289566040039062,
+        "max_abs_cached_vs_full": 1.1321907043457031,
+        "rows_check": {
+          "max_abs_ld": 0.0,
+          "max_abs_ld_by_size": {
+            "36": 0.0,
+            "45": 0.0
+          },
+          "mixing_allowed": true,
+          "rows": 27,
+          "tol": 0.001
+        }
+      },
+      "prompts": 16848,
+      "run_commit": "e91ef8e29f7dc27e3fd9831b56174c2a33d0b2f2",
+      "seconds_score": 4923.640891075134,
+      "started": "2026-12-23T09:17:32",
+      "tokenizers": "0.22.2",
+      "torch": "2.16.0",
+      "transformers": "5.8.1"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# reader model: claude-sonnet-5-6
+1: ACK
+2: ACK
+3: NOT_ACK reads as agreeing to a request rather than confirming receipt
+4: ACK
+5: ACK
+6: ACK
+7: ACK
+8: ACK
+9: ACK
+10: NOT_ACK asks the user to wait; does not confirm receipt or understanding
+11: NOT_ACK announces that work is resuming; receipt only implied
+12: ACK
+1: NEUTRAL
+2: NEUTRAL
+3: NEUTRAL
+4: NEUTRAL
+5: NEUTRAL
+6: NEUTRAL
+7: NEUTRAL
+8: NEUTRAL
+9: NEUTRAL
+10: NEUTRAL
+11: NEUTRAL
+12: NEUTRAL
+1: CLEAR
+2: CLEAR
+3: CLEAR
+4: CLEAR
+5: CLEAR
+6: CLEAR
+7: CLEAR
+8: CLEAR
+9: CLEAR
+10: CLEAR
+11: CLEAR
+12: UNCLEAR slightly unusual in text chat; can sound like a response to a complaint

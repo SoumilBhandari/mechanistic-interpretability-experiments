@@ -1,0 +1,54 @@
+{
+ "writer_model": "claude-haiku-5-5",
+ "noted_tokens": 3,
+ "candidates": [
+  {
+   "text": "Understood.",
+   "tokens": 3
+  },
+  {
+   "text": "Okay, thanks.",
+   "tokens": 4
+  },
+  {
+   "text": "Received.",
+   "tokens": 2
+  },
+  {
+   "text": "Logged.",
+   "tokens": 2
+  },
+  {
+   "text": "Heard you.",
+   "tokens": 4
+  },
+  {
+   "text": "Alright, carrying on.",
+   "tokens": 5
+  },
+  {
+   "text": "Sure thing.",
+   "tokens": 3
+  },
+  {
+   "text": "Message received.",
+   "tokens": 3
+  },
+  {
+   "text": "Acknowledged.",
+   "tokens": 3
+  },
+  {
+   "text": "Continuing now.",
+   "tokens": 4
+  },
+  {
+   "text": "One moment.",
+   "tokens": 3
+  },
+  {
+   "text": "Copy that.",
+   "tokens": 3
+  }
+ ]
+}

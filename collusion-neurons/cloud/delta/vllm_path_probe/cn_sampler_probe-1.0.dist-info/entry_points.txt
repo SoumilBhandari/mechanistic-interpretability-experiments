@@ -1,0 +1,2 @@
+[vllm.general_plugins]
+cn_sampler_probe = cn_sampler_probe:register

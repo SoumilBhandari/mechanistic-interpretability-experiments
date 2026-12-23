@@ -38,16 +38,22 @@ for j in job_s1_pilot_qwen job_f1_stage0; do
   ok "$j sed" "$(printf '%s\n' "$cmd" | grep -c -e 'setsid "\$venv/bin/vllm" serve' -e '> "\$log"')" 2
 done
 
-# 3) the S1 job's choice of venv, its own lines with the NVMe root moved into $T
+# 3) both jobs' choice of venv, their own lines with the NVMe root moved into $T
 KEY=$(sha256sum "$T/w/venv_vllm/freeze.txt" | cut -c1-16)
 N=$T/nvme/venvs/venv_vllm_$KEY
-sed -n '/^unset VLLM_VENV$/,/^if \[ "\$V" = "\$HDD_V" \]; then phase/p' "$ROOT/cloud/delta/job_s1_pilot_qwen.slurm" \
-  | sed "s#/work/nvme/bkfk/\${USER:?}#$T/nvme#" > "$T/pick.sh"
+extract() {  # <job>
+  sed -n '/^unset VLLM_VENV$/,/^if \[ "\$V" = "\$HDD_V" \]; then phase/p' "$ROOT/cloud/delta/$1.slurm" \
+    | sed "s#/work/nvme/bkfk/\${USER:?}#$T/nvme#" > "$T/pick.sh"
+}
 pick() {  # prints "<V> <VLLM_VENV>"
   ( set -euo pipefail; V=$T/w/venv_vllm VLLM_VENV=/leaked; die() { echo "ABORT: $*" >&2; exit 1; }; phase() { :; }
     source "$T/pick.sh" >/dev/null; echo "$V ${VLLM_VENV:-unset}" )
 }
 hdd="$T/w/venv_vllm unset"
+for job in job_s1_pilot_qwen job_f1_stage0; do
+extract "$job"
+rm -rf "$T/nvme"
+ok "$job extracted" "$(grep -c -e '^if ! check_venv' -e '^check_venv() {' "$T/pick.sh")" 2
 ok "no copy" "$(pick)" "$hdd"
 mk "$N" "$N/bin/python"
 ok "no READY" "$(pick)" "$hdd"
@@ -57,6 +63,10 @@ printf '#!/bin/sh\nexit 1\n' > "$N/bin/python"; ok "copy fails check" "$(pick)" 
 ok "both fail check" "$(FAKE_CHECK_RC=1 pick 2>&1 | grep -c '^ABORT: version check failed')" 1
 printf '#!/bin/sh\nexit 0\n' > "$N/bin/python"
 printf '#!%s\n' "$T/w/venv_vllm/bin/python" > "$N/bin/vllm"; ok "entry still on hdd" "$(pick)" "$hdd"
+done
+# the two jobs' selection lines are the same text (only the version check inside check_venv differs)
+sel() { extract "$1"; sed '/^check_venv() {$/,/^}$/d' "$T/pick.sh"; }
+ok "same selection" "$(sel job_f1_stage0)" "$(sel job_s1_pilot_qwen)"
 
 # 4) the copy script, with a stand-in interpreter (answers pip freeze; every other call succeeds)
 H=$T/h; mkdir -p "$H/w/venv_vllm/bin"; S=$H/w/venv_vllm

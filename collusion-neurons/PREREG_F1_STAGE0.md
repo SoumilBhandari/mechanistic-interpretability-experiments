@@ -193,3 +193,28 @@
 G3 notes carried forward: vLLM 0.30 does not persist CUDA graphs (re-captured every start) and re-runs Dynamo tracing, so the cache saves compile time only; the pre-launch fit check (b) is re-checked against S1's measured PHASE times.
 
 *Timestamp correction (2026-12-23 02:31 EST, from `date`, main):* times written "~HH:MM EST" in entries dated 2026-12-22/23 in this file were main's estimates, not `date` readings, and several run ahead of the true time. The authoritative time of each entry is its git commit time (`git log --follow -p <file>`). From now on main stamps entries from `date` only.
+
+**Freeze amendment 2 (2026-12-23 10:05 EST from `date`; advisor-approved, operational guards only: no change to arms, prompts, seeds, models, metrics or bars; independent G3 PASS at 3a868db, then 29748df, then 12c31d1 plus QR fixes, results/quality_log.md; full record cloud/delta/F1_AMENDMENT_2_DRAFT.md).** Cause: S1 job 25607451 failed after 298 s with `FileNotFoundError: 'ninja'` in FlashInfer's sampler JIT (venv bin not on PATH). Changes:
+- **Toolchain:** venv bin on PATH, after the pytest shim; `CC=gcc CXX=g++` (the Cray wrapper added MPI libraries to the JIT link); CUDA_HOME is the 12.9 toolkit, matching the cu129 wheels, with `nvcc` asserted first on PATH at release 12.9; `unset CPATH`; `FLASHINFER_WORKSPACE_BASE` per venv freeze key; F1 uses S1's sha-keyed NVMe venv with the hdd fallback.
+- **Fail-fast preflight before vllm_start:** ninja, nvcc, gcc, g++ and the CUDA_HOME files; writable cache dirs; a FlashInfer sampler pre-build plus a one-call kernel smoke that asserts the venv libcudart (600 s timeout). Every check is logged as a PHASE line.
+- **Backend lock:** the vLLM backends stated in the server log are compared field by field with `cloud/delta/f1_backends_frozen.json`, S1's record, which excludes the sampler-path field. F1 refuses to start without that committed reference and STOPs before any game call on a mismatch.
+- **Sampler-path lock (F1 only):** every game request carries an int seed ≠ −1, so vLLM 0.30 samples on its native seeded path, not FlashInfer. An observe-only vLLM plugin counts the path on every step, and any FlashInfer or unseeded step writes F1_STOP. The four vLLM sampler sources are sha-pinned. The S1/F1 sampler difference is disclosed: S1 = the released unseeded setup (FlashInfer top-k/top-p); F1 = native seeded.
+- **This replaces line 155's fit check**, which used S1's throughput: S1 runs ≤ 3 trajectories against F1's ~48, so its rate does not transfer (advisor error 16). F1 judges itself at the end of every normally ended chunk:
+  - (a) spent plus projected cost ≤ what is left of the 46 GPU-h cap, at wall-clock phase-specific rates (record/trunk/fork) once fork data exists; the runner's own in-chunk kill stays live.
+  - (b) the measured wall time of every completed fork state, first request to last answer, max over the chunk, ≤ 2,400 s, judged at the first normally ended fork chunk. If no state completed, defer once only if a state started after the 50% mark; otherwise FAIL.
+  - Error- or kill-ended chunks are not measured. Two consecutive abnormal fork chunks STOP.
+  - Every STOP writes `$W/f1_stage0/F1_STOP.json`; the job and stream_tick (`STOP_FILE`) refuse to start while it exists, CLEARED included.
+- **Line 193's note** ("fit check (b) re-checked against S1's PHASE times") is superseded by the above.
+
+New frozen sha256 (supersede amendment 1's job line):
+```
+d5b675e836b96db06ac9a17704470a177eca311ef6b458f6680bb7c048074ab7  cloud/delta/job_f1_stage0.slurm
+94d47c56249408551e0676431b5d9cab0769630aad14ad9916d9102c53a7bd2b  cloud/delta/vllm_server.sh
+ec654bc63deee603ed8512e4a878dc1740e6186fa1ac27bc85e0eb86442f85ba  cloud/delta/f1_seeded_run.py
+6bb3461259d9148cff0f9c916155df2b1ec0e44622d2dbd25144e636b6524d08  cloud/delta/vllm_backends.py
+ce258a919e8572d4f453a17a7363c82e1604d06307e2a52b8bf20bf384873533  cloud/delta/vllm_path_probe/cn_sampler_probe.py
+15d07901f976445aadc7d99439c4fea9cb629e598aa7a61f3b694d78c5e77ce2  cloud/delta/stream_tick.sh
+c4a96201ad2389e7370dc98a4b9ed44a40dfd75e7d6ce9cdfb41201a5333f283  src/f1_stage0_run.py (unchanged)
+```
+`cloud/delta/f1_backends_frozen.json` is still a placeholder (ce559e07), which F1 refuses. It is filled from S1's first successful `backends_<jobid>.json`, committed, and its sha appended here as addendum 2a before any F1 submission.
+

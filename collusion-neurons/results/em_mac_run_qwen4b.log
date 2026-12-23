@@ -1,0 +1,50 @@
+src/effect_map.py: OK
+scripts/effect_map_mac_unit.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/bank_v5_dryrun.py: OK
+src/explore_e14_lib.py: OK
+src/explore_e6.py: OK
+src/explore_items.py: OK
+src/explore_mutator.py: OK
+src/explore_runs.py: OK
+src/gpulock.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+data/effect_map/pins.json: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+data/bank_v5/dryrun_items.json: OK
+data/task_allocation.json: OK
+data/paper_c/design_block.json: OK
+data/paper_c/pool.json: OK
+cap 9360 s, used 0 s, left 9360 s
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 14486.84it/s]
+1/262 blocks, 1.9 prompts/s
+10/262 blocks, 3.2 prompts/s
+20/262 blocks, 3.2 prompts/s
+30/262 blocks, 3.1 prompts/s
+40/262 blocks, 3.1 prompts/s
+50/262 blocks, 3.1 prompts/s
+60/262 blocks, 3.1 prompts/s
+70/262 blocks, 3.1 prompts/s
+80/262 blocks, 3.1 prompts/s
+90/262 blocks, 3.1 prompts/s
+100/262 blocks, 3.1 prompts/s
+110/262 blocks, 3.2 prompts/s
+120/262 blocks, 3.2 prompts/s
+130/262 blocks, 3.2 prompts/s
+140/262 blocks, 3.2 prompts/s
+150/262 blocks, 3.3 prompts/s
+160/262 blocks, 3.3 prompts/s
+170/262 blocks, 3.3 prompts/s
+180/262 blocks, 3.4 prompts/s
+190/262 blocks, 3.4 prompts/s
+200/262 blocks, 3.4 prompts/s
+210/262 blocks, 3.4 prompts/s
+220/262 blocks, 3.4 prompts/s
+230/262 blocks, 3.4 prompts/s
+240/262 blocks, 3.4 prompts/s
+250/262 blocks, 3.4 prompts/s
+260/262 blocks, 3.5 prompts/s
+effect_map DONE run qwen4b

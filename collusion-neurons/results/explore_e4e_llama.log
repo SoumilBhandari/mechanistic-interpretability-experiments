@@ -1,0 +1,40 @@
+src/explore_e4e.py: OK
+scripts/tci_3way.py: OK
+scripts/tci_fixed.py: OK
+results/e4e_filler_read/score.json: OK
+src/explore_e4d.py: OK
+src/explore_e4c.py: OK
+src/explore_e4b.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/analyze_b8p0.py: OK
+src/b8p0_gate.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+scripts/qr_coverage_w3.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+data/b8p0/wordings_final.json: OK
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5829.93it/s]
+wording 1/17 309s
+wording 2/17 615s
+wording 3/17 922s
+wording 4/17 1228s
+wording 5/17 1535s
+wording 6/17 1841s
+wording 7/17 2148s
+wording 8/17 2455s
+wording 9/17 2761s
+wording 10/17 3069s
+wording 11/17 3377s
+wording 12/17 3685s
+wording 13/17 3992s
+wording 14/17 4300s
+wording 15/17 4607s
+wording 16/17 4914s
+wording 17/17 5221s
+written explore_e4e_llama.csv explore_e4e_llama.json
