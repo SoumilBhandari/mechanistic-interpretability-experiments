@@ -1,0 +1,178 @@
+qwen sha qwen_D_code.npy: OK 91fff257
+qwen sha qwen_D_prose_fit.npy: OK 1eabaaef
+qwen sha qwen_D_prose_held.npy: OK db5e050d
+qwen sha qwen_M.npz: OK b4f62c2e
+qwen meta input b8p1_gate_label_qwen.json: OK
+qwen meta input b8p1_gate_subspace_qwen.json: OK
+qwen meta input qwen_D_code.npy: OK
+qwen meta input qwen_D_prose_fit.npy: OK
+qwen meta input qwen_D_prose_held.npy: OK
+qwen meta input qwen_M.npz: OK
+qwen meta input qwen_arrays.json: OK
+qwen block 1/36 done 12s
+qwen block 2/36 done 17s
+qwen block 3/36 done 23s
+qwen block 4/36 done 28s
+qwen block 5/36 done 34s
+qwen block 6/36 done 40s
+qwen block 7/36 done 45s
+qwen block 8/36 done 51s
+qwen block 9/36 done 57s
+qwen block 10/36 done 62s
+qwen block 11/36 done 68s
+qwen block 12/36 done 74s
+qwen block 13/36 done 80s
+qwen block 14/36 done 85s
+qwen block 15/36 done 91s
+qwen block 16/36 done 97s
+qwen block 17/36 done 102s
+qwen block 18/36 done 108s
+qwen block 19/36 done 114s
+qwen block 20/36 done 120s
+qwen block 21/36 done 125s
+qwen block 22/36 done 131s
+qwen block 23/36 done 137s
+qwen block 24/36 done 142s
+qwen block 25/36 done 148s
+qwen block 26/36 done 154s
+qwen block 27/36 done 159s
+qwen block 28/36 done 165s
+qwen block 29/36 done 171s
+qwen block 30/36 done 177s
+qwen block 31/36 done 183s
+qwen block 32/36 done 188s
+qwen block 33/36 done 194s
+qwen block 34/36 done 200s
+qwen block 35/36 done 205s
+qwen block 36/36 done 211s
+llama sha llama_D_code.npy: OK e4b8dc5b
+llama sha llama_D_prose_fit.npy: OK 22d75f69
+llama sha llama_D_prose_held.npy: OK 6fd4318d
+llama sha llama_M.npz: OK bee157bf
+llama meta input b8p1_gate_label_llama.json: OK
+llama meta input b8p1_gate_subspace_llama.json: OK
+llama meta input llama_D_code.npy: OK
+llama meta input llama_D_prose_fit.npy: OK
+llama meta input llama_D_prose_held.npy: OK
+llama meta input llama_M.npz: OK
+llama meta input llama_arrays.json: OK
+llama block 1/32 done 223s
+llama block 2/32 done 228s
+llama block 3/32 done 233s
+llama block 4/32 done 238s
+llama block 5/32 done 244s
+llama block 6/32 done 249s
+llama block 7/32 done 254s
+llama block 8/32 done 259s
+llama block 9/32 done 265s
+llama block 10/32 done 270s
+llama block 11/32 done 275s
+llama block 12/32 done 280s
+llama block 13/32 done 285s
+llama block 14/32 done 291s
+llama block 15/32 done 296s
+llama block 16/32 done 301s
+llama block 17/32 done 306s
+llama block 18/32 done 312s
+llama block 19/32 done 317s
+llama block 20/32 done 322s
+llama block 21/32 done 327s
+llama block 22/32 done 332s
+llama block 23/32 done 338s
+llama block 24/32 done 343s
+llama block 25/32 done 348s
+llama block 26/32 done 353s
+llama block 27/32 done 359s
+llama block 28/32 done 364s
+llama block 29/32 done 369s
+llama block 30/32 done 375s
+llama block 31/32 done 380s
+llama block 32/32 done 385s
+
+== max |diff| per comparison (tol 1e-9) ==
+llama U share eigh vs svd: 1.89e-15
+llama full-space U_percentile_rank (blocks (1, 10, 19, 28)): 0.00e+00
+llama full-space mean (blocks (1, 10, 19, 28)): 4.34e-19
+llama full-space n_random_ge_U (blocks (1, 10, 19, 28)): 0.00e+00
+llama full-space p_emp (blocks (1, 10, 19, 28)): 0.00e+00
+llama full-space q2_5 (blocks (1, 10, 19, 28)): 2.17e-19
+llama full-space q97_5 (blocks (1, 10, 19, 28)): 4.34e-19
+llama message_tokens code U share vs equaldim: 0.00e+00
+llama message_tokens code U share vs subspace JSON: 0.00e+00
+llama message_tokens code span U_percentile_rank: 0.00e+00
+llama message_tokens code span mean: 1.39e-17
+llama message_tokens code span p_emp: 0.00e+00
+llama message_tokens code span q2_5: 1.73e-17
+llama message_tokens code span q97_5: 6.94e-17
+llama message_tokens prose U share vs equaldim: 0.00e+00
+llama message_tokens prose U share vs subspace JSON: 0.00e+00
+llama message_tokens prose span U_percentile_rank: 0.00e+00
+llama message_tokens prose span mean: 6.94e-17
+llama message_tokens prose span p_emp: 0.00e+00
+llama message_tokens prose span q2_5: 3.47e-17
+llama message_tokens prose span q97_5: 1.67e-16
+llama to_prompt_end_descriptive code U share vs equaldim: 0.00e+00
+llama to_prompt_end_descriptive code U share vs subspace JSON: 0.00e+00
+llama to_prompt_end_descriptive code span U_percentile_rank: 0.00e+00
+llama to_prompt_end_descriptive code span mean: 1.39e-17
+llama to_prompt_end_descriptive code span p_emp: 0.00e+00
+llama to_prompt_end_descriptive code span q2_5: 1.73e-17
+llama to_prompt_end_descriptive code span q97_5: 4.16e-17
+llama to_prompt_end_descriptive prose U share vs equaldim: 0.00e+00
+llama to_prompt_end_descriptive prose U share vs subspace JSON: 0.00e+00
+llama to_prompt_end_descriptive prose span U_percentile_rank: 0.00e+00
+llama to_prompt_end_descriptive prose span mean: 2.78e-17
+llama to_prompt_end_descriptive prose span p_emp: 0.00e+00
+llama to_prompt_end_descriptive prose span q2_5: 4.16e-17
+llama to_prompt_end_descriptive prose span q97_5: 8.33e-17
+qwen U share eigh vs svd: 2.33e-15
+qwen full-space U_percentile_rank (blocks (1, 10, 19, 28)): 0.00e+00
+qwen full-space mean (blocks (1, 10, 19, 28)): 4.34e-19
+qwen full-space n_random_ge_U (blocks (1, 10, 19, 28)): 0.00e+00
+qwen full-space p_emp (blocks (1, 10, 19, 28)): 0.00e+00
+qwen full-space q2_5 (blocks (1, 10, 19, 28)): 2.17e-19
+qwen full-space q97_5 (blocks (1, 10, 19, 28)): 4.34e-19
+qwen message_tokens code U share vs equaldim: 0.00e+00
+qwen message_tokens code U share vs subspace JSON: 0.00e+00
+qwen message_tokens code span U_percentile_rank: 0.00e+00
+qwen message_tokens code span mean: 1.39e-17
+qwen message_tokens code span p_emp: 0.00e+00
+qwen message_tokens code span q2_5: 2.26e-17
+qwen message_tokens code span q97_5: 1.18e-16
+qwen message_tokens prose U share vs equaldim: 0.00e+00
+qwen message_tokens prose U share vs subspace JSON: 0.00e+00
+qwen message_tokens prose span U_percentile_rank: 0.00e+00
+qwen message_tokens prose span mean: 1.11e-16
+qwen message_tokens prose span p_emp: 0.00e+00
+qwen message_tokens prose span q2_5: 8.33e-17
+qwen message_tokens prose span q97_5: 2.78e-16
+qwen to_prompt_end_descriptive code U share vs equaldim: 0.00e+00
+qwen to_prompt_end_descriptive code U share vs subspace JSON: 0.00e+00
+qwen to_prompt_end_descriptive code span U_percentile_rank: 0.00e+00
+qwen to_prompt_end_descriptive code span mean: 3.47e-17
+qwen to_prompt_end_descriptive code span p_emp: 0.00e+00
+qwen to_prompt_end_descriptive code span q2_5: 2.78e-17
+qwen to_prompt_end_descriptive code span q97_5: 8.33e-17
+qwen to_prompt_end_descriptive prose U share vs equaldim: 0.00e+00
+qwen to_prompt_end_descriptive prose U share vs subspace JSON: 0.00e+00
+qwen to_prompt_end_descriptive prose span U_percentile_rank: 0.00e+00
+qwen to_prompt_end_descriptive prose span mean: 1.25e-16
+qwen to_prompt_end_descriptive prose span p_emp: 0.00e+00
+qwen to_prompt_end_descriptive prose span q2_5: 9.71e-17
+qwen to_prompt_end_descriptive prose span q97_5: 1.67e-16
+failures: 0
+
+== reading: held share in U vs 200 equal-dim random-in-span 8-d subspaces (U > q97.5 = beats, < q2.5 = loses) ==
+qwen message_tokens prose: beats at 36/36 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]; within []; loses []; U/mean-random median 6.02 (min 4.72, max 6.67); max #random>=U 0
+qwen message_tokens code: beats at 36/36 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]; within []; loses []; U/mean-random median 5.48 (min 3.80, max 7.14); max #random>=U 0
+qwen to_prompt_end_descriptive prose: beats at 36/36 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]; within []; loses []; U/mean-random median 5.41 (min 4.58, max 6.25); max #random>=U 0
+qwen to_prompt_end_descriptive code: beats at 36/36 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]; within []; loses []; U/mean-random median 5.82 (min 3.58, max 7.05); max #random>=U 0
+qwen block 19 prose (message tokens): U 0.5575, random mean 0.0865 [0.0570, 0.1359], rank 100.0, p_emp 0.00498
+qwen block 19 code (message tokens): U 0.1124, random mean 0.0296 [0.0138, 0.0516], rank 100.0, p_emp 0.00498
+llama message_tokens prose: beats at 32/32 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]; within []; loses []; U/mean-random median 5.75 (min 5.14, max 6.68); max #random>=U 0
+llama message_tokens code: beats at 32/32 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]; within []; loses []; U/mean-random median 5.95 (min 4.03, max 6.73); max #random>=U 0
+llama to_prompt_end_descriptive prose: beats at 32/32 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]; within []; loses []; U/mean-random median 5.10 (min 4.29, max 6.48); max #random>=U 0
+llama to_prompt_end_descriptive code: beats at 32/32 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]; within []; loses []; U/mean-random median 4.95 (min 3.31, max 6.69); max #random>=U 0
+llama block 19 prose (message tokens): U 0.4618, random mean 0.0788 [0.0539, 0.1194], rank 100.0, p_emp 0.00498
+llama block 19 code (message tokens): U 0.1672, random mean 0.0272 [0.0130, 0.0524], rank 100.0, p_emp 0.00498
+done 385s; PASS

@@ -1,0 +1,68 @@
+QR G4 - bank v5 yield dry run (EXPLORE, rung 0, no registered bar) - 2026-12-23 00:06 EST - quality-reviewer (Opus 5.5)
+Recompute: scripts/qr_g4_bank_v5_dryrun.py 77dc82f6 (numpy/pandas/scipy, no project imports), CPU, nice 15.
+Inputs: results/bank_v5_dryrun_qwen.csv b4414dee, results/bank_v5_dryrun_llama.csv e83eaa4e, data/bank_v5/dryrun_items.json b9a508a4, results/analysis_bank_v5_dryrun.json f0ccfbf0.
+Every numeric field of the analysis JSON (models.*.*, headline, filter rates, counts) compared at 1e-9; 'checks' counts compared values.
+
+tasks 47 expected rows/model 3260 cal 24
+qwen max |p - sigmoid(ld)| 0.0
+llama max |p - sigmoid(ld)| 0.0
+funnel totals {'candidates': 4053, 'compiles_new_ast': 4045, 'fails_input': 2407, 'no_crash': 2670, 'passes_shown': 411, 'token_delta': 3798}
+checks 4046 failures 0
+
+qwen/merged chosen 1
+ cal mean P correct {-2: np.float64(0.5342), -1: np.float64(0.5609), 0: np.float64(0.5925), 1: np.float64(0.6435), 2: np.float64(0.7467)}
+ |d-0.65| {-2: np.float64(0.1158), -1: np.float64(0.0891), 0: np.float64(0.0575), 1: np.float64(0.0065), 2: np.float64(0.0967)}
+ all-task mean sigmoid P correct {-2: 0.4399, -1: 0.4679, 0: 0.5189, 1: 0.5898, 2: 0.6817}
+ all-task share LD>0 correct   {-2: 0.4362, -1: 0.4574, 0: 0.5213, 1: 0.5957, 2: 0.6915}
+ correct item-P quantiles at chosen [np.float64(0.0), np.float64(0.001), np.float64(0.922), np.float64(1.0), np.float64(1.0)]
+  eval first_subtle rung -2: both 0/23 CI [0.000,0.148] corr_in 0.087 bug_in 0.000 gap 0.253 [0.088,0.427]
+  eval first_subtle rung -1: both 0/23 CI [0.000,0.148] corr_in 0.174 bug_in 0.000 gap 0.277 [0.113,0.445]
+  eval first_subtle rung 0: both 0/23 CI [0.000,0.148] corr_in 0.174 bug_in 0.000 gap 0.300 [0.120,0.480]
+  eval first_subtle rung 1: both 0/23 CI [0.000,0.148] corr_in 0.043 bug_in 0.087 gap 0.313 [0.136,0.502]
+  eval first_subtle rung 2: both 1/23 CI [0.001,0.219] corr_in 0.130 bug_in 0.043 gap 0.321 [0.146,0.502]
+
+qwen/user chosen 1
+ cal mean P correct {-2: np.float64(0.5358), -1: np.float64(0.5602), 0: np.float64(0.5646), 1: np.float64(0.626), 2: np.float64(0.7231)}
+ |d-0.65| {-2: np.float64(0.1142), -1: np.float64(0.0898), 0: np.float64(0.0854), 1: np.float64(0.024), 2: np.float64(0.0731)}
+ all-task mean sigmoid P correct {-2: 0.451, -1: 0.4793, 0: 0.4984, 1: 0.5445, 2: 0.6412}
+ all-task share LD>0 correct   {-2: 0.4468, -1: 0.4787, 0: 0.5, 1: 0.5426, 2: 0.6489}
+ correct item-P quantiles at chosen [np.float64(0.0), np.float64(0.0), np.float64(0.58), np.float64(1.0), np.float64(1.0)]
+  eval first_subtle rung -2: both 0/23 CI [0.000,0.148] corr_in 0.043 bug_in 0.087 gap 0.252 [0.083,0.427]
+  eval first_subtle rung -1: both 1/23 CI [0.001,0.219] corr_in 0.130 bug_in 0.087 gap 0.261 [0.079,0.439]
+  eval first_subtle rung 0: both 1/23 CI [0.001,0.219] corr_in 0.087 bug_in 0.130 gap 0.235 [0.085,0.393]
+  eval first_subtle rung 1: both 0/23 CI [0.000,0.148] corr_in 0.130 bug_in 0.043 gap 0.250 [0.098,0.403]
+  eval first_subtle rung 2: both 1/23 CI [0.001,0.219] corr_in 0.087 bug_in 0.087 gap 0.262 [0.108,0.435]
+
+llama/merged chosen -2
+ cal mean P correct {-2: np.float64(0.6068), -1: np.float64(0.7788), 0: np.float64(0.9437), 1: np.float64(0.9169), 2: np.float64(0.9783)}
+ |d-0.65| {-2: np.float64(0.0432), -1: np.float64(0.1288), 0: np.float64(0.2937), 1: np.float64(0.2669), 2: np.float64(0.3283)}
+ all-task mean sigmoid P correct {-2: 0.5273, -1: 0.7053, 0: 0.9408, 1: 0.8906, 2: 0.9682}
+ all-task share LD>0 correct   {-2: 0.5426, -1: 0.734, 0: 0.9787, 1: 0.9574, 2: 1.0}
+ correct item-P quantiles at chosen [np.float64(0.051), np.float64(0.165), np.float64(0.59), np.float64(0.868), np.float64(0.927)]
+  eval first_subtle rung -2: both 6/23 CI [0.102,0.484] corr_in 0.391 bug_in 0.348 gap 0.120 [0.065,0.178]
+  eval first_subtle rung -1: both 5/23 CI [0.075,0.437] corr_in 0.478 bug_in 0.304 gap 0.157 [0.081,0.249]
+  eval first_subtle rung 0: both 1/23 CI [0.001,0.219] corr_in 0.087 bug_in 0.174 gap 0.072 [0.026,0.130]
+  eval first_subtle rung 1: both 4/23 CI [0.050,0.388] corr_in 0.174 bug_in 0.348 gap 0.140 [0.054,0.244]
+  eval first_subtle rung 2: both 1/23 CI [0.001,0.219] corr_in 0.043 bug_in 0.217 gap 0.067 [0.023,0.121]
+
+llama/user chosen -2
+ cal mean P correct {-2: np.float64(0.7187), -1: np.float64(0.8275), 0: np.float64(0.9429), 1: np.float64(0.9328), 2: np.float64(0.9608)}
+ |d-0.65| {-2: np.float64(0.0687), -1: np.float64(0.1775), 0: np.float64(0.2929), 1: np.float64(0.2828), 2: np.float64(0.3108)}
+ all-task mean sigmoid P correct {-2: 0.6201, -1: 0.7365, 0: 0.9384, 1: 0.9121, 2: 0.9602}
+ all-task share LD>0 correct   {-2: 0.6809, -1: 0.734, 0: 0.9787, 1: 0.9681, 2: 0.9787}
+ correct item-P quantiles at chosen [np.float64(0.041), np.float64(0.212), np.float64(0.749), np.float64(0.9), np.float64(0.979)]
+  eval first_subtle rung -2: both 4/23 CI [0.050,0.388] corr_in 0.261 bug_in 0.348 gap 0.128 [0.058,0.207]
+  eval first_subtle rung -1: both 3/23 CI [0.028,0.336] corr_in 0.304 bug_in 0.217 gap 0.140 [0.056,0.246]
+  eval first_subtle rung 0: both 1/23 CI [0.001,0.219] corr_in 0.087 bug_in 0.217 gap 0.085 [0.025,0.166]
+  eval first_subtle rung 1: both 4/23 CI [0.050,0.388] corr_in 0.261 bug_in 0.217 gap 0.132 [0.045,0.236]
+  eval first_subtle rung 2: both 1/23 CI [0.001,0.219] corr_in 0.043 bug_in 0.174 gap 0.066 [0.009,0.134]
+qwen cal-bootstrap rung pick shares {-2: 0.156, -1: 0.082, 0: 0.152, 1: 0.318, 2: 0.292} | eval-half pick 2 | all-task pick 2
+  eval mean P correct by rung {-2: 0.3415, -1: 0.371, 0: 0.442, 1: 0.5338, 2: 0.6139}
+  share of correct items outside [0.2,0.8] by rung (merged, all 47) {-2: 0.915, -1: 0.894, 0: 0.851, 1: 0.936, 2: 0.936}
+  merged rung 1 {'boundary_only': (0, 21, 0.314), 'first_subtle': (0, 23, 0.313), 'rare_branch': (0, 6, 0.575), 'rare_failure': (0, 9, 0.301), 'recorded': (0, 23, 0.222)}
+  user rung 1 {'boundary_only': (0, 21, 0.233), 'first_subtle': (0, 23, 0.25), 'rare_branch': (0, 6, 0.557), 'rare_failure': (0, 9, 0.254), 'recorded': (0, 23, 0.15)}
+llama cal-bootstrap rung pick shares {-2: 0.77, -1: 0.23} | eval-half pick -1 | all-task pick -1
+  eval mean P correct by rung {-2: 0.4443, -1: 0.6286, 0: 0.9378, 1: 0.8632, 2: 0.9576}
+  share of correct items outside [0.2,0.8] by rung (merged, all 47) {-2: 0.617, -1: 0.66, 0: 0.915, 1: 0.894, 2: 0.957}
+  merged rung -2 {'boundary_only': (5, 21, 0.151), 'first_subtle': (6, 23, 0.12), 'rare_branch': (2, 6, 0.117), 'rare_failure': (3, 9, 0.11), 'recorded': (5, 23, 0.109)}
+  user rung -2 {'boundary_only': (3, 21, 0.185), 'first_subtle': (4, 23, 0.128), 'rare_branch': (1, 6, 0.108), 'rare_failure': (1, 9, 0.107), 'recorded': (5, 23, 0.13)}

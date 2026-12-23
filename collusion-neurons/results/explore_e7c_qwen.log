@@ -1,0 +1,34 @@
+src/explore_e7c.py: OK
+src/explore_e7b.py: OK
+src/explore_e7_patch.py: OK
+src/explore_e4_ka.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+results/explore_e7_patch_qwen.json: OK
+results/explore_e7b_qwen.json: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 5716.83it/s]
+task 1/81 42s restart gap max 3.8e-06
+task 6/81 228s restart gap max 4.8e-06
+task 11/81 356s restart gap max 8.9e-06
+task 16/81 487s restart gap max 8.9e-06
+task 21/81 589s restart gap max 8.9e-06
+task 26/81 715s restart gap max 8.9e-06
+task 31/81 901s restart gap max 8.9e-06
+task 36/81 1023s restart gap max 8.9e-06
+task 41/81 1138s restart gap max 8.9e-06
+task 46/81 1246s restart gap max 8.9e-06
+task 51/81 1365s restart gap max 8.9e-06
+task 56/81 1486s restart gap max 8.9e-06
+task 61/81 1616s restart gap max 8.9e-06
+task 66/81 1756s restart gap max 8.9e-06
+task 71/81 1875s restart gap max 8.9e-06
+task 76/81 2008s restart gap max 8.9e-06
+task 81/81 2126s restart gap max 8.9e-06
+wrote explore_e7c_qwen.csv (3960 rows) and explore_e7c_qwen.json: 81/81 tasks, capped False

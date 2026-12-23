@@ -1,0 +1,11 @@
+PREREG_B8P1_GATE.md: OK
+src/b8p1_gate.py: OK
+src/b8p1_gate_extract.py: OK
+qwen prose: done
+qwen code: done
+qwen prose (to prompt end): done
+qwen code (to prompt end): done
+llama prose: done
+llama code: done
+llama prose (to prompt end): done
+llama code (to prompt end): done

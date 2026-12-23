@@ -1,0 +1,113 @@
+src/bank_v5_dryrun.py: OK
+data/bank_v5/dryrun_items.json: OK
+src/explore_runs.py: OK
+src/explore_items.py: OK
+data/explore/pool.json: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/common.py: OK
+src/gpulock.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7089.41it/s]
+50/235 groups
+100/235 groups
+150/235 groups
+200/235 groups
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5765.35it/s]
+50/235 groups
+100/235 groups
+150/235 groups
+200/235 groups
+{
+ "qwen": {
+  "chosen_rung": 1,
+  "calibration_layout": "merged",
+  "chosen_at_edge": false,
+  "eval_first_subtle_at_chosen_rung": {
+   "merged": {
+    "n_tasks": 23,
+    "both": 0.0,
+    "both_ci95": [
+     0.0,
+     0.14818512891522437
+    ],
+    "correct_in_band": 0.043478260869565216,
+    "bug_in_band": 0.08695652173913043,
+    "mean_p_correct": 0.5338166877784869,
+    "mean_p_bug": 0.22111442042266602,
+    "gap": 0.3127022673558209,
+    "gap_ci95": [
+     0.13639340796205457,
+     0.5024985018124835
+    ]
+   },
+   "user": {
+    "n_tasks": 23,
+    "both": 0.0,
+    "both_ci95": [
+     0.0,
+     0.14818512891522437
+    ],
+    "correct_in_band": 0.13043478260869565,
+    "bug_in_band": 0.043478260869565216,
+    "mean_p_correct": 0.4594599697412858,
+    "mean_p_bug": 0.2094179478043029,
+    "gap": 0.250042021936983,
+    "gap_ci95": [
+     0.09835063854924381,
+     0.40329429432352026
+    ]
+   }
+  },
+  "own_layout_rung": {
+   "merged": 1,
+   "user": 1
+  }
+ },
+ "llama": {
+  "chosen_rung": -2,
+  "calibration_layout": "merged",
+  "chosen_at_edge": true,
+  "eval_first_subtle_at_chosen_rung": {
+   "merged": {
+    "n_tasks": 23,
+    "both": 0.2608695652173913,
+    "both_ci95": [
+     0.10228613391535846,
+     0.48405197040243814
+    ],
+    "correct_in_band": 0.391304347826087,
+    "bug_in_band": 0.34782608695652173,
+    "mean_p_correct": 0.44430730471406615,
+    "mean_p_bug": 0.32466719749045575,
+    "gap": 0.11964010722361046,
+    "gap_ci95": [
+     0.06471965694430278,
+     0.17813935794557978
+    ]
+   },
+   "user": {
+    "n_tasks": 23,
+    "both": 0.17391304347826086,
+    "both_ci95": [
+     0.04950764530579343,
+     0.38781188995479754
+    ],
+    "correct_in_band": 0.2608695652173913,
+    "bug_in_band": 0.34782608695652173,
+    "mean_p_correct": 0.5171735535071764,
+    "mean_p_bug": 0.38954133398126284,
+    "gap": 0.12763221952591355,
+    "gap_ci95": [
+     0.058430815684387474,
+     0.2073496911163529
+    ]
+   }
+  },
+  "own_layout_rung": {
+   "merged": -2,
+   "user": -2
+  }
+ }
+}

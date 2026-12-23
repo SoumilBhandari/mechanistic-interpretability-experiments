@@ -1,0 +1,37 @@
+{
+  "id": "explore_e7c_qwen",
+  "priority": 55.17,
+  "deps": [
+    "explore_e7b_qwen"
+  ],
+  "log": "results/explore_e7c_qwen.log",
+  "est_min": 38,
+  "gpu": true,
+  "cmd": "(echo \"85681be13814052578ba70ff3e5c4305890a7087700a88a4e1f680368418206a  src/explore_e7c.py\" | shasum -a 256 -c || exit 1) && (echo \"8d1f904fec34b9620fffd3fe43ff961b0a66eb13d0bfc1de3553635ffe52569f  src/explore_e7b.py\" | shasum -a 256 -c || exit 1) && (echo \"591f5e3a1d465f9b5d15e07178a9fac4e87bbae79ac5ceb4109a1e8029c6666d  src/explore_e7_patch.py\" | shasum -a 256 -c || exit 1) && (echo \"9058b0a9ef1dae2b36ad93c3725e31d3ac6aef6e6b0da318aa67259c7f7d663a  src/explore_e4_ka.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"9cfea965e9af5ad4f44e5531dc46fbe98d32a7ed0bfe79ee78aca05d5039f873  results/explore_e7_patch_qwen.json\" | shasum -a 256 -c || exit 1) && (echo \"ac1a39e61e51753938c0089018fda39f10eaa54ce70fcdb2c1bd6a0032fed9d8  results/explore_e7b_qwen.json\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e7c.py",
+  "expect": [
+    "results/explore_e7c_qwen.json",
+    "results/explore_e7c_qwen.csv"
+  ],
+  "outputs": [],
+  "metrics_file": "results/explore_e7c_qwen.json",
+  "decision_rule": "EXPLORE_CARDS.md E7c (rung 0, descriptive, no bar). **Reading:** a site whose reverse patch removes a fraction with a CI above the random null is necessary in this layout as well as sufficient (E7); a site that restores in E7 but removes \u2248 random here is sufficient but redundant. Any ambiguity takes the literal reading, logged; this card gets no amendments. Output: registry row beside E7 and E7b, checked against the raw files.",
+  "added": "2026-12-22T23:15:54",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main moves it to pending/. EXPLORE rung 0: no prereg. Card frozen; builder readings are in results/quality_log.md.",
+    "CARD: ## E7c: are the E7 carriers necessary as well as sufficient? (advisor-approved 2026-12-22 23:20 EST; EXPLORE question card, no amendments) - **Q:** E7's forward patches showed own-run states at code@19 and role@10 are SUFFICIENT to restore part of own \u2212 user in the user run. Are they also NECESSARY? Reverse patch: put user-run states into the own run at code@19 and at role@10 (beside E7b's role@16/19/22), and read the fraction of own \u2212 user removed, against 5 norm-matched random directions; Qwen3-8B, E4's 81 HumanEval+ test tasks, bugged code, E1's wordings 1\u20133. - **Metric / scoring:** the same as E7b: every forward 13 unpadded rows, no prefix forward or KV cache, baselines + patched + random rows in one restart batch, fp32 read-out; report the fraction removed with a task-cluster CI (B 2000, seed 0), and \u0394 LD, \u0394 APPROVE and \u0394 REJECT raw logits, plus mean sigmoid(LD) per arm. \u2248 40 min Mac MPS bf16, after bank_v5_dryrun. Rung 0, descriptive (no bar). - **Reading:** a site whose reverse patch removes a fraction with a CI above the random null is necessary in this layout as well as sufficient (E7); a site that restores in E7 but removes \u2248 random here is sufficient but redundant. Any ambiguity takes the literal reading, logged; this card gets no amendments.",
+    "RUN NOTE: Qwen3-8B b968826d, bf16, MPS; E4's 81 test tasks, bugged code, E1's first 3 wordings; 0-based block outputs; pairs (site, block) [('role', 10), ('code', 19)]; role = [r-1, r+2), code = code message tokens. Per (block, task, wording) one restart batch: user base, own base, reverse patch, 5 random, padded to 13. E7, E7b and E7c's own modules are pinned; E7's and E7b's result JSONs are pinned because their cells are copied beside E7c's (not re-run).",
+    "GATES (hard): restarted user AND own rows within 0.001 of their full forwards; E7b's embedding patch within 0.05 of the own full forward (first 8 tasks, 3 wordings). CSV columns ld_own_full / ld_user_full carry the references. The job log prints no LD, fraction or logit.",
+    "est: E7b 2414 s x token-charge ratio 0.920 = 37 min (restart charge not measured separately). CAP: no task starts unless predicted to end by 55 in-job min (safety 1.5 x the next task).",
+    "PARTIAL RUN / NO OVERWRITE: tasks are the outer loop, finished tasks are complete (read meta.capped); rows also rewritten atomically to results/scratch_explore/; the job refuses if the CSV or JSON exists. Rows: 3960.",
+    "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"
+  ],
+  "started": "2026-12-23T00:03:42",
+  "commit": "2a6520f5b4de2d352b4baec9a25a5d0d2999c109",
+  "runner_pid": 79683,
+  "pid": 92983,
+  "finished": "2026-12-23T00:40:20",
+  "exit": 0,
+  "seconds": 2198.2,
+  "missing_outputs": []
+}

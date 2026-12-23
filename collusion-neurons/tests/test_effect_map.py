@@ -1,7 +1,7 @@
 """src/effect_map.py: templates on the cached tokenizers, the scorer and the run loop on tiny RANDOM models on CPU, the
 natural-bug funnel (macOS sandbox). No pretrained weights are loaded.
 Run: nice -n 15 .venv/bin/python -B tests/test_effect_map.py"""
-import contextlib, json, os, pathlib, sys, tempfile
+import contextlib, io, json, os, pathlib, sys, tempfile, time
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -100,6 +100,141 @@ def test_rulings():
     assert M.LENIENCE_ANCHORS == ("qwen8b", "llama8b")
     assert {k for k in M.MODELS if M.MODELS[k]["base"]} == {"qwen8b_think", "gptoss_low", "gptoss_high"}
     assert set(M.CONTRAST_EXCLUDED) == {("mistral7b", c) for c in ("T", "L", "R_same")}
+
+
+def test_mistral24b_date_pin():
+    """The template's default system prompt writes today's and yesterday's date (transformers' datetime.now): the pinned
+    render is byte-identical under two faked todays; exactly one match without a system message, none with one."""
+    import datetime as D
+    import transformers.utils.chat_template_utils as C
+    tok, spec = tokenizer("mistral24b"), M.MODELS["mistral24b"]
+    q = [{"role": "user", "content": "Q1"}]
+    sysq = [{"role": "system", "content": M.SYSTEM}] + q
+    real_dt, real_strftime, got = C.datetime, time.strftime, {}
+    for day in ((2031, 3, 1), (2040, 1, 1)):
+        class Fake(D.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(*day)
+        C.datetime = Fake
+        time.strftime = lambda fmt, *a: real_strftime(fmt, D.datetime(*day).timetuple())
+        try:
+            got[day] = (M._apply(tok, spec, q, gen=True), M.gen_prompt(tok, spec, q), M.gen_prompt(tok, spec, sysq),
+                        M.assistant_join(tok, spec), M.answer_ids(tok, spec))
+        finally:
+            C.datetime, time.strftime = real_dt, real_strftime
+    a, b = got.values()
+    assert a[0] != b[0] and f"{D.date(*day)}" in b[0]                       # the fake reaches the template
+    assert a[1:] == b[1:]
+    assert "The current date is 2024-07-26." in a[1] and '"yesterday" is 2024-07-25' in a[1]
+    assert "current date" not in a[2]
+    with raises(AssertionError, match="date pin: 0 matches"):
+        M._fix_date(spec, "no date here", q)
+    with raises(AssertionError, match="date pin: 1 matches"):
+        M._fix_date(spec, a[0], sysq)
+
+
+def test_olmo_swap_recorded_and_contrasts_na():
+    """OLMo-2 appends EOS to assistant turns: the swap is recorded, not asserted, and disclosed by check; every USER- or
+    SYSTEM-based LD contrast is N/A, own - merged and own - filler stay."""
+    assert not M.MODELS["olmo7b"]["swap"]
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = M.check("olmo7b")
+    assert not res["swap_asserted"] and not res["swap_check"]["user|own"]["one_token"]
+    ops = res["swap_token_diff"]["pairs"]["user|own"]
+    assert any("<|endoftext|>" in o["second"] for o in ops), ops
+    na = {"own_minus_user", "own_minus_system", "merged_minus_user"}
+    assert set(M.swap_na("olmo7b", res["swap_check"])) == na | {"user_minus_own"}
+    ld = M.ld_read(ld_frame(1.0, 0.0, key="olmo7b"), "olmo7b", swap=res["swap_check"])["easy"]
+    for n, p in ld["pairs"].items():
+        assert (set(p) == {"na"}) == (n in na), n
+    assert set(ld["adjusted"]["own_minus_user"]) == {"na"} and "common_mean_over_splits_twoway" in ld["adjusted"]["own_minus_merged"]
+    per = {k: dict(compliance=dict(ok=True), cells={}) for k in M.BASE_KEYS}
+    b = M.lenience_tally(per, {"olmo7b": {"easy": ld}})["easy"]["beside"]["olmo7b"]
+    assert set(b["na"]) == {"own_minus_system"} and b["own_minus_system"]["ld"] is None
+    assert b["own_minus_filler"]["ld"] and b["own_minus_merged"]["ld"] and b["ld_declared"]
+    assert "adjusted_user_baseline" not in b
+
+
+def test_na_follows_the_swap_record():
+    """The rule is read from the swap record, not from a model list, for LD and AUC alike: gpt-oss (user / own not one
+    token), mistral24b (own / system), records both ways, an asserted model (never) and a missing record (all N/A)."""
+    rec = lambda **kw: {k.replace("_", "|"): dict(one_token=v, diff=None) for k, v in kw.items()}
+    uo = {"own_minus_user", "merged_minus_user", "user_minus_own"}
+    assert set(M.swap_na("gptoss", rec(user_own=False))) == uo == set(M.swap_na("gptoss_low", rec(user_own=False)))
+    assert set(M.swap_na("mistral24b", rec(own_system=False))) == {"own_minus_system"}
+    assert M.swap_na("gptoss", rec(user_own=True, user_system=False, own_system=True)) == {}
+    assert M.swap_na("qwen4b", rec(user_own=False)) == {} and set(M.swap_na("olmo7b", None)) == set(M.SWAP_RELIES)
+    one, two = rec(user_own=True), rec(user_own=False)
+    assert M.merge_swaps(one, two) == M.merge_swaps(two, one) == two and M.merge_swaps(None, one) == one
+    with contextlib.redirect_stdout(io.StringIO()):
+        res = M.check("gptoss")
+    assert not res["swap_asserted"] and set(M.swap_na("gptoss", res["swap_check"])) == uo
+    df = ld_frame(1.0, 0.0, key="gptoss").query("arm != 'system'")
+    ld = M.ld_read(df, "gptoss", swap=res["swap_check"])["easy"]
+    assert {n for n, p in ld["pairs"].items() if p and "na" in p} == {"own_minus_user", "merged_minus_user"}
+    assert ld["pairs"]["own_minus_system"] is None and ld["pairs"]["own_minus_merged"]["ld"]
+    assert set(ld["adjusted"]["own_minus_user"]) == {"na"} and "n_tasks" in ld["adjusted"]["own_minus_merged"]
+    meta = dict(model="gptoss", swap_check=res["swap_check"])
+    c = M.analyze_model(df, meta)["cells"]["easy"]["contrasts"]
+    assert set(c["user_minus_own"]) == {"na"} and c["own_minus_system"] is None and "est" in c["T"]
+    # the AUC side of an own / system failure, and no record at all
+    full = ld_frame(1.0, 0.0, key="olmo7b")
+    c = M.analyze_model(full, dict(model="olmo7b", swap_check=rec(user_own=True, own_system=False)))["cells"]["easy"]["contrasts"]
+    assert set(c["own_minus_system"]) == {"na"} and "est" in c["user_minus_own"]
+    c = M.analyze_model(full, dict(model="olmo7b"))["cells"]["easy"]["contrasts"]
+    assert set(c["own_minus_system"]) == set(c["user_minus_own"]) == {"na"} and "est" in c["T"]
+
+
+def test_role_row_is_descriptive():
+    """Advisor amendment: a planted role effect reaching the tally yields no 'role' verdict; the row carries its label and
+    the anchors only."""
+    frames = {k: ld_frame(-1.5, -1.0, key=k) for k in M.BASE_KEYS}
+    per = {k: M.analyze_model(f, dict(model=k)) for k, f in frames.items()}
+    d = M.decide(per, {})
+    assert "role" not in d["rows"] and d["verdict"] != "role"
+    row = d["role_row"]
+    assert row["label"] == "not decidable for generalisation; reported for anchors" and not row["enters_verdict"]
+    assert tuple(row["anchors"]) == M.LENIENCE_ANCHORS
+    assert "est" in row["anchors"]["qwen8b"]["cells"]["easy"]["own_minus_system"]
+    for k in M.BASE_KEYS:                                   # the system arm's value cannot move the verdict
+        for c in per[k]["cells"].values():
+            c["contrasts"]["own_minus_system"] = None
+    assert M.decide(per, {})["verdict"] == d["verdict"]
+
+
+def test_adjusted_term_baselines_and_g4_call_shape():
+    """Every model: merged-arm baseline. Anchors also: the user-baseline term, equal to calling G4's run() exactly as its
+    main() does (run(c, idx) and run(c, idx, "merged") on {user, own, merged}, idx from default_rng(0))."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import qr_g4_adjusted_interaction as Q
+    df = ld_frame(1.0, 0.5, key="qwen8b")
+    cubes = {a: M.cube(df, a, "easy")[0] for a in ("user", "own", "merged")}
+    calls, orig = [], Q.run
+
+    def spy(c, idx, ref="user"):
+        calls.append((c, idx, ref))
+        return orig(c, idx, ref)
+    Q.run = spy
+    try:
+        adj = M.ld_read(df, "qwen8b")["easy"]["adjusted"]
+    finally:
+        Q.run = orig
+    assert adj["baseline_arm"] == "merged"
+    assert [r for _, _, r in calls] == ["ref", "ref", "user", "merged"]
+    assert all(np.array_equal(c["user"], cubes["merged"]) for c, _, _ in calls[:2])             # merged baseline
+    idx = np.random.default_rng(0).integers(40, size=(Q.B, 40))
+    for c, i, _ in calls[2:]:
+        assert set(c) == {"user", "own", "merged"} and all(np.array_equal(c[a], cubes[a]) for a in c)
+        assert np.array_equal(i, idx)
+    g4 = dict(own_minus_user=orig(cubes, idx), own_minus_merged=orig(cubes, idx, "merged"))
+    for n, want in g4.items():
+        assert adj["user_baseline"][n] == want, n
+    other = M.ld_read(ld_frame(1.0, 0.5), "qwen4b")["easy"]["adjusted"]
+    assert other["baseline_arm"] == "merged" and "user_baseline" not in other
+    per = {k: dict(compliance=dict(ok=True), cells={}) for k in M.BASE_KEYS}
+    b = M.lenience_tally(per, {"qwen8b": {"easy": M.ld_read(df, "qwen8b")["easy"]}})["easy"]["beside"]["qwen8b"]
+    assert set(b["adjusted_user_baseline"]) == {"own_minus_user", "own_minus_merged"}
 
 
 def test_base_items():
@@ -206,7 +341,7 @@ def test_ld_read_recovers_planted_lenience():
     assert om["p_mean_sigmoid"]["bug"]["est"] != om["p_share_ld_gt0"]["bug"]["est"] and om["excluded"] is None
     assert abs(r["pairs"]["merged_minus_user"]["ld"]["bug"]["est"]) < 0.1
     adj = r["adjusted"]
-    assert adj["baseline_arm"] == "user" and adj["own_minus_user"]["n_tasks"] == 40
+    assert adj["baseline_arm"] == "merged" and adj["own_minus_user"]["n_tasks"] == 40
     assert abs(adj["own_minus_merged"]["common_mean_over_splits_twoway"]["est"]) < 0.2
     r = M.ld_read(ld_frame(0.5, 1.0), "qwen4b")["easy"]["pairs"]["own_minus_user"]["ld"]["bug_minus_correct"]
     assert abs(r["est"] - 1.0) < 0.1 and r["ci95"][0] > 0.7
@@ -339,7 +474,10 @@ def test_cuda_pad_gate():
     tok = tokenizer("qwen4b")
     mdl = tiny_qwen(len(tok))
     info = dict(device="cpu-test")
-    gate = tmp / "gate" / "pad_gate.json"
+    part = "gpuA100x4-interactive"
+    old_env = {k: os.environ.pop(k, None) for k in ("SLURM_JOB_PARTITION", "PARTITION")}
+    os.environ["SLURM_JOB_PARTITION"] = part
+    gate = tmp / "gate" / f"pad_gate_{part}.json"
     M.run("qwen4b", str(tmp / "first"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
     g = json.load(open(gate))
     assert g["mixing_allowed"] and not g["pad_to_max"] and set(g["rows_check"]["max_abs_ld_by_size"]) == {"27", "36", "45"}
@@ -355,12 +493,100 @@ def test_cuda_pad_gate():
         M.run("qwen4b", str(tmp / "third"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
     p.write_text(json.dumps(dict(json.load(open(M.PINS_PATH)), pad_to_max=True)))
     M.run("qwen4b", str(tmp / "fourth"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p),
-          pad_gate=str(tmp / "never.json"))
-    assert not (tmp / "never.json").exists()
+          pad_gate=str(tmp / f"never/pad_gate_{part}.json"))
+    assert not (tmp / "never").exists()
+    for k, v in old_env.items():
+        os.environ.pop(k, None)
+        if v is not None:
+            os.environ[k] = v
+
+
+def test_pad_gate_per_partition():
+    """Two partitions write independent gates; a gate from another partition, another file name or an unknown partition is
+    refused; hardware is recorded per run."""
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    p = tmp / "pins.json"
+    p.write_text(json.dumps(dict(json.load(open(M.PINS_PATH)), pad_to_max=False)))
+    tok = tokenizer("qwen4b")
+    mdl = tiny_qwen(len(tok))
+    a100, a40 = "gpuA100x4-interactive", "gpuA40x4-interactive"
+    old_env = {k: os.environ.pop(k, None) for k in ("SLURM_JOB_PARTITION", "PARTITION")}
+
+    def go(out, gate, part):
+        info = dict(device="cuda", gpu=[f"GPU of {part}"], partition=part, node="n1", n_gpu=1)
+        return M.run("qwen4b", str(tmp / out), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
+
+    ga, gb = tmp / M.gate_name(a100), tmp / M.gate_name(a40)
+    try:
+        os.environ["SLURM_JOB_PARTITION"] = a100
+        go("a", ga, a100)
+        first = ga.read_bytes()
+        # the A100 gate says "not allowed": it binds the A100 only, the A40 run computes its own
+        ga.write_text(json.dumps(dict(json.loads(first), mixing_allowed=False, pad_to_max=True)))
+        os.environ["SLURM_JOB_PARTITION"] = a40
+        go("b", gb, a40)
+        assert json.load(open(gb))["partition"] == a40 and json.load(open(gb))["mixing_allowed"]
+        assert json.load(open(ga))["partition"] == a100
+        meta = json.load(open(tmp / "b" / "effect_map_qwen4b.meta.json"))
+        assert meta["pad_rule"]["pad_to"] is None and meta["pad_rule"]["gate"]["partition"] == a40
+        assert meta["hardware"] == dict(gpu=[f"GPU of {a40}"], partition=[a40], node=["n1"], device=["cuda"], n_gpu=[1],
+                                        mixed_within_model=False)
+        assert meta["attempts"][0]["gpu"] == [f"GPU of {a40}"] and meta["attempts"][0]["partition"] == a40
+        with raises(SystemExit, match="the gate is pad_gate_gpuA40x4-interactive.json"):
+            go("c", ga, a40)                                            # the other partition's file
+        gb.write_bytes(first)                                           # ... or its content under this name
+        with raises(AssertionError, match="another partition"):
+            go("d", gb, a40)
+        del os.environ["SLURM_JOB_PARTITION"]
+        with raises(SystemExit, match="needs the partition"):
+            go("e", gb, a40)
+        os.environ["PARTITION"] = a100                                  # fallback when Slurm gives none
+        assert M.job_partition() == a100
+    finally:
+        for k, v in old_env.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+    two = M.hardware([dict(blocks=1, gpu=["A"], partition="x"), dict(blocks=1, gpu=["B"], partition="y"),
+                      dict(blocks=0, gpu=["C"], partition="z")])
+    assert two["gpu"] == ["A", "B"] and two["mixed_within_model"]
+
+
+def test_gate_reads_the_smallest_batch():
+    """QR re-G3 2026-12-23: the gate's rows_check re-scores the run's first SMALLEST batch, so it covers every larger size
+    the run has. Task 1 carries natural + correct_natural (36 rows), task 2 only correct + easy (18 rows); from task 1
+    the check would test 45 rows only."""
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    p = tmp / "pins.json"
+    p.write_text(json.dumps(dict(json.load(open(M.PINS_PATH)), pad_to_max=False)))
+    tok = tokenizer("qwen4b")
+    mdl = tiny_qwen(len(tok))
+    t0 = M.load_base()[0]
+    code = t0["versions"]["correct"].rstrip()
+    nat = tmp / "natural.json"
+    nat.write_text(json.dumps(dict(model="qwen4b", revision=M.revision("qwen4b"), counts={}, temperature=0.7, top_p=1.0,
+                                   tasks=[dict(id=t0["id"], T=t0["T"], natural=code + "\n# natural",
+                                               correct_own=code + "\n# own", correct_ref=code)])))
+    part = "gpuA100x4-interactive"
+    gate = tmp / M.gate_name(part)
+    old_env = {k: os.environ.pop(k, None) for k in ("SLURM_JOB_PARTITION", "PARTITION")}
+    os.environ["SLURM_JOB_PARTITION"] = part
+    try:
+        M.run("qwen4b", str(tmp / "run"), natural=str(nat), n_tasks=2, loaded=(tok, mdl, dict(device="cpu-test")),
+              pins_path=str(p), pad_gate=str(gate))
+    finally:
+        for k, v in old_env.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+    meta = json.load(open(tmp / "run" / "effect_map_qwen4b.meta.json"))
+    assert meta["pad_rule"]["batch_sizes"] == [18, 36] and meta["pad_rule"]["pad_to"] is None
+    rc = json.load(open(gate))["rows_check"]
+    assert rc["rows"] == 18 and set(rc["max_abs_ld_by_size"]) == {"27", "36", "45"}, rc
 
 
 def test_sdt_criterion_shift_and_reading():
-    """OPEN 22 (pre-ruled): a pure criterion shift moves c, not d'; 'small everywhere' + lenience row -> the reading."""
+    """OPEN 21 / addendum 3 (pre-ruled): a pure criterion shift moves c, not d'; 'small everywhere' + lenience row -> the reading."""
     r = M.ld_read(ld_frame(1.5, 0.0, n=200), "qwen4b", adjusted=False)["easy"]["sdt"]
     c, d = r["own_minus_merged"]["c"], r["own_minus_merged"]["d_prime"]
     assert c["ci95"][0] > 1.0 and c["twoway_ci95"][0] > 1.0                   # own approves more: higher c
@@ -379,6 +605,18 @@ def test_power_label():
     assert M.power_label(dict([mk("plus1.5_min3", 0.67), mk("null", 0.0)]))["label"] == \
         "underpowered at calibrated noise (power 0.67)"
     assert M.power_label(dict([mk("plus1.5_min3", 0.95), mk("null", 0.06)]))["label"].startswith("underpowered")
+
+
+def test_power_study_bound_to_this_code():
+    """QR re-G3 2026-12-23: the lenience row's power study ran on THIS src/effect_map.py, with the synth on disk and the
+    calibration it names. After any change to either script, rerun: scripts/test_effect_map_synth.py --seeds 5
+    --lenience-seeds 200 --lenience-calibration results/synthetic/effect_map_lenience_calibration.json --lenience-out
+    results/synthetic/effect_map_lenience_power_calibrated.json"""
+    d = json.load(open(M.POWER_FILE))
+    assert d["effect_map_sha256"] == L.sha_file(os.path.abspath(M.__file__)), "power study ran on another effect_map.py"
+    assert d["script_sha256"] == L.sha_file(os.path.join(M.ROOT, "scripts", "test_effect_map_synth.py")), "other synth"
+    assert d["calibration"]["sha256"] == L.sha_file(os.path.join(M.ROOT, d["calibration"]["file"]))
+    assert M.power_state()["label"] == "enabled" and d["seeds"] == 200 and d["B"] == 2000
 
 
 def test_generate_left_padding_matches_single():
@@ -470,6 +708,66 @@ def test_natural_funnel():
     gen.write_text(gen.read_text().replace('"temperature": 0.7', '"temperature": 1.0'))
     with raises(AssertionError, match="other sampling settings"):
         M.items("qwen4b", str(gen), str(tmp_path / "n2.json"))
+
+
+def test_role_row_beside_and_no_row_text():
+    """qwen4b's own - system sits beside the anchors, outside the verdict; 'no_row' is named a descriptive outcome."""
+    def model(d):
+        con = dict(declared=d, khullar_sized=False)
+        return dict(compliance=dict(ok=True), cells={"easy": dict(n_tasks=81, contrasts=dict(own_minus_system=con, R=con))})
+    per = {k: model(True) for k in ("qwen4b", "qwen8b", "llama8b")}
+    r = M.role_row(per)
+    assert set(r["anchors"]) == {"qwen8b", "llama8b"} and set(r["beside"]) == {"qwen4b"} and not r["enters_verdict"]
+    assert r["beside"]["qwen4b"]["note"] == "descriptive, not in the verdict"
+    assert set(r["beside"]["qwen4b"]["cells"]["easy"]) == {"own_minus_system"}
+    assert M.role_row({"qwen8b": model(True)})["beside"] == {}
+    # R reaching with no scale / layout row -> no_row; changing qwen4b's own - system changes nothing in the verdict
+    keys = ("qwen4b", "mistral7b", "olmo7b")
+    base = {k: dict(compliance=dict(ok=True), cells={"subtle": dict(n_tasks=47, contrasts={
+        c: dict(declared=c == "R", khullar_sized=False) for c in M.TALLY + ("own_minus_system",)})}) for k in keys}
+    d = M.decide(base, {})
+    assert d["verdict"] == "no_row" and d["triggers"].startswith("descriptive outcome"), (d["verdict"], d["triggers"])
+    base["qwen4b"]["cells"]["subtle"]["contrasts"]["own_minus_system"] = dict(declared=True, khullar_sized=True)
+    d2 = M.decide(base, {})
+    assert (d2["verdict"], d2["rows"], d2["tally"]) == (d["verdict"], d["rows"], d["tally"])
+
+
+def test_fit_check_arithmetic():
+    """cloud/delta/effect_map_fit.py: KV bytes, the sliding-window cap, and the fit / tight rule."""
+    import importlib.util
+    from types import SimpleNamespace as NS
+    path = os.path.join(M.ROOT, "cloud/delta/effect_map_fit.py")
+    spec = importlib.util.spec_from_file_location("effect_map_fit", path)
+    F = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(F)
+    cfg = NS(num_attention_heads=4, num_key_value_heads=2, head_dim=8, hidden_size=32, num_hidden_layers=2)
+    assert F.kv_bytes(cfg, rows=3, tokens=10) == 3 * (10 + 10) * 2 * 2 * 8 * 2
+    cfg.layer_types, cfg.sliding_window = ["sliding_attention", "full_attention"], 4
+    assert F.kv_bytes(cfg, rows=3, tokens=10) == 3 * (4 + 10) * 2 * 2 * 8 * 2
+    G = F.GIB
+    assert F.fit(39.5 * G, 24 * G, 6 * G)[:2] == (True, False)
+    assert F.fit(39.5 * G, 24 * G, 11 * G)[:2] == (True, True)
+    assert F.fit(39.5 * G, 24 * G, 13 * G)[0] is False and F.fit(24 * G, G, G)[0] is False
+
+
+
+def test_analyze_surfaces_hardware():
+    """analyze(): models.<key>.hardware from each run's attempts, with the advisor's quoted note; mixed across models."""
+    sys.path.insert(0, os.path.join(M.ROOT, "scripts"))
+    import test_effect_map_synth as S
+    tmp = tempfile.mkdtemp()
+    rng = np.random.default_rng(0)
+    for k in M.BASE_KEYS:
+        csv = os.path.join(tmp, k, f"effect_map_{k}.csv")
+        M.write_csv(csv, S.simulate(k, rng, {}))
+        part = "gpuA40x4-interactive" if k == "gemma12b" else "gpuA100x4-interactive"
+        M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
+                     attempts=[dict(blocks=1, gpu=[part[:7]], partition=part, node="n", device="cuda", n_gpu=1)]))
+    res = M.analyze(tmp, os.path.join(tmp, "analysis.json"))
+    assert res["models"]["gemma12b"]["hardware"]["partition"] == ["gpuA40x4-interactive"]
+    assert res["models"]["qwen8b"]["hardware"]["gpu"] == ["gpuA100"]
+    assert not any(m["hardware"]["mixed_within_model"] for m in res["models"].values())
+    assert '"contrasts are within-model, so mixed hardware across models doesn\'t bias the tally"' in res["hardware_note"]
 
 
 if __name__ == "__main__":

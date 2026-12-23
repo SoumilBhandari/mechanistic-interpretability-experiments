@@ -1,0 +1,61 @@
+[qwen] n texts held 45 code 55 fit 45
+[qwen] prose_held: mark False paper_rule False late_share {'A': 0.0, 'U': 1.0, 'S': 0.0} late blocks (13, 36) mean_RA 1.1514 [1.1298, 1.1718] margin_ci [np.float64(-1.0), np.float64(-1.0)] identity max gap 0.0
+[qwen] prose_held: controls (QR) planted MARK True, permuted not MARK True, closest-pair agrees True, identity True; equal to file
+[qwen] prose_held: max A-wins share over all blocks 1.000 at block 2
+[qwen] code: mark False paper_rule False late_share {'A': 0.0, 'U': 0.9583333333333334, 'S': 0.041666666666666664} late blocks (13, 36) mean_RA 1.1195 [1.0931, 1.1483] margin_ci [np.float64(-0.9583333333333334), np.float64(-0.9583333333333334)] identity max gap 0.0
+[qwen] code: controls (QR) planted MARK True, permuted not MARK True, closest-pair agrees True, identity True; equal to file
+[qwen] code: max A-wins share over all blocks 1.000 at block 1
+[qwen] report margin pooled 0.217955 (held 0.3351, code 0.1221); controls ok in file True; LABEL (QR, literal) NO_MARK; file NO_MARK
+[llama] n texts held 45 code 55 fit 45
+[llama] prose_held: mark False paper_rule False late_share {'A': 0.0, 'U': 1.0, 'S': 0.0} late blocks (12, 32) mean_RA 1.2886 [1.2634, 1.3083] margin_ci [np.float64(-1.0), np.float64(-1.0)] identity max gap 0.0
+[llama] prose_held: controls (QR) planted MARK True, permuted not MARK True, closest-pair agrees True, identity True; equal to file
+[llama] prose_held: max A-wins share over all blocks 1.000 at block 1
+[llama] code: mark False paper_rule False late_share {'A': 0.0, 'U': 0.8571428571428571, 'S': 0.0} late blocks (12, 32) mean_RA 1.0700 [1.0243, 1.1152] margin_ci [np.float64(-0.9047619047619048), np.float64(-0.8095238095238095)] identity max gap 0.0
+[llama] code: controls (QR) planted MARK True, permuted not MARK True, closest-pair agrees True, identity True; equal to file
+[llama] code: max A-wins share over all blocks 1.000 at block 1
+[llama] report margin pooled 0.252787 (held 0.1501, code 0.3368); controls ok in file True; LABEL (QR, literal) NO_MARK; file NO_MARK
+[qwen] scratch arrays: 4/4 sha256 equal the manifest and the label meta copy
+[qwen] D rows (all / message): prose_fit 3055/2110, prose_held 3023/2078, code 4260/3105; blocks 36
+[qwen] block 1/36 5s
+[qwen] block 7/36 34s
+[qwen] block 13/36 62s
+[qwen] block 19/36 87s
+[qwen] block 25/36 113s
+[qwen] block 31/36 142s
+[qwen] target vs singular-value share max gap 1.78e-15
+[qwen] msg prose: constructible 36/36; k 37-54 (median 48.0); fit share 0.344-0.784 (median 0.536); held U 0.331-0.783 (median 0.529); held matched median 0.519; U - matched +0.0001 to +0.0151 (median +0.0094)
+[qwen] msg prose block 10: fit 0.4591 held_U 0.4513 k 46 matched 0.44316064798509736
+[qwen] msg prose block 16: fit 0.5406 held_U 0.5345 k 49 matched 0.5223040033040253
+[qwen] msg prose block 19: fit 0.5663 held_U 0.5575 k 50 matched 0.5452795404056575
+[qwen] msg prose block 22: fit 0.5563 held_U 0.5485 k 49 matched 0.5382452118127026
+[qwen] msg code: constructible 36/36; k 37-54 (median 48.0); fit share 0.344-0.784 (median 0.536); held U 0.040-0.444 (median 0.136); held matched median 0.177; U - matched -0.0768 to +0.0380 (median +0.0001)
+[qwen] msg code block 10: fit 0.4591 held_U 0.1561 k 46 matched 0.14132308372806351
+[qwen] msg code block 16: fit 0.5406 held_U 0.1801 k 49 matched 0.17348325460834302
+[qwen] msg code block 19: fit 0.5663 held_U 0.1124 k 50 matched 0.18399675816588681
+[qwen] msg code block 22: fit 0.5563 held_U 0.1337 k 49 matched 0.17205275091906622
+[qwen] tpe prose: constructible 36/36; k 37-51 (median 43.0); fit share 0.403-0.728 (median 0.517); held U 0.402-0.729 (median 0.515); held matched median 0.508; U - matched -0.0023 to +0.0114 (median +0.0046)
+[qwen] tpe code: constructible 36/36; k 37-51 (median 43.0); fit share 0.403-0.728 (median 0.517); held U 0.114-0.430 (median 0.147); held matched median 0.183; U - matched -0.0853 to +0.0707 (median +0.0215)
+[llama] scratch arrays: 4/4 sha256 equal the manifest and the label meta copy
+[llama] D rows (all / message): prose_fit 2874/2109, prose_held 2839/2074, code 4000/3065; blocks 32
+[llama] block 1/32 4s
+[llama] block 7/32 29s
+[llama] block 13/32 53s
+[llama] block 19/32 77s
+[llama] block 25/32 101s
+[llama] block 31/32 125s
+[llama] target vs singular-value share max gap 1.33e-15
+[llama] msg prose: constructible 32/32; k 39-53 (median 45.0); fit share 0.350-0.733 (median 0.467); held U 0.340-0.731 (median 0.452); held matched median 0.440; U - matched +0.0027 to +0.0226 (median +0.0134)
+[llama] msg prose block 10: fit 0.4937 held_U 0.4792 k 46 matched 0.4677872384130744
+[llama] msg prose block 16: fit 0.4664 held_U 0.4512 k 45 matched 0.4407178114524159
+[llama] msg prose block 19: fit 0.4778 held_U 0.4618 k 44 matched 0.44826616831914246
+[llama] msg prose block 22: fit 0.4665 held_U 0.4520 k 45 matched 0.43804493779901127
+[llama] msg code: constructible 32/32; k 39-53 (median 45.0); fit share 0.350-0.733 (median 0.467); held U 0.051-0.430 (median 0.154); held matched median 0.148; U - matched -0.0456 to +0.0233 (median +0.0058)
+[llama] msg code block 10: fit 0.4937 held_U 0.1666 k 46 matched 0.16366128405229347
+[llama] msg code block 16: fit 0.4664 held_U 0.1419 k 45 matched 0.13546469082517315
+[llama] msg code block 19: fit 0.4778 held_U 0.1672 k 44 matched 0.16000352241656296
+[llama] msg code block 22: fit 0.4665 held_U 0.1559 k 45 matched 0.14895070137066868
+[llama] tpe prose: constructible 32/32; k 33-53 (median 40.0); fit share 0.309-0.717 (median 0.428); held U 0.303-0.715 (median 0.420); held matched median 0.408; U - matched -0.0012 to +0.0164 (median +0.0082)
+[llama] tpe code: constructible 32/32; k 33-53 (median 40.0); fit share 0.309-0.717 (median 0.428); held U 0.061-0.482 (median 0.139); held matched median 0.142; U - matched -0.0384 to +0.0331 (median -0.0014)
+max |diff| by field: {"label.llama.code.late_share": "0.00e+00", "label.llama.code.margin_ci": "0.00e+00", "label.llama.code.mean_RA": "0.00e+00", "label.llama.code.mean_RA_ci": "0.00e+00", "label.llama.prose_held.late_share": "0.00e+00", "label.llama.prose_held.margin_ci": "0.00e+00", "label.llama.prose_held.mean_RA": "0.00e+00", "label.llama.prose_held.mean_RA_ci": "0.00e+00", "label.llama.report_margin": "0.00e+00", "label.qwen.code.late_share": "0.00e+00", "label.qwen.code.margin_ci": "0.00e+00", "label.qwen.code.mean_RA": "0.00e+00", "label.qwen.code.mean_RA_ci": "0.00e+00", "label.qwen.prose_held.late_share": "0.00e+00", "label.qwen.prose_held.margin_ci": "0.00e+00", "label.qwen.prose_held.mean_RA": "0.00e+00", "label.qwen.prose_held.mean_RA_ci": "0.00e+00", "label.qwen.report_margin": "0.00e+00", "sub.llama.msg.fit_share": "0.00e+00", "sub.llama.msg.held_share_U": "0.00e+00", "sub.llama.msg.held_share_matched": "4.44e-16", "sub.llama.tpe.fit_share": "0.00e+00", "sub.llama.tpe.held_share_U": "0.00e+00", "sub.llama.tpe.held_share_matched": "2.22e-16", "sub.qwen.msg.fit_share": "0.00e+00", "sub.qwen.msg.held_share_U": "0.00e+00", "sub.qwen.msg.held_share_matched": "6.66e-16", "sub.qwen.tpe.fit_share": "0.00e+00", "sub.qwen.tpe.held_share_U": "0.00e+00", "sub.qwen.tpe.held_share_matched": "6.66e-16"}
+WORST 6.661e-16; all k_matched, marks, paper rules and labels identical; labels {'qwen': 'NO_MARK', 'llama': 'NO_MARK'}
+ALL MATCH (tol 1e-9)

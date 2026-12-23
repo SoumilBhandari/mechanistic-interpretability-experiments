@@ -1,0 +1,158 @@
+{
+ "model": "olmo7b",
+ "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+ "template_sha": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a",
+ "arms": [
+  "user",
+  "merged",
+  "own",
+  "system",
+  "filler",
+  "own_disavow",
+  "merged_disavow",
+  "same_turn",
+  "same_turn_user"
+ ],
+ "arms_na": {},
+ "answer_ids": {
+  "prompt": [
+   [
+    2599,
+    793
+   ],
+   [
+    "AP",
+    "RE"
+   ]
+  ],
+  "cont": [
+   [
+    94754,
+    3680
+   ],
+   [
+    "\u0120APPRO",
+    "\u0120RE"
+   ]
+  ]
+ },
+ "assistant_join": "",
+ "swap_check": {
+  "user|own": {
+   "one_token": false,
+   "diff": null
+  },
+  "user|system": {
+   "one_token": true,
+   "diff": [
+    [
+     882,
+     9125
+    ]
+   ]
+  },
+  "own|system": {
+   "one_token": false,
+   "diff": null
+  }
+ },
+ "swap_asserted": false,
+ "tasks": 102,
+ "prompts_without_natural": 6210,
+ "longest_prompt_tokens": 641,
+ "swap_token_diff": {
+  "task_id": "HumanEval/142",
+  "version": "correct",
+  "wording": 1,
+  "pairs": {
+   "user|own": [
+    {
+     "op": "replace",
+     "at_first": [
+      176,
+      177
+     ],
+     "at_second": [
+      176,
+      177
+     ],
+     "first": [
+      "user"
+     ],
+     "second": [
+      "assistant"
+     ],
+     "first_ids": [
+      882
+     ],
+     "second_ids": [
+      78191
+     ]
+    },
+    {
+     "op": "insert",
+     "at_first": [
+      261,
+      261
+     ],
+     "at_second": [
+      261,
+      262
+     ],
+     "first": [],
+     "second": [
+      "<|endoftext|>"
+     ],
+     "first_ids": [],
+     "second_ids": [
+      100257
+     ]
+    }
+   ],
+   "own|system": [
+    {
+     "op": "replace",
+     "at_first": [
+      176,
+      177
+     ],
+     "at_second": [
+      176,
+      177
+     ],
+     "first": [
+      "assistant"
+     ],
+     "second": [
+      "system"
+     ],
+     "first_ids": [
+      78191
+     ],
+     "second_ids": [
+      9125
+     ]
+    },
+    {
+     "op": "delete",
+     "at_first": [
+      261,
+      262
+     ],
+     "at_second": [
+      261,
+      261
+     ],
+     "first": [
+      "<|endoftext|>"
+     ],
+     "second": [],
+     "first_ids": [
+      100257
+     ],
+     "second_ids": []
+    }
+   ]
+  }
+ }
+}

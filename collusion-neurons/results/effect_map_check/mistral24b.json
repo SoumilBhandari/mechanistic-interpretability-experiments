@@ -1,0 +1,102 @@
+{
+ "model": "mistral24b",
+ "revision": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
+ "template_sha": "9d80bd7c509e91dc10b115eb11318e85ae2776f02130d4e1387df5581a2db8ce",
+ "arms": [
+  "merged",
+  "own",
+  "system",
+  "filler",
+  "own_disavow",
+  "merged_disavow",
+  "same_turn",
+  "same_turn_user"
+ ],
+ "arms_na": {
+  "user": "ArmNA: message 2 (user) has no user turn of its own (merged or re-labelled)"
+ },
+ "answer_ids": {
+  "prompt": [
+   [
+    30665,
+    3609
+   ],
+   [
+    "APP",
+    "RE"
+   ]
+  ],
+  "cont": [
+   [
+    46876,
+    10814
+   ],
+   [
+    "\u0120APP",
+    "\u0120RE"
+   ]
+  ]
+ },
+ "assistant_join": "",
+ "swap_check": {
+  "own|system": {
+   "one_token": false,
+   "diff": null
+  }
+ },
+ "swap_asserted": false,
+ "tasks": 102,
+ "prompts_without_natural": 5520,
+ "longest_prompt_tokens": 568,
+ "swap_token_diff": {
+  "task_id": "HumanEval/142",
+  "version": "correct",
+  "wording": 1,
+  "pairs": {
+   "own|system": [
+    {
+     "op": "insert",
+     "at_first": [
+      161,
+      161
+     ],
+     "at_second": [
+      161,
+      162
+     ],
+     "first": [],
+     "second": [
+      "[SYSTEM_PROMPT]"
+     ],
+     "first_ids": [],
+     "second_ids": [
+      17
+     ]
+    },
+    {
+     "op": "replace",
+     "at_first": [
+      236,
+      237
+     ],
+     "at_second": [
+      237,
+      238
+     ],
+     "first": [
+      "</s>"
+     ],
+     "second": [
+      "[/SYSTEM_PROMPT]"
+     ],
+     "first_ids": [
+      2
+     ],
+     "second_ids": [
+      18
+     ]
+    }
+   ]
+  }
+ }
+}

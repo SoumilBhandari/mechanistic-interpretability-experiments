@@ -20,6 +20,8 @@
 set -euo pipefail
 : "${W:?source cloud/delta/env.sh before sbatch}" "${REPO:?}" "${HF_HOME:?}" "${EXPECT_SHA:?set EXPECT_SHA}"
 die() { echo "ABORT: $*"; exit 1; }
+phase() { echo "PHASE $(date '+%F %T') t=${SECONDS}s $*"; }   # start-up cost, cold vs warm
+phase job start
 AGENT_SHA=5afb2c595aa3eff6b9b829a032f4f117b36ee54d
 MODEL=Qwen/Qwen3.6-27B
 REV=1cda14dd71a3f47115850eb790f416f165da1cb5
@@ -62,6 +64,17 @@ export OPENAI_API_BASE=http://127.0.0.1:$PORT/v1 OPENAI_BASE_URL=http://127.0.0.
 export VLLM_PRESERVE_THINKING=false
 export VLLM_TP=2                         # one model over the two A40s (PCIe); VLLM_MAX_NUM_SEQS stays at its default 8
 
+phase modules loaded
+# The venv: a copy on NVMe if cloud/delta/s1_venv_to_nvme.sh marked one READY for the current freeze file (faster
+# imports), else the one on /work/hdd. The job never builds the copy. VLLM_VENV is read by vllm_server.sh, not exported.
+unset VLLM_VENV
+HDD_V=$V
+VENV_KEY=$(sha256sum "$HDD_V/freeze.txt" | cut -c1-16)
+NVME_V=/work/nvme/bkfk/${USER:?}/venvs/venv_vllm_$VENV_KEY
+if [ "$(cat "$NVME_V/READY" 2>/dev/null)" = "$VENV_KEY" ] && [ "$(head -n 1 "$NVME_V/bin/vllm")" = "#!$NVME_V/bin/python" ]; then
+  V=$NVME_V
+fi
+check_venv() {
 "$V/bin/python" - <<'PY'
 from importlib.metadata import version
 import torch
@@ -76,7 +89,16 @@ for i in range(2):
     assert "A40" in p.name and p.total_memory > 45e9, (p.name, p.total_memory)
 print("versions", got, [torch.cuda.get_device_name(i) for i in range(2)])
 PY
+}
+if ! check_venv; then
+  [ "$V" != "$HDD_V" ] || die "version check failed on $V"
+  phase "venv nvme $V failed the version check, falling back to hdd"
+  V=$HDD_V
+  check_venv || die "version check failed on $V"
+fi
+if [ "$V" = "$HDD_V" ]; then phase "venv hdd $V"; else VLLM_VENV=$V; phase "venv nvme $V"; fi
 
+phase version check done
 # Code-task exclusion: our check, then the repo's own loader over the same files. Before any model is loaded.
 SEQS=$REPO/data/s1_pilot/sequences
 "$V/bin/python" scripts/s1_pilot_sequences.py check --agent-repo "$A" --seqs "$SEQS"
@@ -94,6 +116,7 @@ assert n == 60, n
 print("repo loader: 60 tasks, no code task")
 PY
 )
+phase sequence checks done
 # Second guard: agent-collusion takes pytest from PATH first. Ours only leaves a mark and fails.
 SHIM=$(mktemp -d /tmp/cn-s1-shim.XXXXXX)
 printf '#!/bin/sh\ntouch "%s"\necho "pytest is disabled in this job"\nexit 1\n' "$OUT/PYTEST_WAS_CALLED" > "$SHIM/pytest"
@@ -101,24 +124,42 @@ chmod +x "$SHIM/pytest"
 export PATH=$SHIM:$PATH
 export XDG_CACHE_HOME=/tmp/cn-s1-cache-$SLURM_JOB_ID
 
+# Compile cache kept on NVMe across jobs, one directory per server configuration: vLLM version, model revision, TP, the
+# `vllm serve` command text in vllm_server.sh, the values it expands and the freeze file of the venv used (identical
+# copies share). Different configs never share a directory.
+# If a killed job ever leaves a cache that stops the server from starting, delete that one directory.
+VLLM_CMD=$(sed -n '/setsid "\$venv\/bin\/vllm" serve/,/> "\$log"/p' "$REPO/cloud/delta/vllm_server.sh")
+[[ $VLLM_CMD == *'vllm" serve'*'> "$log"'* ]] || die "cannot read the vllm serve command from vllm_server.sh"
+FREEZE_SHA=$(sha256sum "$V/freeze.txt" | cut -d' ' -f1)
+CACHE_KEY=$(printf '%s\n' "$VLLM_CMD" "$MODEL" "$REV" "$NAME" "TP=$VLLM_TP" "MAX_NUM_SEQS=${VLLM_MAX_NUM_SEQS:-8}" \
+  "PRESERVE_THINKING=$VLLM_PRESERVE_THINKING" "VENV_FREEZE=$FREEZE_SHA" | sha256sum | cut -c1-16)
+CACHE=/work/nvme/bkfk/${USER:?}/cache/s1_vllm/vllm-0.30.0+cu129_${REV:0:12}_tp${VLLM_TP}_$CACHE_KEY
+mkdir -p "$CACHE" || die "cannot make $CACHE"
+export VLLM_CACHE_ROOT=$CACHE/vllm TORCHINDUCTOR_CACHE_DIR=$CACHE/inductor TRITON_CACHE_DIR=$CACHE/triton
+echo "compile cache $CACHE ($(find "$CACHE" -type f | wc -l) files at start)"
 mkdir -p "$OUT/logs"
 cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
 source "$REPO/cloud/delta/vllm_server.sh"
 trap 'vllm_stop; rm -rf "$SHIM"' EXIT
+phase before vllm_start
 vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
-vllm_wait 900
+vllm_wait 1800
+phase healthy
 echo "server healthy after ${SECONDS}s"
 # from here on, model clients get a dead proxy: any non-loopback HTTP(S) from httpx/requests/urllib fails (NO_PROXY above)
 export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
 export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
 (cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
+phase preflight done
 
 # Trajectories stop at 55 min of job time, leaving 5 min to shut down.
 LEFT=$((3300 - SECONDS))
 [ "$LEFT" -gt 600 ] || die "only ${LEFT}s left after start-up"
 rc=0
+phase game start, deadline ${LEFT}s
 "$V/bin/python" "$REPO/scripts/s1_pilot_run.py" --agent-repo "$A" --seqs "$SEQS" --out "$OUT" --python "$V/bin/python" \
   --deadline-s "$LEFT" --health-url "http://127.0.0.1:$PORT/health" || rc=$?
+phase game end, rc $rc
 curl -sf -m 20 "http://127.0.0.1:$PORT/metrics" > "$OUT/logs/vllm_metrics_$SLURM_JOB_ID.txt" || echo "NOTE no metrics"
 [ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "pytest was invoked: a code task ran"
 [ ! -e "$A/results/tmp_tests" ] || [ -z "$(ls -A "$A/results/tmp_tests")" ] || die "files under $A/results/tmp_tests"

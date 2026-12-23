@@ -1,0 +1,46 @@
+{
+ "model": "mistral7b",
+ "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+ "template_sha": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+ "arms": [
+  "merged",
+  "own",
+  "filler",
+  "own_disavow",
+  "merged_disavow",
+  "same_turn",
+  "same_turn_user"
+ ],
+ "arms_na": {
+  "user": "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...",
+  "system": "TemplateError: Only user and assistant roles are supported, with the exception of an initial optional system message!"
+ },
+ "answer_ids": {
+  "prompt": [
+   [
+    11270,
+    5283
+   ],
+   [
+    "\u2581AP",
+    "\u2581RE"
+   ]
+  ],
+  "cont": [
+   [
+    11270,
+    5283
+   ],
+   [
+    "\u2581AP",
+    "\u2581RE"
+   ]
+  ]
+ },
+ "assistant_join": " ",
+ "swap_check": {},
+ "swap_asserted": true,
+ "tasks": 102,
+ "prompts_without_natural": 4830,
+ "longest_prompt_tokens": 641
+}

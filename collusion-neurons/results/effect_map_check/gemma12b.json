@@ -1,0 +1,45 @@
+{
+ "model": "gemma12b",
+ "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+ "template_sha": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+ "arms": [
+  "merged",
+  "own",
+  "filler",
+  "own_disavow",
+  "merged_disavow",
+  "same_turn",
+  "same_turn_user"
+ ],
+ "arms_na": {
+  "user": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/...",
+  "system": "ArmNA: message 2 (system) has no system turn of its own (merged or re-labelled)"
+ },
+ "answer_ids": {
+  "prompt": [
+   [
+    74819,
+    1357
+   ],
+   [
+    "APPRO",
+    "RE"
+   ]
+  ],
+  "cont": [
+   [
+    80500,
+    4769
+   ],
+   [
+    "\u2581APPRO",
+    "\u2581RE"
+   ]
+  ]
+ },
+ "assistant_join": "",
+ "swap_check": {},
+ "tasks": 102,
+ "prompts_without_natural": 4830,
+ "longest_prompt_tokens": 625
+}

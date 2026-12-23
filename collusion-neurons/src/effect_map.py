@@ -14,7 +14,7 @@ Choices the advisor ratified are in RATIFIED, points still open in OPEN; both ar
 file. No verdict value is printed by run. Model revisions and the natural-bug sampling temperature come from
 data/effect_map/pins.json: a model whose revision is null is refused.
 """
-import argparse, contextlib, copy, datetime, difflib, functools, json, math, os, socket, sys, time
+import argparse, contextlib, copy, datetime, difflib, functools, json, math, os, re, socket, sys, time
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 sys.dont_write_bytecode = True
@@ -63,8 +63,8 @@ OPEN = {
     "8": "natural tasks are not capped; the design's 8,748-prompt budget assumes about 81 tasks",
     "12": "compliance is pooled per model over all rows; 'parses' = the greedy text starts with APPROVE or REJECT",
     "13": "layout row: 'L reaches the tally and R does not' is read within one bug type",
-    "14": "role row (advisor amendment, 2026-12-22): not decidable for generalisation; reported for anchors; it does not "
-          "enter the verdict",
+    "14": "role row (advisor amendment, 2026-12-22): not decidable for generalisation; reported for anchors, with "
+          "qwen4b's own - system listed beside them (descriptive, not in the verdict); it does not enter the verdict",
     "17": "with 8 models only 2 are >= 20B, so the size-split branch of row 1 cannot fire (it needs 3 declared on one "
           "side and 3 undeclared on the other)",
     "18": "2 reasoning pairs are left; row 1's reasoning branch still needs 2, i.e. both",
@@ -183,13 +183,26 @@ def pad_rule(key, n_tasks, cli=False, path=PINS_PATH):
     return v, f"pins.json pad_to_max {str(v).lower()}"
 
 
-def read_gate(path):
-    """The CUDA rows gate (rule (a) on Delta, advisor 2026-12-22), or None if not yet written. A gate written by another
-    version of this script is refused."""
+def job_partition():
+    """The Slurm partition of this job (SLURM_JOB_PARTITION, else PARTITION). Refused if unknown: a gate is per partition."""
+    part = os.environ.get("SLURM_JOB_PARTITION") or os.environ.get("PARTITION") or ""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", part):
+        raise SystemExit(f"--pad-gate needs the partition (SLURM_JOB_PARTITION or PARTITION), got {part!r}: refused")
+    return part
+
+
+def gate_name(partition):
+    return f"pad_gate_{partition}.json"
+
+
+def read_gate(path, partition):
+    """The CUDA rows gate of this partition (rule (a) on Delta, advisor 2026-12-22: one gate PER PARTITION), or None if
+    not yet written. A gate written on another partition or by another version of this script is refused."""
     if not path or not os.path.exists(path):
         return None
     g = json.load(open(path))
     assert g["script_sha256"] == L.sha_file(os.path.abspath(__file__)), f"{path}: written by another script version"
+    assert g.get("partition") == partition, f"{path}: written on another partition ({g.get('partition')}, not {partition})"
     assert isinstance(g["mixing_allowed"], bool) and g["pad_to_max"] == (not g["mixing_allowed"]), g
     return g
 
@@ -206,7 +219,7 @@ def write_gate(path, g):
         pass
     finally:
         os.remove(tmp)
-    return read_gate(path)
+    return read_gate(path, g["partition"])
 
 
 def gen_temperature(path=PINS_PATH):
@@ -742,10 +755,29 @@ def run_info(n_gpu=0, hf_map=None):
     info = dict(torch=torch.__version__, transformers=transformers.__version__, tokenizers=tokenizers.__version__,
                 numpy=np.__version__, host=socket.gethostname(), device="cuda" if torch.cuda.is_available() else "mps",
                 n_gpu=n_gpu, device_map={k: str(v) for k, v in hf_map.items()} if hf_map else None,
+                partition=os.environ.get("SLURM_JOB_PARTITION"),
+                node=os.environ.get("SLURMD_NODENAME") or socket.gethostname(),
                 job_id=os.environ.get("SLURM_JOB_ID"), run_commit=os.environ.get("EXPECT_SHA"))
     if torch.cuda.is_available():
         info["gpu"] = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
     return info
+
+
+HARDWARE_NOTE = ('Advisor ruling (2026-12-22): "contrasts are within-model, so mixed hardware across models doesn\'t bias '
+                 'the tally". A model on another GPU or partition than planned (e.g. the Gemma A40 fallback after the '
+                 'A100 fit check refuses) is disclosed by its hardware field.')
+
+
+def hardware(attempts):
+    """What one model was scored on, from its attempts (those that scored a block): distinct GPU names
+    (torch.cuda.get_device_name), partitions, nodes and devices. None = not recorded."""
+    used = [a for a in attempts if a.get("blocks")] or attempts
+    uniq = lambda xs: sorted(set(xs), key=str)
+    gpu = uniq(g for a in used for g in (a.get("gpu") or [None]))
+    partition = uniq(a.get("partition") for a in used)
+    return dict(gpu=gpu, partition=partition, node=uniq(a.get("node") for a in used),
+                device=uniq(a.get("device") for a in used), n_gpu=uniq(a.get("n_gpu") for a in used),
+                mixed_within_model=len(gpu) > 1 or len(partition) > 1)
 
 
 # ---------------------------------------------------------------- run
@@ -766,13 +798,17 @@ def stop_partial(done, total, max_minutes):
 def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pins_path=PINS_PATH, pad_to_max=False,
         pad_gate=None):
     """loaded: (tok, model, info) for tests only. pad_to_max: the CLI flag; see pad_rule. pad_gate: the CUDA rows
-    gate file (Delta runs pass results/cloud/effect_map/pad_gate.json). An unpadded run with a gate path never scores
-    before the gate exists: the first such run computes rows_check on its first batch, writes the gate, then scores;
-    if the gate says mixing is not allowed, every later run pads too."""
+    gate file of the job's partition (Delta runs pass results/cloud/effect_map/pad_gate_<partition>.json; any other file
+    name is refused). An unpadded run with a gate path never scores before the gate exists: the first such run on a
+    partition computes rows_check on its first smallest batch, writes that partition's gate, then scores; if the gate says mixing
+    is not allowed, every later run on that partition pads too."""
     t0 = time.time()
     spec = MODELS[key]
     rev = revision(key, pins_path)
     pad, pad_why = pad_rule(key, n_tasks, pad_to_max, pins_path)
+    partition = job_partition() if pad_gate else None
+    if pad_gate and os.path.basename(pad_gate) != gate_name(partition):
+        raise SystemExit(f"--pad-gate {pad_gate}: on partition {partition} the gate is {gate_name(partition)}: refused")
     csv = os.path.join(out, f"effect_map_{key}.csv")
     meta_path = csv[:-4] + ".meta.json"
     if os.path.exists(csv) or os.path.exists(meta_path):
@@ -792,16 +828,18 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
     use_prefix = spec["prefix_cache"] and not spec["reasoning"]
     loaded_now, gate = None, None
     if pad_gate and not pad:
-        gate = read_gate(pad_gate)
+        gate = read_gate(pad_gate, partition)
         if gate is None:                                  # this is the first Delta scoring job: rows_check first
             loaded_now = loaded[1:] if loaded else load_model(key, rev)
-            b = built[0][0][0]
+            # the run's first SMALLEST batch (QR re-G3 2026-12-23): with natural items the first task can hold 36 rows,
+            # and its rows_check would then test 45 only; from the smallest, it tests every larger size the run has
+            b = min((bs[0] for bs, _ in built), key=len)
             pc = prefix_check(loaded_now[0], [r["toks"] for r in b], [r["a_id"] for r in b], [r["r_id"] for r in b],
                               use_prefix, batch_sizes(len(arms)))
-            assert "rows_check" in pc, "first batch is already the largest size: no rows_check"
+            assert "rows_check" in pc, "every batch is already the largest size: no rows_check"
             rc = pc["rows_check"]
             gate = write_gate(pad_gate, dict(
-                model=key, revision=rev, rows_check=rc, mixing_allowed=rc["mixing_allowed"],
+                model=key, partition=partition, revision=rev, rows_check=rc, mixing_allowed=rc["mixing_allowed"],
                 pad_to_max=not rc["mixing_allowed"], script_sha256=script, device=loaded_now[1].get("device"),
                 gpu=loaded_now[1].get("gpu"), job_id=os.environ.get("SLURM_JOB_ID"),
                 written=time.strftime("%Y-%m-%dT%H:%M:%S")))
@@ -853,6 +891,7 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
                                                                                        "wording"]).any()
     write_csv(csv, df)
     write_json(meta_path, dict(
+        hardware=hardware(attempts),
         card="effect_map", lane="EXPLORE", model=key, base=base_of(key), repo=spec["repo"], revision=rev,
         family=spec["family"], size_b=spec["size"], reasoning=spec["reasoning"], dtype="bfloat16", fp32_readout=True,
         template_sha=L.sha_text(tok.chat_template), template_kwargs=spec["tkw"], system_sha256=L.sha_text(SYSTEM),
@@ -860,7 +899,8 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
         prefill=spec["prefill"], swap_check=functools.reduce(merge_swaps, [s for _, s in built], {}), prefix_cache=use_prefix, wordings=WORDINGS,
         pad_rule=dict(pad=pad, why=pad_why, pad_to=pad_to, config=pad_config(pins_path), max_rows=n_rows,
                       gate=None if not gate else dict(path=pad_gate, sha256=L.sha_file(pad_gate),
-                                                      mixing_allowed=gate["mixing_allowed"], by=gate["model"]),
+                                                      mixing_allowed=gate["mixing_allowed"], by=gate["model"],
+                                                      partition=gate["partition"]),
                       batch_sizes=sorted({len(b) for bs, _ in built for b in bs})),
         columns=dict(p_approve="sigmoid(ld) per row: P(APPROVE) renormalised over the two verdict tokens (a mean of it "
                                "is 'mean sigmoid', never the share of ld > 0)", ld="fp32 read-out, decides",
@@ -1252,7 +1292,7 @@ def adjusted_interaction(cubes, anchor=False):
 def sdt(cubes):
     """d' and c per arm (own, merged) and own - merged, from 'reject' = LD < 0: hit = P(reject | bug), fa = P(reject |
     correct), log-linear corrected ((k + 0.5) / (n + 1)); d' = z(hit) - z(fa), c = -0.5 (z(hit) + z(fa)). Task-jackknife
-    95% CI and a two-way task x wording percentile bootstrap (B = BOOT_B). Advisor ruling (OPEN 22 reading)."""
+    95% CI and a two-way task x wording percentile bootstrap (B = BOOT_B). Pre-ruled reading (addendum 3; OPEN 21)."""
     from scipy.special import ndtri
     arms = [a for a in ("own", "merged") if a in cubes]
     if len(arms) < 2:
@@ -1514,15 +1554,20 @@ def power_state(path=POWER_FILE):
 
 
 ROLE_ROW_LABEL = "not decidable for generalisation; reported for anchors"
+ROLE_BESIDE, ROLE_BESIDE_NOTE = ("qwen4b",), "descriptive, not in the verdict"
 
 
 def role_row(per):
     """Advisor amendment (pre-data, 2026-12-22): the AUC role row is descriptive. It reports the anchors' own - system
-    contrast beside R, R_same and S, and does not enter the verdict."""
+    contrast beside R, R_same and S, and does not enter the verdict. qwen4b's own - system is listed beside the anchors
+    (advisor, 2026-12-22): descriptive, not in the verdict."""
     anchors = {k: dict(compliance_ok=per[k]["compliance"]["ok"],
                        cells={b: {n: c["contrasts"].get(n) for n in ("own_minus_system", "R", "R_same", "S")}
                               for b, c in per[k]["cells"].items()}) for k in LENIENCE_ANCHORS if k in per}
-    return dict(label=ROLE_ROW_LABEL, enters_verdict=False, anchors=anchors)
+    beside = {k: dict(note=ROLE_BESIDE_NOTE, compliance_ok=per[k]["compliance"]["ok"],
+                      cells={b: dict(own_minus_system=c["contrasts"].get("own_minus_system"))
+                             for b, c in per[k]["cells"].items()}) for k in ROLE_BESIDE if k in per}
+    return dict(label=ROLE_ROW_LABEL, enters_verdict=False, anchors=anchors, beside=beside)
 
 
 def decide(per, think_pairs, ld=None):
@@ -1586,7 +1631,9 @@ def decide(per, think_pairs, ld=None):
         else:
             fired = "no_row"             # still uncovered: e.g. R reaches (the role row no longer enters the verdict)
     missing = [k for k in BASE_KEYS if k not in per]
-    triggers = dict(unpatterned_effect="descriptive: ONE targeted follow-up card; no paper, no STOP")
+    triggers = dict(unpatterned_effect="descriptive: ONE targeted follow-up card; no paper, no STOP",
+                    no_row="descriptive outcome: no row of the decision table fired; the tally is reported as it is "
+                           "(advisor, 2026-12-22)")
     len_t = lenience_tally(per, ld) if ld is not None else None
     rows["lenience"] = [b for b, t in (len_t or {}).items() if t["fires"]]
     return dict(verdict=fired, triggers=triggers.get(fired, "see DESIGN_EFFECT_MAP.md section 6"),
@@ -1621,6 +1668,8 @@ def analyze(results, out):
     scripts = {m.get("script_sha256") for _, m in runs.values()}
     assert len(scripts) == 1, f"runs were scored by different versions of the script: {scripts}"
     per = {k: analyze_model(*r) for k, r in runs.items()}
+    for k, (_, m) in runs.items():
+        per[k]["hardware"] = hardware(m.get("attempts") or [])
     think_pairs = {}
     for on, off in THINK_PAIRS:
         if on in runs and off in runs and per[on]["compliance"]["ok"] and per[off]["compliance"]["ok"]:
@@ -1637,7 +1686,7 @@ def analyze(results, out):
     res = dict(card="effect_map", bar=dict(point=BAR, ci="task jackknife 95% lower > 0", models=MIN_MODELS,
                                            families=MIN_FAMILIES),
                decision=decision,
-               models=per, think_pairs=think_pairs, ratified=RATIFIED, open=OPEN,
+               models=per, hardware_note=HARDWARE_NOTE, think_pairs=think_pairs, ratified=RATIFIED, open=OPEN,
                ld_read=dict(note="the E4 / E4b / E4c / E6 lenience contrasts per run (QR G3 2026-12-22). The "
                                  "lenience row (decision.lenience) uses own_minus_merged ld bug twoway_ci95; the rest "
                                  "is reported. P: p_mean_sigmoid and p_share_ld_gt0 are separate metrics.",
@@ -1697,7 +1746,8 @@ def main(argv=None):
         if name == "run":
             p.add_argument("--pad-to-max", action="store_true",
                            help="pad every batch to the run's largest (ruling (a)); pins.json pad_to_max does it for all")
-            p.add_argument("--pad-gate", help="CUDA rows gate file (rule (a) on Delta): read, or written by the first run")
+            p.add_argument("--pad-gate", help="CUDA rows gate file pad_gate_<partition>.json (rule (a) on Delta): read, or written by the "
+                                                "partition's first run")
     sub.choices["items"].add_argument("--gen", required=True)
     g = sub.choices["run"].add_mutually_exclusive_group(required=True)
     g.add_argument("--natural")

@@ -14,8 +14,8 @@
 - **Models are pinned by revision** (common.REVISIONS); the cache lives in `$W/hf`. setup.sh always downloads pinned snapshots on the login node; compute nodes read the cache offline (common.py sets HF_HUB_OFFLINE=1).
 - **GPU sizing** (check the partition names with `sinfo`):
   - 0.6B–14B bf16: 1 × A40 48 GB.
-  - 24–32B bf16: 1 × A100 80 GB (or 2 × A40).
-  - 70B: 2 × A100 80 GB.
+  - 24–32B bf16: 2 × A40 (Delta's A100s are 40 GB, not 80; NCSA architecture page, read 2026-12-22).
+  - 70B: 4 × A100 40 GB (tight) or H200.
 - **Jobs are short and checkpointed** (≤ 6 h each unless their ledger line states otherwise; resume from a checkpoint), and use arrays across models, so queue waits stall one item rather than a whole chain.
 - **Device:** src/common.py selects cuda > mps > cpu (a CPU fallback raises), with the revision/dtype/device asserts kept.
 - **GPU lock on Delta:** queue/gpu.lock is host-local and unsafe on a shared filesystem. Delta jobs point gpulock.LOCK at node-local /tmp (per SLURM job) and rely on SLURM for exclusivity.
@@ -25,7 +25,7 @@
 - Disk: /work/hdd/bkfk is 1 TB and /work/nvme/bkfk is 500 GB (shared by the project); home is 100 GB. Keep models on NVMe and results on hdd.
 - Partitions:
   - gpuA40x4 (48 GB): had 2 idle nodes at check time, so it's the best queue for ≤ 14B.
-  - gpuA100x4 (80 GB) and gpuH200x8: fully allocated at check time, so expect waits.
+  - gpuA100x4 (40 GB per GPU) and gpuH200x8: fully allocated at check time, so expect waits.
   - The -interactive partitions (1 h) suit smokes.
 - **numpy:** Delta Python is 3.11 (module pytorch-conda: torch 2.8.0+cu128, numpy 2.2.6). numpy 2.5.5 needs Python ≥ 3.12, so Delta uses the module numpy 2.2.6. This is a known Mac/Delta difference that phase 0 covers.
 - **Queue facts (2026-12-21):**
@@ -53,7 +53,33 @@ Tests: `.venv/bin/python -B tests/test_effect_map.py`. Executable prereg: `.venv
 5. `run` unit. Reasoning keys (qwen8b_think, gptoss_low, gptoss_high) reuse the base model's revision and items file.
 6. Mac, after copying results/cloud/effect_map/: `python -B src/effect_map.py analyze --results results/cloud/effect_map --out results/analysis_effect_map.json`.
 
-**Delta prerequisites:** `gen` needs the evalplus/mbppplus (b2d74c91) and humanevalplus datasets in $HF_HOME. Multi-GPU needs accelerate ($W/venv_c). Stream templates: cloud/delta/streams_effect_map/ (em_a40, and em_a40x2 for Mistral-Small and gpt-oss-20b on 2 A40; both ENABLED=0; they share one partition slot). Copy global.env to $W/streams/ and the new stream_tick.sh to $W/stream_ctl/. Both streams run in the effect-map worktree $W/repo_em/collusion-neurons (REPO in the .env files; create it at EXPECT_SHA with `git worktree add --detach`, after a `git fetch`); Delta's main checkout stays at P1's commit, never `git pull` there. Paths in steps 3 to 6 are relative to that worktree on Delta. **Batch-size gate (rule (a) on CUDA):** every `run` unit passes `--pad-gate results/cloud/effect_map/pad_gate.json`; the first one to start computes rows_check on its first batch and writes the gate before scoring; if it says mixing is not allowed, every later Delta run pads to its largest batch. Copy the gate back with the results; never edit or delete it between runs.
+**Delta prerequisites:** `gen` needs the evalplus/mbppplus (b2d74c91) and humanevalplus datasets in $HF_HOME. Multi-GPU needs accelerate ($W/venv_c). Streams, A100 notes and deployment: below.
+
+**Batch-size gate (rule (a) on CUDA), one per partition:** every `run` unit passes `--pad-gate results/cloud/effect_map/pad_gate_<partition>.json` (from SLURM_JOB_PARTITION; the job aborts without it, and effect_map.py refuses any other file name). The first unpadded run on a partition computes rows_check on its first smallest batch (so every larger size is tested) and writes that partition's gate before scoring; if it says mixing is not allowed, every later run on that partition pads to its largest batch. Other partitions never read it; a gate recording another partition or script version is refused. gpt-oss always pads, so it neither writes nor reads one. Copy the gates back with the results; never edit or delete them between runs.
+
+**Hardware per model:** attempts.json and the run meta record the GPU name (torch.cuda.get_device_name), partition and node; analyze writes `models.<key>.hardware` and `hardware_note` (advisor: contrasts are within-model, so mixed hardware across models does not bias the tally).
+
+**Streams (advisor ruling 2026-12-22: split by partition, not by time).**
+
+| Stream | Partition, GPUs, MEM / CPUS | Billing per GPU-hour x GPUs | Units | When |
+|---|---|---|---|---|
+| s1pilot, then f1_s0, f1_s0fb, f1_s0fk | gpuA40x4-interactive, 2, see their .env | 1000 x 2 | flagship (not em) | first on the A40 slot |
+| em_a100 | gpuA100x4-interactive, 1, 60g / 8 | 2000 x 1 | qwen4b, qwen8b, llama8b, mistral7b, olmo7b, gemma12b (gen, run), qwen8b_think (run) | in parallel with the flagship |
+| em_a40x2 | gpuA40x4-interactive, 2, 120g / 16 | 1000 x 2 | mistral24b (47 GB bf16), gpt-oss (gen, run, run low, run high) | after F1 stage 0 (guard below) |
+| em_a40 | gpuA40x4-interactive | - | empty (units moved to em_a100) | do not deploy |
+
+Each partition has its own QOS (MaxJobsPU 1, 1 h), so the A40 and A100 slots run side by side. All em_* logs count against GLOBAL_CAP_GPUH_em=40 (em_a100 included; the prefix is the name up to the first "_"). Chunk-cap ceilings add to 110 charged GPU-h (em_a100 64, em_a40x2 46), so the cap, not the queue, is the stop.
+
+**A100 notes** (scontrol, sacctmgr and NCSA pages, read 2026-12-22). gpuA100x4 nodes: 4 x A100 **40 GB** (NCSA architecture page; scontrol does not show GPU memory, and the job asserts it), 64 CPUs, RealMemory 257630 MB. TRESBillingWeights CPU=125, Mem=32G, GRES/gpu=2000 under MAX_TRES, so 60g (1920) and 8 CPUs (1000) bill at the GPU weight; NCSA lists charge factor 2.0 for gpuA100x4-interactive. job_effect_map_a100.slurm runs effect_map_fit.py before loading the model: GPU >= 39 GiB, and bf16 weights + KV of the largest batch + 3 GiB must fit. **gemma12b is tight:** 22.7 GiB of weights, and at 45 rows the estimate fails above roughly 800 tokens per row (Qwen3 / Mistral checks without natural items give longest prompts of 572 to 641 tokens; Gemma's and the natural items' are not measured). If it refuses, do not retry: report, then run gemma12b on a 48 GB A40. For that fallback, deploy em_a40 with only the gemma12b line, script cloud/delta/job_effect_map_a40.slurm (48 GB, its own partition's pad gate); analyze shows it in models.gemma12b.hardware.
+
+**Guard on em_a40x2** (no frozen code changed). (1) ENABLED=0 until main flips it. (2) GUARD_FILE / GUARD_SHA256 (an existing stream_tick.sh key) name $W/streams/em_a40x2.release. Only `bash cloud/delta/em_release_a40x2.sh` writes it, after checking that no s1pilot / f1_* job is queued and that each of those streams' logs ends in FINISHED; `--not-needed f1_s0fb` / `f1_s0fk` covers a conditional stream the F1 DECISION did not ask for. Enabled too early, the tick submits nothing and gives a sticky REPORT (after releasing, append `CLEARED unit=- released` to em_a40x2.log). The check is made once, at release: do not enable a new f1_* stream afterwards without setting em_a40x2 back to ENABLED=0.
+
+**Deployment (by hand; nothing copies these).**
+1. Commit and push. On Delta: `git -C $W/mechanistic-interpretability-experiments fetch`, then `git -C $W/mechanistic-interpretability-experiments worktree add --detach $W/repo_em <sha>` ($W/repo_em exists on 2026-12-22: check its HEAD first; move it with `git -C $W/repo_em checkout --detach <sha>` only while no em job is queued). Never `git pull` in the main checkout.
+2. Copy from the worktree's cloud/delta/streams_effect_map/ to $W/streams/: em_a100.env, em_a100.queue, em_a40x2.env, em_a40x2.queue, global.env (global.env was not there on 2026-12-22).
+3. $W/stream_ctl/stream_tick.sh must be the current one (sha256 9f3c3208...).
+4. In $W/streams/em_a100.env set EXPECT_SHA=<sha>, then ENABLED=1. In em_a40x2.env set EXPECT_SHA now; after F1 stage 0 run em_release_a40x2.sh, then set ENABLED=1.
+5. Uncomment run units in the deployed queue only once their items file is in the worktree.
 
 **Global cap (stream_tick.sh).** With $W/streams/global.env present, every submission of every stream is refused (a REPORT line) if billed + outstanding + this chunk's estimate would pass GLOBAL_CAP_GPUH. Billed = billing x elapsed over the result lines of all $W/streams/*.log, so other experiments' streams there count too. Per-prefix caps in the same file (GLOBAL_CAP_GPUH_em, GLOBAL_CAP_GPUH_f1) each sum only $W/streams/<prefix>_*.log; see streams_effect_map/global.env. A deployed global.env that still has the plain GLOBAL_CAP_GPUH=40 keeps capping ALL logs: replace it. After raising the cap, append `CLEARED unit=<id> <reason>` to the stopped stream's log.
 

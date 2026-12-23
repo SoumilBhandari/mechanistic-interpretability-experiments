@@ -13,6 +13,7 @@ Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them syste
 | E6 | **Paper D presentation:** a converter dump, then 6+ presentation rounds | Many revisions; Soumil saw a bad PDF | No presentation standard existed before the first build | A presentation, narrative and figure gate before any PDF reaches Soumil (playbook) | paper-plan |
 | E7 | **Advisor errors 10 and 11:** summary words beyond the numbers (a max compared to a mean; "comparable") | 2 corrections | The same pattern as errors 1–9 | Rulings quote the numbers per condition, with no summary adjectives; compare at the same aggregation level | advisor |
 | E8 | **S1 has been pending ~5 h:** Delta GPU nodes draining for maintenance | The flagship pilot is delayed by a day | Not checked before planning; nothing ready to fill the gap except Mac work | Before planning Delta work, check sinfo for drng@/maint; keep a Mac-ready backlog ranked by value (the effect-map dry run, CPU analyses) | main (stream_tick pre-check) |
+| E9 | **The runner snapshot swept half-finished reviewer edits** into HEAD twice (b71ccb5, 313ff4c) | HEAD briefly pinned inconsistent code; rework to find the consistent state | The pre-job snapshot committed every changed file under src/, scripts/ and data/ | Snapshot only the job's pinned files; abort if a pinned file has uncommitted edits | main (runner) |
 
 ## 2026-12-22
 

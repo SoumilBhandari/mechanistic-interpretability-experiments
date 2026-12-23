@@ -1,3 +1,4 @@
+# HELD until F1 stage 0 has finished (em_a40x2.env: ENABLED=0 and GUARD_FILE; cloud/delta/em_release_a40x2.sh).
 # Effect map stream em_a40x2. TAB-separated: unit_id script export_vars chunk_cap total_seconds_cap done_check planned_stop_regex
 # Units run in order. The sampling temperature of gen units is pins.json's gen_temperature.
 # A run unit needs results/cloud/effect_map/items/<model>.json (gen on Delta -> `effect_map.py items` on the Mac -> copy

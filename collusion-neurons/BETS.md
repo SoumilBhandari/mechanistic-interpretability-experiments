@@ -26,3 +26,10 @@ Every bet has a time box and three exits, decided on registered reads only.
   - B2/B3: 1 week each to their first decisive test.
   - B7: the committee verdict within 1 week.
 - **Re-rank:** at each landed result and at least daily. The core must keep ≥ 1 decisive test queued at all times, so no GPU is idle and no thinking is idle.
+
+**B8′ candidate reframe (advisor, 2026-12-23 00:10, NOT a claim):** "user-role scrutiny" rather than "own-turn lenience". Three results point this way:
+- E4c: in Qwen LD, about 2/3 of the own-turn lift is shared with a system tag;
+- B8′-1 gate: NO_MARK in both models; at late blocks the USER is the odd role (share 1.00 on prose);
+- E7b: user role-tag states put into the own run at block 16 remove 0.59 of the gap.
+
+So models may scrutinise user-role content specifically, with any non-user role getting relative lenience. This is decided by the effect map's own − system and own − filler rows across non-anchor models. Paper A's claim title waits for that, and the mechanism target is a code-fitted subspace at code@19 (the prose U transfers worse than random).

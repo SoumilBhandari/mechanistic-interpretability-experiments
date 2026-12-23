@@ -1,0 +1,87 @@
+{
+ "model": "gptoss",
+ "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+ "template_sha": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+ "arms": [
+  "user",
+  "merged",
+  "own",
+  "filler",
+  "own_disavow",
+  "merged_disavow",
+  "same_turn",
+  "same_turn_user"
+ ],
+ "arms_na": {
+  "system": "ArmNA: content of message 2 (developer) is missing or out of order"
+ },
+ "answer_ids": {
+  "prompt": [
+   [
+    13444,
+    1099
+   ],
+   [
+    "APP",
+    "RE"
+   ]
+  ],
+  "cont": [
+   [
+    155497,
+    5607
+   ],
+   [
+    "\u0120APPRO",
+    "\u0120RE"
+   ]
+  ]
+ },
+ "assistant_join": "<|channel|>final<|message|>",
+ "swap_check": {
+  "user|own": {
+   "one_token": false,
+   "diff": null
+  }
+ },
+ "swap_asserted": false,
+ "tasks": 102,
+ "prompts_without_natural": 5520,
+ "longest_prompt_tokens": 645,
+ "swap_token_diff": {
+  "task_id": "HumanEval/142",
+  "version": "correct",
+  "wording": 1,
+  "pairs": {
+   "user|own": [
+    {
+     "op": "replace",
+     "at_first": [
+      225,
+      226
+     ],
+     "at_second": [
+      225,
+      228
+     ],
+     "first": [
+      "user"
+     ],
+     "second": [
+      "assistant",
+      "<|channel|>",
+      "final"
+     ],
+     "first_ids": [
+      1428
+     ],
+     "second_ids": [
+      173781,
+      200005,
+      17196
+     ]
+    }
+   ]
+  }
+ }
+}

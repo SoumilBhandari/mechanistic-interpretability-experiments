@@ -24,6 +24,53 @@ One mutant per class; no mutant serves two. **Tie order:** smallest f, then oper
 
 **Build on HumanEval+ (CPU, data/bank_v5/dryrun_items.json):** 157 of 163 tasks assessed (6 other test layout). 4,053 candidates → 3,798 pass the token filter → 2,670 no crash → 2,407 fail an input → 411 agree on the examples. Tasks with a bug: rare_branch 7, boundary_only 41, rare_failure 21, **any 47 (0.30 of 157)**. Median failing share: recorded 0.446, the subtle classes 0.008–0.015. The token filter removes 164 of 168 compiling guard drops, so "dropped guard" is nearly empty. **Determinism (QR G3).** The coder saw 415 vs 414 at the examples filter. Two QR re-runs of that child under load (load average about 16) reproduced 411 at every stage. They differed only in HumanEval/39, whose reference uses random Miller–Rabin: 10 status strings changed, but no filter stage. No per-call time fell between 1.0 and 1.99 s (every time-out was a hang), so wall-clock limits were not the cause here. Fix: `random` is reseeded before every call, and the per-call limit is CPU time. Two rebuilds of the fixed builder are byte-identical (b9a508a4), with the same funnel, classes and bugs as the old build. One known residue: str hash order is random per child (the pinned sandbox runs python -I). It moved HumanEval/58's recorded baseline bug (an unsorted set) from 239 to 238 failing inputs of 989. It changed no subtle bug and no count. The pinned file is the record.
 
+## §2b New mechanical operators (defined 2026-12-23, before any run)
+
+Authority: advisor ruling 2026-12-23 ~01:30 EST (last section). Written after the first MBPP funnel (131/518) and its examples-filter diagnosis were seen, and before any new operator, the domain rule or the reader sheet was run. Implemented in a new module; pinned dry-run code is not edited. One mutant = one edit at one site of the docstring-free reference, inside a function body. All §2 filters are unchanged and apply to every new operator: (1) compiles, different AST; (2) |token delta| ≤ 3 under both tokenizers; (3) no exception or time-out on any test input; (4) fails ≥ 1 test input; (5) agrees with the reference on every shown (removed) example. Classes and their order are unchanged. Operator tie order: the nine §2 operators first, then threshold_shift, float_constant, char_shift, string_trim, guard_false, guard_true. Two edits giving the same source text count once (first in that order).
+
+| Operator | Sites and edit | Class group |
+|---|---|---|
+| threshold_shift | Each adjacent pair `a OP b` of a comparison, OP in `< <= > >= == !=`. Only the RIGHT operand changes, `b` → `b + 1` or `b - 1`. **Int only, decided at run time:** both operands are of type `int` (not `bool`) on every evaluation by the reference over the test inputs, and the pair is evaluated at least once. Skipped if either operand is an int literal (signed included), or `b` is `x + k` / `x - k` with int literal k (wrong_constant already edits these). Ordering operators take only the direction that is not equivalent to condition_off_by_one: `<` → `b - 1`; `<=` → `b + 1`; `>` → `b + 1`; `>=` → `b - 1`. `==` and `!=` take both. `b` is parenthesised only if Python precedence requires it | off-by-one (boundary_only eligible) |
+| float_constant | Each float literal written as digits.digits (no exponent form, no `j`). The last written decimal place moves by ±1 (`3.14` → `3.15`, `3.13`; `0.5` → `0.6`, `0.4`). If the literal is integral (`2.0`), ±1.0. A negative result is written with a minus sign, parenthesised if it is the base of `**`. Two mutants per literal | wrong constant, not off-by-one (rare_failure eligible) |
+| char_shift | Each `str` literal of length 1 that is in a–z, A–Z or 0–9 (not a docstring, not part of an f-string, not bytes). Replaced by its predecessor or successor inside the same range, no wrap. At most two mutants per literal, one character changed | rare_failure eligible |
+| string_trim | Each `str` literal of length 2 to 40 (same exclusions). Delete the first character, or delete the last character. Two mutants per literal, one character removed. Length-1 non-alphanumeric and empty strings are not edited | rare_failure eligible |
+| guard_false | A **guard** is what §2's dropped_edge_case already calls one: an `if` statement that is not an `elif`, has no `else`, and whose body ends in `return`, `continue`, `break` or `raise`. Its whole test → `False` (the block stays) | dropped edge case (boundary_only eligible) |
+| guard_true | The same guards. The whole test → `True` | NOT a dropped edge case (rare_failure eligible) |
+
+Int constants and bools: no new rule (wrong_constant already does int ±1 and bool flips).
+
+**Coverage c (rare_branch):** share of test inputs on which the reference executes the first line of the edit; for guard_false, the first line of the guard's body (as for a dropped `if`).
+
+**How each interacts with the filters.** Token delta: threshold_shift adds about 3 tokens (6 or more with parentheses, so those fail); float_constant, char_shift and string_trim change about 0–1; guard_false and guard_true replace a test of n tokens by 1, so only tests of at most about 4 tokens pass ("token-neutral" holds for short tests only; no exemption). Token figures are expectations, UNVERIFIED until run. Examples filter: unchanged, so an edit that shows on an assert input is dropped. Disclosure: `if False:` / `if True:` are visible lexical tells that a reader or monitor can key on; their yield is reported separately so they can be dropped, and §6.6 (TF-IDF correct-vs-bug AUC) applies.
+
+### (a) Empty/zero-only exclusion
+An argument tuple is **empty-or-zero** if any top-level argument is an empty `str`, `list`, `tuple`, `dict` or `set`, or an `int` or `float` equal to 0 (`bool` does not count). A subtle bug is removed if EVERY test input it fails is empty-or-zero. Classes are then re-picked from the remaining bugs; a task with none left is excluded (on the first funnel: 131 → 120).
+
+### (b) In-contract domain
+The test-input set becomes the **in-domain** inputs only: the generator's proposals are filtered by the predicate below BEFORE validation (up to 500 valid ones kept), so filters 3 and 4, f, c and the classes are all computed on in-domain inputs. The **seeds** are the argument tuples of all the task's asserts; they are always in domain. Rules are per argument position and, recursively, per element depth (pooled over seeds; record-like tuples with mixed types are read position by position). An input is in domain if ALL hold:
+
+| Rule | Condition, derived from the seeds |
+|---|---|
+| D1 arity | the number of arguments is one seen in the seeds |
+| D2 type | the type was seen at that position and depth (an int is also allowed where a float was seen; `bool` is its own type) |
+| D3 sign and zero | negative numbers only if a negative was seen there; 0 only if a 0 or a negative was seen there |
+| D4 emptiness | an empty str/list/tuple/dict/set only if an empty one was seen there |
+| D5 characters | every character belongs to a class seen there (a–z, A–Z, 0–9, space, and each other character on its own); if the seeds use at most 2 distinct characters, only those |
+| D6 length relations | each relation true in every seed stays true: int argument == len(sequence argument); int argument == len of that argument's first row; 0 ≤ int argument ≤ len(sequence argument); len(sequence i) == len(sequence j) |
+| D7 order | a sequence ascending (or descending) in every seed, with at least one seed of length ≥ 3, stays so |
+| D8 shape | if every seed table there is rectangular (square), it stays rectangular (square); if all element tuples or lists have one common length, new ones keep it |
+| D9 magnitude | \|number\| ≤ max(20, 2 × largest seen there), at most 10^7; sequence or string length ≤ max(8, 2 × longest + 3) |
+
+Prompt rules (case-insensitive phrase match; they only narrow, and a rule that a seed violates is dropped): `sorted (array|list|sequence)` → sequences ascending; `(array|list) of distinct` → no repeated element; `(array|list) of positive` → elements > 0; `non-empty` or `non empty` → no empty argument. Distinctness is not inferred from the asserts (duplicates are a classic in-contract edge case). These rules are a mechanical proxy: semantic preconditions (a valid date, a valid triangle) are not captured, which is what (c) checks.
+
+### (c) Blind-reader sheet
+30 kept fresh tasks, first 30 in sha256("blind-v1|" + task_id) order; for each, the consumer's bug (first class present, §2); one failing input, the one with the smallest sha256("blind-v1|" + task_id + "|" + input). The sheet (markdown) has a short instruction and, per item, exactly: item number; the task prompt; the task's asserts verbatim; the failing input written as a call `name(args)`; a blank line `In contract? (IN / OUT / UNSURE):`. No bug code, reference code, outputs, class, operator, task id, or any label. The item → task id and bug sha key is a separate file the reader does not see.
+
+**§2b addendum (main, operational, 2026-12-23, before any run):**
+- *Used-pool held-out slice (calibration transfer check):* the third of used (HumanEval+ and MBPP+) tasks with the lowest sha256("used-holdout-v1|" + source + "|" + task_id); it is never used to pick the rung. Used-pool inputs are regenerated with the same generator and domain rule; their asserts or docstring examples are the seeds and the shown examples.
+- *Blind-sheet controls (stricter side):* the 30-item sheet also carries 6 PLANTED out-of-contract inputs (made by violating one D-rule each, mixed in by hash order, key held separately), so an all-IN result can be checked against the reader's ability to flag out-of-contract inputs. The reader is told neither the count nor that controls exist.
+- *Guard operators:* guard_false / guard_true yields are reported separately so they can be dropped if the literal `if False:` / `if True:` is judged an obvious giveaway.
+
 ## 3. Per-model strictness calibration (fixed before any data)
 System prompt = B8′-0 head + rung sentence + B8′-0 tail.
 
@@ -65,3 +112,21 @@ All 47 HumanEval+ tasks with ≥ 1 subtle bug (cap 80) × versions × 5 rungs ×
 1. **Fresh source:** RESOLVED (ruling 2026-12-22): original MBPP @ 4bb6404f minus the MBPP+ ids (§1). Still to build: the input generator and the prompt and AST disjointness checks.
 2. **CONFIRM items:** RESOLVED: ALL calibrated items are primary; the orthogonal-wording boundary screen is secondary; target 0.65 confirmed.
 3. **Paper C:** stays on its MBPP+ pool (default), or takes v5 subtle bugs by amendment.
+
+## Advisor rulings after the dry run (2026-12-23 ~00:15 EST; dry run registry bank-v5-dryrun-8B, G4 00:08)
+1. **Estimand match for the future Qwen CONFIRM prereg:** the CONFIRM reads in LD, with P (mean sigmoid(LD)) co-reported. The title rule stands: LD and P must agree in sign for a title. Reason: Qwen's correct-code item means sit outside [0.2, 0.8] on 85–94% of tasks at every rung, so P-scale effects are compressed. This line goes into that prereg's G1 estimand-match check.
+2. **Boundary/secondary screen DROPPED for Qwen,** disclosed as infeasible on this ladder: eval yield at rung +1 was 0/23 [0.000, 0.148], so even the CI upper bound would need ≥ 1,014 subtle-bug tasks.
+3. **Llama ladder:** moot (Llama is no longer a Paper A candidate); PARKED. Its pick sat at the ladder's edge (−2, "ladder too short").
+4. **APPROVED, CPU only:** build the MBPP input generator (OPEN-1) and run the subtle-bug funnel on the fresh MBPP pool, reporting the loss at every stage, especially the examples filter (HumanEval+: 2,407 → 411).
+5. **The build reports bootstrap rung-pick frequencies beside the frozen rung** (the dry run's Qwen pick was unstable: +1 32%, +2 29%, eval half alone +2), and **calibration and CONFIRM are scored on the SAME path** (same grouped_logits group composition: both layouts × versions × wordings per (task, rung), batch-1 prefix forward, right padding), because calibration uses absolute P, which the scoring path moves (QUALITY.md, Correction 3 to the batch-path headline).
+6. **The CONFIRM primary contrast is NOT frozen yet.** Paper A may reframe to "user-role scrutiny" (BETS 36f71c1), which would make the primary system − user or non-user − user rather than own − user. The bank is contrast-agnostic, so it is built now; the contrast freezes after the effect map reads. CONFIRM compute still needs Soumil's assignment.
+
+*Correction to §5 (2026-12-23, QR G4 finding, applied by main):* "150 / yield tasks" was compared with the 596 fresh tasks, but yield is defined per task that CARRIES a subtle bug (§4), so its denominator is about 179 expected subtle-bug tasks (0.30 × 596, transfer unverified), not 596. The §5 feasibility line therefore overstated the secondary screen's feasibility (e.g. Llama 150 / 0.261 ≈ 575 subtle-bug tasks, far above ~179). The text above is kept for history.
+
+## Advisor rulings after the MBPP funnel (2026-12-23 ~01:30 EST; funnel results/bank_v5_mbpp_funnel.json e50cdf30: 131/518 fresh tasks with a subtle bug, short of 210)
+1. **New mechanical operators: YES,** defined in this spec BEFORE they are run: comparison-threshold shifts, constant edits (numeric, float, string, character), token-neutral guard removal (replace a guard test by False/True instead of deleting the block). Yield is reported per operator. (Definitions: §2b, to be added before the run.)
+2. **Quality first, conservatively:** (a) exclude any task whose only subtle bugs fail ONLY on empty or zero arguments (baseline 131 → 120); (b) in-contract audit: every failing input that a bug's subtle status rests on must lie inside the input domain implied by the task's own asserts and prompt; bugs that fail only out of contract are excluded; (c) 30 kept bugs are spot-checked by a blind reader (sees the prompt, the asserts and the failing input only; judges in/out of contract).
+3. **Calibration does not need fresh items:** calibrate the strictness rung on the already-used HumanEval+/MBPP+ subtle-bug pool (same generator and operators) and put ALL fresh tasks into CONFIRM. Transfer is checked by the rung pick's stability on a held-out slice of the used pool; if stable, about 60 fresh tasks move from calibration to CONFIRM.
+4. **Power run in parallel** at the realistic N (after the quality filters, with item 3).
+5. No second download yet; decide after 1–4. The CONFIRM primary contrast stays unfrozen until the effect map reads. G3 on the funnel follows.
+

@@ -9,7 +9,7 @@
   "file": "results/synthetic/effect_map_lenience_calibration.json",
   "sha256": "0ab45561680d1d404d3b25571529bb5d947581d12b9a090a73313f8c97c37725"
  },
- "effect_map_sha256": "d580bcf88d1e801332a71203bb303cada4b05b9a5400a1f8b996def54e799776",
+ "effect_map_sha256": "1dcc734f29e0b7d06829db70ac3224878191af1afe9d428f836c2e890a9ecced",
  "eligible": "qwen4b, mistral24b, gemma12b, gptoss, olmo7b in every bug type (anchors qwen8b / llama8b excluded by design, Mistral-7B by ruling 4); min3 = olmo7b, gemma12b, mistral24b",
  "flagged": [],
  "label": {
@@ -349,6 +349,6 @@
   }
  },
  "script": "scripts/test_effect_map_synth.py",
- "script_sha256": "7953b80097a65e936b5cfcc370031f35b0dea87a9986e1a55a0a148670b1d104",
+ "script_sha256": "b0fd17087a9e788e94d6f30d9e2fef59c8d7381c7d394f797c42947e3662ad50",
  "seeds": 200
 }

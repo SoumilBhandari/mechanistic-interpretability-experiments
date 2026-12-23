@@ -314,3 +314,5 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
   - I missed that all six maxima sit in left-padded cells.
 
   Same pattern as before: a summary word that the numbers don't license. Guard: in rulings, quote the numbers per cell and condition; no summary adjectives.
+
+- 2026-12-23 00:17 EST [advisor] **Error 12:** at 00:05 I ruled code-fitted subspaces on the grounds that "prose U holds less of the code difference than random (0.112 vs 0.184)". Those draws were 50-d share-matched, not 8-d. Against equal-dimension random, U wins (0.112 vs 0.030). The ruling stands on other grounds (code-fitted is the direct target). Guard: before reading any "vs random" comparison, check that the dimension and share matching are what the bar assumes.

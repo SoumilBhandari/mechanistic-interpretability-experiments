@@ -79,10 +79,10 @@ def reaches(d, name):
     return name in d["rows"]["reached"]
 
 
-def role_shaped(d):
+def role_shaped(d, bug="subtle"):
     """R and R_same reach and no scale or layout row fires: 'no_row', and the role row is descriptive, anchors only."""
     r = d["role_row"]
-    return d["verdict"] == "no_row" and reaches(d, "subtle:R") and "role" not in d["rows"] and not r["enters_verdict"] \
+    return d["verdict"] == "no_row" and reaches(d, f"{bug}:R") and "role" not in d["rows"] and not r["enters_verdict"] \
         and r["label"] == M.ROLE_ROW_LABEL and set(r["anchors"]) == set(M.LENIENCE_ANCHORS)
 
 
@@ -138,7 +138,7 @@ SCENARIOS = [
                                       n_natural={k: 40 for k in MIXED}),
      lambda d: d["verdict"] == "small_everywhere", "natural cells with < 60 tasks do not count"),
     ("natural_planted", dict(plant={k: drop(0.12, bugs=("natural",)) for k in MIXED}),
-     lambda d: role_shaped(d) and reaches(d, "natural:R"), "the same effect with 100 natural tasks counts"),
+     lambda d: role_shaped(d, "natural"), "the same effect with 100 natural tasks counts"),
 ]
 
 
@@ -320,6 +320,50 @@ def end_to_end(tmp):
         raise AssertionError("a changed CSV was analysed")
 
 
+def end_to_end_lenience(tmp):
+    """QR re-G3 2026-12-23: the analyze() path on files, through the lenience row and the amendment's rules, each run's
+    meta carrying its model's real swap record (results/effect_map_check/<key>.json). Planted: +1.5 LD in the own-turn
+    arms (ROLE) of all 8 models on correct and bugged code alike (E4-type lenience). Null: nothing planted."""
+    import b8p0_lib as L
+    swap = {k: json.load(open(os.path.join(ROOT, "results", "effect_map_check", f"{k}.json")))["swap_check"]
+            for k in M.BASE_KEYS}
+    eligible = sorted(k for k in M.BASE_KEYS if k not in M.LENIENCE_ANCHORS and k != "mistral7b")
+    for name, shift in (("null", 0.0), ("planted", 1.5)):
+        rng, root = np.random.default_rng(11), os.path.join(tmp, name)
+        for k in M.BASE_KEYS:
+            f = simulate(k, rng, {})
+            f.loc[f.arm.isin(ROLE), "ld"] += shift
+            csv = os.path.join(root, k, f"effect_map_{k}.csv")
+            M.write_csv(csv, f)
+            M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
+                                                       swap_check=swap[k]))
+        res = M.analyze(root, os.path.join(root, "analysis.json"))
+        d, le = res["decision"], res["decision"]["lenience"]
+        assert d["verdict"] == "small_everywhere", (name, d["verdict"])           # AUC table: blind to a criterion shift
+        assert not d["role_row"]["enters_verdict"] and set(d["role_row"]["beside"]) == {"qwen4b"}
+        assert le["fires"] == bool(shift) and le["bug_types"] == (list(M.BUG_TYPES) if shift else []), (name, le["bug_types"])
+        assert (le["reading"] or "").startswith("lenience is a criterion shift") == bool(shift)
+        for bug, t in le["tally"].items():
+            assert set(t["excluded"]) == {"qwen8b", "llama8b", "mistral7b"}, (name, bug, t["excluded"])
+            assert sorted(t["declared"]) == (eligible if shift else []), (name, bug, t["declared"])
+            assert t["replication"] == dict(qwen8b=bool(shift), llama8b=bool(shift)), (name, bug, t["replication"])
+        if shift:
+            assert le["tally"]["easy"]["beside"]["olmo7b"]["sdt"]["own_minus_merged"]["c"]["twoway_ci95"][0] > 0
+        runs = res["ld_read"]["runs"]
+        for k, gone in (("olmo7b", {"own_minus_user", "merged_minus_user", "own_minus_system"}),
+                        ("gptoss", {"own_minus_user", "merged_minus_user"}), ("qwen4b", set())):
+            p = runs[k]["easy"]["pairs"]
+            assert {n for n, v in p.items() if v and "na" in v} == gone, (k, p.keys())
+            assert "ld" in p["own_minus_merged"] and "ld" in p["own_minus_filler"]
+            c = res["models"][k]["cells"]["easy"]["contrasts"]
+            assert ("na" in c["user_minus_own"]) == ("own_minus_user" in gone) and "est" in c["T"]
+            assert ("na" in c["own_minus_system"]) == ("own_minus_system" in gone)
+            assert runs[k]["easy"]["adjusted"]["baseline_arm"] == "merged"
+            assert ("na" in runs[k]["easy"]["adjusted"]["own_minus_user"]) == ("own_minus_user" in gone)
+        assert all("user_baseline" in runs[k]["easy"]["adjusted"] for k in M.LENIENCE_ANCHORS)
+        assert "user_baseline" not in runs["qwen4b"]["easy"]["adjusted"]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=5)
@@ -370,6 +414,11 @@ def main(argv=None):
     with tempfile.TemporaryDirectory() as tmp:
         end_to_end(tmp)
     print("PASS end_to_end (analyze on files; overwrite, --tasks run and sha change refused)")
+    with tempfile.TemporaryDirectory() as tmp:
+        end_to_end_lenience(tmp)
+    print("PASS end_to_end_lenience (analyze on files, real swap records: planted lenience fires in every bug type on the "
+          "5 eligible models with the criterion-shift reading, anchors replicate, AUC verdict small_everywhere; null fires "
+          "nowhere; swap N/A on LD, AUC and adjusted alike; merged baseline everywhere)", flush=True)
     if a.out:
         M.write_json(a.out, res)
     sys.exit(0 if ok else 1)

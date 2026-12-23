@@ -23,8 +23,12 @@ vllm_start() {
   # Sampling: the authors' requests send temperature only (experiments/agents.py:564-578), so top_p/top_k came from the
   # server; vLLM's default --generation-config auto takes them from the snapshot's generation_config.json (T 1.0, top_p
   # 0.95, top_k 20). Pinned here so a missing or changed generation_config cannot move them.
+  # VLLM_VENV (optional): another copy of the venv; unset = $W/venv_vllm. Which one served is logged in the job output.
+  local venv=${VLLM_VENV:-$W/venv_vllm}
+  echo "vllm venv $venv (resolved $(cd "$venv" && pwd -P)) entry_sha256=$(sha256sum "$venv/bin/vllm" | cut -d' ' -f1)" \
+    "freeze_sha256=$(sha256sum "$venv/freeze.txt" | cut -d' ' -f1)"
   HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 \
-  setsid "$W/venv_vllm/bin/vllm" serve "$model" --revision "$rev" --tokenizer-revision "$rev" \
+  setsid "$venv/bin/vllm" serve "$model" --revision "$rev" --tokenizer-revision "$rev" \
     --served-model-name "$name" --host 127.0.0.1 --port "$port" --dtype bfloat16 --language-model-only \
     --max-model-len 131072 --gpu-memory-utilization 0.92 --max-num-seqs "${VLLM_MAX_NUM_SEQS:-8}" --tensor-parallel-size "${VLLM_TP:-1}" --enable-prefix-caching \
     --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder \

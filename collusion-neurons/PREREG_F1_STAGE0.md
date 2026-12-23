@@ -184,3 +184,11 @@
   e9ef37fc60aef970e3522da35242886671cf17d010eaebca6123d4c069beec10  results/sim_f1_stage0.txt
   10e9f4294289df7a473c1c3a81c22321242141f2d351ad6e99b79c4fb2ab05f1  results/sim_f1_gate_checks.txt
 ```
+
+**Freeze amendment 1 (2026-12-23 ~01:40 EST; advisor-approved, operational only, no science change; independent G3 PASS at 3d69ab0, results/quality_log.md).** Cause: S1 pilot job 25603792 failed with "vllm not healthy after 900 s" (per-job /tmp compile cache, slow cold imports). Changes: (a) a persistent NVMe compile cache keyed by vLLM version + model revision + TP + the `vllm serve` command text + its env values + the venv freeze sha; (b) vllm_wait 1800 (was 1200); (c) PHASE timestamp log lines; (d) vllm_server.sh reads the venv path from VLLM_VENV, default $W/venv_vllm (argv byte-identical when unset; venv path, entry sha and freeze sha logged); F1 unsets VLLM_VENV and serves from the hdd venv as before. No vLLM flag, model, eager mode or runner change. New frozen sha256 (supersede the two lines above):
+```
+830963afaab2c03147d786e1e52f0da985728b0aac023a9a6e51c27db3d4e923  cloud/delta/job_f1_stage0.slurm
+94d47c56249408551e0676431b5d9cab0769630aad14ad9916d9102c53a7bd2b  cloud/delta/vllm_server.sh
+```
+G3 notes carried forward: vLLM 0.30 does not persist CUDA graphs (re-captured every start) and re-runs Dynamo tracing, so the cache saves compile time only; the pre-launch fit check (b) is re-checked against S1's measured PHASE times.
+

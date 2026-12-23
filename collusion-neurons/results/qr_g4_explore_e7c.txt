@@ -1,0 +1,50 @@
+=== scripts/qr_g4_explore_e7c.py
+rows 3960 cols ['task_id', 'wording', 'layer', 'site', 'kind', 'k', 'approve', 'reject', 'ld', 'ld_own_full', 'ld_user_full']
+nan any False
+layers {(-1, 'embed_role', 'real'): 24, (-1, 'own', 'base'): 24, (-1, 'user', 'base'): 24, (10, 'own', 'base'): 243, (10, 'rev_role', 'rand'): 1215, (10, 'rev_role', 'real'): 243, (10, 'user', 'base'): 243, (19, 'own', 'base'): 243, (19, 'rev_code', 'rand'): 1215, (19, 'rev_code', 'real'): 243, (19, 'user', 'base'): 243}
+tasks per layer {-1: 8, 10: 81, 19: 81} wordings [np.int64(1), np.int64(2), np.int64(3)]
+max |ld-(a-r)| 0.0
+restart user max 8.940696716308594e-06 own max 7.62939453125e-06 <=1e-3 True
+embed gate rows 24 tasks 8 max 5.7220458984375e-06 <=0.05 True
+full cols const per (task,w): {'ld_own_full': 0, 'ld_user_full': 0}
+ layer -1 user 4.291534423828125e-06 own 5.7220458984375e-06
+ layer 10 user 8.940696716308594e-06 own 7.62939453125e-06
+ layer 19 user 8.940696716308594e-06 own 7.62939453125e-06
+role 10 label necessary | json reading: necessary in this layout: real - random CI above 0
+  removed real 0.7608 CI [0.6493,0.8715] w=0.222
+  removed rand -0.0513 CI [-0.1066,-0.0132] per-draw [-0.1273 -0.048   0.0057 -0.0553 -0.0317]
+  real-rand 0.8121 CI [0.6959,0.9416] w=0.246
+  dLD -2.0777 dAPP -2.3815 dREJ -0.3037
+  sig {'user': np.float64(0.2643), 'own': np.float64(0.3131), 'reverse': np.float64(0.277), 'random': np.float64(0.3191)}
+  tasks with o-real >0: 63 /81; gap>0: 64
+  tasks reverse LD < user LD: 30
+code 19 label necessary | json reading: necessary in this layout: real - random CI above 0
+  removed real 0.6709 CI [0.5757,0.7928] w=0.217
+  removed rand -0.0693 CI [-0.1144,-0.0282] per-draw [-0.1035 -0.0999 -0.0318 -0.0791 -0.0323]
+  real-rand 0.7402 CI [0.6419,0.8628] w=0.221
+  dLD -1.8322 dAPP -1.4775 dREJ 0.3547
+  sig {'user': np.float64(0.2643), 'own': np.float64(0.3131), 'reverse': np.float64(0.2629), 'random': np.float64(0.3126)}
+  tasks with o-real >0: 68 /81; gap>0: 64
+  tasks reverse LD < user LD: 23
+worst abs diff 0.0
+E7 copied cells equal pinned: PASS | n 2
+E7b copied cells equal pinned: PASS | n 6
+E7 fwd role 10 real 0.6395 [0.5229, 0.747] rand 0.1532 shuf 0.6215 r-rand 0.4864 [0.3579, 0.6039] r-shuf 0.018 [-0.0024, 0.0409] counted 2.731003478721336
+E7 fwd code 19 real 0.6923 [0.5839, 0.8303] rand 0.0642 shuf 0.2844 r-rand 0.6281 [0.5116, 0.7809] r-shuf 0.4079 [0.297, 0.5293] counted 2.731003478721336
+E7b rev 16 {'delta': None, 'value': None} None
+E7b rev 16 {'delta': None, 'real_minus_rand': None, 'value': None} None
+E7b rev 19 {'delta': None, 'value': None} None
+E7b rev 19 {'delta': None, 'real_minus_rand': None, 'value': None} None
+E7b rev 22 {'delta': None, 'value': None} None
+E7b rev 22 {'delta': None, 'real_minus_rand': None, 'value': None} None
+=== scripts/qr_g4_explore_e7c_x.py
+['task_id', 'wording', 'layer', 'site', 'kind', 'k', 'approve', 'reject', 'ld']
+{(-1, 'embed_role', 'real'): 24, (-1, 'own', 'base'): 24, (-1, 'user', 'base'): 24, (16, 'code', 'real'): 243, (16, 'later', 'real'): 243, (16, 'own', 'base'): 243, (16, 'rev_role', 'rand'): 1215, (16, 'rev_role', 'real'): 243, (16, 'role', 'real'): 243, (16, 'user', 'base'): 243, (19, 'code', 'real'): 243, (19, 'later', 'real'): 243, (19, 'own', 'base'): 243, (19, 'rev_role', 'rand'): 1215, (19, 'rev_role', 'real'): 243, (19, 'role', 'real'): 243, (19, 'user', 'base'): 243, (22, 'code', 'real'): 243, (22, 'later', 'real'): 243, (22, 'own', 'base'): 243, (22, 'rev_role', 'rand'): 1215, (22, 'rev_role', 'real'): 243, (22, 'role', 'real'): 243, (22, 'user', 'base'): 243}
+layer 19 base rows matched 486 max |ld diff| 0.0
+layer -1 base rows matched 48 max |ld diff| 0.0
+emb rows matched 72 max 0.0
+=== scripts/qr_g4_explore_e7c_p.py
+role 10 P own-user 0.0489 [0.0186, 0.0852] P rev-own -0.0362 [-0.0736, -0.006] P rand-own 0.006 [-0.0017, 0.0151] P frac removed 0.74 [0.2285, 1.1041]
+  tasks own-user LD<=0: 17
+code 19 P own-user 0.0489 [0.0186, 0.0852] P rev-own -0.0503 [-0.0823, -0.0238] P rand-own -0.0005 [-0.0059, 0.0044] P frac removed 1.028 [0.7434, 1.7062]
+  tasks own-user LD<=0: 17

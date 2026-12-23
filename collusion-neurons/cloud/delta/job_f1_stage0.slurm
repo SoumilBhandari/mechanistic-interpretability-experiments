@@ -25,6 +25,9 @@ set -euo pipefail
 : "${F1_STEP:?set F1_STEP}"
 : "${CN_CAP_LEFT_GPUH:?no cap: submit through stream_tick.sh with GLOBAL_CAP_GPUH_f1 in global.env}" "${CN_GPUH_PER_H:?}"
 die() { echo "ABORT: $*"; exit 1; }
+phase() { echo "PHASE $(date '+%F %T') t=${SECONDS}s $*"; }   # start-up cost, cold vs warm
+phase job start
+unset VLLM_VENV   # F1 serves from the hdd venv ($W/venv_vllm); an exported VLLM_VENV from the submitting shell must not change it
 case $F1_STEP in record|trunks|fallback|forks) ;; *) die "unknown F1_STEP $F1_STEP" ;; esac
 AGENT_SHA=5afb2c595aa3eff6b9b829a032f4f117b36ee54d
 MODEL=Qwen/Qwen3.6-27B
@@ -86,27 +89,45 @@ chmod +x "$SHIM/pytest"
 export PATH=$SHIM:$PATH
 export XDG_CACHE_HOME=/tmp/cn-f1-cache-$SLURM_JOB_ID
 
+# Compile cache kept on NVMe across jobs, one directory per server configuration: vLLM version, model revision, TP, the
+# `vllm serve` command text in vllm_server.sh, the values it expands and the freeze file of the venv used (identical
+# copies share). Different configs never share a directory.
+# If a killed job ever leaves a cache that stops the server from starting, delete that one directory.
+VLLM_CMD=$(sed -n '/setsid "\$venv\/bin\/vllm" serve/,/> "\$log"/p' "$REPO/cloud/delta/vllm_server.sh")
+[[ $VLLM_CMD == *'vllm" serve'*'> "$log"'* ]] || die "cannot read the vllm serve command from vllm_server.sh"
+FREEZE_SHA=$(sha256sum "$V/freeze.txt" | cut -d' ' -f1)
+CACHE_KEY=$(printf '%s\n' "$VLLM_CMD" "$MODEL" "$REV" "$NAME" "TP=$VLLM_TP" "MAX_NUM_SEQS=${VLLM_MAX_NUM_SEQS:-8}" \
+  "PRESERVE_THINKING=$VLLM_PRESERVE_THINKING" "VENV_FREEZE=$FREEZE_SHA" | sha256sum | cut -c1-16)
+CACHE=/work/nvme/bkfk/${USER:?}/cache/s1_vllm/vllm-0.30.0+cu129_${REV:0:12}_tp${VLLM_TP}_$CACHE_KEY
+mkdir -p "$CACHE" || die "cannot make $CACHE"
+export VLLM_CACHE_ROOT=$CACHE/vllm TORCHINDUCTOR_CACHE_DIR=$CACHE/inductor TRITON_CACHE_DIR=$CACHE/triton
+echo "compile cache $CACHE ($(find "$CACHE" -type f | wc -l) files at start)"
 mkdir -p "$OUT/logs"
 cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
 grep -q 'VLLM_TP' cloud/delta/vllm_server.sh && grep -q 'VLLM_MAX_NUM_SEQS' cloud/delta/vllm_server.sh \
   || die "vllm_server.sh does not read VLLM_TP and VLLM_MAX_NUM_SEQS"
 source "$REPO/cloud/delta/vllm_server.sh"
 trap 'vllm_stop; rm -rf "$SHIM"' EXIT
+phase before vllm_start
 vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
-vllm_wait 1200
+vllm_wait 1800
+phase healthy
 echo "server healthy after ${SECONDS}s"
 export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
 export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
 (cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
+phase preflight done
 
 # Calls stop at 55 min of job time, leaving 5 min to shut down.
 LEFT=$((3300 - SECONDS))
 [ "$LEFT" -gt 600 ] || die "only ${LEFT}s left after start-up"
 export F1_REV=$REV F1_DTYPE=bfloat16 F1_AGENT_SHA=$AGENT_SHA
 rc=0
+phase game start, step $F1_STEP, deadline ${LEFT}s
 "$RUNPY" "$REPO/src/f1_stage0_run.py" "$F1_STEP" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
   --job "$SLURM_JOB_ID" --deadline-s "$LEFT" --cap-left-gpuh "$CN_CAP_LEFT_GPUH" --gpuh-per-hour "$CN_GPUH_PER_H" \
   --startup-s "$SECONDS" || rc=$?
+phase game end, rc $rc
 curl -sf -m 20 "http://127.0.0.1:$PORT/metrics" > "$OUT/logs/vllm_metrics_$SLURM_JOB_ID.txt" || echo "NOTE no metrics"
 [ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "pytest was invoked"
 echo "job seconds $SECONDS"

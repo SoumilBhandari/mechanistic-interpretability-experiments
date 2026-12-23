@@ -306,3 +306,11 @@
 {"time": "2026-12-22T22:20:25", "event": "snapshot_commit", "job": "explore_e7b_qwen", "commit": "b71ccb5", "paths": 6}
 {"time": "2026-12-22T22:20:25", "event": "start", "job": "explore_e7b_qwen", "commit": "b71ccb5", "est_min": 42, "priority": 55.185}
 {"time": "2026-12-22T23:00:39", "event": "finish", "job": "explore_e7b_qwen", "ok": true, "exit": 0, "seconds": 2414.0, "missing": null}
+{"time": "2026-12-22T23:00:41", "event": "waiting_foreign", "job": "bank_v5_dryrun", "procs": "26325 python rss 6011 MB: .venv/bin/python src/b8p1_gate_extract.py read"}
+{"time": "2026-12-22T23:16:55", "event": "queue_change", "added": ["explore_e7c_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-22T23:42:12", "event": "snapshot_commit", "job": "bank_v5_dryrun", "commit": "21da0ec", "paths": 1}
+{"time": "2026-12-22T23:42:12", "event": "start", "job": "bank_v5_dryrun", "commit": "21da0ec", "est_min": 27, "priority": 55.18}
+{"time": "2026-12-23T00:03:40", "event": "finish", "job": "bank_v5_dryrun", "ok": true, "exit": 0, "seconds": 1287.7, "missing": null}
+{"time": "2026-12-23T00:03:42", "event": "snapshot_commit", "job": "explore_e7c_qwen", "commit": "2a6520f", "paths": 3}
+{"time": "2026-12-23T00:03:42", "event": "start", "job": "explore_e7c_qwen", "commit": "2a6520f", "est_min": 38, "priority": 55.17}
+{"time": "2026-12-23T00:40:20", "event": "finish", "job": "explore_e7c_qwen", "ok": true, "exit": 0, "seconds": 2198.2, "missing": null}
