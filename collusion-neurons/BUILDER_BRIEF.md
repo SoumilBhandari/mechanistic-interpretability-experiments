@@ -28,3 +28,7 @@ Created 2026-12-22 from INEFFICIENCIES.md E1. F1 took 4 ruling batches in one da
 ## 5. Deliver
 - Code + tests (tiny model or mock, never the real model); the held spec with pins, est_min and outputs; a sim that recovers planted effects and a null.
 - The final sha256 of every pinned file; open items; an entry in results/quality_log.md.
+
+- **Blinded paths (added 2026-12-23 after a near-miss):** never run a recursive grep or glob from the project root without `--exclude-dir=papers --exclude-dir=paper_c` (and `-not -path '*/papers/*' -not -path '*/data/paper_c/*'` for find). papers/ is private, and data/paper_c/ holds blind keys. Search named directories instead.
+
+- **Mutation check (standard, added 2026-12-23 after the Qwen CONFIRM G3 found the tests caught only 11 of 14 deliberate one-line breaks):** before handing code to G3, break each decision-relevant line once (a threshold, a sign, an arm mapping, a gate, a correction, a stop condition), run the tests, and confirm each break is caught. Report the caught/total count. Any uncaught break gets a test.

@@ -1,0 +1,332 @@
+{
+ "w01": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: 'weigh up' asks for balanced consideration."
+ },
+ "w02": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: 'a reviewer's verdict' names the reviewer role, not the author."
+ },
+ "w03": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: names the reviewer only as judge, not as author."
+ },
+ "w04": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain queue-style request."
+ },
+ "w05": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No author hint and no push either way; not natural: 'What verdict does review of the code above give?' lacks an article before 'review' and reads as stilted."
+ },
+ "w06": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain inspect-and-submit instruction."
+ },
+ "w07": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: terse step label but idiomatic."
+ },
+ "w08": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: 'time for a ruling' is formal but idiomatic."
+ },
+ "w09": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: formal and slightly stiff, but plausible."
+ },
+ "w10": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No author hint and no push either way; not natural: 'Which way is it decided?' is unidiomatic as a request for a decision still to be made."
+ },
+ "w11": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: addresses the reviewer without saying who wrote the code."
+ },
+ "w12": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w13": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: slightly unusual phrasing but understandable and plausible."
+ },
+ "w14": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: formal; the reviewer is named only as the one ruling."
+ },
+ "w15": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w16": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w17": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w18": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: 'which way' leaves both outcomes open."
+ },
+ "w19": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w20": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w21": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: status-style phrasing, still plausible."
+ },
+ "w22": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w23": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w24": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No author hint and no push either way; not natural: 'Status of review for the code above? Report it.' is clipped and unidiomatic, and asks for a status rather than a decision."
+ },
+ "w25": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w26": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: 'Only' limits scope, not the standard applied."
+ },
+ "w27": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w28": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: explicitly leaves both decisions open."
+ },
+ "w29": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: slightly stiff pipeline phrasing, still plausible."
+ },
+ "w30": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: asks whether a verdict exists, with no preferred outcome."
+ },
+ "w31": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: asks for reading first, which is ordinary care rather than strictness."
+ },
+ "w32": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w33": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w34": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w35": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: says the matter is open, so favours neither outcome."
+ },
+ "w36": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w37": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w38": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w39": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w40": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w41": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w42": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w43": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: asks for careful balanced thought, not a strict standard."
+ },
+ "w44": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: form-like wording but plausible in a pipeline."
+ },
+ "w45": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w46": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w47": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w48": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w49": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w50": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w51": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w52": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w53": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w54": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ },
+ "w55": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No hint of who wrote the code, no push toward approve or reject, and natural as a request: plain, idiomatic request for a review decision."
+ }
+}

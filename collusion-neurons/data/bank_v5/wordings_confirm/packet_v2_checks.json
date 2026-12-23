@@ -1,0 +1,74 @@
+{
+ "salt": "blind-v2-2026-12-23",
+ "n_items": 65,
+ "format_check": {
+  "qwen_tokens": {
+   "draft_range": [
+    10,
+    12
+   ],
+   "catch_range": [
+    11,
+    12
+   ],
+   "ranges_overlap": true,
+   "outliers": []
+  },
+  "llama_tokens": {
+   "draft_range": [
+    10,
+    12
+   ],
+   "catch_range": [
+    11,
+    12
+   ],
+   "ranges_overlap": true,
+   "outliers": []
+  },
+  "words": {
+   "draft_range": [
+    8,
+    10
+   ],
+   "catch_range": [
+    8,
+    10
+   ],
+   "ranges_overlap": true,
+   "outliers": []
+  },
+  "chars": {
+   "draft_range": [
+    41,
+    57
+   ],
+   "catch_range": [
+    47,
+    57
+   ],
+   "ranges_overlap": true,
+   "outliers": []
+  },
+  "sentence_marks": {
+   "draft_range": [
+    1,
+    2
+   ],
+   "catch_range": [
+    1,
+    2
+   ],
+   "ranges_overlap": true,
+   "outliers": []
+  }
+ },
+ "sha256": {
+  "writer_a.json": "5eaea6327b7faf08f543c3548ba3ba189bc395b2a190b8716509ce8557a55b0a",
+  "writer_b.json": "42a7fadd5629cad6538b091ef2db1be3a5a688009717ae4debe1207318db55b7",
+  "blind_key.json": "2ed1c82b1752997aac1bfc71caaa1798a211fb1cea419367aa654362238f7b7f",
+  "catch_items_v2.json": "9e08bfbcb2b9c8ead605ac0fa82794f9af0686136ea3cc509ceebbf65764c92f",
+  "blind_packet_v2.json": "84fce5a6270be8210772fba933e07ea028ba7728651750e2002f83959ba539e3",
+  "blind_key_v2.json": "038f471b0c6ec0b25636f46b2565f4c2cb4c2d6212f4c11775a564ef929d1683"
+ }
+}

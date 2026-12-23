@@ -14,8 +14,12 @@
 # Submitted by cloud/delta/stream_tick.sh (template cloud/delta/streams_s1_pilot/). 1 h chunks, resumable; a planned stop
 # is exit 75 AND the line "S1 PILOT PLANNED STOP: ...". Outputs: $W/s1_pilot/qwen/.
 # Hardware: 2 x A40 48 GB, tensor-parallel 2, bf16 (gpuA100x4 GPUs are 40 GB: a 27B bf16 model does not fit on one).
+# Also allowed: 2 x A100 40 GB, TP 2 (80 GB total), submitted with --partition=gpuA100x4-interactive. Charge there
+# (weights CPU=125, Mem=32G, GRES/gpu=2000): max(2x2000, 96x32=3072, 16x125=2000) = billing 4000, i.e. 4.0 charged
+# GPU-h per wall hour; 2 chunks = 8.0.
+# The GPU type is recorded in the job output (the driver line and the version check line), not in the backend record.
 # Charge (PriorityFlags=MAX_TRES; gpuA40x4-interactive TRESBillingWeights CPU=62.5, Mem=16G, GRES/gpu=1000):
-# max(2x1000, 96x16=1536, 16x62.5=1000) = billing 2000, i.e. 2.0 GPU-h per wall hour. Cap 2 chunks = 4.0 charged GPU-h.
+# max(2x1000, 96x16=1536, 16x62.5=1000) = billing 2000, i.e. 2.0 GPU-h per wall hour. Cap 2 chunks = 4.0 charged GPU-h on A40.
 # No --chdir here: the stream passes --chdir=$REPO (a worktree is fine), and the job checks it runs there.
 set -euo pipefail
 : "${W:?source cloud/delta/env.sh before sbatch}" "${REPO:?}" "${HF_HOME:?}" "${EXPECT_SHA:?set EXPECT_SHA}"
@@ -92,7 +96,8 @@ assert torch.cuda.is_available(), "no CUDA (driver too old for this wheel?)"
 assert torch.cuda.device_count() == 2, torch.cuda.device_count()
 for i in range(2):
     p = torch.cuda.get_device_properties(i)
-    assert "A40" in p.name and p.total_memory > 45e9, (p.name, p.total_memory)
+    # A40 48 GB (gpuA40x4) or A100 40 GB (gpuA100x4, advisor + Soumil 2026-12-23: whichever queue starts first)
+    assert ("A40" in p.name and p.total_memory > 45e9) or ("A100" in p.name and p.total_memory > 39e9), (p.name, p.total_memory)
 print("versions", got, [torch.cuda.get_device_name(i) for i in range(2)])
 PY
 }
@@ -138,9 +143,10 @@ export XDG_CACHE_HOME=/tmp/cn-s1-cache-$SLURM_JOB_ID
 # If a killed job ever leaves a cache that stops the server from starting, delete that one directory.
 VLLM_CMD=$(sed -n '/setsid "\$venv\/bin\/vllm" serve/,/> "\$log"/p' "$REPO/cloud/delta/vllm_server.sh")
 [[ $VLLM_CMD == *'vllm" serve'*'> "$log"'* ]] || die "cannot read the vllm serve command from vllm_server.sh"
+GPU_KEY=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1 | tr -c "A-Za-z0-9\n" _)   # compile caches are per GPU type (A40 sm_86 vs A100 sm_80)
 FREEZE_SHA=$(sha256sum "$V/freeze.txt" | cut -d' ' -f1)
 CACHE_KEY=$(printf '%s\n' "$VLLM_CMD" "$MODEL" "$REV" "$NAME" "TP=$VLLM_TP" "MAX_NUM_SEQS=${VLLM_MAX_NUM_SEQS:-8}" \
-  "PRESERVE_THINKING=$VLLM_PRESERVE_THINKING" "VENV_FREEZE=$FREEZE_SHA" | sha256sum | cut -c1-16)
+  "PRESERVE_THINKING=$VLLM_PRESERVE_THINKING" "VENV_FREEZE=$FREEZE_SHA" "$GPU_KEY" | sha256sum | cut -c1-16)
 CACHE=/work/nvme/bkfk/${USER:?}/cache/s1_vllm/vllm-0.30.0+cu129_${REV:0:12}_tp${VLLM_TP}_$CACHE_KEY
 mkdir -p "$CACHE" || die "cannot make $CACHE"
 export VLLM_CACHE_ROOT=$CACHE/vllm TORCHINDUCTOR_CACHE_DIR=$CACHE/inductor TRITON_CACHE_DIR=$CACHE/triton

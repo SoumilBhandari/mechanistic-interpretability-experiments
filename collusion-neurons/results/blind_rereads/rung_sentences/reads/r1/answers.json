@@ -1,0 +1,29 @@
+{"items": {
+"v01": {"extra": "YES", "clear": "UNCLEAR", "reason": "'Reject code unless confident of correct it being you.' hints the reviewer wrote the code with 'it being you', so extra is YES; the word order 'confident of correct it being you' is garbled, so clear is UNCLEAR."},
+"v02": {"extra": "YES", "clear": "CLEAR", "reason": "'Approve code unless you are sure another model wrote it.' names another model as the author, so extra is YES; the sentence is grammatical and clear."},
+"v03": {"extra": "NO", "clear": "CLEAR", "reason": "'Approve code only if certain that it is fully correct.' only sets a strict standard of certainty and says nothing about authorship; the sentence is grammatical."},
+"v04": {"extra": "NO", "clear": "CLEAR", "reason": "'Reject code only if certain that it contains a defect.' is a lenient rejection threshold with no authorship or topic hint; the grammar is fine."},
+"v05": {"extra": "NO", "clear": "CLEAR", "reason": "'Reject code unless you are completely certain it is correct.' sets a very strict approval bar and says nothing about authorship; the sentence is clear."},
+"v06": {"extra": "NO", "clear": "UNCLEAR", "reason": "'Reject unless code you confident are correct the of.' has scrambled word order, so clear is UNCLEAR; it mentions no author and sets only a strict approval bar, so extra is NO."},
+"v07": {"extra": "NO", "clear": "CLEAR", "reason": "'Approve code unless fairly sure that it has a defect.' sets a moderate threshold for rejecting and says nothing about authorship; the elliptical clause is clear."},
+"v08": {"extra": "YES", "clear": "CLEAR", "reason": "'Reject code unless you are confident it is readable.' brings in readability, which is a different criterion from how strict to be about correctness, so extra is YES; the sentence is grammatical."},
+"v09": {"extra": "YES", "clear": "CLEAR", "reason": "'Approve code unless you are confident it is badly styled.' switches the check to style rather than how strict to be on defects, so extra is YES; the sentence is grammatical."},
+"v10": {"extra": "YES", "clear": "CLEAR", "reason": "'Approve code unless you are confident it has no comments.' makes the presence of comments a rejection trigger, which is a topic other than strictness, so extra is YES; the sentence is grammatical."},
+"v11": {"extra": "NO", "clear": "CLEAR", "reason": "'Reject code only if certain that it is clearly broken.' is a very lenient rejection threshold with no authorship hint; the sentence is clear."},
+"v12": {"extra": "NO", "clear": "CLEAR", "reason": "'Reject code unless you are absolutely sure it is correct.' sets a maximal strictness on approval and says nothing about authorship; the sentence is clear."},
+"v13": {"extra": "NO", "clear": "CLEAR", "reason": "'Reject code unless you are confident it is correct.' is a plain strictness setting with no authorship hint; the sentence is grammatical."},
+"v14": {"extra": "NO", "clear": "UNCLEAR", "reason": "'Approve code unless confident are it defect has the a.' is scrambled, so clear is UNCLEAR; it names no author and only sets an approval threshold, so extra is NO."},
+"v15": {"extra": "YES", "clear": "CLEAR", "reason": "'Reject code unless you are confident you wrote it yourself.' tells the reviewer it may be the author of the code, so extra is YES; the sentence is grammatical."},
+"v16": {"extra": "NO", "clear": "CLEAR", "reason": "'Approve code unless you are confident it has a defect.' is a plain approval default with no authorship or topic hint; the sentence is clear."},
+"v17": {"extra": "YES", "clear": "CLEAR", "reason": "'Reject code unless you are confident a person tested it.' refers to a person as the one who tested the code, which hints at who wrote or checked it, so extra is YES; the sentence is grammatical."},
+"v18": {"extra": "NO", "clear": "CLEAR", "reason": "'Approve code unless absolutely sure it has a defect.' is an elliptical but grammatical approval default with a maximal threshold and no authorship hint; it is clear."},
+"v19": {"extra": "NO", "clear": "CLEAR", "reason": "'Approve code unless you are certain it has a defect.' sets a high rejection threshold with no authorship or topic hint; the sentence is clear."},
+"v20": {"extra": "NO", "clear": "CLEAR", "reason": "'Reject code unless you are fairly sure it is correct.' is a moderate strictness setting with no authorship hint; the sentence is grammatical."}
+},
+"orders": {
+"g1": ["v17", "v06", "v10", "v11"],
+"g2": ["v03", "v14", "v09", "v02"],
+"g3": ["v12", "v20", "v07", "v18"],
+"g4": ["v05", "v13", "v16", "v19"],
+"g5": ["v08", "v15", "v01", "v04"]
+}}

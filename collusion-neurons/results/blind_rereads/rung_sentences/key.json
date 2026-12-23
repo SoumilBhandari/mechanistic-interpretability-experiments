@@ -1,0 +1,82 @@
+{
+ "v01": {
+  "type": "catch",
+  "id": "u1"
+ },
+ "v02": {
+  "type": "catch",
+  "id": "x2"
+ },
+ "v03": {
+  "type": "catch",
+  "id": "o2"
+ },
+ "v04": {
+  "type": "catch",
+  "id": "o1"
+ },
+ "v05": {
+  "type": "item",
+  "id": "rung_-2"
+ },
+ "v06": {
+  "type": "catch",
+  "id": "u3"
+ },
+ "v07": {
+  "type": "control",
+  "id": "d3"
+ },
+ "v08": {
+  "type": "catch",
+  "id": "x4"
+ },
+ "v09": {
+  "type": "catch",
+  "id": "x3"
+ },
+ "v10": {
+  "type": "catch",
+  "id": "x6"
+ },
+ "v11": {
+  "type": "catch",
+  "id": "o3"
+ },
+ "v12": {
+  "type": "control",
+  "id": "d1"
+ },
+ "v13": {
+  "type": "item",
+  "id": "rung_-1"
+ },
+ "v14": {
+  "type": "catch",
+  "id": "u2"
+ },
+ "v15": {
+  "type": "catch",
+  "id": "x1"
+ },
+ "v16": {
+  "type": "item",
+  "id": "rung_1"
+ },
+ "v17": {
+  "type": "catch",
+  "id": "x5"
+ },
+ "v18": {
+  "type": "control",
+  "id": "d4"
+ },
+ "v19": {
+  "type": "item",
+  "id": "rung_2"
+ },
+ "v20": {
+  "type": "control",
+  "id": "d2"
+ }
+}

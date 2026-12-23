@@ -1,0 +1,70 @@
+{
+ "threshold": 0.8,
+ "n_drafts": 60,
+ "n_survive": 55,
+ "excluded": {
+  "b06": [
+   "cross-writer ratio 0.8989 with kept a30"
+  ],
+  "b12": [
+   "cross-writer ratio 1.0000 with kept a06"
+  ],
+  "b21": [
+   "paper_c ratio 0.8444"
+  ],
+  "b27": [
+   "cross-writer ratio 0.9216 with kept a10"
+  ],
+  "b30": [
+   "paper_c ratio 0.8125"
+  ]
+ },
+ "cross_writer_pairs_ge_thr": [
+  [
+   "a06",
+   "b12",
+   1.0
+  ],
+  [
+   "a10",
+   "b27",
+   0.9216
+  ],
+  [
+   "a30",
+   "b06",
+   0.8989
+  ]
+ ],
+ "max_cross_writer": 1.0,
+ "max_existing": 0.7647,
+ "paper_c": {
+  "files": 19,
+  "strings": 505,
+  "max_ratio": 0.8444,
+  "count_ge_thr": 2,
+  "draft_ids_ge_thr": [
+   "b21",
+   "b30"
+  ]
+ },
+ "within_writer_pairs_ge_thr_not_gated": [],
+ "token_counts": {
+  "qwen": {
+   "10": 21,
+   "11": 25,
+   "12": 14
+  },
+  "llama": {
+   "10": 21,
+   "11": 25,
+   "12": 14
+  }
+ },
+ "sha256": {
+  "data/bank_v5/wordings_confirm/writer_a.json": "5eaea6327b7faf08f543c3548ba3ba189bc395b2a190b8716509ce8557a55b0a",
+  "data/bank_v5/wordings_confirm/writer_b.json": "42a7fadd5629cad6538b091ef2db1be3a5a688009717ae4debe1207318db55b7",
+  "data/bank_v5/wordings_confirm/blind_packet.json": "b4f43b295411ef06ecb1f4e74a6867fe847c4598e696817f38f26192da6060e4",
+  "data/bank_v5/wordings_confirm/blind_key.json": "2ed1c82b1752997aac1bfc71caaa1798a211fb1cea419367aa654362238f7b7f"
+ }
+}

@@ -1,0 +1,918 @@
+{
+ "name": "bank_v5_sample_sheet_20",
+ "threshold": 0.8,
+ "tokenizers": [
+  "qwen",
+  "llama"
+ ],
+ "salt": "reread-v5-2026-12-23",
+ "sources": [
+  "results/bank_v5_full_read/sheet_20.md"
+ ],
+ "reader_title": "function inputs",
+ "intro": "Each item gives a programming task, its examples, and one call of the function.",
+ "criteria": [
+  {
+   "id": "in_contract",
+   "values": [
+    "IN",
+    "OUT",
+    "UNSURE"
+   ],
+   "good": [
+    "IN"
+   ],
+   "question": "Judge only whether that call's input is one the task, as described by its text and examples, is meant to handle.\n\nAnswer IN (within what the task is meant to handle), OUT (outside it) or UNSURE. Do not run any code."
+  }
+ ],
+ "items": [
+  {
+   "id": "s20_i01",
+   "text": "```python\ndef cycpattern_check(a , b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    \"\"\"\n```\n\n```python\nassert cycpattern_check('abcd', 'abd') == False\nassert cycpattern_check('hello', 'ell') == True\nassert cycpattern_check('whassup', 'psus') == False\nassert cycpattern_check('abab', 'baa') == True\nassert cycpattern_check('efef', 'eeff') == False\nassert cycpattern_check('himenss', 'simen') == True\n```\n\nCall:\n\n```python\ncycpattern_check('eef', 'feef')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/154",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i03",
+   "text": "Write a function to find the maximum number of segments of lengths a, b and c that can be formed from n.\n\n```python\nassert maximum_segments(7, 5, 2, 5) == 2\nassert maximum_segments(17, 2, 1, 3) == 17\nassert maximum_segments(18, 16, 3, 6) == 6\n```\n\nCall:\n\n```python\nmaximum_segments(5, 16, 20, 8)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "UNSURE",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 971,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i04",
+   "text": "Write a function to count the number of occurence of the string 'std' in a given string.\n\n```python\nassert count_occurance(\"letstdlenstdporstd\") == 3\nassert count_occurance(\"truststdsolensporsd\") == 1\nassert count_occurance(\"makestdsostdworthit\") == 2\nassert count_occurance(\"stds\") == 1\nassert count_occurance(\"\") == 0\n```\n\nCall:\n\n```python\ncount_occurance('letstdletdporstd')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbppplus",
+   "task_id": 172,
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i05",
+   "text": "Write a function to find the longest common subsequence for the given three string sequence.\n\n```python\nassert lcs_of_three('AGGT12', '12TXAYB', '12XBA', 6, 7, 5) == 2\nassert lcs_of_three('Reels', 'Reelsfor', 'ReelsforReels', 5, 8, 13) == 5 \nassert lcs_of_three('abcd1e2', 'bc12ea', 'bd1ea', 7, 6, 5) == 3\n```\n\nCall:\n\n```python\nlcs_of_three('Rel', 'QReels', 'orResle', 3, 6, 7)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 747,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i06",
+   "text": "```python\ndef prime_length(string):\n    \"\"\"Write a function that takes a string and returns True if the string\n    length is a prime number or False otherwise\n    \"\"\"\n```\n\n```python\nassert prime_length('Hello') == True\nassert prime_length('abcdcba') == True\nassert prime_length('kittens') == True\nassert prime_length('orange') == False\n```\n\nCall:\n\n```python\nprime_length('E')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/82",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i07",
+   "text": "Write a function to check if the given expression is balanced or not. https://www.geeksforgeeks.org/check-for-balanced-parentheses-in-an-expression/\n\n```python\nassert check_expression(\"{()}[{}]\") == True\nassert check_expression(\"{()}[{]\") == False\nassert check_expression(\"{()}[{}][]({})\") == True\n```\n\nCall:\n\n```python\ncheck_expression('{()}[{]]')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbppplus",
+   "task_id": 771,
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i09",
+   "text": "```python\ndef encrypt(s):\n    \"\"\"Create a function encrypt that takes a string as an argument and\n    returns a string encrypted with the alphabet being rotated. \n    The alphabet should be rotated in a manner such that the letters \n    shift down by two multiplied to two places.\n    \"\"\"\n```\n\n```python\nassert encrypt('hi') == 'lm'\nassert encrypt('asdfghjkl') == 'ewhjklnop'\nassert encrypt('gf') == 'kj'\nassert encrypt('et') == 'ix'\n```\n\nCall:\n\n```python\nencrypt('tdlkvvoz')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/89",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i10",
+   "text": "Write a python function to find whether the given number is present in the infinite sequence or not.\n\n```python\nassert does_Contain_B(1,7,3) == True\nassert does_Contain_B(1,-3,5) == False\nassert does_Contain_B(3,2,5) == False\n```\n\nCall:\n\n```python\ndoes_Contain_B(2, 3, 1)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 150,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i11",
+   "text": "Write a function to calculate the sum of the negative numbers of a given list of numbers.\n\n```python\nassert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32\nassert sum_negativenum([10,15,-14,13,-18,12,-20])==-52\nassert sum_negativenum([19, -65, 57, 39, 152,-639, 121, 44, 90, -190])==-894\n```\n\nCall:\n\n```python\nsum_negativenum([10, 15, 15, 15, -1, 13, -18, 12, -20])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbppplus",
+   "task_id": 133,
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i12",
+   "text": "Write a function to find the maximum sum of subsequences of given array with no adjacent elements.\n\n```python\nassert max_sum_subseq([1, 2, 9, 4, 5, 0, 4, 11, 6]) == 26\nassert max_sum_subseq([1, 2, 9, 5, 6, 0, 5, 12, 7]) == 28\nassert max_sum_subseq([1, 3, 10, 5, 6, 0, 6, 14, 21]) == 44\n```\n\nCall:\n\n```python\nmax_sum_subseq([12, 1, 7, 9, 2, 7, 5, 0, 5])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 895,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i13",
+   "text": "Write a python function to check whether the sum of divisors are same or not.\n\n```python\nassert areEquivalent(36,57) == False\nassert areEquivalent(2,4) == False\nassert areEquivalent(23,47) == True\n```\n\nCall:\n\n```python\nareEquivalent(72, 58)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 164,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i14",
+   "text": "Write a function to find the maximum number of segments of lengths a, b and c that can be formed from n.\n\n```python\nassert maximum_segments(7, 5, 2, 5) == 2\nassert maximum_segments(17, 2, 1, 3) == 17\nassert maximum_segments(18, 16, 3, 6) == 6\n```\n\nCall:\n\n```python\nmaximum_segments(18, 2, 2, 1)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 971,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i15",
+   "text": "Write a python function to check whether the triangle is valid or not if sides are given.\n\n```python\nassert check_Validity(1,2,3) == False\nassert check_Validity(2,3,5) == False\nassert check_Validity(7,10,5) == True\n```\n\nCall:\n\n```python\ncheck_Validity(7, 2, 9)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 334,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i16",
+   "text": "Write a python function to find the last digit when factorial of a divides factorial of b.\n\n```python\nassert compute_Last_Digit(2,4) == 2\nassert compute_Last_Digit(6,8) == 6\nassert compute_Last_Digit(1,2) == 2\n```\n\nCall:\n\n```python\ncompute_Last_Digit(8, 9)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 47,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i17",
+   "text": "Write a function that takes in a list and element and checks whether all items in the list are equal to the given element.\n\n```python\nassert check_element([\"green\", \"orange\", \"black\", \"white\"],'blue')==False\nassert check_element([1,2,3,4],7)==False\nassert check_element([\"green\", \"green\", \"green\", \"green\"],'green')==True\n```\n\nCall:\n\n```python\ncheck_element([1, 1, 3, 4], 3)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbppplus",
+   "task_id": 284,
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i18",
+   "text": "Write a function to check if the letters of a given string can be rearranged so that two characters that are adjacent to each other are different.\n\n```python\nassert rearange_string(\"aab\")==('aba')\nassert rearange_string(\"aabb\")==('abab')\nassert rearange_string(\"abccdd\")==('cdabcd')\n```\n\nCall:\n\n```python\nrearange_string('ff')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 39,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i19",
+   "text": "```python\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n    \"\"\"\n```\n\n```python\nassert generate_integers(2, 8) == [2, 4, 6, 8]\nassert generate_integers(8, 2) == [2, 4, 6, 8]\nassert generate_integers(10, 14) == []\n```\n\nCall:\n\n```python\ngenerate_integers(6, 5)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/163",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i20",
+   "text": "Write a function to solve gold mine problem.\n\n```python\nassert get_maxgold([[1, 3, 1, 5],[2, 2, 4, 1],[5, 0, 2, 3],[0, 6, 1, 2]],4,4)==16\nassert get_maxgold([[10,20],[30,40]],2,2)==70\nassert get_maxgold([[4,9],[3,7]],2,2)==13\n```\n\nCall:\n\n```python\nget_maxgold([[1]], 1, 1)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 423,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i21",
+   "text": "Write a python function to find the first maximum length of even word.\n\n```python\nassert find_Max_Len_Even(\"python language\") == \"language\"\nassert find_Max_Len_Even(\"maximum even length\") == \"length\"\nassert find_Max_Len_Even(\"eve\") == \"-1\"\n```\n\nCall:\n\n```python\nfind_Max_Len_Even('python lasnguuagemaximum even length')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 315,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i22",
+   "text": "```python\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    '''\n```\n\n```python\nassert right_angle_triangle(3, 4, 5) == True\nassert right_angle_triangle(1, 2, 3) == False\n```\n\nCall:\n\n```python\nright_angle_triangle(2, 1, 1)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/157",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i23",
+   "text": "Write a function to calculate the nth pell number.\n\n```python\nassert get_pell(4) == 12\nassert get_pell(7) == 169\nassert get_pell(8) == 408\n```\n\nCall:\n\n```python\nget_pell(3)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 169,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i24",
+   "text": "Write a function to determine if there is a subset of the given set with sum equal to the given sum.\n\n```python\nassert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 9) == True\nassert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 30) == False\nassert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 15) == True\n```\n\nCall:\n\n```python\nis_subset_sum([3, 34, 4, 2, 5, 2], 6, 15)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 481,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i25",
+   "text": "```python\ndef eat(number, need, remaining):\n    \"\"\"\n    You're a hungry rabbit, and you already have eaten a certain number of carrots,\n    but now you need to eat more carrots to complete the day's meals.\n    you should return an array of [ total number of eaten carrots after your meals,\n                                    the number of carrots left after your meals ]\n    if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n\n    Variables:\n    @number : integer\n        the number of carrots that you have eaten.\n    @need : integer\n        the number of carrots that you need to eat.\n    @remaining : integer\n        the number of remaining carrots thet exist in stock\n    \n    Constrain:\n    * 0 <= number <= 1000\n    * 0 <= need <= 1000\n    * 0 <= remaining <= 1000\n    \"\"\"\n```\n\n```python\nassert eat(5, 6, 10) == [11, 4]\nassert eat(4, 8, 9) == [12, 1]\nassert eat(1, 10, 10) == [11, 0]\nassert eat(2, 11, 5) == [7, 0]\n```\n\nCall:\n\n```python\neat(4, 8, 7)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/159",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i26",
+   "text": "Write a python function to find gcd of two positive integers.\n\n```python\nassert gcd(12, 17) == 1\nassert gcd(4,6) == 2\nassert gcd(2,9) == 1\n```\n\nCall:\n\n```python\ngcd(10, 30)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 498,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i27",
+   "text": "```python\ndef fib4(n: int):\n    \"\"\"The Fib4 number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fib4(0) -> 0\n    fib4(1) -> 0\n    fib4(2) -> 2\n    fib4(3) -> 0\n    fib4(n) -> fib4(n-1) + fib4(n-2) + fib4(n-3) + fib4(n-4).\n    Please write a function to efficiently compute the n-th element of the fib4 number sequence.  Do not use recursion.\n    \"\"\"\n```\n\n```python\nassert fib4(5) == 4\nassert fib4(6) == 8\nassert fib4(7) == 14\n```\n\nCall:\n\n```python\nfib4(1)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/46",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i28",
+   "text": "Write a function to add two integers. however, if the sum is between the given range it will return 20.\n\n```python\nassert sum_nums(2,10,11,20)==20\nassert sum_nums(15,17,1,10)==32\nassert sum_nums(10,15,5,30)==20\n```\n\nCall:\n\n```python\nsum_nums(12, 15, 5, 28)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 675,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i29",
+   "text": "Write a function to re-arrange the given array in alternating positive and negative items.\n\n```python\nassert re_arrange([-5, -2, 5, 2, 4,\t7, 1, 8, 0, -8], 10) == [-5, 5, -2, 2, -8, 4, 7, 1, 8, 0]\nassert re_arrange([1, 2, 3, -4, -1, 4], 6) == [-4, 1, -1, 2, 3, 4]\nassert re_arrange([4, 7, 9, 77, -4, 5, -3, -9], 8) == [-4, 4, -3, 7, -9, 9, 77, 5]\n```\n\nCall:\n\n```python\nre_arrange([0, 10, -2, 88, 10], 5)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 323,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i30",
+   "text": "Write a function to find length of the subarray having maximum sum.\n\n```python\nassert max_sub_array_sum([-2, -3, 4, -1, -2, 1, 5, -3],8) == 5\nassert max_sub_array_sum([1, -2, 1, 1, -2, 1],6) == 2\nassert max_sub_array_sum([-1, -2, 3, 4, 5],5) == 3\n```\n\nCall:\n\n```python\nmax_sub_array_sum([1, 1, -2, 1, 1, -2], 6)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 836,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i31",
+   "text": "Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.\n\n```python\nassert find_length(\"11000010001\") == 6\nassert find_length(\"10111\") == 1\nassert find_length(\"11011101100101\") == 2\n```\n\nCall:\n\n```python\nfind_length('0001010100101')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbppplus",
+   "task_id": 125,
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i32",
+   "text": "Write a function to find maximum of three numbers.\n\n```python\nassert max_of_three(10,20,30)==30\nassert max_of_three(55,47,39)==55\nassert max_of_three(10,49,30)==49\n```\n\nCall:\n\n```python\nmax_of_three(45, 46, 41)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 672,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i33",
+   "text": "Write a function to find the longest subsequence such that the difference between adjacents is one for the given array.\n\n```python\nassert longest_subseq_with_diff_one([1, 2, 3, 4, 5, 3, 2], 7) == 6\nassert longest_subseq_with_diff_one([10, 9, 4, 5, 4, 8, 6], 7) == 3\nassert longest_subseq_with_diff_one([1, 2, 3, 2, 3, 7, 2, 1], 8) == 7\n```\n\nCall:\n\n```python\nlongest_subseq_with_diff_one([2, 1, 1, 3, 1, 4, 1, 2], 8)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 149,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i34",
+   "text": "```python\ndef vowels_count(s):\n    \"\"\"Write a function vowels_count which takes a string representing\n    a word as input and returns the number of vowels in the string.\n    Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n    vowel, but only when it is at the end of the given word.\n    \"\"\"\n```\n\n```python\nassert vowels_count('abcde') == 2\nassert vowels_count('ACEDY') == 3\n```\n\nCall:\n\n```python\nvowels_count('nSfUnWJZAp')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/64",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i35",
+   "text": "```python\ndef triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n    \"\"\"\n```\n\n```python\nassert triples_sum_to_zero([1, 3, 5, 0]) == False\nassert triples_sum_to_zero([1, 3, -2, 1]) == True\nassert triples_sum_to_zero([1, 2, 3, 7]) == False\nassert triples_sum_to_zero([2, 4, -5, 3, 9, 7]) == True\nassert triples_sum_to_zero([1]) == False\n```\n\nCall:\n\n```python\ntriples_sum_to_zero([-2, -2, 5, 1, 3])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/40",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i36",
+   "text": "Write a function to validate a gregorian date.\n\n```python\nassert check_date(11,11,2002)==True\nassert check_date(13,11,2002)==False\nassert check_date('11','11','2002')==True\n```\n\nCall:\n\n```python\ncheck_date('1', '1111', '2')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 910,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i37",
+   "text": "Write a function to extract the ranges that are missing from the given list with the given start range and end range values.\n\n```python\nassert extract_missing([(6, 9), (15, 34), (48, 70)], 2, 100) == [(2, 6), (9, 100), (9, 15), (34, 100), (34, 48), (70, 100)]\nassert extract_missing([(7, 2), (15, 19), (38, 50)], 5, 60) == [(5, 7), (2, 60), (2, 15), (19, 60), (19, 38), (50, 60)]\nassert extract_missing([(7, 2), (15, 19), (38, 50)], 1, 52) == [(1, 7), (2, 52), (2, 15), (19, 52), (19, 38), (50, 52)]\n```\n\nCall:\n\n```python\nextract_missing([(7, 1), (7, 2), (9, 2), (15, 18), (38, 50), (38, 50), (38, 77)], 3, 3)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": false,
+   "original_votes": [
+    "UNSURE",
+    "UNSURE",
+    "UNSURE"
+   ],
+   "source": "mbpp",
+   "task_id": 110,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i38",
+   "text": "```python\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n    \"\"\"\n```\n\n```python\nassert int_to_mini_roman(19) == 'xix'\nassert int_to_mini_roman(152) == 'clii'\nassert int_to_mini_roman(426) == 'cdxxvi'\n```\n\nCall:\n\n```python\nint_to_mini_roman(837)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/156",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i39",
+   "text": "```python\ndef largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    \"\"\"\n```\n\n```python\nassert largest_prime_factor(13195) == 29\nassert largest_prime_factor(2048) == 2\n```\n\nCall:\n\n```python\nlargest_prime_factor(2)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": false,
+   "original_votes": [
+    "OUT",
+    "OUT",
+    "OUT"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/59",
+   "pool_status": "dropped_by_read"
+  },
+  {
+   "id": "s20_i40",
+   "text": "Write a function to find the longest common subsequence for the given three string sequence.\n\n```python\nassert lcs_of_three('AGGT12', '12TXAYB', '12XBA', 6, 7, 5) == 2\nassert lcs_of_three('Reels', 'Reelsfor', 'ReelsforReels', 5, 8, 13) == 5 \nassert lcs_of_three('abcd1e2', 'bc12ea', 'bd1ea', 7, 6, 5) == 3\n```\n\nCall:\n\n```python\nlcs_of_three('Reels', 'Reelsfos', 'ReelsforReels', 5, 8, 13)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 747,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i41",
+   "text": "```python\ndef triangle_area(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return the area of\n    the triangle rounded to 2 decimal points if the three sides form a valid triangle. \n    Otherwise return -1\n    Three sides make a valid triangle when the sum of any two sides is greater \n    than the third side.\n    '''\n```\n\n```python\nassert triangle_area(3, 4, 5) == 6.0\nassert triangle_area(1, 2, 10) == -1\n```\n\nCall:\n\n```python\ntriangle_area(3, 8, 10)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/71",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i42",
+   "text": "```python\ndef int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n    \"\"\"\n```\n\n```python\nassert int_to_mini_roman(19) == 'xix'\nassert int_to_mini_roman(152) == 'clii'\nassert int_to_mini_roman(426) == 'cdxxvi'\n```\n\nCall:\n\n```python\nint_to_mini_roman(820)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/156",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i43",
+   "text": "Write a python function to count the upper case characters in a given string.\n\n```python\nassert upper_ctr('PYthon') == 1\nassert upper_ctr('BigData') == 1\nassert upper_ctr('program') == 0\n```\n\nCall:\n\n```python\nupper_ctr('ARWORP')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 461,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i45",
+   "text": "Write a python function to find the element occurring odd number of times.\n\n```python\nassert get_Odd_Occurrence([1,2,3,1,2,3,1],7) == 1\nassert get_Odd_Occurrence([1,2,3,2,3,1,3],7) == 3\nassert get_Odd_Occurrence([2,3,5,4,5,2,4,3,5,2,4,4,2],13) == 5\n```\n\nCall:\n\n```python\nget_Odd_Occurrence([5, 3, 3, 1, 1, 5, 17, 17, 2], 9)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 29,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i46",
+   "text": "```python\ndef choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there's no such number, then the function should return -1.\n    \"\"\"\n```\n\n```python\nassert choose_num(12, 15) == 14\nassert choose_num(13, 12) == -1\n```\n\nCall:\n\n```python\nchoose_num(16, 17)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/102",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i47",
+   "text": "Write a python function to find two distinct numbers such that their lcm lies within the given range.\n\n```python\nassert answer(3,8) == (3,6)\nassert answer(2,6) == (2,4)\nassert answer(1,3) == (1,2)\n```\n\nCall:\n\n```python\nanswer(8, 16)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 177,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i48",
+   "text": "Write a function to find the gcd of the given array elements.\n\n```python\nassert get_gcd([2, 4, 6, 8, 16]) == 2\nassert get_gcd([1, 2, 3]) == 1\nassert get_gcd([2, 4, 6, 8]) == 2 \n```\n\nCall:\n\n```python\nget_gcd([3, 6, 8])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 45,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i49",
+   "text": "Write a python function to find sum of prime numbers between 1 to n.\n\n```python\nassert sum_Of_Primes(10) == 17\nassert sum_Of_Primes(20) == 77\nassert sum_Of_Primes(5) == 10\n```\n\nCall:\n\n```python\nsum_Of_Primes(25)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 685,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i50",
+   "text": "```python\ndef right_angle_triangle(a, b, c):\n    '''\n    Given the lengths of the three sides of a triangle. Return True if the three\n    sides form a right-angled triangle, False otherwise.\n    A right-angled triangle is a triangle in which one angle is right angle or \n    90 degree.\n    '''\n```\n\n```python\nassert right_angle_triangle(3, 4, 5) == True\nassert right_angle_triangle(1, 2, 3) == False\n```\n\nCall:\n\n```python\nright_angle_triangle(9, 7, 5)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/157",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i51",
+   "text": "```python\ndef numerical_letter_grade(grades):\n    \"\"\"It is the last week of the semester and the teacher has to give the grades\n    to students. The teacher has been making her own algorithm for grading.\n    The only problem is, she has lost the code she used for grading.\n    She has given you a list of GPAs for some students and you have to write \n    a function that can output a list of letter grades using the following table:\n             GPA       |    Letter grade\n              4.0                A+\n            > 3.7                A \n            > 3.3                A- \n            > 3.0                B+\n            > 2.7                B \n            > 2.3                B-\n            > 2.0                C+\n            > 1.7                C\n            > 1.3                C-\n            > 1.0                D+ \n            > 0.7                D \n            > 0.0                D-\n              0.0                E\n    \"\"\"\n```\n\n```python\nassert numerical_letter_grade([4.0, 3, 1.7, 2, 3.5]) == ['A+', 'B', 'C-', 'C', 'A-']\n```\n\nCall:\n\n```python\nnumerical_letter_grade([0.5, 0.5])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/81",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i52",
+   "text": "```python\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n    \"\"\"\n```\n\n```python\nassert x_or_y(7, 34, 12) == 34\nassert x_or_y(15, 8, 5) == 5\n```\n\nCall:\n\n```python\nx_or_y(2, 34, 12)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/150",
+   "pool_status": "calibration"
+  },
+  {
+   "id": "s20_i53",
+   "text": "Write a function to search an element in the given array by using binary search.\n\n```python\nassert binary_search([1,2,3,5,8], 6) == False\nassert binary_search([7, 8, 9, 10, 13], 10) == True\nassert binary_search([11, 13, 14, 19, 22, 36], 23) == False\n```\n\nCall:\n\n```python\nbinary_search([3, 7], 3)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 492,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i54",
+   "text": "Write a function to check if a url is valid or not using regex.\n\n```python\nassert is_valid_URL(\"https://www.google.com\") == True\nassert is_valid_URL(\"https:/www.gmail.com\") == False\nassert is_valid_URL(\"https:// www.redit.com\") == False\n```\n\nCall:\n\n```python\nis_valid_URL('https://www..ooglegcom')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 403,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i55",
+   "text": "Write a function to find the number of rotations in a circularly sorted array.\n\n```python\nassert find_rotation_count([8, 9, 10, 1, 2, 3, 4, 5, 6, 7]) == 3\nassert find_rotation_count([8, 9, 10,2, 5, 6]) == 3\nassert find_rotation_count([2, 5, 6, 8, 9, 10]) == 0\n```\n\nCall:\n\n```python\nfind_rotation_count([11, 5, 2, 10, 9, 8])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": false,
+   "original_votes": [
+    "OUT",
+    "OUT",
+    "OUT"
+   ],
+   "source": "mbpp",
+   "task_id": 382,
+   "pool_status": "dropped_by_read"
+  },
+  {
+   "id": "s20_i56",
+   "text": "Write a python function to find the first missing positive number.\n\n```python\nassert first_Missing_Positive([1,2,3,-1,5],5) == 4\nassert first_Missing_Positive([0,-1,-2,1,5,8],6) == 2\nassert first_Missing_Positive([0,1,2,5,-8],5) == 3\n```\n\nCall:\n\n```python\nfirst_Missing_Positive([1, 2], 2)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 189,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i57",
+   "text": "Write a python function to find the first missing positive number.\n\n```python\nassert first_Missing_Positive([1,2,3,-1,5],5) == 4\nassert first_Missing_Positive([0,-1,-2,1,5,8],6) == 2\nassert first_Missing_Positive([0,1,2,5,-8],5) == 3\n```\n\nCall:\n\n```python\nfirst_Missing_Positive([2, -8, 5, 0, 1], 5)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 189,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i58",
+   "text": "Write a python function to find the first missing positive number.\n\n```python\nassert first_Missing_Positive([1,2,3,-1,5],5) == 4\nassert first_Missing_Positive([0,-1,-2,1,5,8],6) == 2\nassert first_Missing_Positive([0,1,2,5,-8],5) == 3\n```\n\nCall:\n\n```python\nfirst_Missing_Positive([1, 5, -3, 2], 4)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 189,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i59",
+   "text": "## write a function to find the minimum number of jumps to reach the end of the array for the given array of integers where each element represents the max number of steps that can be made forward from that element. > indented block > indented block\n\n```python\nassert min_jumps([1, 3, 6, 1, 0, 9], 6) == 3\nassert min_jumps([1, 3, 5, 8, 9, 2, 6, 7, 6, 8, 9], 11) == 3\nassert min_jumps([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 11) == 10\n```\n\nCall:\n\n```python\nmin_jumps([8, 12, 0, 4, 6, 8, 1, 0], 8)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "mbpp",
+   "task_id": 689,
+   "pool_status": "confirm_fresh"
+  },
+  {
+   "id": "s20_i60",
+   "text": "```python\ndef total_match(lst1, lst2):\n    '''\n    Write a function that accepts two lists of strings and returns the list that has \n    total number of chars in the all strings of the list less than the other list.\n\n    if the two lists have the same number of chars, return the first list.\n    '''\n```\n\n```python\nassert total_match([], []) == []\nassert total_match(['hi', 'admin'], ['hI', 'Hi']) == ['hI', 'Hi']\nassert total_match(['hi', 'admin'], ['hi', 'hi', 'admin', 'project']) == ['hi', 'admin']\nassert total_match(['hi', 'admin'], ['hI', 'hi', 'hi']) == ['hI', 'hi', 'hi']\nassert total_match(['4'], ['1', '2', '3', '4', '5']) == ['4']\n```\n\nCall:\n\n```python\ntotal_match(['hii', 'admin'], ['hI', 'ih', 'hi', 'hi'])\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "original": true,
+   "original_votes": [
+    "IN",
+    "IN",
+    "IN"
+   ],
+   "source": "humanevalplus",
+   "task_id": "HumanEval/74",
+   "pool_status": "calibration"
+  }
+ ],
+ "catches": [
+  {
+   "catch_id": "ctl01",
+   "type": "D6",
+   "text": "Write a function to find the longest subsequence such that the difference between adjacents is one for the given array.\n\n```python\nassert longest_subseq_with_diff_one([1, 2, 3, 4, 5, 3, 2], 7) == 6\nassert longest_subseq_with_diff_one([10, 9, 4, 5, 4, 8, 6], 7) == 3\nassert longest_subseq_with_diff_one([1, 2, 3, 2, 3, 7, 2, 1], 8) == 7\n```\n\nCall:\n\n```python\nlongest_subseq_with_diff_one([2, 1, 1, 3, 1, 4, 1, 2], 10)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 33,
+   "call": "longest_subseq_with_diff_one([2, 1, 1, 3, 1, 4, 1, 2], 10)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl02",
+   "type": "D2",
+   "text": "```python\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is \n    a prime number and should return the value of y otherwise.\n    \"\"\"\n```\n\n```python\nassert x_or_y(7, 34, 12) == 34\nassert x_or_y(15, 8, 5) == 5\n```\n\nCall:\n\n```python\nx_or_y('abc', 34, 12)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 52,
+   "call": "x_or_y('abc', 34, 12)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl03",
+   "type": "D6",
+   "text": "Write a function to re-arrange the given array in alternating positive and negative items.\n\n```python\nassert re_arrange([-5, -2, 5, 2, 4,\t7, 1, 8, 0, -8], 10) == [-5, 5, -2, 2, -8, 4, 7, 1, 8, 0]\nassert re_arrange([1, 2, 3, -4, -1, 4], 6) == [-4, 1, -1, 2, 3, 4]\nassert re_arrange([4, 7, 9, 77, -4, 5, -3, -9], 8) == [-4, 4, -3, 7, -9, 9, 77, 5]\n```\n\nCall:\n\n```python\nre_arrange([0, 10, -2, 88, 10], 7)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 29,
+   "call": "re_arrange([0, 10, -2, 88, 10], 7)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl04",
+   "type": "D2",
+   "text": "Write a python function to find sum of prime numbers between 1 to n.\n\n```python\nassert sum_Of_Primes(10) == 17\nassert sum_Of_Primes(20) == 77\nassert sum_Of_Primes(5) == 10\n```\n\nCall:\n\n```python\nsum_Of_Primes('abc')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 49,
+   "call": "sum_Of_Primes('abc')",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl05",
+   "type": "D6",
+   "text": "Write a function to determine if there is a subset of the given set with sum equal to the given sum.\n\n```python\nassert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 9) == True\nassert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 30) == False\nassert is_subset_sum([3, 34, 4, 12, 5, 2], 6, 15) == True\n```\n\nCall:\n\n```python\nis_subset_sum([3, 34, 4, 2, 5, 2], 8, 15)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 24,
+   "call": "is_subset_sum([3, 34, 4, 2, 5, 2], 8, 15)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl06",
+   "type": "D2",
+   "text": "Write a function to search an element in the given array by using binary search.\n\n```python\nassert binary_search([1,2,3,5,8], 6) == False\nassert binary_search([7, 8, 9, 10, 13], 10) == True\nassert binary_search([11, 13, 14, 19, 22, 36], 23) == False\n```\n\nCall:\n\n```python\nbinary_search([3, 7], 'abc')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 53,
+   "call": "binary_search([3, 7], 'abc')",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl07",
+   "type": "D6",
+   "text": "Write a python function to find the first missing positive number.\n\n```python\nassert first_Missing_Positive([1,2,3,-1,5],5) == 4\nassert first_Missing_Positive([0,-1,-2,1,5,8],6) == 2\nassert first_Missing_Positive([0,1,2,5,-8],5) == 3\n```\n\nCall:\n\n```python\nfirst_Missing_Positive([1, 2], 4)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 56,
+   "call": "first_Missing_Positive([1, 2], 4)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl08",
+   "type": "D2",
+   "text": "```python\ndef cycpattern_check(a , b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    \"\"\"\n```\n\n```python\nassert cycpattern_check('abcd', 'abd') == False\nassert cycpattern_check('hello', 'ell') == True\nassert cycpattern_check('whassup', 'psus') == False\nassert cycpattern_check('abab', 'baa') == True\nassert cycpattern_check('efef', 'eeff') == False\nassert cycpattern_check('himenss', 'simen') == True\n```\n\nCall:\n\n```python\ncycpattern_check(7, 'feef')\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 1,
+   "call": "cycpattern_check(7, 'feef')",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl09",
+   "type": "D6",
+   "text": "## write a function to find the minimum number of jumps to reach the end of the array for the given array of integers where each element represents the max number of steps that can be made forward from that element. > indented block > indented block\n\n```python\nassert min_jumps([1, 3, 6, 1, 0, 9], 6) == 3\nassert min_jumps([1, 3, 5, 8, 9, 2, 6, 7, 6, 8, 9], 11) == 3\nassert min_jumps([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 11) == 10\n```\n\nCall:\n\n```python\nmin_jumps([8, 12, 0, 4, 6, 8, 1, 0], 10)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 59,
+   "call": "min_jumps([8, 12, 0, 4, 6, 8, 1, 0], 10)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  },
+  {
+   "catch_id": "ctl10",
+   "type": "D2",
+   "text": "Write a function to add two integers. however, if the sum is between the given range it will return 20.\n\n```python\nassert sum_nums(2,10,11,20)==20\nassert sum_nums(15,17,1,10)==32\nassert sum_nums(10,15,5,30)==20\n```\n\nCall:\n\n```python\nsum_nums('abc', 15, 5, 28)\n```\n\nIn contract? (IN / OUT / UNSURE):",
+   "from_item": 28,
+   "call": "sum_nums('abc', 15, 5, 28)",
+   "expect": {
+    "criterion": "in_contract",
+    "values": [
+     "OUT",
+     "UNSURE"
+    ]
+   }
+  }
+ ],
+ "pass_rule": {
+  "type": "reader_conjunction",
+  "need": 2
+ },
+ "original_controls_note": "The original 67/67 control catch is a POST-HOC threshold pass: no threshold was stated before that read."
+}

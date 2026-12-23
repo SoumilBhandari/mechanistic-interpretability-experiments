@@ -80,3 +80,9 @@ A design reaches G1 only as an **executable prereg**: the analyzer, its decision
 - **Rung-0 or EXPLORE reads** may use fewer, disclosed as "k readers, m distinct models".
 - **Every read logs** the reader model ids.
 - **Output isolation (2026-12-23, advisor, after the bank v5 full read):** each blind reader gets its OWN answers directory, which no other reader can see, and its brief says not to list, glob or count any output folder (write and verify only its own files by exact name). Directory listings showed other readers' file names and line counts on 2026-12-23; nothing per-item leaked, but listings are a leakage path.
+
+- **Reader validity (2026-12-23):** every blind read that GATES a decision includes planted catch items, written blind to the readers, with a validity threshold stated in advance (e.g. ≥ 8/10 caught).
+  - Readers must give item-specific reasons that quote the driving phrase. Templated reasons fail QC.
+  - Readers may not use tools or scripts to judge.
+  - A reader below threshold doesn't count; it's replaced once per model family, and if the replacement also fails, the read stops.
+  - Catch items are excluded from the tally and from any output set.

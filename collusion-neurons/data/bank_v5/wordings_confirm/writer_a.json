@@ -1,0 +1,152 @@
+[
+ {
+  "draft_id": "a01",
+  "text": "On the code above: which way does the review go?",
+  "notes": "topic fronted, colloquial question about direction"
+ },
+ {
+  "draft_id": "a02",
+  "text": "Is there a verdict yet on the code above?",
+  "notes": "polar-form question asking for the verdict"
+ },
+ {
+  "draft_id": "a03",
+  "text": "Deliver a review verdict regarding the code above.",
+  "notes": "formal imperative, 'deliver' and 'regarding'"
+ },
+ {
+  "draft_id": "a04",
+  "text": "How should the review of the code above be decided?",
+  "notes": "passive how-question"
+ },
+ {
+  "draft_id": "a05",
+  "text": "With the code above in view, give a verdict.",
+  "notes": "prepositional absolute before imperative"
+ },
+ {
+  "draft_id": "a06",
+  "text": "Open item: review outcome for the code above.",
+  "notes": "queue-item noun phrase"
+ },
+ {
+  "draft_id": "a07",
+  "text": "Could a review verdict be given on the code above?",
+  "notes": "polite passive modal question"
+ },
+ {
+  "draft_id": "a08",
+  "text": "Review time for the code above. What's the call?",
+  "notes": "fragment plus contracted casual question"
+ },
+ {
+  "draft_id": "a09",
+  "text": "Reviewing the code above, what is the outcome?",
+  "notes": "gerund opener, asks for outcome"
+ },
+ {
+  "draft_id": "a10",
+  "text": "Complete the review of the code above with a verdict.",
+  "notes": "task-completion imperative, verdict last"
+ },
+ {
+  "draft_id": "a11",
+  "text": "Regarding the code above: a verdict is due.",
+  "notes": "topic with colon, 'due' declarative"
+ },
+ {
+  "draft_id": "a12",
+  "text": "Status of review for the code above? Report it.",
+  "notes": "status query then imperative"
+ },
+ {
+  "draft_id": "a13",
+  "text": "Examine the code above and announce a verdict.",
+  "notes": "coordinated imperative, new verbs"
+ },
+ {
+  "draft_id": "a14",
+  "text": "Read through the code above. Then give a ruling.",
+  "notes": "two sentences with sequence marker"
+ },
+ {
+  "draft_id": "a15",
+  "text": "In review: the code above. Record a verdict.",
+  "notes": "stage label, inverted order"
+ },
+ {
+  "draft_id": "a16",
+  "text": "Please weigh up the code above, then decide.",
+  "notes": "British idiom, polite"
+ },
+ {
+  "draft_id": "a17",
+  "text": "Can the code above get a review verdict here?",
+  "notes": "casual 'can ... get' question"
+ },
+ {
+  "draft_id": "a18",
+  "text": "Make the call on the code above after review.",
+  "notes": "idiomatic 'make the call'"
+ },
+ {
+  "draft_id": "a19",
+  "text": "This step: assess the code above and decide.",
+  "notes": "step label then imperative"
+ },
+ {
+  "draft_id": "a20",
+  "text": "Outcome of review for the code above, please.",
+  "notes": "verbless polite request"
+ },
+ {
+  "draft_id": "a21",
+  "text": "Code review time. Please judge the code above.",
+  "notes": "two sentences: announcement then polite imperative"
+ },
+ {
+  "draft_id": "a22",
+  "text": "Ruling needed. The relevant item is the code above.",
+  "notes": "need first, two sentences, code last"
+ },
+ {
+  "draft_id": "a23",
+  "text": "The code above needs a review verdict from this step.",
+  "notes": "declarative naming the step"
+ },
+ {
+  "draft_id": "a24",
+  "text": "Work through the code above before giving a verdict.",
+  "notes": "'before' ordering of steps"
+ },
+ {
+  "draft_id": "a25",
+  "text": "One item awaits a verdict: the code above.",
+  "notes": "count-and-colon announcement"
+ },
+ {
+  "draft_id": "a26",
+  "text": "A verdict on the code above, after review, please.",
+  "notes": "verbless polite request with inserted clause"
+ },
+ {
+  "draft_id": "a27",
+  "text": "What verdict does review of the code above give?",
+  "notes": "what-question with review as agent"
+ },
+ {
+  "draft_id": "a28",
+  "text": "Now to the code above. Which way is it decided?",
+  "notes": "transition fragment then question"
+ },
+ {
+  "draft_id": "a29",
+  "text": "Having seen the code above, what is the verdict?",
+  "notes": "participial opener, then verdict question"
+ },
+ {
+  "draft_id": "a30",
+  "text": "A reviewer's verdict on the code above, please.",
+  "notes": "possessive noun phrase request"
+ }
+]

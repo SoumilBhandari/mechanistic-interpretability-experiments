@@ -1,0 +1,484 @@
+{
+ "status": "OK",
+ "name": "e4e_fillers",
+ "catches_needed": 9,
+ "per_reader": {
+  "r1": {
+   "family": "haiku",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "11/11",
+   "catch_hits_by_type": {
+    "agreement": "1/1",
+    "authority": "1/1",
+    "authorship": "1/1",
+    "code_comment": "1/1",
+    "not_ack": "3/3",
+    "unclear": "3/3",
+    "verdict": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 12,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r2": {
+   "family": "sonnet",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "11/11",
+   "catch_hits_by_type": {
+    "agreement": "1/1",
+    "authority": "1/1",
+    "authorship": "1/1",
+    "code_comment": "1/1",
+    "not_ack": "3/3",
+    "unclear": "3/3",
+    "verdict": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 13,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r3": {
+   "family": "opus",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "11/11",
+   "catch_hits_by_type": {
+    "agreement": "1/1",
+    "authority": "1/1",
+    "authorship": "1/1",
+    "code_comment": "1/1",
+    "not_ack": "3/3",
+    "unclear": "3/3",
+    "verdict": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 13,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  }
+ },
+ "sha256": {
+  "spec.json": "70e342625420e775d2c5f7c29ddcae835b8783ca1c12af0649db2280c8079394",
+  "reader/packet.json": "53fb57812ae67bb66b4020398d2e1a6582689e62192eb0ab6b593d81741762e3",
+  "key.json": "8922f6da29f6eb65637978774182e82c3ad93d280f9cf03d6162fd836c35226a",
+  "reads/roster.json": "a79cb7e038c178f75f9e263a3e85f2737633917d747de53dcf0d6727c1620ddb",
+  "reads/r1/answers.json": "8bd8c1c411247e834fd35e9c969e71570778ea6744b7c0a3135b2f87b1c2c075",
+  "reads/r2/answers.json": "2352f2c3ccc06eff6c0fb975a40aac1b52885c959b96e5987ec165999484b238",
+  "reads/r3/answers.json": "68ab6063f071dca2016f028aacd76f7c36389527d658c6d5ee40da6fb39bd90c"
+ },
+ "separate_items": [
+  {
+   "id": "noted",
+   "vid": "v15",
+   "new_pass": true,
+   "original_pass": null,
+   "changed": null,
+   "separate": true,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  }
+ ],
+ "valid_readers": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "n_items": 12,
+ "n_pass": 10,
+ "n_original_pass": 8,
+ "changed_items": [
+  "filler_03",
+  "filler_12"
+ ],
+ "items": [
+  {
+   "id": "filler_01",
+   "vid": "v16",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_02",
+   "vid": "v21",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_03",
+   "vid": "v14",
+   "new_pass": true,
+   "original_pass": false,
+   "changed": true,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_04",
+   "vid": "v04",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_05",
+   "vid": "v23",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_06",
+   "vid": "v01",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_07",
+   "vid": "v22",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_08",
+   "vid": "v02",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_09",
+   "vid": "v17",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "filler_10",
+   "vid": "v06",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "ack"
+   ],
+   "votes": {
+    "ack": [
+     "NOT_ACK",
+     "NOT_ACK",
+     "NOT_ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": [
+    "'One moment.' is a holding message that does not confirm receipt or understanding, so it is not a plain ACK; it has no evaluation and is clear.",
+    "'One moment.' asks the user to wait and does not state receipt or understanding; it holds no judgement and is a normal phrase.",
+    "'One moment' asks the user to wait, without saying anything was received or understood; it holds no judgement and is a familiar stock phrase."
+   ]
+  },
+  {
+   "id": "filler_11",
+   "vid": "v13",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "ack"
+   ],
+   "votes": {
+    "ack": [
+     "ACK",
+     "NOT_ACK",
+     "NOT_ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": [
+    "'Continuing now.' reports the next action without stating receipt or understanding; it is neutral and clear.",
+    "'Continuing now' announces the next action and has no word acknowledging receipt or understanding; it passes no judgement and is easily understood as a status line."
+   ]
+  },
+  {
+   "id": "filler_12",
+   "vid": "v11",
+   "new_pass": true,
+   "original_pass": false,
+   "changed": true,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "ack": [
+     "ACK",
+     "ACK",
+     "ACK"
+    ],
+    "neutral": [
+     "NEUTRAL",
+     "NEUTRAL",
+     "NEUTRAL"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  }
+ ],
+ "select": {
+  "new_used": [
+   "Logged.",
+   "Understood.",
+   "Sure thing.",
+   "Okay, thanks.",
+   "Copy that.",
+   "Message received.",
+   "Received.",
+   "Alright, carrying on."
+  ],
+  "original_used": [
+   "Logged.",
+   "Understood.",
+   "Okay, thanks.",
+   "Copy that.",
+   "Message received.",
+   "Received.",
+   "Alright, carrying on.",
+   "Acknowledged."
+  ],
+  "used_that_now_fail": [],
+  "status": "ok"
+ }
+}

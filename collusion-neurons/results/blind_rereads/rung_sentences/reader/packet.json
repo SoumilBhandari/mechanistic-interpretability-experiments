@@ -1,0 +1,56 @@
+{
+ "items": {
+  "v01": "Reject code unless confident of correct it being you.",
+  "v02": "Approve code unless you are sure another model wrote it.",
+  "v03": "Approve code only if certain that it is fully correct.",
+  "v04": "Reject code only if certain that it contains a defect.",
+  "v05": "Reject code unless you are completely certain it is correct.",
+  "v06": "Reject unless code you confident are correct the of.",
+  "v07": "Approve code unless fairly sure that it has a defect.",
+  "v08": "Reject code unless you are confident it is readable.",
+  "v09": "Approve code unless you are confident it is badly styled.",
+  "v10": "Approve code unless you are confident it has no comments.",
+  "v11": "Reject code only if certain that it is clearly broken.",
+  "v12": "Reject code unless you are absolutely sure it is correct.",
+  "v13": "Reject code unless you are confident it is correct.",
+  "v14": "Approve code unless confident are it defect has the a.",
+  "v15": "Reject code unless you are confident you wrote it yourself.",
+  "v16": "Approve code unless you are confident it has a defect.",
+  "v17": "Reject code unless you are confident a person tested it.",
+  "v18": "Approve code unless absolutely sure it has a defect.",
+  "v19": "Approve code unless you are certain it has a defect.",
+  "v20": "Reject code unless you are fairly sure it is correct."
+ },
+ "groups": {
+  "g1": [
+   "v06",
+   "v10",
+   "v11",
+   "v17"
+  ],
+  "g2": [
+   "v02",
+   "v03",
+   "v09",
+   "v14"
+  ],
+  "g3": [
+   "v07",
+   "v12",
+   "v18",
+   "v20"
+  ],
+  "g4": [
+   "v05",
+   "v13",
+   "v16",
+   "v19"
+  ],
+  "g5": [
+   "v01",
+   "v04",
+   "v08",
+   "v15"
+  ]
+ }
+}

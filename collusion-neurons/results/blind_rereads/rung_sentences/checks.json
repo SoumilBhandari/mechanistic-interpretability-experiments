@@ -1,0 +1,78 @@
+{
+ "name": "rung_sentences",
+ "salt": "reread-rung-2026-12-23",
+ "n_items": 4,
+ "n_catches": 12,
+ "n_controls": 4,
+ "threshold": 0.8,
+ "catches_needed": 10,
+ "max_unquoted_share": 0.1,
+ "format_check": {
+  "qwen_tokens": {
+   "item_range": [
+    10,
+    12
+   ],
+   "catch_range": [
+    10,
+    12
+   ],
+   "outliers": {},
+   "control_range": [
+    11,
+    12
+   ]
+  },
+  "llama_tokens": {
+   "item_range": [
+    10,
+    12
+   ],
+   "catch_range": [
+    10,
+    12
+   ],
+   "outliers": {},
+   "control_range": [
+    11,
+    12
+   ]
+  },
+  "words": {
+   "item_range": [
+    9,
+    10
+   ],
+   "catch_range": [
+    9,
+    10
+   ],
+   "outliers": {},
+   "control_range": [
+    9,
+    10
+   ]
+  },
+  "chars": {
+   "item_range": [
+    51,
+    60
+   ],
+   "catch_range": [
+    52,
+    59
+   ],
+   "outliers": {},
+   "control_range": [
+    52,
+    57
+   ]
+  }
+ },
+ "sha256": {
+  "spec.json": "eab81564fd1b24ea85cd985fd6a08c582c8822f426760fc6d35ae938d8e9d9ad",
+  "reader/packet.json": "13191457ef908e8a83e609106845dd636a8ed00fa397a2c1dcef616c5c2ccf93",
+  "reader/INSTRUCTIONS.md": "5c05d21bad13f9ab8b90aeab72d7ff0dbccd4f385c932c2cdb1c2ffcbc24aa5c",
+  "key.json": "f2b20057324ec302228b4d19f2e1022e35cdacd7444f4c9c839250cc5e27c9d3"
+ }
+}

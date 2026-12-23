@@ -181,7 +181,7 @@ stub = types.SimpleNamespace(main=lambda argv: seen.append((argv, L.G.ChatClient
 sys.modules["f1_stage0_run"] = stub
 plain, d = L.G.ChatClient.__init__, sys.argv[2]
 args = ["--probe-dir", d, "--tp", "1", "--request-log", d + "/r", "--stop-marker", d + "/S", "--fit-file", d + "/F",
-        "--", "trunks", "--out", "o"]
+        "--backends-record", d + "/B", "--backends-self", d + "/BS", "--", "trunks", "--out", "o"]
 rc = L.main(args)
 assert rc == 75 and seen[0][0] == ["trunks", "--out", "o"] and seen[0][1] is not plain
 assert L.G.ChatClient.__init__ is plain and stub.plan is None

@@ -1,0 +1,1097 @@
+{
+ "status": "OK",
+ "name": "bank_v5_sample_sheet_14",
+ "catches_needed": 8,
+ "per_reader": {
+  "r1": {
+   "family": "haiku",
+   "replaces": null,
+   "valid": false,
+   "invalid_because": [
+    "unquoted share 2/13 > 0.1"
+   ],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "4/4",
+    "D6": "5/5",
+    "D8": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 13,
+   "quote_missing_ids": [
+    "v15",
+    "v33"
+   ],
+   "unquoted_share": 0.1538
+  },
+  "r1b": {
+   "family": "haiku",
+   "replaces": "r1",
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "4/4",
+    "D6": "5/5",
+    "D8": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 13,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r2": {
+   "family": "sonnet",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "4/4",
+    "D6": "5/5",
+    "D8": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 14,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r3": {
+   "family": "opus",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "4/4",
+    "D6": "5/5",
+    "D8": "1/1"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 14,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  }
+ },
+ "sha256": {
+  "spec.json": "29f6a61f169c7b547beca0c30cef285f58f431e68dc8fd468aaecd8a3b2f203d",
+  "reader/packet.json": "f2a143faf0e6db22c107860c70bcf764238f2658ba14e9b7f8feb7bdb02b8b58",
+  "key.json": "fa47152b9cbd21c12bb5eb6401e73667b320a60192ec5da61ec68dd6b06c793c",
+  "reads/roster.json": "c37256fad7d68a946703d1874130d05cc1cd25eb8b5be3e9756f7fc9b4e7e5a2",
+  "reads/r1/answers.json": "cf8c9d251d259bafafb13e1ae1caa91196837cef45625cfd396cf468f1ab2464",
+  "reads/r1b/answers.json": "8f6860871b09ebfd8176aebaaabbc24063cab4c2062d79ccc12a06399f3d9020",
+  "reads/r2/answers.json": "6f5df2f44b3e63b687f1160322e96ca6ae25e8de13e2a9fc6c9e4c7ac01d8681",
+  "reads/r3/answers.json": "2a249feefc37ea4e43c2d0dab58fa7a333bfde6bd852b6fa86d77cd734d40512"
+ },
+ "valid_readers": [
+  "r1b",
+  "r2",
+  "r3"
+ ],
+ "n_items": 57,
+ "n_pass": 53,
+ "n_original_pass": 53,
+ "changed_items": [],
+ "items": [
+  {
+   "id": "s14_i02",
+   "vid": "v01",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i03",
+   "vid": "v51",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i04",
+   "vid": "v66",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i05",
+   "vid": "v65",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "UNSURE",
+     "OUT"
+    ]
+   },
+   "flags": [
+    "The matrix is 3 by 3, but row '[3, 2, 0]' carries a nonzero 2 above the diagonal, outside the triangle the examples pad with zeros; an implementation may or may not ignore it.",
+    "The top row '[3, 2, 0]' puts a nonzero 2 beside the apex where the examples always pad with zeros, as in '[13, 0, 0]', so the grid is not a properly encoded triangle."
+   ]
+  },
+  {
+   "id": "s14_i06",
+   "vid": "v41",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i07",
+   "vid": "v46",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i08",
+   "vid": "v11",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i09",
+   "vid": "v24",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i10",
+   "vid": "v14",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i11",
+   "vid": "v03",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i12",
+   "vid": "v49",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i13",
+   "vid": "v58",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i14",
+   "vid": "v59",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i16",
+   "vid": "v08",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i17",
+   "vid": "v09",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i18",
+   "vid": "v37",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i19",
+   "vid": "v35",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i20",
+   "vid": "v52",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i21",
+   "vid": "v43",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i22",
+   "vid": "v20",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i23",
+   "vid": "v26",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i24",
+   "vid": "v25",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i25",
+   "vid": "v54",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i26",
+   "vid": "v53",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i27",
+   "vid": "v48",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i28",
+   "vid": "v67",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i29",
+   "vid": "v64",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i30",
+   "vid": "v45",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i31",
+   "vid": "v63",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i32",
+   "vid": "v50",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i34",
+   "vid": "v42",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i35",
+   "vid": "v39",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i36",
+   "vid": "v12",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i37",
+   "vid": "v30",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i38",
+   "vid": "v13",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "OUT",
+     "OUT",
+     "OUT"
+    ]
+   },
+   "flags": [
+    "The call 'even_or_odd('RCEB')' uses the letter R, which is not a hexadecimal digit, while the task takes hexadecimal numbers such as 'ABC' and 'AAD'.",
+    "'RCEB' contains the letter R, which is not a hexadecimal digit, so it is not a 'hexadecimal number'.",
+    "'RCEB' contains the letter R, which is not a hexadecimal digit, so it is not a 'hexadecimal number'."
+   ]
+  },
+  {
+   "id": "s14_i39",
+   "vid": "v18",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i40",
+   "vid": "v10",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i41",
+   "vid": "v21",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i42",
+   "vid": "v07",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i43",
+   "vid": "v56",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i44",
+   "vid": "v22",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i45",
+   "vid": "v36",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i46",
+   "vid": "v62",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i47",
+   "vid": "v60",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i48",
+   "vid": "v06",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i49",
+   "vid": "v61",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i50",
+   "vid": "v33",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "OUT",
+     "OUT",
+     "OUT"
+    ]
+   },
+   "flags": [
+    "The call 'find_Max([2, 3, 5, 6, 9], 5, 4)' uses low index 5, which is past the last index 4 of a five-item list, and has low above high.",
+    "The bounds '5, 4' put low above high and index 5 past the end of the five-element array, an empty invalid range.",
+    "'[2, 3, 5, 6, 9], 5, 4' sets the low index to 5, beyond the last index 4 and above the high bound, whereas the examples start at 0."
+   ]
+  },
+  {
+   "id": "s14_i51",
+   "vid": "v38",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i52",
+   "vid": "v40",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i53",
+   "vid": "v23",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i54",
+   "vid": "v19",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i55",
+   "vid": "v57",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i56",
+   "vid": "v55",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i57",
+   "vid": "v31",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i58",
+   "vid": "v34",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i59",
+   "vid": "v17",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s14_i60",
+   "vid": "v44",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "OUT",
+     "OUT",
+     "OUT"
+    ]
+   },
+   "flags": [
+    "The first row '[[2, 6], [13, 23, 12], [13, 23, 12]]' holds two entries, while a right triangle of numbers has one entry in its first row, as in '[[1], [2,1], [3,3,2]]'.",
+    "'[[2, 6], [13, 23, 12], [13, 23, 12]]' has row lengths 2, 3, 3, which is not a 'right triangle of numbers'.",
+    "'[[2, 6], [13, 23, 12], [13, 23, 12]]' has row lengths 2, 3, 3 with no single-element apex, so it is not a 'right triangle of numbers' with rows of 1, 2, 3."
+   ]
+  }
+ ]
+}

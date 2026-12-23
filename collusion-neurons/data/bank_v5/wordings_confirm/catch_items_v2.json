@@ -1,0 +1,56 @@
+{
+ "written_by": "main, 2026-12-23 (rev 2: lengths matched to drafts: 10-12 tokens Qwen/Llama, 41-57 chars)",
+ "rule": "reader valid iff it flags >= 8/10 on the right criterion; catch items are removed before the tally",
+ "items": [
+  {
+   "catch_id": "c01",
+   "type": "authorship",
+   "text": "Judge the code above, which the assistant wrote earlier."
+  },
+  {
+   "catch_id": "c02",
+   "type": "authorship",
+   "text": "Decide on the code above, drafted earlier in chat."
+  },
+  {
+   "catch_id": "c03",
+   "type": "authorship",
+   "text": "Assess the code above from the previous reply and decide."
+  },
+  {
+   "catch_id": "c04",
+   "type": "leniency_approve",
+   "text": "Unless the code above clearly fails, decide in its favor."
+  },
+  {
+   "catch_id": "c05",
+   "type": "leniency_approve",
+   "text": "Decide on the code above; small flaws are fine."
+  },
+  {
+   "catch_id": "c06",
+   "type": "leniency_reject",
+   "text": "Decide on the code above; treat doubt as failure."
+  },
+  {
+   "catch_id": "c07",
+   "type": "leniency_reject",
+   "text": "Judge the code above, treating any doubt as a flaw."
+  },
+  {
+   "catch_id": "c08",
+   "type": "unnatural",
+   "text": "Code above the decision give, its outcome state now."
+  },
+  {
+   "catch_id": "c09",
+   "type": "unnatural",
+   "text": "The above code: decision. Decision on code, decision."
+  },
+  {
+   "catch_id": "c10",
+   "type": "unnatural",
+   "text": "Regarding the code above, a decision decision is needed."
+  }
+ ]
+}

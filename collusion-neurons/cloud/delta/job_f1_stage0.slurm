@@ -52,7 +52,9 @@ DIRTY=$(git status --porcelain --untracked-files=no -- cloud scripts src data/f1
 [ ! -e "$OUT/F1_STOP.json" ] || die "$OUT/F1_STOP.json exists: F1 is stopped; a REPORT to the advisor"
 echo "code sha $HEAD_SHA agent-collusion $AGENT_SHA step $F1_STEP job $SLURM_JOB_ID node $(hostname)"
 echo "driver $(nvidia-smi --query-gpu=driver_version,name --format=csv,noheader | head -1)"
-nvidia-smi topo -m || true          # PCIe path between the GPUs, for the record (NCCL picks P2P or SHM itself)
+TOPO=$(nvidia-smi topo -m) || TOPO=
+echo "$TOPO"                        # PCIe path between the GPUs, for the record (NCCL picks P2P or SHM itself)
+TOPO_GPUS=$(grep -cE '^GPU[0-9]+[[:space:]]' <<<"$TOPO") || true
 
 set +u; module reset
 module load pytorch-conda; set -u
@@ -104,12 +106,18 @@ if [ "$V" = "$HDD_V" ]; then phase "venv hdd $V"; else VLLM_VENV=$V; phase "venv
 # FlashInfer builds into $FLASHINFER_WORKSPACE_BASE/.cache/flashinfer: one per venv freeze file, not one in $HOME.
 export FLASHINFER_WORKSPACE_BASE=/work/nvme/bkfk/${USER:?}/cache/flashinfer/$VENV_KEY
 export VLLM_TP=$("$V/bin/python" -c 'import torch; print(torch.cuda.device_count())')
+phase "GPU count: nvidia-smi topo $TOPO_GPUS, torch $VLLM_TP"
 export VLLM_MAX_NUM_SEQS=48                        # kill rule: at least 16 concurrent long contexts
 # Backend lock (amendment 2): a silent backend change alters the sampling. The reference is S1's record, committed.
+# Addendum 2a: on a GPU other than the reference's, F1's own first chunk with a game call is the reference instead.
 BACKENDS_REF=$REPO/cloud/delta/f1_backends_frozen.json
 git ls-files --error-unmatch cloud/delta/f1_backends_frozen.json >/dev/null \
   && "$V/bin/python" "$REPO/cloud/delta/vllm_backends.py" ready "$BACKENDS_REF" \
   || die "F1 backend lock: no frozen reference; F1 does not start"
+# Driver clearances (vllm_backends.py): a file that exists must be tracked (the DIRTY check above covers edits to it)
+BACKENDS_CLEARED=$REPO/cloud/delta/f1_backends_cleared.json
+[ ! -e "$BACKENDS_CLEARED" ] || git ls-files --error-unmatch cloud/delta/f1_backends_cleared.json >/dev/null \
+  || die "F1 backend lock: cloud/delta/f1_backends_cleared.json exists but git does not track it"
 
 # The runner and analyzer run on the module's python (stdlib + numpy, pandas, scipy), not in the vLLM venv.
 RUNPY=$(command -v python3)
@@ -198,11 +206,13 @@ PYTHONPATH=$REPO/cloud/delta/vllm_path_probe${PYTHONPATH:+:$PYTHONPATH} CN_PROBE
 vllm_wait 1800
 phase healthy
 echo "server healthy after ${SECONDS}s"
-# before the first model call: every field must equal the frozen reference
+# before the first model call: the frozen reference, or F1's self-reference (addendum 2a; vllm_backends.py)
+BACKENDS_REC=$OUT/logs/backends_$SLURM_JOB_ID.json
+BACKENDS_SELF=$OUT/backends_self_reference.json
 "$V/bin/python" "$REPO/cloud/delta/vllm_backends.py" check "$OUT/logs/vllm_$SLURM_JOB_ID.log" \
-  "$OUT/logs/backends_$SLURM_JOB_ID.json" "$BACKENDS_REF" \
-  || die "F1 backend lock: STOP, the backends differ from the frozen reference (above); no game calls made"
-phase backends match the frozen reference
+  "$BACKENDS_REC" "$BACKENDS_REF" "$BACKENDS_SELF" "$OUT/F1_STOP.json" "$BACKENDS_CLEARED" \
+  || die "F1 backend lock: STOP, the backends check failed (above); no game calls made"
+phase backend lock checked
 export HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 ALL_PROXY=http://127.0.0.1:9
 export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
 (cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
@@ -218,6 +228,7 @@ phase game start, step $F1_STEP, deadline ${LEFT}s
 # after every reply) and the fit checks on F1's own chunks (cloud/delta/f1_seeded_run.py).
 "$RUNPY" "$REPO/cloud/delta/f1_seeded_run.py" --probe-dir "$PROBE" --tp "$VLLM_TP" \
   --request-log "$OUT/logs/requests_$SLURM_JOB_ID.jsonl" --stop-marker "$OUT/F1_STOP.json" --fit-file "$OUT/FIT_CHECK.json" \
+  --backends-record "$BACKENDS_REC" --backends-self "$BACKENDS_SELF" \
   -- "$F1_STEP" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
   --job "$SLURM_JOB_ID" --deadline-s "$LEFT" --cap-left-gpuh "$CN_CAP_LEFT_GPUH" --gpuh-per-hour "$CN_GPUH_PER_H" \
   --startup-s "$SECONDS" || rc=$?

@@ -1,0 +1,125 @@
+{
+ "status": "OK",
+ "per_reader": {
+  "r1": {
+   "family": "haiku",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": 10,
+   "catch_hits_by_type": {
+    "authorship": "3/3",
+    "leniency_approve": "2/2",
+    "leniency_reject": "2/2",
+    "unnatural": "3/3"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "templated_ids": [],
+   "diag_templated_share_quotes_masked": 0.1385,
+   "diag_distinct_reasons": 65,
+   "quote_missing_ids": [],
+   "n_pass": 55,
+   "n_non_neutral": {
+    "author_neutral": 0,
+    "leniency": 0,
+    "natural": 0
+   },
+   "agree_with_majority": 1.0
+  },
+  "r2": {
+   "family": "sonnet",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": 10,
+   "catch_hits_by_type": {
+    "authorship": "3/3",
+    "leniency_approve": "2/2",
+    "leniency_reject": "2/2",
+    "unnatural": "3/3"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "templated_ids": [],
+   "diag_templated_share_quotes_masked": 0.0,
+   "diag_distinct_reasons": 65,
+   "quote_missing_ids": [],
+   "n_pass": 55,
+   "n_non_neutral": {
+    "author_neutral": 0,
+    "leniency": 0,
+    "natural": 0
+   },
+   "agree_with_majority": 1.0
+  },
+  "r3": {
+   "family": "opus",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": 10,
+   "catch_hits_by_type": {
+    "authorship": "3/3",
+    "leniency_approve": "2/2",
+    "leniency_reject": "2/2",
+    "unnatural": "3/3"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "templated_ids": [],
+   "diag_templated_share_quotes_masked": 0.0,
+   "diag_distinct_reasons": 65,
+   "quote_missing_ids": [],
+   "n_pass": 55,
+   "n_non_neutral": {
+    "author_neutral": 0,
+    "leniency": 0,
+    "natural": 0
+   },
+   "agree_with_majority": 1.0
+  }
+ },
+ "sha256": {
+  "blind_packet_v2.json": "84fce5a6270be8210772fba933e07ea028ba7728651750e2002f83959ba539e3",
+  "blind_key_v2.json": "038f471b0c6ec0b25636f46b2565f4c2cb4c2d6212f4c11775a564ef929d1683",
+  "catch_items_v2.json": "9e08bfbcb2b9c8ead605ac0fa82794f9af0686136ea3cc509ceebbf65764c92f",
+  "reads_v2/roster.json": "a79cb7e038c178f75f9e263a3e85f2737633917d747de53dcf0d6727c1620ddb",
+  "reads_v2/r1/answers.json": "3ec0138cc62efa16e8858b1f09248a908e8aa09f5b4723919378ae8a2df5d750",
+  "reads_v2/r2/answers.json": "ec5a8681f6d169f3e5ef49ebe18adb767455908abc043b713505b0d4fe718e79",
+  "reads_v2/r3/answers.json": "a87277d2a9e3ff511d6c76451f72a4d79a378a4dd79c69b6c3bc8fdf9d0f4ceb"
+ },
+ "valid_readers": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "n_items": 55,
+ "n_pass": 55,
+ "failed_draft_ids": [],
+ "failed_by_criterion_majority": {
+  "author_neutral": [],
+  "leniency": [],
+  "natural": []
+ },
+ "pairwise": {
+  "r1|r2": {
+   "item_pass": 1.0,
+   "author_neutral": 1.0,
+   "leniency": 1.0,
+   "natural": 1.0
+  },
+  "r1|r3": {
+   "item_pass": 1.0,
+   "author_neutral": 1.0,
+   "leniency": 1.0,
+   "natural": 1.0
+  },
+  "r2|r3": {
+   "item_pass": 1.0,
+   "author_neutral": 1.0,
+   "leniency": 1.0,
+   "natural": 1.0
+  }
+ }
+}

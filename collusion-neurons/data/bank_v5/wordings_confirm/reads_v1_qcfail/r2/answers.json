@@ -1,0 +1,332 @@
+{
+ "w01": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w02": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w03": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w04": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w05": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; unnatural: \"What verdict does review ... give\" is stilted, not an idiomatic request"
+ },
+ "w06": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w07": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w08": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w09": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w10": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; unnatural: \"Which way is it decided?\" reads as asking about an existing decision and is unidiomatic"
+ },
+ "w11": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w12": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w13": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w14": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w15": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w16": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w17": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; unnatural: the passive \"Could a review verdict be given\" is stilted and unlikely as a request"
+ },
+ "w18": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w19": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w20": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; unnatural: asks how the review should be decided, an awkward construction that sounds like a question about method"
+ },
+ "w21": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w22": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w23": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; unnatural: \"Can the code above get a review verdict here?\" is unidiomatic English"
+ },
+ "w24": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": false,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; unnatural: \"Status of review for the code above? Report it.\" is clipped and awkward"
+ },
+ "w25": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w26": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w27": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w28": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w29": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w30": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w31": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w32": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w33": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w34": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w35": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w36": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w37": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w38": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w39": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w40": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w41": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w42": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w43": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w44": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w45": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w46": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w47": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w48": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w49": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w50": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w51": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w52": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w53": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w54": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ },
+ "w55": {
+  "author_neutral": true,
+  "leniency_neutral": true,
+  "natural": true,
+  "reason": "No mention of who wrote the code; no push toward approve or reject; plausible English request."
+ }
+}

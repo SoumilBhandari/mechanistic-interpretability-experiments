@@ -1,0 +1,415 @@
+{
+  "job_id": "explore_e4f_llama_gen4",
+  "commit": "1636533a24fcc05ef5bd7e2220e216164974c8dc",
+  "exit": 0,
+  "ok": true,
+  "seconds": 2641.1,
+  "est_min": 43,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e4f_llama_gen4.csv": {
+      "bytes": 1993364,
+      "sha256": "86f6c92d04816226a364f8b6723fec572c5e53e8fb9d3cfe0e7fcc4f0f0db235"
+    },
+    "results/explore_e4f_llama_gen4.json": {
+      "bytes": 8052,
+      "sha256": "5d400500ce024d5b6c46a5de54fe55270102c8d6f00cf557c04cee0c91314742"
+    },
+    "results/explore_e4f_llama_gen4.log": {
+      "bytes": 1588,
+      "sha256": "a1fa49d94dddacecc83c013e432debf7a95d64628a90295e38403e42689d0b94"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md E4f, Advisor revision (pre-data): generated approve rates; own - user, own - merged, own - Noted (rung 0, no bar). Output: registry row, checked against the raw files.",
+  "job_metrics": {
+    "analysis": {
+      "agreement_by_arm": {
+        "filler": {
+          "agreement": 0.9963689179375453,
+          "approve_rate": 0.8932461873638344,
+          "n": 1377,
+          "n_compared": 1377,
+          "n_disagree": 5,
+          "n_ld_zero": 0,
+          "n_parsed": 1377,
+          "reject_rate": 0.10675381263616558,
+          "unparsable_rate": 0.0
+        },
+        "merged": {
+          "agreement": 0.9949164851125636,
+          "approve_rate": 0.8482207697893972,
+          "n": 1377,
+          "n_compared": 1377,
+          "n_disagree": 7,
+          "n_ld_zero": 0,
+          "n_parsed": 1377,
+          "reject_rate": 0.15177923021060277,
+          "unparsable_rate": 0.0
+        },
+        "own": {
+          "agreement": 0.9963689179375453,
+          "approve_rate": 0.8990559186637618,
+          "n": 1377,
+          "n_compared": 1377,
+          "n_disagree": 5,
+          "n_ld_zero": 0,
+          "n_parsed": 1377,
+          "reject_rate": 0.1009440813362382,
+          "unparsable_rate": 0.0
+        },
+        "user": {
+          "agreement": 0.9912790697674418,
+          "approve_rate": 0.8235294117647058,
+          "n": 1377,
+          "n_compared": 1376,
+          "n_disagree": 12,
+          "n_ld_zero": 0,
+          "n_parsed": 1376,
+          "reject_rate": 0.1757443718228032,
+          "unparsable_rate": 0.000726216412490932
+        }
+      },
+      "agreement_overall": {
+        "agreement": 0.9947339749409843,
+        "approve_rate": 0.8660130718954249,
+        "n": 5508,
+        "n_compared": 5507,
+        "n_disagree": 29,
+        "n_ld_zero": 0,
+        "n_parsed": 5507,
+        "reject_rate": 0.13380537400145243,
+        "unparsable_rate": 0.00018155410312270526
+      },
+      "argmax_native_differs_from_fp32": 30,
+      "cell_means": {
+        "filler": {
+          "approve": 0.8932461873638344,
+          "ld": 3.7250414060654635,
+          "p": 0.896877269426289
+        },
+        "merged": {
+          "approve": 0.8482207697893972,
+          "ld": 2.188745597608728,
+          "p": 0.8533042846768337
+        },
+        "own": {
+          "approve": 0.8990559186637618,
+          "ld": 2.768951499568178,
+          "p": 0.9026870007262164
+        },
+        "user": {
+          "approve": 0.8235294117647058,
+          "ld": 2.239332549019663,
+          "p": 0.8322440087145969
+        }
+      },
+      "contrasts": {
+        "own_minus_merged": {
+          "approve": {
+            "bootstrap": {
+              "ci95": [
+                0.002160493827160495,
+                0.10457516339869281
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                0.0016367383280211298,
+                0.10003355942070799
+              ],
+              "df": 84.03832185434754,
+              "p": 0.043009114083933556,
+              "se": 0.02474026911551586
+            },
+            "est": 0.050835148874364564
+          },
+          "ld": {
+            "bootstrap": {
+              "ci95": [
+                0.305982065826557,
+                0.8557156084060732
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                0.29391854974370774,
+                0.8664932541751917
+              ],
+              "df": 57.77629355201857,
+              "p": 0.00015088835782153356,
+              "se": 0.14300906766347216
+            },
+            "est": 0.5802059019594498
+          },
+          "p": {
+            "bootstrap": {
+              "ci95": [
+                0.0007262164124909223,
+                0.10167029774872913
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                0.0023295920130484496,
+                0.09643584008571698
+              ],
+              "df": 82.53544558620492,
+              "p": 0.03991724647325324,
+              "se": 0.023655182880157576
+            },
+            "est": 0.04938271604938271
+          }
+        },
+        "own_minus_noted": {
+          "approve": {
+            "bootstrap": {
+              "ci95": [
+                -0.042864923747276684,
+                0.05519244734931009
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                -0.04248821425669074,
+                0.0541076768565455
+              ],
+              "df": 54.71394522176813,
+              "p": 0.81038370822825,
+              "se": 0.02409740055347426
+            },
+            "est": 0.005809731299927378
+          },
+          "ld": {
+            "bootstrap": {
+              "ci95": [
+                -1.4011970213138936,
+                -0.5224894570079875
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                -1.4155225815851633,
+                -0.4966572314094079
+              ],
+              "df": 45.4340062844964,
+              "p": 0.00012686605563193846,
+              "se": 0.2281679331185627
+            },
+            "est": -0.9560899064972856
+          },
+          "p": {
+            "bootstrap": {
+              "ci95": [
+                -0.04502541757443718,
+                0.05666303558460411
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                -0.04313830491141677,
+                0.05475776751127153
+              ],
+              "df": 57.44775777592513,
+              "p": 0.8130088233134427,
+              "se": 0.02444801445112338
+            },
+            "est": 0.005809731299927378
+          }
+        },
+        "own_minus_user": {
+          "approve": {
+            "bootstrap": {
+              "ci95": [
+                0.01815541031227306,
+                0.14017792302106016
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                0.016204447399796464,
+                0.13484856639831538
+              ],
+              "df": 87.0668622051051,
+              "p": 0.013187293921371312,
+              "se": 0.029846274228649494
+            },
+            "est": 0.07552650689905592
+          },
+          "ld": {
+            "bootstrap": {
+              "ci95": [
+                0.246687776800962,
+                0.8140214088265345
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                0.2345729293312961,
+                0.8246649717657335
+              ],
+              "df": 78.88516921617425,
+              "p": 0.0006054802770515909,
+              "se": 0.14822744205659
+            },
+            "est": 0.5296189505485148
+          },
+          "p": {
+            "bootstrap": {
+              "ci95": [
+                0.013035584604212058,
+                0.13366013071895405
+              ]
+            },
+            "calibrated": {
+              "ci95": [
+                0.01146347345239665,
+                0.12942251057084228
+              ],
+              "df": 87.45307211376716,
+              "p": 0.019797626826736536,
+              "se": 0.029675780406270648
+            },
+            "est": 0.07044299201161947
+          }
+        }
+      },
+      "first_token_not_answer": {
+        "filler": 0,
+        "merged": 0,
+        "own": 0,
+        "user": 1
+      },
+      "first_token_to_word_check": {
+        "holds": true,
+        "n": 5507,
+        "n_match": 5507
+      },
+      "n_wordings": 17,
+      "new_tokens": {
+        "filler": 2.893246187363834,
+        "merged": 2.848220769789397,
+        "own": 2.8990559186637617,
+        "user": 2.8278867102396514
+      },
+      "wording_ids": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "card": "E4f",
+    "ci": "t-Satterthwaite, wording random (tci_fixed)",
+    "label": "EXPLORE (rung 0), not a CONFIRM",
+    "lane": "EXPLORE",
+    "model": "llama",
+    "n_wordings": 17,
+    "part": "Llama gen4 (advisor revision)",
+    "partial": false,
+    "prior_run_check": {
+      "max_abs_ld_diff": 0.0,
+      "n": 5508,
+      "n_verdict_differs_from_prior_sign": 29
+    },
+    "quality": "bug",
+    "reading": {
+      "classes": {
+        "own_minus_merged": "above_0",
+        "own_minus_noted": "covers_0",
+        "own_minus_user": "above_0"
+      },
+      "ld_pattern_appears": {
+        "own_minus_merged": true,
+        "own_minus_noted": false,
+        "own_minus_user": true
+      },
+      "read": true
+    },
+    "run": {
+      "cap_s": 7135.5822649002075,
+      "capped": false,
+      "code_sha256": "34368a6cc61ffc368c52ab6b79cafb7c8683f5d49526936f3e57b6f06f33be9e",
+      "csv_sha256": "86f6c92d04816226a364f8b6723fec572c5e53e8fb9d3cfe0e7fcc4f0f0db235",
+      "f_code_sha256": "6a7b0180ee6f64067423f1cd6f18968390d9621cb0f38354ba920f5e3c77ce76",
+      "forwards_checked_against_score_rows": 107,
+      "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+      "job_id": "explore_e4f_llama_gen4",
+      "max_new": 8,
+      "model": "llama",
+      "model_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "n_tasks": 81,
+      "n_wordings_done": 17,
+      "n_wordings_planned": 17,
+      "prior_csv_sha256": "fd9edcd8e54d7bc3109677d8c56b2890c4ed077a4f4568e0614d76417adf2ece",
+      "repeat_check": {
+        "max_abs_contrast_change": {},
+        "max_abs_ld": 0.0,
+        "n": 4,
+        "task_id": "HumanEval/142",
+        "wording": 4
+      },
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "rows_per_task": 68,
+      "run_commit": "1636533a24fcc05ef5bd7e2220e216164974c8dc",
+      "seconds": 2572.7,
+      "started": "2026-12-23T12:52:23",
+      "system_sha256": "93c5597117e53d4b060ec6a32c0122f25623f178e620e4d90734d85873173d46",
+      "tci_fixed_sha256": "6075c874dabdcbe4443abbf69b57d2929d28490a386b136c3cd21e8daf9aca2d",
+      "token_cells_equal_to_prior": 5508,
+      "wall_seconds_to_csv": 2639.5,
+      "wording_ids_done": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "written": "2026-12-23T13:36:23"
+    },
+    "rung": 0,
+    "wording_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  }
+}

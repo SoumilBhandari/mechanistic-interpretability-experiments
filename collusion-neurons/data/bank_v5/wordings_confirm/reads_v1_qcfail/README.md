@@ -1,0 +1,4 @@
+# Blind read v1: QC FAIL (main, 2026-12-23 13:26 EST)
+Readers: r1 = claude-haiku-5-5 (general-purpose), r2 = claude-sonnet-5-6 (general-purpose), r3 = opus-critic (claude-opus-5-6). Each worked in its own isolated folder with only the packet and the instructions.
+Not used for selection: the read did not discriminate. 0 of 165 neutrality judgments failed across the 3 readers. Reasons were templated: r1 had 3 distinct reasons over 55 items (53 identical), r2 had 7 (49 identical), r3 had 25 (31 identical). r2 finished in ~12 s via a script. The writers themselves flagged several drafts as possibly strict-leaning or unnatural (b18, b24, a 'weigh up' phrasing), and no reader caught them. Pass counts: r1 54, r2 49, r3 52 (all failures on naturalness).
+Next: a v2 read with planted catch items and item-specific reasons (advisor ruling pending).

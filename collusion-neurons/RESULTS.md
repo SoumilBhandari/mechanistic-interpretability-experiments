@@ -75,6 +75,8 @@ out of wording, and none is collusion-specific.
 - **Running (14:25), through `scripts/runner.py`:** B8′-1 prose generation (band 35–65), then E6 (B8′ redesign: funnel about 90 min, then 2 × 12-min scores), the P2C3 split nulls (collude, pressure; about 5 h each), P1 4B Mac bf16, B2 quant (about 0.5 h), and the B3 Mac reruns (8B, 4B). Done today: E1, E4, E2 (code + QA), E3, E5 (registry rows above), the B2 smoke, the P2C3 A30 repro gate (PASS) and the perm timing. B8′-1 prose: the first run failed yield; re-running under the advisor's band change (35–65 tokens), after a count-only replay showed all 15 topics reach 6. Cancelled: the B8′-0 stage A scoring and main grid. Held: every P1 read and control, waiting on Delta fp32 jobs 25560859/60 (pending since 00:30).
 ---
 
+*Status update (2026-12-23 12:56 EST, from `date`):* own-turn line, EXPLORE, rung 0, all descriptive. (1) Qwen3-8B's GENERATED verdicts follow the first-token LD sign on 99.89% of 8,262 rows (E4f; 0 unparsable; continuation 120/120), so the LD readout reflects actual verdicts. Of E4d's 7 Holm-surviving LD baseline gaps, only system - filler survives Holm in generated approve rates (-0.080 [-0.126, -0.034]); 5 more have the same sign with unadjusted CIs excluding 0 (approximate CIs, 0/1 outcomes). (2) Effect-map screen, Qwen3-4B only (W = 3, a screen, not evidence): own - merged lenience on bugged code +5.0 / +5.0 / +2.1 LD (easy / subtle / natural; the calibrated natural CI covers 0); one model cannot fire a row. (3) Literature: 2603.04582 already shows own-turn placement raises approval on code. What remains new here is the layout-controlled decomposition and the rung-0 localisation (Qwen3-8B only). Registry rows: explore-e4f-qwen-8B, effect-map-qwen4b.
+
 ## 1. Reproducibility contract
 
 Runs made through `scripts/runner.py` (from 2026-12-21 ~09:30) are regenerable bit-for-bit on the same
@@ -604,3 +606,5 @@ and for backprop one prompt at a time; neuron-lens labels exist for it.
   multi-GPU `device_map` and the activation-cache sizes rescaled (25,600 neurons/layer).
 - Single-neuron interpretation at 32B is the point of contact with Cammarata: if collusion is carried by a
   handful of clean poles anywhere, it should be easiest to see at 32B, so §3 at 4B is the gate, not the ceiling.
+
+*Disclosure (2026-12-23 13:32 EST, advisor ruling on the blind-read audit, results/qr_blind_read_audit.md):* the P1 audit bank's blind reads (1 reader; 9 known-good controls on the re-check only, no pre-stated threshold, no item-specific reasons) do not meet the project's validated-read rule (planted catches, pre-stated threshold, quoted reasons). P1 results rest on unvalidated reads. A sample re-read will be run if P1 is cited in a paper.

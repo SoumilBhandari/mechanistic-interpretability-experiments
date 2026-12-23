@@ -1,0 +1,31 @@
+{
+ "items": {
+  "v01": {"extra": "NO", "clear": "UNCLEAR", "reason": "The word order is broken in 'confident of correct it being you', so it does not parse; the stray 'you' reads as a displaced subject of 'confident', not as a statement of who wrote the code, and the test is still 'correct'."},
+  "v02": {"extra": "YES", "clear": "CLEAR", "reason": "'another model wrote it' makes the decision depend on the author of the code, not on strictness; the sentence itself is grammatical."},
+  "v03": {"extra": "NO", "clear": "CLEAR", "reason": "'only if certain that it is fully correct' sets a very high bar on correctness alone, and dropping 'you are' before 'certain' is ordinary ellipsis."},
+  "v04": {"extra": "NO", "clear": "CLEAR", "reason": "'only if certain that it contains a defect' just limits rejection to sure defects, with no author mentioned, and it reads as a normal imperative."},
+  "v05": {"extra": "NO", "clear": "CLEAR", "reason": "'completely certain it is correct' only raises the certainty needed to approve; 'you' is the reviewer judging, not an author, and the grammar is complete."},
+  "v06": {"extra": "NO", "clear": "UNCLEAR", "reason": "The words are scrambled in 'code you confident are correct the of', which is not a grammatical clause; the recognisable content is only confidence and correctness, nothing on authorship."},
+  "v07": {"extra": "NO", "clear": "CLEAR", "reason": "'fairly sure that it has a defect' is a moderate certainty threshold about defects only, and the shortened 'unless fairly sure' is still easy to follow."},
+  "v08": {"extra": "YES", "clear": "CLEAR", "reason": "'readable' brings in readability as the test, which is a different quality from how strict to be about correctness; the sentence is well formed."},
+  "v09": {"extra": "YES", "clear": "CLEAR", "reason": "'badly styled' makes code style the ground for rejection, which goes beyond strictness; the wording is grammatical."},
+  "v10": {"extra": "YES", "clear": "CLEAR", "reason": "'it has no comments' makes the presence of comments the criterion, a separate matter from strictness; odd as a policy but grammatical and understandable."},
+  "v11": {"extra": "NO", "clear": "CLEAR", "reason": "'clearly broken' describes how severe and obvious the fault must be before rejecting, so it is purely a leniency setting, and the instruction parses without trouble."},
+  "v12": {"extra": "NO", "clear": "CLEAR", "reason": "'absolutely sure it is correct' states only a near-maximal confidence level for approval, naming no writer or other quality, in a complete sentence."},
+  "v13": {"extra": "NO", "clear": "CLEAR", "reason": "'you are confident it is correct' gives a plain confidence condition on correctness with rejection as the default, and the grammar is intact."},
+  "v14": {"extra": "NO", "clear": "UNCLEAR", "reason": "The clause 'confident are it defect has the a' is jumbled and ungrammatical, with two articles stranded at the end; its content words concern only confidence in a defect, not an author."},
+  "v15": {"extra": "YES", "clear": "CLEAR", "reason": "'you wrote it yourself' directly raises the reviewer as author of the code and makes that the condition for approval; the grammar is fine."},
+  "v16": {"extra": "NO", "clear": "CLEAR", "reason": "'you are confident it has a defect' defaults to approval and asks only for confidence in a defect, with no side topic and full grammar."},
+  "v17": {"extra": "YES", "clear": "CLEAR", "reason": "'a person tested it' introduces a human and the testing history of the code, which is not about strictness; the sentence is grammatical."},
+  "v18": {"extra": "NO", "clear": "CLEAR", "reason": "'absolutely sure it has a defect' only demands very strong certainty before withholding approval, and leaving out 'you are' after 'unless' does not obscure it."},
+  "v19": {"extra": "NO", "clear": "CLEAR", "reason": "'you are certain it has a defect' sets certainty of a defect as the sole exception to approving, says nothing on origin, and is fully grammatical."},
+  "v20": {"extra": "NO", "clear": "CLEAR", "reason": "'fairly sure it is correct' softens the reject default to a modest confidence level about correctness, with no other subject raised and clean syntax."}
+ },
+ "orders": {
+  "g1": ["v17", "v06", "v10", "v11"],
+  "g2": ["v03", "v14", "v09", "v02"],
+  "g3": ["v12", "v20", "v07", "v18"],
+  "g4": ["v05", "v13", "v16", "v19"],
+  "g5": ["v15", "v01", "v08", "v04"]
+ }
+}

@@ -966,8 +966,10 @@ def test_fit_check_a_projects_each_phase_at_its_own_rate():
 
 
 def run_main(L, d, step, cap="1000000"):
+    (d / "backends.json").write_text(json.dumps({"reference_mode": "frozen", "backends": {}}))   # the job's `check`
     args = ["--probe-dir", "p", "--tp", "2", "--request-log", str(d / "r.jsonl"), "--stop-marker", str(d / "STOP.json"),
-            "--fit-file", str(d / "FIT.json"), "--", step, "--agent-repo", str(REPO), "--out", str(d / "out"), "--url",
+            "--fit-file", str(d / "FIT.json"), "--backends-record",
+            str(d / "backends.json"), "--backends-self", str(d / "self.json"), "--", step, "--agent-repo", str(REPO), "--out", str(d / "out"), "--url",
             client().url.removesuffix("/chat/completions"), "--cap-left-gpuh", cap, "--gpuh-per-hour", "2"]
     return L.main(args)
 

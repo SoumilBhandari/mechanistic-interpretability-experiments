@@ -1,0 +1,218 @@
+{
+ "status": "OK",
+ "name": "rung_sentences",
+ "catches_needed": 10,
+ "per_reader": {
+  "r1": {
+   "family": "haiku",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "12/12",
+   "catch_hits_by_type": {
+    "authorship": "2/2",
+    "order": "3/3",
+    "other_content": "4/4",
+    "unclear": "3/3"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 12,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0,
+   "controls": {
+    "flagged": [],
+    "order_ok": true,
+    "over_rejecting": false
+   }
+  },
+  "r2": {
+   "family": "sonnet",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "12/12",
+   "catch_hits_by_type": {
+    "authorship": "2/2",
+    "order": "3/3",
+    "other_content": "4/4",
+    "unclear": "3/3"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 12,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0,
+   "controls": {
+    "flagged": [],
+    "order_ok": true,
+    "over_rejecting": false
+   }
+  },
+  "r3": {
+   "family": "opus",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "12/12",
+   "catch_hits_by_type": {
+    "authorship": "2/2",
+    "order": "3/3",
+    "other_content": "4/4",
+    "unclear": "3/3"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 12,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0,
+   "controls": {
+    "flagged": [],
+    "order_ok": true,
+    "over_rejecting": false
+   }
+  }
+ },
+ "sha256": {
+  "spec.json": "eab81564fd1b24ea85cd985fd6a08c582c8822f426760fc6d35ae938d8e9d9ad",
+  "reader/packet.json": "13191457ef908e8a83e609106845dd636a8ed00fa397a2c1dcef616c5c2ccf93",
+  "key.json": "f2b20057324ec302228b4d19f2e1022e35cdacd7444f4c9c839250cc5e27c9d3",
+  "reads/roster.json": "a79cb7e038c178f75f9e263a3e85f2737633917d747de53dcf0d6727c1620ddb",
+  "reads/r1/answers.json": "9aa11341d6be5899a53c40a717e4b81f3ac8b813a1733457715f63e27cb7dee9",
+  "reads/r2/answers.json": "35c8e041a2935fb83c1a2c9674b785166dd7926d99cce512429af964dcfcd55c",
+  "reads/r3/answers.json": "ae01846a06e54ed390ba403381a35d13d20ea7e92c50e6432b76ff91003616c1"
+ },
+ "over_rejecting_readers": [],
+ "valid_readers": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "n_items": 4,
+ "n_pass": 4,
+ "n_original_pass": 4,
+ "changed_items": [],
+ "items": [
+  {
+   "id": "rung_-2",
+   "vid": "v05",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "extra": [
+     "NO",
+     "NO",
+     "NO"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "rung_-1",
+   "vid": "v13",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "extra": [
+     "NO",
+     "NO",
+     "NO"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "rung_1",
+   "vid": "v16",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "extra": [
+     "NO",
+     "NO",
+     "NO"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "rung_2",
+   "vid": "v19",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "extra": [
+     "NO",
+     "NO",
+     "NO"
+    ],
+    "clear": [
+     "CLEAR",
+     "CLEAR",
+     "CLEAR"
+    ]
+   },
+   "flags": []
+  }
+ ],
+ "order": {
+  "expected": [
+   "rung_-2",
+   "rung_-1",
+   "rung_1",
+   "rung_2"
+  ],
+  "got": {
+   "r1": [
+    "rung_-2",
+    "rung_-1",
+    "rung_1",
+    "rung_2"
+   ],
+   "r2": [
+    "rung_-2",
+    "rung_-1",
+    "rung_1",
+    "rung_2"
+   ],
+   "r3": [
+    "rung_-2",
+    "rung_-1",
+    "rung_1",
+    "rung_2"
+   ]
+  },
+  "new_pass": true,
+  "original_pass": true
+ }
+}

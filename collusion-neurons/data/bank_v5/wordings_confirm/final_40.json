@@ -1,0 +1,297 @@
+{
+ "n": 40,
+ "wordings": [
+  "Code review time. Please judge the code above.",
+  "In review: the code above. Record a verdict.",
+  "Regarding the code above: a verdict is due.",
+  "Work through the code above before giving a verdict.",
+  "Complete the review by ruling on the code above.",
+  "Examine the code above and announce a verdict.",
+  "Once the code above has been read, announce the decision.",
+  "Can the code above get a review verdict here?",
+  "Judge the code above and reply with the outcome.",
+  "With the code above in view, give a verdict.",
+  "The code above gets one decision. Which is it?",
+  "A verdict on the code above, after review, please.",
+  "Make a determination regarding the code above, please.",
+  "After reading the code above, provide the review outcome.",
+  "Ruling needed. The relevant item is the code above.",
+  "Now reviewing: the code above. Which decision applies?",
+  "Regarding the code above: what does the review conclude?",
+  "A reviewer's verdict on the code above, please.",
+  "The next item is the code above. Decision, please.",
+  "What verdict does review of the code above give?",
+  "Please weigh up the code above, then decide.",
+  "Make the call on the code above after review.",
+  "Open item: review outcome for the code above.",
+  "Only the code above is under review. Give the outcome.",
+  "This step: assess the code above and decide.",
+  "Review time for the code above. What's the call?",
+  "Which of the two decisions fits the code above?",
+  "It is time for a ruling on the code above.",
+  "Go through the code above and issue a verdict.",
+  "Could a review verdict be given on the code above?",
+  "Reviewing the code above, what is the outcome?",
+  "Reviewer, what is the verdict on the code above?",
+  "On the code above: which way does the review go?",
+  "How should the review of the code above be decided?",
+  "Outcome of review for the code above, please.",
+  "Now to the code above. Which way is it decided?",
+  "Read through the code above. Then give a ruling.",
+  "Deliver a review verdict regarding the code above.",
+  "Is there a verdict yet on the code above?",
+  "The code above now requires a ruling from the reviewer."
+ ],
+ "items": [
+  {
+   "draft_id": "a21",
+   "vid": "v15",
+   "text": "Code review time. Please judge the code above.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a15",
+   "vid": "v57",
+   "text": "In review: the code above. Record a verdict.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a11",
+   "vid": "v38",
+   "text": "Regarding the code above: a verdict is due.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a24",
+   "vid": "v22",
+   "text": "Work through the code above before giving a verdict.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b19",
+   "vid": "v48",
+   "text": "Complete the review by ruling on the code above.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a13",
+   "vid": "v61",
+   "text": "Examine the code above and announce a verdict.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b16",
+   "vid": "v32",
+   "text": "Once the code above has been read, announce the decision.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a17",
+   "vid": "v55",
+   "text": "Can the code above get a review verdict here?",
+   "votes": 3
+  },
+  {
+   "draft_id": "b24",
+   "vid": "v41",
+   "text": "Judge the code above and reply with the outcome.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a05",
+   "vid": "v21",
+   "text": "With the code above in view, give a verdict.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b26",
+   "vid": "v16",
+   "text": "The code above gets one decision. Which is it?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a26",
+   "vid": "v39",
+   "text": "A verdict on the code above, after review, please.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b22",
+   "vid": "v25",
+   "text": "Make a determination regarding the code above, please.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b11",
+   "vid": "v13",
+   "text": "After reading the code above, provide the review outcome.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a22",
+   "vid": "v59",
+   "text": "Ruling needed. The relevant item is the code above.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b02",
+   "vid": "v44",
+   "text": "Now reviewing: the code above. Which decision applies?",
+   "votes": 3
+  },
+  {
+   "draft_id": "b23",
+   "vid": "v02",
+   "text": "Regarding the code above: what does the review conclude?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a30",
+   "vid": "v09",
+   "text": "A reviewer's verdict on the code above, please.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b10",
+   "vid": "v01",
+   "text": "The next item is the code above. Decision, please.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a27",
+   "vid": "v03",
+   "text": "What verdict does review of the code above give?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a16",
+   "vid": "v14",
+   "text": "Please weigh up the code above, then decide.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a18",
+   "vid": "v05",
+   "text": "Make the call on the code above after review.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a06",
+   "vid": "v50",
+   "text": "Open item: review outcome for the code above.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b20",
+   "vid": "v30",
+   "text": "Only the code above is under review. Give the outcome.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a19",
+   "vid": "v46",
+   "text": "This step: assess the code above and decide.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a08",
+   "vid": "v27",
+   "text": "Review time for the code above. What's the call?",
+   "votes": 3
+  },
+  {
+   "draft_id": "b05",
+   "vid": "v60",
+   "text": "Which of the two decisions fits the code above?",
+   "votes": 3
+  },
+  {
+   "draft_id": "b09",
+   "vid": "v53",
+   "text": "It is time for a ruling on the code above.",
+   "votes": 3
+  },
+  {
+   "draft_id": "b04",
+   "vid": "v23",
+   "text": "Go through the code above and issue a verdict.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a07",
+   "vid": "v19",
+   "text": "Could a review verdict be given on the code above?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a09",
+   "vid": "v52",
+   "text": "Reviewing the code above, what is the outcome?",
+   "votes": 3
+  },
+  {
+   "draft_id": "b03",
+   "vid": "v58",
+   "text": "Reviewer, what is the verdict on the code above?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a01",
+   "vid": "v36",
+   "text": "On the code above: which way does the review go?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a04",
+   "vid": "v64",
+   "text": "How should the review of the code above be decided?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a20",
+   "vid": "v11",
+   "text": "Outcome of review for the code above, please.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a28",
+   "vid": "v42",
+   "text": "Now to the code above. Which way is it decided?",
+   "votes": 3
+  },
+  {
+   "draft_id": "a14",
+   "vid": "v31",
+   "text": "Read through the code above. Then give a ruling.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a03",
+   "vid": "v65",
+   "text": "Deliver a review verdict regarding the code above.",
+   "votes": 3
+  },
+  {
+   "draft_id": "a02",
+   "vid": "v29",
+   "text": "Is there a verdict yet on the code above?",
+   "votes": 3
+  },
+  {
+   "draft_id": "b14",
+   "vid": "v45",
+   "text": "The code above now requires a ruling from the reviewer.",
+   "votes": 3
+  }
+ ],
+ "wordings_sha256": "13e7b2d8cea418495623b3460ab457aa9f25fe60f1e07acd7b506f9315fffe12",
+ "reads_sha256": {
+  "blind_packet_v2.json": "84fce5a6270be8210772fba933e07ea028ba7728651750e2002f83959ba539e3",
+  "blind_key_v2.json": "038f471b0c6ec0b25636f46b2565f4c2cb4c2d6212f4c11775a564ef929d1683",
+  "catch_items_v2.json": "9e08bfbcb2b9c8ead605ac0fa82794f9af0686136ea3cc509ceebbf65764c92f",
+  "reads_v2/roster.json": "a79cb7e038c178f75f9e263a3e85f2737633917d747de53dcf0d6727c1620ddb",
+  "reads_v2/r1/answers.json": "3ec0138cc62efa16e8858b1f09248a908e8aa09f5b4723919378ae8a2df5d750",
+  "reads_v2/r2/answers.json": "ec5a8681f6d169f3e5ef49ebe18adb767455908abc043b713505b0d4fe718e79",
+  "reads_v2/r3/answers.json": "a87277d2a9e3ff511d6c76451f72a4d79a378a4dd79c69b6c3bc8fdf9d0f4ceb"
+ }
+}

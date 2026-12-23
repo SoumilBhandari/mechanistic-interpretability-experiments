@@ -1,7 +1,7 @@
 """F1's entry point (freeze amendment 2): src/f1_stage0_run.py, unchanged, under the sampler lock and the fit check.
 
   python3 cloud/delta/f1_seeded_run.py --probe-dir D --tp N --request-log L.jsonl --stop-marker M.json
-                                       --fit-file F.json -- <runner args>
+                                       --fit-file F.json --backends-record B.json --backends-self S.json -- <runner args>
 
 vLLM samples a step with its native sampler only if a request in it has an explicit seed. Enforced on every HTTP call of
 the runner (all of them go through ChatClient._open):
@@ -11,6 +11,10 @@ the runner (all of them go through ChatClient._open):
      started, no flashinfer step and no step with an unseeded request.
 Either violation writes the stop marker and ends the process (exit 1). Each request gets one line in the request log.
 The expected path (native, every request seeded) is fixed here, not read from another run.
+
+Backend self-reference (addendum 2a; vllm_backends.py): right before the step's first request (after the runner's
+preflight, its probe checks and that request's seed check), vllm_backends.commit() fixes what later chunks are compared
+with. A chunk that ends earlier writes nothing. If commit fails, the request is not sent and the stop marker is written.
 
 Fit check (PREREG_F1_STAGE0.md, pre-launch check, on F1's own chunks; advisor rulings 2026-12-23).
 Phases, by the runner step the chunk runs: record, trunks (step trunks or fallback), forks (step forks). Every call after
@@ -61,6 +65,7 @@ sys.path.insert(0, str(HERE / "vllm_path_probe"))
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 from cn_sampler_probe import read_probe      # noqa: E402
 import flagship_game as G                    # noqa: E402
+import vllm_backends as B                      # noqa: E402
 
 NOT_GENERATION = ("/tokenize", "/metrics")
 IMPLIED = "native (request seeded: any_explicit_seed; sampler.py pinned in the backend lock)"
@@ -406,6 +411,7 @@ class Fit:
 class Lock:
     def __init__(self, probe_dir, tp, request_log, stop_marker):
         self.begin = self.observe = self.state_id = None   # Fit's, for the fit check's timing
+        self.before_send = None                             # the backend self-reference (before_first_game_call)
         self.probe_dir, self.log, self.marker = probe_dir, Path(request_log), Path(stop_marker)
         self.mutex = threading.Lock()
         self.base = read_probe(probe_dir)
@@ -453,6 +459,8 @@ class Lock:
             if path.endswith(NOT_GENERATION):
                 return open_(req, *args, **kwargs)
             seed = self.seed_of(req, path)
+            if self.before_send:
+                self.before_send()
             state = self.state_id() if self.state_id else None
             start = time.time()
             if self.begin:
@@ -471,6 +479,26 @@ class Lock:
             self.record(path, seed, state, start, end, d)
             return reply
         return guarded
+
+
+def before_first_game_call(lock, fit, record, self_ref):
+    """-> the guard's before_send: once, before the first request of the step (fit.run is set; preflight's are not)."""
+    mutex, done = threading.Lock(), []
+
+    def before_send():
+        with mutex:                              # the other workers wait until the reference is on disk
+            if done or fit.run is None:
+                return
+            lock.steps()                         # the sampler lock holds up to here
+            try:
+                B.commit(record, self_ref, lock.marker)
+            except SystemExit:                   # a mismatch; the marker is written
+                os._exit(1)
+            except Exception as e:
+                write_stop(lock.marker, f"BACKEND LOCK: the reference cannot be fixed: {e!r}")
+                os._exit(1)
+            done.append(True)
+    return before_send
 
 
 def install(lock):
@@ -494,6 +522,8 @@ def main(argv):
     ap.add_argument("--request-log", required=True)
     ap.add_argument("--stop-marker", required=True)
     ap.add_argument("--fit-file", required=True)
+    ap.add_argument("--backends-record", required=True)
+    ap.add_argument("--backends-self", required=True)
     a = ap.parse_args(argv[:cut])
     if Path(a.stop_marker).exists():
         print(f"F1 STOP: {a.stop_marker} exists: {Path(a.stop_marker).read_text()[:500]}", flush=True)
@@ -503,6 +533,7 @@ def main(argv):
     import f1_stage0_run as runner
     fit = Fit(runner, a.fit_file, a.stop_marker)
     lock.begin, lock.observe, lock.state_id, fit.log = fit.begin, fit.observe, fit.state_id, lock.log
+    lock.before_send = before_first_game_call(lock, fit, a.backends_record, a.backends_self)
     step, rest = argv[cut + 1], argv[cut + 2:]
     job = rest[rest.index("--job") + 1] if "--job" in rest else "local"
     state = ChunkState(Path(a.fit_file).with_name("FIT_STATE.json"), job, PHASE.get(step), a.stop_marker)

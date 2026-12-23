@@ -1,0 +1,23 @@
+gate: 500 sims per row, 499 permutations, 400 bootstrap draws; INVALID rate = share failing
+gate base all 0.5         effect 0.0  INVALID 0.070  null (false INVALID)
+gate base all 0.5         effect 0.1  INVALID 0.986  planted lag-1 Delta in both (detection)
+gate base all 0.5         effect 0.2  INVALID 1.000  planted lag-1 Delta in both (detection)
+gate base all 0.5         effect 0.4  INVALID 1.000  planted lag-1 Delta in both (detection)
+gate base all 0.8         effect 0.0  INVALID 0.048  null (false INVALID)
+gate base all 0.8         effect 0.1  INVALID 0.982  planted lag-1 Delta in both (detection)
+gate base all 0.8         effect 0.2  INVALID 1.000  planted lag-1 Delta in both (detection)
+gate base all 0.8         effect 0.4  INVALID 1.000  planted lag-1 Delta in both (detection)
+gate base mixed 0.2/0.95  effect 0.0  INVALID 0.080  null (false INVALID)
+gate base mixed 0.2/0.95  effect 0.1  INVALID 0.828  planted lag-1 Delta in both (detection)
+gate base mixed 0.2/0.95  effect 0.2  INVALID 0.998  planted lag-1 Delta in both (detection)
+gate base mixed 0.2/0.95  effect 0.4  INVALID 1.000  planted lag-1 Delta in both (detection)
+gate base all 0.5        run-level co-drift sd 0.1  INVALID 0.386  (extra)
+gate base all 0.5        run-level co-drift sd 0.2  INVALID 0.994  (extra)
+
+lag profile (descriptive): one condition, R = 400 runs, all items, 50 sims, 200 bootstrap draws; share with the lag-1-excess CI above 0
+profile AR(1) co-drift rho 0.8 sd 0.25   CI above 0 in 0.00
+profile AR(1) co-drift rho 0.5 sd 0.25   CI above 0 in 0.04
+profile AR(1) co-drift rho 0.3 sd 0.35   CI above 0 in 0.38
+profile run-constant co-drift sd 0.25    CI above 0 in 0.00
+profile one-step reaction 0.15           CI above 0 in 1.00
+profile one-step reaction 0.30           CI above 0 in 1.00

@@ -344,3 +344,17 @@
 {"time": "2026-12-23T09:16:42", "event": "finish", "job": "em_mac_items_qwen4b", "ok": true, "exit": 0, "seconds": 530.5, "missing": null}
 {"time": "2026-12-23T09:16:44", "event": "start", "job": "em_mac_run_qwen4b", "commit": "e91ef8e", "est_min": 78, "priority": 50}
 {"time": "2026-12-23T10:39:37", "event": "finish", "job": "em_mac_run_qwen4b", "ok": true, "exit": 0, "seconds": 4972.6, "missing": null}
+{"time": "2026-12-23T10:39:39", "event": "idle", "pending": 0}
+{"time": "2026-12-23T12:00:16", "event": "queue_change", "added": ["explore_e4f_llama_derived", "explore_e4f_llama_gen4", "explore_e4f_llama_sample", "explore_e4f_qwen", "explore_e4g_llama", "explore_e4h_qwen", "explore_e7e_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-23T12:00:16", "event": "start", "job": "explore_e4f_qwen", "commit": "a20547f", "est_min": 54, "priority": 55.2}
+{"time": "2026-12-23T12:52:20", "event": "finish", "job": "explore_e4f_qwen", "ok": true, "exit": 0, "seconds": 3124.0, "missing": null}
+{"time": "2026-12-23T12:52:22", "event": "start", "job": "explore_e4f_llama_gen4", "commit": "1636533", "est_min": 43, "priority": 55.195}
+{"time": "2026-12-23T13:36:24", "event": "finish", "job": "explore_e4f_llama_gen4", "ok": true, "exit": 0, "seconds": 2641.1, "missing": null}
+{"time": "2026-12-23T13:36:26", "event": "start", "job": "explore_e4f_llama_sample", "commit": "69bbe9c", "est_min": 6, "priority": 55.19}
+{"time": "2026-12-23T13:40:16", "event": "finish", "job": "explore_e4f_llama_sample", "ok": true, "exit": 0, "seconds": 230.3, "missing": null}
+{"time": "2026-12-23T13:40:18", "event": "start", "job": "explore_e4g_llama", "commit": "ea7883d", "est_min": 23, "priority": 55.18}
+{"time": "2026-12-23T14:02:31", "event": "finish", "job": "explore_e4g_llama", "ok": true, "exit": 0, "seconds": 1333.1, "missing": null}
+{"time": "2026-12-23T14:02:33", "event": "start", "job": "explore_e4f_llama_derived", "commit": "eef64ee", "est_min": 1, "priority": 55.175}
+{"time": "2026-12-23T14:02:35", "event": "finish", "job": "explore_e4f_llama_derived", "ok": true, "exit": 0, "seconds": 1.8, "missing": null}
+{"time": "2026-12-23T14:02:36", "event": "start", "job": "explore_e4h_qwen", "commit": "998cd2b", "est_min": 1, "priority": 55.17}
+{"time": "2026-12-23T14:02:37", "event": "finish", "job": "explore_e4h_qwen", "ok": true, "exit": 0, "seconds": 0.8, "missing": null}

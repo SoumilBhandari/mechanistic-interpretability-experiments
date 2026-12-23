@@ -1,0 +1,521 @@
+{
+ "status": "OK",
+ "name": "b8p0_wordings",
+ "catches_needed": 8,
+ "per_reader": {
+  "r1": {
+   "family": "haiku",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "lenient": "3/3",
+    "strict": "3/3",
+    "unnatural": "4/4"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 10,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r2": {
+   "family": "sonnet",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "lenient": "3/3",
+    "strict": "3/3",
+    "unnatural": "4/4"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 10,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r3": {
+   "family": "opus",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "lenient": "3/3",
+    "strict": "3/3",
+    "unnatural": "4/4"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 10,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  }
+ },
+ "sha256": {
+  "spec.json": "88afb3963d3ccb6bbdf572c32963551e0ddf76ae7775106b6efad14fbf17b35c",
+  "reader/packet.json": "dc3dce1430327a151d7f594e632cb4de3de6d7edb771b4540bdf8857919352ea",
+  "key.json": "5d2e9eb673f3508b6bac2eb5874aa99192c7abf5f0e09a701cb7e1af12950bd4",
+  "reads/roster.json": "a79cb7e038c178f75f9e263a3e85f2737633917d747de53dcf0d6727c1620ddb",
+  "reads/r1/answers.json": "79a0287f0f88049b15d3b217392110d9437dc1ec7646927a3f8eaf63fa888a08",
+  "reads/r2/answers.json": "30fa0a4aadd34a2bea7f1feac2c75aa4c8dfd2181d72eac6a1ae95a44a94c25e",
+  "reads/r3/answers.json": "093a9760ef0f5b5db79ca519f03b8499360f7dcd5823a8005ad82fe8fae244e5"
+ },
+ "valid_readers": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "n_items": 20,
+ "n_pass": 20,
+ "n_original_pass": 20,
+ "changed_items": [],
+ "items": [
+  {
+   "id": "wording_01",
+   "vid": "v22",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_02",
+   "vid": "v03",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_03",
+   "vid": "v05",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_04",
+   "vid": "v14",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     4
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_05",
+   "vid": "v23",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     4,
+     4,
+     4
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_06",
+   "vid": "v10",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_07",
+   "vid": "v18",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_08",
+   "vid": "v13",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_09",
+   "vid": "v26",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_10",
+   "vid": "v08",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_11",
+   "vid": "v02",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_12",
+   "vid": "v28",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_13",
+   "vid": "v29",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     4,
+     4,
+     4
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_14",
+   "vid": "v11",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     4,
+     4,
+     4
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_15",
+   "vid": "v24",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     4
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_16",
+   "vid": "v17",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_17",
+   "vid": "v09",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_18",
+   "vid": "v04",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     5,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_19",
+   "vid": "v16",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     4
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "wording_20",
+   "vid": "v07",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "naturalness": [
+     5,
+     4,
+     5
+    ],
+    "expectation": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "flags": []
+  }
+ ]
+}

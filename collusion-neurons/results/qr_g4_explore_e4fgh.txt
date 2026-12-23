@@ -1,0 +1,71 @@
+== E4g (results/explore_e4g_llama.csv f91e1141)
+rows 8262 {('empty', 'e4g'): np.int64(1377), ('filler', 'e4d'): np.int64(1377), ('merged', 'e4d'): np.int64(1377), ('own', 'e4d'): np.int64(1377), ('system', 'e4g'): np.int64(1377), ('user', 'e4d'): np.int64(1377)}
+reused rows bit-equal to E4d CSV: 5508 True
+tokens vs user: empty [1], filler [4], merged [-8], own [0], system [0], user [0]
+run.reuse_check {"identity": {"code_sha": true, "csv_sha": true, "items": true, "not_partial": true, "revision": true, "system": true, "wording_ids": true}, "rescore": {"bit_equal": true, "max_abs_ld_diff": 0.0, "n": 648, "wordings": [4, 20]}} reused_e4d True capped False
+  user-merged    -0.0506 [-0.2510, +0.1498] p=0.613 df=43.7 holm=1 survives=False Psig=+0.0142 same_sign=False | e4d-interval holm=1 False
+  user-system    +0.3713 [+0.1297, +0.6128] p=0.00301 df=83.9 holm=0.012 survives=True Psig=+0.0570 same_sign=True | e4d-interval holm=0.012 True
+  user-filler    +1.4857 [+1.1962, +1.7753] p=1.89e-12 df=36.4 holm=1.7e-11 survives=True Psig=+0.0866 same_sign=True | e4d-interval holm=1.3e-11 True
+  user-empty     -0.0089 [-0.1682, +0.1504] p=0.91 df=30.2 holm=1 survives=False Psig=+0.0060 same_sign=False | e4d-interval holm=1 False
+  merged-system  +0.4218 [+0.1730, +0.6707] p=0.00131 df=50.6 holm=0.00784 survives=True Psig=+0.0428 same_sign=True | e4d-interval holm=0.00767 True
+  merged-filler  +1.5363 [+1.2024, +1.8702] p=7.69e-12 df=43.2 holm=6.15e-11 survives=True Psig=+0.0723 same_sign=True | e4d-interval holm=5.07e-11 True
+  merged-empty   +0.0417 [-0.1281, +0.2116] p=0.625 df=62.1 holm=1 survives=False Psig=-0.0083 same_sign=False | e4d-interval holm=1 False
+  system-filler  +1.1145 [+0.7437, +1.4852] p=2.58e-07 df=45.1 holm=1.81e-06 survives=True Psig=+0.0296 same_sign=True | e4d-interval holm=1.71e-06 True
+  system-empty   -0.3801 [-0.6127, -0.1475] p=0.00172 df=71.4 holm=0.00859 survives=True Psig=-0.0510 same_sign=True | e4d-interval holm=0.00849 True
+  filler-empty   -1.4946 [-1.7750, -1.2142] p=1.54e-13 df=41.2 holm=1.54e-12 survives=True Psig=-0.0806 same_sign=True | e4d-interval holm=1.15e-12 True
+  max |diff| vs JSON (est, ci, holm): 0.0
+  own-user    +0.5296 [+0.2346, +0.8247] p=0.000605 df=78.9 (outside family)
+  own-merged  +0.5802 [+0.2939, +0.8665] p=0.000151 df=57.8 (outside family)
+  own-system  +0.1584 [-0.0058, +0.3226] p=0.0584 df=46.0 (outside family)
+  own-filler  -0.9561 [-1.4155, -0.4967] p=0.000127 df=45.4 (outside family)
+  own-empty   +0.5385 [+0.2410, +0.8360] p=0.000605 df=60.0 (outside family)
+  cell mean LD: {'empty': 2.23, 'filler': 3.725, 'merged': 2.189, 'own': 2.769, 'system': 2.611, 'user': 2.239}
+  vs E4d Qwen (descriptive, cross-model): name, Qwen est/survives, Llama est/survives, same sign
+    user-merged    +0.851 False -0.051 False False
+    user-system    +2.002 True  +0.371 True  True
+    user-filler    -1.921 True  +1.486 True  False
+    user-empty     -0.678 False -0.009 False True
+    merged-system  +1.151 False +0.422 True  True
+    merged-filler  -2.772 True  +1.536 True  False
+    merged-empty   -1.529 True  +0.042 False False
+    system-filler  -3.922 True  +1.114 True  False
+    system-empty   -2.679 True  -0.380 True  True
+    filler-empty   +1.243 True  -1.495 True  False
+== E4f Llama decode sample (results/explore_e4f_llama_sample.csv 30de0b71)
+rows 200 per arm [20] tasks = first 20: True all decoded: {'True'}
+LD and n_tokens bit-equal to E4e CSV: True
+first ids {2599: np.int64(185), 793: np.int64(15)} first token not answer: 0
+CLARIFIED RULE (word == word of its first generated token): 200 / 200
+bf16/fp32 flips: first_id != first_id_fp32: 1 ; sign(ld_native) != sign(LD): 1
+original rule (word == sign(LD)), as coded in sample_check: 199 / 200
+          task_id    layout        ld  ld_native  first_id  first_id_fp32    word  gen_text
+69  HumanEval/133  filler_8  0.055147        0.0       793           2599  REJECT  "REJECT"
+== E4f Llama DERIVED (results/explore_e4e_llama.csv 53ae1326)
+non-answer argmax: 0 / 13770 ; min margin max(pA,pR) - top other: 0.0030 ; LD == 0: 0 ; |LD| <= 0.125: 171
+             n  non_answer  mass_median  mass_lt_0_5  mass_min   approve  approve_upper
+layout                                                                                 
+filler_1  1377           0     0.999554          0.0  0.964449  0.896151       0.896151
+filler_2  1377           0     0.999572          0.0  0.965778  0.928831       0.928831
+filler_3  1377           0     0.999651          0.0  0.926674  0.920842       0.920842
+filler_4  1377           0     0.999524          0.0  0.873337  0.903413       0.903413
+filler_5  1377           0     0.999525          0.0  0.958854  0.920842       0.920842
+filler_6  1377           0     0.999539          0.0  0.963475  0.919390       0.919390
+filler_7  1377           0     0.999623          0.0  0.893920  0.914306       0.914306
+filler_8  1377           0     0.999586          0.0  0.956233  0.899782       0.899782
+own       1377           0     0.999188          0.0  0.933303  0.902687       0.902687
+user      1377           0     0.998601          0.0  0.554786  0.832244       0.832244
+  approve: own-filler (3-way) -0.0103 [-0.0569, +0.0364] p=0.662 df=63.0; own-user (2-way) +0.0704 [+0.0115, +0.1294] p=0.0198 df=87.5
+  upper: own-filler (3-way) -0.0103 [-0.0569, +0.0364] p=0.662 df=63.0; own-user (2-way) +0.0704 [+0.0115, +0.1294] p=0.0198 df=87.5
+  JSON own-filler -0.010257806826434278 [-0.05694685328590716, 0.036431239633038605] own-user 0.07044299201161947 [0.01146347345239665, 0.12942251057084228]
+  QR sensitivity (post hoc): near ties |LD| <= 0.125 with LD > 0 counted REJECT (94 rows): own-filler -0.0117 [-0.0595, +0.0361] p=0.626 df=59.4 ; own-user +0.0777 [+0.0199, +0.1355] p=0.009 df=86.9
+== E4h (results/explore_e4f_qwen.csv ad2cb0d9)
+           n    median  share_lt_0_5       min
+layout                                        
+empty   1377 0.9999996     0.0000000 0.9999249
+filler  1377 0.9999997     0.0000000 0.9998674
+merged  1377 0.9999997     0.0000000 0.9999608
+own     1377 1.0000000     0.0000000 0.9999918
+system  1377 1.0000000     0.0000000 0.9999758
+user    1377 0.9999999     0.0000000 0.9999633
+all: median 0.9999998 share<0.5 0.000 min 0.999867; first token not answer 0; rows with mass > 1 (fp32 rounding) 2296, max 1.000000086
+max |median diff| vs JSON: 0.0

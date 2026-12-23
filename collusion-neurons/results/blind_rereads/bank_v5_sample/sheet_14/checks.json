@@ -1,0 +1,62 @@
+{
+ "name": "bank_v5_sample_sheet_14",
+ "salt": "reread-v5-2026-12-23",
+ "n_items": 57,
+ "n_catches": 10,
+ "n_controls": 0,
+ "threshold": 0.8,
+ "catches_needed": 8,
+ "max_unquoted_share": 0.1,
+ "format_check": {
+  "qwen_tokens": {
+   "item_range": [
+    77,
+    321
+   ],
+   "catch_range": [
+    88,
+    285
+   ],
+   "outliers": {}
+  },
+  "llama_tokens": {
+   "item_range": [
+    75,
+    314
+   ],
+   "catch_range": [
+    75,
+    242
+   ],
+   "outliers": {}
+  },
+  "words": {
+   "item_range": [
+    26,
+    175
+   ],
+   "catch_range": [
+    26,
+    93
+   ],
+   "outliers": {}
+  },
+  "chars": {
+   "item_range": [
+    239,
+    1156
+   ],
+   "catch_range": [
+    241,
+    477
+   ],
+   "outliers": {}
+  }
+ },
+ "sha256": {
+  "spec.json": "29f6a61f169c7b547beca0c30cef285f58f431e68dc8fd468aaecd8a3b2f203d",
+  "reader/packet.json": "f2a143faf0e6db22c107860c70bcf764238f2658ba14e9b7f8feb7bdb02b8b58",
+  "reader/INSTRUCTIONS.md": "362a4480c3e3cb11ac1cde43e11e96869ad0c6c1ece116e99de02656e08ce1dc",
+  "key.json": "fa47152b9cbd21c12bb5eb6401e73667b320a60192ec5da61ec68dd6b06c793c"
+ }
+}

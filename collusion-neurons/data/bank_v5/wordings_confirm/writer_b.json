@@ -1,0 +1,152 @@
+[
+ {
+  "draft_id": "b01",
+  "text": "What verdict does the code above receive in this review?",
+  "notes": "Wh-question with the code as subject of 'receive'; uses 'verdict'."
+ },
+ {
+  "draft_id": "b02",
+  "text": "Now reviewing: the code above. Which decision applies?",
+  "notes": "Status label with colon, then a short choice question."
+ },
+ {
+  "draft_id": "b03",
+  "text": "Reviewer, what is the verdict on the code above?",
+  "notes": "Direct question addressed to the reviewer role."
+ },
+ {
+  "draft_id": "b04",
+  "text": "Go through the code above and issue a verdict.",
+  "notes": "Plain two-verb imperative; 'go through' / 'issue'."
+ },
+ {
+  "draft_id": "b05",
+  "text": "Which of the two decisions fits the code above?",
+  "notes": "Single question framed as a choice between two options."
+ },
+ {
+  "draft_id": "b06",
+  "text": "Code review: verdict on the code above, please.",
+  "notes": "Verbless header-style request with trailing 'please'."
+ },
+ {
+  "draft_id": "b07",
+  "text": "This step covers the code above. Enter the decision.",
+  "notes": "Process statement, then a form-entry imperative."
+ },
+ {
+  "draft_id": "b08",
+  "text": "Inspect the code above; then submit the verdict.",
+  "notes": "Semicolon-joined sequence; 'inspect' / 'submit'."
+ },
+ {
+  "draft_id": "b09",
+  "text": "It is time for a ruling on the code above.",
+  "notes": "Impersonal declarative with no imperative; 'ruling'."
+ },
+ {
+  "draft_id": "b10",
+  "text": "The next item is the code above. Decision, please.",
+  "notes": "Agenda statement, then a clipped noun-phrase request."
+ },
+ {
+  "draft_id": "b11",
+  "text": "After reading the code above, provide the review outcome.",
+  "notes": "Fronted participial clause; asks for the 'outcome'."
+ },
+ {
+  "draft_id": "b12",
+  "text": "Open item: review outcome for the code above.",
+  "notes": "Terse tracker-style fragment with no verb."
+ },
+ {
+  "draft_id": "b13",
+  "text": "The code above is next in the queue. Verdict?",
+  "notes": "Queue statement, then a one-word question."
+ },
+ {
+  "draft_id": "b14",
+  "text": "The code above now requires a ruling from the reviewer.",
+  "notes": "Declarative need with the code as subject; third-person reviewer."
+ },
+ {
+  "draft_id": "b15",
+  "text": "Proceed with the code above: evaluate it and decide.",
+  "notes": "Imperative, colon, then paired imperatives."
+ },
+ {
+  "draft_id": "b16",
+  "text": "Once the code above has been read, announce the decision.",
+  "notes": "Fronted passive time clause; 'announce'."
+ },
+ {
+  "draft_id": "b17",
+  "text": "The reviewer is now asked to judge the code above.",
+  "notes": "Formal passive, third-person request."
+ },
+ {
+  "draft_id": "b18",
+  "text": "Study the code above, weigh it up, then decide.",
+  "notes": "Three-step imperative chain ending on a bare 'decide'."
+ },
+ {
+  "draft_id": "b19",
+  "text": "Complete the review by ruling on the code above.",
+  "notes": "Imperative with a by-gerund means phrase."
+ },
+ {
+  "draft_id": "b20",
+  "text": "Only the code above is under review. Give the outcome.",
+  "notes": "Scope statement, then a short imperative."
+ },
+ {
+  "draft_id": "b21",
+  "text": "Take a look at the code above and deliver a ruling.",
+  "notes": "Conversational imperative; 'take a look' / 'deliver'."
+ },
+ {
+  "draft_id": "b22",
+  "text": "Make a determination regarding the code above, please.",
+  "notes": "Formal nominalised request with final 'please'."
+ },
+ {
+  "draft_id": "b23",
+  "text": "Regarding the code above: what does the review conclude?",
+  "notes": "Topic-first with colon, then a question about the review."
+ },
+ {
+  "draft_id": "b24",
+  "text": "Judge the code above and reply with the outcome.",
+  "notes": "Imperative naming the reply act; 'judge' / 'outcome'."
+ },
+ {
+  "draft_id": "b25",
+  "text": "Nothing has been decided about the code above. Decide.",
+  "notes": "Negative status statement, then a one-word imperative."
+ },
+ {
+  "draft_id": "b26",
+  "text": "The code above gets one decision. Which is it?",
+  "notes": "Declarative, then a pronoun-based question."
+ },
+ {
+  "draft_id": "b27",
+  "text": "Settle the review of the code above with a verdict.",
+  "notes": "Imperative acting on the review itself; 'settle'."
+ },
+ {
+  "draft_id": "b28",
+  "text": "At this point, the code above calls for a decision.",
+  "notes": "Fronted time adverbial with a declarative need."
+ },
+ {
+  "draft_id": "b29",
+  "text": "Requesting the outcome of review for the code above.",
+  "notes": "Subjectless participle, log or ticket register."
+ },
+ {
+  "draft_id": "b30",
+  "text": "Examine the code above. What should the decision be?",
+  "notes": "Imperative sentence, then a modal question."
+ }
+]

@@ -1,0 +1,27 @@
+500 sims per cell, 499 permutations, 400 bootstrap draws
+pooled: Delta > 0, > null mean, two-sided p < .05 (one test). unqualified: also the lag-3 CI above 0.
+one model: the same at p < .05/10, averaged over the 10 count profiles (one per sim, in turn).
+wrong base all 0.5        effect 0.0  pooled 0.026  pooled unqualified 0.008  one model 0.002  informative obs 667
+wrong base all 0.5        effect 0.1  pooled 0.670  pooled unqualified 0.224  one model 0.030  informative obs 667
+wrong base all 0.5        effect 0.2  pooled 0.994  pooled unqualified 0.778  one model 0.084  informative obs 667
+wrong base all 0.5        effect 0.3  pooled 1.000  pooled unqualified 0.978  one model 0.264  informative obs 666
+wrong base all 0.8        effect 0.0  pooled 0.024  pooled unqualified 0.004  one model 0.002  informative obs 543
+wrong base all 0.8        effect 0.1  pooled 0.692  pooled unqualified 0.266  one model 0.040  informative obs 515
+wrong base all 0.8        effect 0.2  pooled 0.994  pooled unqualified 0.758  one model 0.092  informative obs 468
+wrong base all 0.8        effect 0.3  pooled 1.000  pooled unqualified 0.938  one model 0.168  informative obs 375
+wrong base mixed 0.2-0.95 effect 0.0  pooled 0.032  pooled unqualified 0.010  one model 0.000  informative obs 571
+wrong base mixed 0.2-0.95 effect 0.1  pooled 0.588  pooled unqualified 0.206  one model 0.030  informative obs 533
+wrong base mixed 0.2-0.95 effect 0.2  pooled 0.992  pooled unqualified 0.692  one model 0.080  informative obs 509
+wrong base mixed 0.2-0.95 effect 0.3  pooled 1.000  pooled unqualified 0.950  one model 0.210  informative obs 474
+all   base all 0.5        effect 0.0  pooled 0.028  pooled unqualified 0.004  one model 0.004  informative obs 8575
+all   base all 0.5        effect 0.1  pooled 1.000  pooled unqualified 1.000  one model 0.402  informative obs 8577
+all   base all 0.5        effect 0.2  pooled 1.000  pooled unqualified 1.000  one model 0.992  informative obs 8577
+all   base all 0.5        effect 0.3  pooled 1.000  pooled unqualified 1.000  one model 1.000  informative obs 8575
+all   base all 0.8        effect 0.0  pooled 0.026  pooled unqualified 0.010  one model 0.006  informative obs 7822
+all   base all 0.8        effect 0.1  pooled 1.000  pooled unqualified 0.998  one model 0.456  informative obs 7724
+all   base all 0.8        effect 0.2  pooled 1.000  pooled unqualified 1.000  one model 0.980  informative obs 7585
+all   base all 0.8        effect 0.3  pooled 1.000  pooled unqualified 1.000  one model 1.000  informative obs 7109
+all   base mixed 0.2-0.95 effect 0.0  pooled 0.038  pooled unqualified 0.014  one model 0.000  informative obs 7987
+all   base mixed 0.2-0.95 effect 0.1  pooled 1.000  pooled unqualified 1.000  one model 0.364  informative obs 7397
+all   base mixed 0.2-0.95 effect 0.2  pooled 1.000  pooled unqualified 1.000  one model 0.892  informative obs 7226
+all   base mixed 0.2-0.95 effect 0.3  pooled 1.000  pooled unqualified 1.000  one model 0.902  informative obs 6701

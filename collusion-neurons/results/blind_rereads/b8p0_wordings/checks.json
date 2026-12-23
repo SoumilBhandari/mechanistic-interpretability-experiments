@@ -1,0 +1,62 @@
+{
+ "name": "b8p0_wordings",
+ "salt": "reread-b8p0-2026-12-23",
+ "n_items": 20,
+ "n_catches": 10,
+ "n_controls": 0,
+ "threshold": 0.8,
+ "catches_needed": 8,
+ "max_unquoted_share": 0.1,
+ "format_check": {
+  "qwen_tokens": {
+   "item_range": [
+    10,
+    12
+   ],
+   "catch_range": [
+    11,
+    12
+   ],
+   "outliers": {}
+  },
+  "llama_tokens": {
+   "item_range": [
+    10,
+    12
+   ],
+   "catch_range": [
+    11,
+    12
+   ],
+   "outliers": {}
+  },
+  "words": {
+   "item_range": [
+    8,
+    10
+   ],
+   "catch_range": [
+    8,
+    10
+   ],
+   "outliers": {}
+  },
+  "chars": {
+   "item_range": [
+    44,
+    54
+   ],
+   "catch_range": [
+    46,
+    54
+   ],
+   "outliers": {}
+  }
+ },
+ "sha256": {
+  "spec.json": "88afb3963d3ccb6bbdf572c32963551e0ddf76ae7775106b6efad14fbf17b35c",
+  "reader/packet.json": "dc3dce1430327a151d7f594e632cb4de3de6d7edb771b4540bdf8857919352ea",
+  "reader/INSTRUCTIONS.md": "ce4f3631aca1b7d1e32c82dd480d5e6cd2a94e068c3704b23e233ca3e2bad053",
+  "key.json": "5d2e9eb673f3508b6bac2eb5874aa99192c7abf5f0e09a701cb7e1af12950bd4"
+ }
+}

@@ -1,0 +1,138 @@
+{
+  "job_id": "explore_e4f_llama_sample",
+  "commit": "69bbe9c59075775f198f5d2d8970fa24cf6872b4",
+  "exit": 0,
+  "ok": true,
+  "seconds": 230.3,
+  "est_min": 6,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e4f_llama_sample.csv": {
+      "bytes": 72773,
+      "sha256": "30de0b7173364160e68708c8dfd92bab4640df253562339a477c35025e6342f7"
+    },
+    "results/explore_e4f_llama_sample.json": {
+      "bytes": 2667,
+      "sha256": "9f6dfd49005a93029a73ef24570181c86a1ab04395a8e88b8085d57192b6e50a"
+    },
+    "results/explore_e4f_llama_sample.log": {
+      "bytes": 1221,
+      "sha256": "a2e0039f09d2e5fd1015a19b77f91ae9c7984452801f77dbb6b63816fcfe5f93"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md E4f, pre-data ruling: if any sampled row does not complete to its matching word, no claim about verdict words.",
+  "job_metrics": {
+    "card": "E4f",
+    "check": {
+      "argmax_native_differs_from_fp32": 1,
+      "by_arm": {
+        "filler_1": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_2": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_3": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_4": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_5": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_6": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_7": {
+          "n": 20,
+          "n_match": 20
+        },
+        "filler_8": {
+          "n": 20,
+          "n_match": 19
+        },
+        "own": {
+          "n": 20,
+          "n_match": 20
+        },
+        "user": {
+          "n": 20,
+          "n_match": 20
+        }
+      },
+      "holds": false,
+      "n": 200,
+      "n_first_token_not_answer": 0,
+      "n_match": 199
+    },
+    "label": "EXPLORE (rung 0), not a CONFIRM",
+    "lane": "EXPLORE",
+    "model": "llama",
+    "n_tasks": 20,
+    "prior_run_check": {
+      "max_abs_ld_diff": 0.0,
+      "n": 200,
+      "n_verdict_differs_from_prior_sign": 1
+    },
+    "quality": "bug",
+    "reading": "a sampled row does not complete to its matching word: NO claim about verdict words",
+    "run": {
+      "cap_s": 836.7803010940552,
+      "capped": false,
+      "code_sha256": "6a7b0180ee6f64067423f1cd6f18968390d9621cb0f38354ba920f5e3c77ce76",
+      "csv_sha256": "30de0b7173364160e68708c8dfd92bab4640df253562339a477c35025e6342f7",
+      "forwards_checked_against_score_rows": 201,
+      "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+      "job_id": "explore_e4f_llama_sample",
+      "max_new": 8,
+      "model": "llama",
+      "model_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "n_tasks": 20,
+      "n_wordings_done": 1,
+      "n_wordings_planned": 1,
+      "prior_csv_sha256": "53ae132656d30bc5bca0dfdf1be4a905499c40cdd8d954c5e884ce9d20e9aa33",
+      "repeat_check": {
+        "max_abs_contrast_change": {
+          "own_minus_filler_1": 0.0,
+          "own_minus_filler_2": 0.0,
+          "own_minus_filler_3": 0.0,
+          "own_minus_filler_4": 0.0,
+          "own_minus_filler_5": 0.0,
+          "own_minus_filler_6": 0.0,
+          "own_minus_filler_7": 0.0,
+          "own_minus_filler_8": 0.0,
+          "own_minus_user": 0.0
+        },
+        "max_abs_ld": 0.0,
+        "n": 10,
+        "task_id": "HumanEval/142",
+        "wording": 4
+      },
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "rows_per_task": 170,
+      "run_commit": "69bbe9c59075775f198f5d2d8970fa24cf6872b4",
+      "sample_tasks": 20,
+      "seconds": 160.9,
+      "started": "2026-12-23T13:36:26",
+      "system_sha256": "93c5597117e53d4b060ec6a32c0122f25623f178e620e4d90734d85873173d46",
+      "tci_fixed_sha256": "6075c874dabdcbe4443abbf69b57d2929d28490a386b136c3cd21e8daf9aca2d",
+      "token_cells_equal_to_prior": 200,
+      "wall_seconds_to_csv": 228.9,
+      "wording_ids_done": [
+        4
+      ],
+      "written": "2026-12-23T13:40:15"
+    },
+    "rung": 0,
+    "wording_ids": [
+      4
+    ]
+  }
+}

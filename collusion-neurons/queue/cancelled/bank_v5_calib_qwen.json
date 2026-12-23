@@ -1,0 +1,31 @@
+{
+  "id": "bank_v5_calib_qwen",
+  "priority": 55.13,
+  "deps": [],
+  "log": "results/bank_v5_calib_qwen.log",
+  "est_min": 87,
+  "gpu": true,
+  "cmd": "(echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"1e60d04bc144c55a03c73ca4506d8d6cb0328f2430e9ea8ad230d0030a2cd1ac  src/bank_v5_calib.py\" | shasum -a 256 -c || exit 1) && (echo \"3e257a48d5bb6ed88418472afd846fb88dfeca9a97a2f4927955e3fa53c77c56  src/bank_v5_dryrun.py\" | shasum -a 256 -c || exit 1) && (echo \"ed85b55546f8b7bdf3e828438fceb160b4bd09f9eceaacde654e44cd2ae44448  src/bank_v5_stability.py\" | shasum -a 256 -c || exit 1) && (echo \"417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"7b38801590f2ca85bc9b2e0868cb4bcc20a38eaf2d04344ec9c9f4e3d816c099  src/explore_runs.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"efb9e475dca4b34bbe4fa1dafea43a8d14fa8a1bb596325110207f5b0171f492  data/bank_v5/final_pools.json\" | shasum -a 256 -c || exit 1) && (echo \"e705c7b57f1714a8a8df5a34ad7541b3161491e63a606ece242d547ea157672d  data/bank_v5/used_pool_v2.json.gz\" | shasum -a 256 -c || exit 1) && (echo \"a596fb641aa0f71f383009845f69d735279ed5eef8377a8ab9f578033cb53606  results/bank_v5_full_read_result.json\" | shasum -a 256 -c || exit 1) && (echo \"46af2599c6e5bcfaa8b908dc841f14f833c76011ec0b523ff3c0d1297612541c  data/b8p0/wordings_final.json\" | shasum -a 256 -c || exit 1) && (echo \"b9a508a48604526fc189687e1db1fa4ed90a42e7e0da56c776a09fcdf4f31418  data/bank_v5/dryrun_items.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"5e4d3c361fa5ce30eb7ddbb96b5d0fc0532893995164a15e5f39ab08c98279b0  results/bank_v5_rung_read/score_v2.json\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/bank_v5_calib.py score --model qwen && nice -n 15 .venv/bin/python -B src/bank_v5_stability.py --scores results/bank_v5_calib_qwen.csv --model qwen --out results/bank_v5_rung_stability_qwen.json",
+  "expect": [
+    "results/bank_v5_calib_qwen.csv",
+    "results/bank_v5_calib_qwen.json",
+    "results/bank_v5_rung_stability_qwen.json"
+  ],
+  "outputs": [
+    "results/bank_v5_calib_qwen.csv",
+    "results/bank_v5_calib_qwen.json",
+    "results/bank_v5_rung_stability_qwen.json",
+    "results/bank_v5_calib_qwen.log"
+  ],
+  "metrics_file": "results/bank_v5_rung_stability_qwen.json",
+  "decision_rule": "BANK_V5_SPEC.md sec. 3 and 3b.5, ruling 5: per task, mean P(approve) on correct code, merged layout; rung nearest 0.65; 10,000 two-way (tasks x wordings) bootstraps (advisor 2026-12-23); freeze the modal rung only if picked in >= 60%, else the full-pool pick with the instability disclosed. No claim about any contrast follows.",
+  "added": "2026-12-23T05:32:53",
+  "added_by": "sonnet-coder builder (HELD until G3; main releases)",
+  "notes": [
+    "B8', EXPLORE lane (rung 0). Qwen3-8B, Mac MPS bf16. 66 calibration tasks x 5 rungs x 2 layouts x 20 wordings x {correct, consumer bug} = 26,400 prompts.",
+    "est_min: dry run's 1,287.7 s scaled by prompts (86.9) / by padded tokens (82.1).",
+    "Open before release: results/quality_log.md 'bank v5 calibration build' readings R1 (wording set), R2 (versions) and the device/precision item.",
+    "2026-12-23: strictness ladder v2 (blind read 2 PASS), defined in src/bank_v5_calib.py; two-way (tasks x wordings) rung bootstrap. Stays HELD.",
+    "SUPERSEDED 2026-12-23 (advisor): never release. The CONFIRM calibration is user-arm, batch-1, fp32 on Delta per PREREG_B8_CONFIRM_QWEN (draft); this Mac bf16 merged-layout spec is obsolete."
+  ]
+}

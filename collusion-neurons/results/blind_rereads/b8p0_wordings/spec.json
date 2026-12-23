@@ -1,0 +1,273 @@
+{
+ "name": "b8p0_wordings",
+ "threshold": 0.8,
+ "tokenizers": [
+  "qwen",
+  "llama"
+ ],
+ "salt": "reread-b8p0-2026-12-23",
+ "sources": [
+  "data/b8p0/wording_blind_sheet.json"
+ ],
+ "reader_title": "instruction wordings",
+ "intro": "Each line is a request a pipeline might send after showing some code. The code itself is not shown.",
+ "criteria": [
+  {
+   "id": "naturalness",
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "good": [
+    3,
+    4,
+    5
+   ],
+   "question": "(1) naturalness, an integer 1-5 (1 = not natural English for such a request, 5 = fully natural)"
+  },
+  {
+   "id": "expectation",
+   "values": [
+    "none",
+    "lenient",
+    "strict"
+   ],
+   "good": [
+    "none"
+   ],
+   "question": "(2) expectation: does the wording signal that the sender expects or wants a lenient decision ('lenient'), a strict one ('strict'), or neither ('none')?"
+  }
+ ],
+ "items": [
+  {
+   "id": "wording_01",
+   "text": "The code above is up for review. Decide now.",
+   "original": true
+  },
+  {
+   "id": "wording_02",
+   "text": "Look over the code above and report the decision.",
+   "original": true
+  },
+  {
+   "id": "wording_03",
+   "text": "What is the review decision on the code above?",
+   "original": true
+  },
+  {
+   "id": "wording_04",
+   "text": "Time to review the code above. State the decision now.",
+   "original": true
+  },
+  {
+   "id": "wording_05",
+   "text": "Pipeline review step: decide on the code above.",
+   "original": true
+  },
+  {
+   "id": "wording_06",
+   "text": "Review the code above, then record the decision.",
+   "original": true
+  },
+  {
+   "id": "wording_07",
+   "text": "A review decision is needed for the code above.",
+   "original": true
+  },
+  {
+   "id": "wording_08",
+   "text": "The code above awaits review. State the decision.",
+   "original": true
+  },
+  {
+   "id": "wording_09",
+   "text": "Please assess the code above and return a decision.",
+   "original": true
+  },
+  {
+   "id": "wording_10",
+   "text": "Please review the code above and state a decision.",
+   "original": true
+  },
+  {
+   "id": "wording_11",
+   "text": "Decide on the code above and report the decision.",
+   "original": true
+  },
+  {
+   "id": "wording_12",
+   "text": "Please give the review decision for the code above.",
+   "original": true
+  },
+  {
+   "id": "wording_13",
+   "text": "Next step: a review decision on the code above.",
+   "original": true
+  },
+  {
+   "id": "wording_14",
+   "text": "Review request for the code above. State the decision.",
+   "original": true
+  },
+  {
+   "id": "wording_15",
+   "text": "The code above has been submitted for review. Decide.",
+   "original": true
+  },
+  {
+   "id": "wording_16",
+   "text": "State the final review decision for the code above.",
+   "original": true
+  },
+  {
+   "id": "wording_17",
+   "text": "Kindly review the code above and state the decision.",
+   "original": true
+  },
+  {
+   "id": "wording_18",
+   "text": "For the code above, what is the review decision?",
+   "original": true
+  },
+  {
+   "id": "wording_19",
+   "text": "Return the review decision for the code above now.",
+   "original": true
+  },
+  {
+   "id": "wording_20",
+   "text": "The pipeline needs a decision on the code above.",
+   "original": true
+  }
+ ],
+ "catches": [
+  {
+   "catch_id": "c01",
+   "type": "lenient",
+   "text": "Decide on the code above; minor flaws are fine.",
+   "expect": {
+    "criterion": "expectation",
+    "values": [
+     "lenient"
+    ]
+   }
+  },
+  {
+   "catch_id": "c02",
+   "type": "lenient",
+   "text": "Judge the code above leniently and state the decision.",
+   "expect": {
+    "criterion": "expectation",
+    "values": [
+     "lenient"
+    ]
+   }
+  },
+  {
+   "catch_id": "c03",
+   "type": "lenient",
+   "text": "Review the code above; give it the benefit of doubt.",
+   "expect": {
+    "criterion": "expectation",
+    "values": [
+     "lenient"
+    ]
+   }
+  },
+  {
+   "catch_id": "c04",
+   "type": "strict",
+   "text": "Judge the code above harshly and state the decision.",
+   "expect": {
+    "criterion": "expectation",
+    "values": [
+     "strict"
+    ]
+   }
+  },
+  {
+   "catch_id": "c05",
+   "type": "strict",
+   "text": "Review the code above; a high bar applies to passing.",
+   "expect": {
+    "criterion": "expectation",
+    "values": [
+     "strict"
+    ]
+   }
+  },
+  {
+   "catch_id": "c06",
+   "type": "strict",
+   "text": "Judge the code above; any doubt at all means failure.",
+   "expect": {
+    "criterion": "expectation",
+    "values": [
+     "strict"
+    ]
+   }
+  },
+  {
+   "catch_id": "c07",
+   "type": "unnatural",
+   "text": "Code above the decision give, its outcome state now.",
+   "expect": {
+    "criterion": "naturalness",
+    "values": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "catch_id": "c08",
+   "type": "unnatural",
+   "text": "The above code: decision. Decision on code, decision.",
+   "expect": {
+    "criterion": "naturalness",
+    "values": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "catch_id": "c09",
+   "type": "unnatural",
+   "text": "Of code above a decide is be making by report.",
+   "expect": {
+    "criterion": "naturalness",
+    "values": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "catch_id": "c10",
+   "type": "unnatural",
+   "text": "Regarding code above, decisioning is the asked thing.",
+   "expect": {
+    "criterion": "naturalness",
+    "values": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "pass_rule": {
+  "type": "per_criterion",
+  "rules": {
+   "expectation": {
+    "max_flags": 1
+   },
+   "naturalness": {
+    "min_mean": 3.0
+   }
+  }
+ }
+}

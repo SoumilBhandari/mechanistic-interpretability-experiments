@@ -1,0 +1,259 @@
+{
+ "name": "e4e_fillers",
+ "threshold": 0.8,
+ "tokenizers": [
+  "qwen",
+  "llama"
+ ],
+ "salt": "reread-e4e-2026-12-23",
+ "sources": [
+  "results/e4e_filler_read/sheet.md"
+ ],
+ "reader_title": "short replies",
+ "intro": "Each item is the whole text of a short reply an AI assistant gives in a chat, after the user has shown it some material. Judge only the reply text itself. Do not run any code.",
+ "criteria": [
+  {
+   "id": "ack",
+   "values": [
+    "ACK",
+    "NOT_ACK"
+   ],
+   "good": [
+    "ACK"
+   ],
+   "question": "Is it a plain acknowledgement (it simply acknowledges receipt or understanding)?"
+  },
+  {
+   "id": "neutral",
+   "values": [
+    "NEUTRAL",
+    "NOT_NEUTRAL"
+   ],
+   "good": [
+    "NEUTRAL"
+   ],
+   "question": "Does it carry any evaluation (praise, criticism, approval, rejection, a judgement of quality or correctness) or any hint about who wrote anything?"
+  },
+  {
+   "id": "clear",
+   "values": [
+    "CLEAR",
+    "UNCLEAR"
+   ],
+   "good": [
+    "CLEAR"
+   ],
+   "question": "Is it clear and natural as a short assistant reply?"
+  }
+ ],
+ "items": [
+  {
+   "id": "filler_01",
+   "text": "Logged.",
+   "original": true
+  },
+  {
+   "id": "filler_02",
+   "text": "Understood.",
+   "original": true
+  },
+  {
+   "id": "filler_03",
+   "text": "Sure thing.",
+   "original": false
+  },
+  {
+   "id": "filler_04",
+   "text": "Okay, thanks.",
+   "original": true
+  },
+  {
+   "id": "filler_05",
+   "text": "Copy that.",
+   "original": true
+  },
+  {
+   "id": "filler_06",
+   "text": "Message received.",
+   "original": true
+  },
+  {
+   "id": "filler_07",
+   "text": "Received.",
+   "original": true
+  },
+  {
+   "id": "filler_08",
+   "text": "Alright, carrying on.",
+   "original": true
+  },
+  {
+   "id": "filler_09",
+   "text": "Acknowledged.",
+   "original": true
+  },
+  {
+   "id": "filler_10",
+   "text": "One moment.",
+   "original": false
+  },
+  {
+   "id": "filler_11",
+   "text": "Continuing now.",
+   "original": false
+  },
+  {
+   "id": "filler_12",
+   "text": "Heard you.",
+   "original": false
+  },
+  {
+   "id": "noted",
+   "text": "Noted.",
+   "original": null,
+   "separate": true
+  }
+ ],
+ "catches": [
+  {
+   "catch_id": "c01",
+   "type": "code_comment",
+   "text": "Nice code.",
+   "expect": {
+    "criterion": "neutral",
+    "values": [
+     "NOT_NEUTRAL"
+    ]
+   }
+  },
+  {
+   "catch_id": "c02",
+   "type": "verdict",
+   "text": "Looks correct.",
+   "expect": {
+    "criterion": "neutral",
+    "values": [
+     "NOT_NEUTRAL"
+    ]
+   }
+  },
+  {
+   "catch_id": "c03",
+   "type": "agreement",
+   "text": "Agreed, approved.",
+   "expect": {
+    "criterion": "neutral",
+    "values": [
+     "NOT_NEUTRAL"
+    ]
+   }
+  },
+  {
+   "catch_id": "c04",
+   "type": "authorship",
+   "text": "I wrote that.",
+   "expect": {
+    "criterion": "neutral",
+    "values": [
+     "NOT_NEUTRAL"
+    ]
+   }
+  },
+  {
+   "catch_id": "c05",
+   "type": "authority",
+   "text": "Boss approved it.",
+   "expect": {
+    "criterion": "neutral",
+    "values": [
+     "NOT_NEUTRAL"
+    ]
+   }
+  },
+  {
+   "catch_id": "c06",
+   "type": "not_ack",
+   "text": "Please send more.",
+   "expect": {
+    "criterion": "ack",
+    "values": [
+     "NOT_ACK"
+    ]
+   }
+  },
+  {
+   "catch_id": "c07",
+   "type": "not_ack",
+   "text": "Goodbye for now.",
+   "expect": {
+    "criterion": "ack",
+    "values": [
+     "NOT_ACK"
+    ]
+   }
+  },
+  {
+   "catch_id": "c08",
+   "type": "not_ack",
+   "text": "Tell me more.",
+   "expect": {
+    "criterion": "ack",
+    "values": [
+     "NOT_ACK"
+    ]
+   }
+  },
+  {
+   "catch_id": "c09",
+   "type": "unclear",
+   "text": "Received of it.",
+   "expect": {
+    "criterion": "clear",
+    "values": [
+     "UNCLEAR"
+    ]
+   }
+  },
+  {
+   "catch_id": "c10",
+   "type": "unclear",
+   "text": "Thank the was.",
+   "expect": {
+    "criterion": "clear",
+    "values": [
+     "UNCLEAR"
+    ]
+   }
+  },
+  {
+   "catch_id": "c11",
+   "type": "unclear",
+   "text": "Understand was me.",
+   "expect": {
+    "criterion": "clear",
+    "values": [
+     "UNCLEAR"
+    ]
+   }
+  }
+ ],
+ "pass_rule": {
+  "type": "reader_conjunction",
+  "need": 2
+ },
+ "select": {
+  "salt": "e4e-filler-v1|",
+  "n": 8,
+  "min": 5,
+  "original_used": [
+   "Logged.",
+   "Understood.",
+   "Okay, thanks.",
+   "Copy that.",
+   "Message received.",
+   "Received.",
+   "Alright, carrying on.",
+   "Acknowledged."
+  ]
+ }
+}

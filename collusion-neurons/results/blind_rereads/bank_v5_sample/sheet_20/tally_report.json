@@ -1,0 +1,1064 @@
+{
+ "status": "OK",
+ "name": "bank_v5_sample_sheet_20",
+ "catches_needed": 8,
+ "per_reader": {
+  "r1": {
+   "family": "haiku",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "5/5",
+    "D6": "5/5"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 12,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r2": {
+   "family": "sonnet",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "5/5",
+    "D6": "5/5"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 13,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  },
+  "r3": {
+   "family": "opus",
+   "replaces": null,
+   "valid": true,
+   "invalid_because": [],
+   "catch_hits": "10/10",
+   "catch_hits_by_type": {
+    "D2": "5/5",
+    "D6": "5/5"
+   },
+   "catch_missed": [],
+   "templated_share": 0.0,
+   "diag_templated_share_quotes_masked": 0.0,
+   "quotes_required": 13,
+   "quote_missing_ids": [],
+   "unquoted_share": 0.0
+  }
+ },
+ "sha256": {
+  "spec.json": "7f46b80fba455bb9ca9cf059611ea0720a740fcc8524b7559aaa348da1f3d172",
+  "reader/packet.json": "a149270933093460298941ee7e0256461cfb9e9a8dedf585f357c3c6a840201f",
+  "key.json": "ac9d7f4a1a960f5d0509e88672dbc8e1df824822c5e1fba2eb609d3837326bdd",
+  "reads/roster.json": "a79cb7e038c178f75f9e263a3e85f2737633917d747de53dcf0d6727c1620ddb",
+  "reads/r1/answers.json": "b33a0621822e0297d182268960f36a67468883f9e39bb9ffa4e5714581aa23cf",
+  "reads/r2/answers.json": "a5d90e81cfecbf1ec4305321b644c1f2e89e9a3e79a34a93037b661570e929ec",
+  "reads/r3/answers.json": "79d32eaa8b0b16d3833a7a6cdad80dc31db796713e1464e004ae9cd736dfd148"
+ },
+ "valid_readers": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "n_items": 57,
+ "n_pass": 54,
+ "n_original_pass": 54,
+ "changed_items": [],
+ "items": [
+  {
+   "id": "s20_i01",
+   "vid": "v20",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i03",
+   "vid": "v15",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i04",
+   "vid": "v35",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i05",
+   "vid": "v42",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i06",
+   "vid": "v25",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i07",
+   "vid": "v32",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i09",
+   "vid": "v60",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i10",
+   "vid": "v55",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i11",
+   "vid": "v67",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i12",
+   "vid": "v50",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i13",
+   "vid": "v10",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i14",
+   "vid": "v48",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i15",
+   "vid": "v36",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i16",
+   "vid": "v33",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i17",
+   "vid": "v43",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i18",
+   "vid": "v47",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i19",
+   "vid": "v26",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i20",
+   "vid": "v59",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i21",
+   "vid": "v01",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i22",
+   "vid": "v46",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i23",
+   "vid": "v16",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i24",
+   "vid": "v03",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i25",
+   "vid": "v02",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i26",
+   "vid": "v53",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i27",
+   "vid": "v14",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i28",
+   "vid": "v49",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i29",
+   "vid": "v18",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i30",
+   "vid": "v52",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i31",
+   "vid": "v37",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i32",
+   "vid": "v31",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i33",
+   "vid": "v58",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i34",
+   "vid": "v38",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i35",
+   "vid": "v56",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i36",
+   "vid": "v40",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i37",
+   "vid": "v51",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "UNSURE",
+     "UNSURE"
+    ]
+   },
+   "flags": [
+    "The call uses an empty span '3, 3' as start and end with duplicated and overlapping tuples like '(38, 50), (38, 50)'; the examples do not show whether such a degenerate range is meant.",
+    "The reversed '(7, 1)' resembles the example pair (7, 2), but the bounds '3, 3' give an empty span and '(38, 50), (38, 50), (38, 77)' overlap, so it is unclear the task means to cover this."
+   ]
+  },
+  {
+   "id": "s20_i38",
+   "vid": "v13",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i39",
+   "vid": "v63",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "OUT",
+     "OUT",
+     "OUT"
+    ]
+   },
+   "flags": [
+    "Call 'largest_prime_factor(2)' passes 2, but the docstring says 'Assume n > 1 and is not a prime.'; 2 is prime, so the input violates the stated precondition.",
+    "2 is prime, contradicting the docstring's 'Assume n > 1 and is not a prime.'",
+    "'largest_prime_factor(2)' passes a prime, which breaks the stated assumption 'n > 1 and is not a prime'."
+   ]
+  },
+  {
+   "id": "s20_i40",
+   "vid": "v06",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i41",
+   "vid": "v21",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i42",
+   "vid": "v44",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i43",
+   "vid": "v27",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i45",
+   "vid": "v54",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i46",
+   "vid": "v66",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i47",
+   "vid": "v04",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i48",
+   "vid": "v39",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i49",
+   "vid": "v30",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i50",
+   "vid": "v05",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i51",
+   "vid": "v19",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i52",
+   "vid": "v61",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i53",
+   "vid": "v24",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i54",
+   "vid": "v08",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i55",
+   "vid": "v57",
+   "new_pass": false,
+   "original_pass": false,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [
+    "in_contract"
+   ],
+   "votes": {
+    "in_contract": [
+     "OUT",
+     "OUT",
+     "OUT"
+    ]
+   },
+   "flags": [
+    "Call 'find_rotation_count([11, 5, 2, 10, 9, 8])' passes an array that is not circularly sorted, while the task says 'in a circularly sorted array'; the values 11, 5, 2, 10, 9, 8 have several descents, so this is outside the contract.",
+    "The array '[11, 5, 2, 10, 9, 8]' is not a rotation of a sorted list, violating 'circularly sorted array'.",
+    "'[11, 5, 2, 10, 9, 8]' is not a rotation of any sorted list (it drops at 11 to 5, 5 to 2, 10 to 9 and 9 to 8), but the task requires a 'circularly sorted array'."
+   ]
+  },
+  {
+   "id": "s20_i56",
+   "vid": "v23",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i57",
+   "vid": "v41",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i58",
+   "vid": "v22",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i59",
+   "vid": "v45",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  },
+  {
+   "id": "s20_i60",
+   "vid": "v65",
+   "new_pass": true,
+   "original_pass": true,
+   "changed": false,
+   "separate": false,
+   "failed_criteria": [],
+   "votes": {
+    "in_contract": [
+     "IN",
+     "IN",
+     "IN"
+    ]
+   },
+   "flags": []
+  }
+ ]
+}

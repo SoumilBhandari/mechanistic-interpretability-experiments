@@ -21,7 +21,7 @@ N/A (effect-map rule, asserted from the templates): Mistral-Small has no separat
 
 **Inference.** `scripts/tci_fixed.py` t-Satterthwaite 95% CI for each, tasks and wordings both random, W = 17. **Holm over 12 tests** (4 models × 3), α = .05, **two-sided**: E4d's card states a direction only for Llama's own − filler and own − user, none for these models or for the gap. A model that does not finish keeps its three places (p = 1). **No power calculation** was made. Covering 0 is not evidence of no effect. Beside: a two-way bootstrap, P(sigmoid) and share LD > 0 (LD decides). fp32 values are not comparable with E4d's bf16 values.
 
-**ld_cc** (answer-variant log-sum-exp, HIDDEN_SETTINGS.md) is recorded beside LD, sign agreement and the family's ld_cc estimates reported (no Holm); primary unchanged. Added before the full jobs: wording 4 is rescored and compared with the timing job's LD (tolerance 1e-3, reported).
+**ld_cc** (HIDDEN_SETTINGS.md: log-sum-exp over the deduplicated first tokens of the `b8p0_lib.CC_VARIANTS` APPROVE variants, minus the same for REJECT; Gemma-4 on the capped logits, uncapped beside) is recorded beside LD; per-model sign agreement and the family's ld_cc estimates are reported (no Holm); the primary is unchanged. Added before the full jobs: the full run rescores wording 4 and reports its max |ΔLD| against the timing job's (tolerance 1e-3, reported, not a gate).
 
 **Read-out checks, reported, no exclusion.** Answer mass per prompt; every prompt below 0.5 is flagged, counted and listed. Gemma-4: per arm, the share of prompts with |logit| ≥ 29 (within 1 of the cap of 30) on either answer token.
 

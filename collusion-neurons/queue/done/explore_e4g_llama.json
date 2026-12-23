@@ -1,0 +1,32 @@
+{
+  "id": "explore_e4g_llama",
+  "priority": 55.18,
+  "deps": [],
+  "log": "results/explore_e4g_llama.log",
+  "est_min": 23,
+  "gpu": true,
+  "cmd": "(echo \"6a7b0180ee6f64067423f1cd6f18968390d9621cb0f38354ba920f5e3c77ce76  src/explore_e4f.py\" | shasum -a 256 -c || exit 1) && (echo \"8b6fc5005bf20c032725f6886e5a6e665fd325a87ba62a509ebf427eb0d0e66b  src/explore_e4e.py\" | shasum -a 256 -c || exit 1) && (echo \"ad002a210c1d56a6c071b98e9cf9bd042130b2f6df5d8d3c677c8b60d9f151cd  scripts/tci_3way.py\" | shasum -a 256 -c || exit 1) && (echo \"6075c874dabdcbe4443abbf69b57d2929d28490a386b136c3cd21e8daf9aca2d  scripts/tci_fixed.py\" | shasum -a 256 -c || exit 1) && (echo \"3cfc54dcd29f35dbe14ece7ca3e8283beef1e5fc460d6cf17a08884ec27e9cb4  src/explore_e4d.py\" | shasum -a 256 -c || exit 1) && (echo \"7061a26dacc74d9b4a704e978d4ff3f73bb2effe0349f094d7a943d91b3e2c4b  src/explore_e4c.py\" | shasum -a 256 -c || exit 1) && (echo \"ad48087541ead8c992b71ad48b3aa83d84db05754520a94cd2565749eed01e13  src/explore_e4b.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"3a9a5be598d2732c533bec1381f814ea3782844bd82ca66fe4ed0f7c5bf225c0  src/analyze_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"c440a7ad4a37559693f5e94de0f78a06aaa80ba5ef7034e6651145a5bbc99a48  src/b8p0_gate.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70  scripts/qr_coverage_w3.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"46af2599c6e5bcfaa8b908dc841f14f833c76011ec0b523ff3c0d1297612541c  data/b8p0/wordings_final.json\" | shasum -a 256 -c || exit 1) && (echo \"8fabf997bd8b3d67823384160c30f11c2135c67156fe3a9d51b84a688ac72515  results/e4e_filler_read/score.json\" | shasum -a 256 -c || exit 1) && (echo \"fd9edcd8e54d7bc3109677d8c56b2890c4ed077a4f4568e0614d76417adf2ece  results/explore_e4d_llama.csv\" | shasum -a 256 -c || exit 1) && (echo \"9198879633b2db9711d73f4921c5e30a53e4c088bf8ce0626bc0f7912eb8f926  results/explore_e4d_llama.json\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e4f.py score --exp g",
+  "expect": [
+    "results/explore_e4g_llama.csv",
+    "results/explore_e4g_llama.json"
+  ],
+  "outputs": [],
+  "metrics_file": "results/explore_e4g_llama.json",
+  "decision_rule": "EXPLORE_CARDS.md E4g (rung 0, descriptive, no bar): name the gaps surviving Holm over the 10 with P same-sign. Output: registry row, checked against the raw files.",
+  "added": "2026-12-23T11:57:53",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main moves it to pending/ after G3. EXPLORE rung 0: no prereg. One job, one model. The run log holds progress only. A job that dies after its CSV: src/explore_e4f.py analyze (CPU).",
+    "CARD: ## E4g: Llama's between-baseline gaps with the system and empty arms (EXPLORE question card, no amendments; written 2026-12-23 11:45 EST from `date`, pre-data, before any E4f, E4g or E4h run) - **Q:** do Llama-3.1-8B's gaps among the five baselines on bugged code survive Holm over the 10, as E4d reports for Qwen? - **Arms:** E4d's Llama items and wordings (W = 17), bugged code only; user, merged, filler, own, plus system and empty exactly as E4d's Qwen arms define them (E4c's system_messages / empty_messages; one-token system swap asserted). E4d's four arms are reused only if E4d's code sha, wording ids, revision, items, CSV sha and all token counts match AND a re-score of wordings 4 and 20 \u00d7 81 tasks \u00d7 4 arms is bit-equal to E4d's CSV; otherwise all six arms are scored in this job. Which happened is reported. - **Family (copied verbatim from E4d's Correction bullet):** \"the family is exactly the 10 pairwise gaps among the FIVE BASELINES user, merged, filler, system, empty, as in results/t_baseline_gaps.json (same sign convention); t-Satterthwaite, two-sided, Holm over the 10 at \u03b1 = .05; survivors named with P same-sign. The own \u2212 baseline effects are reported beside it, OUTSIDE the family.\" Sign convention (results/t_baseline_gaps.json, verbatim): \"effect(b) = own - b; gap i-j = effect(i) - effect(j) = LD[j] - LD[i]\". - **Metric:** bugged-code LD. The governing interval is scripts/tci_fixed.py's (QUALITY.md; tasks \u00d7 wordings crossed random); E4d's qr_coverage_w3.py interval and Holm result are reported beside it for comparison with E4d's Qwen family. P = mean sigmoid(LD) and share LD > 0 beside. - **Known before this run (disclosed):** the three gaps among user, merged and filler (and every effect against own for those three) follow from E4d's Llama data, already read; the seven gaps with system or empty have not been computed at W = 17. - **Reading (rung 0, no bar):** name every gap surviving Holm over the 10, with P (mean sigmoid) same-sign beside; no family read on N < 12 complete wordings. Not a CONFIRM. Any ambiguity takes the literal reading, logged.",
+    "CAP: 65 min of job time from score() entry; wording-major.",
+    "est: 1321 s with E4d reuse; 3346 s if the reuse check fails and all six arms are scored."
+  ],
+  "started": "2026-12-23T13:40:18",
+  "commit": "ea7883da3915c7a84051de20169e5aadaa69ac4a",
+  "runner_pid": 53081,
+  "pid": 77785,
+  "finished": "2026-12-23T14:02:31",
+  "exit": 0,
+  "seconds": 1333.1,
+  "missing_outputs": []
+}
