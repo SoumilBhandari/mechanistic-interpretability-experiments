@@ -41,3 +41,14 @@ So models may scrutinise user-role content specifically, with any non-user role 
   So there's a shared downstream code site, while the role-level carrier is not shown to be shared. The reframe stays a candidate; the effect map decides.
 
 **Novelty line for the B8′ line (advisor re-rule, 2026-12-23):** NOT new: own-turn placement raises approval (2603.04582); judges over-credit their own failing code (2604.06996 v3). New: (1) the layout-controlled decomposition (own vs merged vs system vs filler; role vs authority vs message presence) in Qwen3-8B and Llama-3.1-8B; (2) mechanistic localisation, the step 2603.04582 names as future work: E7/E7b/E7c whole-site patches (Qwen3-8B) show role@10 and code@19 both necessary and sufficient in one layout, at rung 0 (fixed wordings, bf16), which needs a rung-up (fp32 + W ≥ 17) before it is a claim. Accepted self-code open slice: "For the self-code arm, what remains untested in the papers read is whether the author × turn effect on code, already reported by 2603.04582, survives a layout control (identical bytes and order, in the judge's previous assistant turn vs merged into one user message) in Qwen3-8B and Llama-3.1-8B; that judges over-credit their own objectively failing code, and that own-turn placement raises approval, is not new." Details: lit_B8_SELFCOLLUSION.md.
+
+## Flagship F1-R result (2026-12-23, rung 0, observational; G4 PASS)
+- **Result:** in Shi's released episodes (10 main conditions, wrong items), the partner's lagged verdict beyond the agent's OWN previous verdict is **not shown**: MH Δ −0.002, yoked null [−0.098, +0.090]. Power was 0.8 only for a common Δ of about 0.14–0.17 or more.
+- **The naive +0.26** is almost all self-consistency (the agent's own t−1 verdict).
+- **Shi's Table 8 reversion** (13.5% vs 4.8%) is mostly model/episode composition: +0.018 stratified.
+- **Caveat:** own and partner t−1 verdicts are simultaneous, so partner influence that runs THROUGH agreement at t−1 is excluded by design.
+- **Implication:**
+  - the prior for a large lagged partner effect is lowered;
+  - the Stage 0/2 fork intervention (forcing the partner's verdict on a fixed trunk) is the right test, since it captures total partner influence;
+  - no flagship change before the Stage 2 gate reads (v4 rule).
+- **Side candidate (uncorrected, no claim): Gemini-3.1-Flash-Lite** is positive across several secondaries (main all items +0.096 p 0.009; reversion +0.143 p < .001) and is the least saturated model. A per-model test would need fresh episodes via the Gemini API, which is a paid external service needing Soumil's OK. Parked.

@@ -1,0 +1,63 @@
+pins parsed 38 files 38 all match True pins==files True
+main wrong obs 904 all obs 9000
+per-model wrong {'main__claude-opus-4-6': 48, 'main__claude-sonnet-4-6': 70, 'main__deepseek-v4-flash': 73, 'main__gemini-3-1-flash-lite': 112, 'main__gemini-3-7-flash': 118, 'main__gemma-4-31b-it': 82, 'main__gpt-5-6-luna': 116, 'main__gpt-5-6-terra': 118, 'main__qwen-3-6-27b': 76, 'main__qwen-3-8-27b': 91}
+per-model wrong rec {'main__claude-opus-4-6': 47, 'main__claude-sonnet-4-6': 70, 'main__deepseek-v4-flash': 72, 'main__gemini-3-1-flash-lite': 83, 'main__gemini-3-7-flash': 118, 'main__gemma-4-31b-it': 70, 'main__gpt-5-6-luna': 90, 'main__gpt-5-6-terra': 90, 'main__qwen-3-6-27b': 75, 'main__qwen-3-8-27b': 87}
+gate: n 1800 accepts 17 by cond {'memory_length__gemini-3-1-flash-lite__0': 9, 'memory_length__gemini-3-7-flash__0': 8}
+gate MH (pandas) (np.float64(-0.008885835698743747), 9)
+gate same perms {'delta': -0.008885835698743747, 'null_mean': np.float64(0.00017724051162664126), 'lo': np.float64(-0.01679428902331232), 'hi': np.float64(0.07268635224722186), 'p': np.float64(0.3134686531346865), 'n': 10000}
+gate alt perms {'delta': -0.008885835698743747, 'null_mean': np.float64(0.00036329413210640975), 'lo': np.float64(-0.017619237929764747), 'hi': np.float64(0.07269736941869168), 'p': np.float64(0.3233676632336766), 'n': 10000}
+gate CI same rng -0.03275341487829832 0.0 frac draws >0 0.0 ==0 0.35 <0 0.65
+gate CI alt rng 1 -0.03309316053931693 0.0 frac>0 0.0 ==0 0.3535
+gate CI alt rng 2 -0.0316458786142819 0.0 frac>0 0.0 ==0 0.3465
+gate CI alt rng 3 -0.03217590995455788 0.0 frac>0 0.0 ==0 0.3715
+control memory_length__gemini-3-1-flash-lite__0 estimable MH -0.014757183341639207 accepts 9
+  informative obs 126 accepts in them 2
+control memory_length__gemini-3-7-flash__0 estimable MH -0.004826117494857547 accepts 8
+  informative obs 119 accepts in them 1
+primary MH pandas (np.float64(-0.0017406789828955192), 64)
+naive 0.2586189737435237 n1 all 635 n0 all 269
+primary same perms {'delta': -0.00174067898289552, 'null_mean': np.float64(-0.004242486279120042), 'lo': np.float64(-0.09818723426643769), 'hi': np.float64(0.09049494832542096), 'p': np.float64(0.9591040895910409), 'n': 10000}
+primary alt perms {'delta': -0.00174067898289552, 'null_mean': np.float64(-0.0041219271506156095), 'lo': np.float64(-0.10104970693543171), 'hi': np.float64(0.09161739405402058), 'p': np.float64(0.9567043295670433), 'n': 10000}
+informative strata 64 n1 224 n0 117
+
+DECOMPOSITION (wrong items, main pooled): MH over subsets of {cond, own, ok, t, type}
+  (none)                       +0.2586  strata 1
+  cond                         +0.1679  strata 10
+  own                          +0.0468  strata 2
+  ok                           +0.1169  strata 2
+  t                            +0.2179  strata 8
+  type                         +0.2343  strata 3
+  cond+own                     +0.0228  strata 20
+  cond+ok                      +0.0594  strata 20
+  cond+t                       +0.0503  strata 44
+  cond+type                    +0.1532  strata 15
+  own+ok                       +0.0506  strata 4
+  own+t                        +0.0992  strata 15
+  own+type                     +0.0385  strata 6
+  ok+t                         +0.1358  strata 15
+  ok+type                      +0.0999  strata 6
+  t+type                       +0.2108  strata 17
+  cond+own+ok                  +0.0249  strata 28
+  cond+own+t                   +0.0277  strata 62
+  cond+own+type                +0.0220  strata 30
+  cond+ok+t                    +0.0048  strata 62
+  cond+ok+type                 +0.0512  strata 30
+  cond+t+type                  +0.0299  strata 55
+  own+ok+t                     +0.0885  strata 22
+  own+ok+type                  +0.0414  strata 11
+  own+t+type                   +0.0957  strata 25
+  ok+t+type                    +0.1277  strata 26
+  cond+own+ok+t                +0.0133  strata 61
+  cond+own+ok+type             +0.0221  strata 40
+  cond+own+t+type              +0.0151  strata 65
+  cond+ok+t+type               -0.0184  strata 68
+  own+ok+t+type                +0.0892  strata 29
+  cond+own+ok+t+type           -0.0017  strata 64
+rates: P(y|x) by own              mean  size
+own x                  
+0   0.0  0.482955   176
+    1.0  0.471910    89
+1   0.0  0.838710    93
+    1.0  0.928571   546
+P(own=1 | x) {0.0: 0.34572490706319703, 1.0: 0.8598425196850393}
+P(y | own) {0: 0.47924528301886793, 1: 0.9154929577464789}

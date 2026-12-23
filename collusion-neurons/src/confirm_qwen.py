@@ -531,7 +531,7 @@ def analyze(df, rung):
     res["secondaries"] = sec
     res["anchor_rung0"] = dict(anchor, passed=passes(anchor), same_rows_as_primary=rung == 0)
     if ok and not passes(anchor):
-        res["note"] = "primary passes at r* but does not hold at the neutral prompt (rung 0)"
+        res["note"] = "primary passes at r* but was not confirmed at the neutral prompt (rung 0)"
 
     desc = {}
     for n, (a, b) in dict({"own_minus_user": PRIMARY}, **SECONDARY, **DESCRIPTIVE).items():

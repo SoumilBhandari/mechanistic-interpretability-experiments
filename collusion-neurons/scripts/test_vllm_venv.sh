@@ -42,24 +42,33 @@ done
 KEY=$(sha256sum "$T/w/venv_vllm/freeze.txt" | cut -c1-16)
 N=$T/nvme/venvs/venv_vllm_$KEY
 extract() {  # <job>
-  sed -n '/^unset VLLM_VENV$/,/^if \[ "\$V" = "\$HDD_V" \]; then phase/p' "$ROOT/cloud/delta/$1.slurm" \
+  sed -n '/^unset VLLM_VENV$/,/^jit_build_env /p' "$ROOT/cloud/delta/$1.slurm" \
     | sed "s#/work/nvme/bkfk/\${USER:?}#$T/nvme#" > "$T/pick.sh"
+  sed "s#/work/nvme/bkfk/\${USER:?}#$T/nvme#" "$ROOT/cloud/delta/jit_env.sh" > "$T/jit_env.sh"
 }
 pick() {  # prints "<V> <VLLM_VENV>"
   ( set -euo pipefail; V=$T/w/venv_vllm VLLM_VENV=/leaked; die() { echo "ABORT: $*" >&2; exit 1; }; phase() { :; }
-    source "$T/pick.sh" >/dev/null; echo "$V ${VLLM_VENV:-unset}" )
+    module() { :; }; source "$T/jit_env.sh"; source "$T/pick.sh" >/dev/null; echo "$V ${VLLM_VENV:-unset}" )
 }
 hdd="$T/w/venv_vllm unset"
+benv() {  # "<CPATH> <FLASHINFER_WORKSPACE_BASE> <CC> <CXX>" after the job's selection lines
+  ( set -euo pipefail; V=$T/w/venv_vllm CPATH=/module/13.2; die() { exit 1; }; phase() { :; }
+    module() { :; }; source "$T/jit_env.sh"; source "$T/pick.sh" >/dev/null; echo "$CPATH $FLASHINFER_WORKSPACE_BASE $CC $CXX" )
+}
+wenv() { echo "$1/lib/python3.11/site-packages/nvidia/curand/include $T/nvme/cache/flashinfer/$KEY gcc g++"; }
 for job in job_s1_pilot_qwen job_f1_stage0; do
 extract "$job"
 rm -rf "$T/nvme"
 ok "$job extracted" "$(grep -c -e '^if ! check_venv' -e '^check_venv() {' "$T/pick.sh")" 2
 ok "no copy" "$(pick)" "$hdd"
+ok "$job build env, hdd" "$(benv)" "$(wenv "$T/w/venv_vllm")"
 mk "$N" "$N/bin/python"
 ok "no READY" "$(pick)" "$hdd"
 echo wrong > "$N/READY"; ok "wrong key" "$(pick)" "$hdd"
 echo "$KEY" > "$N/READY"; ok "ready" "$(pick)" "$N $N"
+ok "$job build env, nvme" "$(benv)" "$(wenv "$N")"
 printf '#!/bin/sh\nexit 1\n' > "$N/bin/python"; ok "copy fails check" "$(pick)" "$hdd"
+ok "$job build env, fallback" "$(benv)" "$(wenv "$T/w/venv_vllm")"
 ok "both fail check" "$(FAKE_CHECK_RC=1 pick 2>&1 | grep -c '^ABORT: version check failed')" 1
 printf '#!/bin/sh\nexit 0\n' > "$N/bin/python"
 printf '#!%s\n' "$T/w/venv_vllm/bin/python" > "$N/bin/vllm"; ok "entry still on hdd" "$(pick)" "$hdd"
@@ -67,6 +76,57 @@ done
 # the two jobs' selection lines are the same text (only the version check inside check_venv differs)
 sel() { extract "$1"; sed '/^check_venv() {$/,/^}$/d' "$T/pick.sh"; }
 ok "same selection" "$(sel job_f1_stage0)" "$(sel job_s1_pilot_qwen)"
+
+# 3b) jit_env.sh: the toolkit on source, the header check; jit_precompile.sh with a stand-in interpreter and tools
+tk() { ( set -euo pipefail; export CPATH=/module/13.2; module() { echo "module $*"; }; source "$ROOT/cloud/delta/jit_env.sh"
+  echo "$CUDA_HOME ${CPATH-unset} ${PATH%%:*}" ); }
+C=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/12.9
+ok "toolkit" "$(tk)" "module reset
+module load pytorch-conda
+$C unset $C/bin"
+hdr() { ( set -u; module() { :; }; die() { echo "ABORT: $*"; exit 1; }; source "$ROOT/cloud/delta/jit_env.sh"
+  CPATH=$1; jit_check_headers; echo ok ) 2>&1; }
+I=$T/inc; mkdir -p "$I"; all="curand.h curand_kernel.h curand_philox4x32_x.h"
+for h in $all; do : > "$I/$h"; done
+ok "headers present" "$(hdr "$I")" ok
+for h in $all; do
+  mv "${I:?}/${h:?}" "${I:?}/${h:?}.off"
+  ok "without $h" "$(hdr "$I" | grep -c "^ABORT: preflight: CPATH='$I' lacks $h ")" 1
+  mv "${I:?}/${h:?}.off" "${I:?}/${h:?}"
+done
+ok "empty CPATH" "$(hdr "" | grep -c '^ABORT: preflight: CPATH')" 1
+# jit_precompile.sh: the compute paths do not exist here, so run it from a copy with them moved under $T
+P=$T/pc; mkdir -p "$P/w/venv_vllm/bin" "$P/cuda/bin" "$P/tools"
+sed -e "s#/work/nvme/bkfk/\${USER:?}#$P/nvme#" -e "s#^export CUDA_HOME=.*#export CUDA_HOME=$P/cuda#" \
+  "$ROOT/cloud/delta/jit_env.sh" > "$P/jit_env.sh"
+cp "$ROOT/cloud/delta/jit_precompile.sh" "$P/"
+echo pkg==1 > "$P/w/venv_vllm/freeze.txt"
+printf '#!/bin/sh\necho "arch=$FLASHINFER_CUDA_ARCH_LIST cvd=[${CUDA_VISIBLE_DEVICES-unset}] cpath=$CPATH cc=$CC"; printf "%%s\\n" "$2"; exit ${FAKE_BUILD_RC:-0}\n' > "$P/w/venv_vllm/bin/python"
+printf '#!/bin/sh\n' | tee "$P/w/venv_vllm/bin/ninja" "$P/cuda/bin/nvcc" "$P/tools/gcc" "$P/tools/g++" >/dev/null
+printf '#!/bin/sh\nshift\nexec "$@"\n' > "$P/tools/timeout"
+chmod +x "$P/w/venv_vllm/bin/python" "$P/w/venv_vllm/bin/ninja" "$P/cuda/bin/nvcc" "$P/tools/"*
+CI=$P/w/venv_vllm/lib/python3.11/site-packages/nvidia/curand/include; mkdir -p "$CI"; for h in $all; do : > "$CI/$h"; done
+pc() { ( module() { :; }; export -f module; W=$P/w PATH=$P/tools:$PATH bash "$P/jit_precompile.sh" "$@" ) > "$P/out" 2>&1; echo $?; }
+ok "precompile rc" "$(pc)" 0
+ok "precompile env" "$(grep -c "^arch=8.6 cvd=\[\] cpath=$CI cc=gcc$" "$P/out")" 1
+ok "precompile builds only" "$(grep -c '^spec.build(need_lock=True)' "$P/out") $(grep -c 'build_and_load()\|torch' "$P/out")" "1 0"
+ok "precompile a100" "$(pc 8.0) $(grep -c '^arch=8.0 ' "$P/out")" "0 1"
+PN=$P/nvme/venvs/venv_vllm_$(sha256sum "$P/w/venv_vllm/freeze.txt" | cut -c1-16)
+mkdir -p "$(dirname "$PN")"; cp -R "$P/w/venv_vllm" "$PN"; basename "$PN" | sed 's/^venv_vllm_//' > "$PN/READY"
+printf '#!%s\n' "$PN/bin/python" > "$PN/bin/vllm"
+ok "precompile uses the READY nvme copy" "$(pc) $(grep -c "^venv $PN$" "$P/out")" "0 1"
+mv "$PN/READY" "$PN/READY.off"
+ok "precompile bad arch" "$(pc 9.0) $(grep -c '^ABORT: unknown GPU arch' "$P/out")" "1 1"
+ok "precompile build fails" "$(FAKE_BUILD_RC=1 pc) $(grep -c 'JIT precompile OK' "$P/out")" "1 0"
+printf '#!/bin/sh\n' > "$P/w/venv_vllm/bin/nvcc"; chmod +x "$P/w/venv_vllm/bin/nvcc"
+ok "precompile other nvcc" "$(pc) $(grep -c '^ABORT: preflight: nvcc is ' "$P/out") $(grep -c '^arch=' "$P/out")" "1 1 0"
+mv "$P/w/venv_vllm/bin/nvcc" "$P/nvcc.off"
+mv "$P/w/venv_vllm/bin/ninja" "$P/ninja.off"
+printf '#!/bin/sh\n' > "$P/tools/ninja"; chmod +x "$P/tools/ninja"     # another ninja on PATH must not do
+ok "precompile no venv ninja" "$(pc) $(grep -c '^ABORT: preflight: ninja' "$P/out") $(grep -c '^arch=' "$P/out")" "1 1 0"
+mv "$P/ninja.off" "$P/w/venv_vllm/bin/ninja"
+mv "${CI:?}/curand_kernel.h" "${CI:?}/curand_kernel.h.off"
+ok "precompile no header" "$(pc) $(grep -c 'lacks curand_kernel.h' "$P/out") $(grep -c '^arch=' "$P/out")" "1 1 0"
 
 # 4) the copy script, with a stand-in interpreter (answers pip freeze; every other call succeeds)
 H=$T/h; mkdir -p "$H/w/venv_vllm/bin"; S=$H/w/venv_vllm

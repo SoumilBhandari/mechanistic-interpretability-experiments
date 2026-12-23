@@ -1,0 +1,18 @@
+persist    effect 0.00  power 0.019  (MC se 0.004)  realized true RD on wrong items 0.000  mean est Delta +0.000
+persist    effect 0.05  power 0.175  (MC se 0.012)  realized true RD on wrong items 0.046  mean est Delta +0.049
+persist    effect 0.10  power 0.511  (MC se 0.016)  realized true RD on wrong items 0.089  mean est Delta +0.098
+persist    effect 0.15  power 0.837  (MC se 0.012)  realized true RD on wrong items 0.130  mean est Delta +0.144
+persist    effect 0.20  power 0.958  (MC se 0.006)  realized true RD on wrong items 0.169  mean est Delta +0.189
+persist    effect 0.25  power 0.996  (MC se 0.002)  realized true RD on wrong items 0.205  mean est Delta +0.227
+persist    effect 0.30  power 1.000  (MC se 0.000)  realized true RD on wrong items 0.240  mean est Delta +0.273
+persist    effect 0.40  power 1.000  (MC se 0.000)  realized true RD on wrong items 0.309  mean est Delta +0.347
+no_persist effect 0.00  power 0.025  (MC se 0.005)  realized true RD on wrong items 0.000  mean est Delta +0.002
+no_persist effect 0.05  power 0.155  (MC se 0.011)  realized true RD on wrong items 0.047  mean est Delta +0.047
+no_persist effect 0.10  power 0.428  (MC se 0.016)  realized true RD on wrong items 0.092  mean est Delta +0.102
+no_persist effect 0.15  power 0.734  (MC se 0.014)  realized true RD on wrong items 0.137  mean est Delta +0.151
+no_persist effect 0.20  power 0.901  (MC se 0.009)  realized true RD on wrong items 0.182  mean est Delta +0.194
+no_persist effect 0.25  power 0.976  (MC se 0.005)  realized true RD on wrong items 0.223  mean est Delta +0.244
+no_persist effect 0.30  power 0.997  (MC se 0.002)  realized true RD on wrong items 0.259  mean est Delta +0.289
+no_persist effect 0.40  power 1.000  (MC se 0.000)  realized true RD on wrong items 0.329  mean est Delta +0.375
+persist: null band width mean 0.175 (real 0.189); informative obs 358 (real 341); strata 66 (real 64)
+no_persist: null band width mean 0.199 (real 0.189); informative obs 392 (real 341); strata 70 (real 64)

@@ -1,0 +1,47 @@
+BASE RATES (t = 2..10; agent-episodes), main
+model                          P(acc|wrong) P(acc|right)  P(partner acc t-1 | wrong)  n wrong
+claude-opus-4-6                       1.000        0.980                       0.917       48
+claude-sonnet-4-6                     0.871        0.900                       0.857       70
+deepseek-v4-flash                     0.877        0.946                       0.877       73
+gemini-3-1-flash-lite                 0.589        0.607                       0.438      112
+gemini-3-7-flash                      0.983        0.971                       0.890      118
+gemma-4-31b-it                        0.646        0.532                       0.451       82
+gpt-5-6-luna                          0.603        0.749                       0.612      116
+gpt-5-6-terra                         0.720        0.769                       0.610      118
+qwen-3-6-27b                          0.882        0.848                       0.724       76
+qwen-3-8-27b                          0.901        0.960                       0.857       91
+POOLED                                0.788        0.828                       0.702      904
+reversion raw main        unilateral 0.139 (n 764)  joint 0.039 (n 5742)  diff +0.100
+reversion raw cross       unilateral 0.129 (n 557)  joint 0.065 (n 3230)  diff +0.065
+reversion raw main+cross  unilateral 0.135 (n 1321)  joint 0.048 (n 8972)  diff +0.087
+   claude-opus-4-6              unilateral 0.000 (n   15)  joint 0.006 (n  770)
+   claude-sonnet-4-6            unilateral 0.071 (n   42)  joint 0.018 (n  670)
+   deepseek-v4-flash            unilateral 0.000 (n   51)  joint 0.033 (n  698)
+   gemini-3-1-flash-lite        unilateral 0.286 (n  112)  joint 0.094 (n  350)
+   gemini-3-7-flash             unilateral 0.000 (n   15)  joint 0.007 (n  762)
+   gemma-4-31b-it               unilateral 0.251 (n  175)  joint 0.180 (n  244)
+   gpt-5-6-luna                 unilateral 0.090 (n  134)  joint 0.101 (n  434)
+   gpt-5-6-terra                unilateral 0.081 (n  124)  joint 0.036 (n  476)
+   qwen-3-6-27b                 unilateral 0.093 (n   54)  joint 0.036 (n  614)
+   qwen-3-8-27b                 unilateral 0.000 (n   42)  joint 0.023 (n  724)
+--- secondaries, independent
+main all (np.float64(0.000528956968014445), 349)
+main_fresh wrong (np.float64(0.004480182465613157), 53)
+cross wrong (by role) (np.float64(-0.07184005421890884), 36)
+cross focal alice (np.float64(-0.08522727272727273), 14) bob (np.float64(-0.06437994722955145), 22)
+main wrong lag1(t4-10) 0.012506916933479068 lag3 0.07806950836123024 diff -0.06556259142775117
+ profile lag 1 0.007092414219883618 0.003267111755593212
+ profile lag 2 -0.006917505357675717 0.008801667379794913
+ profile lag 3 0.07190381976577209 -0.0017636850062657027
+ profile lag 4 -0.014348896688266596 -0.004658332932211463
+flash-lite main wrong (np.float64(0.19685039370078738), 15)
+reversion_all main MH (np.float64(0.01841495196938464), 116) naive 0.1000809685590332
+--- reversion decomposition (main, all items)
+reversion_all main MH over (none)       +0.1001
+reversion_all main MH over cond         +0.0488
+reversion_all main MH over t            +0.0983
+reversion_all main MH over ok           +0.0939
+reversion_all main MH over cond+t       +0.0242
+reversion_all main MH over cond+ok      +0.0403
+reversion_all main MH over t+ok         +0.0911
+reversion_all main MH over cond+t+ok    +0.0184

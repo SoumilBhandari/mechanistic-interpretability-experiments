@@ -218,3 +218,35 @@ c4a96201ad2389e7370dc98a4b9ed44a40dfd75e7d6ce9cdfb41201a5333f283  src/f1_stage0_
 ```
 `cloud/delta/f1_backends_frozen.json` is still a placeholder (ce559e07), which F1 refuses. It is filled from S1's first successful `backends_<jobid>.json`, committed, and its sha appended here as addendum 2a before any F1 submission.
 
+**Freeze addendum 2a (2026-12-23 14:31 EST from `date`; advisor-approved, operational guards only: no change to arms, prompts, seeds, models, metrics or bars; independent G3 PASS at 5b3dfbb and delta G3 PASS at f150a18 + tests, results/quality_log.md; full record cloud/delta/F1_AMENDMENT_2A_DRAFT.md).** Cause: S1 may supply its backend reference from 2 × A100 (job 25614070) while F1 runs on A40, and the backend record had no GPU type. Changes:
+- **The backend record** gains gpu_name, gpu_count, gpu_memory, driver_version and cuda_version (all compared), plus node_name (informational, never compared).
+- **The mode decision:** if S1's GPU name equals F1's, F1 compares every field with S1's frozen reference (cloud/delta/f1_backends_frozen.json, built by cloud/delta/f1_make_reference.py from S1's backends record + .out + freeze file; both GPU counts, nvidia-smi topo and torch, must agree). Otherwise F1's first chunk writes a SELF-reference ($W/f1_stage0/backends_self_reference.json, via os.link, never rewritten) right before its first game call. Every later chunk is compared with it on the frozen HARDWARE_FIELDS = (gpu_name, gpu_count, gpu_memory, driver_version, all_reduce_backends, hardware_unavailable_communicators, hardware_fallback_messages). ALL other (software/config) fields are still compared with S1. A chunk on a different GPU after frozen-mode game calls (backends_frozen_used.json) STOPs.
+- **Every mismatch, in either mode,** writes F1_STOP.json; so does an unreadable self-reference.
+- **A driver change is a STOP,** clearable only by a committed entry in cloud/delta/f1_backends_cleared.json ({field: driver_version, from, to, stop_job, reason, cleared_by}; from must equal the reference's value; no chaining; any non-driver field or a malformed or untracked file STOPs).
+
+Frozen sha256 (supersede amendment 2's lines for these files):
+```
+114a3a92fc483aebe161bf2066ba4b1e355bdde08d0aff21fd8f11795b8ea172  cloud/delta/job_f1_stage0.slurm
+d5e1e4392cd913a4646955a7dc3e8d84cd8133ee92912a8f2c8c847b6e692af8  cloud/delta/vllm_backends.py
+fad6c9db786a810a98cf9160db6b33f7c7ca40df0bf1302631d5ec00631202f8  cloud/delta/f1_seeded_run.py
+f180e1363aa86d81f5c1c416254b2c56652081beadafbe1de2cc6bb50f45ff87  cloud/delta/f1_make_reference.py
+37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  cloud/delta/f1_backends_cleared.json
+ce258a919e8572d4f453a17a7363c82e1604d06307e2a52b8bf20bf384873533  cloud/delta/vllm_path_probe/cn_sampler_probe.py
+15d07901f976445aadc7d99439c4fea9cb629e598aa7a61f3b694d78c5e77ce2  cloud/delta/stream_tick.sh
+94d47c56249408551e0676431b5d9cab0769630aad14ad9916d9102c53a7bd2b  cloud/delta/vllm_server.sh
+c4a96201ad2389e7370dc98a4b9ed44a40dfd75e7d6ce9cdfb41201a5333f283  src/f1_stage0_run.py (unchanged)
+```
+cloud/delta/f1_backends_frozen.json is still a placeholder (F1 refuses it). It is filled from S1's first successful run (addendum 2b) before any F1 submission.
+
+**Freeze addendum 2b (2026-12-23 15:31 EST from `date`; advisor-approved, operational only; independent G3 PASS at eaa2f56, results/quality_log.md; record cloud/delta/F1_AMENDMENT_2B_DRAFT.md).** Cause: S1 job 25611886 failed its preflight FlashInfer sampler build with `curand.h: No such file or directory`, because amendment 2's `unset CPATH` with CUDA_HOME = hpc_sdk cuda/12.9 left the curand headers (hpc_sdk math_libs) off the include path. The frozen F1 job had the same line. Changes:
+- CPATH = the venv's pip nvidia/curand/include (curand 10.3.10.19, the cu129 wheels' pin; byte-identical to hpc_sdk math_libs/12.9);
+- the job environment moved verbatim into one shared cloud/delta/jit_env.sh (sourced by both jobs and the CPU check);
+- a header preflight;
+- a CPU-only cloud/delta/jit_precompile.sh, run on a login node before any resubmit after a toolchain change (done 2026-12-23 for sm 8.6 and 8.0: OK).
+No other behaviour changes. **Label note:** the S1 reference fill that addendum 2a called "addendum 2b" is now **addendum 2c**. Frozen sha256 (supersede addendum 2a's line for the job):
+```
+907f40bea5bd7315bdc61eef558427b1dafcec06038fc9100700fb850bc6ca0c  cloud/delta/job_f1_stage0.slurm
+3e3660affa2aea1bbeb476613ff62d69946fbfa4159fd7adfe8eafcbfe48627d  cloud/delta/jit_env.sh
+ba8fb389e41e939b50140a57f0e4e00d88df28bee30869af9b52ac3ae572302d  cloud/delta/jit_precompile.sh
+94d47c56249408551e0676431b5d9cab0769630aad14ad9916d9102c53a7bd2b  cloud/delta/vllm_server.sh
+```

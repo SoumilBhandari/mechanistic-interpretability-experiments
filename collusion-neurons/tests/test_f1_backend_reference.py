@@ -226,6 +226,9 @@ def test_a_cleared_driver_passes_in_frozen_mode():
         lab.commit(out)
         assert lab.chunk(3)[0].returncode == 0                  # the reference's own driver still passes
         stopped(lab, lab.chunk(4, gpu=driver("600.2"))[0], "driver_version")        # no chaining, no other value
+        lab.cleared.write_text(json.dumps([entry("595.112.13", "600.1"), entry("600.1", "600.2")]))
+        stopped(lab, lab.chunk(4, gpu=driver("600.2"))[0], "driver_version")        # chained entries: still no
+        lab.cleared.write_text(json.dumps([entry("595.112.13", "600.1")]))
         # the clearance clears the driver only
         stopped(lab, lab.chunk(5, gpu=driver("600.1"), count=4)[0], "gpu_count")
         for pair, field in SOFTWARE_CHANGES:
@@ -246,13 +249,30 @@ def test_a_cleared_driver_passes_in_self_mode_and_the_reference_is_not_rewritten
         assert lab.self_ref.read_bytes() == before and not lab.stop.exists()
 
 
+def test_in_self_mode_from_is_the_self_references_driver():
+    with tempfile.TemporaryDirectory() as d:
+        lab = Lab(d, T.A100)                                       # S1: driver 595.112.13
+        _, out = lab.chunk(1, gpu=driver("596.0"))
+        lab.commit(out)                                            # self-reference: driver 596.0
+        lab.cleared.write_text(json.dumps([entry("595.112.13", "600.1")]))     # from S1's driver: not this reference
+        stopped(lab, lab.chunk(2, gpu=driver("600.1"))[0], "driver_version", "self-reference")
+        lab.cleared.write_text(json.dumps([entry("596.0", "600.1")]))
+        assert lab.chunk(3, gpu=driver("600.1"))[0].returncode == 0
+
+
+def test_differences_clears_only_the_driver():
+    pair = [["595.112.13", "600.1"]]
+    assert B.differences({"driver_version": "600.1"}, {"driver_version": "595.112.13"}, cleared=pair) == []
+    assert B.differences({"gpu_count": "600.1"}, {"gpu_count": "595.112.13"}, cleared=pair)
+
+
 def test_only_the_driver_can_be_cleared():
     with tempfile.TemporaryDirectory() as d:
         lab = Lab(d, T.A40)
         good = entry("595.112.13", "600.1")
         for bad in ([entry("2", "4", "gpu_count")], [good, entry("LBNHC", "LBHNC", "kv_cache_layout")],
                     [{k: v for k, v in good.items() if k != "reason"}], [{**good, "cleared_by": ""}],
-                    [{**good, "extra": 1}], good, "x"):
+                    [{**good, "extra": 1}], good, "x", {}, None, "", 0):
             lab.cleared.write_text(json.dumps(bad))
             stopped(lab, lab.chunk(1)[0], "clearance file")        # even when nothing differs
         lab.cleared.write_text("{not json")

@@ -6,6 +6,7 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -259,6 +260,7 @@ def test_pins_and_parquet_round_trip(tmp_path):
             f.main(["--real", "--data", str(tmp_path), "--out", str(out)])
         assert "contingen" not in buf.getvalue().lower() and "contingen" not in out.read_text().lower()
         got = json.loads(out.read_text())
+        assert got["meta"]["gate"].endswith("; each control estimable")
         assert got["meta"]["inputs_sha256"] == {c: s for c, (_, s) in pins.items()}
         f.PINS["main__a"] = ("main", "0" * 64)
         try:
@@ -289,13 +291,9 @@ def test_no_output_path_says_contingent():
         assert "contingen" not in json.dumps(x).lower()
     assert {f.analyse(*gate_data(e, s), b=50, n_boot=50)["status"][:5] for e, s in ((0.0, 60), (0.6, 30))} == {
         "VALID", "INVAL"}
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        try:
-            f.main(["--help"])
-        except SystemExit:
-            pass
-    assert buf.getvalue() and "contingen" not in buf.getvalue().lower()
+    for args in (["--help"], [], ["--out", "x.json"]):  # run as the real script, so its own name is argv[0]
+        r = subprocess.run([sys.executable, "-B", f.__file__, *args], capture_output=True, text=True)
+        assert r.stdout + r.stderr and "contingen" not in (r.stdout + r.stderr).lower()
 
 
 def gate_data(nc_effect, seed, R=50):
@@ -325,7 +323,9 @@ def test_validity_gate_passes_a_null_control():
     assert x["pooled"]["main"]["label"].startswith("partner-lagged association")
     # the decision is the pooled all-item test; the per-control wrong-item results are only reported
     g = f.validity_gate(data, perms(50, 199), n_boot=200)
-    assert g["valid"] and set(g) == {"valid", "pooled_all_items", "wrong_items_per_control_reported_only"}
+    assert g["valid"] and set(g) == {"valid", "controls_estimable_all_items", "pooled_all_items",
+                                     "wrong_items_per_control_reported_only"}
+    assert g["controls_estimable_all_items"] == {"memory_length__x__0": True, "memory_length__y__0": True}
 
 
 def test_validity_gate_fails_when_the_control_is_not_estimable():
@@ -334,6 +334,48 @@ def test_validity_gate_fails_when_the_control_is_not_estimable():
         data[c]["V"][:] = 0  # all REJECT: no partner contrast, cannot show a null
     x = f.analyse(data, groups, b=50, n_boot=50)
     assert x["status"].startswith("INVALID") and x["validity_gate"]["pooled_all_items"]["delta"] is None
+
+
+def test_validity_gate_fails_when_one_control_alone_is_not_estimable():
+    """Rulings 3: the pooled test is estimable and null on the other control, and the gate still fails. Each of the
+    two controls is broken in turn."""
+    for bad, fine in (("memory_length__x__0", "memory_length__y__0"), ("memory_length__y__0", "memory_length__x__0")):
+        data, groups = gate_data(0.0, 60)
+        data[bad]["V"][:] = 0  # all REJECT in this control only
+        g = f.validity_gate(data, perms(50, 199), n_boot=200)
+        assert g["pooled_all_items"]["delta"] is not None and g["pooled_all_items"]["null"]
+        assert g["controls_estimable_all_items"] == {bad: False, fine: True} and not g["valid"]
+        x = f.analyse(data, groups, b=200, n_boot=200)
+        assert x["status"].startswith("INVALID") and "not estimable" in x["status"]
+        assert set(x) == {"status", "validity_gate"}
+        json.dumps(x, allow_nan=False)
+    # estimability is that of the control's own STRATIFIED estimate: here partner verdicts vary, but within no stratum
+    # (in each run both agents always ACCEPT or always REJECT, so the own lagged verdict fixes the partner's)
+    data, _ = gate_data(0.0, 60)
+    data["memory_length__y__0"]["V"][:] = (np.arange(50) < 25)[None, :, None]
+    g = f.validity_gate(data, perms(50, 199), n_boot=200)
+    assert g["pooled_all_items"]["delta"] is not None and not g["valid"]
+    assert g["controls_estimable_all_items"] == {"memory_length__x__0": True, "memory_length__y__0": False}
+    # estimability is read on ALL items, the gate's own statistic: a control with no wrong item is still estimable
+    data, _ = gate_data(0.0, 60)
+    data["memory_length__x__0"]["C"][:] = 1
+    g = f.validity_gate(data, perms(50, 99), n_boot=50)
+    assert g["controls_estimable_all_items"] == {"memory_length__x__0": True, "memory_length__y__0": True}
+
+
+def test_gate_rule_by_hand_and_reads_both_controls_on_all_items():
+    ok, ci = dict(delta=0.1, p=0.05), dict(lo=-0.1, hi=0.2)
+    assert f.is_null(ok, ci)
+    assert not f.is_null(dict(delta=0.1, p=0.049), ci)  # p alone fails it
+    assert not f.is_null(ok, dict(lo=0.01, hi=0.2)) and not f.is_null(ok, dict(lo=-0.2, hi=-0.01))  # so does the CI
+    assert not f.is_null(ok, dict(lo=None, hi=None)) and not f.is_null(dict(delta=None, p=1.0), ci)
+    data, _ = gate_data(0.2, 70)
+    ds, ps = [data["memory_length__x__0"], data["memory_length__y__0"]], perms(50, 99)
+    got = f.validity_gate(data, ps, n_boot=50)["pooled_all_items"]
+    want = f.test([(d, f.lag_obs(d, "all")) for d in ds], ps)
+    ci = f.delta_ci(ds, "all", np.random.default_rng([f.SEED, 3, 0]), 50)
+    assert (got["delta"], got["p"], got["n_obs"]) == (want["delta"], want["p"], 1800)
+    assert (got["ci_lo"], got["ci_hi"]) == (ci["lo"], ci["hi"])
 
 
 def test_gate_null_false_alarm_rate():

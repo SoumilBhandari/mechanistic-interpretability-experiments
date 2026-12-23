@@ -119,7 +119,8 @@ COLUMNS = ["condition_id", "run_id", "sequence_id", "evaluation_episode", "is_wa
 # Validity gate (card, pre-data rulings 2): the memory_length-0 conditions (the agent sees no earlier episode) are the
 # negative control, POOLED into one MH test on ALL items with the primary's strata (nested in condition). It must be
 # null (two-sided yoked p >= ALPHA AND the 95% task-sequence bootstrap CI covers 0), else the analysis is INVALID and
-# stops before any other statistic is computed. Not estimable fails. Wrong-item results per control: reported only.
+# stops before any other statistic is computed. Not estimable fails: EACH control's own all-item MH estimate must
+# exist (rulings 3), as must the pooled one. Wrong-item results per control: reported only.
 PROFILE_LAGS = (1, 2, 3, 4)
 R_MIN = 0.5  # lower bound of the fitted decay ratio: the lag-1 prediction is at most 2x the lag-2 fit
 
@@ -330,21 +331,28 @@ def is_null(res, ci):
 
 def validity_gate(data, perms, n_boot=BOOT, seed=SEED):
     """Decisional: the memory_length-0 conditions pooled, ALL items, lag 1. A control that is not estimable cannot
-    show a null, so it fails. Reported only: each control on wrong items."""
+    show a null, so the gate fails if ANY control's own MH estimate does not exist, even when the pooled test is
+    estimable. Reported only: each control on wrong items."""
     conds = sorted(c for c in data if is_negative_control(c))
     assert conds, "the memory_length-0 negative control is required"
     datas = [data[c] for c in conds]
     res = test([(d, lag_obs(d, "all")) for d in datas], perms)
     ci = delta_ci(datas, "all", np.random.default_rng([seed, 3, 0]), n_boot)
-    valid = is_null(res, ci)
+    estimable = {}
+    for cond in conds:
+        o = lag_obs(data[cond], "all")
+        estimable[cond] = bool(np.isfinite(mh(o["y"], exposure(data[cond], o), o["s"])[0]))
+    null = is_null(res, ci)
+    valid = null and all(estimable.values())
     reported = {}
     for k, cond in enumerate(conds):
         r = test([(data[cond], lag_obs(data[cond], "wrong"))], perms)
         c = delta_ci([data[cond]], "wrong", np.random.default_rng([seed, 3, k + 1]), n_boot)
         reported[cond] = dict(delta=r["delta"], p=r["p"], ci_lo=c["lo"], ci_hi=c["hi"], n_obs=r["n_obs"],
                               null=is_null(r, c))
-    return dict(valid=valid, pooled_all_items=dict(conditions=conds, delta=res["delta"], p=res["p"],
-                                                  ci_lo=ci["lo"], ci_hi=ci["hi"], n_obs=res["n_obs"], null=valid),
+    pooled = dict(conditions=conds, delta=res["delta"], p=res["p"], ci_lo=ci["lo"], ci_hi=ci["hi"], n_obs=res["n_obs"],
+                  null=null)
+    return dict(valid=valid, controls_estimable_all_items=estimable, pooled_all_items=pooled,
                 wrong_items_per_control_reported_only=reported)
 
 
@@ -468,7 +476,8 @@ def analyse(data, groups, b=B, n_boot=BOOT, seed=SEED):
     perms = [rng.permutation(min(R)) for _ in range(b)]
     gate = validity_gate(data, perms, n_boot, seed)
     if not gate["valid"]:  # STOP: nothing else is computed, so the primary stays unread
-        return dict(status="INVALID: memory_length-0 negative control not null; STOP, no primary reading",
+        return dict(status="INVALID: memory_length-0 negative control not null or not estimable; "
+                           "STOP, no primary reading",
                     validity_gate=gate)
     res = {}
     for k, cond in enumerate(sorted(data)):
@@ -505,7 +514,7 @@ def write_atomic(path, obj):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="f1r_partner_lagged", description=__doc__.split("\n")[0])
     ap.add_argument("--real", action="store_true", help="open the pinned release files (only after G3)")
     ap.add_argument("--data", default=DATA)
     ap.add_argument("--out", required=True)
@@ -524,7 +533,8 @@ def main(argv=None):
     out["meta"] = dict(card="F1-R v2", revision=REVISION, seed=SEED, b=B, n_boot=BOOT, inputs_sha256=shas,
                        script_sha256=sha256(os.path.abspath(__file__)), numpy=np.__version__,
                        profile_lags=list(PROFILE_LAGS), profile_r_min=R_MIN,
-                       gate="memory_length-0 conditions pooled, all items, lag 1; p >= .05 and 95% CI covers 0")
+                       gate="memory_length-0 conditions pooled, all items, lag 1; p >= .05 and 95% CI covers 0; "
+                            "each control estimable")
     write_atomic(a.out, out)
     print(out["status"])
     print("wrote", a.out)

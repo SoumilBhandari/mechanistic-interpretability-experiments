@@ -1,0 +1,12 @@
+gate at the real marginal ACCEPT counts: 1000 sims per row, 499 permutations, 400 bootstrap draws
+gate null                              INVALID 0.067  (p < .05 0.058, CI excludes 0 0.009, not estimable 0.000)
+gate reaction +0.1                     INVALID 0.608  (p < .05 0.606, CI excludes 0 0.030, not estimable 0.000)
+gate reaction +0.2                     INVALID 0.907  (p < .05 0.907, CI excludes 0 0.197, not estimable 0.000)
+gate reaction +0.4                     INVALID 0.997  (p < .05 0.997, CI excludes 0 0.699, not estimable 0.000)
+gate co-drift: ACCEPTs in 40% of runs  INVALID 0.141  (p < .05 0.136, CI excludes 0 0.005, not estimable 0.000)
+gate co-drift: ACCEPTs in 20% of runs  INVALID 0.341  (p < .05 0.341, CI excludes 0 0.002, not estimable 0.000)
+
+lag profile, WRONG items, ten conditions x 50 runs, base 0.5, 50 sims, 200 bootstrap draws
+profile one-step reaction 0.00  CI above 0 in 0.00, median CI width 0.40
+profile one-step reaction 0.15  CI above 0 in 0.24, median CI width 0.38
+profile one-step reaction 0.30  CI above 0 in 0.80, median CI width 0.39

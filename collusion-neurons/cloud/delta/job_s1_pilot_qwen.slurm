@@ -52,14 +52,8 @@ echo "code sha $HEAD_SHA agent-collusion $AGENT_SHA job $SLURM_JOB_ID node $(hos
 echo "driver $(nvidia-smi --query-gpu=driver_version,name,memory.total --format=csv,noheader | head -1)"
 nvidia-smi topo -m || true          # PCIe path between the two GPUs, for the record (NCCL picks P2P or SHM itself)
 
-set +u; module reset
-module load pytorch-conda; set -u
-export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-# The CUDA toolkit that matches the cu129 wheels (the modules set 13.2): FlashInfer's JIT takes CUDA_HOME first
-# (flashinfer/jit/cpp_ext.py get_cuda_path), vLLM finds nvcc on PATH.
-export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/12.9
-unset CPATH      # the module leaves the 13.2 headers on it
-export PATH=$CUDA_HOME/bin:$PATH
+# modules and the CUDA 12.9 toolkit, shared with cloud/delta/jit_precompile.sh
+source "$REPO/cloud/delta/jit_env.sh"
 phase "nvcc $(command -v nvcc): $(nvcc --version | grep -o 'release [0-9.]*, V[0-9.]*')"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 LITELLM_LOCAL_MODEL_COST_MAP=True VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1
 # LiteLLM loads a .env at import (litellm/__init__.py:26-27, searching up from site-packages) unless not in DEV mode
@@ -78,12 +72,7 @@ phase modules loaded
 # The venv: a copy on NVMe if cloud/delta/s1_venv_to_nvme.sh marked one READY for the current freeze file (faster
 # imports), else the one on /work/hdd. The job never builds the copy. VLLM_VENV is read by vllm_server.sh, not exported.
 unset VLLM_VENV
-HDD_V=$V
-VENV_KEY=$(sha256sum "$HDD_V/freeze.txt" | cut -c1-16)
-NVME_V=/work/nvme/bkfk/${USER:?}/venvs/venv_vllm_$VENV_KEY
-if [ "$(cat "$NVME_V/READY" 2>/dev/null)" = "$VENV_KEY" ] && [ "$(head -n 1 "$NVME_V/bin/vllm")" = "#!$NVME_V/bin/python" ]; then
-  V=$NVME_V
-fi
+jit_pick_venv "$V"
 check_venv() {
 "$V/bin/python" - <<'PY'
 from importlib.metadata import version
@@ -108,8 +97,7 @@ if ! check_venv; then
   check_venv || die "version check failed on $V"
 fi
 if [ "$V" = "$HDD_V" ]; then phase "venv hdd $V"; else VLLM_VENV=$V; phase "venv nvme $V"; fi
-# FlashInfer builds into $FLASHINFER_WORKSPACE_BASE/.cache/flashinfer: one per venv freeze file, not one in $HOME.
-export FLASHINFER_WORKSPACE_BASE=/work/nvme/bkfk/${USER:?}/cache/flashinfer/$VENV_KEY
+jit_build_env   # CPATH (curand headers of the final V), FLASHINFER_WORKSPACE_BASE, CC/CXX
 
 phase version check done
 # Code-task exclusion: our check, then the repo's own loader over the same files. Before any model is loaded.
@@ -157,9 +145,7 @@ source "$REPO/cloud/delta/vllm_server.sh"
 trap 'vllm_stop; rm -rf "$SHIM"' EXIT
 # Pre-flight (freeze amendment 2, cloud/delta/F1_AMENDMENT_2_DRAFT.md): vLLM JIT-compiles with FlashInfer at start-up,
 # which runs `ninja` and $CUDA_HOME/bin/nvcc (flashinfer/jit/cpp_ext.py). Without nvcc on PATH vLLM silently treats
-# FlashInfer as absent (vllm/utils/flashinfer.py). Fail here, before the server. CC/CXX: the module sets the Cray wrappers,
-# which add MPI/GTL libraries to every .so they link; use the plain gcc they wrap. No `module load` is needed.
-export CC=gcc CXX=g++
+# FlashInfer as absent (vllm/utils/flashinfer.py). Fail here, before the server. No further `module load` is needed.
 for c in ninja nvcc gcc g++; do
   command -v "$c" >/dev/null || die "preflight: $c not on PATH"
   phase "preflight $c $(command -v "$c")"
@@ -172,6 +158,8 @@ for f in bin/nvcc include/cuda_runtime.h lib64/libcudart.so lib64/stubs/libcuda.
   [ -e "${CUDA_HOME:-}/$f" ] || die "preflight: CUDA_HOME='${CUDA_HOME:-}' lacks $f"
 done
 phase "preflight CUDA_HOME $CUDA_HOME ($("$CUDA_HOME/bin/nvcc" --version | grep -o 'release [0-9.]*'))"
+jit_check_headers
+phase "preflight CPATH $CPATH"
 for d in "$VLLM_CACHE_ROOT" "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "${FLASHINFER_WORKSPACE_BASE:?}/.cache/flashinfer"; do
   mkdir -p "$d" && t=$(mktemp "$d/.preflight.XXXXXX") && rm "$t" || die "preflight: $d is not writable"
   phase "preflight writable $d"

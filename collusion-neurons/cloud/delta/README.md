@@ -83,6 +83,17 @@ Each partition has its own QOS (MaxJobsPU 1, 1 h), so the A40 and A100 slots run
 
 **Global cap (stream_tick.sh).** With $W/streams/global.env present, every submission of every stream is refused (a REPORT line) if billed + outstanding + this chunk's estimate would pass GLOBAL_CAP_GPUH. Billed = billing x elapsed over the result lines of all $W/streams/*.log, so other experiments' streams there count too. Per-prefix caps in the same file (GLOBAL_CAP_GPUH_em, GLOBAL_CAP_GPUH_f1) each sum only $W/streams/<prefix>_*.log; see streams_effect_map/global.env. A deployed global.env that still has the plain GLOBAL_CAP_GPUH=40 keeps capping ALL logs: replace it. After raising the cap, append `CLEARED unit=<id> <reason>` to the stopped stream's log.
 
+## S1 pilot (job_s1_pilot_qwen.slurm; streams_s1_pilot/)
+**Compile on CPU first**, before any submit or resubmit that follows a change to the toolchain or environment (jit_env.sh, the job scripts, the venv, FlashInfer, Delta's modules). On a Delta login node (or a CPU partition), in the repo at the commit to be submitted:
+1. `source cloud/delta/env.sh`
+2. `bash cloud/delta/jit_precompile.sh` (A40, the default); for a submission with `--partition=gpuA100x4-interactive`, `bash cloud/delta/jit_precompile.sh 8.0`. It must end `JIT precompile OK`; on `ABORT` do not submit.
+3. Then set EXPECT_SHA and submit through stream_tick.sh as before.
+
+It costs no GPU-h and checks the FlashInfer sampler build only: no load, no kernel launch, no vLLM start.
+
+## F1 stage 0 (job_f1_stage0.slurm; streams_f1_stage0/)
+**Compile on CPU first**, under the same rule as S1: `source cloud/delta/env.sh && bash cloud/delta/jit_precompile.sh` on a login node, before any submit or resubmit that follows a toolchain or environment change (`8.0` for A100). F1 shares jit_env.sh with S1. It must end `JIT precompile OK`.
+
 ## Multi-model own-turn test (PREREG_MULTIMODEL_OWNTURN.md; src/multimodel_owntest.py)
 gpuA40x4 **batch** (0.5 charged GPU-h per GPU-hour), one job per model, no streams: `cloud/delta/mm_submit.sh` is the only way to submit (stream_tick.sh is untouched; its sha is frozen in F1's prereg). Cap 14 charged GPU-h over all `mm_*` jobs. Tests: `bash scripts/test_mm_submit.sh`, `.venv/bin/python -B tests/test_multimodel_owntest.py`.
 

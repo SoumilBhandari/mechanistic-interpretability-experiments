@@ -279,7 +279,7 @@ def test_reading_planted_and_null():
     kw = dict(noise=8.0)
     res = X.analyze(sim(own=4, system=3, merged=1, filler=-2, **kw), 1)
     assert res["primary"]["label"] == "confirmed" and res["planted_control"]["ok"]
-    assert all(c["carries_claim"] for c in res["secondaries"].values())
+    assert all(c["carries_claim"] for c in res["secondaries"].values()) and "note" not in res
     res = X.analyze(sim(own=0, system=0, merged=0, filler=0, **kw), 1)
     assert res["primary"]["label"] == "not confirmed" and res["primary"]["registry"] == "failed"
     assert not any(c["carries_claim"] for c in res["secondaries"].values())
@@ -288,7 +288,7 @@ def test_reading_planted_and_null():
     # secondaries pass on their own numbers but carry nothing once the primary has failed (gatekeeping)
     assert res["secondaries"]["own_minus_merged"]["passed"] and not res["secondaries"]["own_minus_merged"]["carries_claim"]
     res = X.analyze(sim(own=4, anchor_own=0, **kw), 1)
-    assert res["primary"]["label"] == "confirmed" and "neutral prompt" in res["note"]
+    assert res["primary"]["label"] == "confirmed" and res["note"] == "primary passes at r* but was not confirmed at the neutral prompt (rung 0)"
     assert X.analyze(sim(own=-4, **kw), 1)["primary"]["label"] == "reversed"
     res = X.analyze(sim(own=4, noise=0.3), 1)                      # every P is 0: LD without P
     assert res["primary"]["label"] == "LD-only" and not res["primary"]["passed"]

@@ -199,7 +199,18 @@ def test_jobs():
     f1 = (ROOT / "cloud/delta/job_f1_stage0.slurm").read_text()
     for want in ("PYTHONPATH=$REPO/cloud/delta/vllm_path_probe", "CN_PROBE_DIR=$PROBE"):
         assert want in f1, want
+    env = (ROOT / "cloud/delta/jit_env.sh").read_text()
+    line = 'source "$REPO/cloud/delta/jit_env.sh"\n'
     for job in (s1, f1):
+        assert job.count(line) == 1
+        order = [job.index(x) for x in (line, 'jit_pick_venv "$V"\n', 'check_venv || die', "\njit_build_env ",
+                                        "\njit_check_headers\n", 'phase "preflight CPATH $CPATH"',
+                                        "top_k_top_p_sampling_from_logits")]
+        assert order == sorted(order), order
+        for absent in ("module load pytorch", "export CUDA_HOME=", "export CPATH", "export CC=",
+                       "export FLASHINFER_WORKSPACE_BASE"):
+            assert absent not in job, absent              # set in jit_env.sh only
+        job = job.replace(line, env)
         for want in ("export CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/12.9",
                      '[ "$(command -v nvcc)" = "$CUDA_HOME/bin/nvcc" ]', "release 12\\.9,",
                      "cache/flashinfer/$VENV_KEY", "top_k_top_p_sampling_from_logits", "torch.cuda.synchronize()"):

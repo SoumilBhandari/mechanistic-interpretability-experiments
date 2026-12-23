@@ -57,6 +57,6 @@ r* rows are costed at rung +2 (the longest), so they are an upper figure for r*;
 | Slurm job; capped submitter (job `cq_confirm`, worktree $W/repo_cq, state $W/cq) | cloud/delta/job_confirm_qwen.slurm, cloud/delta/cq_submit.sh |
 | CPU tests; submitter stub test | tests/test_confirm_qwen.py, scripts/test_cq_submit.sh |
 | G1 power and coverage | results/confirm_qwen_power.{py,json,txt} |
-| Independent reimplementation | **not started** (separate coder) |
+| Independent reimplementation | done 2026-12-23: agrees on 8/8 reachable fixtures (results/confirm_qwen_reimpl/reimpl/COMPARE.md) |
 
 Token check with the 40 frozen wordings (`confirm_qwen.py dry`): calibration 6,410,480; CONFIRM at rung 0 9,870,640; rung-0 anchor 1,984,280; upper bound on CONFIRM plus anchor over rungs −1 to +1: 12,421,320 (the table above: 12,404,324, +0.1%). The table and cap stand. Under the 3.4 first-wording gate the job needs roughly 800 tok/s or better; below that it stops.

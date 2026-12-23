@@ -608,3 +608,6 @@ and for backprop one prompt at a time; neuron-lens labels exist for it.
   handful of clean poles anywhere, it should be easiest to see at 32B, so §3 at 4B is the gate, not the ceiling.
 
 *Disclosure (2026-12-23 13:32 EST, advisor ruling on the blind-read audit, results/qr_blind_read_audit.md):* the P1 audit bank's blind reads (1 reader; 9 known-good controls on the re-check only, no pre-stated threshold, no item-specific reasons) do not meet the project's validated-read rule (planted catches, pre-stated threshold, quoted reasons). P1 results rest on unvalidated reads. A sample re-read will be run if P1 is cited in a paper.
+
+*Status update (2026-12-23 14:58 EST, from `date`): flagship F1-R (observational, rung 0, released Shi et al. episodes).* The validity gate passed (a weak check). Pooled over the 10 same-model main conditions, the wrong-item partner-lagged association is NOT SHOWN: MH delta -0.002, null band [-0.098, +0.090], p 0.96. The naive +0.26 gap is almost entirely the agent's own previous verdict. Post hoc, this rules out a common lag-1 delta of about 0.15 or more, not smaller or model-specific effects. The registered estimand conditions on own verdict at t-1, so it excludes any path running through agreement at t-1. Registry rows explore-f1r-*.
+

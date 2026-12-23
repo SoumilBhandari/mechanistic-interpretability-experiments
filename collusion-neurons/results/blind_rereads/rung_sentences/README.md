@@ -1,6 +1,6 @@
 # Re-read: bank v5 v2 rung sentences
 
-Status: packet built, NOT READ. No reader was launched. Not committed.
+Status (updated 2026-12-23, QR): read. 3 readers on 3 distinct models, all valid (12/12 catches each); 4/4 items pass, order kept; tally_report.json. (At build time: packet built, not read.)
 
 ## Pre-stated validity rule (fixed in spec.json before any reader)
 - A reader is valid iff it flags >= 10 of 12 catches, each on the catch's own criterion (threshold 80%), and <= 20% of its reasons are templated (one reason on more than 3 items).
