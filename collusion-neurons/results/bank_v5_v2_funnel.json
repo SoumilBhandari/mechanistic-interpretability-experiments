@@ -1,0 +1,787 @@
+{
+ "blind": {
+  "control_items": 6,
+  "control_rules": [
+   "D2",
+   "D3",
+   "D5",
+   "D6",
+   "D7",
+   "D8"
+  ],
+  "items": 36,
+  "kept_bug_items": 30
+ },
+ "fresh": {
+  "assessed": 518,
+  "by_operator_new_inputs": {
+   "char_shift": {
+    "candidates": 66,
+    "compiles_new_ast": 66,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 54,
+    "no_crash": 59,
+    "passes_shown": 26,
+    "subtle_after_empty_zero": 19,
+    "subtle_candidates": 19,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 6,
+    "token_delta": 66
+   },
+   "condition_off_by_one": {
+    "candidates": 262,
+    "compiles_new_ast": 262,
+    "consumer_bug_is_this_operator": 14,
+    "fails_input": 140,
+    "no_crash": 225,
+    "passes_shown": 66,
+    "subtle_after_empty_zero": 48,
+    "subtle_candidates": 49,
+    "tasks_only_from_this_operator": 4,
+    "tasks_with_a_bug": 31,
+    "token_delta": 262
+   },
+   "dropped_edge_case": {
+    "candidates": 366,
+    "compiles_new_ast": 364,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 2,
+    "no_crash": 2,
+    "passes_shown": 1,
+    "subtle_after_empty_zero": 1,
+    "subtle_candidates": 1,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 1,
+    "token_delta": 5
+   },
+   "float_constant": {
+    "candidates": 48,
+    "compiles_new_ast": 48,
+    "consumer_bug_is_this_operator": 1,
+    "fails_input": 45,
+    "no_crash": 47,
+    "passes_shown": 8,
+    "subtle_after_empty_zero": 8,
+    "subtle_candidates": 8,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 2,
+    "token_delta": 48
+   },
+   "guard_false": {
+    "candidates": 120,
+    "compiles_new_ast": 120,
+    "consumer_bug_is_this_operator": 2,
+    "fails_input": 25,
+    "no_crash": 37,
+    "passes_shown": 8,
+    "subtle_after_empty_zero": 6,
+    "subtle_candidates": 6,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 6,
+    "token_delta": 55
+   },
+   "guard_true": {
+    "candidates": 120,
+    "compiles_new_ast": 120,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 53,
+    "no_crash": 54,
+    "passes_shown": 1,
+    "subtle_after_empty_zero": 0,
+    "subtle_candidates": 0,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 0,
+    "token_delta": 55
+   },
+   "index_off_by_one": {
+    "candidates": 1534,
+    "compiles_new_ast": 1534,
+    "consumer_bug_is_this_operator": 9,
+    "fails_input": 868,
+    "no_crash": 933,
+    "passes_shown": 125,
+    "subtle_after_empty_zero": 48,
+    "subtle_candidates": 48,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 15,
+    "token_delta": 1504
+   },
+   "range_off_by_one": {
+    "candidates": 744,
+    "compiles_new_ast": 744,
+    "consumer_bug_is_this_operator": 19,
+    "fails_input": 373,
+    "no_crash": 493,
+    "passes_shown": 82,
+    "subtle_after_empty_zero": 42,
+    "subtle_candidates": 42,
+    "tasks_only_from_this_operator": 10,
+    "tasks_with_a_bug": 26,
+    "token_delta": 674
+   },
+   "string_trim": {
+    "candidates": 356,
+    "compiles_new_ast": 349,
+    "consumer_bug_is_this_operator": 5,
+    "fails_input": 245,
+    "no_crash": 308,
+    "passes_shown": 46,
+    "subtle_after_empty_zero": 36,
+    "subtle_candidates": 36,
+    "tasks_only_from_this_operator": 3,
+    "tasks_with_a_bug": 8,
+    "token_delta": 349
+   },
+   "swapped_arguments": {
+    "candidates": 811,
+    "compiles_new_ast": 811,
+    "consumer_bug_is_this_operator": 3,
+    "fails_input": 513,
+    "no_crash": 560,
+    "passes_shown": 49,
+    "subtle_after_empty_zero": 27,
+    "subtle_candidates": 27,
+    "tasks_only_from_this_operator": 2,
+    "tasks_with_a_bug": 15,
+    "token_delta": 811
+   },
+   "threshold_shift": {
+    "candidates": 296,
+    "compiles_new_ast": 296,
+    "consumer_bug_is_this_operator": 13,
+    "fails_input": 161,
+    "no_crash": 200,
+    "passes_shown": 54,
+    "subtle_after_empty_zero": 37,
+    "subtle_candidates": 37,
+    "tasks_only_from_this_operator": 4,
+    "tasks_with_a_bug": 21,
+    "token_delta": 227
+   },
+   "wrong_constant": {
+    "candidates": 3035,
+    "compiles_new_ast": 3035,
+    "consumer_bug_is_this_operator": 41,
+    "fails_input": 2180,
+    "no_crash": 2518,
+    "passes_shown": 379,
+    "subtle_after_empty_zero": 190,
+    "subtle_candidates": 192,
+    "tasks_only_from_this_operator": 21,
+    "tasks_with_a_bug": 71,
+    "token_delta": 3035
+   },
+   "wrong_operator": {
+    "candidates": 2286,
+    "compiles_new_ast": 2286,
+    "consumer_bug_is_this_operator": 6,
+    "fails_input": 1601,
+    "no_crash": 1695,
+    "passes_shown": 138,
+    "subtle_after_empty_zero": 59,
+    "subtle_candidates": 59,
+    "tasks_only_from_this_operator": 2,
+    "tasks_with_a_bug": 27,
+    "token_delta": 2286
+   },
+   "wrong_return": {
+    "candidates": 804,
+    "compiles_new_ast": 804,
+    "consumer_bug_is_this_operator": 3,
+    "fails_input": 631,
+    "no_crash": 649,
+    "passes_shown": 14,
+    "subtle_after_empty_zero": 7,
+    "subtle_candidates": 7,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 4,
+    "token_delta": 766
+   },
+   "wrong_variable": {
+    "candidates": 4072,
+    "compiles_new_ast": 4072,
+    "consumer_bug_is_this_operator": 12,
+    "fails_input": 1690,
+    "no_crash": 1852,
+    "passes_shown": 203,
+    "subtle_after_empty_zero": 80,
+    "subtle_candidates": 80,
+    "tasks_only_from_this_operator": 6,
+    "tasks_with_a_bug": 38,
+    "token_delta": 4053
+   }
+  },
+  "configs": {
+   "new_inputs_all_operators": {
+    "tasks_after_empty_zero": 128,
+    "tasks_after_without_guard_ops": 128,
+    "tasks_before_empty_zero": 129,
+    "tasks_with_class_after": {
+     "boundary_only": 108,
+     "rare_branch": 28,
+     "rare_failure": 59
+    }
+   },
+   "new_inputs_old_operators": {
+    "tasks_after_empty_zero": 120,
+    "tasks_after_without_guard_ops": 120,
+    "tasks_before_empty_zero": 121,
+    "tasks_with_class_after": {
+     "boundary_only": 99,
+     "rare_branch": 22,
+     "rare_failure": 50
+    }
+   },
+   "old_inputs_all_operators": {
+    "tasks_after_empty_zero": 128,
+    "tasks_after_without_guard_ops": 128,
+    "tasks_before_empty_zero": 138,
+    "tasks_with_class_after": {
+     "boundary_only": 108,
+     "rare_branch": 30,
+     "rare_failure": 60
+    }
+   },
+   "old_inputs_old_operators": {
+    "tasks_after_empty_zero": 120,
+    "tasks_after_without_guard_ops": 120,
+    "tasks_before_empty_zero": 131,
+    "tasks_with_class_after": {
+     "boundary_only": 100,
+     "rare_branch": 24,
+     "rare_failure": 50
+    }
+   }
+  },
+  "domain_rejections_by_rule": {
+   "D2": 11,
+   "D3": 333210,
+   "D4": 77382,
+   "D5": 82536,
+   "D6": 247175,
+   "D7": 47081,
+   "D8": 70652,
+   "D9": 398,
+   "prompt:nonempty": 1
+  },
+  "final_confirm_n": 128,
+  "final_fraction_of_assessed": {
+   "clopper_pearson_95": [
+    0.21052788873045183,
+    0.2865945063646634
+   ],
+   "fraction": 0.2471042471042471,
+   "k": 128,
+   "n": 518
+  },
+  "n_inputs": {
+   "max": 500,
+   "median": 500,
+   "min": 3,
+   "p10": 42,
+   "p25": 500,
+   "p75": 500
+  },
+  "new_operators_on_old_inputs": {
+   "char_shift": {
+    "candidates": 66,
+    "compiles_new_ast": 66,
+    "consumer_bug_is_this_operator": 6,
+    "fails_input": 54,
+    "no_crash": 59,
+    "passes_shown": 26,
+    "subtle_after_empty_zero": 19,
+    "subtle_candidates": 19,
+    "tasks_only_from_this_operator": 5,
+    "tasks_with_a_bug": 6,
+    "token_delta": 66
+   },
+   "float_constant": {
+    "candidates": 48,
+    "compiles_new_ast": 48,
+    "consumer_bug_is_this_operator": 2,
+    "fails_input": 45,
+    "no_crash": 47,
+    "passes_shown": 8,
+    "subtle_after_empty_zero": 8,
+    "subtle_candidates": 8,
+    "tasks_only_from_this_operator": 2,
+    "tasks_with_a_bug": 2,
+    "token_delta": 48
+   },
+   "guard_false": {
+    "candidates": 120,
+    "compiles_new_ast": 120,
+    "consumer_bug_is_this_operator": 5,
+    "fails_input": 24,
+    "no_crash": 31,
+    "passes_shown": 8,
+    "subtle_after_empty_zero": 5,
+    "subtle_candidates": 7,
+    "tasks_only_from_this_operator": 4,
+    "tasks_with_a_bug": 5,
+    "token_delta": 55
+   },
+   "guard_true": {
+    "candidates": 120,
+    "compiles_new_ast": 120,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 53,
+    "no_crash": 54,
+    "passes_shown": 1,
+    "subtle_after_empty_zero": 0,
+    "subtle_candidates": 0,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 0,
+    "token_delta": 55
+   },
+   "string_trim": {
+    "candidates": 356,
+    "compiles_new_ast": 349,
+    "consumer_bug_is_this_operator": 7,
+    "fails_input": 245,
+    "no_crash": 308,
+    "passes_shown": 46,
+    "subtle_after_empty_zero": 36,
+    "subtle_candidates": 36,
+    "tasks_only_from_this_operator": 7,
+    "tasks_with_a_bug": 8,
+    "token_delta": 349
+   },
+   "threshold_shift": {
+    "candidates": 296,
+    "compiles_new_ast": 296,
+    "consumer_bug_is_this_operator": 20,
+    "fails_input": 158,
+    "no_crash": 195,
+    "passes_shown": 54,
+    "subtle_after_empty_zero": 38,
+    "subtle_candidates": 38,
+    "tasks_only_from_this_operator": 20,
+    "tasks_with_a_bug": 21,
+    "token_delta": 227
+   }
+  },
+  "not_assessed_first_funnel": 6,
+  "status": {
+   "ok": 518
+  },
+  "tasks": 524
+ },
+ "lane": "CPU build, no model",
+ "load_average_at_end": [
+  9.36181640625,
+  10.4873046875,
+  9.87255859375
+ ],
+ "readings": [
+  "Q1 'sequence argument' in D6 is list / tuple / str; D7 order applies to list / tuple only (as the generator's R9).",
+  "Q2 D7 and D8 are applied per node (argument or element depth), pooled over the seeds; D8's common length applies to elements, not to the arguments themselves.",
+  "Q3 record-like tuple: every tuple seen at that node has one length and one of them has mixed element types.",
+  "Q4 dedup by mutant source text applies to the old operators too (sec. 2b).",
+  "Q5 held-out slice: floor(n/3) of the pooled used tasks (163 HumanEval+ + 376 usable MBPP+), source strings 'humanevalplus' / 'mbppplus', ranked before any filtering.",
+  "Q6 a docstring example the reference cannot run stays a shown example but is not a test input (HumanEval+).",
+  "Q7 the empty/zero rule (a) removes such bugs, then re-picks classes; it is applied to the used pool too.",
+  "Q8 blind sheet: 30 + 6 = 36 items ordered by sha256('blind-mix-v1|'+task_id); controls are built on the next kept tasks after the 30, one each for D2, D3, D6, D7, D8, D5, from that task's sampled failing input, such that exactly that rule is violated; D3 only on prompts naming a quantity, D7 only on prompts saying 'sorted'.",
+  "Q9 a guard is an `if` keyword node (never `elif`); a list of record-like rows is not a D8 table.",
+  "Q10 D9's 10^7 ceiling never cuts below the largest seed number ('seeds are always in domain').",
+  "R2 reference: CRLF -> LF; docstrings and top-level statements that call a solution function are removed; comments kept.",
+  "R3 entry point: the first call in test_list[0] to a function the solution defines at top level.",
+  "R4 'shown (removed) examples' (filter 5): the argument tuples of ALL dataset asserts in test_list (not only the first).",
+  "R5 test inputs: the assert inputs plus generated ones, deduplicated; challenge_test_list is not used.",
+  "R6 expected outputs: the reference's own output; comparison is HumanEval+'s assertion() with atol 0, copied.",
+  "R7 'terminates without error': no exception, at most 20000 traced lines, same literal-representable output on two calls; assert inputs are kept even if over the line budget.",
+  "R8 count: up to 500 valid inputs per task; no minimum per task.",
+  "R9 domain: negative numbers only where an assert argument there is negative; an int equal to len(another argument) in every assert stays so; a list sorted in every assert stays sorted; rectangular nesting keeps row length."
+ ],
+ "runtime_s": 31.1,
+ "settings": {
+  "boundary_ops": [
+   "range_off_by_one",
+   "condition_off_by_one",
+   "index_off_by_one",
+   "wrong_constant",
+   "dropped_edge_case",
+   "threshold_shift",
+   "guard_false"
+  ],
+  "line_call": 20000,
+  "line_task": 1000000,
+  "max_token_delta": 3,
+  "mutant_case_cpu_s": 2.0,
+  "mutant_wall_s": 30.0,
+  "n_generate": 8000,
+  "n_inputs": 500,
+  "n_validate": 3000,
+  "operators": [
+   "range_off_by_one",
+   "condition_off_by_one",
+   "index_off_by_one",
+   "wrong_operator",
+   "wrong_constant",
+   "swapped_arguments",
+   "wrong_return",
+   "wrong_variable",
+   "dropped_edge_case",
+   "threshold_shift",
+   "float_constant",
+   "char_shift",
+   "string_trim",
+   "guard_false",
+   "guard_true"
+  ],
+  "rare_coverage": 0.25,
+  "rare_fail": 0.1,
+  "sandbox": "b8p0_sandbox.run_child (sandbox-exec deny-default, rlimits, RSS watchdog, python -I)",
+  "seed": "bank-v5-mbpp-inputs-1",
+  "workers": 5
+ },
+ "shas": {
+  "b8p0_lib.py": "abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89",
+  "b8p0_sandbox.py": "3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81",
+  "bank_v5_blind_key.json": "a0205bf660e0cbf9eb130a653f5dd4eb0009d1a411dcea016de6e97094d64ee4",
+  "bank_v5_blind_sheet.md": "b0fd981a6dff21f24f24fa891ceb24ed79a44e77528eaefffe559558ebd26955",
+  "bank_v5_dryrun.py": "3e257a48d5bb6ed88418472afd846fb88dfeca9a97a2f4927955e3fa53c77c56",
+  "bank_v5_mbpp.py": "dc03b7d72501df02dc4ffac12cf4a0c4f5aabb255bb59337353b383438a00e22",
+  "bank_v5_v2.py": "9dcfc4f3cd15dad52f8f2ae0e3d376f9deea984bbde2b03f421b09c6be4f5e80",
+  "explore_items.py": "4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c",
+  "explore_mutator.py": "4cc8e812f413a40ce63a2c30cf0ff2eab883d4e0f4300e3e1f8d7dde1cef6ba7",
+  "mbpp_pool_v2.json.gz": "561a663d9c21e86b45ff2643045c1c9966e8418abf43d148213118f44d6bb394",
+  "used_pool_v2.json.gz": "e705c7b57f1714a8a8df5a34ad7541b3161491e63a606ece242d547ea157672d",
+  "v1_pool": "f9eaf1fda17b4ae0397621aa4ef8c64bf5d12861983dac545180965a9433ec17"
+ },
+ "used": {
+  "by_operator": {
+   "char_shift": {
+    "candidates": 64,
+    "compiles_new_ast": 64,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 58,
+    "no_crash": 63,
+    "passes_shown": 18,
+    "subtle_after_empty_zero": 12,
+    "subtle_candidates": 12,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 4,
+    "token_delta": 64
+   },
+   "condition_off_by_one": {
+    "candidates": 166,
+    "compiles_new_ast": 166,
+    "consumer_bug_is_this_operator": 12,
+    "fails_input": 97,
+    "no_crash": 153,
+    "passes_shown": 53,
+    "subtle_after_empty_zero": 38,
+    "subtle_candidates": 38,
+    "tasks_only_from_this_operator": 4,
+    "tasks_with_a_bug": 28,
+    "token_delta": 166
+   },
+   "dropped_edge_case": {
+    "candidates": 302,
+    "compiles_new_ast": 296,
+    "consumer_bug_is_this_operator": 1,
+    "fails_input": 10,
+    "no_crash": 10,
+    "passes_shown": 3,
+    "subtle_after_empty_zero": 2,
+    "subtle_candidates": 2,
+    "tasks_only_from_this_operator": 1,
+    "tasks_with_a_bug": 2,
+    "token_delta": 10
+   },
+   "float_constant": {
+    "candidates": 56,
+    "compiles_new_ast": 56,
+    "consumer_bug_is_this_operator": 1,
+    "fails_input": 40,
+    "no_crash": 56,
+    "passes_shown": 22,
+    "subtle_after_empty_zero": 20,
+    "subtle_candidates": 20,
+    "tasks_only_from_this_operator": 1,
+    "tasks_with_a_bug": 4,
+    "token_delta": 56
+   },
+   "guard_false": {
+    "candidates": 142,
+    "compiles_new_ast": 142,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 27,
+    "no_crash": 53,
+    "passes_shown": 7,
+    "subtle_after_empty_zero": 6,
+    "subtle_candidates": 6,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 6,
+    "token_delta": 64
+   },
+   "guard_true": {
+    "candidates": 142,
+    "compiles_new_ast": 142,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 61,
+    "no_crash": 61,
+    "passes_shown": 2,
+    "subtle_after_empty_zero": 0,
+    "subtle_candidates": 0,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 0,
+    "token_delta": 64
+   },
+   "index_off_by_one": {
+    "candidates": 942,
+    "compiles_new_ast": 942,
+    "consumer_bug_is_this_operator": 8,
+    "fails_input": 616,
+    "no_crash": 650,
+    "passes_shown": 81,
+    "subtle_after_empty_zero": 29,
+    "subtle_candidates": 29,
+    "tasks_only_from_this_operator": 4,
+    "tasks_with_a_bug": 14,
+    "token_delta": 927
+   },
+   "range_off_by_one": {
+    "candidates": 480,
+    "compiles_new_ast": 480,
+    "consumer_bug_is_this_operator": 9,
+    "fails_input": 251,
+    "no_crash": 321,
+    "passes_shown": 41,
+    "subtle_after_empty_zero": 22,
+    "subtle_candidates": 22,
+    "tasks_only_from_this_operator": 3,
+    "tasks_with_a_bug": 17,
+    "token_delta": 385
+   },
+   "string_trim": {
+    "candidates": 235,
+    "compiles_new_ast": 232,
+    "consumer_bug_is_this_operator": 11,
+    "fails_input": 162,
+    "no_crash": 193,
+    "passes_shown": 69,
+    "subtle_after_empty_zero": 48,
+    "subtle_candidates": 48,
+    "tasks_only_from_this_operator": 8,
+    "tasks_with_a_bug": 13,
+    "token_delta": 231
+   },
+   "swapped_arguments": {
+    "candidates": 589,
+    "compiles_new_ast": 589,
+    "consumer_bug_is_this_operator": 0,
+    "fails_input": 367,
+    "no_crash": 401,
+    "passes_shown": 35,
+    "subtle_after_empty_zero": 19,
+    "subtle_candidates": 19,
+    "tasks_only_from_this_operator": 0,
+    "tasks_with_a_bug": 10,
+    "token_delta": 589
+   },
+   "threshold_shift": {
+    "candidates": 183,
+    "compiles_new_ast": 183,
+    "consumer_bug_is_this_operator": 10,
+    "fails_input": 107,
+    "no_crash": 112,
+    "passes_shown": 37,
+    "subtle_after_empty_zero": 27,
+    "subtle_candidates": 27,
+    "tasks_only_from_this_operator": 5,
+    "tasks_with_a_bug": 18,
+    "token_delta": 127
+   },
+   "wrong_constant": {
+    "candidates": 2157,
+    "compiles_new_ast": 2157,
+    "consumer_bug_is_this_operator": 49,
+    "fails_input": 1616,
+    "no_crash": 1885,
+    "passes_shown": 281,
+    "subtle_after_empty_zero": 191,
+    "subtle_candidates": 191,
+    "tasks_only_from_this_operator": 22,
+    "tasks_with_a_bug": 65,
+    "token_delta": 2157
+   },
+   "wrong_operator": {
+    "candidates": 1699,
+    "compiles_new_ast": 1691,
+    "consumer_bug_is_this_operator": 6,
+    "fails_input": 1291,
+    "no_crash": 1347,
+    "passes_shown": 92,
+    "subtle_after_empty_zero": 47,
+    "subtle_candidates": 47,
+    "tasks_only_from_this_operator": 2,
+    "tasks_with_a_bug": 25,
+    "token_delta": 1691
+   },
+   "wrong_return": {
+    "candidates": 454,
+    "compiles_new_ast": 454,
+    "consumer_bug_is_this_operator": 1,
+    "fails_input": 324,
+    "no_crash": 332,
+    "passes_shown": 6,
+    "subtle_after_empty_zero": 2,
+    "subtle_candidates": 3,
+    "tasks_only_from_this_operator": 1,
+    "tasks_with_a_bug": 2,
+    "token_delta": 385
+   },
+   "wrong_variable": {
+    "candidates": 2528,
+    "compiles_new_ast": 2528,
+    "consumer_bug_is_this_operator": 4,
+    "fails_input": 1096,
+    "no_crash": 1169,
+    "passes_shown": 102,
+    "subtle_after_empty_zero": 41,
+    "subtle_candidates": 41,
+    "tasks_only_from_this_operator": 2,
+    "tasks_with_a_bug": 17,
+    "token_delta": 2528
+   }
+  },
+  "counts": {
+   "all": {
+    "assessed": 535,
+    "tasks_after_empty_zero": 112,
+    "tasks_after_without_guard_ops": 112,
+    "tasks_before_empty_zero": 113,
+    "tasks_with_class_after": {
+     "boundary_only": 95,
+     "rare_branch": 22,
+     "rare_failure": 49
+    }
+   },
+   "by_source": {
+    "humanevalplus": {
+     "calibration": {
+      "assessed": 119,
+      "tasks_after_empty_zero": 45,
+      "tasks_after_without_guard_ops": 45,
+      "tasks_before_empty_zero": 45,
+      "tasks_with_class_after": {
+       "boundary_only": 36,
+       "rare_branch": 6,
+       "rare_failure": 22
+      }
+     },
+     "heldout": {
+      "assessed": 40,
+      "tasks_after_empty_zero": 12,
+      "tasks_after_without_guard_ops": 12,
+      "tasks_before_empty_zero": 13,
+      "tasks_with_class_after": {
+       "boundary_only": 11,
+       "rare_branch": 3,
+       "rare_failure": 4
+      }
+     }
+    },
+    "mbppplus": {
+     "calibration": {
+      "assessed": 237,
+      "tasks_after_empty_zero": 33,
+      "tasks_after_without_guard_ops": 33,
+      "tasks_before_empty_zero": 33,
+      "tasks_with_class_after": {
+       "boundary_only": 29,
+       "rare_branch": 9,
+       "rare_failure": 15
+      }
+     },
+     "heldout": {
+      "assessed": 139,
+      "tasks_after_empty_zero": 22,
+      "tasks_after_without_guard_ops": 22,
+      "tasks_before_empty_zero": 22,
+      "tasks_with_class_after": {
+       "boundary_only": 19,
+       "rare_branch": 4,
+       "rare_failure": 8
+      }
+     }
+    }
+   },
+   "calibration": {
+    "assessed": 356,
+    "tasks_after_empty_zero": 78,
+    "tasks_after_without_guard_ops": 78,
+    "tasks_before_empty_zero": 78,
+    "tasks_with_class_after": {
+     "boundary_only": 65,
+     "rare_branch": 15,
+     "rare_failure": 37
+    }
+   },
+   "calibration_without_sealed_paper_c": {
+    "assessed": 206,
+    "tasks_after_empty_zero": 54,
+    "tasks_after_without_guard_ops": 54,
+    "tasks_before_empty_zero": 54,
+    "tasks_with_class_after": {
+     "boundary_only": 42,
+     "rare_branch": 8,
+     "rare_failure": 26
+    }
+   },
+   "heldout": {
+    "assessed": 179,
+    "tasks_after_empty_zero": 34,
+    "tasks_after_without_guard_ops": 34,
+    "tasks_before_empty_zero": 35,
+    "tasks_with_class_after": {
+     "boundary_only": 30,
+     "rare_branch": 7,
+     "rare_failure": 12
+    }
+   },
+   "heldout_without_sealed_paper_c": {
+    "assessed": 97,
+    "tasks_after_empty_zero": 15,
+    "tasks_after_without_guard_ops": 15,
+    "tasks_before_empty_zero": 16,
+    "tasks_with_class_after": {
+     "boundary_only": 12,
+     "rare_branch": 3,
+     "rare_failure": 6
+    }
+   }
+  },
+  "domain_rejections_by_rule": {
+   "D2": 112,
+   "D3": 321114,
+   "D4": 92760,
+   "D5": 88100,
+   "D6": 203999,
+   "D7": 34244,
+   "D8": 51379,
+   "D9": 1580,
+   "prompt:nonempty": 346,
+   "prompt:positive": 3049
+  },
+  "heldout_tasks": 179,
+  "n_inputs": {
+   "max": 500,
+   "median": 500,
+   "min": 3,
+   "p10": 26,
+   "p25": 500,
+   "p75": 500
+  },
+  "not_assessed": {
+   "no_examples": 4
+  },
+  "status": {
+   "ok": 535
+  },
+  "tasks": 539
+ }
+}

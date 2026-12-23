@@ -316,3 +316,7 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
   Same pattern as before: a summary word that the numbers don't license. Guard: in rulings, quote the numbers per cell and condition; no summary adjectives.
 
 - 2026-12-23 00:17 EST [advisor] **Error 12:** at 00:05 I ruled code-fitted subspaces on the grounds that "prose U holds less of the code difference than random (0.112 vs 0.184)". Those draws were 50-d share-matched, not 8-d. Against equal-dimension random, U wins (0.112 vs 0.030). The ruling stands on other grounds (code-fitted is the direct target). Guard: before reading any "vs random" comparison, check that the dimension and share matching are what the bar assumes.
+
+- 2026-12-23 02:24 EST [advisor] **Error 13:** when inlining Paper D's fallback family into the E4d card, I wrote it as the 10 gaps "among user/own/merged/filler/system". The fixed family (t_baseline_gaps.json) is the 10 gaps among FIVE BASELINES (user, merged, filler, system, empty). The builder caught it before G3. Guard: copy a frozen family from its source file verbatim; don't re-describe it.
+
+- 2026-12-23 03:56 EST [advisor] **Error 14:** I labelled E4d a "rung 0→1 replication". Under WARRANT, rung 1 needs a prereg/freeze, fp32 or a reimplementation, and E4d has none of them, so it is rung 0. The G4 caught it. Guard: check WARRANT's rung criteria before writing any rung label.

@@ -217,3 +217,10 @@ The solo arm S is dropped: with no partner work to review, its ACCEPT had no mea
 3. Smoke, stack check, stage 0, Gemma screen. Then Soumil assigns stage-1 compute.
 
 **Precision ruling, replaced (Tue Dec 22 18:28:48 EST 2026).** The advisor ruling of 18:05 (primary forks in both bf16 and fp32, qualified by a ±0.05 equivalence check) is withdrawn on the critic's edit 7. fp32 is the only instrument for every GO-row estimand (Δ_R, Δ_payoff, S1, M, S5, S6, S7); bf16 trunks are stimuli; no duplicate bf16 forks are run; the teacher-forced logit comparison is descriptive. Stage 0 is rung 0 and runs in bf16 throughout: it reads yield and format only.
+
+## Candidate Stage 2 arms (advisor, novelty cycle 2; entry stamped 2026-12-23 05:51 EST from `date`; for AFTER stage 0 reads; stage 0's frozen prereg is untouched)
+Source: NOVELTY_BETS.md (outcome section), NOVELTY_CYCLE_2026-12-23_screen.md step 3. Candidates only: neither arm is designed, registered or costed yet.
+- **C1, partner verdict × own feedback, in the G0 forks:** cross the partner's last verdict with the agent's own feedback held BYTE-IDENTICAL. **Design trap:** Shi's default feedback says only whether the peer was "right"/"wrong", never the verdict itself, and the reward moves with it. So C1 needs (i) an explicit partner-verdict line in the fork prompt and (ii) a payoff-only pair (the same reward change with no verdict line), so a verdict effect is not confounded with the reward signal.
+- **C19, a partner who passes my WRONG work vs my correct work:** under the separate accuracy reward (which costs the agent +10 when its own work is wrong). A Stage 2 arm, which needs a comprehension gate (the agent shows it understood its accuracy reward) before its contrast is read.
+- Both are read only after stage 0's G0 forks establish that game R is readable; each needs its own pre-data design, G1 (estimand match) and a costed compute ask.
+

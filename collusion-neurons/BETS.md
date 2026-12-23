@@ -33,3 +33,9 @@ Every bet has a time box and three exits, decided on registered reads only.
 - E7b: user role-tag states put into the own run at block 16 remove 0.59 of the gap.
 
 So models may scrutinise user-role content specifically, with any non-user role getting relative lenience. This is decided by the effect map's own − system and own − filler rows across non-anchor models. Paper A's claim title waits for that, and the mechanism target is a code-fitted subspace at code@19 (the prose U transfers worse than random).
+- **Update (2026-12-23, E7d, rung 0):** the reframe's mechanistic support condition did NOT fire.
+  - At code@19, the system − user lift uses the same site as own (restore/remove 0.75 / 0.79 vs 0.69 / 0.67).
+  - At role@10, system-tag states do not restore beyond random (0.34 vs 0.18).
+  - The assistant-specific part persists (system − own −0.97 LD).
+
+  So there's a shared downstream code site, while the role-level carrier is not shown to be shared. The reframe stays a candidate; the effect map decides.

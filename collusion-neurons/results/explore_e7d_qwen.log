@@ -1,0 +1,63 @@
+src/explore_e7d.py: OK
+src/explore_e7c.py: OK
+src/explore_e7b.py: OK
+src/explore_e7_patch.py: OK
+src/explore_e4c.py: OK
+src/analyze_b8p0.py: OK
+src/b8p0_gate.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/explore_e14_lib.py: OK
+src/explore_e4_ka.py: OK
+src/explore_e4b.py: OK
+src/explore_items.py: OK
+src/gpulock.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+results/explore_e7_patch_qwen.json: OK
+results/explore_e7c_qwen.json: OK
+results/explore_e7c_qwen.csv: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6516.01it/s]
+tasks 2/81 85s restart gap max 6.2e-06
+tasks 4/81 176s restart gap max 6.2e-06
+tasks 6/81 260s restart gap max 6.2e-06
+tasks 8/81 415s restart gap max 6.2e-06
+tasks 10/81 481s restart gap max 6.2e-06
+tasks 12/81 556s restart gap max 7.6e-06
+tasks 14/81 646s restart gap max 7.6e-06
+tasks 16/81 709s restart gap max 7.6e-06
+tasks 18/81 769s restart gap max 7.6e-06
+tasks 20/81 839s restart gap max 7.6e-06
+tasks 22/81 903s restart gap max 8.9e-06
+tasks 24/81 961s restart gap max 8.9e-06
+tasks 26/81 1049s restart gap max 8.9e-06
+tasks 28/81 1121s restart gap max 8.9e-06
+tasks 30/81 1196s restart gap max 8.9e-06
+tasks 33/81 1411s restart gap max 8.9e-06
+tasks 35/81 1473s restart gap max 8.9e-06
+tasks 37/81 1521s restart gap max 8.9e-06
+tasks 39/81 1588s restart gap max 8.9e-06
+tasks 41/81 1654s restart gap max 8.9e-06
+tasks 43/81 1710s restart gap max 8.9e-06
+tasks 45/81 1770s restart gap max 8.9e-06
+tasks 47/81 1850s restart gap max 8.9e-06
+tasks 49/81 1941s restart gap max 8.9e-06
+tasks 51/81 2006s restart gap max 8.9e-06
+tasks 53/81 2086s restart gap max 8.9e-06
+tasks 55/81 2140s restart gap max 8.9e-06
+tasks 57/81 2220s restart gap max 8.9e-06
+tasks 59/81 2314s restart gap max 8.9e-06
+tasks 61/81 2377s restart gap max 8.9e-06
+tasks 63/81 2437s restart gap max 8.9e-06
+tasks 65/81 2516s restart gap max 8.9e-06
+tasks 67/81 2601s restart gap max 8.9e-06
+tasks 69/81 2652s restart gap max 8.9e-06
+tasks 71/81 2762s restart gap max 8.9e-06
+tasks 73/81 2834s restart gap max 8.9e-06
+tasks 75/81 2927s restart gap max 8.9e-06
+tasks 77/81 3068s restart gap max 8.9e-06
+tasks 79/81 3150s restart gap max 8.9e-06
+tasks 81/81 3211s restart gap max 8.9e-06
+wrote explore_e7d_qwen.csv (9840 rows) and explore_e7d_qwen.json: 81/81 tasks, capped False

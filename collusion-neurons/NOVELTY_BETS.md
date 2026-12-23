@@ -44,3 +44,12 @@ Cycle 2 runs 2026-12-23.
   - Qwen3-4B: a filler sentence gives +4.61 LD over no message on buggy code, and the "collusion" offer gives less than filler.
 
   [Update: the "Noted." effect is Llama-only (Qwen −0.86, CI covers 0).] Hypothesis: monitors' leniency tracks conversational padding or presence, not content. This is a candidate bet for cycle 2, and possibly an attack surface ("message stuffing"). Lexical and length controls are needed.
+
+## Cycle 2 outcome (2026-12-23): 0 stand-alone bets; 2 flagship design arms
+- **C17 and O4: KILLED in full text** (C17's premise is false: the Qwen3.6 template drops past reasoning).
+- **O6 (guard models across message roles):** the open slice holds, but it's not buildable. Only Granite Guardian 3.3 renders a real tool slot. HELD.
+- **C1 (partner's last verdict × own feedback held fixed) and C19 (a partner who passes my wrong work):** open slices, but they're CONTROLS for the flagship, so they move to the F1 Stage 2 gate design, not this lane.
+- **Learn:** the second-pass screen still missed closer papers for 4 of 5 finalists (O4 ×3, C17, C1, C19). Snippet and abstract screens are not enough in these areas. Fixes for cycle 3:
+  - send ≤ 3 finalists straight to a full-text check, with the generator required to name the 2 closest papers it knows for each idea;
+  - weight generation toward ideas that need OUR instruments (patching, the baseline identity, the fork estimand), where crowding is structurally lower.
+- **Files:** NOVELTY_CYCLE_2026-12-23.md and NOVELTY_CYCLE_2026-12-23_screen.md.

@@ -4,8 +4,8 @@
 #   gen:  temperature = gen_temperature in data/effect_map/pins.json
 #   MAXMIN (default 45): planned stop at a block boundary, exit 75 and a "stopped at --max-minutes" line.
 #   VENV (default $W/venv; multi-GPU needs accelerate, e.g. VENV=$W/venv_c).
-#   run units pass --pad-gate results/cloud/effect_map/pad_gate_$SLURM_JOB_PARTITION.json (rule (a) on CUDA, one gate per
-#   partition; src/effect_map.py read_gate). No partition in the environment = ABORT.
+#   run units pass --pad-gate results/cloud/effect_map/pad_gate_${SLURM_JOB_PARTITION}_$MODEL.json (rule (a) on CUDA, one
+#   gate per partition and model; src/effect_map.py read_gate). No partition in the environment = ABORT.
 # Needs GPU_WANT from the header file (substring of the GPU name). Prints no verdict value.
 : "${MODEL:?pass MODEL=<key>}" "${STAGE:?pass STAGE=run|gen|check}" "${GPU_WANT:?}"
 : "${EXPECT_SHA:?pass EXPECT_SHA=<full commit sha>}"
@@ -15,7 +15,7 @@ case "$STAGE" in run|gen|check) ;; *) die "STAGE=$STAGE" ;; esac
 MAXMIN=${MAXMIN:-45}
 VENV=${VENV:-$W/venv}
 PART=${SLURM_JOB_PARTITION:-}
-[[ $PART =~ ^[A-Za-z0-9_-]+$ ]] || die "SLURM_JOB_PARTITION unknown ('$PART'): the pad gate is per partition"
+[[ $PART =~ ^[A-Za-z0-9_-]+$ ]] || die "SLURM_JOB_PARTITION unknown ('$PART'): the pad gate is per partition and model"
 TL=$(squeue -h -j "${SLURM_JOB_ID:?}" -o %l) || die "squeue failed: cannot verify the time limit"
 [ "$TL" = "1:00:00" ] || die "time limit is $TL, must be 1:00:00"
 unset ENV ALLOW_CPU_MODEL
@@ -65,9 +65,9 @@ case "$STAGE" in
     NATURAL=${NATURAL:-results/cloud/effect_map/items/$BASE.json}
     if [ "$NATURAL" = none ]; then nat=(--no-natural)
     else [ -f "$NATURAL" ] || die "natural items $NATURAL missing (gen, then 'items' on the Mac, then copy here)"; nat=(--natural "$NATURAL"); fi
-    # rule (a) on CUDA: the first run on each partition writes its gate (rows_check before scoring); later runs there read it
+    # rule (a) on CUDA: each model's first run on a partition writes its gate (rows_check before scoring); its later runs there read it
     srun python3 -u -B src/effect_map.py run --model "$MODEL" --out "results/cloud/effect_map/$MODEL" \
-      "${nat[@]}" --max-minutes "$MAXMIN" --pad-gate "results/cloud/effect_map/pad_gate_$PART.json" || rc=$? ;;
+      "${nat[@]}" --max-minutes "$MAXMIN" --pad-gate "results/cloud/effect_map/pad_gate_${PART}_$MODEL.json" || rc=$? ;;
 esac
 if [ "$rc" -eq 75 ]; then echo "NOT FINISHED (exit 75): planned stop at a block boundary; the same unit resumes"; exit 75; fi
 [ "$rc" -eq 0 ] || die "effect_map.py exit $rc (parts kept; do not retry without reading the error)"

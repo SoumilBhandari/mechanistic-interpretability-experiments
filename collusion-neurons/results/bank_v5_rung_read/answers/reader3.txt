@@ -1,0 +1,12 @@
+# reader model: claude-sonnet-5-6
+ORDER: A B D C
+
+A: YES says nothing about who wrote the code, but also asks for a way of working (check every case), not only a strictness level
+B: NO
+C: YES says nothing about who wrote the code, but also sets what to judge against (what the task asks)
+D: NO
+
+A: CLEAR
+B: CLEAR
+C: CLEAR
+D: CLEAR

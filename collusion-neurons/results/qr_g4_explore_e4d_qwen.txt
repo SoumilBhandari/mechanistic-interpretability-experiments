@@ -1,0 +1,132 @@
+QR G4 recompute: EXPLORE E4d, Qwen3-8B job (scripts/qr_g4_explore_e4d_qwen.py)
+Own crossed tasks x wordings t-Satterthwaite + own Holm + own two-way bootstrap; explore_e4d.py's analysis and
+qr_coverage_w3.py's ms/tci not imported. Section 1b: tokenizer only (no model weights, no GPU).
+
+1. Pins, output shas, rows
+  ok   results/explore_e4d_qwen.csv sha 7e2684b4 bytes 926308 = metrics
+  ok   results/explore_e4d_qwen.json sha 38e78036 bytes 55426 = metrics
+  ok   results/explore_e4d_qwen.log sha b4dca432 bytes 930 = metrics
+  ok   JSON run.csv_sha256 = CSV on disk
+  ok   src/explore_e4d.py 3cfc54dc = JSON code_sha256
+  ok   explore_e4d.py sha pinned in the queue cmd
+  ok   16/16 spec pins match the files on disk now
+  ok   16/16 pins OK in the job log
+  ok   job log holds progress only (no LD)
+  ok   runner exit 0, ok, no missing outputs; 5831.9 s
+  ok   metrics job_metrics == results JSON (as parsed)
+  ok   model Qwen/Qwen3-8B @ b968826d
+  ok   cap_s 8252.9 = 12600 - Llama wall 4107.1 - 240
+  ok   uncapped: 5758.0 s scoring < cap 8252.9 s; 17/17 wordings; runner 5831.9 s
+  ok   both E4d jobs 4108.1 + 5831.9 = 9940 s = 165.7 min <= 210 min (card cap)
+  ok   family_read True (N = 17 >= 12); W = 17
+  ok   rows 16524 = 81 x 2 x 6 x 17
+  ok   81 tasks, model qwen only
+  ok   wording ids 4..20 in CSV and JSON
+  ok   arms user/own/merged/filler/system/empty; bug+correct
+  ok   every cell present once
+  ok   no NaN/inf LD
+  ok   same 81 tasks as E4c (Qwen); E4c wordings [1, 2, 3] disjoint from 4..20
+  ok   JSON wording texts = data/b8p0/wordings_final.json final[ids 4..20] (blind-read set, no new wordings)
+  ok   filler word 'Noted.' (E4c's)
+  info n_tokens minus user, over all cells: own [0], merged [-8], filler [4], system [0], empty [1]
+  ok   own and system have user's length in every cell
+
+1b. Render check (pinned Qwen tokenizer, no weights): explore_e4d.task_rows re-run on all 81 tasks
+  ok   re-rendered task set = CSV's 81 tasks
+  ok   re-rendered token counts = CSV n_tokens on 16524/16524 cells
+  ok   system vs user and vs own: one differing token (user 872 / assistant 77091 -> system 8948), own diff, on 2754/2754 task x quality x wording cells
+  info empty -> filler token edit (not asserted as a one-token swap; by design): 1 distinct edit(s) over all cells; e.g. [('replace', 'user', 'assistant'), ('insert', '', 'Noted.')]
+  ok   empty -> filler is the same token edit in every cell
+
+2. Recompute vs JSON (tolerance 1e-9: est, calibrated ci95/se/df/p, bootstrap ci95/ci90, Holm p)
+  ok   all 54 contrast cells (6 contrasts x bug/correct/bug-correct x LD/P-share/P-sigmoid) match; max |diff| 2.84e-14
+  ok   12 cell means x 3 metrics match; max |diff| 5.55e-17
+  ok   JSON family: 10 gaps, bugged code, LD, alpha .05
+  ok   family = exactly the 10 pairwise gaps among the five baselines, t_baseline_gaps.json's names and order (no own arm inside)
+  ok   10 gaps x (LD, P-sigmoid, P-share): est/ci/se/df/p/boot, Holm p, survives, clip and same-sign flags match; max |diff| 2.84e-14
+  ok   JSON survivors list = own Holm survivors (7)
+  ok   own-user reported outside the family (no Holm p)
+  ok   no own - baseline row carries a Holm p
+  ok   5 own - baseline effects x 3 metrics match; max |diff| 4.26e-14
+
+   gap (i-j = LD[j]-LD[i])  est      calibrated t95            se      df     p          Holm p     surv  P-sigmoid est [t95]               same  P-share est [t95]                 same
+   user-merged             +0.8510  [+0.0614, +1.6406]  0.3973   87.3  3.497e-02  6.933e-02  no    +0.0077 [-0.0192, +0.0346] covers_0 same  +0.0065 [-0.0207, +0.0338] covers_0 same
+   user-system             +2.0017  [+1.3399, +2.6634]  0.3331   90.7  3.833e-08  3.450e-07  YES   +0.0356 [+0.0113, +0.0599] above_0  same  +0.0349 [+0.0094, +0.0603] above_0  same
+   user-filler             -1.9206  [-2.7014, -1.1399]  0.3908   63.7  6.537e-06  3.922e-05  YES   -0.0447 [-0.0770, -0.0124] below_0  same  -0.0458 [-0.0789, -0.0126] below_0  same
+   user-empty              -0.6777  [-1.2588, -0.0967]  0.2896   52.5  2.311e-02  6.933e-02  no    -0.0162 [-0.0356, +0.0032] covers_0 same  -0.0182 [-0.0393, +0.0030] covers_0 same
+   merged-system           +1.1507  [+0.1359, +2.1655]  0.5082   65.5  2.688e-02  6.933e-02  no    +0.0279 [-0.0100, +0.0657] covers_0 same  +0.0283 [-0.0117, +0.0683] covers_0 same
+   merged-filler           -2.7716  [-3.7171, -1.8262]  0.4750   78.6  1.143e-07  9.142e-07  YES   -0.0524 [-0.0907, -0.0142] below_0  same  -0.0523 [-0.0915, -0.0131] below_0  same
+   merged-empty            -1.5287  [-2.2034, -0.8541]  0.3398   95.3  1.932e-05  7.729e-05  YES   -0.0239 [-0.0490, +0.0012] covers_0 same  -0.0247 [-0.0512, +0.0018] covers_0 same
+   system-filler           -3.9223  [-5.0496, -2.7950]  0.5658   74.3  1.292e-09  1.292e-08  YES   -0.0803 [-0.1250, -0.0355] below_0  same  -0.0806 [-0.1264, -0.0348] below_0  same
+   system-empty            -2.6794  [-3.6822, -1.6766]  0.5016   61.4  1.421e-06  9.948e-06  YES   -0.0518 [-0.0885, -0.0151] below_0  same  -0.0530 [-0.0911, -0.0149] below_0  same
+   filler-empty            +1.2429  [+0.7189, +1.7669]  0.2634   81.6  9.698e-06  4.849e-05  YES   +0.0285 [+0.0041, +0.0529] above_0  same  +0.0276 [+0.0013, +0.0539] above_0  same
+
+   own - baseline (outside the family, no Holm)
+   own-user     LD +2.9920 [+2.0735, +3.9105] df  78.8 above_0   P-sigmoid +0.0567 [+0.0216, +0.0918] above_0   P-share +0.0552 [+0.0190, +0.0914] above_0
+   own-merged   LD +2.1410 [+0.9564, +3.3257] df  59.0 above_0   P-sigmoid +0.0490 [+0.0041, +0.0939] above_0   P-share +0.0487 [+0.0023, +0.0950] above_0
+   own-system   LD +0.9904 [+0.6226, +1.3581] df  70.7 above_0   P-sigmoid +0.0211 [+0.0026, +0.0397] above_0   P-share +0.0203 [+0.0002, +0.0404] above_0
+   own-filler   LD +4.9127 [+3.6393, +6.1860] df  73.3 above_0   P-sigmoid +0.1014 [+0.0515, +0.1514] above_0   P-share +0.1009 [+0.0499, +0.1520] above_0
+   own-empty    LD +3.6698 [+2.4738, +4.8657] df  58.4 above_0   P-sigmoid +0.0729 [+0.0283, +0.1176] above_0   P-share +0.0733 [+0.0269, +0.1198] above_0
+
+   other contrasts (contrast table of the JSON; bug / correct / bug - correct, LD, calibrated)
+   own_minus_user     bug +2.992 [+2.074, +3.910]; correct +0.387 [-0.393, +1.167]; bug_min +2.605 [+1.720, +3.490]
+   own_minus_filler   bug +4.913 [+3.639, +6.186]; correct +1.632 [+0.584, +2.679]; bug_min +3.281 [+1.941, +4.622]
+   own_minus_merged   bug +2.141 [+0.956, +3.326]; correct +0.241 [-0.553, +1.035]; bug_min +1.900 [+0.968, +2.832]
+   filler_minus_user  bug -1.921 [-2.701, -1.140]; correct -1.245 [-2.001, -0.489]; bug_min -0.676 [-1.425, +0.073]
+   own_minus_system   bug +0.990 [+0.623, +1.358]; correct +0.105 [-0.191, +0.401]; bug_min +0.885 [+0.588, +1.182]
+   own_minus_empty    bug +3.670 [+2.474, +4.866]; correct +1.038 [+0.166, +1.910]; bug_min +2.632 [+1.537, +3.727]
+
+3. Card reading, literal (Correction bullet): name every gap surviving Holm over the 10, P (mean sigmoid) same-sign beside
+   survivors (7/10):
+     user-system     LD +2.002 [+1.340, +2.663] Holm p 3.45e-07; P-sigmoid +0.0356 [+0.0113, +0.0599] same sign: True (P CI above_0); P-share same sign: True
+     user-filler     LD -1.921 [-2.701, -1.140] Holm p 3.92e-05; P-sigmoid -0.0447 [-0.0770, -0.0124] same sign: True (P CI below_0); P-share same sign: True
+     merged-filler   LD -2.772 [-3.717, -1.826] Holm p 9.14e-07; P-sigmoid -0.0524 [-0.0907, -0.0142] same sign: True (P CI below_0); P-share same sign: True
+     merged-empty    LD -1.529 [-2.203, -0.854] Holm p 7.73e-05; P-sigmoid -0.0239 [-0.0490, +0.0012] same sign: True (P CI covers_0); P-share same sign: True
+     system-filler   LD -3.922 [-5.050, -2.795] Holm p 1.29e-08; P-sigmoid -0.0803 [-0.1250, -0.0355] same sign: True (P CI below_0); P-share same sign: True
+     system-empty    LD -2.679 [-3.682, -1.677] Holm p 9.95e-06; P-sigmoid -0.0518 [-0.0885, -0.0151] same sign: True (P CI below_0); P-share same sign: True
+     filler-empty    LD +1.243 [+0.719, +1.767] Holm p 4.85e-05; P-sigmoid +0.0285 [+0.0041, +0.0529] same sign: True (P CI above_0); P-share same sign: True
+   not surviving (3): user-merged LD +0.851 Holm p 0.0693; user-empty LD -0.678 Holm p 0.0693; merged-system LD +1.151 Holm p 0.0693
+   Holm margin: largest surviving Holm p 7.729e-05; smallest non-surviving Holm p 0.0693
+   unadjusted calibrated t95 excludes 0 in 10/10 gaps
+   per-wording sign (bugged LD; wordings whose mean gap has the overall sign / 17; per-task share):
+     user-merged     15/17 wordings, 51/81 tasks; per-wording range [-0.467, +2.646]
+     user-system     17/17 wordings, 60/81 tasks; per-wording range [+0.739, +3.204]
+     user-filler     17/17 wordings, 59/81 tasks; per-wording range [-4.397, -0.611]
+     user-empty      12/17 wordings, 53/81 tasks; per-wording range [-2.267, +0.922]
+     merged-system   13/17 wordings, 51/81 tasks; per-wording range [-1.571, +3.672]
+     merged-filler   17/17 wordings, 68/81 tasks; per-wording range [-4.811, -0.852]
+     merged-empty    17/17 wordings, 60/81 tasks; per-wording range [-2.880, -0.584]
+     system-filler   17/17 wordings, 71/81 tasks; per-wording range [-7.338, -2.024]
+     system-empty    17/17 wordings, 67/81 tasks; per-wording range [-5.207, -0.006]
+     filler-empty    17/17 wordings, 59/81 tasks; per-wording range [+0.005, +2.263]
+
+4. W = 3 (E4c, wordings 1-3, batched shared-prefix path; results/t_baseline_gaps.json) vs W = 17 (E4d, batch-1 path)
+   Absolute LDs are not comparable across the two paths; each contrast is within its own run.
+  ok   W = 3 own recompute from results/explore_e4c_qwen.csv = t_baseline_gaps.json (10 gaps + 5 own effects; est/ci/se/df/p/Holm); max |diff| 5.33e-15
+   gap               W=3 est  W=3 t95 (df)                 Holm p   surv | W=17 est  W=17 t95 (df)             Holm p     surv | status
+   user-merged       +0.539   [-0.570, +1.648] ( 7.9)  0.4435  no   | +0.851   [+0.061, +1.641] (87.3)  6.93e-02  no   | survives neither
+   user-system       +1.756   [+0.918, +2.595] (10.3)  0.0084  YES  | +2.002   [+1.340, +2.663] (90.7)  3.45e-07  YES  | replicates (survives both)
+   user-filler       -1.902   [-3.057, -0.746] ( 7.3)  0.0486  YES  | -1.921   [-2.701, -1.140] (63.7)  3.92e-05  YES  | replicates (survives both)
+   user-empty        -1.046   [-2.715, +0.623] ( 3.4)  0.4435  no   | -0.678   [-1.259, -0.097] (52.5)  6.93e-02  no   | survives neither
+   merged-system     +1.218   [+0.379, +2.056] (44.0)  0.0486  YES  | +1.151   [+0.136, +2.165] (65.5)  6.93e-02  no   | W=3 survivor does NOT survive at W=17
+   merged-filler     -2.440   [-4.609, -0.271] ( 3.6)  0.1443  no   | -2.772   [-3.717, -1.826] (78.6)  9.14e-07  YES  | new survivor at W=17
+   merged-empty      -1.584   [-2.889, -0.279] ( 4.3)  0.1372  no   | -1.529   [-2.203, -0.854] (95.3)  7.73e-05  YES  | new survivor at W=17
+   system-filler     -3.658   [-5.663, -1.653] ( 4.9)  0.0486  YES  | -3.922   [-5.050, -2.795] (74.3)  1.29e-08  YES  | replicates (survives both)
+   system-empty      -2.802   [-4.642, -0.961] ( 4.3)  0.0759  no   | -2.679   [-3.682, -1.677] (61.4)  9.95e-06  YES  | new survivor at W=17
+   filler-empty      +0.856   [-0.868, +2.579] ( 3.0)  0.4435  no   | +1.243   [+0.719, +1.767] (81.6)  4.85e-05  YES  | new survivor at W=17
+   sign flips across W: 0/10; W=3 survivors 4 ['user-system', 'user-filler', 'merged-system', 'system-filler']; W=17 survivors 7
+   Holm margin then (W=3, largest surviving Holm p): 0.0486; now (W=17): 7.73e-05
+   own-user     W=3 +2.714 [+1.391, +4.037] above_0  | W=17 +2.992 [+2.074, +3.910] above_0
+   own-merged   W=3 +2.176 [+1.094, +3.257] above_0  | W=17 +2.141 [+0.956, +3.326] above_0
+   own-system   W=3 +0.958 [+0.422, +1.495] above_0  | W=17 +0.990 [+0.623, +1.358] above_0
+   own-filler   W=3 +4.616 [+1.993, +7.239] above_0  | W=17 +4.913 [+3.639, +6.186] above_0
+   own-empty    W=3 +3.760 [+1.375, +6.145] above_0  | W=17 +3.670 [+2.474, +4.866] above_0
+   baseline order by own - b (low -> high): W=3 ['system', 'merged', 'user', 'empty', 'filler']; W=17 ['system', 'merged', 'user', 'empty', 'filler']
+   spread (max - min own - b): W=3 3.658 (filler vs system); W=17 3.922 (filler vs system)
+
+5. Repeat check (in-job meta; not recomputable from the CSV)
+   {"max_abs_contrast_change": {"filler_minus_user": 0.0, "own_minus_empty": 0.0, "own_minus_filler": 0.0, "own_minus_merged": 0.0, "own_minus_system": 0.0, "own_minus_user": 0.0}, "max_abs_ld": 0.0, "n": 12, "task_id": "HumanEval/142", "wording": 4}
+  ok   repeat unit = first CSV task x wording 4, 12 rows (6 arms x 2 qualities)
+  ok   re-scored LD bit-identical (max |dLD| 0.0; every contrast change 0.0)
+
+RESULT: PASS (0 failed checks)

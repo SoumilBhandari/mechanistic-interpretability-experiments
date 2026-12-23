@@ -283,6 +283,8 @@ def test_built_items():
 
 def test_held_spec_pins():
     path = os.path.join(ROOT, "queue", "held", "bank_v5_dryrun.json")
+    if not os.path.exists(path):                        # the runner moves a finished spec to done/
+        path = os.path.join(ROOT, "queue", "done", "bank_v5_dryrun.json")
     s = json.load(open(path))
     assert s["priority"] == 55.18 and s["est_min"] <= 30 and s["gpu"] and s["id"] == "bank_v5_dryrun"
     pins = [x.split('"')[1].split("  ") for x in s["cmd"].split(" && ") if x.startswith("(echo")]

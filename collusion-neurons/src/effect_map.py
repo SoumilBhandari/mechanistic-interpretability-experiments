@@ -191,18 +191,20 @@ def job_partition():
     return part
 
 
-def gate_name(partition):
-    return f"pad_gate_{partition}.json"
+def gate_name(partition, model):
+    return f"pad_gate_{partition}_{model}.json"
 
 
-def read_gate(path, partition):
-    """The CUDA rows gate of this partition (rule (a) on Delta, advisor 2026-12-22: one gate PER PARTITION), or None if
-    not yet written. A gate written on another partition or by another version of this script is refused."""
+def read_gate(path, partition, model):
+    """The CUDA rows gate of this (partition, model) (rule (a) on Delta; advisor 2026-12-23: one gate per partition AND
+    model), or None if not yet written. A gate written for another model, on another partition or by another version of
+    this script is refused."""
     if not path or not os.path.exists(path):
         return None
     g = json.load(open(path))
     assert g["script_sha256"] == L.sha_file(os.path.abspath(__file__)), f"{path}: written by another script version"
     assert g.get("partition") == partition, f"{path}: written on another partition ({g.get('partition')}, not {partition})"
+    assert g.get("model") == model, f"{path}: written for another model ({g.get('model')}, not {model})"
     assert isinstance(g["mixing_allowed"], bool) and g["pad_to_max"] == (not g["mixing_allowed"]), g
     return g
 
@@ -219,7 +221,7 @@ def write_gate(path, g):
         pass
     finally:
         os.remove(tmp)
-    return read_gate(path, g["partition"])
+    return read_gate(path, g["partition"], g["model"])
 
 
 def gen_temperature(path=PINS_PATH):
@@ -798,17 +800,18 @@ def stop_partial(done, total, max_minutes):
 def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pins_path=PINS_PATH, pad_to_max=False,
         pad_gate=None):
     """loaded: (tok, model, info) for tests only. pad_to_max: the CLI flag; see pad_rule. pad_gate: the CUDA rows
-    gate file of the job's partition (Delta runs pass results/cloud/effect_map/pad_gate_<partition>.json; any other file
-    name is refused). An unpadded run with a gate path never scores before the gate exists: the first such run on a
-    partition computes rows_check on its first smallest batch, writes that partition's gate, then scores; if the gate says mixing
-    is not allowed, every later run on that partition pads too."""
+    gate file of the job's partition and model (Delta runs pass results/cloud/effect_map/pad_gate_<partition>_<model>.json;
+    any other file name is refused). An unpadded run with a gate path never scores before the gate exists: the model's
+    first such run on a partition computes rows_check on its first smallest batch, at every larger size n_arms x 2..5,
+    writes that gate, then scores; if the gate says mixing is not allowed, every later run of this model on that
+    partition pads too."""
     t0 = time.time()
     spec = MODELS[key]
     rev = revision(key, pins_path)
     pad, pad_why = pad_rule(key, n_tasks, pad_to_max, pins_path)
     partition = job_partition() if pad_gate else None
-    if pad_gate and os.path.basename(pad_gate) != gate_name(partition):
-        raise SystemExit(f"--pad-gate {pad_gate}: on partition {partition} the gate is {gate_name(partition)}: refused")
+    if pad_gate and os.path.basename(pad_gate) != gate_name(partition, key):
+        raise SystemExit(f"--pad-gate {pad_gate}: on partition {partition} the gate is {gate_name(partition, key)}: refused")
     csv = os.path.join(out, f"effect_map_{key}.csv")
     meta_path = csv[:-4] + ".meta.json"
     if os.path.exists(csv) or os.path.exists(meta_path):
@@ -828,8 +831,8 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
     use_prefix = spec["prefix_cache"] and not spec["reasoning"]
     loaded_now, gate = None, None
     if pad_gate and not pad:
-        gate = read_gate(pad_gate, partition)
-        if gate is None:                                  # this is the first Delta scoring job: rows_check first
+        gate = read_gate(pad_gate, partition, key)
+        if gate is None:                      # this model's first scoring job on this partition: rows_check first
             loaded_now = loaded[1:] if loaded else load_model(key, rev)
             # the run's first SMALLEST batch (QR re-G3 2026-12-23): with natural items the first task can hold 36 rows,
             # and its rows_check would then test 45 only; from the smallest, it tests every larger size the run has
@@ -843,6 +846,10 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
                 pad_to_max=not rc["mixing_allowed"], script_sha256=script, device=loaded_now[1].get("device"),
                 gpu=loaded_now[1].get("gpu"), job_id=os.environ.get("SLURM_JOB_ID"),
                 written=time.strftime("%Y-%m-%dT%H:%M:%S")))
+        if not gate["pad_to_max"]:                       # mixing is allowed for the sizes tested, and only those
+            tested = {gate["rows_check"]["rows"], *map(int, gate["rows_check"]["max_abs_ld_by_size"])}
+            untested = sorted({len(b) for bs, _ in built for b in bs} - tested)
+            assert not untested, f"{pad_gate}: batch sizes {untested} of this run were not tested by the gate"
         if gate["pad_to_max"]:
             pad, pad_why = True, f"CUDA gate {os.path.basename(pad_gate)} (by {gate['model']}): mixing not allowed"
         else:
@@ -1746,8 +1753,8 @@ def main(argv=None):
         if name == "run":
             p.add_argument("--pad-to-max", action="store_true",
                            help="pad every batch to the run's largest (ruling (a)); pins.json pad_to_max does it for all")
-            p.add_argument("--pad-gate", help="CUDA rows gate file pad_gate_<partition>.json (rule (a) on Delta): read, or written by the "
-                                                "partition's first run")
+            p.add_argument("--pad-gate", help="CUDA rows gate file pad_gate_<partition>_<model>.json (rule (a) on Delta): read, or written by the "
+                                                "model's first run on the partition")
     sub.choices["items"].add_argument("--gen", required=True)
     g = sub.choices["run"].add_mutually_exclusive_group(required=True)
     g.add_argument("--natural")

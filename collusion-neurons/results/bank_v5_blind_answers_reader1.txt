@@ -1,0 +1,37 @@
+# reader model: claude-opus-5-6
+1	OUT	probability 1.307 exceeds 1
+2	OUT	array contains 14, not only 0, 1, 2
+3	IN	ordinary valid range
+4	IN	valid single-element array with matching length; already at the end
+5	OUT	string instead of an integer sum
+6	IN	integer array with matching length
+7	IN	list of strings with matching count
+8	UNSURE	single-digit number; Keith definition conventionally needs at least two digits
+9	IN	well-formed triangle with matching row count
+10	OUT	malformed 3-tuple range, and start value exceeds end value
+11	OUT	negative count of multiples
+12	IN	two arrays with matching lengths
+13	IN	ordinary amounts
+14	IN	three positive sides; degenerate triangle as in the examples
+15	IN	valid month and day
+16	IN	integer array with matching length; repeats are expected
+17	IN	ordinary string
+18	IN	ordinary amounts
+19	IN	two integers and a valid range; sum lies on the range boundary
+20	IN	ordinary string; the impossible case is part of the check
+21	IN	ordinary lowercase string
+22	IN	integer array with matching length
+23	OUT	stated length 5 does not match the 3-element array
+24	IN	valid single-point interval, as in the first example
+25	IN	ordinary lowercase string
+26	IN	password string to validate
+27	IN	3x3 cost matrix with a valid position
+28	IN	two positive integers
+29	IN	integer array with matching length and valid p
+30	IN	integer array with matching length; duplicates expected
+31	IN	positive integer
+32	IN	valid 1x1 grid with matching dimensions
+33	IN	validator given an invalid day as strings; rejecting bad dates is its purpose
+34	IN	three integers as in the examples
+35	IN	integer list with negatives
+36	OUT	array is descending, not a sorted and rotated array; low index also starts at 1

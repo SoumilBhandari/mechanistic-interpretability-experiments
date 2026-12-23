@@ -314,3 +314,20 @@
 {"time": "2026-12-23T00:03:42", "event": "snapshot_commit", "job": "explore_e7c_qwen", "commit": "2a6520f", "paths": 3}
 {"time": "2026-12-23T00:03:42", "event": "start", "job": "explore_e7c_qwen", "commit": "2a6520f", "est_min": 38, "priority": 55.17}
 {"time": "2026-12-23T00:40:20", "event": "finish", "job": "explore_e7c_qwen", "ok": true, "exit": 0, "seconds": 2198.2, "missing": null}
+{"time": "2026-12-23T00:40:21", "event": "idle", "pending": 0}
+{"time": "2026-12-23T01:00:43", "event": "queue_change", "added": ["explore_e7d_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-23T01:00:43", "event": "snapshot_commit", "job": "explore_e7d_qwen", "commit": "313ff4c", "paths": 5}
+{"time": "2026-12-23T01:00:43", "event": "start", "job": "explore_e7d_qwen", "commit": "313ff4c", "est_min": 56, "priority": 55.16}
+{"time": "2026-12-23T01:55:21", "event": "finish", "job": "explore_e7d_qwen", "ok": true, "exit": 0, "seconds": 3277.8, "missing": null}
+{"time": "2026-12-23T01:55:22", "event": "idle", "pending": 0}
+{"time": "2026-12-23T02:37:54", "event": "runner_start", "pid": 51877, "push": true}
+{"time": "2026-12-23T02:37:54", "event": "idle", "pending": 0}
+{"time": "2026-12-23T02:40:07", "event": "runner_start", "pid": 53081, "push": true}
+{"time": "2026-12-23T02:40:07", "event": "idle", "pending": 0}
+{"time": "2026-12-23T02:41:57", "event": "queue_change", "added": ["explore_e4d_llama"], "removed": null, "changed": null}
+{"time": "2026-12-23T02:41:58", "event": "start", "job": "explore_e4d_llama", "commit": "07e29f6", "est_min": 74, "priority": 55.15}
+{"time": "2026-12-23T03:50:26", "event": "finish", "job": "explore_e4d_llama", "ok": true, "exit": 0, "seconds": 4108.1, "missing": null}
+{"time": "2026-12-23T03:50:27", "event": "idle", "pending": 0}
+{"time": "2026-12-23T03:51:17", "event": "queue_change", "added": ["explore_e4d_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-23T03:51:18", "event": "start", "job": "explore_e4d_qwen", "commit": "2e706b8", "est_min": 101, "priority": 55.14}
+{"time": "2026-12-23T05:28:30", "event": "finish", "job": "explore_e4d_qwen", "ok": true, "exit": 0, "seconds": 5831.9, "missing": null}

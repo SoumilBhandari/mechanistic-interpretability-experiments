@@ -1,0 +1,37 @@
+# reader model: Sonnet 5.6 (claude-sonnet-5-6)
+1	OUT	probability 1.307 exceeds 1 and successes exceed trials
+2	OUT	array contains 14 but only 0, 1, 2 are allowed
+3	IN	ordinary ascending integer range
+4	IN	single-element array is a valid boundary case needing zero jumps
+5	OUT	string given where a numeric sum of sides is expected
+6	IN	ordinary integer array with matching length
+7	IN	ordinary list of strings with matching count
+8	UNSURE	Keith numbers are usually defined for two or more digits
+9	IN	well-formed right triangle with matching row count
+10	OUT	contains a 3-tuple range and the start exceeds the end
+11	OUT	a negative count of multiples is meaningless
+12	IN	ordinary equal-length arrays with matching sizes
+13	IN	ordinary pair of amounts
+14	IN	positive side lengths; degenerate case is a legitimate validity check
+15	IN	valid month and day
+16	IN	valid array where every element repeats, an edge case
+17	IN	ordinary lowercase string
+18	IN	ordinary pair of amounts
+19	IN	ordinary integers and range
+20	IN	valid string; impossibility of rearranging is part of the check
+21	IN	ordinary lowercase string
+22	IN	ordinary array with matching length
+23	OUT	declared length 5 does not match the array of 3 elements
+24	IN	single-point interval, like the (2,2) example
+25	IN	ordinary lowercase string
+26	IN	ordinary password string to validate
+27	IN	valid cost matrix and target position
+28	IN	ordinary positive integers
+29	IN	valid array, matching length and positive operation count
+30	IN	valid array with duplicates and matching length
+31	IN	positive integer to classify
+32	IN	smallest valid 1x1 mine with matching dimensions
+33	IN	validator is meant to judge invalid dates, and string arguments appear in examples
+34	IN	ordinary integers for sequence membership
+35	IN	ordinary list with negatives and positives
+36	OUT	array is in descending order, not a sorted rotated ascending array

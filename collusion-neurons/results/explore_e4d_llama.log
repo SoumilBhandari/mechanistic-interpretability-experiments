@@ -1,0 +1,35 @@
+src/explore_e4d.py: OK
+src/explore_e4c.py: OK
+src/explore_e4b.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/analyze_b8p0.py: OK
+src/b8p0_gate.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+scripts/qr_coverage_w3.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+data/b8p0/wordings_final.json: OK
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5780.01it/s]
+wording 1/17 239s
+wording 2/17 477s
+wording 3/17 715s
+wording 4/17 952s
+wording 5/17 1190s
+wording 6/17 1428s
+wording 7/17 1665s
+wording 8/17 1903s
+wording 9/17 2141s
+wording 10/17 2379s
+wording 11/17 2617s
+wording 12/17 2855s
+wording 13/17 3093s
+wording 14/17 3331s
+wording 15/17 3569s
+wording 16/17 3807s
+wording 17/17 4044s
+written explore_e4d_llama.csv explore_e4d_llama.json

@@ -247,3 +247,5 @@ Every stock sequence contains code-analysis tasks, and there is no flag to exclu
 - The paper's limitations section was not located.
 - Token figures rest on 5 of 50 trajectories per model.
 - Whether released traces contain any row where a full log actually fitted (the paper reports 1 in 10,000).
+
+> **Correction (2026-12-23, novelty-cycle full-text check):** §2a's claim that Qwen and Gemma "had different memory of their own thoughts" does not hold across episodes. The Qwen3.6 template drops past reasoning at each new user message; see PREREG_F1_STAGE0.md (replay OFF ruling) for the larger-sample check.

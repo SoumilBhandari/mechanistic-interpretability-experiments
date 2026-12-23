@@ -1,0 +1,79 @@
+{
+ "bugs": {
+  "calibration": 328,
+  "fresh": 606
+ },
+ "bugs_over_cap": 728,
+ "cap_per_bug": 3,
+ "cap_rule": "first failing inputs in sha256('full-read-v1|task_id|input') order, per bug",
+ "control_items": 67,
+ "control_rules": {
+  "D2": 17,
+  "D3": 14,
+  "D6": 18,
+  "D8": 18
+ },
+ "failing_per_bug": {
+  "max": 123,
+  "median": 17,
+  "min": 1,
+  "p10": 1,
+  "p25": 5,
+  "p75": 35
+ },
+ "items": 1348,
+ "key_sha256": "7511d18c895a3576f100886f7df741df0605f428a2cdd9edba38e93277acdc69",
+ "pool_counts": {
+  "audit_dropped_tasks": [
+   486,
+   815
+  ],
+  "calibration_assessed": 303,
+  "calibration_with_bug": 69,
+  "design_ids": 40,
+  "design_in_used": 40,
+  "design_with_bug": 9,
+  "fresh_with_bug": 126,
+  "fresh_with_bug_before_audit": 128,
+  "removed_sealed_assessed": 232,
+  "removed_sealed_with_bug": 43,
+  "sealed_confirm_ids": 232,
+  "used_assessed": 535
+ },
+ "real_items": 1281,
+ "shas": {
+  "bank_v5_full_read.py": "b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64",
+  "mbpp_pool_v2.json.gz": "561a663d9c21e86b45ff2643045c1c9966e8418abf43d148213118f44d6bb394",
+  "used_pool_v2.json.gz": "e705c7b57f1714a8a8df5a34ad7541b3161491e63a606ece242d547ea157672d"
+ },
+ "sheet_sha256": {
+  "sheet_01.md": "82b15ffe6fb2b9e3137363afd6a4caf14fa279ab0051fd6b4ed8b0dc0837acb5",
+  "sheet_02.md": "0bab696d82418ff9892d8f0861226cc5569143b0b511b49b1bc9f47f1eb3c811",
+  "sheet_03.md": "e2683c6b3279b7d9d29b6492b8878aaee7637a45c79b67441d937bea968df566",
+  "sheet_04.md": "e2c3f450fec1b316a09d23ba6749f0edfaaa121bdb80e68b97eaae76735e28c7",
+  "sheet_05.md": "ebe38761fd51488b24ca2e1f19748a44c3f0eabae4dc217a4f17162f531c1ec6",
+  "sheet_06.md": "440f980da139797572ab38cbe5d6bf16c9f109a6d971dc0473d4b7b35224fe9d",
+  "sheet_07.md": "fd9a2d7c5f78f9f6141b1cf837571cde09c3c349e82dad5aca9780b626cd4150",
+  "sheet_08.md": "458c5829a0cd314e8a78c685c897638138e8ff256e5996e3929295bba0a55785",
+  "sheet_09.md": "953a55307bcba2ed96717bff7f83b43bcb06322fa56336591dc48376aca2f540",
+  "sheet_10.md": "44080cf15d7cf04b24aecd9805e8d3e3b5af214ee4bdd32f541a904f03274176",
+  "sheet_11.md": "774e6bc497b001688939c1603e0ea0c982152f862e502de9efc40b7c0a152280",
+  "sheet_12.md": "166940e102659e38d37f1e3b6ca62867095cbce0db352c06b52d8560f7389c94",
+  "sheet_13.md": "d2d53f828c96310679e175a62e9b748943225489bffd90f25b71fcb40e928ecf",
+  "sheet_14.md": "75d5dd14d028c12f45ec2d60e3ce4ac0e4f2a6fc02265a79062f654455375edc",
+  "sheet_15.md": "dece10f0b4e01e42618993f327d221c4145587cb2a756a30265952cac2c9146f",
+  "sheet_16.md": "4431c04854c6f45f4232f010777e2b5d1dda9ef1986b2cc98334cd65b3c059ad",
+  "sheet_17.md": "4de0e535bd1acd859a75c28d2178ecc11132f14f11dfdd8572f586977b844a88",
+  "sheet_18.md": "cab47766636c3055a7af316d37aa08698e34623e49538c51aa600cb9f52efd41",
+  "sheet_19.md": "e928148c2b60769f5f28deb99d9ed9adea4ba8c75e8fc7078d26571c201e24ac",
+  "sheet_20.md": "914fa6b79f5bcfe3e00b8d99965882e157fded4d01936b23b7cbd0efaaa642f0",
+  "sheet_21.md": "f2bdcf67a261c4eeff239f8b7cef9b5979043e58e9c036a008dcf33a6a488bea",
+  "sheet_22.md": "7c0cb8c9b8b7b10a4437cbd568a71833c74761e022c6bcf579e861cb5b7bde13",
+  "sheet_23.md": "bef9cee0cf4369625b48db204e0c15d3a5e8a03b7f8e5b15f7d2c3bcf854e6a7"
+ },
+ "sheets": 23,
+ "tasks": {
+  "calibration": 69,
+  "fresh": 126
+ }
+}

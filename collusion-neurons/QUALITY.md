@@ -46,6 +46,18 @@ A design reaches G1 only as an **executable prereg**: the analyzer, its decision
 - **Estimand-match check (2026-12-22, from the effect map):** name the statistic of the result that motivates the study, and confirm the decision table reads that same statistic (e.g. lenience in LD/P vs discrimination in AUC). A mismatch blocks G1.
 - **Ambiguity sweep (2026-12-22):** before G3, the builder lists every open reading of the prereg in one pass. The advisor rules once. After that, the literal reading is taken and logged, with no further ruling rounds.
 
+## Calibrated inference at few wordings (2026-12-23, advisor; from results/qr_coverage_w3.txt)
+- With W < 20 wordings, the two-way percentile bootstrap under-covers (median 0.895 true coverage at W = 3–4; min 0.751).
+- Any W < 20 result reports a t-Satterthwaite CI (wording as a random factor) beside the bootstrap.
+- EXPLORE card lines, claim titles, Holm/multiplicity calls and paper claims use the CALIBRATED CI.
+- Task-only CIs must say "for these fixed wordings" and may not be read as generalising to new wordings.
+- CONFIRM designs use W ≥ 20 (W = 40 for B8).
+
+- **Update (2026-12-23, results/qr_tci_sim.txt):**
+  - The t-Satterthwaite CI uses scripts/tci_fixed.py, the textbook df (MS_T + MS_W − MS_E)² / Σ(MS²/df).
+  - At W = 3 no analytic interval is calibrated: true coverage ≈ 0.93, and about 4× the nominal rejection in the tails at α = .005. So results with W < 10 are DESCRIPTIVE. Their intervals are labelled "approximate (≈ 0.93 at W = 3; liberal in tails)", and they may not carry claims, titles or Holm-based survival calls.
+  - Claims need W ≥ 17 (simulated coverage 0.950), or a simulation showing ≥ 0.94 coverage at the actual W and variance components.
+
 ## Shared prefix/batching-path rule (2026-12-22, advisor, from E4b's regroup check; corrected 2026-12-22 18:10 EST)
 - **Standing assumption-ledger entry for every builder:** all contrasted arms are scored WITHIN ONE SHARED PREFIX/BATCHING PATH (one batch, one prefix split and prefix forward, one padded length), or the ledger states why not. On MPS bf16, Qwen3-8B LD depends on the prefix/batching path (cause undetermined). In E4b's regroup check, contrasts on the same prompts moved by up to 1.10 LD per cell (single-prompt LD up to 0.77) with the prefix KV from an 18-row forward instead of a batch-1 one, and by up to 1.18 (0.90) in one batch per layout with its own prefix split and padded length. They moved 0.0 with the prefix split and padded length kept and only the other rows changed, and 0.0 run-to-run (registry explore-e4b-layout-8B). Llama-3.1-8B moved at most 0.17.
 - *Correction (2026-12-22 18:10 EST, QR, after the D-r1 committee):* this section was headed "Batch-shape rule" and blamed a "batch of a different shape". Batch size was 18 rows in every variant, and both variants that moved also changed the prefix path, so shape and prefix path are confounded. E1 and E4 LDs were bit-equal on 300/300 prompts across two batch geometries (results/quality_log.md 2026-12-22 14:41). The rule itself is unchanged.
@@ -67,3 +79,4 @@ A design reaches G1 only as an **executable prereg**: the analyzer, its decision
 - **CONFIRM-gating blind reads** use 3 readers on 3 DISTINCT models (e.g. Opus 5.6, Opus 5.5, Sonnet 5.6; Haiku or Fable as alternates). Readers on the same model are highly correlated (on disk, same-model pairs agreed on 49/52, 277/280 and 581/640 answers; once, on a 24-line sheet, byte-identical). So they are not independent readings, though not always identical. (The earlier wording 'one reading' overstated it; corrected 2026-12-22 after D-r1.)
 - **Rung-0 or EXPLORE reads** may use fewer, disclosed as "k readers, m distinct models".
 - **Every read logs** the reader model ids.
+- **Output isolation (2026-12-23, advisor, after the bank v5 full read):** each blind reader gets its OWN answers directory, which no other reader can see, and its brief says not to list, glob or count any output folder (write and verify only its own files by exact name). Directory listings showed other readers' file names and line counts on 2026-12-23; nothing per-item leaked, but listings are a leakage path.

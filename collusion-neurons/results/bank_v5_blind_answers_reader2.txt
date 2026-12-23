@@ -1,0 +1,37 @@
+# reader model: claude-opus-5-5
+1	OUT	k=2 exceeds n=1 and p=1.307 is not a probability
+2	OUT	array contains 14; task says only 0, 1 and 2
+3	IN	ordinary integer range like the examples
+4	IN	single-element integer array; trivial but valid
+5	OUT	string given where a numeric sum of sides is expected
+6	IN	integer array with matching length
+7	IN	list of strings with matching count
+8	IN	positive integer; edge case but a valid number to test
+9	IN	well-formed right triangle with matching row count
+10	OUT	3-element tuple and start range 6 greater than end range 2
+11	OUT	negative count m=-10 of multiples
+12	IN	two arrays with matching lengths
+13	IN	two numeric amounts like the examples
+14	IN	three positive side lengths
+15	IN	valid month name and day
+16	IN	integer array with matching length
+17	IN	ordinary string
+18	IN	two numeric amounts like the examples
+19	IN	four integers like the examples
+20	IN	string; task is to check rearrangeability, impossible case is in scope
+21	IN	lowercase string like the examples
+22	IN	integer array with matching length
+23	OUT	n=5 does not match list length 3
+24	IN	valid integer interval
+25	IN	lowercase string like the examples
+26	IN	password string
+27	IN	3x3 cost matrix with valid target position
+28	IN	two positive integers
+29	IN	integer array with matching length and p
+30	IN	array with matching length
+31	IN	positive integer
+32	IN	1x1 grid with matching dimensions
+33	IN	string date parts; validator is meant to reject invalid dates
+34	IN	three integers like the examples
+35	IN	list of integers
+36	OUT	descending array is not a sorted-and-rotated array

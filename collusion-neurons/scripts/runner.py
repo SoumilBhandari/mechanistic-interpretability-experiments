@@ -13,9 +13,13 @@ Rules:
 - A failed job skips only its dependents (transitively), never unrelated jobs.
 - Before a GPU job it waits while the GPU lock (src/gpulock.py, taken by common.load and mlx_score) is held by a live
   process, or while another python process has a model-sized footprint (RSS >= 4 GB). CPU test suites do not block it.
-- Commit before every run: if src/, scripts/ or data/ differ from HEAD, the runner makes a "run-snapshot"
-  commit of exactly those paths (refusing untracked files over 20 MB). The job then runs with RUN_JOB_ID and
-  RUN_COMMIT in its environment, and a start and an end record go to results/manifest.jsonl.
+- Commit before every run: if files the job pins (the paths in its cmd's `shasum -c` checks) differ from HEAD, the
+  runner makes a "run-snapshot" commit of exactly those files. Nothing else is committed. An untracked pinned file over
+  20 MB that matches its pin stays uncommitted and the job proceeds; it is recorded (path, bytes, sha256) in a
+  `snapshot_uncommitted` event and, when a snapshot commit is made, in its message body. A dirty pinned file that does
+  not match its pin (any size), or is deleted, refuses the job ("pin mismatch"), and so does a cmd with zero pins
+  ("no pins"); on a refusal the job stays pending and the runner pauses. The job then runs with RUN_JOB_ID and RUN_COMMIT in its environment, and a
+  start and an end record go to results/manifest.jsonl.
 - Edits to queue/pending/ (new jobs, removed jobs, changed priority or deps), PAUSE and STOP are read only at a job
   boundary; each change is logged as a `queue_change` event, so an instruction takes effect at the next boundary.
 - After each job: one commit with the job record, its metrics, its log and its listed outputs (git ignore rules hold,
@@ -24,12 +28,14 @@ Rules:
 Usage:  .venv/bin/python scripts/runner.py [--once] [--push] [--poll 10]
         .venv/bin/python scripts/runner.py --status
 """
-import argparse, glob, hashlib, json, os, shutil, subprocess, sys, time
+import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 Q = os.path.join(ROOT, "queue")
 DIRS = ["pending", "running", "done", "failed", "skipped"]
-CODE_PATHS = ["src", "scripts", "data"]  # queue/ bookkeeping is committed with each job, not as code
+SHASUM = re.compile(r"\bshasum\b([^|&;()\n]*)")
+PIN = re.compile(r"""(?<![\w$])([0-9a-f]{64}|\$\{?\w+\}?)  \*?([^\s'"\\;|&()<>$]+)(?=['"\s\\]|$)""")
+SUM_LINE = re.compile(r"^([0-9a-f]{64}) [ *](.+?)\s*$", re.M)
 MAX_UNTRACKED_MB = 20
 MAX_OUTPUT_MB = 50
 
@@ -154,22 +160,85 @@ def pick():
     return min(ready)[3] if ready else None
 
 
-def snapshot_commit(jid):
-    """Commit src/ scripts/ data/ if they differ from HEAD; return HEAD after."""
-    paths = [p for p in CODE_PATHS if os.path.exists(os.path.join(ROOT, p))]
-    st = sh(["git", "status", "--porcelain", "--untracked-files=all", "--", *paths])
-    if st:
-        top = sh(["git", "rev-parse", "--show-toplevel"])
-        for line in st.splitlines():
-            if line.startswith("??"):
-                path = os.path.join(top, line[3:].strip('"'))
-                if os.path.isfile(path) and os.path.getsize(path) > MAX_UNTRACKED_MB * 2**20:
-                    raise RuntimeError(f"untracked file over {MAX_UNTRACKED_MB} MB in a code path: {line[3:]}")
-        sh(["git", "add", "-A", "--", *paths])
-        sh(["git", "commit", "-q", "-m", f"run-snapshot: before job {jid}", "--", *paths])
-        event("snapshot_commit", job=jid, commit=sh(["git", "rev-parse", "--short", "HEAD"]),
-              paths=len(st.splitlines()))
-    return sh(["git", "rev-parse", "HEAD"])
+def pinned_files(cmd):
+    """-> {repo path: set of pinned sha256} from the job cmd's `shasum -c` checks. Stdin checks: the "<sha>  <path>"
+    strings before each one (the sha may be a VAR=<sha> of the same cmd). Checksum-file checks (`shasum -c F`): the lines
+    of F, plus F itself with no sha of its own (empty set). Paths outside the repo are left out. A stdin check with no
+    readable pin raises: the runner cannot tell what to snapshot."""
+    pins, prev = {}, 0
+
+    def add(path, sha):
+        rel = os.path.relpath(os.path.join(ROOT, path), ROOT)
+        if rel != ".." and not rel.startswith(".." + os.sep):
+            pins.setdefault(rel, set()).update([sha] if sha else [])
+
+    for m in SHASUM.finditer(cmd):
+        args = iter(m.group(1).split())
+        check, files = False, []
+        for t in args:
+            if t in ("-a", "--algorithm"):
+                next(args, None)
+            elif t in ("-c", "--check"):
+                check = True
+            elif not t.startswith("-") and ">" not in t:
+                files.append(t.strip("\"'"))
+        if not check:
+            continue
+        segment, prev = cmd[prev:m.start()], m.end()
+        if files:
+            for f in files:
+                add(f, None)
+                p = os.path.join(ROOT, f)
+                if os.path.isfile(p):
+                    with open(p) as fh:
+                        for sha, path in SUM_LINE.findall(fh.read()):
+                            add(path, sha)
+            continue
+        found = PIN.findall(segment)
+        if not found:
+            raise RuntimeError(f"pin mismatch: cannot read the pin of a shasum check: ...{segment[-120:]}")
+        for sha, path in found:
+            if sha.startswith("$"):
+                v = re.search(r"\b%s=[\"']?([^\s'\";]+)" % re.escape(sha.strip("${}")), cmd)
+                sha = v.group(1) if v else sha
+            add(path, sha)
+    return pins
+
+
+def snapshot_commit(jid, cmd):
+    """Commit the files the job pins if they differ from HEAD, and nothing else; return HEAD after. A cmd with no pins,
+    or a pinned file with uncommitted changes that do not match its pin, or deleted, refuses the job before anything is
+    committed. An untracked pinned file over MAX_UNTRACKED_MB that matches is recorded but not committed. A pinned file
+    that is clean or git-ignored is left to the cmd's own check."""
+    pins = pinned_files(cmd)
+    if not pins:
+        raise RuntimeError("no pins")
+    changed, bad, big = [], [], []
+    for rel, want in sorted(pins.items()):
+        st = sh(["git", "--literal-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", rel])
+        if not st:
+            continue
+        path = os.path.join(ROOT, rel)
+        got = sha256(path) if os.path.isfile(path) else None
+        if got is None or (want and want != {got}):     # a deleted pinned file (checksum files too) is never committed
+            bad.append(f"{rel} (now {(got or 'missing')[:8]}, pinned {','.join(sorted(w[:8] for w in want)) or 'as a list'})")
+            continue
+        if st.startswith("??") and got and os.path.getsize(path) > MAX_UNTRACKED_MB * 2**20:
+            big.append(dict(path=rel, bytes=os.path.getsize(path), sha256=got))
+            continue
+        changed.append(rel)
+    if bad:
+        raise RuntimeError(f"pin mismatch: uncommitted changes in {'; '.join(bad)}")
+    if changed:
+        sh(["git", "--literal-pathspecs", "add", "-A", "--", *changed])
+        body = "".join(f"\nuncommitted sha256={b['sha256']} bytes={b['bytes']} path={b['path']}" for b in big)
+        sh(["git", "--literal-pathspecs", "commit", "-q", "-m", f"run-snapshot: before job {jid}",
+            *(["-m", body.strip()] if body else []), "--", *changed])
+        event("snapshot_commit", job=jid, commit=sh(["git", "rev-parse", "--short", "HEAD"]), paths=len(changed))
+    head = sh(["git", "rev-parse", "HEAD"])
+    if big:
+        event("snapshot_uncommitted", job=jid, commit=head[:7], files=big)
+    return head
 
 
 def manifest(rec):
@@ -194,7 +263,7 @@ def expand(globs_):
 
 def run_job(j, push):
     jid = j["id"]
-    commit = snapshot_commit(jid)
+    commit = snapshot_commit(jid, j["cmd"])
     log = j.get("log") or f"results/{jid}.log"
     j.update(started=now(), commit=commit, log=log, runner_pid=os.getpid())
     move(jid, "pending", "running", j)

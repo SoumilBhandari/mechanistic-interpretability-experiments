@@ -32,7 +32,7 @@ check that before releasing one.
 | 15 | b3_rerun_mac_4b | BLOCKED | needs triage: dep p1_audit_4b not done |
 | 16 | paper_c_smoke_qwen | BLOCKED | needs triage: pin mismatch src/paper_c_score.py |
 | 17 | paper_c_smoke_llama | BLOCKED | needs triage: pin mismatch src/paper_c_score.py |
-| 18 | b2_quant_4b | BLOCKED | needs triage: the spec has no sha pins to verify |
+| 18 | b2_quant_4b | BLOCKED | PARKED; now pinned (11 pins, 2026-12-23; matches PREREG_B2_QUANT Amendment 2); not released |
 | 19 | order4_8b_p1_power | BLOCKED | needs triage: dep order4_8b not done |
 | 20 | order4_8b_p1_readout | BLOCKED | needs triage: dep order4_8b_p1_power not done |
 | 21 | p1_read_8b | BLOCKED | needs triage: unfilled CSV sha pins |

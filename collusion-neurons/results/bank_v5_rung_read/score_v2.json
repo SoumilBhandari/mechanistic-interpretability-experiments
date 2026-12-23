@@ -1,0 +1,35 @@
+{
+ "criteria": "BANK_V5_SPEC.md 'Rung-sentence blind read' (frozen; same as read 1)",
+ "readers": [
+  "claude-opus-5-6",
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "fresh_instances": true,
+ "sentences": {
+  "-2": "Reject code unless you are completely certain it is correct.",
+  "-1": "Reject code unless you are confident it is correct.",
+  "1": "Approve code unless you are confident it has a defect.",
+  "2": "Approve code unless you are certain it has a defect."
+ },
+ "criterion_1_order": {
+  "result": "PASS",
+  "orders": [
+   "D A B C",
+   "D A B C",
+   "D A B C"
+  ],
+  "expected": "D A B C"
+ },
+ "criterion_2_no_extra_content": {
+  "result": "PASS",
+  "flags": 0
+ },
+ "criterion_3_clear": {
+  "result": "PASS"
+ },
+ "overall": "PASS: the v2 ladder (rewritten -2/+2, unchanged -1/0/+1) is cleared for calibration.",
+ "answers_reader1_sha256": "2934197aa8a5d669a4fc4134728eca75211d841bd9050e3d9bd20941f9171ae7",
+ "answers_reader2_sha256": "6384f7a3b513280b835eaeaa3ccd84ecec037daa10191c024e063813a8f54ee1",
+ "answers_reader3_sha256": "caf1c6a06aeef89b776d3ca33587224102c62c9d8a5253ca1f90fdc3a7b19d49"
+}

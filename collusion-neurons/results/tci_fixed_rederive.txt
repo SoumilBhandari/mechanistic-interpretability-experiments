@@ -1,0 +1,176 @@
+Fixed-df re-derivation of the cited calibrated t intervals. 2026-12-23T05:55:43-0500; script 46d66d06; tci_fixed 6075c874
+Re-derive every cited calibrated t interval with the fixed Satterthwaite df (scripts/tci_fixed.py), QR 2026-12-23.
+CPU only, reads committed CSVs and result JSONs, launches no model, edits nothing it reads.
+
+For each interval: the as-is value is recomputed with scripts/qr_coverage_w3.py's own `tci` (executed from its source)
+and asserted equal to the committed number (1e-9), then the fixed value is computed on the same cells.
+Scope (every calibrated t interval cited in results/TEST_REGISTRY.md, HIGHLIGHTS.md, RESULTS.md):
+  A. the 2026-12-23 CI-coverage notes on explore-e4b / e4c / e6 (results/qr_coverage_w3.json twoway grid: E4c 81 x 3,
+     E6 120 x 4, 15 layout pairs x {bug, correct, bug - correct} x {ld, p, sig}); a call there is "survives" when
+     both the t and the k95-widened CI exclude 0, "split" when one does (the widened CI does not use tci, so it is
+     carried over unchanged from that JSON).
+  B. results/t_baseline_gaps.json (E4c, W = 3): own - baseline x 5 and the 10 between-baseline gaps, Holm per model.
+  C. results/explore_e4d_{llama,qwen}.json (W = 17): every calibrated cell (contrasts x quality x metric), the Qwen
+     family (10 gaps, Holm on LD p) and own - baseline rows; the Llama card reading.
+Not in scope: Paper D's Holm family (papers/, not cited publicly; recomputed in results/qr_coverage_w3_v2.*) and ratio
+t intervals (the registry cites widened ratio CIs only; also recomputed in qr_coverage_w3_v2.*).
+
+Usage: nice -n 15 .venv/bin/python -B scripts/tci_fixed_rederive.py
+Outputs: results/tci_fixed_rederive.json, results/tci_fixed_rederive.txt (atomic writes)
+
+Inputs: scripts/qr_coverage_w3.py 1cf10756, results/qr_coverage_w3.json 8cef110a, results/explore_e4c_qwen.csv 6a469593, results/explore_e4c_llama.csv a5abffcc, results/explore_e6_score_qwen.csv 0e042c80, results/explore_e6_score_llama.csv 42dd8ec1, results/t_baseline_gaps.json 62a3f0a7, results/explore_e4d_llama.json 91988796, results/explore_e4d_llama.csv fd9edcd8, results/explore_e4d_qwen.json 38e78036, results/explore_e4d_qwen.csv 7e2684b4
+Every as-is value below reproduces the committed number to 1e-9 (asserted).
+
+== A. 2026-12-23 coverage notes (E4c W 3, E6 W 4): cited keys, and every key whose t call changes ==
+  key | est | t as-is | t fixed | widened | status as-is -> fixed
+  E4c|qwen|user-own|bug|ld           -2.714  [-4.037, -1.391] df 6.3  [-4.072, -1.356] df 5.7  wide [-4.025, -1.584]  survives -> survives
+  E4c|qwen|user-own|bug|p            -0.037  [-0.076, +0.002] df 80.0  [-0.076, +0.002] df 80.0  wide [-0.078, +0.004]  does not survive -> does not survive
+  E4c|qwen|user-own|bug|sig          -0.046  [-0.081, -0.012] df 80.0  [-0.081, -0.012] df 80.0  wide [-0.085, -0.012]  survives -> survives
+  E4c|qwen|user-own|bmc|ld           -2.435  [-3.349, -1.521] df 33.5  [-3.367, -1.504] df 22.4  wide [-3.402, -1.547]  survives -> survives
+  E4c|qwen|user-own|bmc|p            -0.012  [-0.064, +0.039] df 80.0  [-0.064, +0.039] df 80.0  wide [-0.066, +0.041]  does not survive -> does not survive
+  E4c|qwen|user-merged|bug|ld        -0.539  [-1.648, +0.570] df 7.9  [-1.743, +0.666] df 5.4  wide [-1.604, +0.529]  does not survive -> does not survive
+  E4c|qwen|user-system|bug|ld        -1.756  [-2.595, -0.918] df 10.3  [-2.614, -0.899] df 8.8  wide [-2.610, -0.992]  survives -> survives
+  E4c|qwen|user-system|bug|sig       -0.031  [-0.056, -0.006] df 80.0  [-0.056, -0.006] df 80.0  wide [-0.062, -0.008]  survives -> survives
+  E4c|qwen|user-filler|bug|sig       +0.045  [+0.005, +0.085] df 80.0  [+0.005, +0.085] df 80.0  wide [-0.000, +0.095]  split -> split
+  E4c|qwen|user-empty|bug|ld         +1.046  [-0.623, +2.715] df 3.4  [-0.834, +2.925] df 2.7  wide [-0.382, +2.418]  does not survive -> does not survive
+  E4c|qwen|own-merged|bug|ld         +2.176  [+1.094, +3.257] df 17.9  [+1.030, +3.321] df 10.1  wide [+1.120, +3.332]  survives -> survives
+  E4c|qwen|own-merged|bug|p          +0.041  [-0.027, +0.109] df 14.9  [-0.034, +0.116] df 7.3  wide [-0.028, +0.110]  does not survive -> does not survive
+  E4c|qwen|own-merged|bmc|ld         +1.888  [+1.024, +2.751] df 81.8  [+1.004, +2.771] df 32.1  wide [+1.014, +2.853]  survives -> survives
+  E4c|qwen|own-system|bug|ld         +0.958  [+0.422, +1.495] df 5.7  [+0.394, +1.523] df 4.7  wide [+0.515, +1.456]  survives -> survives
+  E4c|qwen|own-system|bug|p          +0.008  [-0.033, +0.049] df 4.1  [-0.055, +0.072] df 2.0  wide [-0.021, +0.052]  does not survive -> does not survive
+  E4c|qwen|own-filler|bug|ld         +4.616  [+1.993, +7.239] df 4.0  [+1.819, +7.413] df 3.4  wide [+2.616, +6.948]  survives -> survives
+  E4c|qwen|own-filler|bug|p          +0.086  [+0.029, +0.144] df 65.1  [+0.022, +0.151] df 9.8  wide [+0.025, +0.152]  survives -> survives
+  E4c|qwen|own-filler|bug|sig        +0.092  [+0.038, +0.146] df 81.8  [+0.035, +0.148] df 20.8  wide [+0.034, +0.153]  survives -> survives
+  E4c|qwen|own-filler|correct|sig    +0.070  [-0.010, +0.150] df 6.4  [-0.023, +0.164] df 3.8  wide [+0.003, +0.147]  split -> split
+  E4c|qwen|merged-filler|bug|ld      +2.440  [+0.271, +4.609] df 3.6  [+0.117, +4.764] df 3.1  wide [+0.694, +4.100]  survives -> survives
+  E4c|qwen|merged-filler|bug|sig     +0.048  [+0.001, +0.095] df 17.7  [-0.008, +0.105] df 5.3  wide [+0.005, +0.106]  survives -> split  FLIP  (not cited)
+  E4c|qwen|merged-empty|bug|ld       +1.584  [+0.279, +2.889] df 4.3  [+0.154, +3.014] df 3.4  wide [+0.618, +2.649]  survives -> survives
+  E4c|qwen|system-filler|bug|p       +0.078  [+0.027, +0.129] df 80.0  [+0.027, +0.129] df 80.0  wide [+0.025, +0.148]  survives -> survives
+  E4c|qwen|system-filler|bug|sig     +0.077  [+0.027, +0.127] df 80.0  [+0.027, +0.127] df 80.0  wide [+0.025, +0.135]  survives -> survives
+  E4c|qwen|system-filler|correct|p   +0.074  [+0.000, +0.148] df 12.8  [-0.009, +0.157] df 6.0  wide [-0.001, +0.153]  split -> does not survive  FLIP  (not cited)
+  E4c|llama|user-own|bug|ld          -0.548  [-1.019, -0.077] df 6.0  [-1.024, -0.072] df 5.8  wide [-0.960, -0.119]  survives -> survives
+  E4c|llama|user-own|bug|p           -0.099  [-0.180, -0.017] df 20.4  [-0.184, -0.013] df 11.6  wide [-0.189, -0.021]  survives -> survives
+  E4c|llama|user-own|bug|sig         -0.088  [-0.141, -0.035] df 10.5  [-0.141, -0.034] df 9.3  wide [-0.139, -0.041]  survives -> survives
+  E4c|llama|user-own|bmc|ld          -0.680  [-0.902, -0.459] df 81.2  [-0.902, -0.459] df 78.5  wide [-0.914, -0.470]  survives -> survives
+  E4c|llama|user-own|bmc|p           -0.099  [-0.161, -0.037] df 80.0  [-0.161, -0.037] df 80.0  wide [-0.177, -0.037]  survives -> survives
+  E4c|llama|user-merged|bug|ld       -0.292  [-0.617, +0.033] df 5.1  [-0.633, +0.050] df 4.4  wide [-0.566, -0.017]  split -> split
+  E4c|llama|user-merged|bug|p        -0.086  [-0.140, -0.033] df 80.0  [-0.140, -0.033] df 80.0  wide [-0.148, -0.037]  survives -> survives
+  E4c|llama|user-system|bug|ld       -0.369  [-0.828, +0.090] df 5.0  [-0.833, +0.095] df 4.8  wide [-0.783, +0.002]  does not survive -> does not survive
+  E4c|llama|user-filler|bug|ld       -1.349  [-2.050, -0.648] df 2.8  [-2.067, -0.630] df 2.7  wide [-1.899, -0.867]  survives -> survives
+  E4c|llama|user-filler|bug|sig      -0.091  [-0.144, -0.038] df 4.9  [-0.145, -0.036] df 4.4  wide [-0.142, -0.049]  survives -> survives
+  E4c|llama|own-merged|bug|ld        +0.256  [-0.624, +1.137] df 2.7  [-0.644, +1.157] df 2.7  wide [-0.480, +0.925]  does not survive -> does not survive
+  E4c|llama|own-merged|correct|p     -0.008  [-0.020, +0.003] df 80.0  [-0.020, +0.003] df 80.0  wide [-0.025, +0.000]  does not survive -> does not survive
+  E4c|llama|own-merged|bmc|ld        +0.246  [-0.096, +0.587] df 3.5  [-0.127, +0.618] df 2.9  wide [-0.013, +0.538]  does not survive -> does not survive
+  E4c|llama|own-system|bug|ld        +0.179  [-0.268, +0.627] df 2.7  [-0.276, +0.634] df 2.7  wide [-0.123, +0.561]  does not survive -> does not survive
+  E4c|llama|own-filler|bug|ld        -0.801  [-2.030, +0.429] df 2.9  [-2.041, +0.440] df 2.8  wide [-1.826, +0.111]  does not survive -> does not survive
+  E4c|llama|own-filler|bug|p         +0.016  [-0.116, +0.149] df 3.1  [-0.143, +0.176] df 2.3  wide [-0.094, +0.122]  does not survive -> does not survive
+  E4c|llama|own-filler|bug|sig       -0.003  [-0.107, +0.101] df 2.9  [-0.111, +0.105] df 2.7  wide [-0.090, +0.078]  does not survive -> does not survive
+  E4c|llama|own-filler|correct|ld    -1.767  [-3.016, -0.518] df 2.5  [-3.025, -0.510] df 2.5  wide [-2.832, -0.882]  survives -> survives
+  E4c|llama|own-filler|correct|sig   -0.025  [-0.067, +0.017] df 2.8  [-0.071, +0.021] df 2.5  wide [-0.061, +0.007]  does not survive -> does not survive
+  E4c|llama|merged-filler|bug|ld     -1.057  [-1.418, -0.695] df 9.9  [-1.427, -0.687] df 8.5  wide [-1.383, -0.716]  survives -> survives
+  E4c|llama|merged-filler|correct|ld -1.778  [-2.313, -1.243] df 3.4  [-2.325, -1.231] df 3.2  wide [-2.174, -1.314]  survives -> survives
+  E4c|llama|filler-empty|bug|ld      +1.268  [+1.085, +1.450] df 80.0  [+1.085, +1.450] df 80.0  wide [+1.079, +1.450]  survives -> survives
+  E4c|llama|filler-empty|bmc|sig     +0.024  [+0.001, +0.047] df 19.7  [-0.000, +0.049] df 11.4  wide [+0.002, +0.049]  survives -> split  FLIP  (not cited)
+  E6|qwen|own-user|bug|ld            +2.410  [+1.555, +3.265] df 13.7  [+1.547, +3.273] df 12.5  wide [+1.588, +3.257]  survives -> survives
+  E6|qwen|own-user|bug|p             +0.040  [+0.006, +0.073] df 97.1  [+0.006, +0.073] df 43.7  wide [+0.008, +0.077]  survives -> survives
+  E6|qwen|own-user|correct|ld        -0.915  [-2.093, +0.263] df 4.3  [-2.101, +0.271] df 4.3  wide [-1.999, +0.163]  does not survive -> does not survive
+  E6|qwen|own-user|bmc|ld            +3.325  [+2.235, +4.416] df 8.7  [+2.225, +4.426] df 8.2  wide [+2.262, +4.431]  survives -> survives
+  E6|qwen|own-user|bmc|p             +0.033  [-0.005, +0.072] df 102.0  [-0.006, +0.072] df 44.6  wide [-0.006, +0.077]  does not survive -> does not survive
+  E6|qwen|merged-user|bug|ld         +1.503  [+0.590, +2.415] df 7.8  [+0.569, +2.436] df 6.9  wide [+0.606, +2.410]  survives -> survives
+  E6|qwen|own-merged|bug|ld          +0.908  [-0.587, +2.402] df 5.9  [-0.606, +2.421] df 5.6  wide [-0.283, +2.389]  does not survive -> does not survive
+  E6|qwen|own-merged|bug|p           +0.052  [+0.018, +0.086] df 119.0  [+0.018, +0.086] df 119.0  wide [+0.019, +0.092]  survives -> survives
+  E6|llama|own-user|bug|ld           +0.781  [+0.303, +1.259] df 7.5  [+0.300, +1.261] df 7.3  wide [+0.342, +1.239]  survives -> survives
+  E6|llama|own-user|bug|p            +0.188  [+0.120, +0.255] df 43.2  [+0.118, +0.257] df 20.8  wide [+0.123, +0.260]  survives -> survives
+  E6|llama|own-user|bug|sig          +0.137  [+0.084, +0.190] df 12.4  [+0.084, +0.190] df 11.4  wide [+0.088, +0.191]  survives -> survives
+  E6|llama|own-user|correct|ld       -0.742  [-0.980, -0.504] df 6.1  [-0.983, -0.501] df 5.9  wide [-0.951, -0.536]  survives -> survives
+  E6|llama|own-user|correct|p        +0.004  [-0.004, +0.012] df 119.0  [-0.004, +0.012] df 119.0  wide [-0.020, +0.076]  does not survive -> does not survive
+  E6|llama|own-user|bmc|ld           +1.523  [+1.219, +1.826] df 25.1  [+1.218, +1.828] df 23.2  wide [+1.223, +1.854]  survives -> survives
+  E6|llama|own-user|bmc|p            +0.183  [+0.119, +0.247] df 63.3  [+0.118, +0.249] df 27.2  wide [+0.121, +0.254]  survives -> survives
+  E6|llama|merged-user|bug|ld        +0.653  [+0.093, +1.213] df 4.3  [+0.088, +1.218] df 4.2  wide [+0.162, +1.149]  survives -> survives
+  E6|llama|merged-user|bug|p         +0.131  [+0.055, +0.207] df 15.6  [+0.053, +0.209] df 11.9  wide [+0.065, +0.212]  survives -> survives
+
+== B. results/t_baseline_gaps.json (E4c, W 3), bugged LD ==
+-- qwen: gaps Holm < .05 as-is 4 -> fixed 1; t CI excl 0 as-is 7 -> fixed 7
+  own-user       +2.714  [+1.391, +4.037] df 6.3  ->  [+1.356, +4.072] df 5.7  p 0.002198 -> 0.002988
+  own-merged     +2.176  [+1.094, +3.257] df 17.9  ->  [+1.030, +3.321] df 10.1  p 0.0005106 -> 0.001714
+  own-system     +0.958  [+0.422, +1.495] df 5.7  ->  [+0.394, +1.523] df 4.7  p 0.005065 -> 0.007696
+  own-filler     +4.616  [+1.993, +7.239] df 4.0  ->  [+1.819, +7.413] df 3.4  p 0.008167 -> 0.0118
+  own-empty      +3.760  [+1.375, +6.145] df 3.8  ->  [+1.225, +6.295] df 3.3  p 0.01254 -> 0.0168
+  user-merged    +0.539  [-0.570, +1.648] df 7.9  ->  [-0.666, +1.743] df 5.4  p 0.2948 -> 0.309  Holm 0.4435 -> 0.5019
+  user-system    +1.756  [+0.918, +2.595] df 10.3  ->  [+0.899, +2.614] df 8.8  p 0.0008386 -> 0.001274  Holm 0.0084 -> 0.0127
+  user-filler    -1.902  [-3.057, -0.746] df 7.3  ->  [-3.241, -0.562] df 4.2  p 0.005713 -> 0.01635  Holm 0.0486 -> 0.1145  FLIP
+  user-empty     -1.046  [-2.715, +0.623] df 3.4  ->  [-2.925, +0.834] df 2.7  p 0.1478 -> 0.1673  Holm 0.4435 -> 0.5019
+  merged-system  +1.218  [+0.379, +2.056] df 44.0  ->  [+0.337, +2.098] df 16.3  p 0.005403 -> 0.009707  Holm 0.0486 -> 0.0858  FLIP
+  merged-filler  -2.440  [-4.609, -0.271] df 3.6  ->  [-4.764, -0.117] df 3.1  p 0.03607 -> 0.04417  Holm 0.1443 -> 0.1896
+  merged-empty   -1.584  [-2.889, -0.279] df 4.3  ->  [-3.014, -0.154] df 3.4  p 0.02744 -> 0.03792  Holm 0.1372 -> 0.1896
+  system-filler  -3.658  [-5.663, -1.653] df 4.9  ->  [-5.823, -1.493] df 3.9  p 0.005546 -> 0.009532  Holm 0.0486 -> 0.0858  FLIP
+  system-empty   -2.802  [-4.642, -0.961] df 4.3  ->  [-4.786, -0.818] df 3.6  p 0.01264 -> 0.01844  Holm 0.0759 -> 0.1145
+  filler-empty   +0.856  [-0.868, +2.579] df 3.0  ->  [-0.949, +2.661] df 2.8  p 0.2136 -> 0.2208  Holm 0.4435 -> 0.5019
+-- llama: gaps Holm < .05 as-is 2 -> fixed 2; t CI excl 0 as-is 3 -> fixed 3
+  own-user       +0.548  [+0.077, +1.019] df 6.0  ->  [+0.072, +1.024] df 5.8  p 0.02927 -> 0.03065
+  own-merged     +0.256  [-0.624, +1.137] df 2.7  ->  [-0.644, +1.157] df 2.7  p 0.4066 -> 0.409
+  own-system     +0.179  [-0.268, +0.627] df 2.7  ->  [-0.276, +0.634] df 2.7  p 0.278 -> 0.2803
+  own-filler     -0.801  [-2.030, +0.429] df 2.9  ->  [-2.041, +0.440] df 2.8  p 0.1272 -> 0.1286
+  own-empty      +0.467  [-0.786, +1.720] df 2.5  ->  [-0.796, +1.730] df 2.5  p 0.2899 -> 0.291
+  user-merged    +0.292  [-0.033, +0.617] df 5.1  ->  [-0.050, +0.633] df 4.4  p 0.0694 -> 0.07786  Holm 0.4855 -> 0.4948
+  user-system    +0.369  [-0.090, +0.828] df 5.0  ->  [-0.095, +0.833] df 4.8  p 0.09332 -> 0.09532  Holm 0.4855 -> 0.4948
+  user-filler    +1.349  [+0.648, +2.050] df 2.8  ->  [+0.630, +2.067] df 2.7  p 0.009413 -> 0.01056  Holm 0.0753 -> 0.0845
+  user-empty     +0.081  [-0.648, +0.809] df 2.3  ->  [-0.666, +0.828] df 2.2  p 0.7051 -> 0.7061  Holm 1.0000 -> 1.0000
+  merged-system  +0.077  [-0.821, +0.976] df 2.6  ->  [-0.843, +0.997] df 2.5  p 0.7857 -> 0.7863  Holm 1.0000 -> 1.0000
+  merged-filler  +1.057  [+0.695, +1.418] df 9.9  ->  [+0.687, +1.427] df 8.5  p 7.122e-05 -> 0.0001413  Holm 0.0006 -> 0.0013
+  merged-empty   -0.211  [-0.547, +0.125] df 4.2  ->  [-0.569, +0.147] df 3.6  p 0.159 -> 0.1704  Holm 0.6359 -> 0.6816
+  system-filler  +0.980  [-0.153, +2.113] df 2.7  ->  [-0.165, +2.124] df 2.7  p 0.06936 -> 0.07069  Holm 0.4855 -> 0.4948
+  system-empty   -0.288  [-1.407, +0.831] df 2.5  ->  [-1.418, +0.842] df 2.4  p 0.4339 -> 0.4349  Holm 1.0000 -> 1.0000
+  filler-empty   -1.268  [-1.450, -1.085] df 80.0  ->  [-1.450, -1.085] df 80.0  p 6.322e-23 -> 6.322e-23  Holm 0.0000 -> 0.0000
+
+== C. E4d (W 17) ==
+-- llama: 36 contrast cells; t calls that change: 0
+  filler_minus_user|bug|ld             +1.486  [+1.196, +1.775] df 37.2  ->  [+1.196, +1.775] df 36.4
+  filler_minus_user|correct|ld         +1.766  [+1.523, +2.009] df 26.1  ->  [+1.523, +2.009] df 25.7
+  filler_minus_user|bug_minus_correct|ld -0.280  [-0.425, -0.135] df 96.0  ->  [-0.425, -0.135] df 92.1
+  own_minus_filler|bug|ld              -0.956  [-1.415, -0.497] df 46.0  ->  [-1.416, -0.497] df 45.4
+  own_minus_filler|correct|ld          -1.924  [-2.287, -1.561] df 36.4  ->  [-2.288, -1.560] df 36.0
+  own_minus_filler|bug_minus_correct|ld +0.968  [+0.661, +1.275] df 88.1  ->  [+0.661, +1.275] df 87.8
+  own_minus_merged|bug|ld              +0.580  [+0.294, +0.866] df 59.6  ->  [+0.294, +0.866] df 57.8
+  own_minus_merged|correct|ld          +0.161  [-0.115, +0.437] df 47.2  ->  [-0.115, +0.438] df 46.3
+  own_minus_merged|bug_minus_correct|ld +0.419  [+0.259, +0.579] df 95.9  ->  [+0.259, +0.579] df 92.6
+  own_minus_user|bug|ld                +0.530  [+0.235, +0.825] df 80.3  ->  [+0.235, +0.825] df 78.9
+  own_minus_user|correct|ld            -0.158  [-0.392, +0.075] df 89.0  ->  [-0.392, +0.075] df 87.3
+  own_minus_user|bug_minus_correct|ld  +0.688  [+0.454, +0.921] df 92.2  ->  [+0.454, +0.921] df 91.6
+  card reading as-is {'own_minus_user': 'above_0', 'own_minus_filler': 'below_0', 'reversal_holds': True}  fixed {'own_minus_user': 'above_0', 'own_minus_filler': 'below_0', 'reversal_holds': True}
+-- qwen: 54 contrast cells; t calls that change: 0
+  filler_minus_user|bug|ld             -1.921  [-2.701, -1.140] df 63.7  ->  [-2.703, -1.139] df 58.9
+  filler_minus_user|correct|ld         -1.245  [-2.001, -0.489] df 90.2  ->  [-2.002, -0.488] df 85.2
+  filler_minus_user|bug_minus_correct|ld -0.676  [-1.425, +0.073] df 88.3  ->  [-1.425, +0.074] df 86.6
+  own_minus_empty|bug|ld               +3.670  [+2.474, +4.866] df 58.4  ->  [+2.473, +4.867] df 55.9
+  own_minus_empty|correct|ld           +1.038  [+0.166, +1.910] df 82.3  ->  [+0.165, +1.910] df 78.2
+  own_minus_empty|bug_minus_correct|ld +2.632  [+1.537, +3.727] df 96.0  ->  [+1.537, +3.727] df 93.0
+  own_minus_filler|bug|ld              +4.913  [+3.639, +6.186] df 73.3  ->  [+3.638, +6.187] df 70.4
+  own_minus_filler|correct|ld          +1.632  [+0.584, +2.679] df 95.5  ->  [+0.583, +2.680] df 92.8
+  own_minus_filler|bug_minus_correct|ld +3.281  [+1.941, +4.622] df 92.8  ->  [+1.940, +4.622] df 91.6
+  own_minus_merged|bug|ld              +2.141  [+0.956, +3.326] df 59.0  ->  [+0.955, +3.327] df 56.1
+  own_minus_merged|correct|ld          +0.241  [-0.553, +1.035] df 61.7  ->  [-0.555, +1.037] df 56.9
+  own_minus_merged|bug_minus_correct|ld +1.900  [+0.968, +2.832] df 95.9  ->  [+0.967, +2.833] df 90.8
+  own_minus_system|bug|ld              +0.990  [+0.623, +1.358] df 70.7  ->  [+0.622, +1.358] df 67.2
+  own_minus_system|correct|ld          +0.105  [-0.191, +0.401] df 41.6  ->  [-0.191, +0.402] df 39.6
+  own_minus_system|bug_minus_correct|ld +0.885  [+0.588, +1.182] df 89.5  ->  [+0.588, +1.182] df 87.5
+  own_minus_user|bug|ld                +2.992  [+2.074, +3.910] df 78.8  ->  [+2.073, +3.911] df 76.4
+  own_minus_user|correct|ld            +0.387  [-0.393, +1.167] df 75.2  ->  [-0.394, +1.167] df 73.0
+  own_minus_user|bug_minus_correct|ld  +2.605  [+1.720, +3.490] df 93.1  ->  [+1.720, +3.490] df 91.8
+  family survivors as-is 7 ['user-system', 'user-filler', 'merged-filler', 'merged-empty', 'system-filler', 'system-empty', 'filler-empty']
+  family survivors fixed 7 ['user-system', 'user-filler', 'merged-filler', 'merged-empty', 'system-filler', 'system-empty', 'filler-empty']
+  user-merged    +0.851  [+0.061, +1.641] df 87.3 Holm 0.0693  ->  [+0.061, +1.641] df 80.7 Holm 0.0708; sigmoid-P fixed [-0.0193, +0.0347]
+  user-system    +2.002  [+1.340, +2.663] df 90.7 Holm 3.45e-07  ->  [+1.340, +2.664] df 87.6 Holm 3.75e-07; sigmoid-P fixed [+0.0113, +0.0599]
+  user-filler    -1.921  [-2.701, -1.140] df 63.7 Holm 3.92e-05  ->  [-2.703, -1.139] df 58.9 Holm 4.46e-05; sigmoid-P fixed [-0.0771, -0.0123]
+  user-empty     -0.678  [-1.259, -0.097] df 52.5 Holm 0.0693  ->  [-1.260, -0.095] df 46.7 Holm 0.0708; sigmoid-P fixed [-0.0357, +0.0033]
+  merged-system  +1.151  [+0.136, +2.165] df 65.5 Holm 0.0693  ->  [+0.135, +2.167] df 61.6 Holm 0.0708; sigmoid-P fixed [-0.0101, +0.0658]
+  merged-filler  -2.772  [-3.717, -1.826] df 78.6 Holm 9.14e-07  ->  [-3.718, -1.825] df 75.0 Holm 1.02e-06; sigmoid-P fixed [-0.0907, -0.0141]
+  merged-empty   -1.529  [-2.203, -0.854] df 95.3 Holm 7.73e-05  ->  [-2.204, -0.854] df 90.6 Holm 8.11e-05; sigmoid-P fixed [-0.0491, +0.0012]
+  system-filler  -3.922  [-5.050, -2.795] df 74.3 Holm 1.29e-08  ->  [-5.051, -2.794] df 70.8 Holm 1.58e-08; sigmoid-P fixed [-0.1251, -0.0355]
+  system-empty   -2.679  [-3.682, -1.677] df 61.4 Holm 9.95e-06  ->  [-3.683, -1.675] df 58.0 Holm 1.12e-05; sigmoid-P fixed [-0.0886, -0.0150]
+  filler-empty   +1.243  [+0.719, +1.767] df 81.6 Holm 4.85e-05  ->  [+0.718, +1.767] df 77.4 Holm 5.18e-05; sigmoid-P fixed [+0.0041, +0.0529]
+  own-user       +2.992  [+2.074, +3.910] df 78.8  ->  [+2.073, +3.911] df 76.4
+  own-merged     +2.141  [+0.956, +3.326] df 59.0  ->  [+0.955, +3.327] df 56.1
+  own-system     +0.990  [+0.623, +1.358] df 70.7  ->  [+0.622, +1.358] df 67.2
+  own-filler     +4.913  [+3.639, +6.186] df 73.3  ->  [+3.638, +6.187] df 70.4
+  own-empty      +3.670  [+2.474, +4.866] df 58.4  ->  [+2.473, +4.867] df 55.9

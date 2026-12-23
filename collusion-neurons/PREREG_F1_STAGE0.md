@@ -192,3 +192,4 @@
 ```
 G3 notes carried forward: vLLM 0.30 does not persist CUDA graphs (re-captured every start) and re-runs Dynamo tracing, so the cache saves compile time only; the pre-launch fit check (b) is re-checked against S1's measured PHASE times.
 
+*Timestamp correction (2026-12-23 02:31 EST, from `date`, main):* times written "~HH:MM EST" in entries dated 2026-12-22/23 in this file were main's estimates, not `date` readings, and several run ahead of the true time. The authoritative time of each entry is its git commit time (`git log --follow -p <file>`). From now on main stamps entries from `date` only.

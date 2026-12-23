@@ -39,7 +39,9 @@ for m in (vllm, torch):
     assert os.path.realpath(m.__file__).startswith(root), m.__file__
 print("import ok", vllm.__version__, torch.__version__)' "$DST" || die "import test failed"
 [ "$("$DST/bin/python" -m pip freeze | sha256sum | cut -d' ' -f1)" = "$SUM" ] || die "pip freeze of the copy differs"
-CUDA_VISIBLE_DEVICES= "$DST/bin/vllm" --version || die "$DST/bin/vllm does not run"
+# `vllm --version` cannot run on a GPU-less login node (vLLM 0.30 infers the device at CLI start and raises), so check
+# that the CLI entry module imports from the copy instead; the shebang check above ties bin/vllm to this python.
+CUDA_VISIBLE_DEVICES= "$DST/bin/python" -c 'import vllm.entrypoints.cli.main' || die "$DST/bin/vllm entry module does not import"
 
 printf '%s\n' "$KEY" > "$DST/READY.tmp"
 mv -f "$DST/READY.tmp" "$DST/READY"

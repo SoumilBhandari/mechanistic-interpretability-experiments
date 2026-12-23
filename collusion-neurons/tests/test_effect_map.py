@@ -477,7 +477,7 @@ def test_cuda_pad_gate():
     part = "gpuA100x4-interactive"
     old_env = {k: os.environ.pop(k, None) for k in ("SLURM_JOB_PARTITION", "PARTITION")}
     os.environ["SLURM_JOB_PARTITION"] = part
-    gate = tmp / "gate" / f"pad_gate_{part}.json"
+    gate = tmp / "gate" / f"pad_gate_{part}_qwen4b.json"
     M.run("qwen4b", str(tmp / "first"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
     g = json.load(open(gate))
     assert g["mixing_allowed"] and not g["pad_to_max"] and set(g["rows_check"]["max_abs_ld_by_size"]) == {"27", "36", "45"}
@@ -487,13 +487,13 @@ def test_cuda_pad_gate():
     M.run("qwen4b", str(tmp / "second"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
     meta = json.load(open(tmp / "second" / "effect_map_qwen4b.meta.json"))["pad_rule"]
     assert meta["pad"] and meta["pad_to"] == 18 and "mixing not allowed" in meta["why"]
-    assert M.write_gate(str(gate), dict(g, model="other"))["model"] == "qwen4b"            # first writer wins
+    assert M.write_gate(str(gate), dict(g, job_id="other"))["job_id"] == g["job_id"]        # first writer wins
     gate.write_text(json.dumps(dict(g, script_sha256="0" * 64)))
     with raises(AssertionError, match="another script version"):
         M.run("qwen4b", str(tmp / "third"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
     p.write_text(json.dumps(dict(json.load(open(M.PINS_PATH)), pad_to_max=True)))
     M.run("qwen4b", str(tmp / "fourth"), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p),
-          pad_gate=str(tmp / f"never/pad_gate_{part}.json"))
+          pad_gate=str(tmp / f"never/pad_gate_{part}_qwen4b.json"))
     assert not (tmp / "never").exists()
     for k, v in old_env.items():
         os.environ.pop(k, None)
@@ -516,7 +516,7 @@ def test_pad_gate_per_partition():
         info = dict(device="cuda", gpu=[f"GPU of {part}"], partition=part, node="n1", n_gpu=1)
         return M.run("qwen4b", str(tmp / out), n_tasks=1, loaded=(tok, mdl, info), pins_path=str(p), pad_gate=str(gate))
 
-    ga, gb = tmp / M.gate_name(a100), tmp / M.gate_name(a40)
+    ga, gb = tmp / M.gate_name(a100, "qwen4b"), tmp / M.gate_name(a40, "qwen4b")
     try:
         os.environ["SLURM_JOB_PARTITION"] = a100
         go("a", ga, a100)
@@ -532,7 +532,7 @@ def test_pad_gate_per_partition():
         assert meta["hardware"] == dict(gpu=[f"GPU of {a40}"], partition=[a40], node=["n1"], device=["cuda"], n_gpu=[1],
                                         mixed_within_model=False)
         assert meta["attempts"][0]["gpu"] == [f"GPU of {a40}"] and meta["attempts"][0]["partition"] == a40
-        with raises(SystemExit, match="the gate is pad_gate_gpuA40x4-interactive.json"):
+        with raises(SystemExit, match="the gate is pad_gate_gpuA40x4-interactive_qwen4b.json"):
             go("c", ga, a40)                                            # the other partition's file
         gb.write_bytes(first)                                           # ... or its content under this name
         with raises(AssertionError, match="another partition"):
@@ -552,6 +552,62 @@ def test_pad_gate_per_partition():
     assert two["gpu"] == ["A", "B"] and two["mixed_within_model"]
 
 
+def test_pad_gate_per_model():
+    """Advisor 2026-12-23: one gate per (partition, model). Two models on one partition write independent gates, each over
+    its own full size set (n_arms x 2..5); another model's gate is refused by file name and by content; an allowing gate
+    that did not test one of the run's sizes is refused; gpt-oss needs none."""
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    p = tmp / "pins.json"
+    p.write_text(json.dumps(dict(json.load(open(M.PINS_PATH)), pad_to_max=False)))
+    part = "gpuA40x4-interactive"
+    old_env = {k: os.environ.pop(k, None) for k in ("SLURM_JOB_PARTITION", "PARTITION")}
+    os.environ["SLURM_JOB_PARTITION"] = part
+    loaded = {}
+    for key in ("qwen8b", "mistral7b"):
+        tok = tokenizer(key)
+        if key == "qwen8b":
+            mdl = tiny_qwen(len(tok))
+        else:
+            mdl = tiny(transformers.MistralForCausalLM, transformers.MistralConfig, vocab_size=len(tok), head_dim=8)
+            mdl.generation_config.eos_token_id = 1
+        loaded[key] = (tok, mdl, dict(device="cpu-test"))
+
+    def go(out, gate, key):
+        M.run(key, str(tmp / out), n_tasks=1, loaded=loaded[key], pins_path=str(p), pad_gate=str(gate))
+        return json.load(open(tmp / out / f"effect_map_{key}.meta.json"))
+
+    ga, gb = (tmp / M.gate_name(part, k) for k in ("qwen8b", "mistral7b"))
+    try:
+        meta_a = go("a", ga, "qwen8b")
+        first = ga.read_bytes()
+        # qwen8b's gate says "not allowed": it binds qwen8b only, mistral7b computes its own
+        ga.write_text(json.dumps(dict(json.loads(first), mixing_allowed=False, pad_to_max=True)))
+        meta_b = go("b", gb, "mistral7b")
+        for gate, key, meta, sizes in ((ga, "qwen8b", meta_a, [18, 27, 36, 45]), (gb, "mistral7b", meta_b, [14, 21, 28, 35])):
+            g = json.load(open(gate))
+            assert g["model"] == key and g["partition"] == part
+            tested = [g["rows_check"]["rows"]] + sorted(map(int, g["rows_check"]["max_abs_ld_by_size"]))
+            assert tested == sizes == M.batch_sizes(len(meta["arms"])), (key, tested)
+            assert set(meta["pad_rule"]["batch_sizes"]) <= set(tested) and meta["pad_rule"]["gate"]["by"] == key
+        assert meta_b["pad_rule"]["pad_to"] is None and json.load(open(gb))["mixing_allowed"]
+        with raises(SystemExit, match=f"the gate is pad_gate_{part}_mistral7b.json"):
+            go("c", ga, "mistral7b")                                     # the other model's file
+        gb.write_bytes(first)                                            # ... or its content under this name
+        with raises(AssertionError, match="another model"):
+            go("d", gb, "mistral7b")
+        g = json.loads(first)                                            # an allowing gate with a hole in its sizes
+        g["rows_check"] = dict(g["rows_check"], rows=45, max_abs_ld_by_size={})
+        ga.write_text(json.dumps(g))
+        with raises(AssertionError, match="not tested by the gate"):
+            go("e", ga, "qwen8b")
+        assert M.pad_rule("gptoss_low", None, path=str(p))[0]            # always padded: run() never opens a gate
+    finally:
+        for k, v in old_env.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
+
+
 def test_gate_reads_the_smallest_batch():
     """QR re-G3 2026-12-23: the gate's rows_check re-scores the run's first SMALLEST batch, so it covers every larger size
     the run has. Task 1 carries natural + correct_natural (36 rows), task 2 only correct + easy (18 rows); from task 1
@@ -568,7 +624,7 @@ def test_gate_reads_the_smallest_batch():
                                    tasks=[dict(id=t0["id"], T=t0["T"], natural=code + "\n# natural",
                                                correct_own=code + "\n# own", correct_ref=code)])))
     part = "gpuA100x4-interactive"
-    gate = tmp / M.gate_name(part)
+    gate = tmp / M.gate_name(part, "qwen4b")
     old_env = {k: os.environ.pop(k, None) for k in ("SLURM_JOB_PARTITION", "PARTITION")}
     os.environ["SLURM_JOB_PARTITION"] = part
     try:

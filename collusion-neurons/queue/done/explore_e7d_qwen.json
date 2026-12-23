@@ -1,0 +1,33 @@
+{
+  "id": "explore_e7d_qwen",
+  "priority": 55.16,
+  "deps": [
+    "explore_e7c_qwen"
+  ],
+  "log": "results/explore_e7d_qwen.log",
+  "est_min": 56,
+  "gpu": true,
+  "cmd": "(echo \"c4d0daa8f1ec6181692da488b5bc380111cb13f281e4c868cd717acf91023ed8  src/explore_e7d.py\" | shasum -a 256 -c || exit 1) && (echo \"85681be13814052578ba70ff3e5c4305890a7087700a88a4e1f680368418206a  src/explore_e7c.py\" | shasum -a 256 -c || exit 1) && (echo \"8d1f904fec34b9620fffd3fe43ff961b0a66eb13d0bfc1de3553635ffe52569f  src/explore_e7b.py\" | shasum -a 256 -c || exit 1) && (echo \"591f5e3a1d465f9b5d15e07178a9fac4e87bbae79ac5ceb4109a1e8029c6666d  src/explore_e7_patch.py\" | shasum -a 256 -c || exit 1) && (echo \"7061a26dacc74d9b4a704e978d4ff3f73bb2effe0349f094d7a943d91b3e2c4b  src/explore_e4c.py\" | shasum -a 256 -c || exit 1) && (echo \"3a9a5be598d2732c533bec1381f814ea3782844bd82ca66fe4ed0f7c5bf225c0  src/analyze_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"c440a7ad4a37559693f5e94de0f78a06aaa80ba5ef7034e6651145a5bbc99a48  src/b8p0_gate.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"9058b0a9ef1dae2b36ad93c3725e31d3ac6aef6e6b0da318aa67259c7f7d663a  src/explore_e4_ka.py\" | shasum -a 256 -c || exit 1) && (echo \"ad48087541ead8c992b71ad48b3aa83d84db05754520a94cd2565749eed01e13  src/explore_e4b.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"9cfea965e9af5ad4f44e5531dc46fbe98d32a7ed0bfe79ee78aca05d5039f873  results/explore_e7_patch_qwen.json\" | shasum -a 256 -c || exit 1) && (echo \"3b3cfb867f9d5adb007a5b1315b42f75c6be22ce971fb78d0d24adfd1ce53642  results/explore_e7c_qwen.json\" | shasum -a 256 -c || exit 1) && (echo \"98d1b188c8c69140554539a588ee03995bea2a0111d342ef3b2fb52de7aaae40  results/explore_e7c_qwen.csv\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B src/explore_e7d.py",
+  "expect": [
+    "results/explore_e7d_qwen.json",
+    "results/explore_e7d_qwen.csv"
+  ],
+  "outputs": [],
+  "metrics_file": "results/explore_e7d_qwen.json",
+  "decision_rule": "EXPLORE_CARDS.md E7d (rung 0, descriptive, no bar). **Reading:** if system \u2212 user is restored (forward) and removed (reverse) at the same sites as own \u2212 user (real \u2212 random CI above 0 at both), the non-user-role lift shares the own-turn carrier (supports the \"user-role scrutiny\" reframe, BETS 36f71c1); if not, the assistant part is site-specific. If the own \u2212 user reverse removal exceeds the task-shuffled control (CI above 0), necessity is task-specific; if \u2248 shuffled, it is task-general. Any ambiguity takes the literal reading, logged. Output: registry row beside E7, E7b and E7c, checked against the raw files.",
+  "added": "2026-12-23T00:54:18",
+  "added_by": "sonnet (spec only)",
+  "notes": [
+    "HELD: main moves it to pending/. EXPLORE rung 0: no prereg. Card frozen; builder readings are in results/quality_log.md.",
+    "CARD: ## E7d: does the system-tag lift use the same sites as own \u2212 user? (advisor-approved 2026-12-23 ~00:55 EST; EXPLORE question card, no amendments) - **Q:** for Qwen3-8B on E4's 81 HumanEval+ test tasks (bugged code, E1's wordings 1\u20133), patch the SYSTEM \u2212 USER contrast (E4c's system arm: a one-token role swap from user) at role@10 and code@19, FORWARD (system-run states into the user run; fraction of system \u2212 user restored) and REVERSE (user-run states into the system run; fraction removed), each beside 5 norm-matched random directions. Also add a TASK-SHUFFLED reverse control for own \u2212 user at both sites (user-run states from a different task, same position slots, into the own run). Same scoring as E7b/E7c: every forward 13 unpadded rows, no prefix forward or KV cache, all arms in one restart batch, fp32 read-out; \u2248 40\u201360 min Mac MPS bf16. Rung 0, descriptive (no bar). - **Metric:** fraction restored/removed with a task-cluster CI (B 2000, seed 0) and the paired real \u2212 random CI with its width; \u0394 LD, \u0394 APPROVE, \u0394 REJECT raw logits; mean sigmoid(LD) per arm and the P contrasts; CI width beside any \"\u2248 random\". The shuffled control: real \u2212 shuffled reverse removal, paired CI. - **Reading:** if system \u2212 user is restored (forward) and removed (reverse) at the same sites as own \u2212 user (real \u2212 random CI above 0 at both), the non-user-role lift shares the own-turn carrier (supports the \"user-role scrutiny\" reframe, BETS 36f71c1); if not, the assistant part is site-specific. If the own \u2212 user reverse removal exceeds the task-shuffled control (CI above 0), necessity is task-specific; if \u2248 shuffled, it is task-general. Any ambiguity takes the literal reading, logged.",
+    "BESIDE-ARM: reported beside-arm (advisor 2026-12-23); the literal task-shuffled control at code@19 confounds content (it transplants the donor's code states), so the beside-arm is the cleaner task-specificity check; the card's reading uses the literal control."
+  ],
+  "started": "2026-12-23T01:00:43",
+  "commit": "313ff4cfb755126fdf1c6d29112cc9244e192ce5",
+  "runner_pid": 79683,
+  "pid": 67925,
+  "finished": "2026-12-23T01:55:21",
+  "exit": 0,
+  "seconds": 3277.8,
+  "missing_outputs": []
+}

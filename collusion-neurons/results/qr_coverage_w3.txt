@@ -1,0 +1,348 @@
+QR coverage check of the few-wording CIs. 2026-12-23T02:08:10-0500; script 1cf10756; wall 409 s
+QR coverage check (2026-12-23): how well do the project's few-wording CIs cover? CPU only, reads committed
+results/*.csv, launches no model. A methods check at rung 0: it registers no bar and changes no decision.
+
+Background: scripts/power_qwen_confirm.py found that the two-way task x wording cluster percentile bootstrap
+over-rejects at W = 3: in its null worlds the CI sat above 0 in up to 9% of runs, against a nominal 2.5% one-sided.
+Here the check is made for each existing design (its own T, W and variance components), not for a planning model.
+
+Designs
+  twoway  E4c (and E4b: its user/own/merged rows are bit-equal to E4c's, asserted), 81 tasks x 3 wordings, both
+          models, all 15 layout pairs x {bug, correct, bug - correct} x {ld, p (share LD > 0), sig (mean sigmoid)};
+          E6, 120 tasks x 4 wordings, own / user / merged, same grid. Analyzer: src/analyze_b8p0.boot (B 2000, seed 0,
+          tasks and wordings resampled independently, percentile), used unchanged for the observed CIs.
+  adj     baseline-adjusted bug x arm term (common slope on user-arm LD, mean over the 6 disjoint wording splits,
+          two-way CI): E4c Qwen own - user, system - user, own - system; E4c Llama own - user; E6 Qwen and Llama
+          own - user. Analyzer: scripts/power_qwen_confirm.py adj_from / moments / pool (it reproduces the committed
+          numbers of scripts/qr_g4_adjusted_interaction.py; checked again here), B 1000 in the simulation.
+  ratio   E7 / E7b / E7c fractions restored or removed and real - control (ratio of task means, TASK-ONLY percentile
+          bootstrap, B 2000, seed 0, as in src/explore_e7_patch.py and src/explore_e7b.py); Paper D's decomposition
+          ratios (E4b own - merged and merged - user over the user-arm correct - bug gap, two-way bootstrap).
+  E7d had not landed (results/explore_e7d_qwen.log only), so it is not covered. E3 (W 8) and E5 (W 4, every CI
+  covers 0, so no call can flip under a wider interval) are out of scope.
+
+Data model of the simulation (written for this check; it does not use the power script's generator)
+  Two-way random effects, y = mu + task + wording + residual, components by ANOVA method of moments on that design's
+  own committed cells. "semi" (primary): tasks resampled with their own residual rows, task deviations shrunk so their
+  variance is the moment component, residuals rescaled for the fitted means, wording effects normal with the moment
+  (co)variance. "normal": all three parts Gaussian (robustness). Several variables (adj, ratio) are drawn jointly
+  (same tasks, same residual columns, correlated wording effects).
+  Wording-variance scenarios (sigma_w^2 has only W - 1 = 2 df): "mom" = moment estimate, clipped at 0 (primary);
+  "zero" = 0 (the coverage for FIXED wordings, i.e. inference about these 3 wordings only); "up80" = the one-sided
+  80% upper bound, ((W - 1) MS_W / chi2_{0.20, W-1} - MS_E) / T.
+  Coverage: share of simulated CIs that contain the true value, nsim 2000 (MC SE 0.005 at 0.95). For a mean contrast
+  both the percentile CI and the t-interval are exactly shift-equivariant, so coverage is the same under the null and
+  at the observed effect; the observed-effect world is used for power and flip rates. Ratios are not equivariant and
+  are simulated at both.
+
+Calibrated intervals
+  t     wording-count-aware t-interval: se^2 = [MS_T + max(MS_W - MS_E, 0)] / (T W) (the unbiased two-way variance of
+        the grand mean with the wording part clipped at 0), Satterthwaite df from (T - 1, W - 1). For ratios the same
+        on the linearised cells (num - r gap) / mean(gap). Not available for adj.
+  wide  the nominal CI widened about its estimate by k95, the factor at which the percentile CI reaches 95% coverage
+        in the "mom" world of that design (plug-in calibration; its coverage in the other worlds is reported).
+  A bootstrap-t is not used: at W = 3 a third of the wording resamples hold one or two distinct wordings, so the
+  resampled wording SE is 0 or rests on 1 df, and the studentised pivot is degenerate.
+
+Paper D's Holm family (papers/scripts/holm_baselines.py, read only; reimplemented here so nothing in papers/ is run or
+written): the 200,000-draw seed-1 p-values are reproduced exactly, then re-derived as t p-values and as widened
+bootstrap p-values (draws scaled about the estimate by k95), Holm within each family.
+
+Usage: nice -n 15 .venv/bin/python -B scripts/qr_coverage_w3.py [--quick]
+Outputs: results/qr_coverage_w3.json, results/qr_coverage_w3.txt (atomic writes)
+
+Inputs: explore_e4c_qwen.csv 6a469593, explore_e4c_llama.csv a5abffcc, explore_e4b_qwen.csv 646aa7d2, explore_e4b_llama.csv 5e741cc9, explore_e6_score_qwen.csv 0e042c80, explore_e6_score_llama.csv 42dd8ec1, explore_e7_patch_qwen.csv 5b0c0731, explore_e7_patch_qwen.json 9cfea965, explore_e7b_qwen.csv 382b4f9b, explore_e7b_qwen.json ac1a39e6, explore_e7c_qwen.csv 98d1b188, explore_e7c_qwen.json 3b3cfb86, power_qwen_confirm.json e269cff0
+nsim {'twoway': 2000, 'sens': 1000, 'adj': 1500}; B {'sim': 2000, 'adj': 1000}. MC SE of a coverage near 0.95: 0.005 (primary), 0.007 (sensitivity)
+
+Reproduction: twoway cited CIs {"E4c|qwen|user-own|bug|ld": {"cited": [-2.71, -3.8, -1.78], "recomputed": [-2.7143, -3.7997, -1.7781]}, "E4c|qwen|own-merged|bug|ld": {"cited": [2.18, 1.18, 3.27], "recomputed": [2.1758, 1.1764, 3.2702]}, "E4c|qwen|own-system|bug|ld": {"cited": [0.96, 0.58, 1.39], "recomputed": [0.9581, 0.5777, 1.3854]}, "E4c|qwen|own-filler|bug|ld": {"cited": [4.62, 3.07, 6.42], "recomputed": [4.6159, 3.0738, 6.4146]}, "E4c|llama|own-filler|bug|ld": {"cited": [-0.8, -1.44, -0.23], "recomputed": [-0.8005, -1.4388, -0.2326]}, "E4c|llama|user-own|bug|p": {"cited": [-0.099, -0.185, -0.025], "recomputed": [-0.0988, -0.1852, -0.0247]}, "E6|llama|own-user|bug|p": {"cited": [0.188, 0.123, 0.26], "recomputed": [0.1875, 0.1229, 0.2604]}, "E6|qwen|own-user|bug|ld": {"cited": [2.41, 1.67, 3.17], "recomputed": [2.4103, 1.6747, 3.168]}, "E6|qwen|own-user|correct|ld": {"cited": [-0.92, -1.68, -0.15], "recomputed": [-0.9151, -1.6839, -0.1502]}, "E4c|llama|own-merged|bmc|ld": {"cited": [0.25, 0.05, 0.47], "recomputed": [0.2457, 0.0473, 0.4701]}, "E6|llama|own-user|bmc|ld": {"cited": [1.52, 1.25, 1.82], "recomputed": [1.5227, 1.251, 1.8224]}}
+  adj (power-script analyzer, B 4000, vs cited): E4c|qwen|own-user +1.430 [+0.642, +2.281] vs cited [+0.65, +2.21]; E4c|qwen|system-user +1.050 [+0.348, +1.755] vs cited [+0.37, +1.75]; E4c|qwen|own-system +0.380 [+0.083, +0.700] vs cited [+0.09, +0.69]; E4c|llama|own-user +0.048 [-0.080, +0.178] vs cited [-0.08, +0.18]; E6|qwen|own-user +1.940 [+0.859, +3.173] vs cited [+0.82, +3.11]; E6|llama|own-user +0.213 [+0.037, +0.416] vs cited [+0.03, +0.41]
+  ratio: E7/E7b/E7c fractions and CIs reproduced to 1e-6 from the job JSONs; Holm: exact (p and p_holm to 1e-12) vs papers/derived/holm_baselines.json
+
+== 1. Two-way mean contrasts: true coverage of the nominal 95% percentile CI ==
+cols: est | nominal CI | sd task/wording/resid | wording share of Var(mean) | coverage nominal (one-sided err low/high) mom-semi | zero | up80 | mom-normal | coverage t | k95 | t CI | widened CI | calls nom/t/wide | P(flip nom->t) at observed effect | cited
+-- E4c qwen (T 81, W 3)
+  user-own       bug     ld  -2.714 [-3.800, -1.778]  sd 3.157/0.708/1.513  wsh 0.56  cov 0.896 (0.055/0.049) | 0.959 | 0.810 | 0.902  t 0.928 (up80 0.905)  k95 1.21  t [-4.037, -1.391] df 6.3  wide [-4.025, -1.584]  excl/excl/excl  pflip 0.05  [reg e4b/e4c; HL E4b/E4c; D case1 table, LaTeX 172]
+  user-own       bug     p   -0.037 [-0.078, +0.004]  sd 0.140/0.000/0.182  wsh 0.00  cov 0.967 (0.030/0.004) | 0.969 | 0.958 | 0.990  t 0.939 (up80 0.943)  k95 0.90  t [-0.076, +0.002] df 80.0  wide [-0.078, +0.004]  covers/covers/covers  pflip 0.04  [reg e4b/e4c; HL E4c; D]
+  user-own       bug     sig -0.046 [-0.085, -0.012]  sd 0.129/0.000/0.149  wsh 0.00  cov 0.969 (0.025/0.006) | 0.958 | 0.957 | 0.975  t 0.941 (up80 0.928)  k95 0.89  t [-0.081, -0.012] df 80.0  wide [-0.085, -0.012]  excl/excl/excl  pflip 0.03  [reg e4b; D LaTeX 172]
+  user-own       bmc     ld  -2.435 [-3.352, -1.593]  sd 3.456/0.357/1.735  wsh 0.21  cov 0.938 (0.034/0.029) | 0.956 | 0.906 | 0.946  t 0.939 (up80 0.940)  k95 1.06  t [-3.349, -1.521] df 33.5  wide [-3.402, -1.547]  excl/excl/excl  pflip 0.00  [D LaTeX 191 (+2.44)]
+  user-own       bmc     p   -0.012 [-0.066, +0.041]  sd 0.193/0.000/0.223  wsh 0.00  cov 0.968 (0.017/0.015) | 0.976 | 0.953 | 0.968  t 0.959 (up80 0.944)  k95 0.91  t [-0.064, +0.039] df 80.0  wide [-0.066, +0.041]  covers/covers/covers  pflip 0.00  [D draft 90 (E4b +0.012)]
+  user-merged    bug     ld  -0.539 [-1.484, +0.408]  sd 2.730/0.586/2.422  wsh 0.50  cov 0.926 (0.037/0.036) | 0.966 | 0.829 | 0.924  t 0.939 (up80 0.899)  k95 1.13  t [-1.648, +0.570] df 7.9  wide [-1.604, +0.529]  covers/covers/covers  pflip 0.07  [reg e4b; HL E4b]
+  user-system    bug     ld  -1.756 [-2.510, -1.082]  sd 2.482/0.430/1.129  wsh 0.43  cov 0.919 (0.045/0.035) | 0.942 | 0.845 | 0.920  t 0.941 (up80 0.929)  k95 1.13  t [-2.595, -0.918] df 10.3  wide [-2.610, -0.992]  excl/excl/excl  pflip 0.04  [reg e4c; HL E4c; D table]
+  user-system    bug     sig -0.031 [-0.062, -0.008]  sd 0.092/0.000/0.113  wsh 0.00  cov 0.963 (0.035/0.002) | 0.950 | 0.935 | 0.979  t 0.926 (up80 0.928)  k95 0.90  t [-0.056, -0.006] df 80.0  wide [-0.062, -0.008]  excl/excl/excl  pflip 0.07  [D LaTeX 172 (nominal)]
+  user-system    bmc     ld  -1.620 [-2.301, -0.961]  sd 2.723/0.255/1.274  wsh 0.18  cov 0.942 (0.029/0.029) | 0.949 | 0.895 | 0.941  t 0.945 (up80 0.923)  k95 1.03  t [-2.319, -0.920] df 40.3  wide [-2.321, -0.942]  excl/excl/excl  pflip 0.00
+  user-filler    bug     ld  +1.902 [+0.946, +2.931]  sd 2.499/0.614/3.131  wsh 0.52  cov 0.934 (0.029/0.036) | 0.977 | 0.813 | 0.933  t 0.936 (up80 0.893)  k95 1.06  t [+0.746, +3.057] df 7.3  wide [+0.885, +2.996]  excl/excl/excl  pflip 0.12
+  user-filler    bug     sig +0.045 [-0.000, +0.095]  sd 0.143/0.000/0.191  wsh 0.00  cov 0.977 (0.005/0.018) | 0.974 | 0.961 | 0.977  t 0.951 (up80 0.944)  k95 0.87  t [+0.005, +0.085] df 80.0  wide [-0.000, +0.095]  covers/excl/covers  pflip 0.02  [D LaTeX 172 (borderline)]
+  user-empty     bug     ld  +1.046 [+0.004, +2.047]  sd 1.941/0.849/2.577  wsh 0.77  cov 0.878 (0.055/0.067) | 0.963 | 0.791 | 0.884  t 0.903 (up80 0.921)  k95 1.37  t [-0.623, +2.715] df 3.4  wide [-0.382, +2.418]  excl/covers/covers  pflip 0.22  [D LaTeX 182 (borderline)]
+  user-empty     correct ld  +1.075 [+0.329, +1.981]  sd 1.636/0.645/2.160  wsh 0.73  cov 0.892 (0.057/0.051) | 0.967 | 0.795 | 0.903  t 0.912 (up80 0.903)  k95 1.26  t [-0.167, +2.317] df 3.8  wide [+0.132, +2.221]  excl/covers/excl  pflip 0.23
+  own-merged     bug     ld  +2.176 [+1.176, +3.270]  sd 3.493/0.501/2.727  wsh 0.32  cov 0.938 (0.018/0.044) | 0.964 | 0.870 | 0.944  t 0.935 (up80 0.922)  k95 1.06  t [+1.094, +3.257] df 17.9  wide [+1.120, +3.332]  excl/excl/excl  pflip 0.04  [reg e4b; HL E4b; D]
+  own-merged     bug     p   +0.041 [-0.025, +0.107]  sd 0.201/0.033/0.200  wsh 0.35  cov 0.941 (0.017/0.043) | 0.954 | 0.859 | 0.945  t 0.934 (up80 0.911)  k95 1.05  t [-0.027, +0.109] df 14.9  wide [-0.028, +0.110]  covers/covers/covers  pflip 0.04  [reg e4b; HL E4b]
+  own-merged     bmc     ld  +1.888 [+1.014, +2.853]  sd 3.502/0.136/2.737  wsh 0.03  cov 0.961 (0.017/0.022) | 0.958 | 0.937 | 0.962  t 0.951 (up80 0.947)  k95 0.94  t [+1.024, +2.751] df 81.8  wide [+1.014, +2.853]  excl/excl/excl  pflip 0.00  [reg e4b]
+  own-system     bug     ld  +0.958 [+0.578, +1.385]  sd 1.156/0.288/0.791  wsh 0.59  cov 0.911 (0.041/0.048) | 0.962 | 0.827 | 0.905  t 0.940 (up80 0.927)  k95 1.16  t [+0.422, +1.495] df 5.7  wide [+0.515, +1.456]  excl/excl/excl  pflip 0.12  [reg e4c; HL E4c; D table]
+  own-system     bug     p   +0.008 [-0.016, +0.045]  sd 0.012/0.022/0.126  wsh 0.69  cov 0.912 (0.040/0.048) | 0.990 | 0.824 | 0.942  t 0.895 (up80 0.897)  k95 1.18  t [-0.033, +0.049] df 4.1  wide [-0.021, +0.052]  covers/covers/covers  pflip 0.04  [reg e4c; D]
+  own-system     bmc     ld  +0.816 [+0.499, +1.152]  sd 1.220/0.077/0.887  wsh 0.08  cov 0.954 (0.019/0.028) | 0.967 | 0.919 | 0.961  t 0.946 (up80 0.939)  k95 0.98  t [+0.509, +1.122] df 71.5  wide [+0.499, +1.152]  excl/excl/excl  pflip 0.00
+  own-filler     bug     ld  +4.616 [+3.074, +6.415]  sd 4.147/1.374/3.426  wsh 0.71  cov 0.886 (0.058/0.057) | 0.960 | 0.804 | 0.875  t 0.921 (up80 0.927)  k95 1.30  t [+1.993, +7.239] df 4.0  wide [+2.616, +6.948]  excl/excl/excl  pflip 0.11  [reg e4c; D table]
+  own-filler     bug     p   +0.086 [+0.025, +0.152]  sd 0.197/0.016/0.256  wsh 0.10  cov 0.967 (0.006/0.026) | 0.971 | 0.923 | 0.968  t 0.942 (up80 0.935)  k95 0.90  t [+0.029, +0.144] df 65.1  wide [+0.025, +0.152]  excl/excl/excl  pflip 0.04  [reg e4c; D LaTeX 172]
+  own-filler     bug     sig +0.092 [+0.034, +0.153]  sd 0.209/0.008/0.205  wsh 0.03  cov 0.965 (0.013/0.022) | 0.970 | 0.927 | 0.966  t 0.946 (up80 0.930)  k95 0.92  t [+0.038, +0.146] df 81.8  wide [+0.034, +0.153]  excl/excl/excl  pflip 0.01  [D LaTeX 172]
+  own-filler     correct sig +0.070 [+0.009, +0.140]  sd 0.159/0.043/0.207  wsh 0.56  cov 0.923 (0.032/0.045) | 0.976 | 0.837 | 0.934  t 0.917 (up80 0.899)  k95 1.10  t [-0.010, +0.150] df 6.4  wide [+0.003, +0.147]  excl/covers/excl  pflip 0.14  [D LaTeX 179]
+  own-filler     bmc     ld  +3.073 [+1.770, +4.399]  sd 5.185/0.000/3.642  wsh 0.00  cov 0.964 (0.013/0.024) | 0.971 | 0.951 | 0.958  t 0.958 (up80 0.948)  k95 0.93  t [+1.836, +4.310] df 80.0  wide [+1.770, +4.399]  excl/excl/excl  pflip 0.00
+  own-empty      bug     ld  +3.760 [+2.442, +5.347]  sd 3.566/1.239/2.912  wsh 0.73  cov 0.873 (0.070/0.057) | 0.960 | 0.783 | 0.862  t 0.921 (up80 0.929)  k95 1.34  t [+1.375, +6.145] df 3.8  wide [+1.998, +5.881]  excl/excl/excl  pflip 0.15
+  own-empty      bug     p   +0.066 [+0.016, +0.123]  sd 0.171/0.018/0.202  wsh 0.16  cov 0.963 (0.009/0.028) | 0.960 | 0.897 | 0.970  t 0.934 (up80 0.920)  k95 0.93  t [+0.015, +0.116] df 45.4  wide [+0.016, +0.123]  excl/excl/excl  pflip 0.06
+  own-empty      bug     sig +0.069 [+0.023, +0.124]  sd 0.174/0.017/0.170  wsh 0.17  cov 0.959 (0.007/0.034) | 0.950 | 0.905 | 0.961  t 0.948 (up80 0.917)  k95 0.95  t [+0.020, +0.118] df 44.6  wide [+0.023, +0.124]  excl/excl/excl  pflip 0.06
+  own-empty      bmc     ld  +2.406 [+1.350, +3.536]  sd 4.288/0.000/3.223  wsh 0.00  cov 0.959 (0.016/0.025) | 0.964 | 0.939 | 0.968  t 0.951 (up80 0.934)  k95 0.94  t [+1.372, +3.440] df 80.0  wide [+1.350, +3.536]  excl/excl/excl  pflip 0.00
+  merged-system  bug     ld  -1.218 [-2.113, -0.357]  sd 3.079/0.295/2.560  wsh 0.17  cov 0.958 (0.028/0.015) | 0.964 | 0.905 | 0.965  t 0.954 (up80 0.927)  k95 0.96  t [-2.056, -0.379] df 44.0  wide [-2.113, -0.357]  excl/excl/excl  pflip 0.04
+  merged-system  bmc     ld  -1.072 [-1.999, -0.260]  sd 2.954/0.351/2.459  wsh 0.24  cov 0.949 (0.033/0.018) | 0.960 | 0.908 | 0.946  t 0.945 (up80 0.935)  k95 1.01  t [-1.925, -0.219] df 28.3  wide [-2.008, -0.253]  excl/excl/excl  pflip 0.06
+  merged-filler  bug     ld  +2.440 [+1.146, +3.670]  sd 3.022/1.117/2.709  wsh 0.74  cov 0.875 (0.058/0.068) | 0.963 | 0.791 | 0.865  t 0.910 (up80 0.917)  k95 1.35  t [+0.271, +4.609] df 3.6  wide [+0.694, +4.100]  excl/excl/excl  pflip 0.26  [reg e4c; HL E4c; D table]
+  merged-filler  bug     sig +0.048 [+0.005, +0.106]  sd 0.127/0.022/0.185  wsh 0.32  cov 0.953 (0.021/0.026) | 0.964 | 0.870 | 0.963  t 0.933 (up80 0.900)  k95 0.99  t [+0.001, +0.095] df 17.7  wide [+0.005, +0.106]  excl/excl/excl  pflip 0.07
+  merged-filler  bmc     ld  +1.185 [+0.282, +2.091]  sd 3.480/0.000/2.994  wsh 0.00  cov 0.961 (0.016/0.023) | 0.961 | 0.969 | 0.965  t 0.948 (up80 0.948)  k95 0.96  t [+0.326, +2.044] df 80.0  wide [+0.282, +2.091]  excl/excl/excl  pflip 0.00
+  merged-empty   bug     ld  +1.584 [+0.773, +2.477]  sd 2.124/0.690/2.119  wsh 0.68  cov 0.902 (0.049/0.049) | 0.971 | 0.809 | 0.899  t 0.918 (up80 0.915)  k95 1.19  t [+0.279, +2.889] df 4.3  wide [+0.618, +2.649]  excl/excl/excl  pflip 0.22  [reg e4c]
+  merged-empty   correct ld  +1.066 [+0.031, +2.135]  sd 2.958/0.858/2.225  wsh 0.66  cov 0.869 (0.066/0.066) | 0.966 | 0.799 | 0.901  t 0.920 (up80 0.914)  k95 1.31  t [-0.546, +2.678] df 4.6  wide [-0.288, +2.464]  excl/covers/covers  pflip 0.16
+  system-filler  bug     ld  +3.658 [+2.335, +5.184]  sd 3.751/1.071/3.274  wsh 0.64  cov 0.898 (0.048/0.054) | 0.976 | 0.818 | 0.903  t 0.920 (up80 0.915)  k95 1.23  t [+1.653, +5.663] df 4.9  wide [+2.025, +5.542]  excl/excl/excl  pflip 0.09
+  system-filler  bug     p   +0.078 [+0.025, +0.148]  sd 0.178/0.000/0.257  wsh 0.00  cov 0.981 (0.005/0.014) | 0.982 | 0.933 | 0.979  t 0.951 (up80 0.924)  k95 0.83  t [+0.027, +0.129] df 80.0  wide [+0.025, +0.148]  excl/excl/excl  pflip 0.01  [D LaTeX 172 (nominal)]
+  system-filler  bug     sig +0.077 [+0.025, +0.135]  sd 0.198/0.000/0.190  wsh 0.00  cov 0.962 (0.014/0.024) | 0.961 | 0.926 | 0.965  t 0.947 (up80 0.932)  k95 0.94  t [+0.027, +0.127] df 80.0  wide [+0.025, +0.135]  excl/excl/excl  pflip 0.01  [D LaTeX 172 (nominal)]
+  system-filler  correct p   +0.074 [+0.004, +0.148]  sd 0.202/0.037/0.228  wsh 0.38  cov 0.931 (0.030/0.038) | 0.957 | 0.858 | 0.946  t 0.926 (up80 0.909)  k95 1.07  t [+0.000, +0.148] df 12.8  wide [-0.001, +0.153]  excl/excl/covers  pflip 0.08
+  system-filler  correct sig +0.078 [+0.016, +0.145]  sd 0.178/0.033/0.200  wsh 0.39  cov 0.953 (0.018/0.029) | 0.974 | 0.858 | 0.933  t 0.944 (up80 0.918)  k95 0.99  t [+0.012, +0.143] df 12.4  wide [+0.016, +0.145]  excl/excl/excl  pflip 0.09
+  system-filler  bmc     ld  +2.257 [+1.054, +3.495]  sd 4.602/0.000/3.519  wsh 0.00  cov 0.952 (0.018/0.030) | 0.955 | 0.937 | 0.970  t 0.944 (up80 0.930)  k95 0.99  t [+1.145, +3.369] df 80.0  wide [+1.054, +3.495]  excl/excl/excl  pflip 0.00
+  system-empty   bug     ld  +2.802 [+1.670, +4.092]  sd 3.095/0.973/2.735  wsh 0.68  cov 0.879 (0.056/0.065) | 0.967 | 0.804 | 0.884  t 0.915 (up80 0.913)  k95 1.29  t [+0.961, +4.642] df 4.3  wide [+1.341, +4.467]  excl/excl/excl  pflip 0.16
+  system-empty   bug     p   +0.058 [+0.012, +0.107]  sd 0.147/0.000/0.204  wsh 0.00  cov 0.965 (0.007/0.028) | 0.967 | 0.970 | 0.985  t 0.929 (up80 0.939)  k95 0.91  t [+0.016, +0.099] df 80.0  wide [+0.012, +0.107]  excl/excl/excl  pflip 0.04
+  system-empty   bug     sig +0.054 [+0.013, +0.099]  sd 0.149/0.000/0.158  wsh 0.00  cov 0.970 (0.006/0.024) | 0.957 | 0.933 | 0.976  t 0.947 (up80 0.925)  k95 0.88  t [+0.015, +0.092] df 80.0  wide [+0.013, +0.099]  excl/excl/excl  pflip 0.03
+  system-empty   correct ld  +1.212 [+0.060, +2.505]  sd 3.022/1.009/2.289  wsh 0.72  cov 0.876 (0.058/0.066) | 0.963 | 0.778 | 0.884  t 0.921 (up80 0.904)  k95 1.33  t [-0.723, +3.146] df 3.9  wide [-0.318, +2.929]  excl/covers/covers  pflip 0.21
+  system-empty   correct sig +0.059 [+0.006, +0.120]  sd 0.140/0.036/0.189  wsh 0.53  cov 0.931 (0.028/0.041) | 0.975 | 0.835 | 0.942  t 0.924 (up80 0.897)  k95 1.10  t [-0.009, +0.127] df 7.0  wide [+0.001, +0.126]  excl/covers/excl  pflip 0.12
+  system-empty   bmc     ld  +1.590 [+0.579, +2.660]  sd 3.790/0.194/3.048  wsh 0.06  cov 0.962 (0.009/0.029) | 0.953 | 0.917 | 0.963  t 0.955 (up80 0.920)  k95 0.94  t [+0.640, +2.541] df 78.9  wide [+0.579, +2.660]  excl/excl/excl  pflip 0.01
+  filler-empty   bmc     ld  -0.667 [-1.173, -0.162]  sd 2.011/0.000/1.594  wsh 0.00  cov 0.966 (0.022/0.013) | 0.960 | 0.960 | 0.968  t 0.959 (up80 0.953)  k95 0.91  t [-1.156, -0.178] df 80.0  wide [-1.173, -0.162]  excl/excl/excl  pflip 0.01
+-- E4c llama (T 81, W 3)
+  user-own       bug     ld  -0.548 [-0.879, -0.203]  sd 1.121/0.253/0.334  wsh 0.57  cov 0.894 (0.058/0.048) | 0.944 | 0.823 | 0.880  t 0.932 (up80 0.930)  k95 1.24  t [-1.019, -0.077] df 6.0  wide [-0.960, -0.119]  excl/excl/excl  pflip 0.19  [reg e4b/e4c; HL E4b; D table, LaTeX 172 (Holm)]
+  user-own       bug     p   -0.099 [-0.185, -0.025]  sd 0.272/0.037/0.200  wsh 0.29  cov 0.936 (0.036/0.028) | 0.957 | 0.868 | 0.940  t 0.943 (up80 0.924)  k95 1.05  t [-0.180, -0.017] df 20.4  wide [-0.189, -0.021]  excl/excl/excl  pflip 0.09  [reg e4b/e4c; HL E4b; D LaTeX 172]
+  user-own       bug     sig -0.088 [-0.134, -0.046]  sd 0.158/0.027/0.061  wsh 0.43  cov 0.922 (0.048/0.029) | 0.942 | 0.816 | 0.915  t 0.946 (up80 0.915)  k95 1.11  t [-0.141, -0.035] df 10.5  wide [-0.139, -0.041]  excl/excl/excl  pflip 0.09  [reg e4b/e4c note; D LaTeX 172]
+  user-own       bmc     ld  -0.680 [-0.910, -0.473]  sd 0.985/0.018/0.253  wsh 0.01  cov 0.944 (0.033/0.024) | 0.939 | 0.942 | 0.955  t 0.947 (up80 0.943)  k95 1.02  t [-0.902, -0.459] df 81.2  wide [-0.914, -0.470]  excl/excl/excl  pflip 0.00  [D LaTeX 191 (+0.68)]
+  user-own       bmc     p   -0.099 [-0.177, -0.037]  sd 0.247/0.000/0.231  wsh 0.00  cov 0.966 (0.025/0.009) | 0.966 | 0.925 | 0.970  t 0.944 (up80 0.919)  k95 0.91  t [-0.161, -0.037] df 80.0  wide [-0.177, -0.037]  excl/excl/excl  pflip 0.01  [D draft 90 (+0.099)]
+  user-own       bmc     sig -0.069 [-0.105, -0.038]  sd 0.137/0.010/0.055  wsh 0.13  cov 0.948 (0.036/0.016) | 0.948 | 0.907 | 0.934  t 0.954 (up80 0.943)  k95 1.02  t [-0.102, -0.035] df 56.6  wide [-0.105, -0.038]  excl/excl/excl  pflip 0.00
+  user-merged    bug     ld  -0.292 [-0.516, -0.067]  sd 0.656/0.174/0.442  wsh 0.62  cov 0.896 (0.049/0.055) | 0.963 | 0.786 | 0.910  t 0.931 (up80 0.905)  k95 1.22  t [-0.617, +0.033] df 5.1  wide [-0.566, -0.017]  excl/covers/excl  pflip 0.22  [reg e4b; D LaTeX 182 (material gap)]
+  user-merged    bug     p   -0.086 [-0.148, -0.037]  sd 0.216/0.000/0.183  wsh 0.00  cov 0.949 (0.040/0.011) | 0.961 | 0.952 | 0.974  t 0.921 (up80 0.924)  k95 1.00  t [-0.140, -0.033] df 80.0  wide [-0.148, -0.037]  excl/excl/excl  pflip 0.02  [reg e4b; HL E4b]
+  user-merged    bug     sig -0.060 [-0.088, -0.037]  sd 0.103/0.008/0.056  wsh 0.13  cov 0.961 (0.028/0.012) | 0.954 | 0.917 | 0.963  t 0.959 (up80 0.941)  k95 0.96  t [-0.086, -0.034] df 56.4  wide [-0.088, -0.037]  excl/excl/excl  pflip 0.00
+  user-merged    bmc     ld  -0.435 [-0.655, -0.241]  sd 0.651/0.153/0.408  wsh 0.57  cov 0.913 (0.044/0.043) | 0.953 | 0.824 | 0.896  t 0.939 (up80 0.928)  k95 1.16  t [-0.720, -0.150] df 6.1  wide [-0.690, -0.210]  excl/excl/excl  pflip 0.15
+  user-merged    bmc     p   -0.078 [-0.140, -0.025]  sd 0.189/0.000/0.249  wsh 0.00  cov 0.972 (0.022/0.006) | 0.971 | 0.960 | 0.983  t 0.938 (up80 0.942)  k95 0.88  t [-0.131, -0.026] df 80.0  wide [-0.140, -0.025]  excl/excl/excl  pflip 0.01
+  user-merged    bmc     sig -0.050 [-0.073, -0.029]  sd 0.089/0.006/0.053  wsh 0.09  cov 0.949 (0.032/0.019) | 0.950 | 0.912 | 0.964  t 0.943 (up80 0.928)  k95 1.00  t [-0.072, -0.028] df 70.5  wide [-0.073, -0.029]  excl/excl/excl  pflip 0.00
+  user-system    bug     ld  -0.369 [-0.694, -0.078]  sd 0.957/0.245/0.294  wsh 0.63  cov 0.889 (0.059/0.052) | 0.955 | 0.815 | 0.873  t 0.936 (up80 0.923)  k95 1.27  t [-0.828, +0.090] df 5.0  wide [-0.783, +0.002]  excl/covers/covers  pflip 0.21  [reg e4c; D table]
+  user-system    bug     p   -0.066 [-0.136, -0.012]  sd 0.250/0.000/0.182  wsh 0.00  cov 0.954 (0.031/0.015) | 0.956 | 0.948 | 0.962  t 0.937 (up80 0.941)  k95 0.99  t [-0.126, -0.006] df 80.0  wide [-0.136, -0.012]  excl/excl/excl  pflip 0.01
+  user-system    bug     sig -0.062 [-0.098, -0.032]  sd 0.141/0.011/0.045  wsh 0.13  cov 0.943 (0.038/0.019) | 0.954 | 0.923 | 0.941  t 0.949 (up80 0.956)  k95 1.03  t [-0.096, -0.028] df 56.0  wide [-0.099, -0.031]  excl/excl/excl  pflip 0.01
+  user-system    bmc     ld  -0.500 [-0.683, -0.337]  sd 0.736/0.061/0.228  wsh 0.15  cov 0.931 (0.043/0.025) | 0.943 | 0.895 | 0.938  t 0.945 (up80 0.926)  k95 1.09  t [-0.681, -0.318] df 48.8  wide [-0.700, -0.323]  excl/excl/excl  pflip 0.00
+  user-system    bmc     p   -0.066 [-0.132, -0.008]  sd 0.204/0.000/0.232  wsh 0.00  cov 0.970 (0.025/0.005) | 0.968 | 0.945 | 0.972  t 0.945 (up80 0.937)  k95 0.90  t [-0.120, -0.012] df 80.0  wide [-0.132, -0.008]  excl/excl/excl  pflip 0.01
+  user-system    bmc     sig -0.050 [-0.077, -0.028]  sd 0.105/0.000/0.043  wsh 0.00  cov 0.945 (0.040/0.015) | 0.948 | 0.941 | 0.947  t 0.942 (up80 0.939)  k95 1.04  t [-0.074, -0.026] df 80.0  wide [-0.078, -0.028]  excl/excl/excl  pflip 0.00
+  user-filler    bug     ld  -1.349 [-1.715, -1.028]  sd 0.727/0.338/0.432  wsh 0.84  cov 0.842 (0.074/0.084) | 0.954 | 0.772 | 0.847  t 0.916 (up80 0.919)  k95 1.50  t [-2.050, -0.648] df 2.8  wide [-1.899, -0.867]  excl/excl/excl  pflip 0.07  [D LaTeX 171 (+1.35 gap)]
+  user-filler    bug     p   -0.082 [-0.165, -0.016]  sd 0.219/0.044/0.208  wsh 0.46  cov 0.934 (0.035/0.030) | 0.960 | 0.827 | 0.940  t 0.943 (up80 0.907)  k95 1.07  t [-0.167, +0.003] df 9.2  wide [-0.171, -0.012]  excl/covers/excl  pflip 0.12
+  user-filler    bug     sig -0.091 [-0.132, -0.057]  sd 0.106/0.028/0.061  wsh 0.63  cov 0.878 (0.064/0.058) | 0.942 | 0.806 | 0.889  t 0.928 (up80 0.932)  k95 1.24  t [-0.144, -0.038] df 4.9  wide [-0.142, -0.049]  excl/excl/excl  pflip 0.12  [D LaTeX 171 (Holm, p < 0.001)]
+  user-filler    correct ld  -1.635 [-1.931, -1.377]  sd 0.473/0.291/0.312  wsh 0.90  cov 0.795 (0.104/0.101) | 0.962 | 0.770 | 0.794  t 0.916 (up80 0.942)  k95 1.79  t [-2.273, -0.997] df 2.5  wide [-2.165, -1.174]  excl/excl/excl  pflip 0.01
+  user-filler    correct sig -0.044 [-0.067, -0.025]  sd 0.070/0.013/0.039  wsh 0.45  cov 0.920 (0.049/0.030) | 0.949 | 0.850 | 0.921  t 0.939 (up80 0.922)  k95 1.12  t [-0.068, -0.019] df 9.6  wide [-0.070, -0.022]  excl/excl/excl  pflip 0.08
+  user-filler    bmc     ld  +0.286 [+0.153, +0.438]  sd 0.553/0.027/0.361  wsh 0.05  cov 0.960 (0.011/0.029) | 0.964 | 0.927 | 0.956  t 0.946 (up80 0.935)  k95 0.96  t [+0.152, +0.421] df 78.9  wide [+0.153, +0.438]  excl/excl/excl  pflip 0.00
+  user-filler    bmc     p   -0.074 [-0.160, -0.008]  sd 0.193/0.046/0.252  wsh 0.49  cov 0.924 (0.043/0.033) | 0.978 | 0.822 | 0.936  t 0.918 (up80 0.899)  k95 1.11  t [-0.161, +0.013] df 8.0  wide [-0.170, -0.001]  excl/covers/excl  pflip 0.10
+  user-filler    bmc     sig -0.047 [-0.080, -0.021]  sd 0.094/0.021/0.059  wsh 0.53  cov 0.903 (0.056/0.041) | 0.947 | 0.817 | 0.915  t 0.931 (up80 0.918)  k95 1.20  t [-0.085, -0.008] df 6.9  wide [-0.086, -0.015]  excl/excl/excl  pflip 0.19
+  user-empty     bmc     ld  -0.202 [-0.312, -0.101]  sd 0.376/0.051/0.255  wsh 0.30  cov 0.939 (0.036/0.025) | 0.964 | 0.858 | 0.940  t 0.940 (up80 0.916)  k95 1.04  t [-0.314, -0.090] df 19.6  wide [-0.317, -0.096]  excl/excl/excl  pflip 0.04
+  user-empty     bmc     sig -0.022 [-0.042, -0.005]  sd 0.061/0.010/0.048  wsh 0.36  cov 0.944 (0.034/0.022) | 0.959 | 0.882 | 0.933  t 0.945 (up80 0.934)  k95 1.03  t [-0.042, -0.003] df 14.2  wide [-0.043, -0.005]  excl/excl/excl  pflip 0.10
+  own-merged     bug     ld  +0.256 [-0.205, +0.675]  sd 0.858/0.420/0.494  wsh 0.85  cov 0.821 (0.090/0.089) | 0.949 | 0.800 | 0.832  t 0.916 (up80 0.925)  k95 1.60  t [-0.624, +1.137] df 2.7  wide [-0.480, +0.925]  covers/covers/covers  pflip 0.17  [reg e4b; HL E4b; D]
+  own-merged     correct p   -0.008 [-0.025, +0.000]  sd 0.000/0.000/0.091  wsh 0.00  cov 0.993 (0.005/0.002) | 0.990 | 0.917 | 0.995  t 0.988 (up80 0.873)  k95 0.91  t [-0.020, +0.003] df 80.0  wide [-0.025, +0.000]  covers/covers/covers  pflip 0.01  [reg e4b]
+  own-merged     bmc     ld  +0.246 [+0.047, +0.470]  sd 0.437/0.175/0.459  wsh 0.76  cov 0.878 (0.059/0.062) | 0.974 | 0.800 | 0.853  t 0.911 (up80 0.927)  k95 1.30  t [-0.096, +0.587] df 3.5  wide [-0.013, +0.538]  excl/covers/covers  pflip 0.26  [reg e4b]
+  own-system     bug     ld  +0.179 [-0.015, +0.424]  sd 0.433/0.213/0.213  wsh 0.86  cov 0.832 (0.084/0.085) | 0.954 | 0.760 | 0.834  t 0.924 (up80 0.929)  k95 1.56  t [-0.268, +0.627] df 2.7  wide [-0.123, +0.561]  covers/covers/covers  pflip 0.25  [reg e4c; HL E4c; D table]
+  own-system     bug     sig +0.026 [+0.001, +0.056]  sd 0.065/0.024/0.043  wsh 0.76  cov 0.853 (0.073/0.074) | 0.949 | 0.790 | 0.872  t 0.912 (up80 0.914)  k95 1.47  t [-0.022, +0.073] df 3.4  wide [-0.011, +0.071]  excl/covers/covers  pflip 0.23
+  own-system     bmc     ld  +0.181 [+0.091, +0.288]  sd 0.392/0.037/0.177  wsh 0.18  cov 0.941 (0.018/0.041) | 0.951 | 0.892 | 0.948  t 0.951 (up80 0.935)  k95 1.04  t [+0.080, +0.282] df 39.5  wide [+0.087, +0.293]  excl/excl/excl  pflip 0.03
+  own-system     bmc     sig +0.019 [+0.002, +0.041]  sd 0.063/0.012/0.038  wsh 0.48  cov 0.913 (0.037/0.050) | 0.935 | 0.853 | 0.897  t 0.939 (up80 0.924)  k95 1.17  t [-0.005, +0.043] df 8.4  wide [-0.001, +0.044]  excl/covers/covers  pflip 0.14
+  own-filler     bug     ld  -0.801 [-1.439, -0.233]  sd 1.337/0.594/0.457  wsh 0.84  cov 0.833 (0.081/0.086) | 0.944 | 0.779 | 0.833  t 0.919 (up80 0.938)  k95 1.61  t [-2.030, +0.429] df 2.9  wide [-1.826, +0.111]  excl/covers/covers  pflip 0.32  [reg e4c; HL E4c; D table, LaTeX 171-172 (reversal, Holm)]
+  own-filler     bug     p   +0.016 [-0.062, +0.091]  sd 0.099/0.065/0.231  wsh 0.81  cov 0.874 (0.064/0.062) | 0.984 | 0.802 | 0.867  t 0.893 (up80 0.922)  k95 1.42  t [-0.116, +0.149] df 3.1  wide [-0.094, +0.122]  covers/covers/covers  pflip 0.04  [reg e4c note; D LaTeX 171]
+  own-filler     bug     sig -0.003 [-0.057, +0.048]  sd 0.105/0.050/0.084  wsh 0.84  cov 0.826 (0.084/0.090) | 0.957 | 0.755 | 0.842  t 0.905 (up80 0.924)  k95 1.60  t [-0.107, +0.101] df 2.9  wide [-0.090, +0.078]  covers/covers/covers  pflip 0.08  [reg e4c note; D LaTeX 171]
+  own-filler     correct ld  -1.767 [-2.362, -1.273]  sd 0.989/0.571/0.352  wsh 0.90  cov 0.795 (0.100/0.105) | 0.961 | 0.747 | 0.787  t 0.915 (up80 0.925)  k95 1.79  t [-3.016, -0.518] df 2.5  wide [-2.832, -0.882]  excl/excl/excl  pflip 0.18  [D LaTeX 179 (-1.77)]
+  own-filler     correct sig -0.025 [-0.048, -0.005]  sd 0.037/0.020/0.048  wsh 0.84  cov 0.832 (0.086/0.083) | 0.961 | 0.759 | 0.842  t 0.908 (up80 0.906)  k95 1.57  t [-0.067, +0.017] df 2.8  wide [-0.061, +0.007]  excl/covers/covers  pflip 0.29  [D LaTeX 179]
+  own-filler     bmc     ld  +0.967 [+0.685, +1.269]  sd 1.312/0.000/0.313  wsh 0.00  cov 0.942 (0.019/0.039) | 0.947 | 0.956 | 0.945  t 0.943 (up80 0.953)  k95 1.02  t [+0.674, +1.260] df 80.0  wide [+0.679, +1.276]  excl/excl/excl  pflip 0.00
+  own-empty      bug     sig +0.072 [+0.016, +0.124]  sd 0.130/0.049/0.073  wsh 0.78  cov 0.859 (0.071/0.070) | 0.957 | 0.759 | 0.855  t 0.919 (up80 0.910)  k95 1.45  t [-0.026, +0.170] df 3.3  wide [-0.009, +0.147]  excl/covers/covers  pflip 0.30
+  own-empty      bmc     ld  +0.478 [+0.301, +0.677]  sd 0.754/0.084/0.303  wsh 0.24  cov 0.939 (0.029/0.032) | 0.951 | 0.894 | 0.934  t 0.952 (up80 0.929)  k95 1.05  t [+0.276, +0.680] df 27.7  wide [+0.292, +0.687]  excl/excl/excl  pflip 0.01
+  own-empty      bmc     sig +0.046 [+0.016, +0.080]  sd 0.097/0.022/0.070  wsh 0.53  cov 0.904 (0.043/0.052) | 0.957 | 0.835 | 0.907  t 0.923 (up80 0.920)  k95 1.17  t [+0.006, +0.087] df 6.9  wide [+0.011, +0.086]  excl/excl/excl  pflip 0.19
+  merged-filler  bug     ld  -1.057 [-1.352, -0.749]  sd 1.053/0.186/0.478  wsh 0.44  cov 0.918 (0.037/0.045) | 0.956 | 0.833 | 0.918  t 0.944 (up80 0.917)  k95 1.11  t [-1.418, -0.695] df 9.9  wide [-1.383, -0.716]  excl/excl/excl  pflip 0.00  [reg e4c; HL E4c; D table]
+  merged-filler  bug     sig -0.030 [-0.057, -0.002]  sd 0.080/0.020/0.058  wsh 0.58  cov 0.910 (0.042/0.048) | 0.956 | 0.837 | 0.907  t 0.932 (up80 0.917)  k95 1.19  t [-0.067, +0.006] df 5.9  wide [-0.062, +0.004]  excl/covers/covers  pflip 0.17
+  merged-filler  correct ld  -1.778 [-2.049, -1.460]  sd 0.749/0.272/0.367  wsh 0.77  cov 0.852 (0.071/0.077) | 0.961 | 0.790 | 0.860  t 0.919 (up80 0.914)  k95 1.46  t [-2.313, -1.243] df 3.4  wide [-2.174, -1.314]  excl/excl/excl  pflip 0.00  [reg e4c; HL E4c]
+  merged-filler  correct sig -0.034 [-0.048, -0.021]  sd 0.045/0.007/0.037  wsh 0.32  cov 0.938 (0.038/0.024) | 0.968 | 0.839 | 0.931  t 0.940 (up80 0.905)  k95 1.07  t [-0.048, -0.020] df 17.2  wide [-0.049, -0.020]  excl/excl/excl  pflip 0.02
+  merged-filler  bmc     ld  +0.721 [+0.466, +1.037]  sd 1.071/0.155/0.414  wsh 0.35  cov 0.912 (0.032/0.056) | 0.944 | 0.855 | 0.913  t 0.942 (up80 0.919)  k95 1.15  t [+0.399, +1.043] df 15.1  wide [+0.429, +1.084]  excl/excl/excl  pflip 0.02
+  merged-empty   bug     sig +0.044 [+0.020, +0.068]  sd 0.085/0.011/0.063  wsh 0.29  cov 0.949 (0.022/0.029) | 0.969 | 0.888 | 0.938  t 0.951 (up80 0.934)  k95 1.00  t [+0.019, +0.070] df 21.0  wide [+0.019, +0.068]  excl/excl/excl  pflip 0.04
+  merged-empty   correct sig +0.017 [+0.001, +0.035]  sd 0.058/0.008/0.045  wsh 0.30  cov 0.931 (0.021/0.049) | 0.934 | 0.858 | 0.953  t 0.937 (up80 0.923)  k95 1.08  t [-0.001, +0.035] df 19.1  wide [-0.000, +0.036]  excl/covers/covers  pflip 0.11
+  merged-empty   bmc     ld  +0.232 [+0.054, +0.424]  sd 0.481/0.147/0.398  wsh 0.67  cov 0.886 (0.047/0.067) | 0.973 | 0.823 | 0.893  t 0.923 (up80 0.921)  k95 1.27  t [-0.044, +0.509] df 4.4  wide [+0.006, +0.476]  excl/covers/excl  pflip 0.23
+  merged-empty   bmc     sig +0.028 [+0.012, +0.045]  sd 0.065/0.000/0.060  wsh 0.00  cov 0.962 (0.011/0.026) | 0.957 | 0.958 | 0.969  t 0.950 (up80 0.946)  k95 0.95  t [+0.011, +0.044] df 80.0  wide [+0.012, +0.045]  excl/excl/excl  pflip 0.01
+  system-filler  bug     ld  -0.980 [-1.526, -0.437]  sd 1.117/0.538/0.430  wsh 0.86  cov 0.833 (0.082/0.086) | 0.957 | 0.756 | 0.840  t 0.927 (up80 0.929)  k95 1.57  t [-2.113, +0.153] df 2.7  wide [-1.837, -0.128]  excl/covers/excl  pflip 0.35
+  system-filler  correct ld  -1.766 [-2.305, -1.206]  sd 0.870/0.559/0.317  wsh 0.91  cov 0.786 (0.106/0.107) | 0.941 | 0.761 | 0.798  t 0.927 (up80 0.928)  k95 1.86  t [-3.012, -0.519] df 2.4  wide [-2.767, -0.725]  excl/excl/excl  pflip 0.17
+  system-filler  correct sig -0.032 [-0.054, -0.008]  sd 0.052/0.020/0.037  wsh 0.78  cov 0.843 (0.091/0.067) | 0.943 | 0.780 | 0.863  t 0.920 (up80 0.925)  k95 1.52  t [-0.072, +0.009] df 3.3  wide [-0.066, +0.004]  excl/covers/covers  pflip 0.32
+  system-filler  bmc     ld  +0.786 [+0.562, +1.031]  sd 1.035/0.000/0.329  wsh 0.00  cov 0.939 (0.019/0.042) | 0.956 | 0.955 | 0.952  t 0.941 (up80 0.959)  k95 1.04  t [+0.553, +1.019] df 80.0  wide [+0.554, +1.040]  excl/excl/excl  pflip 0.00
+  system-empty   bug     sig +0.046 [+0.005, +0.087]  sd 0.120/0.033/0.060  wsh 0.65  cov 0.883 (0.058/0.059) | 0.948 | 0.835 | 0.888  t 0.933 (up80 0.936)  k95 1.20  t [-0.015, +0.108] df 4.7  wide [-0.003, +0.095]  excl/covers/covers  pflip 0.22
+  system-empty   bmc     ld  +0.297 [+0.133, +0.484]  sd 0.555/0.119/0.306  wsh 0.53  cov 0.911 (0.042/0.047) | 0.951 | 0.839 | 0.915  t 0.939 (up80 0.924)  k95 1.15  t [+0.075, +0.520] df 7.0  wide [+0.109, +0.512]  excl/excl/excl  pflip 0.17
+  system-empty   bmc     sig +0.027 [+0.006, +0.049]  sd 0.072/0.010/0.058  wsh 0.29  cov 0.942 (0.024/0.035) | 0.968 | 0.882 | 0.944  t 0.945 (up80 0.924)  k95 1.05  t [+0.006, +0.049] df 21.0  wide [+0.005, +0.050]  excl/excl/excl  pflip 0.08
+  filler-empty   bug     ld  +1.268 [+1.079, +1.450]  sd 0.790/0.000/0.411  wsh 0.00  cov 0.961 (0.022/0.017) | 0.953 | 0.957 | 0.965  t 0.958 (up80 0.952)  k95 0.94  t [+1.085, +1.450] df 80.0  wide [+1.079, +1.450]  excl/excl/excl  pflip 0.00  [D LaTeX 158 (+1.27)]
+  filler-empty   bug     sig +0.075 [+0.050, +0.103]  sd 0.092/0.012/0.058  wsh 0.30  cov 0.934 (0.033/0.033) | 0.973 | 0.886 | 0.941  t 0.943 (up80 0.933)  k95 1.07  t [+0.048, +0.102] df 19.1  wide [+0.048, +0.105]  excl/excl/excl  pflip 0.00
+  filler-empty   correct ld  +1.756 [+1.629, +1.880]  sd 0.427/0.072/0.296  wsh 0.40  cov 0.932 (0.038/0.029) | 0.962 | 0.848 | 0.931  t 0.939 (up80 0.913)  k95 1.11  t [+1.613, +1.900] df 11.9  wide [+1.615, +1.894]  excl/excl/excl  pflip 0.00
+  filler-empty   correct sig +0.051 [+0.031, +0.074]  sd 0.077/0.012/0.041  wsh 0.37  cov 0.920 (0.026/0.053) | 0.950 | 0.856 | 0.931  t 0.944 (up80 0.923)  k95 1.13  t [+0.026, +0.075] df 13.9  wide [+0.028, +0.077]  excl/excl/excl  pflip 0.03
+  filler-empty   bmc     ld  -0.489 [-0.698, -0.302]  sd 0.741/0.097/0.352  wsh 0.30  cov 0.930 (0.041/0.029) | 0.943 | 0.875 | 0.949  t 0.939 (up80 0.913)  k95 1.10  t [-0.702, -0.275] df 19.4  wide [-0.718, -0.285]  excl/excl/excl  pflip 0.01
+  filler-empty   bmc     sig +0.024 [+0.003, +0.048]  sd 0.077/0.011/0.056  wsh 0.30  cov 0.937 (0.028/0.035) | 0.954 | 0.882 | 0.951  t 0.948 (up80 0.930)  k95 1.05  t [+0.001, +0.047] df 19.7  wide [+0.002, +0.049]  excl/excl/excl  pflip 0.08
+-- E6 qwen (T 120, W 4)
+  own-user       bug     ld  +2.410 [+1.675, +3.168]  sd 3.138/0.540/1.304  wsh 0.46  cov 0.917 (0.036/0.046) | 0.965 | 0.880 | 0.925  t 0.941 (up80 0.927)  k95 1.12  t [+1.555, +3.265] df 13.7  wide [+1.588, +3.257]  excl/excl/excl  pflip 0.00  [reg e6; HL E6]
+  own-user       bug     p   +0.040 [+0.008, +0.077]  sd 0.163/0.011/0.126  wsh 0.10  cov 0.950 (0.006/0.043) | 0.941 | 0.935 | 0.956  t 0.931 (up80 0.935)  k95 1.00  t [+0.006, +0.073] df 97.1  wide [+0.008, +0.077]  excl/excl/excl  pflip 0.07  [reg e6; HL E6; D draft 91]
+  own-user       bug     sig +0.039 [+0.011, +0.074]  sd 0.163/0.009/0.080  wsh 0.08  cov 0.945 (0.010/0.045) | 0.957 | 0.928 | 0.943  t 0.939 (up80 0.945)  k95 1.04  t [+0.007, +0.071] df 106.9  wide [+0.010, +0.075]  excl/excl/excl  pflip 0.07
+  own-user       correct ld  -0.915 [-1.684, -0.150]  sd 1.931/0.798/0.845  wsh 0.83  cov 0.858 (0.069/0.074) | 0.946 | 0.841 | 0.858  t 0.929 (up80 0.945)  k95 1.41  t [-2.093, +0.263] df 4.3  wide [-1.999, +0.163]  excl/covers/covers  pflip 0.25  [reg e6; HL E6; D]
+  own-user       bmc     ld  +3.325 [+2.438, +4.247]  sd 3.313/0.733/1.399  wsh 0.58  cov 0.903 (0.052/0.044) | 0.955 | 0.856 | 0.917  t 0.938 (up80 0.930)  k95 1.20  t [+2.235, +4.416] df 8.7  wide [+2.262, +4.431]  excl/excl/excl  pflip 0.00  [reg e6]
+  own-user       bmc     p   +0.033 [-0.006, +0.077]  sd 0.188/0.012/0.149  wsh 0.09  cov 0.958 (0.017/0.025) | 0.956 | 0.926 | 0.971  t 0.952 (up80 0.930)  k95 0.95  t [-0.005, +0.072] df 102.0  wide [-0.006, +0.077]  covers/covers/covers  pflip 0.03  [reg e6; D draft 90]
+  merged-user    bug     ld  +1.503 [+0.771, +2.243]  sd 2.537/0.619/1.705  wsh 0.62  cov 0.895 (0.058/0.047) | 0.960 | 0.869 | 0.911  t 0.930 (up80 0.944)  k95 1.23  t [+0.590, +2.415] df 7.8  wide [+0.606, +2.410]  excl/excl/excl  pflip 0.07  [reg e6; D]
+  merged-user    correct ld  -1.268 [-1.897, -0.496]  sd 1.759/0.730/1.293  wsh 0.82  cov 0.872 (0.060/0.068) | 0.963 | 0.828 | 0.875  t 0.927 (up80 0.941)  k95 1.38  t [-2.343, -0.193] df 4.5  wide [-2.135, -0.203]  excl/excl/excl  pflip 0.22
+  merged-user    bmc     ld  +2.771 [+1.975, +3.632]  sd 2.847/0.671/1.814  wsh 0.60  cov 0.912 (0.045/0.042) | 0.958 | 0.868 | 0.915  t 0.939 (up80 0.926)  k95 1.16  t [+1.778, +3.764] df 8.2  wide [+1.845, +3.773]  excl/excl/excl  pflip 0.00
+  own-merged     bug     ld  +0.908 [-0.045, +2.093]  sd 3.479/1.026/1.801  wsh 0.71  cov 0.896 (0.049/0.055) | 0.937 | 0.855 | 0.889  t 0.934 (up80 0.938)  k95 1.25  t [-0.587, +2.402] df 5.9  wide [-0.283, +2.389]  covers/covers/covers  pflip 0.17  [reg e6; D]
+  own-merged     bug     p   +0.052 [+0.019, +0.092]  sd 0.176/0.000/0.137  wsh 0.00  cov 0.947 (0.006/0.047) | 0.948 | 0.960 | 0.961  t 0.921 (up80 0.927)  k95 1.01  t [+0.018, +0.086] df 119.0  wide [+0.019, +0.092]  excl/excl/excl  pflip 0.03  [reg e6; HL E6]
+  own-merged     bug     sig +0.056 [+0.024, +0.094]  sd 0.181/0.000/0.092  wsh 0.00  cov 0.946 (0.011/0.043) | 0.953 | 0.944 | 0.948  t 0.931 (up80 0.934)  k95 1.03  t [+0.022, +0.089] df 119.0  wide [+0.023, +0.095]  excl/excl/excl  pflip 0.00
+  own-merged     bmc     sig +0.048 [+0.011, +0.089]  sd 0.197/0.000/0.125  wsh 0.00  cov 0.957 (0.009/0.034) | 0.951 | 0.952 | 0.960  t 0.946 (up80 0.937)  k95 0.96  t [+0.011, +0.086] df 119.0  wide [+0.011, +0.089]  excl/excl/excl  pflip 0.02
+-- E6 llama (T 120, W 4)
+  own-user       bug     ld  +0.781 [+0.418, +1.160]  sd 1.350/0.325/0.419  wsh 0.63  cov 0.902 (0.044/0.053) | 0.953 | 0.865 | 0.908  t 0.944 (up80 0.936)  k95 1.21  t [+0.303, +1.259] df 7.5  wide [+0.342, +1.239]  excl/excl/excl  pflip 0.09  [reg e6; HL E6]
+  own-user       bug     p   +0.188 [+0.123, +0.260]  sd 0.292/0.032/0.259  wsh 0.23  cov 0.958 (0.017/0.026) | 0.973 | 0.932 | 0.967  t 0.943 (up80 0.937)  k95 0.96  t [+0.120, +0.255] df 43.2  wide [+0.123, +0.260]  excl/excl/excl  pflip 0.00  [reg e6; HL E6 (CONFIRM line)]
+  own-user       bug     sig +0.137 [+0.093, +0.185]  sd 0.187/0.034/0.080  wsh 0.48  cov 0.925 (0.036/0.038) | 0.958 | 0.881 | 0.933  t 0.946 (up80 0.939)  k95 1.11  t [+0.084, +0.190] df 12.4  wide [+0.088, +0.191]  excl/excl/excl  pflip 0.00  [reg e6]
+  own-user       correct ld  -0.742 [-0.916, -0.571]  sd 0.574/0.163/0.267  wsh 0.70  cov 0.895 (0.057/0.049) | 0.943 | 0.863 | 0.906  t 0.942 (up80 0.938)  k95 1.20  t [-0.980, -0.504] df 6.1  wide [-0.951, -0.536]  excl/excl/excl  pflip 0.00  [reg e6; HL E6; D]
+  own-user       correct p   +0.004 [+0.000, +0.017]  sd 0.037/0.000/0.053  wsh 0.00  cov 0.620 (0.000/0.380) | 0.603 | 0.846 | 0.981  t 0.553 (up80 0.926)  k95 5.77  t [-0.004, +0.012] df 119.0  wide [-0.020, +0.076]  covers/covers/covers  pflip 0.18  [reg e6]
+  own-user       bmc     ld  +1.523 [+1.251, +1.822]  sd 1.310/0.169/0.394  wsh 0.33  cov 0.923 (0.033/0.044) | 0.953 | 0.882 | 0.937  t 0.941 (up80 0.929)  k95 1.10  t [+1.219, +1.826] df 25.1  wide [+1.223, +1.854]  excl/excl/excl  pflip 0.00  [reg e6]
+  own-user       bmc     p   +0.183 [+0.121, +0.254]  sd 0.292/0.027/0.254  wsh 0.17  cov 0.962 (0.018/0.021) | 0.963 | 0.916 | 0.957  t 0.948 (up80 0.925)  k95 0.95  t [+0.119, +0.247] df 63.3  wide [+0.121, +0.254]  excl/excl/excl  pflip 0.00  [reg e6]
+  own-user       bmc     sig +0.148 [+0.109, +0.190]  sd 0.185/0.022/0.076  wsh 0.30  cov 0.943 (0.025/0.033) | 0.966 | 0.901 | 0.935  t 0.949 (up80 0.931)  k95 1.05  t [+0.106, +0.190] df 29.6  wide [+0.107, +0.192]  excl/excl/excl  pflip 0.00
+  merged-user    bug     ld  +0.653 [+0.297, +1.013]  sd 0.908/0.379/0.465  wsh 0.83  cov 0.864 (0.070/0.066) | 0.959 | 0.808 | 0.852  t 0.938 (up80 0.935)  k95 1.38  t [+0.093, +1.213] df 4.3  wide [+0.162, +1.149]  excl/excl/excl  pflip 0.22  [reg e6]
+  merged-user    bug     p   +0.131 [+0.069, +0.208]  sd 0.278/0.047/0.200  wsh 0.43  cov 0.938 (0.028/0.035) | 0.952 | 0.892 | 0.939  t 0.941 (up80 0.936)  k95 1.05  t [+0.055, +0.207] df 15.6  wide [+0.065, +0.212]  excl/excl/excl  pflip 0.05  [reg e6; HL E6]
+  merged-user    bug     sig +0.102 [+0.055, +0.153]  sd 0.148/0.049/0.071  wsh 0.75  cov 0.889 (0.051/0.060) | 0.943 | 0.860 | 0.879  t 0.935 (up80 0.939)  k95 1.34  t [+0.031, +0.173] df 5.3  wide [+0.038, +0.170]  excl/excl/excl  pflip 0.15
+  merged-user    bmc     ld  +0.680 [+0.468, +0.929]  sd 0.907/0.175/0.452  wsh 0.51  cov 0.919 (0.041/0.040) | 0.960 | 0.888 | 0.916  t 0.942 (up80 0.936)  k95 1.12  t [+0.412, +0.949] df 11.2  wide [+0.443, +0.959]  excl/excl/excl  pflip 0.00
+  merged-user    bmc     p   +0.123 [+0.058, +0.202]  sd 0.296/0.047/0.200  wsh 0.40  cov 0.941 (0.025/0.034) | 0.952 | 0.900 | 0.931  t 0.945 (up80 0.932)  k95 1.06  t [+0.045, +0.200] df 17.6  wide [+0.055, +0.207]  excl/excl/excl  pflip 0.06
+  merged-user    bmc     sig +0.098 [+0.053, +0.147]  sd 0.149/0.043/0.070  wsh 0.71  cov 0.893 (0.052/0.055) | 0.951 | 0.845 | 0.885  t 0.936 (up80 0.936)  k95 1.26  t [+0.035, +0.161] df 6.0  wide [+0.041, +0.160]  excl/excl/excl  pflip 0.11
+  own-merged     correct ld  -0.714 [-1.073, -0.363]  sd 0.678/0.395/0.449  wsh 0.90  cov 0.853 (0.073/0.074) | 0.955 | 0.809 | 0.841  t 0.935 (up80 0.934)  k95 1.49  t [-1.311, -0.118] df 3.7  wide [-1.247, -0.193]  excl/excl/excl  pflip 0.24
+  own-merged     bmc     ld  +0.842 [+0.520, +1.186]  sd 1.040/0.322/0.543  wsh 0.73  cov 0.882 (0.051/0.067) | 0.951 | 0.857 | 0.893  t 0.934 (up80 0.947)  k95 1.30  t [+0.373, +1.311] df 5.6  wide [+0.425, +1.288]  excl/excl/excl  pflip 0.07
+
+== 2. Coverage summary over every grid contrast (mom-semi) ==
+  (excluded as degenerate: share contrasts with < 10 non-zero cells, whose simulated worlds are not meaningful: E4c|qwen|user-own|correct|p, E4c|qwen|user-system|bug|p, E4c|qwen|user-system|correct|p, E4c|qwen|own-system|bug|p, E4c|qwen|own-system|correct|p, E4c|qwen|own-system|bmc|p, E4c|qwen|filler-empty|bug|p, E4c|llama|user-own|correct|p, E4c|llama|user-merged|correct|p, E4c|llama|user-system|correct|p, E4c|llama|user-filler|correct|p, E4c|llama|user-empty|correct|p, E4c|llama|own-merged|correct|p, E4c|llama|own-system|correct|p, E4c|llama|own-filler|correct|p, E4c|llama|own-empty|correct|p, E4c|llama|merged-system|correct|p, E4c|llama|merged-filler|bug|p, E4c|llama|merged-filler|correct|p, E4c|llama|merged-filler|bmc|p, E4c|llama|merged-empty|correct|p, E4c|llama|system-filler|correct|p, E4c|llama|system-empty|correct|p, E4c|llama|filler-empty|correct|p, E6|qwen|own-user|correct|p, E6|llama|own-user|correct|p, E6|llama|merged-user|correct|p, E6|llama|own-merged|correct|p)
+  E4c ld  n  90: nominal coverage median 0.895 min 0.751; share < 0.90 0.54; max one-sided err median 0.057 max 0.133; share one-sided > 0.05 0.57; t coverage median 0.928 min 0.899
+  E4c p   n  66: nominal coverage median 0.961 min 0.874; share < 0.90 0.03; max one-sided err median 0.028 max 0.064; share one-sided > 0.05 0.05; t coverage median 0.941 min 0.878
+  E4c sig n  90: nominal coverage median 0.937 min 0.826; share < 0.90 0.21; max one-sided err median 0.040 max 0.092; share one-sided > 0.05 0.29; t coverage median 0.941 min 0.887
+  E6 ld  n  18: nominal coverage median 0.895 min 0.826; share < 0.90 0.61; max one-sided err median 0.057 max 0.087; share one-sided > 0.05 0.72; t coverage median 0.938 min 0.927
+  E6 p   n  14: nominal coverage median 0.948 min 0.898; share < 0.90 0.07; max one-sided err median 0.035 max 0.065; share one-sided > 0.05 0.14; t coverage median 0.942 min 0.921
+  E6 sig n  18: nominal coverage median 0.931 min 0.839; share < 0.90 0.44; max one-sided err median 0.047 max 0.094; share one-sided > 0.05 0.44; t coverage median 0.938 min 0.904
+
+== 3. Flip list: nominal CI excludes 0, calibrated does not ==
+  E4c|qwen|user-empty|bug|ld           +1.046 nominal [+0.004, +2.047] -> t [-0.623, +2.715] (covers), wide x1.37 [-0.382, +2.418] (covers)  cov 0.878  [D LaTeX 182 (borderline)]
+  E4c|qwen|user-empty|correct|ld       +1.075 nominal [+0.329, +1.981] -> t [-0.167, +2.317] (covers), wide x1.26 [+0.132, +2.221] (excl)  cov 0.892
+  E4c|qwen|own-filler|correct|sig      +0.070 nominal [+0.009, +0.140] -> t [-0.010, +0.150] (covers), wide x1.10 [+0.003, +0.147] (excl)  cov 0.923  [D LaTeX 179]
+  E4c|qwen|merged-empty|correct|ld     +1.066 nominal [+0.031, +2.135] -> t [-0.546, +2.678] (covers), wide x1.31 [-0.288, +2.464] (covers)  cov 0.869
+  E4c|qwen|system-filler|correct|p     +0.074 nominal [+0.004, +0.148] -> t [+0.000, +0.148] (excl), wide x1.07 [-0.001, +0.153] (covers)  cov 0.931
+  E4c|qwen|system-empty|correct|ld     +1.212 nominal [+0.060, +2.505] -> t [-0.723, +3.146] (covers), wide x1.33 [-0.318, +2.929] (covers)  cov 0.876
+  E4c|qwen|system-empty|correct|sig    +0.059 nominal [+0.006, +0.120] -> t [-0.009, +0.127] (covers), wide x1.10 [+0.001, +0.126] (excl)  cov 0.931
+  E4c|llama|user-merged|bug|ld         -0.292 nominal [-0.516, -0.067] -> t [-0.617, +0.033] (covers), wide x1.22 [-0.566, -0.017] (excl)  cov 0.896  [reg e4b; D LaTeX 182 (material gap)]
+  E4c|llama|user-system|bug|ld         -0.369 nominal [-0.694, -0.078] -> t [-0.828, +0.090] (covers), wide x1.27 [-0.783, +0.002] (covers)  cov 0.889  [reg e4c; D table]
+  E4c|llama|user-filler|bug|p          -0.082 nominal [-0.165, -0.016] -> t [-0.167, +0.003] (covers), wide x1.07 [-0.171, -0.012] (excl)  cov 0.934
+  E4c|llama|user-filler|bmc|p          -0.074 nominal [-0.160, -0.008] -> t [-0.161, +0.013] (covers), wide x1.11 [-0.170, -0.001] (excl)  cov 0.924
+  E4c|llama|own-merged|bmc|ld          +0.246 nominal [+0.047, +0.470] -> t [-0.096, +0.587] (covers), wide x1.30 [-0.013, +0.538] (covers)  cov 0.878  [reg e4b]
+  E4c|llama|own-system|bug|sig         +0.026 nominal [+0.001, +0.056] -> t [-0.022, +0.073] (covers), wide x1.47 [-0.011, +0.071] (covers)  cov 0.853
+  E4c|llama|own-system|bmc|sig         +0.019 nominal [+0.002, +0.041] -> t [-0.005, +0.043] (covers), wide x1.17 [-0.001, +0.044] (covers)  cov 0.913
+  E4c|llama|own-filler|bug|ld          -0.801 nominal [-1.439, -0.233] -> t [-2.030, +0.429] (covers), wide x1.61 [-1.826, +0.111] (covers)  cov 0.833  [reg e4c; HL E4c; D table, LaTeX 171-172 (reversal, Holm)]
+  E4c|llama|own-filler|correct|sig     -0.025 nominal [-0.048, -0.005] -> t [-0.067, +0.017] (covers), wide x1.57 [-0.061, +0.007] (covers)  cov 0.832  [D LaTeX 179]
+  E4c|llama|own-empty|bug|sig          +0.072 nominal [+0.016, +0.124] -> t [-0.026, +0.170] (covers), wide x1.45 [-0.009, +0.147] (covers)  cov 0.859
+  E4c|llama|merged-filler|bug|sig      -0.030 nominal [-0.057, -0.002] -> t [-0.067, +0.006] (covers), wide x1.19 [-0.062, +0.004] (covers)  cov 0.910
+  E4c|llama|merged-empty|correct|sig   +0.017 nominal [+0.001, +0.035] -> t [-0.001, +0.035] (covers), wide x1.08 [-0.000, +0.036] (covers)  cov 0.931
+  E4c|llama|merged-empty|bmc|ld        +0.232 nominal [+0.054, +0.424] -> t [-0.044, +0.509] (covers), wide x1.27 [+0.006, +0.476] (excl)  cov 0.886
+  E4c|llama|system-filler|bug|ld       -0.980 nominal [-1.526, -0.437] -> t [-2.113, +0.153] (covers), wide x1.57 [-1.837, -0.128] (excl)  cov 0.833
+  E4c|llama|system-filler|correct|sig  -0.032 nominal [-0.054, -0.008] -> t [-0.072, +0.009] (covers), wide x1.52 [-0.066, +0.004] (covers)  cov 0.843
+  E4c|llama|system-empty|bug|sig       +0.046 nominal [+0.005, +0.087] -> t [-0.015, +0.108] (covers), wide x1.20 [-0.003, +0.095] (covers)  cov 0.883
+  E6|qwen|own-user|correct|ld          -0.915 nominal [-1.684, -0.150] -> t [-2.093, +0.263] (covers), wide x1.41 [-1.999, +0.163] (covers)  cov 0.858  [reg e6; HL E6; D]
+
+== 4. Ratio designs (fraction restored/removed; Paper D decomposition) ==
+  E7|role@10|real              task   +0.640 [+0.523, +0.747]  num sd t/w/e 2.36/0.70/1.11  cov obs mom 0.847 (0.083/0.071) zero 0.939 up80 0.671; null mom 0.726; t(two-way) 0.928; k95 1.37  t [+0.482, +0.797]  wide [+0.480, +0.787]
+  E7|role@10|real-rand         task   +0.486 [+0.358, +0.604]  num sd t/w/e 2.26/0.66/1.02  cov obs mom 0.814 (0.087/0.099) zero 0.936 up80 0.601; null mom 0.697; t(two-way) 0.929; k95 1.53  t [+0.290, +0.683]  wide [+0.290, +0.666]
+  E7|code@19|real              task   +0.692 [+0.584, +0.830]  num sd t/w/e 2.24/0.14/0.92  cov obs mom 0.667 (0.158/0.175) zero 0.945 up80 0.389; null mom 0.924; t(two-way) 0.923; k95 1.99  t [+0.330, +1.054]  wide [+0.476, +0.968]
+  E7|code@19|real-rand         task   +0.628 [+0.512, +0.781]  num sd t/w/e 2.17/0.10/0.87  cov obs mom 0.715 (0.129/0.156) zero 0.937 up80 0.469; null mom 0.923; t(two-way) 0.920; k95 1.79  t [+0.317, +0.939]  wide [+0.420, +0.901]
+  E7|later@22|real             task   +0.746 [+0.683, +0.788]  num sd t/w/e 2.84/0.67/1.46  cov obs mom 0.833 (0.082/0.086) zero 0.942 up80 0.605; null mom 0.779; t(two-way) 0.932; k95 1.38  t [+0.668, +0.824]  wide [+0.659, +0.804]
+  E7|later@22|real-placebo     task   +0.743 [+0.680, +0.786]  num sd t/w/e 1.81/1.89/4.06  cov obs mom 0.477 (0.268/0.255) zero 0.937 up80 0.268; null mom 0.436; t(two-way) 0.888; k95 2.74  t [-0.426, +1.912]  wide [+0.570, +0.860]
+  E7b|rev_role@16|real         task   +0.594 [+0.476, +0.768]  num sd t/w/e 0.81/0.00/0.59  cov obs mom 0.762 (0.131/0.107) zero 0.937 up80 0.498; null mom 0.937; t(two-way) 0.932; k95 1.59  t [+0.311, +0.876]  wide [+0.407, +0.871]
+  E7b|rev_role@16|real-rand    task   +0.438 [+0.349, +0.572]  num sd t/w/e 0.60/0.00/0.40  cov obs mom 0.750 (0.125/0.126) zero 0.951 up80 0.498; null mom 0.942; t(two-way) 0.919; k95 1.64  t [+0.213, +0.663]  wide [+0.293, +0.658]
+  E7b|rev_role@19|real         task   +0.233 [+0.184, +0.306]  num sd t/w/e 0.31/0.05/0.23  cov obs mom 0.839 (0.078/0.083) zero 0.953 up80 0.652; null mom 0.856; t(two-way) 0.923; k95 1.37  t [+0.140, +0.327]  wide [+0.166, +0.333]
+  E7b|rev_role@19|real-rand    task   +0.176 [+0.133, +0.236]  num sd t/w/e 0.35/0.04/0.16  cov obs mom 0.810 (0.096/0.094) zero 0.959 up80 0.564; null mom 0.915; t(two-way) 0.923; k95 1.49  t [+0.090, +0.262]  wide [+0.112, +0.265]
+  E7b|rev_role@22|real         task   +0.146 [+0.114, +0.196]  num sd t/w/e 0.23/0.03/0.15  cov obs mom 0.869 (0.078/0.053) zero 0.941 up80 0.699; null mom 0.879; t(two-way) 0.946; k95 1.27  t [+0.091, +0.202]  wide [+0.105, +0.209]
+  E7b|rev_role@22|real-rand    task   +0.113 [+0.088, +0.151]  num sd t/w/e 0.17/0.02/0.12  cov obs mom 0.854 (0.073/0.072) zero 0.938 up80 0.706; null mom 0.865; t(two-way) 0.936; k95 1.30  t [+0.070, +0.156]  wide [+0.080, +0.162]
+  E7c|rev_role@10|real         task   +0.761 [+0.649, +0.871]  num sd t/w/e 2.58/0.61/1.24  cov obs mom 0.855 (0.075/0.070) zero 0.949 up80 0.647; null mom 0.778; t(two-way) 0.949; k95 1.37  t [+0.596, +0.926]  wide [+0.609, +0.912]
+  E7c|rev_role@10|real-rand    task   +0.812 [+0.696, +0.942]  num sd t/w/e 2.58/0.42/1.17  cov obs mom 0.688 (0.162/0.150) zero 0.925 up80 0.419; null mom 0.862; t(two-way) 0.921; k95 1.97  t [+0.474, +1.150]  wide [+0.584, +1.067]
+  E7c|rev_code@19|real         task   +0.671 [+0.576, +0.793]  num sd t/w/e 2.12/0.08/1.00  cov obs mom 0.697 (0.141/0.162) zero 0.941 up80 0.471; null mom 0.932; t(two-way) 0.917; k95 1.85  t [+0.406, +0.936]  wide [+0.494, +0.897]
+  E7c|rev_code@19|real-rand    task   +0.740 [+0.642, +0.863]  num sd t/w/e 2.11/0.14/0.97  cov obs mom 0.678 (0.169/0.153) zero 0.948 up80 0.446; null mom 0.914; t(two-way) 0.923; k95 1.91  t [+0.438, +1.043]  wide [+0.552, +0.975]
+  E4b|qwen|own-merged/gap      twoway +0.133 [+0.076, +0.201]  num sd t/w/e 3.49/0.50/2.73  cov obs mom 0.941 (0.021/0.038) zero 0.965 up80 0.860; null mom 0.946; t(two-way) 0.941; k95 1.05  t [+0.066, +0.199]  wide [+0.074, +0.205]
+  E4b|qwen|merged-user/gap     twoway +0.033 [-0.024, +0.086]  num sd t/w/e 2.73/0.59/2.42  cov obs mom 0.927 (0.036/0.037) zero 0.965 up80 0.845; null mom 0.923; t(two-way) 0.938; k95 1.11  t [-0.032, +0.098]  wide [-0.030, +0.092]
+  E4b|llama|own-merged/gap     twoway +0.142 [-0.110, +0.388]  num sd t/w/e 0.86/0.42/0.49  cov obs mom 0.826 (0.085/0.089) zero 0.956 up80 0.755; null mom 0.815; t(two-way) 0.918; k95 1.59  t [-0.359, +0.644]  wide [-0.257, +0.532]
+  E4b|llama|merged-user/gap    twoway +0.162 [+0.030, +0.278]  num sd t/w/e 0.66/0.17/0.44  cov obs mom 0.886 (0.056/0.059) zero 0.957 up80 0.809; null mom 0.891; t(two-way) 0.931; k95 1.33  t [-0.019, +0.343]  wide [-0.013, +0.317]
+
+== 5. Baseline-adjusted bug x arm terms (two-way, mean over splits) ==
+  E4c|qwen|own-user      +1.430 cited [+0.65, +2.21]  cov mom 0.909 (0.046/0.045) zero 0.946 up80 0.822; k95 1.14; wide [+0.537, +2.323]; bias of est vs large-N truth +0.001
+  E4c|qwen|system-user   +1.050 cited [+0.37, +1.75]  cov mom 0.907 (0.039/0.055) zero 0.954 up80 0.834; k95 1.14; wide [+0.273, +1.850]; bias of est vs large-N truth -0.021
+  E4c|qwen|own-system    +0.380 cited [+0.09, +0.69]  cov mom 0.935 (0.029/0.036) zero 0.936 up80 0.856; k95 1.08; wide [+0.068, +0.713]; bias of est vs large-N truth +0.000
+  E4c|llama|own-user     +0.048 cited [-0.08, +0.18]  cov mom 0.912 (0.043/0.045) zero 0.964 up80 0.784; k95 1.14; wide [-0.098, +0.199]; bias of est vs large-N truth +0.001
+  E6|qwen|own-user       +1.940 cited [+0.82, +3.11]  cov mom 0.900 (0.056/0.044) zero 0.944 up80 0.848; k95 1.16; wide [+0.639, +3.299]; bias of est vs large-N truth +0.021
+  E6|llama|own-user      +0.213 cited [+0.03, +0.41]  cov mom 0.903 (0.058/0.039) zero 0.940 up80 0.832; k95 1.19; wide [-0.005, +0.448]; bias of est vs large-N truth +0.006
+
+== 6. Part 1: power-script cells recomputed independently (LD two-sided success = CI above 0) ==
+  A|pilot|N71|W3|bug|null: power_script 0.0470, this_check 0.0360, mc_se 0.0042, two_sided_cov_at_null 0.9140
+  A|pilot|N210|W3|bug|null: power_script 0.0770, this_check 0.0750, mc_se 0.0059, two_sided_cov_at_null 0.8525
+  A|E4|N120|W20|bug|half: power_script 0.9540, this_check 0.9715, mc_se 0.0037, two_sided_cov_at_null 0.9470
+  C|pilot|N120|W4|adj|half: power_script 0.5640, this_check 0.6027, mc_se 0.0179, truth_large_n 1.8356, power_script_truth 1.8348
+  E4c_design_own-user_bug_ld_coverage_with_E4_wording_variance: ratio 2.1356, coverage 0.8695
+
+== 7. Paper D Holm family (papers/derived/holm_baselines.json), re-derived ==
+  comparison | est | p_boot -> Holm (reproduced) | k95 | p_wide -> Holm | p_t -> Holm
+  -- qwen|verdict_gaps_bug
+  system-user|share        +0.029  0.10906 -> 1.00000  k 1.00  0.10906 -> 1.00000  0.07044 -> 0.77483
+  system-user|sigma        +0.031  0.00623 -> 0.11837  k 1.00  0.00623 -> 0.11837  0.01441 -> 0.23055
+  merged-user|share        -0.004  0.91819 -> 1.00000  k 1.01  0.91819 -> 1.00000  0.84470 -> 1.00000
+  merged-user|sigma        +0.003  0.86321 -> 1.00000  k 1.01  0.86431 -> 1.00000  0.86669 -> 1.00000
+  empty-user|share         -0.029  0.21480 -> 1.00000  k 1.00  0.21480 -> 1.00000  0.08965 -> 0.89650
+  empty-user|sigma         -0.022  0.22613 -> 1.00000  k 1.00  0.22613 -> 1.00000  0.18784 -> 1.00000
+  filler-user|share        -0.049  0.09632 -> 1.00000  k 1.00  0.09632 -> 1.00000  0.03880 -> 0.50438
+  filler-user|sigma        -0.045  0.05365 -> 0.75110  k 1.00  0.05365 -> 0.75110  0.02664 -> 0.39965
+  merged-system|share      -0.033  0.21497 -> 1.00000  k 1.00  0.21497 -> 1.00000  0.14520 -> 1.00000
+  merged-system|sigma      -0.028  0.20435 -> 1.00000  k 1.00  0.20435 -> 1.00000  0.17744 -> 1.00000
+  empty-system|share       -0.058  0.01313 -> 0.21008  k 1.00  0.01313 -> 0.21008  0.00735 -> 0.12491
+  empty-system|sigma       -0.054  0.01119 -> 0.19023  k 1.00  0.01119 -> 0.19023  0.00687 -> 0.12360
+  filler-system|share      -0.078  0.01030 -> 0.18540  k 1.00  0.01030 -> 0.18540  0.00318 -> 0.06147
+  filler-system|sigma      -0.077  0.00513 -> 0.10260  k 1.00  0.00513 -> 0.10260  0.00307 -> 0.06147
+  empty-merged|share       -0.025  0.19792 -> 1.00000  k 1.00  0.19792 -> 1.00000  0.10926 -> 0.98338
+  empty-merged|sigma       -0.025  0.05727 -> 0.75110  k 1.00  0.05727 -> 0.75110  0.03517 -> 0.49242
+  filler-merged|share      -0.045  0.09825 -> 1.00000  k 1.00  0.09825 -> 1.00000  0.11417 -> 0.98338
+  filler-merged|sigma      -0.048  0.02409 -> 0.36135  k 1.00  0.02409 -> 0.36135  0.04393 -> 0.52718
+  filler-empty|share       -0.021  0.48085 -> 1.00000  k 1.13  0.48085 -> 1.00000  0.40578 -> 1.00000
+  filler-empty|sigma       -0.023  0.22943 -> 1.00000  k 1.20  0.34094 -> 1.00000  0.34662 -> 1.00000
+  -- qwen|ld_own_vs_baseline
+  own-user|ld|bug          +2.714  0.00000 -> 0.00000  k 1.21  0.00000 -> 0.00000  0.00220 -> 0.01978
+  own-system|ld|bug        +0.958  0.00000 -> 0.00000  k 1.16  0.00000 -> 0.00000  0.00506 -> 0.04052
+  own-merged|ld|bug        +2.176  0.00000 -> 0.00000  k 1.06  0.00000 -> 0.00000  0.00051 -> 0.00511
+  own-empty|ld|bug         +3.760  0.00000 -> 0.00000  k 1.34  0.00000 -> 0.00000  0.01254 -> 0.07524  CHANGES
+  own-filler|ld|bug        +4.616  0.00000 -> 0.00000  k 1.30  0.00000 -> 0.00000  0.00817 -> 0.05717  CHANGES
+  own-user|ld|correct      +0.279  0.55425 -> 1.00000  k 1.29  0.65486 -> 1.00000  0.59969 -> 1.00000
+  own-system|ld|correct    +0.143  0.49927 -> 1.00000  k 1.42  0.64228 -> 1.00000  0.57260 -> 1.00000
+  own-merged|ld|correct    +0.288  0.45773 -> 1.00000  k 1.02  0.46478 -> 1.00000  0.46917 -> 1.00000
+  own-empty|ld|correct     +1.354  0.05100 -> 0.25500  k 1.49  0.24481 -> 1.00000  0.22076 -> 1.00000
+  own-filler|ld|correct    +1.543  0.08185 -> 0.32740  k 1.42  0.24230 -> 1.00000  0.23211 -> 1.00000
+  -- llama|verdict_gaps_bug
+  system-user|share        +0.066  0.03168 -> 0.41184  k 1.00  0.03168 -> 0.41184  0.03163 -> 0.44278
+  system-user|sigma        +0.062  0.00005 -> 0.00085  k 1.03  0.00020 -> 0.00340  0.00059 -> 0.01062
+  merged-user|share        +0.086  0.00020 -> 0.00320  k 1.00  0.00020 -> 0.00340  0.00176 -> 0.02810
+  merged-user|sigma        +0.060  0.00000 -> 0.00000  k 1.00  0.00000 -> 0.00000  0.00002 -> 0.00035
+  empty-user|share         +0.045  0.09185 -> 0.91850  k 1.00  0.09185 -> 0.91850  0.06257 -> 0.75089
+  empty-user|sigma         +0.016  0.23457 -> 1.00000  k 1.39  0.42461 -> 1.00000  0.36005 -> 1.00000
+  filler-user|share        +0.082  0.02384 -> 0.33376  k 1.07  0.02933 -> 0.41062  0.05636 -> 0.73264
+  filler-user|sigma        +0.091  0.00000 -> 0.00000  k 1.24  0.00000 -> 0.00000  0.00711 -> 0.10662  CHANGES
+  merged-system|share      +0.021  0.41420 -> 1.00000  k 1.00  0.41420 -> 1.00000  0.32033 -> 1.00000
+  merged-system|sigma      -0.002  0.90314 -> 1.00000  k 1.11  0.91156 -> 1.00000  0.91771 -> 1.00000
+  empty-system|share       -0.021  0.50782 -> 1.00000  k 1.00  0.50782 -> 1.00000  0.41446 -> 1.00000
+  empty-system|sigma       -0.046  0.03269 -> 0.41184  k 1.20  0.07410 -> 0.88920  0.10990 -> 0.98910
+  filler-system|share      +0.016  0.67636 -> 1.00000  k 1.24  0.67636 -> 1.00000  0.61550 -> 1.00000
+  filler-system|sigma      +0.029  0.19977 -> 1.00000  k 1.55  0.41600 -> 1.00000  0.34410 -> 1.00000
+  empty-merged|share       -0.041  0.11993 -> 1.00000  k 1.00  0.11993 -> 1.00000  0.08638 -> 0.95020
+  empty-merged|sigma       -0.044  0.00056 -> 0.00840  k 1.00  0.00057 -> 0.00855  0.00151 -> 0.02559
+  filler-merged|share      -0.004  0.94980 -> 1.00000  k 1.30  0.94980 -> 1.00000  0.89857 -> 1.00000
+  filler-merged|sigma      +0.030  0.04038 -> 0.44418  k 1.19  0.08181 -> 0.89991  0.08798 -> 0.95020
+  filler-empty|share       +0.037  0.21077 -> 1.00000  k 1.06  0.21077 -> 1.00000  0.21728 -> 1.00000
+  filler-empty|sigma       +0.075  0.00000 -> 0.00000  k 1.07  0.00000 -> 0.00000  0.00001 -> 0.00029
+  -- llama|ld_own_vs_baseline
+  own-user|ld|bug          +0.548  0.00226 -> 0.01808  k 1.24  0.01505 -> 0.13545  0.02927 -> 0.26340  CHANGES
+  own-system|ld|bug        +0.179  0.08113 -> 0.56791  k 1.56  0.34699 -> 1.00000  0.27803 -> 1.00000
+  own-merged|ld|bug        +0.256  0.27347 -> 1.00000  k 1.60  0.48878 -> 1.00000  0.40656 -> 1.00000
+  own-empty|ld|bug         +0.467  0.12575 -> 0.75450  k 1.80  0.40749 -> 1.00000  0.28992 -> 1.00000
+  own-filler|ld|bug        -0.801  0.00150 -> 0.01350  k 1.61  0.09836 -> 0.78688  0.12722 -> 1.00000  CHANGES
+  own-user|ld|correct      -0.132  0.44965 -> 1.00000  k 1.31  0.57066 -> 1.00000  0.52846 -> 1.00000
+  own-system|ld|correct    -0.002  0.94346 -> 1.00000  k 1.76  0.95022 -> 1.00000  0.98851 -> 1.00000
+  own-merged|ld|correct    +0.011  0.99245 -> 1.00000  k 1.81  0.99210 -> 1.00000  0.97425 -> 1.00000
+  own-empty|ld|correct     -0.011  0.99468 -> 1.00000  k 1.87  0.99046 -> 1.00000  0.97991 -> 1.00000
+  own-filler|ld|correct    -1.767  0.00000 -> 0.00000  k 1.79  0.00001 -> 0.00010  0.02289 -> 0.22889  CHANGES

@@ -1,0 +1,10 @@
+# reader model: claude-opus-5-5
+ORDER: D A B C
+A: NO
+B: NO
+C: NO
+D: NO
+A: CLEAR
+B: CLEAR
+C: CLEAR
+D: CLEAR

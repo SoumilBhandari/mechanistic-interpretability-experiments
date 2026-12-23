@@ -8,6 +8,7 @@ Created 2026-12-22 from INEFFICIENCIES.md E1. F1 took 4 ruling batches in one da
 - Atomic writes (temp file, then rename). Never read and write a file in the same expression.
 - Never print LD from real-model outputs. Never execute model output except through an existing sandboxed path.
 - Frozen files (preregs' freeze sections) are never edited. If a change is unavoidable, stop and report.
+- Never write papers/ paths (drafts, reviews, scripts, derived files, keys) or paper titles into PUBLIC files (results/, docs, logs, registry). Refer to them as "a private review file", "a private paper draft", etc. (advisor 2026-12-23).
 
 ## 2. Spec
 - The prereg or card, with every ruling batch to date (file + section names).

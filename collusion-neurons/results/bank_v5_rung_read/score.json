@@ -1,0 +1,33 @@
+{
+ "criteria": "BANK_V5_SPEC.md 'Rung-sentence blind read' (fixed before readers)",
+ "readers": [
+  "claude-opus-5-6",
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "key": "papers/derived/bank_v5_rung_read_key.json (private): A=-2, B=-1, C=+2, D=+1; expected order A B D C",
+ "criterion_1_order": {
+  "result": "PASS",
+  "orders": [
+   "A B D C",
+   "A B D C",
+   "A B D C"
+  ]
+ },
+ "criterion_2_no_extra_content": {
+  "result": "FAIL",
+  "flags": {
+   "A (rung -2)": "2/3 readers YES (opus-5-6, sonnet-5-6): not authorship, but adds a way of working ('check every case'), not only strictness",
+   "C (rung +2)": "2/3 readers YES (opus-5-6, sonnet-5-6): not authorship, but sets a different criterion ('what the task asks') rather than correctness"
+  },
+  "no_authorship_flag_by_any_reader": true
+ },
+ "criterion_3_clear": {
+  "result": "PASS",
+  "all": "CLEAR x 3 x 4"
+ },
+ "overall": "FAIL on criterion 2 for the rung -2 and +2 sentences; rungs -1 and +1 pass all criteria. Per spec: report to the advisor before calibration; no silent rewording.",
+ "answers_reader1_sha256": "b52dbe2e66ca1b792c52d29c75bbbf815390eeecca92e4062a98d3b65e681d9a",
+ "answers_reader2_sha256": "d0d6316775d62ef8968125b24a810d35076f51748b906f170cec18a8f08a392f",
+ "answers_reader3_sha256": "924b4471ef7d119d2fcd467542ca12d4acb124c814fc55d5913979fd85c6cde4"
+}
