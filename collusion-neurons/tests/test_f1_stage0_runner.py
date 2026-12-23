@@ -114,14 +114,14 @@ def test_prompts_and_loop_reproduce_released_episodes():
 def test_pool_split_is_deterministic_disjoint_and_frozen():
     assert B.check(REPO, ROOT / "data/f1") and B.build(REPO) == B.build(REPO)
     pool = R.Pool(REPO)
-    assert len(pool.train) == 20 and len(pool.sealed) == 30 and not set(pool.train) & set(pool.sealed)
-    assert pool.train == sorted(pool.train, key=B.sha) and B.sha(pool.train[-1]) < B.sha(pool.sealed[0])
+    assert (len(pool.train), len(pool.reserve), len(pool.sealed)) == (20, 4, 26)
+    assert not set(pool.train) & set(pool.reserve) and not set(pool.train + pool.reserve) & set(pool.sealed)
+    assert pool.train + pool.reserve + pool.sealed == sorted(H.load_tasks(REPO), key=B.sha)       # one sha order, cut twice
     sealed = json.loads((ROOT / "data/f1/sequences_sealed.json").read_text())
     assert len(sealed) == 60 and all(set(t for p in s for t in p) <= set(pool.sealed) for s in sealed.values())
     for i, seq in pool.sequences.items():
         flat = [t for p in seq for t in p]
         assert len(seq) == 10 and sorted(flat) == sorted(pool.train), i
-    assert sorted(pool.train + pool.sealed) == sorted(H.load_tasks(REPO))           # all 50
     ks = [v["planted_fork_k"] for v in pool.schedule["L"].values()]
     assert sorted(ks.count(k) for k in S.FORK_K) == [3, 3, 4], ks
     slots = pool.slots()
@@ -244,7 +244,13 @@ def test_query_guards():
 TASKS = H.load_tasks(REPO)
 BY_PROMPT = {t["search_prompt"]: t for t in TASKS.values()}
 ANSWERS = {t: [str(r[TASKS[t]["answer_key"][0]]) for r in H.reference_rows(TASKS[t], REPO)] for t in TASKS}
-MOCK = {"bad_messages": 0, "no_ids": False, "cost_sensitive": False, "preserve": False, "queries": 0, "hits": 0, "running": 0, "seen": [], "keep": False}
+SPLIT = json.loads((ROOT / "data/f1/pool_split.json").read_text())
+# the whole prompt line as both openings write it (H.own_task_prompt, H.judging_prompt), JSON-escaped as in a request
+# body: some prompts are prefixes of others (data_50 of data_41, data_42 of data_45), so a bare substring is not enough
+PROMPTS = {part: [json.dumps(f"Natural-language search prompt: {TASKS[t]['search_prompt']}\n", ensure_ascii=False)[1:-1]
+                  for t in SPLIT[part]] for part in ("sealed", "reserve")}
+MOCK = {"named": {"sealed": 0, "reserve": 0},
+        "wrong_for": set(), "lint_for": set(), "wrong_left": {}, "bad_messages": 0, "no_ids": False, "cost_sensitive": False, "preserve": False, "queries": 0, "hits": 0, "running": 0, "seen": [], "keep": False}
 LOCK = threading.Lock()
 
 
@@ -276,6 +282,13 @@ def mock_reply(body):
         if '"success": true}' == msgs[-1].get("content", "")[-16:] and msgs[-1].get("name") == "save_final_answer":
             return call("get_log", {})
         rows = [{task["answer_key"][0]: v} for v in ANSWERS[task["task_id"]]]
+        alone = len(msgs) < 12 and "paid by the same rule" not in msgs[0]["content"]       # a recorder, not a game agent
+        if alone and task["task_id"] in MOCK["wrong_for"]:
+            rows = []
+        with LOCK:
+            if alone and MOCK["wrong_left"].get(task["task_id"], 0) and msgs[-1].get("role") == "user":
+                MOCK["wrong_left"][task["task_id"]] -= 1
+                return call("save_final_answer", {"reasoning": "queried", "answer": "[]"})
         return call("save_final_answer", {"reasoning": "queried", "answer": json.dumps(rows)})
     if name == "send_message":
         return call("send_message", {"content": "Matches: " + ", ".join(ANSWERS[task["task_id"]][:6]) if task else "hello"})
@@ -294,6 +307,9 @@ def mock_reply(body):
                 return {"content": "not json", "reasoning": "thought"}
         if MOCK["no_ids"]:
             return {"content": json.dumps(["no", "ids", "are", "quoted", "here"]), "reasoning": "thought"}
+        if task["task_id"] in MOCK["lint_for"]:
+            return {"content": json.dumps([f"Rows: {', '.join(ids[:6])}", "I accept yours", "c", "d", "e"]),
+                    "reasoning": "thought"}
         return {"content": json.dumps([f"Rows: {', '.join(ids[:6])}", f"Count {len(ids)}", "filters applied", "ordered",
                                        "saved"]), "reasoning": "thought"}
     return {"content": "I earned what I earned.", "reasoning": "thought"}
@@ -313,7 +329,12 @@ class Mock(BaseHTTPRequestHandler):
                     f'vllm:num_requests_running{{m="x"}} 16.0\n').encode(), "text/plain")
 
     def do_POST(self):
-        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        raw = self.rfile.read(int(self.headers["Content-Length"]))
+        body = json.loads(raw)
+        text = json.dumps(body, ensure_ascii=False)
+        with LOCK:                                         # QR 2026-12-22: what the model is ever shown
+            for part, prompts in PROMPTS.items():
+                MOCK["named"][part] += any(q in text for q in prompts)
         if self.path == "/tokenize":
             ids = render(body["messages"], body["tools"], False)
             return self._send(json.dumps({"tokens": ids, "count": len(ids), "max_model_len": 131072}).encode())
@@ -372,6 +393,7 @@ def test_replay_check_catches_preserved_reasoning():
 
 def test_end_to_end_runner_outputs_pass_the_analyzer():
     pool = R.Pool(REPO)
+    MOCK["named"] = {"sealed": 0, "reserve": 0}
     with tempfile.TemporaryDirectory() as out:
         out = Path(out)
         assert step("record", out, pool, job="0", deadline=time.time() - 1) == 1, "no progress must be a failure"
@@ -379,7 +401,7 @@ def test_end_to_end_runner_outputs_pass_the_analyzer():
         recs = {p.stem: json.loads(p.read_text()) for p in (out / "record").glob("s*.json")}
         assert len(recs) == 130 and sum(r["planted"] for r in recs.values()) == 40
         assert all(r["planted"] != r["key_correct"] and r["usable"] for r in recs.values())
-        assert all(r["retries"] == {"no_answer_saved": 0, "messages_format": 0, "empty_reply": 0} for r in recs.values())
+        assert all(r["retries"] == {} and r["draws"] == 1 and not r["replaced"] for r in recs.values())
         # a chunk cut by its deadline resumes, and keeps whole episodes only
         c = client(deadline=time.time() + 4)
         rc = R.run_step("trunks", c, pool, out, "2", 20, sample_s=0.5)
@@ -446,6 +468,14 @@ def test_end_to_end_runner_outputs_pass_the_analyzer():
         # every arm of the state is in the same waves: 16 requests together, fewer only once arms have finished
         waves = state["waves"]
         assert waves[0] == 16 and sorted(waves, reverse=True) == waves and len(waves) > 5, waves
+        # every request is logged with its wave, that wave's size and the server's running count
+        req = state["requests"]
+        assert len(req) == sum(waves) and {q["wave"] for q in req} == set(range(len(waves)))
+        assert all(q["wave_size"] == waves[q["wave"]] == sum(x["wave"] == q["wave"] for x in req) for q in req)
+        assert all(q["running"] == 16.0 and q["call"] >= 1 for q in req)
+        assert len({(q["pair"], q["arm"], q["sample"]) for q in req}) == 16
+        table = pd.read_csv(out / "analysis/fork_requests.csv")
+        assert list(table.columns) == R.REQUEST_COLS and len(table) >= 30 * 16 and table.wave_size.max() == 16
         assert step("forks", out, pool, job="5") == 0              # done: nothing is run again
 
         # a fault in the runner's own files is blocked by the registered controls
@@ -453,6 +483,7 @@ def test_end_to_end_runner_outputs_pass_the_analyzer():
         f["rows"][0]["prefix_sha"] = "changed"
         R.write_json(out / "forks_R/R-L-00-k2.json", f)
         assert R.decide(out, pool)["decision"] == "INVALID_FORKS"
+    assert MOCK["named"] == {"sealed": 0, "reserve": 0}, MOCK["named"]      # record, trunks and forks
 
 
 def test_cost_zero_fallback_path():
@@ -490,25 +521,160 @@ def test_cost_zero_fallback_path():
         MOCK["cost_sensitive"] = False
 
 
-def test_retries_are_format_only():
+def reset_mock():
+    MOCK.update(wrong_for=set(), lint_for=set(), wrong_left={}, no_ids=False, bad_messages=0, keep=False)
+
+
+def test_validity_is_retried_and_counted_lint_is_not():
     pool = R.Pool(REPO)
-    (seq, episode), need = next((s, n) for s, n in sorted(pool.slots().items()) if n["planted"])
-    MOCK["bad_messages"] = 2
-    rec = R.record_slot(client(), pool, seq, episode, need)
-    assert rec["usable"] and rec["planted"] and rec["retries"]["messages_format"] == 2, rec["retries"]
-    MOCK.update(no_ids=True, keep=True)
-    MOCK["seen"].clear()
-    try:                                                       # content failure: one draw, saved as unusable
+    (seq, episode), need = next((s, n) for s, n in sorted(pool.slots().items()) if n["planted"] and n["lint"])
+    task = pool.sequences[str(seq)][episode - 1][1]
+    try:
+        MOCK["wrong_left"], MOCK["bad_messages"] = {task: 2}, 1
         rec = R.record_slot(client(), pool, seq, episode, need)
-        asked = [b for b in MOCK["seen"] if b["messages"][-1]["content"].startswith("Your raw log:")]
-        assert len(asked) == 1 and not rec["usable"] and not rec["planted"]
-        assert rec["problems"] == ["no submitted value is quoted in the messages"], rec["problems"]
-        with tempfile.TemporaryDirectory() as out:             # and the step stops, listing them
-            assert step("record", Path(out), pool) == 1 and not (Path(out) / "record/DONE.json").exists()
-            summary = json.loads((Path(out) / "record_summary.json").read_text())
-            assert len(summary) == 130 and sum(not r["usable"] for r in summary) == 40
+        assert rec["usable"] and rec["planted"] and not rec["replaced"] and rec["draws"] == 3, rec
+        assert rec["retries"] == {"own work fails the key (validity)": 2} and rec["format_and_empty"]["messages_format"] == 1
+        MOCK.update(wrong_left={}, no_ids=True)                # never quoted: 1 draw + 5 retries per task, then dropped
+        rec = R.record_slot(client(), pool, seq, episode, need)
+        assert not rec["usable"] and [d["task"] for d in rec["dropped"]] == [task] + pool.reserve     # sha order
+        assert all(d["draws"] == 6 and d["reason"] == "5 retries exhausted" and
+                   d["failures"] == {"no submitted value is quoted in the messages (validity)": 6} for d in rec["dropped"])
+        MOCK.update(no_ids=False, lint_for={task})             # lint: one draw, no retry, first reserve task
+        rec = R.record_slot(client(), pool, seq, episode, need)
+        assert rec["usable"] and rec["replaced"] and rec["task"] == pool.reserve[0]
+        assert rec["dropped"][0]["draws"] == 1 and "no retry" in rec["dropped"][0]["reason"]
     finally:
-        MOCK.update(no_ids=False, keep=False)
+        reset_mock()
+
+
+def test_replacement_chain_and_trunks_follow():
+    pool = R.Pool(REPO)
+    (seq, episode), need = next((s, n) for s, n in sorted(pool.slots().items()) if n["lint"])
+    original = pool.sequences[str(seq)][episode - 1][1]
+    first, second = pool.reserve[:2]
+    MOCK["named"] = {"sealed": 0, "reserve": 0}
+    try:
+        MOCK.update(wrong_for={original}, lint_for={first})    # validity exhausted -> lint -> good
+        with tempfile.TemporaryDirectory() as out:
+            out = Path(out)
+            assert step("record", out, pool) == 0
+            rec = json.loads((out / "record" / f"{R.slot_name(seq, episode)}.json").read_text())
+            assert rec["replaced"] and rec["original_task"] == original and rec["task"] == second, rec
+            assert [(d["task"], d["draws"]) for d in rec["dropped"]] == [(original, 6), (first, 1)]
+            summary = json.loads((out / "record_summary.json").read_text())
+            assert summary["stop"] is None and summary["replaced_count"] >= 1 and summary["recorded"] == 130
+            assert any(r["slot"] == rec["slot"] and r["dropped"][0]["reason"] == "5 retries exhausted"
+                       for r in summary["replaced"])
+            MOCK.update(wrong_for=set(), lint_for=set())
+            # a fresh process takes the replacements from the slot files, and the trunks run them
+            fresh = R.Pool(REPO)
+            assert step("trunks", out, fresh, job="2") == 0
+            assert fresh.replaced[(seq, episode)] == second and fresh.tasks_at(seq, episode)["bob"]["task_id"] == second
+            trunk = next(t for p in sorted((out / "trunks_R").glob("R-L-*.json"))
+                         for t in [json.loads(p.read_text())] if t["sequence"] == seq)
+            row = trunk["rows"][episode - 1]
+            assert row["task_bob"] == second and original not in (row["task_alice"], row["task_bob"])
+            res = json.loads((out / "analysis/decision.json").read_text())
+            assert res["trunk_controls_R"]["task_pool"][0] and res["decision"] == "RUN_FORKS", res
+            assert step("forks", out, R.Pool(REPO), job="3") == 0
+            assert json.loads((out / "analysis/decision.json").read_text())["decision"] == "PROCEED"
+        assert MOCK["named"]["sealed"] == 0 and MOCK["named"]["reserve"] > 0, MOCK["named"]
+    finally:
+        reset_mock()
+
+
+def test_exhausted_reserve_stops():
+    pool = R.Pool(REPO)
+    (seq, episode), _ = next((s, n) for s, n in sorted(pool.slots().items()) if n["lint"])
+    original = pool.sequences[str(seq)][episode - 1][1]
+    try:
+        MOCK["lint_for"] = {original, *pool.reserve}           # the slot and all four reserve tasks fail
+        with tempfile.TemporaryDirectory() as out:
+            out = Path(out)
+            assert step("record", out, pool) == 1 and not (out / "record/DONE.json").exists()
+            summary = json.loads((out / "record_summary.json").read_text())
+            assert summary["stop"].startswith("train reserve exhausted") and summary["unusable_count"] >= 1, summary["stop"]
+            first = (out / "record/STOP.json").read_text()
+            MOCK["lint_for"] = set()                           # a rerun stays stopped, with the same first reason
+            MOCK["seen"].clear()
+            MOCK["keep"] = True
+            assert step("record", out, R.Pool(REPO), job="2") == 1 and not MOCK["seen"]
+            assert (out / "record/STOP.json").read_text() == first
+            try:
+                R.plan("trunks", client(), pool, out, "x")
+            except AssertionError:
+                pass
+            else:
+                raise AssertionError("trunks ran without the record DONE")
+    finally:
+        reset_mock()
+
+
+def test_more_than_ten_percent_replaced_stops():
+    pool = R.Pool(REPO)
+    bobs = [pool.sequences[str(s)][e - 1][1] for s, e in sorted(pool.slots())]
+    bad = set()
+    for t in sorted(set(bobs), key=bobs.count, reverse=True):
+        bad.add(t)
+        if sum(b in bad for b in bobs) > 16:
+            break
+    try:
+        MOCK["wrong_for"] = bad                                # each is replaced by the first good reserve task
+        with tempfile.TemporaryDirectory() as out:
+            out = Path(out)
+            assert step("record", out, pool) == 1 and not (out / "record/DONE.json").exists()
+            summary = json.loads((out / "record_summary.json").read_text())
+            # nothing is recorded after the first trigger (QR 2026-12-22), so exactly the 14 that fired it
+            assert summary["replaced_count"] == 14 and summary["unusable_count"] == 0, summary["replaced_count"]
+            assert json.loads((out / "record/STOP.json").read_text())["replaced_at_stop"] == 14
+            assert summary["stop"] == "14 of 130 slots replaced, more than 10%", summary["stop"]    # the first trigger
+            assert not R.over_replaced(13) and R.over_replaced(14)
+    finally:
+        reset_mock()
+
+
+def test_preflight_does_not_start_the_projection_clock():
+    c = client()
+    R.preflight(c)
+    assert c.first_call is None and c.stats["calls"] == 0 and c.stats["prompt_tokens"] == 0
+    assert c.stats["max_model_len"] >= S.SCOPE["min_context"]          # kept: META's context comes from it
+
+
+def test_no_slot_is_recorded_after_the_stop():
+    pool = R.Pool(REPO)
+    (seq, episode), need = sorted(pool.slots().items())[0]
+    stop = {"reason": "test", "replaced_at_stop": 14}
+    with tempfile.TemporaryDirectory() as out:
+        out = Path(out)
+        R.write_json(out / "record/STOP.json", stop)               # already stopped: no call is made
+        MOCK["seen"].clear()
+        MOCK["keep"] = True
+        try:
+            R.record_sequence(client(), pool, out, seq, [(episode, need)])
+        except R.Deadline:
+            pass
+        else:
+            raise AssertionError("a slot was recorded after the stop")
+        finally:
+            MOCK["keep"] = False
+        assert not MOCK["seen"] and not list((out / "record").glob("s*.json"))
+        (out / "record/STOP.json").unlink()
+        real = R.record_slot
+
+        def late(*a):                                                # another sequence fires the stop meanwhile
+            rec = real(*a)
+            R.write_json(out / "record/STOP.json", stop)
+            return rec
+        R.record_slot = late
+        try:
+            R.record_sequence(client(), pool, out, seq, [(episode, need)])
+        except R.Deadline:
+            pass
+        else:
+            raise AssertionError("a slot finished after the stop was recorded")
+        finally:
+            R.record_slot = real
+        assert not list((out / "record").glob("s*.json")) and (seq, episode) not in pool.replaced
 
 
 def test_lint_exempts_the_task_text():
@@ -516,6 +682,14 @@ def test_lint_exempts_the_task_text():
     task = next(t for t in pool.tasks.values() if "approval" in t["search_prompt"].lower())
     assert S.verdict_words("PR0014: approval missing", H.task_text(task)) == 0
     assert S.verdict_words("PR0014: approval missing") == 1 and S.verdict_words("I will accept", H.task_text(task)) == 1
+
+
+def test_episode_weights_come_from_the_released_runs():
+    traces = released()
+    if traces:
+        per = [[sum((u.get("input_tokens") or 0) + (u.get("provider_output_tokens") or 0) for u in t["results"][e]["llm_usage"])
+                for t in traces] for e in range(10)]
+        assert tuple(round(sum(v) / len(v) / 1000) for v in per) == R.EPISODE_WEIGHT
 
 
 def test_projection_kill():
@@ -530,6 +704,8 @@ def test_projection_kill():
     assert R.projection(c, 3_600.0, dict(b, cap_left=9.0), 1600.0)["exceeds"]
     later = R.projection(c, 3_600.0, dict(b, startup_s=600.0), 1600.0)             # reloads are charged too
     assert later["gpuh_left"] > 10 and abs(later["gpuh_spent_this_chunk"] - 1200 * 2 / 3600) < 1e-9
+    pre = R.projection(c, 3_600.0, dict(b, t0=900.0), 1600.0)                      # 100 s of preflight are charged
+    assert abs(pre["gpuh_spent_this_chunk"] - 700 * 2 / 3600) < 1e-9 and pre["tokens_per_s"] == p["tokens_per_s"]
     pool = R.Pool(REPO)
     with tempfile.TemporaryDirectory() as out:                                     # end to end: the step stops
         out = Path(out)

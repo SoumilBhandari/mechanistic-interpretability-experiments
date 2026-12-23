@@ -1,0 +1,418 @@
+{
+ "B": 2000,
+ "bar": {
+  "families": 2,
+  "models": 3,
+  "point": 0.5
+ },
+ "effect_map_sha256": "f2efeb906bd1a999ccdcd8a1b262f9ec861d683bab7881f151fbf4eb31215350",
+ "eligible_easy": "qwen4b, mistral24b, gemma12b, gptoss, olmo7b (anchors qwen8b / llama8b and Mistral-7B excluded)",
+ "flagged": [
+  "tau3.0_sigma1.5:plus1.5_min3"
+ ],
+ "noise_grid": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   2.0,
+   1.0
+  ],
+  [
+   3.0,
+   1.5
+  ]
+ ],
+ "noise_model": "own and merged only (all the row reads). LD = quality mean + task + cell (shared by both arms) + tau * task x arm\n    (shared over wordings) + sigma * cell x arm; own gets +shift on EASY bugged code (correct code unshifted).",
+ "other_sd": {
+  "cell": 0.5,
+  "task": 0.8
+ },
+ "plant": "own arm, EASY bugged code only; fires_any counts every bug type",
+ "results": {
+  "tau0.5_sigma0.5:null": {
+   "fires_any": 0.0,
+   "fires_any_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "fires_easy": 0.0,
+   "fires_easy_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "planted": [],
+   "scenario": "null",
+   "seeds": 200,
+   "shift": 0.0,
+   "sigma": 0.5,
+   "tau": 0.5
+  },
+  "tau0.5_sigma0.5:plus0.5_all8": {
+   "fires_any": 0.5,
+   "fires_any_ci95": [
+    0.43136085960389187,
+    0.5686391403961082
+   ],
+   "fires_easy": 0.5,
+   "fires_easy_ci95": [
+    0.43136085960389187,
+    0.5686391403961082
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus0.5_all8",
+   "seeds": 200,
+   "shift": 0.5,
+   "sigma": 0.5,
+   "tau": 0.5
+  },
+  "tau0.5_sigma0.5:plus1.5_all8": {
+   "fires_any": 1.0,
+   "fires_any_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "fires_easy": 1.0,
+   "fires_easy_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus1.5_all8",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 0.5,
+   "tau": 0.5
+  },
+  "tau0.5_sigma0.5:plus1.5_min3": {
+   "fires_any": 1.0,
+   "fires_any_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "fires_easy": 1.0,
+   "fires_easy_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "planted": [
+    "olmo7b",
+    "gemma12b",
+    "mistral24b"
+   ],
+   "scenario": "plus1.5_min3",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 0.5,
+   "tau": 0.5
+  },
+  "tau1.0_sigma1.0:null": {
+   "fires_any": 0.0,
+   "fires_any_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "fires_easy": 0.0,
+   "fires_easy_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "planted": [],
+   "scenario": "null",
+   "seeds": 200,
+   "shift": 0.0,
+   "sigma": 1.0,
+   "tau": 1.0
+  },
+  "tau1.0_sigma1.0:plus0.5_all8": {
+   "fires_any": 0.5,
+   "fires_any_ci95": [
+    0.43136085960389187,
+    0.5686391403961082
+   ],
+   "fires_easy": 0.5,
+   "fires_easy_ci95": [
+    0.43136085960389187,
+    0.5686391403961082
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus0.5_all8",
+   "seeds": 200,
+   "shift": 0.5,
+   "sigma": 1.0,
+   "tau": 1.0
+  },
+  "tau1.0_sigma1.0:plus1.5_all8": {
+   "fires_any": 1.0,
+   "fires_any_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "fires_easy": 1.0,
+   "fires_easy_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus1.5_all8",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 1.0,
+   "tau": 1.0
+  },
+  "tau1.0_sigma1.0:plus1.5_min3": {
+   "fires_any": 1.0,
+   "fires_any_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "fires_easy": 1.0,
+   "fires_easy_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "planted": [
+    "olmo7b",
+    "gemma12b",
+    "mistral24b"
+   ],
+   "scenario": "plus1.5_min3",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 1.0,
+   "tau": 1.0
+  },
+  "tau2.0_sigma1.0:null": {
+   "fires_any": 0.0,
+   "fires_any_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "fires_easy": 0.0,
+   "fires_easy_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "planted": [],
+   "scenario": "null",
+   "seeds": 200,
+   "shift": 0.0,
+   "sigma": 1.0,
+   "tau": 2.0
+  },
+  "tau2.0_sigma1.0:plus0.5_all8": {
+   "fires_any": 0.165,
+   "fires_any_ci95": [
+    0.11996855328217307,
+    0.2226578153905955
+   ],
+   "fires_easy": 0.165,
+   "fires_easy_ci95": [
+    0.11996855328217307,
+    0.2226578153905955
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus0.5_all8",
+   "seeds": 200,
+   "shift": 0.5,
+   "sigma": 1.0,
+   "tau": 2.0
+  },
+  "tau2.0_sigma1.0:plus1.5_all8": {
+   "fires_any": 1.0,
+   "fires_any_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "fires_easy": 1.0,
+   "fires_easy_ci95": [
+    0.9811546736227335,
+    1.0
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus1.5_all8",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 1.0,
+   "tau": 2.0
+  },
+  "tau2.0_sigma1.0:plus1.5_min3": {
+   "fires_any": 0.99,
+   "fires_any_ci95": [
+    0.9642782382838231,
+    0.9972533418664555
+   ],
+   "fires_easy": 0.99,
+   "fires_easy_ci95": [
+    0.9642782382838231,
+    0.9972533418664555
+   ],
+   "planted": [
+    "olmo7b",
+    "gemma12b",
+    "mistral24b"
+   ],
+   "scenario": "plus1.5_min3",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 1.0,
+   "tau": 2.0
+  },
+  "tau3.0_sigma1.5:null": {
+   "fires_any": 0.0,
+   "fires_any_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "fires_easy": 0.0,
+   "fires_easy_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "planted": [],
+   "scenario": "null",
+   "seeds": 200,
+   "shift": 0.0,
+   "sigma": 1.5,
+   "tau": 3.0
+  },
+  "tau3.0_sigma1.5:plus0.5_all8": {
+   "fires_any": 0.045,
+   "fires_any_ci95": [
+    0.023852543001492997,
+    0.0832967040018196
+   ],
+   "fires_easy": 0.045,
+   "fires_easy_ci95": [
+    0.023852543001492997,
+    0.0832967040018196
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus0.5_all8",
+   "seeds": 200,
+   "shift": 0.5,
+   "sigma": 1.5,
+   "tau": 3.0
+  },
+  "tau3.0_sigma1.5:plus1.5_all8": {
+   "fires_any": 0.985,
+   "fires_any_ci95": [
+    0.9568342712073097,
+    0.9948857622067417
+   ],
+   "fires_easy": 0.985,
+   "fires_easy_ci95": [
+    0.9568342712073097,
+    0.9948857622067417
+   ],
+   "planted": [
+    "qwen4b",
+    "qwen8b",
+    "llama8b",
+    "mistral7b",
+    "mistral24b",
+    "gemma12b",
+    "gptoss",
+    "olmo7b"
+   ],
+   "scenario": "plus1.5_all8",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 1.5,
+   "tau": 3.0
+  },
+  "tau3.0_sigma1.5:plus1.5_min3": {
+   "fires_any": 0.67,
+   "fires_any_ci95": [
+    0.602166847737769,
+    0.7314257412939605
+   ],
+   "fires_easy": 0.67,
+   "fires_easy_ci95": [
+    0.602166847737769,
+    0.7314257412939605
+   ],
+   "planted": [
+    "olmo7b",
+    "gemma12b",
+    "mistral24b"
+   ],
+   "scenario": "plus1.5_min3",
+   "seeds": 200,
+   "shift": 1.5,
+   "sigma": 1.5,
+   "tau": 3.0
+  }
+ },
+ "script": "scripts/test_effect_map_synth.py",
+ "script_sha256": "399d187d3c886c7648adc5b3f51990a95c19f87b8648568a3a66c028e1ae4ea2",
+ "seeds": 200
+}

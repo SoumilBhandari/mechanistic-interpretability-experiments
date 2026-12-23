@@ -4,6 +4,7 @@
 #   gen:  temperature = gen_temperature in data/effect_map/pins.json
 #   MAXMIN (default 45): planned stop at a block boundary, exit 75 and a "stopped at --max-minutes" line.
 #   VENV (default $W/venv; multi-GPU needs accelerate, e.g. VENV=$W/venv_c).
+#   run units pass --pad-gate results/cloud/effect_map/pad_gate.json (rule (a) on CUDA; src/effect_map.py pad_rule).
 # Needs GPU_WANT from the header file (substring of the GPU name). Prints no verdict value.
 : "${MODEL:?pass MODEL=<key>}" "${STAGE:?pass STAGE=run|gen|check}" "${GPU_WANT:?}"
 : "${EXPECT_SHA:?pass EXPECT_SHA=<full commit sha>}"
@@ -57,8 +58,9 @@ case "$STAGE" in
     NATURAL=${NATURAL:-results/cloud/effect_map/items/$BASE.json}
     if [ "$NATURAL" = none ]; then nat=(--no-natural)
     else [ -f "$NATURAL" ] || die "natural items $NATURAL missing (gen, then 'items' on the Mac, then copy here)"; nat=(--natural "$NATURAL"); fi
+    # rule (a) on CUDA: the first Delta run writes the gate (rows_check before its scoring); later runs read it
     srun python3 -u -B src/effect_map.py run --model "$MODEL" --out "results/cloud/effect_map/$MODEL" \
-      "${nat[@]}" --max-minutes "$MAXMIN" || rc=$? ;;
+      "${nat[@]}" --max-minutes "$MAXMIN" --pad-gate results/cloud/effect_map/pad_gate.json || rc=$? ;;
 esac
 if [ "$rc" -eq 75 ]; then echo "NOT FINISHED (exit 75): planned stop at a block boundary; the same unit resumes"; exit 75; fi
 [ "$rc" -eq 0 ] || die "effect_map.py exit $rc (parts kept; do not retry without reading the error)"

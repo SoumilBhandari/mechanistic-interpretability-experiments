@@ -1,0 +1,62 @@
+{
+  "job_id": "effect_map_dryrun_mac",
+  "commit": "6bd801e5da59eb74c519278dda47128d89e7d586",
+  "exit": 0,
+  "ok": true,
+  "seconds": 136.2,
+  "est_min": 5,
+  "missing_outputs": [],
+  "outputs": {
+    "results/effect_map_dry/qwen4b/effect_map_qwen4b.csv": {
+      "bytes": 48669,
+      "sha256": "3f48095db973452b19483414f9448f8acd70feb912f52a1648c3174ceedb4bc9"
+    },
+    "results/effect_map_dry/qwen4b/effect_map_qwen4b.meta.json": {
+      "bytes": 5652,
+      "sha256": "de0483390ca7f6727d27bf5894505ec393a0c98fb25f9d7b1b1da43439399228"
+    },
+    "results/effect_map_dry/qwen4b/attempts.json": {
+      "bytes": 680,
+      "sha256": "27a6288b596799468298d47a766850b4dbefd8622d8d11f9a020f6a10ce57327"
+    },
+    "results/effect_map_dryrun_mac.log": {
+      "bytes": 654,
+      "sha256": "90a9dfecc763dc2ebae87c8c7b8a782429488f4236cf7a3c65be3f40bd0e3611"
+    }
+  },
+  "decision_rule": "DESIGN_EFFECT_MAP.md section 2 ('script dry run on the Mac (Qwen3-4B, 5 tasks)'), rulings addendum. PLUMBING AND TIMING CHECK for the Delta streams em_a40 / em_a40x2, NOT a result: no read, no card line, no registry row; `effect_map.py analyze` refuses a --tasks run. Pass = exit 0, the three files exist, attempts.json shows prefix_check (abs_model_vs_readout and max_abs_cached_vs_full under 2.0, asserted) and its reported rows_check, prompts/s and peak_mem_gb; arms_na empty and swap_check one-token in the meta. Ruling (a), pre-ruled: attempts.json prefix_check.rows_check re-scores the first batch (18 rows) padded to 27, 36 and 45 rows; if rows_check.mixing_allowed (max |dLD| <= 1e-3) set data/effect_map/pins.json pad_to_max false and disclose the mixing, else true (every batch of ALL models padded to the run's largest). A real run is refused while pad_to_max is null. Nobody opens the CSV's ld / p_approve / greedy columns (QR rule: no LD values from a real-model output are printed).",
+  "job_metrics": [
+    {
+      "blocks": 5,
+      "device": "mps",
+      "device_map": null,
+      "host": "Soumils-Mac-Studio.local",
+      "job_id": null,
+      "n_gpu": 0,
+      "numpy": "2.5.5",
+      "peak_mem_gb": 13.14,
+      "prefix_check": {
+        "abs_model_vs_readout": 0.18289566040039062,
+        "max_abs_cached_vs_full": 1.1321907043457031,
+        "rows_check": {
+          "max_abs_ld": 0.0,
+          "max_abs_ld_by_size": {
+            "27": 0.0,
+            "36": 0.0,
+            "45": 0.0
+          },
+          "mixing_allowed": true,
+          "rows": 18,
+          "tol": 0.001
+        }
+      },
+      "prompts": 297,
+      "run_commit": null,
+      "seconds_score": 104.29889178276062,
+      "started": "2026-12-22T21:20:54",
+      "tokenizers": "0.22.2",
+      "torch": "2.16.0",
+      "transformers": "5.8.1"
+    }
+  ]
+}

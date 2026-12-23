@@ -1,0 +1,24 @@
+{
+  "job_id": "case12_factorial",
+  "commit": "71fe190fb6b15275d3f7b7c55a6344d110fac9eb",
+  "exit": 0,
+  "ok": true,
+  "seconds": 3489.5,
+  "est_min": 62,
+  "missing_outputs": [],
+  "outputs": {
+    "papers/derived/case12_factorial.json": {
+      "bytes": 40762,
+      "sha256": "1b641dfcd18875275ad684bce2beddced74a8ce61d6690d1003e4a46700c3bc1"
+    },
+    "papers/derived/case12_factorial.csv": {
+      "bytes": 141850,
+      "sha256": "990e25f02691e96ac50bab73c54ed75bde93b6a536c8c727dafce130e171b23e"
+    },
+    "results/case12_factorial.log": {
+      "bytes": 1706,
+      "sha256": "c7d06afc8d1d54b9af65434e8bf822007998e9df6068a92f1154e4af71489e46"
+    }
+  },
+  "decision_rule": "Descriptive, rung 0, no bar (card EXPLORE_case12_factorial + Amendments 1-5, private). Job A of 2: padding {unpadded, right}. Stop rule: run-to-run floor > 0 -> no cell is run, the job exits 3 (failed/): report it. fp32 anchor out of scope (A1 (a)); its memory guard stays: fp32 runs only if torch.mps.recommended_max_memory() >= 1.15 x fp32 weights, else skipped (exit 0, recorded in the summary)."
+}

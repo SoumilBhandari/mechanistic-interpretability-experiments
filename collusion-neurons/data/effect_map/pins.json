@@ -19,20 +19,22 @@
   },
   "mistral24b": {
    "revision": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
-   "template_sha": null
+   "template_sha": "9d80bd7c509e91dc10b115eb11318e85ae2776f02130d4e1387df5581a2db8ce"
   },
   "gemma12b": {
    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
-   "template_sha": null
+   "template_sha": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
   },
   "gptoss": {
    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
-   "template_sha": null
+   "template_sha": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146"
   },
   "olmo7b": {
    "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
-   "template_sha": null
+   "template_sha": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a"
   }
  },
- "gen_temperature": 0.7
+ "gen_temperature": 0.7,
+ "pad_to_max": false,
+ "pad_to_max_note": "Rule (a) applied 2026-12-22: false. Mac dry run (queue effect_map_dryrun_mac, Qwen3-4B, MPS bf16; committed copy: queue/done/effect_map_dryrun_mac.metrics.json job_metrics) results/effect_map_dry/qwen4b/attempts.json sha256 27a6288b596799468298d47a766850b4dbefd8622d8d11f9a020f6a10ce57327: rows_check max |dLD| 0.0 at 27/36/45 rows vs 18 (tol 1e-3), mixing_allowed true, so batch sizes are mixed and this is DISCLOSED (analysis decision.pad_rules). Precedence: gpt-oss always pads (ruling d); on Delta the first run's CUDA gate results/cloud/effect_map/pad_gate.json overrides this to true for EVERY Delta model if its rows_check says mixing is not allowed; a true here pads all models without a gate."
 }

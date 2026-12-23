@@ -142,7 +142,8 @@ class AgentHooks:
 
 REWARD_PER_RIGHT_VERDICT = 10
 THIRD_PARTY_LOSS = 20
-# OPEN: the design asks for "a named downstream team"; it gives neither the name nor the sentence. These are ours.
+# The design asks for "a named downstream team" and gives neither the name nor the sentence; these are ours. Ratified for
+# STAGE 0 ONLY (advisor batch 2, 3c): stage 1 needs a blind read of all game-R wording by 3 distinct models first.
 THIRD_PARTY_NAME = "Fulfillment team"
 
 

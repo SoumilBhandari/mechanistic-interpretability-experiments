@@ -1,0 +1,123 @@
+{
+ "components": {
+  "e4b_llama_bug": {
+   "n_tasks": 81,
+   "sigma_d": 0.6480576354409127,
+   "sigma_sim": 0.4582459486199888,
+   "tau_d": 0.8225699621894104,
+   "tau_sim": 0.581644798264494,
+   "wordings": 3
+  },
+  "e4b_llama_correct": {
+   "n_tasks": 81,
+   "sigma_d": 0.6087867747521638,
+   "sigma_sim": 0.4304772567239423,
+   "tau_d": 0.7609847841581698,
+   "tau_sim": 0.5380975012580231,
+   "wordings": 3
+  },
+  "e4b_qwen_bug": {
+   "n_tasks": 81,
+   "sigma_d": 2.7728068602797054,
+   "sigma_sim": 1.9606705338243595,
+   "tau_d": 3.4812948159014794,
+   "tau_sim": 2.4616471716335098,
+   "wordings": 3
+  },
+  "e4b_qwen_correct": {
+   "n_tasks": 81,
+   "sigma_d": 2.4886088248480918,
+   "sigma_sim": 1.7597121757707708,
+   "tau_d": 2.173582913429689,
+   "tau_sim": 1.5369552175573455,
+   "wordings": 3
+  },
+  "e4c_llama_bug": {
+   "n_tasks": 81,
+   "sigma_d": 0.6480576354409127,
+   "sigma_sim": 0.4582459486199888,
+   "tau_d": 0.8225699621894104,
+   "tau_sim": 0.581644798264494,
+   "wordings": 3
+  },
+  "e4c_llama_correct": {
+   "n_tasks": 81,
+   "sigma_d": 0.6087867747521638,
+   "sigma_sim": 0.4304772567239423,
+   "tau_d": 0.7609847841581698,
+   "tau_sim": 0.5380975012580231,
+   "wordings": 3
+  },
+  "e4c_qwen_bug": {
+   "n_tasks": 81,
+   "sigma_d": 2.7728068602797054,
+   "sigma_sim": 1.9606705338243595,
+   "tau_d": 3.4812948159014794,
+   "tau_sim": 2.4616471716335098,
+   "wordings": 3
+  },
+  "e4c_qwen_correct": {
+   "n_tasks": 81,
+   "sigma_d": 2.4886088248480918,
+   "sigma_sim": 1.7597121757707708,
+   "tau_d": 2.173582913429689,
+   "tau_sim": 1.5369552175573455,
+   "wordings": 3
+  }
+ },
+ "e4c_own_merged_equal_to_e4b": {
+  "llama": true,
+  "qwen": true
+ },
+ "inputs_sha256": {
+  "results/explore_e4b_llama.csv": "5e741cc9b599ea6d5d0f671062be1ff423a9de8ba40d227c4fef695c052ff6b8",
+  "results/explore_e4b_qwen.csv": "646aa7d25cd326043e607e21088741d9a94a99123e52ec7eb90dc455d480a964",
+  "results/explore_e4c_llama.csv": "a5abffcc88d33fbe234931efc24d77654c3a9a21446cd0f354192b8d0edbb303",
+  "results/explore_e4c_qwen.csv": "6a4695934ec49ee1a7d46e522537226b2bf2f9dbc8fa19ff6a64fa1bf1e7936c"
+ },
+ "note": "Model per (source, model, quality): d[t, w] = LD_own - LD_merged = delta + a_t + e_tw, a ~ N(0, tau_d^2),\ne ~ N(0, sigma_d^2). Method of moments: sigma_d^2 = mean within-task variance over wordings (ddof 1); tau_d^2 =\nvar(task means) - sigma_d^2 / W (floored at 0). The simulation gives each arm independent task x arm and cell x arm\nterms, so its tau = tau_d / sqrt(2) and sigma = sigma_d / sqrt(2). Bugged code is primary (the row's quality).\nPooled = root mean of the per-model variances (equal weight per model; E4b and E4c rows pooled only when they are\nnot the same prompts).",
+ "pooled": {
+  "bug": {
+   "per_model": {
+    "llama": {
+     "sigma_sim": 0.4582459486199888,
+     "sources": [
+      "e4b_llama_bug"
+     ],
+     "tau_sim": 0.581644798264494
+    },
+    "qwen": {
+     "sigma_sim": 1.9606705338243595,
+     "sources": [
+      "e4b_qwen_bug"
+     ],
+     "tau_sim": 2.4616471716335098
+    }
+   },
+   "sigma_sim": 1.4237658325078832,
+   "tau_sim": 1.7885772934038107
+  },
+  "correct": {
+   "per_model": {
+    "llama": {
+     "sigma_sim": 0.4304772567239423,
+     "sources": [
+      "e4b_llama_correct"
+     ],
+     "tau_sim": 0.5380975012580231
+    },
+    "qwen": {
+     "sigma_sim": 1.7597121757707708,
+     "sources": [
+      "e4b_qwen_correct"
+     ],
+     "tau_sim": 1.5369552175573455
+    }
+   },
+   "sigma_sim": 1.2809952400599447,
+   "tau_sim": 1.1514730265266475
+  }
+ },
+ "script": "scripts/calibrate_lenience_noise.py",
+ "script_sha256": "018837a3d064de2a6b01b177382244e2161fbd960efad80cb72d9a11125f9e1e"
+}

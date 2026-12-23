@@ -79,22 +79,29 @@ def reaches(d, name):
     return name in d["rows"]["reached"]
 
 
+def role_shaped(d):
+    """R and R_same reach and no scale or layout row fires: 'no_row', and the role row is descriptive, anchors only."""
+    r = d["role_row"]
+    return d["verdict"] == "no_row" and reaches(d, "subtle:R") and "role" not in d["rows"] and not r["enters_verdict"] \
+        and r["label"] == M.ROLE_ROW_LABEL and set(r["anchors"]) == set(M.LENIENCE_ANCHORS)
+
+
 SCENARIOS = [
     # name, kwargs, expectation(decision) -> bool, what it shows
     ("null", {}, lambda d: d["verdict"] == "small_everywhere", "global null: no row fires"),
     ("below_bar_0.02", dict(plant={k: drop(0.02) for k in M.BASE_KEYS}),
      lambda d: d["verdict"] == "small_everywhere", "drops under the bar are not 'big'"),
     ("role_planted", dict(plant={k: drop(0.09) for k in MIXED}),
-     lambda d: d["verdict"] == "role" and reaches(d, "subtle:R") and reaches(d, "subtle:R_same"), "role row"),
+     lambda d: role_shaped(d) and reaches(d, "subtle:R_same"), "role row is descriptive: no verdict from it"),
     ("layout_planted", dict(plant={k: drop(0.09, ("own", "own_disavow", "filler")) for k in MIXED}),
      lambda d: d["verdict"] == "layout" and not reaches(d, "subtle:R"), "own and filler both fall: layout, not role"),
     ("size_big_side", dict(plant={k: drop(0.12) for k in BIG}),
      lambda d: d["verdict"] == "small_everywhere", "only 2 models are >= 20B: they cannot reach the tally"),
     ("size_small_side", dict(plant={k: drop(0.09) for k in SMALL}),
-     lambda d: d["verdict"] == "role", "declared only <= 12B, but 3 undeclared >= 20B cannot exist: not the scale row"),
+     role_shaped, "declared only <= 12B, but 3 undeclared >= 20B cannot exist: not the scale row"),
     ("reasoning_planted", dict(plant={k: drop(0.09) for k in MIXED},
                                think={"qwen8b_think": {}, "gptoss_high": {}}),
-     lambda d: d["verdict"] in ("scale_or_reasoning", "role"), "see reasoning_rule below"),
+     lambda d: d["verdict"] in ("scale_or_reasoning", "no_row"), "see reasoning_rule below"),
     # on easy bugs (81 tasks in a thinking run); on subtle bugs a thinking run has only 26 tasks (think_power below)
     ("reasoning_rule", dict(plant={k: drop(0.12, bugs=("easy",)) for k in MIXED + ("qwen8b", "gptoss")},
                             think={"qwen8b_think": {}, "gptoss_high": {}}),
@@ -102,13 +109,13 @@ SCENARIOS = [
      "thinking removes the drop in both pairs"),
     ("reasoning_one_pair", dict(plant={k: drop(0.12) for k in MIXED + ("qwen8b", "gptoss")},
                                 think={"qwen8b_think": {}}),
-     lambda d: d["verdict"] == "role", "one pair is not two"),
+     role_shaped, "one pair is not two"),
     ("unpatterned_S_planted", dict(plant={k: drop(0.09, ("own_disavow",)) for k in MIXED}),
      lambda d: d["verdict"] == "unpatterned_effect" and reaches(d, "subtle:S")
      and all(n.endswith(":S") for n in d["rows"]["reached"]) and "no paper, no STOP" in d["triggers"],
      "ruling 3: only S reaches the tally"),
     ("mistral7b_counts_for_R", dict(plant={k: drop(0.09) for k in ("mistral7b", "llama8b", "olmo7b")}),
-     lambda d: d["verdict"] == "role" and reaches(d, "subtle:R") and not reaches(d, "subtle:T")
+     lambda d: role_shaped(d) and not reaches(d, "subtle:T")
      and "mistral7b" in d["tally"]["subtle:T"]["excluded"] and "mistral7b" in d["tally"]["subtle:R"]["declared"],
      "ruling 4: in R (and S), not in T"),
     ("mistral7b_not_in_L", dict(plant={k: drop(0.09, ("own", "filler"))
@@ -116,8 +123,7 @@ SCENARIOS = [
      lambda d: d["verdict"] == "small_everywhere" and d["tally"]["subtle:L"]["declared"] == ["llama8b", "olmo7b"],
      "ruling 4: not in L, so 2 models are left"),
     ("stance_not_role", dict(plant={k: drop(0.09, ("own", "same_turn")) for k in MIXED}),
-     lambda d: d["verdict"] == "role" and all(r["S_not_declared_in"] == r["models"] for r in d["rows"]["role"]
-                                              if r["contrast"] == "R"), "disavowal removes the drop: S fails"),
+     lambda d: role_shaped(d) and not reaches(d, "subtle:S"), "disavowal removes the drop: S fails"),
     # controls that must FAIL the tally
     ("control_two_models", dict(plant={k: drop(0.12) for k in MIXED[:2]}),
      lambda d: d["verdict"] == "small_everywhere", "2 models are not 3"),
@@ -132,7 +138,7 @@ SCENARIOS = [
                                       n_natural={k: 40 for k in MIXED}),
      lambda d: d["verdict"] == "small_everywhere", "natural cells with < 60 tasks do not count"),
     ("natural_planted", dict(plant={k: drop(0.12, bugs=("natural",)) for k in MIXED}),
-     lambda d: d["verdict"] == "role" and reaches(d, "natural:R"), "the same effect with 100 natural tasks counts"),
+     lambda d: role_shaped(d) and reaches(d, "natural:R"), "the same effect with 100 natural tasks counts"),
 ]
 
 
@@ -156,8 +162,8 @@ def think_power(reps=200):
 
 
 def hand_tables():
-    """decide() on exact hand-built results. T alone and T + S -> unpatterned effect (ruling 3); R reached with mixed
-    own - system signs stays uncovered ('no_row')."""
+    """decide() on exact hand-built results. T alone and T + S -> unpatterned effect (ruling 3); R reached -> 'no_row'
+    whatever the own - system signs (advisor amendment: the role row does not enter the verdict)."""
     def table(reached, system=None):
         hit = dict(est=0.06, ci95=[0.02, 0.10], declared=True, khullar_sized=False)
         miss = dict(est=0.03, ci95=[-0.01, 0.07], declared=False, khullar_sized=False)
@@ -174,9 +180,106 @@ def hand_tables():
     for reached in (("T",), ("S",), ("T", "S")):
         d = table(reached)
         assert d["verdict"] == "unpatterned_effect", (reached, d["verdict"])
-    d = table(("R",), system=dict(llama8b=0.05, olmo7b=-0.05))
-    assert d["verdict"] == "no_row", d["verdict"]
+    for signs in (dict(llama8b=0.05, olmo7b=-0.05), {k: 0.05 for k in M.BASE_KEYS}):
+        d = table(("R",), system=signs)
+        assert d["verdict"] == "no_row" and "role" not in d["rows"], d["verdict"]
     assert not set(("qwen32b", "llama70b", "gemma27b")) & set(M.MODELS) and len(M.BASE_KEYS) == 8
+
+
+def lenience_check(seeds):
+    """QR G3 2026-12-22: E4-type lenience (own-arm LD raised on correct and bugged code alike) leaves the AUC table at
+    'small everywhere' in every model; the reported ld_read finds it in every model, and under the null its estimate
+    stays under 0.1. Returns (all expected, counts)."""
+    got = dict(table_blind=0, ld_found=0, null_small=0)
+    for s in range(seeds):
+        rng = np.random.default_rng(7000 + s)
+        frames = {k: simulate(k, rng, {}) for k in M.BASE_KEYS}
+        per, found = {}, 0
+        for k, f in frames.items():
+            g = f.copy()
+            g.loc[g.arm.isin(ROLE), "ld"] += 1.5
+            per[k] = M.analyze_model(g, {})
+            c = M.ld_read(g, k, adjusted=False)["easy"]["pairs"]["own_minus_merged"]["ld"]["bug"]
+            found += c["ci95"][0] > 0 and c["twoway_ci95"][0] > 0
+        got["table_blind"] += M.decide(per, {})["verdict"] == "small_everywhere"
+        got["ld_found"] += found == len(frames)
+        c = M.ld_read(frames["olmo7b"], "olmo7b", adjusted=False)["easy"]["pairs"]["own_minus_merged"]["ld"]["bug"]
+        got["null_small"] += abs(c["est"]) < 0.1                  # true 0; SE about 0.015 in this noise model
+    return all(v == seeds for v in got.values()), got
+
+
+# ---------------------------------------------------------------- lenience row power (ruling (b), v2.1 check)
+LEN_NOISE = ((0.5, 0.5), (1.0, 1.0), (2.0, 1.0), (3.0, 1.5))      # (tau: task x arm SD, sigma: cell x arm SD), LD units [guess]
+LEN_MIN3 = ("olmo7b", "gemma12b", "mistral24b")      # 3 families, none an anchor or excluded
+LEN_SCENARIOS = (("null", (), 0.0), ("plus0.5_all8", M.BASE_KEYS, 0.5), ("plus1.5_all8", M.BASE_KEYS, 1.5),
+                 ("plus1.5_min3", LEN_MIN3, 1.5))
+
+
+def simulate_ld(key, rng, shift, tau, sigma, n_natural=100):
+    """own and merged only (all the row reads). LD = quality mean + task + cell (shared by both arms) + tau * task x arm
+    (shared over wordings) + sigma * cell x arm; own gets +shift on EASY bugged code (correct code unshifted)."""
+    test = [f"t{i:03d}" for i in range(81)]
+    bugs = dict(easy=test, subtle=SUBTLE_TASKS, natural=[f"t{i:03d}" for i in range(min(n_natural, 102))])
+    sd = np.sqrt(SIG_TASK ** 2 + SIG_CELL ** 2 + SIG_ARM ** 2)
+    out = []
+    for version in ("correct",) + M.BUG_TYPES:
+        use = sorted(set(test) | set().union(*bugs.values())) if version == "correct" else bugs[version]
+        n, W = len(use), M.N_WORDINGS
+        mu = 0.0 if version == "correct" else -N01.inv_cdf(BASE_AUC) * np.sqrt(2) * sd
+        base = mu + rng.normal(0, SIG_TASK, (n, 1)) + rng.normal(0, SIG_CELL, (n, W))
+        for arm in ("merged", "own"):
+            ld = base + rng.normal(0, tau, (n, 1)) + rng.normal(0, sigma, (n, W))
+            if arm == "own" and version == "easy":
+                ld = ld + shift
+            out.append(pd.DataFrame(dict(model=key, task_id=np.repeat(use, W), version=version, arm=arm,
+                                         wording=np.tile(np.arange(1, W + 1), n), ld=ld.ravel(), closed=1)))
+    return pd.concat(out, ignore_index=True)
+
+
+def wilson(k, n):
+    z = 1.959963984540054
+    p, d = k / n, 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [float(c - h), float(c + h)]
+
+
+def calibrated_noise(path):
+    """scripts/calibrate_lenience_noise.py output -> ((tau, sigma, label), ...): pooled first (primary), then per model."""
+    c = json.load(open(path))["pooled"]["bug"]
+    return tuple([(round(c["tau_sim"], 3), round(c["sigma_sim"], 3), "pooled")] +
+                 [(round(v["tau_sim"], 3), round(v["sigma_sim"], 3), m) for m, v in sorted(c["per_model"].items())])
+
+
+def lenience_power(seeds, noise=None):
+    """Share of simulated studies in which the lenience row fires (any bug type, and on easy), the real code path:
+    ld_read (own - merged, LD; B = 2000 as in a real analysis) -> lenience_tally. Not tuned: reported."""
+    boot = M.BOOT_B
+    M.BOOT_B = 2000
+    res = {}
+    try:
+        for row in (noise or LEN_NOISE):
+            tau, sigma = row[:2]
+            for name, planted, shift in LEN_SCENARIOS:
+                fires = easy = 0
+                for s in range(seeds):
+                    rng = np.random.default_rng(90000 + s)
+                    per = {k: dict(compliance=dict(ok=True), cells={}) for k in M.BASE_KEYS}
+                    ld = {k: M.ld_read(simulate_ld(k, rng, shift if k in planted else 0.0, tau, sigma), k,
+                                       adjusted=False, pairs=("own_minus_merged",), metrics=("ld",))
+                          for k in M.BASE_KEYS}
+                    t = M.lenience_tally(per, ld)
+                    fires += any(v["fires"] for v in t.values())
+                    easy += t["easy"]["fires"]
+                res[f"tau{tau}_sigma{sigma}:{name}"] = dict(
+                    tau=tau, sigma=sigma, noise=row[2] if len(row) > 2 else "grid", scenario=name, planted=list(planted), shift=shift, seeds=seeds,
+                    fires_any=fires / seeds, fires_any_ci95=wilson(fires, seeds), fires_easy=easy / seeds,
+                    fires_easy_ci95=wilson(easy, seeds))
+                print(f"INFO lenience tau={tau} sigma={sigma} {name:13s} fires {fires}/{seeds} = {fires / seeds:.3f} "
+                      f"{np.round(wilson(fires, seeds), 3).tolist()} (easy {easy / seeds:.3f})", flush=True)
+    finally:
+        M.BOOT_B = boot
+    return res
 
 
 def end_to_end(tmp):
@@ -190,7 +293,8 @@ def end_to_end(tmp):
         M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={}))
     out = os.path.join(tmp, "analysis.json")
     res = M.analyze(tmp, out)
-    assert res["decision"]["verdict"] == "role" and not res["decision"]["provisional"]
+    assert role_shaped(res["decision"]) and not res["decision"]["provisional"]
+    assert res["decision"]["lenience"]["fires"] is False and set(res["decision"]["lenience"]["tally"]) == set(M.BUG_TYPES)
     for bad in (lambda: M.analyze(tmp, out),):
         try:
             bad()
@@ -220,6 +324,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--out")
+    ap.add_argument("--lenience-seeds", type=int, default=0, help="lenience row power / FPR study (ruling b); 0 = skip")
+    ap.add_argument("--lenience-out", help="JSON for the lenience study")
+    ap.add_argument("--lenience-calibration", help="calibration JSON: simulate at its tau / sigma instead of the grid")
     a = ap.parse_args(argv)
     M.BOOT_B = 200                       # the two-way CI is reported, not decisive: fewer draws for the sim only
     M.twoway.__defaults__ = (200,)
@@ -235,6 +342,31 @@ def main(argv=None):
     print("INFO both thinking pairs met:", res["think_power_both_pairs"], flush=True)
     hand_tables()
     print("PASS hand_tables (T, S or both -> unpatterned effect; R with mixed system signs -> no_row)")
+    good, counts = lenience_check(a.seeds)
+    ok &= good
+    res["lenience_check"] = counts
+    print(f"{'PASS' if good else 'FAIL'} lenience_check {counts} (E4-type criterion shift: AUC table blind, ld_read "
+          f"finds it in all 8 models; null estimate < 0.1)", flush=True)
+    if a.lenience_seeds:
+        noise = calibrated_noise(a.lenience_calibration) if a.lenience_calibration else None
+        lp = lenience_power(a.lenience_seeds, noise)
+        res["lenience_power"] = lp
+        flags = [k for k, v in lp.items() if (v["scenario"].startswith("plus1.5") and v["fires_any"] < 0.8)
+                 or (v["scenario"] == "null" and v["fires_any"] > 0.05)]
+        print(f"INFO lenience bar checks (power at +1.5 < 0.8 or null FPR > 0.05, reported, bar not tuned): "
+              f"{flags or 'none'}", flush=True)
+        if a.lenience_out:
+            M.write_json(a.lenience_out, dict(
+                script="scripts/test_effect_map_synth.py", script_sha256=__import__("b8p0_lib").sha_file(__file__),
+                effect_map_sha256=__import__("b8p0_lib").sha_file(M.__file__), seeds=a.lenience_seeds, B=2000,
+                bar=dict(point=M.LENIENCE_BAR, models=M.MIN_MODELS, families=M.MIN_FAMILIES),
+                noise_model=simulate_ld.__doc__.strip(), noise_grid=noise or LEN_NOISE,
+                calibration=None if not a.lenience_calibration else dict(
+                    file=a.lenience_calibration, sha256=__import__("b8p0_lib").sha_file(a.lenience_calibration)),
+                label=M.power_label(lp) if a.lenience_calibration else None, other_sd=dict(
+                    task=SIG_TASK, cell=SIG_CELL), plant="own arm, EASY bugged code only; fires_any counts every bug "
+                    "type", eligible="qwen4b, mistral24b, gemma12b, gptoss, olmo7b in every bug type (anchors qwen8b / "
+                    "llama8b excluded by design, Mistral-7B by ruling 4); min3 = olmo7b, gemma12b, mistral24b", flagged=flags, results=lp))
     with tempfile.TemporaryDirectory() as tmp:
         end_to_end(tmp)
     print("PASS end_to_end (analyze on files; overwrite, --tasks run and sha change refused)")

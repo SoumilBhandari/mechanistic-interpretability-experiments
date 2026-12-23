@@ -1,0 +1,51 @@
+Public copy (2026-12-22) of the G4 record; paths rewritten to the results/ copies (data files byte-identical, same shas).
+QR G4 - case-12 factorial (EXPLORE, rung 0) - 2026-12-22 21:12 EST - quality-reviewer (Opus 5.5)
+Card results/EXPLORE_case12_factorial.md, FROZEN at A5 (19:10:44; before job A at 19:37:42).
+Recompute: results/qr_g4_case12.json 951697f9 (stdlib, no project code; script source embedded, sha 622ae840).
+
+PASS. Every number below traces to results/case12_factorial_merged.json 490040b5 (prediction.paired) and was
+recomputed from case12_factorial.csv 990e25f0 + case12_factorial_left.csv 7f7dc833: 252 fields, 0 differences at 1e-9.
+
+1 Pins / shas
+  - both queue cmds shasum -c 14 pinned files: all OK in both logs; current files still match; src/case12_factorial.py
+    47a081d4 at 71fe190 and 001050e and in both summaries' run.code_sha256.
+  - output shas in queue/done/*.metrics.json = files on disk = csv_sha256 / left_csv_sha256 in the summaries.
+  - runner: A 19:37:42-20:35:52 exit 0 (71fe190), B 20:35:53-21:08:20 exit 0 (001050e); outputs (then in a private folder)
+    not committed (gitignored), confirmed by runner.out lines 204, 207.
+2 Job B gates: A status bf16_done; A CSV sha re-checked = 990e25f0; B floor 0.0; B ref run 1 and run 2 each 0/90
+  not bit-equal to A run 1. B is not a stop; the reading is on A+B (24 cells, 90 prompts each, all finite,
+  copy_spread 0.0 everywhere).
+3 Recompute
+  floor (A and B): 0.0
+  batch (6 pairs), own-merged / own-user effect: 2.0637 / 1.9158 (largest 1 vs 8; mean over pairs 1.2878 / 1.2574);
+    max abs dLD 1.7425, mean abs dLD (largest pair) 0.2290
+  prefix (1 pair, B>1): 2.2285 / 2.2971; max abs dLD 2.1738, mean 0.2306
+  padding (3 pairs): 2.0063 (unpadded vs left) / 4.1303 (right vs left); mean over pairs 1.5623 / 3.3374;
+    max abs dLD 2.4521, mean 0.3454
+  null: does not apply (max effect 4.1303 > floor 0); ld_within_floor false (max abs dLD 2.4521)
+  clause (i): own-merged order prefix > batch > padding; own-user padding > prefix > batch; predicted batch > padding >
+    prefix; fails in both -> FAILS
+  clause (ii): 8/13/20 max change own-merged 0.7680, own-user 0.8985 (LD 1.1417) > floor 0 -> FAILS
+  overall: FAILS
+  13 vs 20 (row 233): bit-equal in all 6 cells; contrasts 0.0 / 0.0, LD 0.0 (batch 23 not in the factorial)
+4 Labels: merged job_b_label = "a related, narrower probe of left padding" + note (not a replication of 1.50) OK;
+  "right vs left" and "unpadded vs left" = "left padding + attention mask" OK; "right vs unpadded" = "padding only",
+  card_name "right vs none" OK; case12_relevant_pair = unpadded vs left (card "left vs none") OK.
+5 Null wording: verdict is not null, so the A5 null sentence is not used. (ld_within_floor is false; had the verdict
+  been null, "no contrast change" would have been the required wording.)
+
+G4 SENTENCE (quote as is)
+Case-12 factorial (EXPLORE, rung 0; Qwen3-8B MPS bf16; 30 E4b bugged tasks x own/user/merged = 90 prompts; 24 cells;
+run-to-run floor 0.0): overall FAILS. Null does not apply (largest factor effect 4.13 LD of contrast change; LD itself
+moved up to 2.45). Clause (i) ordering FAILS for both contrasts (own - merged: prefix 2.23 > batch 2.06 > padding 2.01;
+own - user: padding 4.13 > prefix 2.30 > batch 1.92; predicted batch > padding > prefix). Clause (ii) batched sizes
+equal FAILS (8 vs 13 and 8 vs 20: own - merged 0.77, own - user 0.90, LD 1.14). 13 vs 20 is bit-equal in all 6 cells
+(contrasts and LD 0.0), consistent with row 233's "no change among batches of 13-23" for that pair (23 not tested).
+
+POST HOC, descriptive only (not the registered reading)
+  - right-padded cells: 8 = 13 = 20 bit-equal; clause (ii) fails on the unpadded cells (16-19/90 prompts, LD <= 0.63)
+    and the left cells (LD <= 1.14).
+  - right vs none: bit-equal at B 13 and 20; differs at B 1 (30/90) and B 8 (16-19/90).
+  - prefix path at B > 1, without left: LD moves on 90/90 prompts, max 1.05 (E4b prefix_batched: 1.10), contrasts 1.23 / 0.98.
+  - the ordering also fails on mean over pairs, max abs dLD and mean abs dLD, so "fails" does not hinge on the max
+    statistic; own - merged margins are small (2.23 / 2.06 / 2.01).

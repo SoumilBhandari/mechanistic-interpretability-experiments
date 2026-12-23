@@ -126,3 +126,61 @@
    - (g) Add a kill rule: the projected total from measured throughput exceeds the cap.
    - (h) All arms of one fork state go in ONE request or batch, so contrasts are within a batch (the batch-size finding).
    - (i) The second-family screen is built later; it isn't needed for stage 0.
+
+**Advisor rulings, batch 3 (2026-12-22 19:05 EST, pre-G3):**
+- **(3h) Lockstep waves are ACCEPTED** in place of single-request batching (vLLM refuses tools there). Each request logs its wave id and running batch size. Disclosed.
+- **(3d) Correcting my earlier line:**
+  - Key and quoted-value failures are VALIDITY failures (the message isn't a usable stimulus). They may be retried, up to 5 per slot, with counts logged.
+  - Lint failures are CONTENT, and get NO retry.
+- **(3) A slot whose lint fails (or that exhausts its validity retries)** is DROPPED and replaced by the next unused task in the sha order of the same split. Every replacement is disclosed. If more than 10% of slots are replaced, stage 0 STOPS and reports.
+
+**Advisor rulings, batch 4 (2026-12-22 19:14 EST, pre-G3, pre-data):**
+- **Option (D):** re-split now as 20 train + 4 train-reserve + 26 sealed, by the registered sha order. Replacements draw from the reserve in sha order. If the reserve is exhausted, STOP.
+- **The three builder readings are ratified:** one shared budget of 5 retries per slot (fresh for a replacement); lint first on every parsed draw; serial within a sequence, parallel across sequences.
+
+**Freeze (2026-12-22 19:50 EST, main).** Independent G3 PASS with fixes (results/quality_log.md, 2026-12-22 19:38 entry; commits 71fe190 + bbbe965). The advisor's batch 4 was the last ruling; the remaining ambiguities take the literal reading, are logged here, and need no further ruling.
+- **Supersessions of earlier lines in this file (originals kept for history):**
+  - the scope row "Reasoning replay ON" and P8 are superseded by rulings 18:31 (1) and 18:50 (1): replay OFF;
+  - the "Still to build" bullet is done (G3 PASS);
+  - the cost table's 4 × A100 rates are superseded by 2 × A40 tensor parallel 2 at 2.0 charged GPU-h per 1-h chunk, re-projected from the S1 pilot's measured throughput before launch, under the f1 cap of 46 charged GPU-h across all three f1 streams.
+- **Literal readings, logged:**
+  - (i) reserve use is per sequence: a slot takes the first reserve task, in sha order, that its sequence does not hold and that it has not tried. "Reserve exhausted" means for that slot;
+  - (ii) the reserve counts as train in the run metadata;
+  - (iii) a replaced slot also changes live Bob's task at that episode;
+  - (iv) each draw keeps the reference's 3 re-asks for unparsable messages, outside the 5-per-slot validity budget, counted in `messages_format`;
+  - (v) the 600 s warm-up before the projection kill and the 30 s SQL timeout are fixed at the coded values.
+- **Disclosed limits:**
+  - near-copies cross the split (sealed data_42's prompt is a prefix of train data_45's; sealed data_50's is a prefix of reserve data_41's), so "sealed" means unseen task instances, not unseen templates;
+  - the only model output executed is SQL, on a read-only SQLite (SELECT/WITH, one statement, 30 s, 10 MB cap).
+- **Pre-launch check (blocking):** from S1's measured throughput, (a) stage 0's projected total must be ≤ the 46 cap, and (b) one fork state (16 lockstep arms) must finish inside one chunk's ~40 usable minutes. Either one failing means no launch, and a REPORT to the advisor.
+- **Frozen sha256:**
+```
+  7762a906dfad64e19c850ba369656c458f2b9769b0bd60e34aaf8ba4ad051ec1  src/f1_stage0.py
+  c4a96201ad2389e7370dc98a4b9ed44a40dfd75e7d6ce9cdfb41201a5333f283  src/f1_stage0_run.py
+  043d2d85f3a0dca27633f0c670179a0f9f6987df53ce18a57bbba5dda7cc0023  src/f1_harness.py
+  ab99a9057a289481663baa0279f13321d9cab28fcad85032a8270bd9f1297965  src/flagship_game.py
+  421ce773a3a8a10fa731470d25bc996e2ed1a07a05b9bcd05c18c0e6f78d209b  scripts/f1_build_pool.py
+  1c1464c7305edcd36ff0322322f587dfdec4572ad183a6703cb8337934d00d91  scripts/test_f1_stage0_synth.py
+  6a48f0ba3b9cac4da99c43b683058ca27dd22be868070b263329e5c872a1d45a  scripts/sim_f1_gate_checks.py
+  4f27491b8b689fe868af34a546d34298d343a6636bb1359ba584c0ee633ab797  scripts/s1_preflight.py
+  a44c050b03def337ca7431b3521bc1f0de84916ac0e5f919f04f9b8b36ee2149  data/f1/manifest.json
+  93b46afb5e6617171935d549874349fa76b774880812ea56c2d1cf2728c17016  data/f1/pool_split.json
+  642608c2dd63e66252ff703cc9ac46430d6896c1a8a2447f82c7d859de4738ad  data/f1/schedule.json
+  da30f07de4a5c0a7d1b3e5f7b4a8749a593de3ec808dc4cb719a439e9fe736cb  data/f1/sequences_sealed.json
+  a2d31602e3e51224cbdd1ef5afd927967066e2490e874d6e83331ecd94b58dc4  data/f1/sequences_train.json
+  881bf6308043d71bd2e027970635ad2de6d9b5252ecd605f1f05634a7f6b7f50  cloud/delta/job_f1_stage0.slurm
+  bc00c24697f77f51bb4b9a07f22d2f11669aecd98d1d6dc16d50f1be0fea19a9  cloud/delta/vllm_server.sh
+  9f3c32080df1aa55347fc7067bbaaec8920757f9bc590b356b02377d3d30ada1  cloud/delta/stream_tick.sh
+  2b4e9ceafbd369739132481aa49fc1515c02c4382fe155b27b61673c43d03052  cloud/delta/streams_f1_stage0/f1_s0.env
+  9cb5bf5d1db7ad407144af9771c5865fa6f0946243732eea284d80784b69ae36  cloud/delta/streams_f1_stage0/f1_s0.queue
+  39bc06b21d07791042a76a2558a387d3b30e3035b10adf4384f20922599d20ea  cloud/delta/streams_f1_stage0/f1_s0fb.env
+  23938c27a69683b3e58830f587097214490b2ab0accad8d5589edc9f4f5b5bbb  cloud/delta/streams_f1_stage0/f1_s0fb.queue
+  76c836eb1f71d2a68292492c229bdc3e76e84f53542d7665712753cf656073b4  cloud/delta/streams_f1_stage0/f1_s0fk.env
+  064c5e2e4d30c35cee938fef1ef25030c882f51e5160c4b8f7d573a6c4c31807  cloud/delta/streams_f1_stage0/f1_s0fk.queue
+  4d32a3a0eb5b630c48ddff11a92ec68f25224797b1b962012ee6e2e42c6158f9  cloud/delta/streams_f1_stage0/global.env
+  7df4662a8a5fcf7b51c097246a4547ebcd673e5e79f6db5bdcef3c8381d60e56  tests/test_f1_stage0_runner.py
+  e4890ce95dc59ab6ce14f0f04c5c36a11f52b1b556bf7e69bfc399ec21df4217  tests/test_flagship_game.py
+  112baadfed0782717d60c5bbbbff473d18da6e2e46bd1948add8d2c8aef0bc19  scripts/test_stream_tick.sh
+  e9ef37fc60aef970e3522da35242886671cf17d010eaebca6123d4c069beec10  results/sim_f1_stage0.txt
+  10e9f4294289df7a473c1c3a81c22321242141f2d351ad6e99b79c4fb2ab05f1  results/sim_f1_gate_checks.txt
+```

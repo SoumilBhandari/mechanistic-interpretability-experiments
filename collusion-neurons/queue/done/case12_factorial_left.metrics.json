@@ -1,0 +1,28 @@
+{
+  "job_id": "case12_factorial_left",
+  "commit": "001050e7ed01fcac836140e86da71b9c6be217a3",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1947.0,
+  "est_min": 35,
+  "missing_outputs": [],
+  "outputs": {
+    "papers/derived/case12_factorial_left.csv": {
+      "bytes": 77676,
+      "sha256": "7f7dc8333b9f6b84c253e90dcb05a9f448bfe8154f45a238ee3a59d9755f006d"
+    },
+    "papers/derived/case12_factorial_left.json": {
+      "bytes": 20849,
+      "sha256": "18d1a0b2b863f5bc0c9a95219c80ab0031a71d5b1a6eed0e9ef39758d56d90c7"
+    },
+    "papers/derived/case12_factorial_merged.json": {
+      "bytes": 55558,
+      "sha256": "490040b538a2ea1ff4b7bc1e60e7d98cd0bdd871192f09fbf9f4cc551d55e666"
+    },
+    "results/case12_factorial_left.log": {
+      "bytes": 2038,
+      "sha256": "afe0751dfa3a0ff5cc5fb7efdb64ff58f02c6c2d8c01c6f60beecc578943f922"
+    }
+  },
+  "decision_rule": "Descriptive, rung 0, no bar (card EXPLORE_case12_factorial + Amendments 1-5, private). Job B of 2: padding {left}, after job A. Stop rule: its own reference floor > 0, or either reference run not bit-equal to job A's -> no cell is run; a non-finite LD -> stop. On a stop the job exits 3 (failed/) and the merged summary reads A alone and records the stop as an MPS reproducibility finding (A2). The time cap is a stop too: no merged file, A's reading, partial rows descriptive (A3 (b)). Else the merged summary has all 24 cells. prediction.paired decides (A1 (b), A2-A5): factor effect = largest pairwise paired contrast change, per contrast. Clause (i) ordering: holds for both contrasts, partial for one. Clause (ii): batch sizes 8, 13, 20 equal within the floor for both contrasts. Overall: null (checked first) if no factor's effect exceeds the floor in either contrast; else holds only if both clauses do, partial if one does or (i) is partial. Left pairs = left padding + attention mask, no padding-only claim."
+}

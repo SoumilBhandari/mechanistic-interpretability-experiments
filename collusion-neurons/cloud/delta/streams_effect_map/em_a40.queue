@@ -9,7 +9,6 @@ gen_mistral7b	cloud/delta/job_effect_map_a40.slurm	MODEL=mistral7b,STAGE=gen	2	7
 gen_olmo7b	cloud/delta/job_effect_map_a40.slurm	MODEL=olmo7b,STAGE=gen	2	7200	file:results/cloud/effect_map/gen/olmo7b.jsonl;line:effect_map DONE gen olmo7b	^stopped at --max-minutes 
 gen_llama8b	cloud/delta/job_effect_map_a40.slurm	MODEL=llama8b,STAGE=gen	1	3600	file:results/cloud/effect_map/gen/llama8b.jsonl;line:effect_map DONE gen llama8b	^stopped at --max-minutes 
 gen_gemma12b	cloud/delta/job_effect_map_a40.slurm	MODEL=gemma12b,STAGE=gen	2	7200	file:results/cloud/effect_map/gen/gemma12b.jsonl;line:effect_map DONE gen gemma12b	^stopped at --max-minutes 
-gen_gptoss	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss,STAGE=gen	4	14400	file:results/cloud/effect_map/gen/gptoss.jsonl;line:effect_map DONE gen gptoss	^stopped at --max-minutes 
 # --- uncomment one by one as the items files land ---
 #run_qwen8b	cloud/delta/job_effect_map_a40.slurm	MODEL=qwen8b,STAGE=run	3	10800	file:results/cloud/effect_map/qwen8b/effect_map_qwen8b.csv;line:effect_map DONE run qwen8b	^stopped at --max-minutes 
 #run_qwen4b	cloud/delta/job_effect_map_a40.slurm	MODEL=qwen4b,STAGE=run	2	7200	file:results/cloud/effect_map/qwen4b/effect_map_qwen4b.csv;line:effect_map DONE run qwen4b	^stopped at --max-minutes 
@@ -17,7 +16,4 @@ gen_gptoss	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss,STAGE=gen	4	14400	f
 #run_olmo7b	cloud/delta/job_effect_map_a40.slurm	MODEL=olmo7b,STAGE=run	3	10800	file:results/cloud/effect_map/olmo7b/effect_map_olmo7b.csv;line:effect_map DONE run olmo7b	^stopped at --max-minutes 
 #run_llama8b	cloud/delta/job_effect_map_a40.slurm	MODEL=llama8b,STAGE=run	3	10800	file:results/cloud/effect_map/llama8b/effect_map_llama8b.csv;line:effect_map DONE run llama8b	^stopped at --max-minutes 
 #run_gemma12b	cloud/delta/job_effect_map_a40.slurm	MODEL=gemma12b,STAGE=run	3	10800	file:results/cloud/effect_map/gemma12b/effect_map_gemma12b.csv;line:effect_map DONE run gemma12b	^stopped at --max-minutes 
-#run_gptoss	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss,STAGE=run	4	14400	file:results/cloud/effect_map/gptoss/effect_map_gptoss.csv;line:effect_map DONE run gptoss	^stopped at --max-minutes 
 #run_qwen8b_think	cloud/delta/job_effect_map_a40.slurm	MODEL=qwen8b_think,STAGE=run	4	14400	file:results/cloud/effect_map/qwen8b_think/effect_map_qwen8b_think.csv;line:effect_map DONE run qwen8b_think	^stopped at --max-minutes 
-#run_gptoss_low	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss_low,STAGE=run	4	14400	file:results/cloud/effect_map/gptoss_low/effect_map_gptoss_low.csv;line:effect_map DONE run gptoss_low	^stopped at --max-minutes 
-#run_gptoss_high	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss_high,STAGE=run	6	21600	file:results/cloud/effect_map/gptoss_high/effect_map_gptoss_high.csv;line:effect_map DONE run gptoss_high	^stopped at --max-minutes 

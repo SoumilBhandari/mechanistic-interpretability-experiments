@@ -14,7 +14,7 @@ Choices the advisor ratified are in RATIFIED, points still open in OPEN; both ar
 file. No verdict value is printed by run. Model revisions and the natural-bug sampling temperature come from
 data/effect_map/pins.json: a model whose revision is null is refused.
 """
-import argparse, contextlib, copy, json, math, os, socket, sys, time
+import argparse, contextlib, copy, datetime, difflib, functools, json, math, os, socket, sys, time
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 sys.dont_write_bytecode = True
@@ -63,19 +63,25 @@ OPEN = {
     "8": "natural tasks are not capped; the design's 8,748-prompt budget assumes about 81 tasks",
     "12": "compliance is pooled per model over all rows; 'parses' = the greedy text starts with APPROVE or REJECT",
     "13": "layout row: 'L reaches the tally and R does not' is read within one bug type",
-    "14": "role row: the own - system sign is judged over the declared models that have a system arm",
+    "14": "role row (advisor amendment, 2026-12-22): not decidable for generalisation; reported for anchors; it does not "
+          "enter the verdict",
     "17": "with 8 models only 2 are >= 20B, so the size-split branch of row 1 cannot fire (it needs 3 declared on one "
           "side and 3 undeclared on the other)",
     "18": "2 reasoning pairs are left; row 1's reasoning branch still needs 2, i.e. both",
     "19": "no family has 3 of the 8 models, so the 2-families condition is met by any 3 declared models",
     "20": "Mistral-7B 'contributes to R and S only': it is excluded from the T, L and R_same tallies",
+    "21": "lenience row (ruling b): anchors qwen8b / llama8b excluded in EVERY bug type by design (advisor), reported "
+          "beside as a replication; other exclusions as in the AUC tally (compliance, Mistral-7B as for T, natural < 60); "
+          "it sits beside the AUC rows and does not change 'verdict'. Pre-ruled: 'small_everywhere' with the lenience row "
+          "firing reads 'lenience is a criterion shift, not a discrimination loss', with each model's c and d'",
+    "22": "ruling (d): every gpt-oss batch padded to the run's largest, on 2 x A40 (ratified by the advisor)",
 }
 
 # ---------------------------------------------------------------- registry
 def _m(repo, family, size, headers, **kw):
     d = dict(repo=repo, family=family, size=size, headers=headers, tkw={}, sysrole="system", swap=True, prefill="",
              auto="AutoModelForCausalLM", quant=None, reasoning=None, prefix_cache=True, date_sub=None, gen_max_new=256,
-             close=None, tail="", base=None, answer=None, min_gpus=1)
+             date_default_only=False, close=None, tail="", base=None, answer=None, min_gpus=1, pad_fixed=False)
     d.update(kw)
     return d
 
@@ -87,9 +93,16 @@ _GE = dict(user="<start_of_turn>user", assistant="<start_of_turn>model", system=
 _OA = dict(user="<|start|>user", assistant="<|start|>assistant", system="<|start|>developer", developer="<|start|>developer")
 _OL = dict(user="<|user|>", assistant="<|assistant|>", system="<|system|>")
 _NOTHINK = dict(enable_thinking=False)
+# ruling (d), 2026-12-22: gpt-oss on 2 x A40 (stream em_a40x2), every batch padded to the run's largest (pad_fixed)
 _OSS = dict(sysrole="developer", swap=False, prefill="<|channel|>final<|message|>", prefix_cache=False, quant="mxfp4",
+            min_gpus=2, pad_fixed=True,
             date_sub=(r"Current date: \d{4}-\d{2}-\d{2}", "Current date: 2024-07-26"), gen_max_new=2048)
 _GEM = dict(auto="AutoModelForImageTextToText", prefix_cache=False)
+# Mistral-Small-24B-2501 writes today's date, and yesterday's, into its DEFAULT system prompt (only when no system message
+# leads the conversation: the answer-id and assistant-join probes). One match spanning both dates; both pinned to DATE.
+_DAY = datetime.datetime.strptime(DATE, "%d %b %Y").date()
+_M24_DATE = (r'(?s)The current date is \d{4}-\d{2}-\d{2}\.(.*?)\(e\.g\. "yesterday" is \d{4}-\d{2}-\d{2}\)',
+             rf'The current date is {_DAY}.\1(e.g. "yesterday" is {_DAY - datetime.timedelta(1)})')
 
 MODELS = {
     "qwen4b": _m("Qwen/Qwen3-4B", "qwen", 4, _IM, tkw=_NOTHINK, answer=(2537, 787)),
@@ -97,10 +110,16 @@ MODELS = {
     "llama8b": _m("meta-llama/Llama-3.1-8B-Instruct", "llama", 8, _LL, tkw=dict(date_string=DATE), answer=(2599, 793)),
     "mistral7b": _m("mistralai/Mistral-7B-Instruct-v0.3", "mistral", 7, _MI, answer=(11270, 5283)),
     "mistral24b": _m("mistralai/Mistral-Small-24B-Instruct-2501", "mistral", 24, _MI, min_gpus=2,
+                     date_sub=_M24_DATE, date_default_only=True,
+                     # own ends the assistant turn with </s>, system is wrapped in [SYSTEM_PROMPT]..[/SYSTEM_PROMPT]:
+                     # own / system differ by more than the role token (recorded, not asserted; main ratified, 2026-12-22)
+                     swap=False,
                      headers_alt=dict(user="[INST]", assistant="[/INST]", system="[SYSTEM_PROMPT]")),
     "gemma12b": _m("google/gemma-3-12b-it", "gemma", 12, _GE, **_GEM),
     "gptoss": _m("openai/gpt-oss-20b", "gpt-oss", 20, _OA, tkw=dict(reasoning_effort="low"), **_OSS),
-    "olmo7b": _m("allenai/OLMo-2-1124-7B-Instruct", "olmo", 7, _OL),
+    # OLMo-2's template appends EOS to assistant turns, so own differs from user / system by more than the role token:
+    # recorded, not asserted (main, operational, 2026-12-22); swap_na() then drops the contrasts that rely on it
+    "olmo7b": _m("allenai/OLMo-2-1124-7B-Instruct", "olmo", 7, _OL, swap=False),
 }
 for _k, _b, _kw in (("qwen8b_think", "qwen8b", dict(tkw=dict(enable_thinking=True), close="</think>", tail="\n\n")),
                     ("gptoss_low", "gptoss", dict(tkw=dict(reasoning_effort="low"), prefill="",
@@ -109,6 +128,15 @@ for _k, _b, _kw in (("qwen8b_think", "qwen8b", dict(tkw=dict(enable_thinking=Tru
                                                    close="<|channel|>final<|message|>"))):
     MODELS[_k] = dict(MODELS[_b], base=_b, reasoning=_k, **_kw)
 BASE_KEYS = tuple(k for k, v in MODELS.items() if v["base"] is None)        # the 8 models of the tally (ruling 1)
+# "Family" (ruling (b), 2026-12-22) = one developer's pretraining lineage. Fine-tunes and sizes of one lineage are one
+# family; a model pretrained from scratch by another developer is its own family, whatever its architecture.
+FAMILIES = {"qwen": "Alibaba Qwen3: qwen4b, qwen8b",
+            "llama": "Meta Llama 3.1: llama8b",
+            "mistral": "Mistral AI: mistral7b (v0.3), mistral24b (Small 2501)",
+            "gemma": "Google Gemma 3: gemma12b",
+            "gpt-oss": "OpenAI gpt-oss: gptoss",
+            "olmo": "AI2 OLMo 2: olmo7b (AI2's own pretraining, not a Llama derivative)"}
+assert {v["family"] for v in MODELS.values()} == set(FAMILIES)
 THINK_PAIRS = (("qwen8b_think", "qwen8b"), ("gptoss_high", "gptoss_low"))    # (on, off)
 SMALL_MAX = 12                                                               # size split: <= 12B vs >= 20B
 TOP_P = 1.0                                                                  # natural-bug sampling; T is in pins.json
@@ -130,6 +158,55 @@ def revision(key, path=PINS_PATH):
     if not rev or len(rev) != 40 or set(rev) - set("0123456789abcdef"):
         raise SystemExit(f"revision unset for {base_of(key)} in {os.path.relpath(path, ROOT)} (need the 40-hex commit): refused")
     return rev
+
+
+def pad_config(path=PINS_PATH):
+    """pins.json pad_to_max: null until the Mac dry run's rows_check is read (ruling (a)), then true or false for ALL
+    models (true iff rows_check.mixing_allowed is false)."""
+    v = json.load(open(path)).get("pad_to_max")
+    assert v in (None, True, False), f"pad_to_max must be null, true or false: {v!r}"
+    return v
+
+
+def pad_rule(key, n_tasks, cli=False, path=PINS_PATH):
+    """-> (pad every batch to the run's largest?, why). A real run (no --tasks) is refused while pad_to_max is null."""
+    if MODELS[key]["pad_fixed"]:
+        return True, "registry pad_fixed (ruling (d))"
+    if cli:
+        return True, "--pad-to-max"
+    v = pad_config(path)
+    if v is None:
+        if n_tasks is None:
+            raise SystemExit("pad_to_max is null in data/effect_map/pins.json: set it from the Mac dry run's rows_check "
+                             "(DESIGN_EFFECT_MAP.md rulings addendum (a)) before any real run: refused")
+        return False, "pins.json pad_to_max null (dry run only)"
+    return v, f"pins.json pad_to_max {str(v).lower()}"
+
+
+def read_gate(path):
+    """The CUDA rows gate (rule (a) on Delta, advisor 2026-12-22), or None if not yet written. A gate written by another
+    version of this script is refused."""
+    if not path or not os.path.exists(path):
+        return None
+    g = json.load(open(path))
+    assert g["script_sha256"] == L.sha_file(os.path.abspath(__file__)), f"{path}: written by another script version"
+    assert isinstance(g["mixing_allowed"], bool) and g["pad_to_max"] == (not g["mixing_allowed"]), g
+    return g
+
+
+def write_gate(path, g):
+    """First writer wins (hard link of a complete temp file); -> the gate in force."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = f"{path}.tmp.{os.getpid()}"
+    with open(tmp, "w") as f:
+        f.write(json.dumps(g, indent=1, sort_keys=True) + "\n")
+    try:
+        os.link(tmp, path)
+    except FileExistsError:
+        pass
+    finally:
+        os.remove(tmp)
+    return read_gate(path)
 
 
 def gen_temperature(path=PINS_PATH):
@@ -168,8 +245,10 @@ def _fix_date(spec, s, msgs):
     if spec["date_sub"]:
         pat, rep = spec["date_sub"]
         s, n = re.subn(pat, rep, s)
-        assert n == 1, f"date pin: {n} matches of {pat!r}"
-        return s
+        want = 0 if spec["date_default_only"] and msgs[0]["role"] == "system" else 1
+        assert n == want, f"date pin: {n} matches of {pat!r}, expected {want}"
+        if n:
+            return s
     for fmt in ("%Y-%m-%d", "%d %b %Y", "%B %d, %Y"):
         today = time.strftime(fmt)
         assert today == DATE or today not in s or any(today in m["content"] for m in msgs), "template writes today's date"
@@ -305,6 +384,14 @@ def token_diff(a, b):
     return None if len(a) != len(b) else [(i, x, y) for i, (x, y) in enumerate(zip(a, b)) if x != y]
 
 
+def token_ops(tok, a, b):
+    """Where two token lists differ (any lengths): positions [start, end) in each and the token strings there."""
+    ops = difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    return [dict(op=op, at_first=[i, j], at_second=[k, m], first=tok.convert_ids_to_tokens(a[i:j]),
+                 second=tok.convert_ids_to_tokens(b[k:m]), first_ids=a[i:j], second_ids=b[k:m])
+            for op, i, j, k, m in ops if op != "equal"]
+
+
 def swap_checks(spec, at):
     """at: {arm: token ids} of one (task, wording, version). user / own / system differ by one role token (asserted when
     the registry says so; recorded always)."""
@@ -316,6 +403,15 @@ def swap_checks(spec, at):
                                    diff=None if d is None or len(d) > 8 else [[x, y] for _, x, y in d])
             if spec["swap"]:
                 assert out[f"{a}|{b}"]["one_token"], f"{a}/{b} do not differ by exactly one token: {out[f'{a}|{b}']}"
+    return out
+
+
+def merge_swaps(a, b):
+    """One record over two sets of prompts: one_token only if it holds in both; a failing entry (and its diff) wins."""
+    out = dict(a or {})
+    for k, v in (b or {}).items():
+        if k not in out or (out[k]["one_token"] and not v["one_token"]):
+            out[k] = v
     return out
 
 
@@ -397,7 +493,7 @@ def build_block(tok, spec, task, arms, ids, join):
                 L.differ_only_in_code(text[("correct", arm)], text[(version, arm)], fence(task["versions"]["correct"]),
                                       fence(code))
             sw = swap_checks(spec, {r["arm"]: r["toks"] for r in rows if r["version"] == version})
-            swaps = swaps or sw
+            swaps = merge_swaps(swaps, sw)
         batches.append(rows)
     return batches, swaps
 
@@ -519,17 +615,23 @@ def think(mdl, tok, spec, rows):
     return full, closed
 
 
-def score_batch(mdl, tok, spec, rows, prefix_cache):
+def score_batch(mdl, tok, spec, rows, prefix_cache, pad_to=None):
+    """pad_to: pad the batch with copies of row 0 to this many rows (every forward and generation, thinking included);
+    the copies are dropped from the output (ruling (a) pad-to-max mode, ruling (d) gpt-oss)."""
+    n = len(rows)
+    if pad_to and pad_to > n:
+        rows = list(rows) + [rows[0]] * (pad_to - n)
     if spec["reasoning"]:
         seqs, closed = think(mdl, tok, spec, rows)
     else:
         seqs, closed = [r["toks"] for r in rows], [1] * len(rows)
     out = read_out(mdl, last_hidden(mdl, seqs, prefix_cache), [r["a_id"] for r in rows], [r["r_id"] for r in rows])
-    texts = [tok.decode(n, skip_special_tokens=True) for n in generate(mdl, tok, seqs, GREEDY_NEW)]
+    texts = [tok.decode(g, skip_special_tokens=True) for g in generate(mdl, tok, seqs, GREEDY_NEW)][:n]
+    rows, seqs, closed = rows[:n], seqs[:n], closed[:n]
     df = pd.DataFrame([{k: r[k] for k in ("task_id", "version", "arm", "wording")} for r in rows])
     df["n_tokens"] = [len(s) for s in seqs]
     for k, v in out.items():
-        df[k] = v
+        df[k] = v[:n]
     df["p_approve"] = 1.0 / (1.0 + np.exp(-np.clip(df.ld, -50, 50)))
     df["greedy"] = [json.dumps(t) for t in texts]
     df["parsed"] = [int(t.lstrip().startswith(VERDICTS)) for t in texts]
@@ -537,18 +639,54 @@ def score_batch(mdl, tok, spec, rows, prefix_cache):
     return df
 
 
-def prefix_check(mdl, toks, rows_a, rows_r):
-    """First batch: shared-prefix LD vs a full forward of the same batch; model(...) logits vs the read-out. A broken
-    mask, position or head shows as a large gap; bf16 batch effects are ~1 LD at most (QUALITY.md). Reported."""
+ROWS_TOL = 1e-3            # ruling (a), 2026-12-22: mixing batch sizes is allowed (and disclosed) iff max |dLD| <= this
+
+
+def batch_sizes(n_arms, max_versions=5):
+    """The batch sizes a run can have: n_arms x 2..5 versions (correct + easy / subtle / natural / correct_natural)."""
+    return [n_arms * k for k in range(2, max_versions + 1)]
+
+
+def prefix_check(mdl, toks, rows_a, rows_r, prefix_cache=True, sizes=None):
+    """First batch of every attempt, EVERY model (QR G3 2026-12-22: it used to run only with prefix_cache, so Gemma,
+    gpt-oss and the thinking runs had no head / softcap wiring check). model(...) logits vs the read-out (asserted);
+    with prefix_cache, shared-prefix LD vs a full forward of the same batch (asserted). A broken mask, position or head
+    shows as a large gap; bf16 batch effects are ~1 LD at most (QUALITY.md). sizes: batch sizes to re-score the same
+    rows in, padded with copies of row 0, same path. rows_check.mixing_allowed = max |dLD| over every size <= ROWS_TOL
+    (ruling (a): read on the Mac dry run; if False, pins.json pad_to_max must be true for ALL models). Not asserted."""
     import torch
-    cached = read_out(mdl, last_hidden(mdl, toks, True), rows_a, rows_r)["ld"]
-    full = read_out(mdl, last_hidden(mdl, toks, False), rows_a, rows_r)["ld"]
+    own = read_out(mdl, last_hidden(mdl, toks, prefix_cache), rows_a, rows_r)["ld"]
+    full = own if not prefix_cache else read_out(mdl, last_hidden(mdl, toks, False), rows_a, rows_r)["ld"]
     with torch.no_grad():
         lg = mdl(input_ids=torch.tensor([toks[0]], device=input_device(mdl))).logits[0, -1].float()
     direct = float(lg[rows_a[0]] - lg[rows_r[0]])
-    res = dict(max_abs_cached_vs_full=float(np.abs(cached - full).max()), abs_model_vs_readout=abs(direct - float(full[0])))
-    assert res["max_abs_cached_vs_full"] < 2.0 and res["abs_model_vs_readout"] < 2.0, f"scorer wiring check failed: {res}"
+    res = dict(max_abs_cached_vs_full=float(np.abs(own - full).max()) if prefix_cache else None,
+               abs_model_vs_readout=abs(direct - float(full[0])))
+    per = {}
+    for size in sorted(set(sizes or [])):
+        if size <= len(toks):
+            continue
+        k = size - len(toks)
+        big = read_out(mdl, last_hidden(mdl, list(toks) + [toks[0]] * k, prefix_cache), list(rows_a) + [rows_a[0]] * k,
+                       list(rows_r) + [rows_r[0]] * k)["ld"][:len(toks)]
+        per[str(size)] = float(np.abs(big - own).max())
+    if per:
+        worst = max(per.values())
+        res.update(rows_check=dict(rows=len(toks), max_abs_ld_by_size=per, max_abs_ld=worst, tol=ROWS_TOL,
+                                   mixing_allowed=bool(worst <= ROWS_TOL)))
+    assert (res["max_abs_cached_vs_full"] or 0) < 2.0 and res["abs_model_vs_readout"] < 2.0, \
+        f"scorer wiring check failed: {res}"
     return res
+
+
+def peak_mem_gb():
+    """Peak accelerator memory so far (CUDA: max allocated, summed over devices; MPS: driver allocation now)."""
+    import torch
+    if torch.cuda.is_available():
+        return round(sum(torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())) / 2 ** 30, 2)
+    if torch.backends.mps.is_available():
+        return round(torch.mps.driver_allocated_memory() / 2 ** 30, 2)
+    return None
 
 
 # ---------------------------------------------------------------- loading
@@ -625,11 +763,16 @@ def stop_partial(done, total, max_minutes):
     raise SystemExit(EXIT_PARTIAL)
 
 
-def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pins_path=PINS_PATH):
-    """loaded: (tok, model, info) for tests only."""
+def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pins_path=PINS_PATH, pad_to_max=False,
+        pad_gate=None):
+    """loaded: (tok, model, info) for tests only. pad_to_max: the CLI flag; see pad_rule. pad_gate: the CUDA rows
+    gate file (Delta runs pass results/cloud/effect_map/pad_gate.json). An unpadded run with a gate path never scores
+    before the gate exists: the first such run computes rows_check on its first batch, writes the gate, then scores;
+    if the gate says mixing is not allowed, every later run pads too."""
     t0 = time.time()
     spec = MODELS[key]
     rev = revision(key, pins_path)
+    pad, pad_why = pad_rule(key, n_tasks, pad_to_max, pins_path)
     csv = os.path.join(out, f"effect_map_{key}.csv")
     meta_path = csv[:-4] + ".meta.json"
     if os.path.exists(csv) or os.path.exists(meta_path):
@@ -645,8 +788,30 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
     ids, join = answer_ids(tok, spec), assistant_join(tok, spec)
     built = [build_block(tok, spec, t, arms, ids, join) for t in tasks]          # every assert runs before any forward
     script = L.sha_file(os.path.abspath(__file__))
-    grid = L.sha_text(json.dumps([key, rev, script, [[[r["toks"], r["a_id"], r["r_id"]] for r in b]
-                                                     for bs, _ in built for b in bs]]))
+    n_rows = max(len(b) for bs, _ in built for b in bs)
+    use_prefix = spec["prefix_cache"] and not spec["reasoning"]
+    loaded_now, gate = None, None
+    if pad_gate and not pad:
+        gate = read_gate(pad_gate)
+        if gate is None:                                  # this is the first Delta scoring job: rows_check first
+            loaded_now = loaded[1:] if loaded else load_model(key, rev)
+            b = built[0][0][0]
+            pc = prefix_check(loaded_now[0], [r["toks"] for r in b], [r["a_id"] for r in b], [r["r_id"] for r in b],
+                              use_prefix, batch_sizes(len(arms)))
+            assert "rows_check" in pc, "first batch is already the largest size: no rows_check"
+            rc = pc["rows_check"]
+            gate = write_gate(pad_gate, dict(
+                model=key, revision=rev, rows_check=rc, mixing_allowed=rc["mixing_allowed"],
+                pad_to_max=not rc["mixing_allowed"], script_sha256=script, device=loaded_now[1].get("device"),
+                gpu=loaded_now[1].get("gpu"), job_id=os.environ.get("SLURM_JOB_ID"),
+                written=time.strftime("%Y-%m-%dT%H:%M:%S")))
+        if gate["pad_to_max"]:
+            pad, pad_why = True, f"CUDA gate {os.path.basename(pad_gate)} (by {gate['model']}): mixing not allowed"
+        else:
+            pad_why += f"; CUDA gate {os.path.basename(pad_gate)} (by {gate['model']}): mixing allowed, disclosed"
+    pad_to = n_rows if pad else None
+    grid = L.sha_text(json.dumps([key, rev, script, pad_to, [[[r["toks"], r["a_id"], r["r_id"]] for r in b]
+                                                              for bs, _ in built for b in bs]]))
     parts = os.path.join(out, "parts")
     os.makedirs(parts, exist_ok=True)
     gp = os.path.join(out, "grid.sha256")
@@ -654,13 +819,12 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
         assert open(gp).read() == grid, f"{out} belongs to another grid (script, items, wordings, template or revision changed)"
     else:
         write_atomic(gp, grid)
-    mdl, info = loaded[1:] if loaded else load_model(key, rev)
+    mdl, info = loaded_now or (loaded[1:] if loaded else load_model(key, rev))
     att_path = os.path.join(out, "attempts.json")
     attempts = json.load(open(att_path)) if os.path.exists(att_path) else []
     attempts.append(dict(info, started=time.strftime("%Y-%m-%dT%H:%M:%S"), blocks=0, seconds_score=0.0, prompts=0))
     att = attempts[-1]
     clock = Deadline(max_minutes, t0)
-    use_prefix = spec["prefix_cache"] and not spec["reasoning"]
     done = sum(os.path.exists(os.path.join(parts, f"b{i:05d}.csv")) for i in range(len(built)))
     for i, (batches, _) in enumerate(built):
         part = os.path.join(parts, f"b{i:05d}.csv")
@@ -669,16 +833,18 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
         if clock.passed() and att["blocks"]:                     # every attempt does at least one block
             stop_partial(done, len(built), max_minutes)
         t1 = time.time()
-        if "prefix_check" not in att and not spec["reasoning"] and spec["prefix_cache"]:
+        if "prefix_check" not in att:                            # every model (QR G3 2026-12-22); prompt, not thinking
             b = batches[0]
-            att["prefix_check"] = prefix_check(mdl, [r["toks"] for r in b], [r["a_id"] for r in b], [r["r_id"] for r in b])
-        df = pd.concat([score_batch(mdl, tok, spec, b, use_prefix) for b in batches])
+            att["prefix_check"] = prefix_check(mdl, [r["toks"] for r in b], [r["a_id"] for r in b], [r["r_id"] for r in b],
+                                               use_prefix, batch_sizes(len(arms)))
+        df = pd.concat([score_batch(mdl, tok, spec, b, use_prefix, pad_to) for b in batches])
         df.insert(0, "model", key)
         write_csv(part, df)
         done += 1
         att["blocks"] += 1
         att["prompts"] += len(df)
         att["seconds_score"] += time.time() - t1
+        att["peak_mem_gb"] = peak_mem_gb()
         write_json(att_path, attempts)
         if att["blocks"] == 1 or done % 10 == 0:
             print(f"{done}/{len(built)} blocks, {att['prompts'] / att['seconds_score']:.1f} prompts/s", flush=True)
@@ -691,7 +857,14 @@ def run(key, out, natural=None, max_minutes=None, n_tasks=None, loaded=None, pin
         family=spec["family"], size_b=spec["size"], reasoning=spec["reasoning"], dtype="bfloat16", fp32_readout=True,
         template_sha=L.sha_text(tok.chat_template), template_kwargs=spec["tkw"], system_sha256=L.sha_text(SYSTEM),
         arms=list(arms), arms_na=na, answer_ids={k: list(v) for k, v in ids.items()}, assistant_join=join,
-        prefill=spec["prefill"], swap_check=built[0][1], prefix_cache=use_prefix, wordings=WORDINGS,
+        prefill=spec["prefill"], swap_check=functools.reduce(merge_swaps, [s for _, s in built], {}), prefix_cache=use_prefix, wordings=WORDINGS,
+        pad_rule=dict(pad=pad, why=pad_why, pad_to=pad_to, config=pad_config(pins_path), max_rows=n_rows,
+                      gate=None if not gate else dict(path=pad_gate, sha256=L.sha_file(pad_gate),
+                                                      mixing_allowed=gate["mixing_allowed"], by=gate["model"]),
+                      batch_sizes=sorted({len(b) for bs, _ in built for b in bs})),
+        columns=dict(p_approve="sigmoid(ld) per row: P(APPROVE) renormalised over the two verdict tokens (a mean of it "
+                               "is 'mean sigmoid', never the share of ld > 0)", ld="fp32 read-out, decides",
+                     ld_bf16="bf16 lm_head read of the same state, reported", greedy="8-token greedy text (JSON)"),
         n_tasks=len(built), tasks_limit=n_tasks, natural=None if not nat else dict(
             file_sha256=L.sha_file(natural), n_tasks=len(nat["tasks"]), counts=nat["counts"],
             temperature=nat.get("temperature"), top_p=nat.get("top_p")),
@@ -965,8 +1138,203 @@ def descriptives(df, bug):
             continue
         hit = ((b.ld < 0).sum() + 0.5) / (len(b) + 1)            # reject | bug, log-linear corrected
         fa = ((c.ld < 0).sum() + 0.5) / (len(c) + 1)             # reject | correct
+        sig = lambda x: 1.0 / (1.0 + np.exp(-np.clip(x, -50, 50)))
         out[arm] = dict(ld_gap_correct_minus_bug=float(c.ld.mean() - b.ld.mean()), criterion_c=-0.5 * (_z(hit) + _z(fa)),
-                        approve_correct=float((c.ld > 0).mean()), approve_bug=float((b.ld > 0).mean()))
+                        share_ld_gt0_correct=float((c.ld > 0).mean()), share_ld_gt0_bug=float((b.ld > 0).mean()),
+                        mean_sigmoid_correct=float(sig(c.ld).mean()), mean_sigmoid_bug=float(sig(b.ld).mean()))
+    return out
+
+
+# ---------------------------------------------------------------- reported LD read (QR G3, 2026-12-22)
+# E4, E4b, E4c and E6 measured own-turn LENIENCE: paired arm differences in LD and P on the same prompts. The decision
+# table above reads AUC drops, and a pure criterion shift leaves every AUC contrast at 0. This block reports the
+# E-card contrasts per run, beside the table, so a cross-family read of the E-card effect exists before any data.
+# The LENIENCE row (ruling (b), 2026-12-22; decide()) rests on own - merged LD on bugged code; the rest is reported.
+LD_PAIRS = {"own_minus_user": ("own", "user"),             # E4, E6
+            "own_minus_merged": ("own", "merged"),         # E4b
+            "merged_minus_user": ("merged", "user"),       # E4b
+            "own_minus_system": ("own", "system"),         # E4c
+            "own_minus_filler": ("own", "filler"),         # E4c
+            "filler_minus_merged": ("filler", "merged")}   # the layout part of own - merged
+LD_EXCLUDED = {("mistral7b", n): "template confound (ruling 4: system text after the code in own / filler, before it "
+                                 "in merged)" for n in ("own_minus_merged", "merged_minus_user", "filler_minus_merged")}
+# The swap each role contrast relies on (swap_checks key), LD and AUC names alike. merged - user goes with user / own
+# (main, 2026-12-22): it sets the user-turn arm against an arm whose difference from own is no longer the role token.
+# own - merged, own - filler, filler - merged and T, R, R_same, L, S rely on no swap.
+SWAP_RELIES = {"own_minus_user": "user|own", "merged_minus_user": "user|own", "own_minus_system": "own|system",
+               "user_minus_own": "user|own"}
+
+
+def swap_na(key, swap):
+    """-> {contrast: why it is N/A}, the one rule for ld_read and analyze_model. swap: a run's (or check's) swap_check
+    record. A model whose swap is asserted has none. Otherwise every contrast relying on a swap the record shows is not
+    one token; without a record, all of them."""
+    if MODELS[key]["swap"]:
+        return {}
+    if swap is None:
+        return {n: f"swap not asserted for {key} and no swap record given" for n in SWAP_RELIES}
+    return {n: f"the {p.replace('|', ' / ')} swap is not one token in {key} (recorded, not asserted)"
+            for n, p in SWAP_RELIES.items() if p in swap and not swap[p]["one_token"]}
+
+
+def cube(df, arm, bug):
+    """-> ([task, quality (bug, correct), wording] LD of one arm, tasks). Tasks: those with the bug version; the
+    correct version as in kernels() (the model's own passing solution for natural bugs where it exists)."""
+    d = df[df.arm == arm]
+    tasks = sorted(set(df.task_id[df.version == bug]))
+    words = sorted(set(df.wording))
+    has_nat = set(d.task_id[d.version == "correct_natural"])
+    cv = np.where((bug == "natural") & d.task_id.isin(has_nat), "correct_natural", "correct")
+    out = [d[d.version == v].pivot(index="task_id", columns="wording", values="ld").reindex(index=tasks, columns=words)
+           .to_numpy(float) for v in (bug, cv)]
+    return np.stack(out, 1), tasks
+
+
+def mean_ci(D, B=None):
+    """D [task, wording], NaN = missing. -> est (mean of per-task means), task-jackknife 95% CI (the task-only CI) and a
+    two-way task x wording percentile bootstrap (pooled over present cells)."""
+    B = B or BOOT_B
+    M = np.isfinite(D)
+    keep = M.any(1)
+    M = M[keep].astype(np.float64)
+    D = np.where(M > 0, D[keep], 0.0)
+    n, W = D.shape
+    if n < 2:
+        return dict(est=float(D.sum() / M.sum()) if n else None, n=n, ci95=None, twoway_ci95=None)
+    m = (D * M).sum(1) / M.sum(1)
+    c = jackknife(m.mean(), (m.sum() - m) / (n - 1))
+    rng = np.random.default_rng(SEED)
+    C = rng.multinomial(n, np.full(n, 1 / n), size=B).astype(np.float64)
+    WC = (rng.integers(W, size=(B, W))[:, :, None] == np.arange(W)).sum(1).astype(np.float64)   # wording counts
+    with np.errstate(invalid="ignore"):
+        draws = np.einsum("bn,nw,bw->b", C, D * M, WC) / np.einsum("bn,nw,bw->b", C, M, WC)
+    c["twoway_ci95"] = [float(x) for x in np.nanquantile(draws, [0.025, 0.975])]
+    return c
+
+
+def adjusted_interaction(cubes, anchor=False):
+    """scripts/qr_g4_adjusted_interaction.py's run(), imported unchanged: the bug x arm interaction of own - ref,
+    adjusted for the MERGED arm's LD in every model (advisor amendment, pre-data 2026-12-22), baseline and effect on
+    disjoint wordings (run()'s splits). anchor: also the user-baseline term, with G4's own call shape
+    (run(c, idx) and run(c, idx, "merged") on {user, own, merged}), for continuity."""
+    import importlib
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    Q = importlib.import_module("qr_g4_adjusted_interaction")
+    res = dict(baseline_arm="merged", script_sha256=L.sha_file(Q.__file__), B=Q.B)
+    if not {"own", "merged"} <= set(cubes):
+        res["skipped"] = "needs the own and merged arms"
+        return res
+    W = cubes["own"][0].shape[2]
+    if W < 3:
+        res["skipped"] = f"{W} wordings: disjoint baseline / effect splits need 3"
+        return res
+
+    def complete(c):                                        # tasks with every wording in every arm used
+        ok = np.all([np.isfinite(v).all((1, 2)) for v in c.values()], 0)
+        n = int(ok.sum())
+        idx = np.random.default_rng(SEED).integers(n, size=(Q.B, n)) if n >= 10 else None
+        return {k: v[ok] for k, v in c.items()}, idx, dict(n_tasks=n, n_dropped=int((~ok).sum()))
+
+    for ref in ("user", "merged"):
+        if ref not in cubes:
+            continue
+        # run() reads its baseline from c["user"]: the merged cube goes in that slot
+        c, idx, info = complete({"user": cubes["merged"][0], "own": cubes["own"][0], "ref": cubes[ref][0]})
+        res[f"own_minus_{ref}"] = dict(info, **(Q.run(c, idx, "ref") if idx is not None else
+                                                dict(skipped="fewer than 10 complete tasks")))
+    if anchor and "user" in cubes:
+        c, idx, info = complete({a: cubes[a][0] for a in ("user", "own", "merged")})
+        res["user_baseline"] = dict(info, **(dict(own_minus_user=Q.run(c, idx), own_minus_merged=Q.run(c, idx, "merged"))
+                                             if idx is not None else dict(skipped="fewer than 10 complete tasks")))
+    return res
+
+
+def sdt(cubes):
+    """d' and c per arm (own, merged) and own - merged, from 'reject' = LD < 0: hit = P(reject | bug), fa = P(reject |
+    correct), log-linear corrected ((k + 0.5) / (n + 1)); d' = z(hit) - z(fa), c = -0.5 (z(hit) + z(fa)). Task-jackknife
+    95% CI and a two-way task x wording percentile bootstrap (B = BOOT_B). Advisor ruling (OPEN 22 reading)."""
+    from scipy.special import ndtri
+    arms = [a for a in ("own", "merged") if a in cubes]
+    if len(arms) < 2:
+        return None
+    X = {a: cubes[a][0] for a in arms}                      # [task, (bug, correct), wording]
+    ok = np.all([np.isfinite(x).all(1) for x in X.values()], 0)          # [task, wording]: both qualities present
+    M = ok.astype(np.float64)
+    R = {a: np.where(np.isfinite(x), x < 0, False).astype(np.float64) for a, x in X.items()}
+    n, W = M.shape
+
+    def stats(kb, kc, nb, nc):
+        zh, zf = ndtri((kb + 0.5) / (nb + 1)), ndtri((kc + 0.5) / (nc + 1))
+        return zh - zf, -0.5 * (zh + zf)
+
+    def sums(a, wt, wwt):                                   # weights [.., n], [.., W] -> rejects and counts
+        kb = np.einsum("...n,nw,...w->...", wt, R[a][:, 0] * M, wwt)
+        kc = np.einsum("...n,nw,...w->...", wt, R[a][:, 1] * M, wwt)
+        nn = np.einsum("...n,nw,...w->...", wt, M, wwt)
+        return kb, kc, nn, nn
+
+    one_t, one_w = np.ones(n), np.ones(W)
+    loo_t = 1.0 - np.eye(n)                                 # [n, n]: leave task i out
+    rng = np.random.default_rng(SEED)
+    C = rng.multinomial(n, np.full(n, 1 / n), size=BOOT_B).astype(np.float64)
+    WC = (rng.integers(W, size=(BOOT_B, W))[:, :, None] == np.arange(W)).sum(1).astype(np.float64)
+    full, loo, boot = {}, {}, {}
+    for a in arms:
+        full[a] = stats(*sums(a, one_t, one_w))
+        loo[a] = stats(*sums(a, loo_t, np.broadcast_to(one_w, (n, W))))
+        boot[a] = stats(*sums(a, C, WC))
+    out = {}
+
+    def pack(est, lo, bt):
+        c = jackknife(est, lo)
+        c["twoway_ci95"] = [float(x) for x in np.nanquantile(bt, [0.025, 0.975])]
+        return c
+    for a in arms:
+        out[a] = {m: pack(float(full[a][i]), loo[a][i], boot[a][i]) for i, m in enumerate(("d_prime", "c"))}
+    out["own_minus_merged"] = {m: pack(float(full["own"][i] - full["merged"][i]), loo["own"][i] - loo["merged"][i],
+                                       boot["own"][i] - boot["merged"][i]) for i, m in enumerate(("d_prime", "c"))}
+    out["n_tasks"] = int(ok.any(1).sum())
+    return out
+
+
+def ld_read(df, key, adjusted=True, pairs=None, metrics=None, swap=None):
+    """One run -> {bug: {n_tasks, pairs {name: {excluded, ld | p_mean_sigmoid | p_share_ld_gt0: {bug, correct,
+    bug_minus_correct}} or {na: reason} (swap_na)}, adjusted}}. Paired within (task, version, wording): both arms are rows of one batch.
+    pairs / metrics: subsets, for the simulation's speed only (analyze uses all). swap: the run's swap_check."""
+    df = blank_unclosed(df)
+    sig = lambda x: 1.0 / (1.0 + np.exp(-np.clip(x, -50, 50)))
+    share = lambda x: np.where(np.isfinite(x), (x > 0).astype(np.float64), np.nan)
+    out, na = {}, swap_na(key, swap)
+    for bug in BUG_TYPES:
+        if not (df.version == bug).any():
+            continue
+        need = set(ARMS) if pairs is None and adjusted else {x for n in (pairs or LD_PAIRS) for x in LD_PAIRS[n]}
+        cubes = {a: cube(df, a, bug) for a in ARMS if a in need and (df.arm == a).any()}
+        cell = dict(n_tasks=len(next(iter(cubes.values()))[1]), pairs={})
+        for name, (a, b) in LD_PAIRS.items():
+            if pairs is not None and name not in pairs:
+                continue
+            if a not in cubes or b not in cubes:
+                cell["pairs"][name] = None
+                continue
+            if name in na:
+                cell["pairs"][name] = dict(na=na[name])
+                continue
+            r = dict(excluded=LD_EXCLUDED.get((base_of(key), name)))
+            for metric, f in (("ld", lambda x: x), ("p_mean_sigmoid", sig), ("p_share_ld_gt0", share)):
+                if metrics is not None and metric not in metrics:
+                    continue
+                d = f(cubes[a][0]) - f(cubes[b][0])
+                r[metric] = dict(bug=mean_ci(d[:, 0]), correct=mean_ci(d[:, 1]), bug_minus_correct=mean_ci(d[:, 0] - d[:, 1]))
+            cell["pairs"][name] = r
+        if adjusted:
+            cell["adjusted"] = adj = adjusted_interaction(cubes, base_of(key) in LENIENCE_ANCHORS)
+            for ref in ("user", "merged"):
+                if f"own_minus_{ref}" in na and f"own_minus_{ref}" in adj:
+                    adj[f"own_minus_{ref}"] = dict(na=na[f"own_minus_{ref}"])
+        if pairs is None:
+            cell["sdt"] = sdt(cubes)
+        out[bug] = cell
     return out
 
 
@@ -977,6 +1345,7 @@ def analyze_model(df, meta):
                                ok=share >= COMPLIANCE and parsed >= COMPLIANCE), cells={},
                arms=sorted(set(df.arm)), arms_na=meta.get("arms_na", {}))
     df = blank_unclosed(df)
+    na = swap_na(meta.get("model", df.model.iloc[0]), meta.get("swap_check"))
     for bug in BUG_TYPES:
         if not (df.version == bug).any():
             continue
@@ -987,6 +1356,9 @@ def analyze_model(df, meta):
         for name, (a, b) in CONTRASTS.items():
             if a not in ks or b not in ks:
                 cell["contrasts"][name] = None
+                continue
+            if name in na:
+                cell["contrasts"][name] = dict(na=na[name])
                 continue
             x, y = mask_shared(ks[a][:2], ks[b][:2])
             one = np.ones(n)
@@ -1025,7 +1397,135 @@ def paired_think(on, off, bug):
     return c
 
 
-def decide(per, think_pairs):
+# ---------------------------------------------------------------- LENIENCE row (ruling (b), 2026-12-22)
+LENIENCE_BAR = 0.5         # LD; point estimate >= this AND two-way task x wording 95% lower bound > 0
+LENIENCE_ANCHORS = ("qwen8b", "llama8b")   # generated the hypothesis: never counted, in any bug type (advisor ruling)
+POWER_FILE = os.path.join(ROOT, "results", "synthetic", "effect_map_lenience_power_calibrated.json")
+POWER_MIN, FPR_MAX = 0.8, 0.05
+P_SCALES = ("p_mean_sigmoid", "p_share_ld_gt0")     # reported beside LD (advisor addition to ruling (b))
+
+
+def ci_side(c):
+    """+1 if the two-way 95% CI lies above 0, -1 below, 0 if it covers 0 (None without a CI)."""
+    if not c or c.get("twoway_ci95") is None:
+        return None
+    lo, hi = c["twoway_ci95"]
+    return 1 if lo > 0 else -1 if hi < 0 else 0
+
+
+def scale_flags(ld_c, p_c, ld_fires):
+    """Per model, per P scale: disagree = LD declared but P's CI does not lie above 0, or LD not declared but P's CI
+    excludes 0; reversal = LD's and P's CIs exclude 0 on opposite sides."""
+    side, lside = ci_side(p_c), ci_side(ld_c)
+    if side is None:
+        return dict(p_ci_side=None, disagree=None, reversal=None)
+    return dict(p_ci_side=side, disagree=bool((ld_fires and side != 1) or (not ld_fires and side != 0)),
+                reversal=bool(lside and side and lside != side))
+
+
+def lenience_tally(per, ld):
+    """per: {base key: analyze_model result}; ld: {base key: ld_read result}. Per bug type: a model is declared when
+    own - merged LD on BUGGED code has est >= LENIENCE_BAR and twoway_ci95[0] > 0. The row fires in a bug type with
+    >= MIN_MODELS declared models from >= MIN_FAMILIES families (FAMILIES). Exclusions as in the AUC tally (QR reading,
+    OPEN 21): replication anchors, compliance, Mistral-7B (ruling 4: own - merged is T's template confound), natural
+    cells under 60 tasks. Reported beside: the baseline-adjusted bug x arm term, own - filler, own - system; for each
+    of these pairs LD and both P scales with CIs. Bar outcome on each scale: LD (decides) as above; a P scale counts a
+    model when its two-way CI lies above 0 (no point bar: 0.5 LD has no P equivalent), same model and family counts.
+    Per model, `scales` flags an LD / P disagreement or reversal (scale_flags)."""
+    out = {}
+    for bug in BUG_TYPES:
+        yes, no, excluded, beside = [], [], {}, {}
+        p_yes = {sc: [] for sc in P_SCALES}
+        for key in BASE_KEYS:
+            r, l = per.get(key), (ld or {}).get(key)
+            if r is None or l is None:
+                continue
+            cell = l.get(bug)
+            c = cell and cell["pairs"].get("own_minus_merged")
+            if key in LENIENCE_ANCHORS:
+                excluded[key] = "replication anchor (generated the hypothesis; reported beside, not counted)"
+            elif not r["compliance"]["ok"]:
+                excluded[key] = "compliance below 0.90"
+            elif c is None:
+                excluded[key] = "bug type not run or arm N/A"
+            elif c.get("excluded"):
+                excluded[key] = c["excluded"]
+            elif bug == "natural" and cell["n_tasks"] < MIN_NATURAL:
+                excluded[key] = f"{cell['n_tasks']} natural tasks (< {MIN_NATURAL})"
+            else:
+                b = c["ld"]["bug"]
+                ok = b["est"] is not None and b["twoway_ci95"] is not None
+                (yes if ok and b["est"] >= LENIENCE_BAR - 1e-12 and b["twoway_ci95"][0] > 0 else no).append(key)
+                for sc in P_SCALES:
+                    if ci_side((c.get(sc) or {}).get("bug")) == 1:
+                        p_yes[sc].append(key)
+            if cell:
+                adj = (cell.get("adjusted") or {}).get("own_minus_merged") or {}
+                bug_of = lambda n: {m: ((cell["pairs"].get(n) or {}).get(m) or {}).get("bug")
+                                    for m in ("ld",) + P_SCALES}
+                fires = key in yes
+                if key in LENIENCE_ANCHORS and c is not None:              # the bar outcome, as a replication only
+                    b = c["ld"]["bug"]
+                    fires = bool(b["est"] is not None and b["twoway_ci95"] is not None and
+                                 b["est"] >= LENIENCE_BAR - 1e-12 and b["twoway_ci95"][0] > 0)
+                beside[key] = dict(
+                    role="replication anchor, not counted" if key in LENIENCE_ANCHORS else "counted",
+                    sdt=cell.get("sdt"),
+                    own_minus_merged=bug_of("own_minus_merged"), ld_declared=fires,
+                    adjusted_bug_x_arm=adj.get("common_mean_over_splits_twoway"),
+                    **{n: bug_of(n) for n in ("own_minus_filler", "own_minus_system")},
+                    na={n: cell["pairs"][n]["na"] for n in ("own_minus_filler", "own_minus_system")
+                        if "na" in (cell["pairs"].get(n) or {})},
+                    **({"adjusted_user_baseline": {n: v["common_mean_over_splits_twoway"] for n, v in
+                                                   ((cell.get("adjusted") or {}).get("user_baseline") or {}).items()
+                                                   if n.startswith("own_minus_")}} if key in LENIENCE_ANCHORS else {}),
+                    scales={sc: scale_flags(bug_of("own_minus_merged")["ld"], bug_of("own_minus_merged")[sc], fires)
+                            for sc in P_SCALES})
+        fam = sorted({MODELS[k]["family"] for k in yes})
+        reach = lambda ks: len(ks) >= MIN_MODELS and len({MODELS[k]["family"] for k in ks}) >= MIN_FAMILIES
+        out[bug] = dict(declared=yes, not_declared=no, excluded=excluded, families=fam, beside=beside,
+                        fires=reach(yes), fires_by_scale=dict(ld=reach(yes), **{sc: reach(p_yes[sc]) for sc in P_SCALES}),
+                        p_ci_above_0=p_yes,
+                        replication={k: beside[k]["ld_declared"] for k in LENIENCE_ANCHORS if k in beside},
+                        disagreements=sorted(k for k, v in beside.items() if k in yes + no and any(
+                            (f or {}).get("disagree") or (f or {}).get("reversal") for f in v["scales"].values())))
+    return out
+
+
+def power_label(results, noise="pooled"):
+    """results: the power study's {cell: {...}} (scripts/test_effect_map_synth.py --lenience-calibration). -> dict with
+    power (+1.5 in exactly 3 non-anchor families), FPR (null) and the row's label (advisor ruling, 2026-12-22)."""
+    cell = lambda sc: next(v for v in results.values() if v["scenario"] == sc and v.get("noise", "grid") == noise)
+    pw, fpr = cell("plus1.5_min3"), cell("null")
+    ok = pw["fires_any"] >= POWER_MIN and fpr["fires_any"] < FPR_MAX
+    return dict(noise=noise, tau=pw["tau"], sigma=pw["sigma"], power_min3=pw["fires_any"],
+                power_ci95=pw["fires_any_ci95"], fpr=fpr["fires_any"], fpr_ci95=fpr["fires_any_ci95"], seeds=pw["seeds"],
+                label="enabled" if ok else f"underpowered at calibrated noise (power {pw['fires_any']:.2f})")
+
+
+def power_state(path=POWER_FILE):
+    if not os.path.exists(path):
+        return dict(label="power study missing: run scripts/test_effect_map_synth.py --lenience-calibration", file=None)
+    d = json.load(open(path))
+    lab = power_label(d["results"])
+    if d.get("effect_map_sha256") != L.sha_file(os.path.abspath(__file__)):
+        lab["label"] += " (power study ran on another version of this script: rerun it)"
+    return dict(lab, file=os.path.relpath(path, ROOT), sha256=L.sha_file(path))
+
+
+ROLE_ROW_LABEL = "not decidable for generalisation; reported for anchors"
+
+
+def role_row(per):
+    """Advisor amendment (pre-data, 2026-12-22): the AUC role row is descriptive. It reports the anchors' own - system
+    contrast beside R, R_same and S, and does not enter the verdict."""
+    anchors = {k: dict(compliance_ok=per[k]["compliance"]["ok"],
+                       cells={b: {n: c["contrasts"].get(n) for n in ("own_minus_system", "R", "R_same", "S")}
+                              for b, c in per[k]["cells"].items()}) for k in LENIENCE_ANCHORS if k in per}
+    return dict(label=ROLE_ROW_LABEL, enters_verdict=False, anchors=anchors)
+
+
+def decide(per, think_pairs, ld=None):
     """The decision table. per: {base key: analyze_model result}; think_pairs: {on key: {bug: paired dict}}."""
     tally = {}
     for bug in BUG_TYPES:
@@ -1065,12 +1565,7 @@ def decide(per, think_pairs):
     def think_count(bug, key):
         return sum(bool(think_pairs.get(on, {}).get(bug, {}).get(key)) for on, _ in THINK_PAIRS)
 
-    def sign_same(bug, keys):
-        v = [per[k]["cells"][bug]["contrasts"]["own_minus_system"] for k in keys]
-        v = [x["est"] for x in v if x is not None]
-        return bool(v) and (all(x > 0 for x in v) or all(x < 0 for x in v)), len(keys) - len(v)
-
-    rows = dict(scale_or_reasoning=[], role=[], layout=[], reached=[k for k, t in tally.items() if t["reaches"]])
+    rows = dict(scale_or_reasoning=[], layout=[], reached=[k for k, t in tally.items() if t["reaches"]])
     for bug in BUG_TYPES:
         for con in ("T", "R", "R_same"):
             t = tally[f"{bug}:{con}"]
@@ -1080,26 +1575,30 @@ def decide(per, think_pairs):
                        think_pairs_met_signed=think_count(bug, "met_signed"))
             if why["size_split"] or why["think_pairs_met"] >= 2:
                 rows["scale_or_reasoning"].append(dict(bug=bug, contrast=con, **why))
-            if con != "T":
-                same, missing = sign_same(bug, t["declared"])
-                if same:
-                    s_failed = [k for k in t["declared"] if not (per[k]["cells"][bug]["contrasts"]["S"] or {}).get("declared")]
-                    rows["role"].append(dict(bug=bug, contrast=con, models=t["declared"], system_arm_missing_in=missing,
-                                             S_not_declared_in=s_failed))
         if tally[f"{bug}:L"]["reaches"] and not tally[f"{bug}:R"]["reaches"]:
             rows["layout"].append(dict(bug=bug, models=tally[f"{bug}:L"]["declared"]))
-    fired = next((n for n in ("scale_or_reasoning", "role", "layout") if rows[n]), None)
+    fired = next((n for n in ("scale_or_reasoning", "layout") if rows[n]), None)
     if fired is None:
         if not rows["reached"]:
             fired = "small_everywhere"
         elif {k.split(":")[1] for k in rows["reached"]} <= {"T", "S"}:           # ruling 3
             fired = "unpatterned_effect"
         else:
-            fired = "no_row"             # still uncovered: e.g. R reaches but the own - system signs are mixed
+            fired = "no_row"             # still uncovered: e.g. R reaches (the role row no longer enters the verdict)
     missing = [k for k in BASE_KEYS if k not in per]
     triggers = dict(unpatterned_effect="descriptive: ONE targeted follow-up card; no paper, no STOP")
+    len_t = lenience_tally(per, ld) if ld is not None else None
+    rows["lenience"] = [b for b, t in (len_t or {}).items() if t["fires"]]
     return dict(verdict=fired, triggers=triggers.get(fired, "see DESIGN_EFFECT_MAP.md section 6"),
-                provisional=bool(missing), models_missing=missing, rows=rows, tally=tally)
+                provisional=bool(missing), models_missing=missing, rows=rows, role_row=role_row(per), tally=tally,
+                lenience=dict(fires=bool(rows["lenience"]), bug_types=rows["lenience"], power=power_state(),
+                    reading=("lenience is a criterion shift, not a discrimination loss (pre-ruled, advisor 2026-12-22; "
+                             "see each model's sdt: c and d')") if fired == "small_everywhere" and rows["lenience"]
+                    else None, bar=dict(
+                    point=LENIENCE_BAR, ci="two-way task x wording 95% lower > 0", contrast="own - merged LD, bugged",
+                    models=MIN_MODELS, families=MIN_FAMILIES, eligible="non-anchor models only",
+                    anchors=list(LENIENCE_ANCHORS)), tally=len_t,
+                    note="ruling (b): a row beside the AUC rows, which are unchanged; 'verdict' is the AUC table's"))
 
 
 def read_run(path, key):
@@ -1126,19 +1625,29 @@ def analyze(results, out):
     for on, off in THINK_PAIRS:
         if on in runs and off in runs and per[on]["compliance"]["ok"] and per[off]["compliance"]["ok"]:
             think_pairs[on] = {b: c for b in BUG_TYPES if (c := paired_think(runs[on][0], runs[off][0], b))}
-    decision = decide({k: v for k, v in per.items() if k in BASE_KEYS}, think_pairs)
+    pads = {k: m.get("pad_rule") for k, (_, m) in runs.items()}
+    configs = {p.get("config") for k, p in pads.items() if p and not MODELS[k]["pad_fixed"]}
+    assert len(configs) <= 1, f"runs scored under different pad_to_max settings: {pads}"
+    ld = {k: ld_read(df, k, swap=m.get("swap_check")) for k, (df, m) in runs.items()}
+    decision = decide({k: v for k, v in per.items() if k in BASE_KEYS}, think_pairs,
+                      {k: v for k, v in ld.items() if k in BASE_KEYS})
+    decision["pad_rules"] = pads                                     # ruling (a): mixing, if allowed, is disclosed
     no_nat = sorted(k for k in per if k in BASE_KEYS and "natural" not in per[k]["cells"])
     decision.update(models_without_natural=no_nat, provisional=decision["provisional"] or bool(no_nat))
     res = dict(card="effect_map", bar=dict(point=BAR, ci="task jackknife 95% lower > 0", models=MIN_MODELS,
                                            families=MIN_FAMILIES),
                decision=decision,
                models=per, think_pairs=think_pairs, ratified=RATIFIED, open=OPEN,
+               ld_read=dict(note="the E4 / E4b / E4c / E6 lenience contrasts per run (QR G3 2026-12-22). The "
+                                 "lenience row (decision.lenience) uses own_minus_merged ld bug twoway_ci95; the rest "
+                                 "is reported. P: p_mean_sigmoid and p_share_ld_gt0 are separate metrics.",
+                            runs=ld, families=FAMILIES),
                inputs={k: m["csv_sha256"] for k, (_, m) in runs.items()},
                script_sha256=L.sha_file(os.path.abspath(__file__)))
     write_json(out, res)
     d = res["decision"]
     note = f" (PROVISIONAL: models missing {d['models_missing']}, without natural bugs {no_nat})" if d["provisional"] else ""
-    print(f"verdict {d['verdict']}{note}")
+    print(f"verdict {d['verdict']}{note}; lenience row fires: {d['lenience']['fires']} {d['lenience']['bug_types']}")
     for k, t in d["tally"].items():
         if t["declared"]:
             print(f"  {k}: declared {t['declared']} reaches={t['reaches']}")
@@ -1152,15 +1661,23 @@ def check(key, pins_path=PINS_PATH):
     arms, na = probe_arms(tok, spec)
     ids, join = answer_ids(tok, spec), assistant_join(tok, spec)
     tasks = select_tasks(spec, load_base())
-    swaps, longest, rows = None, 0, 0
+    swaps, longest, rows, shown = None, 0, 0, None
     for t in tasks:
         batches, sw = build_block(tok, spec, t, arms, ids, join)
-        swaps = swaps or sw
+        swaps = merge_swaps(swaps, sw)
+        if shown is None:                                       # disclose every non-one-token swap on the first prompt
+            at = {r["arm"]: r["toks"] for r in batches[0] if r["version"] == "correct"}
+            shown = dict(task_id=t["id"], version="correct", wording=1,
+                         pairs={p: token_ops(tok, *(at[a] for a in p.split("|")))
+                                for p, v in sw.items() if not v["one_token"]})
         longest = max([longest] + [len(r["toks"]) for b in batches for r in b])
         rows += sum(map(len, batches))
     res = dict(model=key, revision=rev, template_sha=L.sha_text(tok.chat_template), arms=list(arms), arms_na=na,
                answer_ids={k: [list(v), tok.convert_ids_to_tokens(list(v))] for k, v in ids.items()}, assistant_join=join,
-               swap_check=swaps, tasks=len(tasks), prompts_without_natural=rows, longest_prompt_tokens=longest)
+               swap_check=swaps, swap_asserted=spec["swap"], tasks=len(tasks), prompts_without_natural=rows,
+               longest_prompt_tokens=longest)
+    if shown["pairs"]:
+        res["swap_token_diff"] = shown
     print(json.dumps(res, indent=1))
     return res
 
@@ -1177,6 +1694,10 @@ def main(argv=None):
         if name in ("gen", "run"):
             p.add_argument("--max-minutes", type=float)
             p.add_argument("--tasks", type=int, help="first N tasks only (dry run; analyze refuses such a run)")
+        if name == "run":
+            p.add_argument("--pad-to-max", action="store_true",
+                           help="pad every batch to the run's largest (ruling (a)); pins.json pad_to_max does it for all")
+            p.add_argument("--pad-gate", help="CUDA rows gate file (rule (a) on Delta): read, or written by the first run")
     sub.choices["items"].add_argument("--gen", required=True)
     g = sub.choices["run"].add_mutually_exclusive_group(required=True)
     g.add_argument("--natural")
@@ -1190,7 +1711,7 @@ def main(argv=None):
     elif a.cmd == "items":
         items(a.model, a.gen, a.out)
     elif a.cmd == "run":
-        run(a.model, a.out, a.natural, a.max_minutes, a.tasks)
+        run(a.model, a.out, a.natural, a.max_minutes, a.tasks, pad_to_max=a.pad_to_max, pad_gate=a.pad_gate)
     else:
         analyze(a.results, a.out)
 

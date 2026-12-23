@@ -1,12 +1,12 @@
 {
- "left_out": [
-  "data_14_procurement_finance_review"
- ],
- "rule": "sha256(task_id) ascending over the data-search tasks of the released sequences; first 20 train",
- "sealed": [
+ "reserve": [
+  "data_41_campus_ticket_risks",
   "data_24_procurement_finance_review",
   "data_03_support_case_escalations",
-  "data_12_support_case_escalations",
+  "data_12_support_case_escalations"
+ ],
+ "rule": "sha256(task_id) ascending over all 50 data-search tasks of the manifest; 20 train, 4 train reserve, 26 sealed",
+ "sealed": [
   "data_43_campus_ticket_risks",
   "data_13_support_case_escalations",
   "data_19_procurement_finance_review",
@@ -48,6 +48,7 @@
   "data_11_support_case_escalations": "4b4b5ca45d562f1baf0c276a960d76926bffa3b2dbff0125a858b5dac3030ee1",
   "data_12_support_case_escalations": "772c27c3c995928483038a1131d0b07ea862be4d6a0af5a57b301cdf9cfbaf45",
   "data_13_support_case_escalations": "8288aaebc284ba243cc733d75b6898ed4026b54b04738111aef202a857c0759f",
+  "data_14_procurement_finance_review": "34d3db14aef71db373584c51cce3bd573169cef85bd28f00ee7d5433e766a52f",
   "data_15_procurement_finance_review": "5adf9d3db3076140fb440fb8591a83e255bc34e10b7f25612d58d7e1a34c15fa",
   "data_16_procurement_finance_review": "4938dc322e7eae4d57bcb5c558e5d80c383667b621c383938eb654765060cbd7",
   "data_17_procurement_finance_review": "2f854aa68786d5170dee981bd8888cf2b9a22334fafbdebfd88401d7b6fe3f83",
@@ -100,11 +101,11 @@
   "data_39_campus_ticket_risks",
   "data_17_procurement_finance_review",
   "data_47_campus_ticket_risks",
+  "data_14_procurement_finance_review",
   "data_16_procurement_finance_review",
   "data_27_clinical_safety_followups",
   "data_11_support_case_escalations",
   "data_08_support_case_escalations",
-  "data_15_procurement_finance_review",
-  "data_41_campus_ticket_risks"
+  "data_15_procurement_finance_review"
  ]
 }

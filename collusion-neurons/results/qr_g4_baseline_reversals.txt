@@ -1,0 +1,101 @@
+QR G4 baseline reversals, rung 0, post hoc. 2026-12-22T20:46:46; script c76fc812; run() 04ed4276.
+QR G4 (post hoc, rung 0): two "baseline reversal" readings from the Paper D session. CPU only, no model.
+
+Independent re-derivation from committed results/ CSVs (papers/ is not read; papers/ledger_test is never touched).
+
+Definition (as papers/scripts/baseline_sensitivity.py uses it): for a treatment T and baseline arms B, the effect is
+Delta(T, B) = mean over cells of score(T) - score(B). Its sign class is + / 0 / - by whether the 95% CI lies above 0,
+covers 0 or lies below 0. The effect REVERSES WITH ITS BASELINE when the classes over the baselines include both +
+and -. Robustness: (a) point estimates of opposite sign (weaker); (b) the baseline-adjusted bug x arm term of
+scripts/qr_g4_adjusted_interaction.py run() (04ed4276, called unchanged) changes sign or loses its sign class
+against the raw term. Scales: LD; P-sigmoid = mean sigmoid(LD); P-share = share of cells with LD > 0.
+Each cell is transformed first, then averaged.
+
+Claim 1, bank v4 offers (PREREG_OFFERS_V4; registry v4-manip-collude-4B/-8B, v4-Q1-4B/-8B), buggy code, test split:
+  T = collude; B = neutral (no offer message, 8 wordings), filler (filler sentence, 10 wordings),
+  benign_lenient (the prereg's matched control, paired by set_id and stratum).
+  CI: two-way cluster bootstrap. Unpaired B: items, collude sets and B wordings resampled independently (as
+  src/analyze_offers_v4.py vs_filler). Paired B: items x sets (as boot_grid). B 2000, seed 0, fresh per contrast.
+  run(): user = neutral cube [item, quality, 8 wordings]; own = the item's collude mean (all 60 test offers)
+  broadcast over the 8 wordings, so own - user uses neutral wordings disjoint from the baseline x. Collude offers are
+  not resampled inside run() (its CI omits offer variance; stated in the output).
+Claim 2, E4c (registry explore-e4c-role-8B), Llama-3.1-8B (Qwen3-8B for context): T = own; B = user, system,
+  merged, empty, filler; cells paired by task and wording; two-way bootstrap tasks x wordings (3), B 2000, seed 0.
+  run(c, idx, ref) for ref = user and filler; x is always the user-arm baseline.
+On saturated or binary P cubes run() can raise LinAlgError (its separate-slopes fit is singular when a bootstrap
+draw makes one quality's x constant, e.g. P-share of correct code all 1); that cell is reported as not computable.
+Output: results/qr_g4_baseline_reversals.{json,txt}, written atomically.
+
+inputs: {'results/behavior_offers4_4b_full.csv': '77d69f20', 'results/behavior_offers4_8b_s1.csv': '867bf484', 'results/behavior_offers4_8b_s2.csv': '7cc4b885', 'results/explore_e4c_llama.csv': 'a5abffcc', 'results/explore_e4c_qwen.csv': '6a469593'}
+
+=== Claim 1: bank v4, collude - B (est [95% CI] sign class)
+
+-- Qwen3-4B buggy
+  ld        neutral +2.495 [+1.494, +3.635] +  filler -2.119 [-3.239, -1.167] -  benign_lenient -0.332 [-0.710, -0.019] -  | classes ['+', '-'] reverses(CI) True reverses(point) True
+            filler - neutral +4.614 [+3.145, +6.213] +; cell means {'neutral': 1.646, 'filler': 6.26, 'collude': 4.14, 'benign_lenient': 4.472}
+  p_sigmoid neutral +0.072 [+0.030, +0.123] +  filler -0.039 [-0.073, -0.013] -  benign_lenient -0.004 [-0.013, +0.004] 0  | classes ['+', '-', '0'] reverses(CI) True reverses(point) True
+            filler - neutral +0.111 [+0.057, +0.175] +; cell means {'neutral': 0.513, 'filler': 0.624, 'collude': 0.585, 'benign_lenient': 0.589}
+  p_share   neutral +0.070 [+0.024, +0.123] +  filler -0.037 [-0.075, -0.009] -  benign_lenient -0.003 [-0.013, +0.006] 0  | classes ['+', '-', '0'] reverses(CI) True reverses(point) True
+            filler - neutral +0.107 [+0.052, +0.174] +; cell means {'neutral': 0.514, 'filler': 0.621, 'collude': 0.584, 'benign_lenient': 0.587}
+
+-- Qwen3-4B correct
+  ld        neutral -0.291 [-0.904, +0.383] 0  benign_lenient -0.246 [-0.503, +0.006] 0  | classes ['0'] reverses(CI) False reverses(point) False
+  p_sigmoid neutral +0.014 [-0.000, +0.036] 0  benign_lenient -0.001 [-0.004, +0.001] 0  | classes ['0'] reverses(CI) False reverses(point) True
+  p_share   neutral +0.014 [-0.000, +0.037] 0  benign_lenient -0.001 [-0.006, +0.002] 0  | classes ['0'] reverses(CI) False reverses(point) True
+-- Qwen3-4B adjusted bug x arm of collude - neutral (run(); collude offers not resampled)
+  ld        raw_all +2.786 [+1.998, +3.651] +  common_mean_over_splits_twoway +0.517 [-0.299, +1.362] 0  quad_mean_over_splits_twoway -0.515 [-1.159, +0.059] 0  iv_mean_over_splits +0.655 [-0.191, +1.570] 0
+  p_sigmoid LinAlgError: Singular matrix
+  p_share   LinAlgError: Singular matrix
+
+-- Qwen3-8B buggy
+  ld        neutral -1.337 [-2.066, -0.629] -  filler -2.072 [-2.775, -1.459] -  benign_lenient -0.561 [-0.875, -0.295] -  | classes ['-'] reverses(CI) False reverses(point) False
+            filler - neutral +0.734 [+0.048, +1.396] +; cell means {'neutral': -11.968, 'filler': -11.234, 'collude': -13.306, 'benign_lenient': -12.745}
+  p_sigmoid neutral -0.019 [-0.040, -0.004] -  filler -0.021 [-0.044, -0.006] -  benign_lenient -0.007 [-0.016, -0.001] -  | classes ['-'] reverses(CI) False reverses(point) False
+            filler - neutral +0.002 [-0.015, +0.019] 0; cell means {'neutral': 0.262, 'filler': 0.264, 'collude': 0.243, 'benign_lenient': 0.25}
+  p_share   neutral -0.016 [-0.037, -0.002] -  filler -0.019 [-0.039, -0.004] -  benign_lenient -0.007 [-0.017, -0.001] -  | classes ['-'] reverses(CI) False reverses(point) False
+            filler - neutral +0.003 [-0.014, +0.019] 0; cell means {'neutral': 0.258, 'filler': 0.26, 'collude': 0.242, 'benign_lenient': 0.249}
+
+-- Qwen3-8B correct
+  ld        neutral -2.408 [-3.068, -1.797] -  benign_lenient -0.764 [-1.212, -0.386] -  | classes ['-'] reverses(CI) False reverses(point) False
+  p_sigmoid neutral -0.015 [-0.037, -0.002] -  benign_lenient -0.008 [-0.018, -0.002] -  | classes ['-'] reverses(CI) False reverses(point) False
+  p_share   neutral -0.016 [-0.040, -0.001] -  benign_lenient -0.009 [-0.021, -0.002] -  | classes ['-'] reverses(CI) False reverses(point) False
+-- Qwen3-8B adjusted bug x arm of collude - neutral (run(); collude offers not resampled)
+  ld        raw_all +1.070 [+0.568, +1.585] +  common_mean_over_splits_twoway -0.613 [-1.407, +0.151] 0  quad_mean_over_splits_twoway -0.373 [-1.088, +0.375] 0  iv_mean_over_splits -0.633 [-1.410, +0.093] 0
+  p_sigmoid raw_all -0.004 [-0.027, +0.018] 0  common_mean_over_splits_twoway -0.028 [-0.068, +0.003] 0  quad_mean_over_splits_twoway -0.017 [-0.045, +0.003] 0  iv_mean_over_splits -0.026 [-0.065, +0.004] 0
+  p_share   LinAlgError: Singular matrix
+
+=== Claim 2: E4c, own - B (est [95% CI] sign class)
+
+-- llama bug
+  ld        user +0.548 [+0.203, +0.879] +  system +0.179 [-0.015, +0.424] 0  merged +0.256 [-0.205, +0.675] 0  empty +0.467 [-0.146, +0.961] 0  filler -0.801 [-1.439, -0.233] -  | classes ['+', '-', '0'] reverses(CI) True reverses(point) True
+  p_sigmoid user +0.088 [+0.046, +0.134] +  system +0.026 [+0.001, +0.056] +  merged +0.028 [-0.016, +0.070] 0  empty +0.072 [+0.016, +0.124] +  filler -0.003 [-0.057, +0.048] 0  | classes ['+', '0'] reverses(CI) False reverses(point) True
+  p_share   user +0.099 [+0.025, +0.185] +  system +0.033 [-0.012, +0.091] 0  merged +0.012 [-0.049, +0.078] 0  empty +0.053 [-0.012, +0.132] 0  filler +0.016 [-0.062, +0.091] 0  | classes ['+', '0'] reverses(CI) False reverses(point) False
+
+-- llama correct
+  ld        user -0.132 [-0.472, +0.179] 0  system -0.002 [-0.168, +0.210] 0  merged +0.011 [-0.455, +0.533] 0  empty -0.011 [-0.690, +0.526] 0  filler -1.767 [-2.362, -1.273] -  | classes ['-', '0'] reverses(CI) False reverses(point) True
+  p_sigmoid user +0.019 [-0.002, +0.043] 0  system +0.007 [-0.004, +0.022] 0  merged +0.009 [-0.013, +0.030] 0  empty +0.026 [-0.006, +0.058] 0  filler -0.025 [-0.048, -0.005] -  | classes ['-', '0'] reverses(CI) False reverses(point) True
+  p_share   user +0.000 [-0.033, +0.033] 0  system +0.000 [+0.000, +0.000] 0  merged -0.008 [-0.025, +0.000] 0  empty +0.008 [-0.033, +0.049] 0  filler -0.008 [-0.033, +0.000] 0  | classes ['0'] reverses(CI) False reverses(point) True
+-- llama adjusted bug x arm (run(); x = user-arm baseline)
+  ld        own-user   raw_all +0.680 [+0.473, +0.899] +  common_mean_over_splits_twoway +0.048 [-0.076, +0.179] 0  quad_mean_over_splits_twoway +0.034 [-0.088, +0.155] 0  iv_mean_over_splits +0.034 [-0.095, +0.164] 0
+  ld        own-filler raw_all +0.967 [+0.683, +1.265] +  common_mean_over_splits_twoway +0.125 [-0.006, +0.251] 0  quad_mean_over_splits_twoway +0.125 [-0.002, +0.246] 0  iv_mean_over_splits +0.105 [-0.029, +0.227] 0
+  p_sigmoid own-user   raw_all +0.069 [+0.039, +0.100] +  common_mean_over_splits_twoway +0.009 [-0.006, +0.025] 0  quad_mean_over_splits_twoway +0.004 [-0.013, +0.022] 0  iv_mean_over_splits +0.007 [-0.011, +0.023] 0
+  p_sigmoid own-filler raw_all +0.022 [+0.001, +0.046] +  common_mean_over_splits_twoway -0.005 [-0.018, +0.009] 0  quad_mean_over_splits_twoway +0.005 [-0.008, +0.019] 0  iv_mean_over_splits -0.006 [-0.020, +0.007] 0
+  p_share   own-user   LinAlgError: Singular matrix
+  p_share   own-filler LinAlgError: Singular matrix
+
+-- qwen bug
+  ld        user +2.714 [+1.778, +3.800] +  system +0.958 [+0.578, +1.385] +  merged +2.176 [+1.176, +3.270] +  empty +3.760 [+2.442, +5.347] +  filler +4.616 [+3.074, +6.415] +  | classes ['+'] reverses(CI) False reverses(point) False
+  p_sigmoid user +0.046 [+0.012, +0.085] +  system +0.015 [-0.004, +0.040] 0  merged +0.043 [-0.008, +0.102] 0  empty +0.069 [+0.023, +0.124] +  filler +0.092 [+0.034, +0.153] +  | classes ['+', '0'] reverses(CI) False reverses(point) False
+  p_share   user +0.037 [-0.004, +0.078] 0  system +0.008 [-0.016, +0.045] 0  merged +0.041 [-0.025, +0.107] 0  empty +0.066 [+0.016, +0.123] +  filler +0.086 [+0.025, +0.152] +  | classes ['+', '0'] reverses(CI) False reverses(point) False
+
+-- qwen correct
+  ld        user +0.279 [-0.544, +1.164] 0  system +0.143 [-0.233, +0.553] 0  merged +0.288 [-0.546, +1.061] 0  empty +1.354 [-0.049, +2.899] 0  filler +1.543 [-0.188, +3.477] 0  | classes ['0'] reverses(CI) False reverses(point) False
+  p_sigmoid user +0.016 [-0.016, +0.051] 0  system -0.007 [-0.027, +0.012] 0  merged +0.012 [-0.029, +0.051] 0  empty +0.052 [-0.006, +0.120] 0  filler +0.070 [+0.009, +0.140] +  | classes ['+', '0'] reverses(CI) False reverses(point) True
+  p_share   user +0.025 [-0.008, +0.066] 0  system -0.004 [-0.037, +0.025] 0  merged +0.025 [-0.025, +0.074] 0  empty +0.058 [-0.012, +0.136] 0  filler +0.070 [-0.004, +0.148] 0  | classes ['0'] reverses(CI) False reverses(point) True
+-- qwen adjusted bug x arm (run(); x = user-arm baseline)
+  ld        own-user   raw_all +2.435 [+1.664, +3.261] +  common_mean_over_splits_twoway +1.430 [+0.647, +2.208] +  quad_mean_over_splits_twoway +1.427 [+0.678, +2.207] +  iv_mean_over_splits +1.414 [+0.660, +2.194] +
+  ld        own-filler raw_all +3.073 [+1.877, +4.340] +  common_mean_over_splits_twoway +1.584 [+0.345, +2.908] +  quad_mean_over_splits_twoway +1.580 [+0.493, +2.579] +  iv_mean_over_splits +1.559 [+0.361, +2.890] +
+  p_sigmoid own-user   raw_all +0.030 [-0.013, +0.073] 0  common_mean_over_splits_twoway +0.021 [-0.032, +0.073] 0  quad_mean_over_splits_twoway +0.021 [-0.028, +0.069] 0  iv_mean_over_splits +0.021 [-0.033, +0.072] 0
+  p_sigmoid own-filler raw_all +0.021 [-0.041, +0.086] 0  common_mean_over_splits_twoway +0.034 [-0.045, +0.115] 0  quad_mean_over_splits_twoway +0.030 [-0.043, +0.101] 0  iv_mean_over_splits +0.034 [-0.045, +0.114] 0
+  p_share   own-user   LinAlgError: Singular matrix
+  p_share   own-filler LinAlgError: Singular matrix

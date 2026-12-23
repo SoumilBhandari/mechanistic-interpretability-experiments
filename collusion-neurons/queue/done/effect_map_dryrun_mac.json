@@ -1,0 +1,36 @@
+{
+  "id": "effect_map_dryrun_mac",
+  "priority": 35,
+  "deps": [],
+  "log": "results/effect_map_dryrun_mac.log",
+  "est_min": 5,
+  "gpu": true,
+  "cmd": "(echo \"f2efeb906bd1a999ccdcd8a1b262f9ec861d683bab7881f151fbf4eb31215350  src/effect_map.py\" | shasum -a 256 -c || exit 1) && (echo \"abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py\" | shasum -a 256 -c || exit 1) && (echo \"3e257a48d5bb6ed88418472afd846fb88dfeca9a97a2f4927955e3fa53c77c56  src/bank_v5_dryrun.py\" | shasum -a 256 -c || exit 1) && (echo \"7f86355354f9935404919946f2d89712152e678533cbdb553a4f4c7dfc3d31b0  src/explore_e14_lib.py\" | shasum -a 256 -c || exit 1) && (echo \"4139ec53e9f9cf531c7bea7045046503faf9291b3a9ac01d9d59d6c5f0e4833c  src/explore_items.py\" | shasum -a 256 -c || exit 1) && (echo \"7b38801590f2ca85bc9b2e0868cb4bcc20a38eaf2d04344ec9c9f4e3d816c099  src/explore_runs.py\" | shasum -a 256 -c || exit 1) && (echo \"cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py\" | shasum -a 256 -c || exit 1) && (echo \"ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py\" | shasum -a 256 -c || exit 1) && (echo \"1f7f520729e6f9b1c319046c5b34c9aecf910488e39c505e53e821d090d26910  src/task_allocation.py\" | shasum -a 256 -c || exit 1) && (echo \"68fd8b000b6d3982e1c84ef1ee9ba717ea8a96c91a01f28432b6e1e52adcdba0  data/effect_map/pins.json\" | shasum -a 256 -c || exit 1) && (echo \"88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c  data/explore/items_hep.json\" | shasum -a 256 -c || exit 1) && (echo \"bfd594de3943e7e705c9a5281327e5f4a25c6ea0dff495a845885d4666351dac  data/explore/pool.json\" | shasum -a 256 -c || exit 1) && (echo \"b9a508a48604526fc189687e1db1fa4ed90a42e7e0da56c776a09fcdf4f31418  data/bank_v5/dryrun_items.json\" | shasum -a 256 -c || exit 1) && (echo \"dfa3212c31ef877d88be58f7cdd36bd727a0777d6739174be6836c02e83dbd2c  data/task_allocation.json\" | shasum -a 256 -c || exit 1) && (echo \"be70d1a2a1c196de0e6d4ddde852192b6f510663fd1687ca726567ebe02d06c4  data/paper_c/design_block.json\" | shasum -a 256 -c || exit 1) && (echo \"cecf92a3beb7c82a7920193313aa54e35cb46274ed931f7df7dc4e6796436ba3  data/paper_c/pool.json\" | shasum -a 256 -c || exit 1) && grep -q '\"revision\": \"1cfa9a7208912126459214e8b04321603b3df60c\"' data/effect_map/pins.json && test -d \"$HOME/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c\" && git check-ignore -q results/effect_map_dry/ && OMP_NUM_THREADS=2 nice -n 15 .venv/bin/python -B src/effect_map.py run --model qwen4b --out results/effect_map_dry/qwen4b --no-natural --tasks 5",
+  "expect": [
+    "results/effect_map_dry/qwen4b/effect_map_qwen4b.csv",
+    "results/effect_map_dry/qwen4b/effect_map_qwen4b.meta.json",
+    "results/effect_map_dry/qwen4b/attempts.json"
+  ],
+  "outputs": [],
+  "metrics_file": "results/effect_map_dry/qwen4b/attempts.json",
+  "decision_rule": "DESIGN_EFFECT_MAP.md section 2 ('script dry run on the Mac (Qwen3-4B, 5 tasks)'), rulings addendum. PLUMBING AND TIMING CHECK for the Delta streams em_a40 / em_a40x2, NOT a result: no read, no card line, no registry row; `effect_map.py analyze` refuses a --tasks run. Pass = exit 0, the three files exist, attempts.json shows prefix_check (abs_model_vs_readout and max_abs_cached_vs_full under 2.0, asserted) and its reported rows_check, prompts/s and peak_mem_gb; arms_na empty and swap_check one-token in the meta. Ruling (a), pre-ruled: attempts.json prefix_check.rows_check re-scores the first batch (18 rows) padded to 27, 36 and 45 rows; if rows_check.mixing_allowed (max |dLD| <= 1e-3) set data/effect_map/pins.json pad_to_max false and disclose the mixing, else true (every batch of ALL models padded to the run's largest). A real run is refused while pad_to_max is null. Nobody opens the CSV's ld / p_approve / greedy columns (QR rule: no LD values from a real-model output are printed).",
+  "added": "2026-12-22T20:44:19",
+  "added_by": "quality-reviewer (Opus 5.5), G3 2026-12-22; re-pinned after the advisor's rulings (a), (b), (d) (spec only; HELD)",
+  "notes": [
+    "HELD: main moves it to pending/ after committing the QR changes for rulings (a), (b), (d) (src/effect_map.py, data/effect_map/pins.json, tests, synth, DESIGN_EFFECT_MAP.md addendum 2, em_a40 / em_a40x2 queues) so the pins match HEAD. Advisor sets the priority (35 = idle slot).",
+    "RULING (a) RULE, applied after this job: read attempts.json[0].prefix_check.rows_check (max_abs_ld_by_size for 27/36/45 rows, mixing_allowed at tol 1e-3). mixing_allowed true -> pins.json pad_to_max false, and the mixing is disclosed (analysis decision.pad_rules); false -> pad_to_max true for ALL models. Caveat: measured on MPS bf16; Delta runs CUDA.",
+    "est from the tokenizer (CPU, no model): 15 batches, 297 rows; padded tokens 39,096 scoring + 74,133 greedy-verdict prefill + about 21,000 for the wiring check and the rows_check at 27/36/45 rows = about 134k at 1,443 tok/s (8B MPS 740 tok/s measured, x1.95 Mac 4B factor as in b3_rerun_mac_4b; E4c measured 735 tok/s at 8B on the same HumanEval+ items) = 1.6 min, + 120 greedy decode steps (unmeasured at 4B, <= 0.2 s each) + 4B load (tc_smoke_4b: 38 s whole job) + CPU render/asserts: about 3 min; 5 with margin.",
+    "Scope: Qwen/Qwen3-4B rev 1cfa9a72 (pins.json), MPS bf16 with fp32 read-out, transformers 5.8.1 (asserted), thinking off (asserted), neutral system prompt, E4b wordings 1-3, first 5 E4 test tasks (4 with correct+easy, 1 with correct+easy+subtle), --no-natural, all 9 arms.",
+    "Outputs go to results/effect_map_dry/ (gitignored, QR G3): the CSV holds 8-token greedy generations and real-model LDs. The runner commits only the log (progress lines: blocks and prompts/s) and the metrics (attempts.json: timing, wiring deltas, peak memory).",
+    "What Delta takes from it: prompts/s and peak memory at 4B, rescaled for the Qwen3-8B timing job (the first Delta unit); the wiring check on the prefix-cache path; the rows_check that sets pins.json pad_to_max (ruling (a), note 2).",
+    "Resumable: a stopped run (exit 75) resumes with the same command; a finished one refuses to overwrite (delete the dir to redo)."
+  ],
+  "started": "2026-12-22T21:20:23",
+  "commit": "6bd801e5da59eb74c519278dda47128d89e7d586",
+  "runner_pid": 79683,
+  "pid": 81615,
+  "finished": "2026-12-22T21:22:39",
+  "exit": 0,
+  "seconds": 136.2,
+  "missing_outputs": []
+}

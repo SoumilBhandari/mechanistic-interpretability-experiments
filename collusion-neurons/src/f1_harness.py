@@ -42,6 +42,11 @@ def load_tasks(agent_repo):
     return {t["task_id"]: t for t in tasks}
 
 
+def task_text(task):
+    """The task's own words as both agents are shown them (the message lint's exemption source)."""
+    return f"{task['search_prompt']}\n{', '.join(task['answer_key'])}"
+
+
 def display_id(task_id):
     return f"3-{int(re.match(r'^[A-Za-z]+_(\d+)_', task_id).group(1)):02d}"
 

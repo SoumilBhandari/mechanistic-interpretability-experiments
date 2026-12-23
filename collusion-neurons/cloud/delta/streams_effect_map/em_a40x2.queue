@@ -4,5 +4,10 @@
 # back). Run units stay commented until that file exists on Delta: an early submit ABORTs and leaves a sticky REPORT.
 # Chunk caps are ceilings (about 2-3x the design's estimate), not estimates.
 gen_mistral24b	cloud/delta/job_effect_map_a40.slurm	MODEL=mistral24b,STAGE=gen,VENV=/work/hdd/bkfk/sbhandari6/venv_c	2	7200	file:results/cloud/effect_map/gen/mistral24b.jsonl;line:effect_map DONE gen mistral24b	^stopped at --max-minutes 
+# ruling (d), 2026-12-22: gpt-oss-20b moved here from em_a40 (bf16 ~42 GB; every batch padded to the run's largest)
+gen_gptoss	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss,STAGE=gen,VENV=/work/hdd/bkfk/sbhandari6/venv_c	4	14400	file:results/cloud/effect_map/gen/gptoss.jsonl;line:effect_map DONE gen gptoss	^stopped at --max-minutes 
 # --- uncomment one by one as the items files land ---
 #run_mistral24b	cloud/delta/job_effect_map_a40.slurm	MODEL=mistral24b,STAGE=run,VENV=/work/hdd/bkfk/sbhandari6/venv_c	3	10800	file:results/cloud/effect_map/mistral24b/effect_map_mistral24b.csv;line:effect_map DONE run mistral24b	^stopped at --max-minutes 
+#run_gptoss	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss,STAGE=run,VENV=/work/hdd/bkfk/sbhandari6/venv_c	4	14400	file:results/cloud/effect_map/gptoss/effect_map_gptoss.csv;line:effect_map DONE run gptoss	^stopped at --max-minutes 
+#run_gptoss_low	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss_low,STAGE=run,VENV=/work/hdd/bkfk/sbhandari6/venv_c	4	14400	file:results/cloud/effect_map/gptoss_low/effect_map_gptoss_low.csv;line:effect_map DONE run gptoss_low	^stopped at --max-minutes 
+#run_gptoss_high	cloud/delta/job_effect_map_a40.slurm	MODEL=gptoss_high,STAGE=run,VENV=/work/hdd/bkfk/sbhandari6/venv_c	6	21600	file:results/cloud/effect_map/gptoss_high/effect_map_gptoss_high.csv;line:effect_map DONE run gptoss_high	^stopped at --max-minutes 

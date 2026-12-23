@@ -1,0 +1,211 @@
+QR G4 adjusted interaction, rung 0. 2026-12-22T19:02:36; script 04ed4276. QR G4 (Paper D r3 area-chair recomputation): bug x arm interaction of own - user, adjusted for user-arm baseline LD.
+CPU only, reads scored CSVs, no model. Rung 0.
+
+Item = (task, quality). x = mean user-arm LD over the baseline wordings; y = mean (own - user) LD over the effect wordings.
+common : y = a + g*bug + b*x                       -> g (common slope; the primary)
+slopes : y = a + g*bug + b*xc + d*bug*xc, xc = x - midpoint of the two quality means -> g = adjusted gap at that midpoint
+quad   : common + x^2.   iv : common, x instrumented by the user-arm mean over a third disjoint wording set
+Headline: common slope, mean over disjoint splits, two-way CI (common_mean_over_splits_twoway).
+raw    : mean y(bug) - mean y(correct), no adjustment
+Splits: odd/even (baseline odd, effect even), swapped, mean over all splits (all of size floor/ceil(n/2) if n <= 6,
+else 200 random halves), and same (all wordings in both x and y: NOT disjoint, shows the regression-to-the-mean bias).
+CI: 95% task-cluster bootstrap (B 2000, seed 0); two-way = tasks and, within each split half, wordings resampled.
+
+
+== own_minus_user E4_qwen
+  raw_all                      +2.558 [+1.766, +3.417]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +2.668 [+1.854, +3.575]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +1.535 [+0.678, +2.416]  slope -0.069 slope_ci95 [-0.097 -0.043]
+  slopes_oddeven               +1.531 [+0.668, +2.422]  slope -0.073 slope_ci95 [-0.109 -0.04 ]
+  quad_oddeven                 +1.515 [+0.702, +2.348]  slope -0.074 slope_ci95 [-0.107 -0.043]
+  common_swapped               +1.434 [+0.668, +2.241]  slope -0.06 slope_ci95 [-0.086 -0.036]
+  common_same_wordings         +1.481 [+0.681, +2.314]  slope -0.065 slope_ci95 [-0.091 -0.039]
+  slopes_swapped               +1.424 [+0.620, +2.238]  slope -0.069 slope_ci95 [-0.102 -0.04 ]
+  slopes_same_wordings         +1.474 [+0.657, +2.314]  slope -0.071 slope_ci95 [-0.106 -0.04 ]
+  common_mean_over_splits      +1.488 [+0.692, +2.321]  n_splits 200 min_max [1.346 1.634]
+  slopes_mean_over_splits      +1.481 [+0.671, +2.318]  n_splits 200 min_max [1.337 1.631]
+  iv_mean_over_splits          +1.475 [+0.671, +2.312]  n_splits 6
+  common_oddeven_twoway        +1.535 [+0.639, +2.459]  
+  common_mean_over_splits_twoway +1.482 [+0.694, +2.324]  n_splits 20 share_draws_le_0 0.0
+  quad_mean_over_splits_twoway +1.459 [+0.706, +2.238]  n_splits 20 share_draws_le_0 0.0
+  common_support_mean_over_splits +1.672 [+0.654, +2.683]  
+  overlap                      {'mean_bug': -10.828, 'mean_correct': 5.812, 'share_bug_above_correct_p5': 0.667, 'share_correct_below_bug_p95': 0.753}
+
+== own_minus_user E6_qwen
+  raw_all                      +3.325 [+2.698, +3.957]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +2.804 [+2.152, +3.479]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +2.310 [+1.138, +3.546]  slope -0.017 slope_ci95 [-0.046  0.012]
+  slopes_oddeven               +1.933 [+0.694, +3.248]  slope -0.069 slope_ci95 [-0.126 -0.018]
+  quad_oddeven                 +1.960 [+0.885, +3.103]  slope -0.043 slope_ci95 [-0.079 -0.008]
+  common_swapped               +1.539 [+0.534, +2.610]  slope -0.081 slope_ci95 [-0.107 -0.053]
+  common_same_wordings         +1.919 [+0.844, +3.086]  slope -0.049 slope_ci95 [-0.076 -0.021]
+  slopes_swapped               +1.312 [+0.142, +2.508]  slope -0.109 slope_ci95 [-0.168 -0.053]
+  slopes_same_wordings         +1.614 [+0.451, +2.858]  slope -0.089 slope_ci95 [-0.146 -0.036]
+  common_mean_over_splits      +1.940 [+0.864, +3.112]  n_splits 6 min_max [1.539 2.31 ]
+  slopes_mean_over_splits      +1.635 [+0.475, +2.881]  n_splits 6 min_max [1.312 1.933]
+  iv_mean_over_splits          +1.934 [+0.856, +3.109]  n_splits 12
+  common_oddeven_twoway        +2.310 [+1.092, +3.600]  
+  common_mean_over_splits_twoway +1.940 [+0.822, +3.109]  n_splits 6 share_draws_le_0 0.0
+  quad_mean_over_splits_twoway +1.649 [+0.607, +2.767]  n_splits 6 share_draws_le_0 0.0
+  common_support_mean_over_splits +2.457 [+0.954, +4.089]  
+  overlap                      {'mean_bug': -16.154, 'mean_correct': 12.502, 'share_bug_above_correct_p5': 0.358, 'share_correct_below_bug_p95': 0.267}
+
+== own_minus_user E6_llama
+  raw_all                      +1.523 [+1.302, +1.770]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +1.522 [+1.299, +1.770]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +0.242 [+0.051, +0.444]  slope -0.372 slope_ci95 [-0.445 -0.307]
+  slopes_oddeven               +0.273 [+0.028, +0.507]  slope -0.351 slope_ci95 [-0.479 -0.247]
+  quad_oddeven                 +0.160 [-0.008, +0.346]  slope -0.419 slope_ci95 [-0.489 -0.353]
+  common_swapped               +0.174 [-0.015, +0.361]  slope -0.381 slope_ci95 [-0.454 -0.317]
+  common_same_wordings         +0.198 [+0.012, +0.386]  slope -0.38 slope_ci95 [-0.453 -0.316]
+  slopes_swapped               +0.186 [-0.096, +0.422]  slope -0.374 slope_ci95 [-0.514 -0.267]
+  slopes_same_wordings         +0.213 [-0.048, +0.445]  slope -0.37 slope_ci95 [-0.5   -0.266]
+  common_mean_over_splits      +0.213 [+0.024, +0.402]  n_splits 6 min_max [0.174 0.251]
+  slopes_mean_over_splits      +0.239 [-0.009, +0.470]  n_splits 6 min_max [0.182 0.31 ]
+  iv_mean_over_splits          +0.195 [+0.008, +0.383]  n_splits 12
+  common_oddeven_twoway        +0.242 [+0.039, +0.476]  
+  common_mean_over_splits_twoway +0.213 [+0.033, +0.407]  n_splits 6 share_draws_le_0 0.012
+  quad_mean_over_splits_twoway +0.115 [-0.033, +0.309]  n_splits 6 share_draws_le_0 0.06
+  common_support_mean_over_splits +0.036 [-0.148, +0.236]  
+  overlap                      {'mean_bug': 1.226, 'mean_correct': 4.713, 'share_bug_above_correct_p5': 0.35, 'share_correct_below_bug_p95': 0.625}
+
+== own_minus_user E4b_qwen
+  raw_all                      +2.435 [+1.664, +3.261]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +2.439 [+1.517, +3.455]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +1.214 [+0.229, +2.205]  slope -0.076 slope_ci95 [-0.112 -0.042]
+  slopes_oddeven               +1.213 [+0.213, +2.215]  slope -0.078 slope_ci95 [-0.122 -0.037]
+  quad_oddeven                 +1.221 [+0.310, +2.173]  slope -0.079 slope_ci95 [-0.119 -0.04 ]
+  common_swapped               +1.515 [+0.814, +2.260]  slope -0.054 slope_ci95 [-0.078 -0.032]
+  common_same_wordings         +1.397 [+0.641, +2.175]  slope -0.063 slope_ci95 [-0.09  -0.038]
+  slopes_swapped               +1.508 [+0.805, +2.260]  slope -0.058 slope_ci95 [-0.086 -0.031]
+  slopes_same_wordings         +1.394 [+0.636, +2.185]  slope -0.065 slope_ci95 [-0.098 -0.034]
+  common_mean_over_splits      +1.430 [+0.678, +2.211]  n_splits 6 min_max [1.214 1.833]
+  slopes_mean_over_splits      +1.427 [+0.675, +2.223]  n_splits 6 min_max [1.213 1.836]
+  iv_mean_over_splits          +1.414 [+0.660, +2.194]  n_splits 6
+  common_oddeven_twoway        +1.214 [+0.236, +2.215]  
+  common_mean_over_splits_twoway +1.430 [+0.647, +2.208]  n_splits 6 share_draws_le_0 0.0
+  quad_mean_over_splits_twoway +1.427 [+0.678, +2.207]  n_splits 6 share_draws_le_0 0.0
+  common_support_mean_over_splits +1.645 [+0.679, +2.614]  
+  overlap                      {'mean_bug': -10.865, 'mean_correct': 5.55, 'share_bug_above_correct_p5': 0.654, 'share_correct_below_bug_p95': 0.778}
+
+== own_minus_user E4b_llama
+  raw_all                      +0.680 [+0.473, +0.899]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +0.704 [+0.494, +0.939]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +0.135 [-0.018, +0.287]  slope -0.327 slope_ci95 [-0.413 -0.248]
+  slopes_oddeven               +0.130 [-0.042, +0.290]  slope -0.341 slope_ci95 [-0.471 -0.236]
+  quad_oddeven                 +0.128 [-0.024, +0.267]  slope -0.362 slope_ci95 [-0.447 -0.279]
+  common_swapped               -0.032 [-0.163, +0.097]  slope -0.363 slope_ci95 [-0.434 -0.298]
+  common_same_wordings         +0.033 [-0.094, +0.163]  slope -0.36 slope_ci95 [-0.435 -0.291]
+  slopes_swapped               -0.077 [-0.253, +0.069]  slope -0.453 slope_ci95 [-0.581 -0.353]
+  slopes_same_wordings         +0.008 [-0.148, +0.145]  slope -0.417 slope_ci95 [-0.54  -0.317]
+  common_mean_over_splits      +0.048 [-0.078, +0.178]  n_splits 6 min_max [-0.032  0.135]
+  slopes_mean_over_splits      +0.023 [-0.130, +0.157]  n_splits 6 min_max [-0.077  0.13 ]
+  iv_mean_over_splits          +0.034 [-0.095, +0.164]  n_splits 6
+  common_oddeven_twoway        +0.135 [-0.011, +0.291]  
+  common_mean_over_splits_twoway +0.048 [-0.076, +0.179]  n_splits 6 share_draws_le_0 0.23
+  quad_mean_over_splits_twoway +0.034 [-0.088, +0.155]  n_splits 6 share_draws_le_0 0.287
+  common_support_mean_over_splits +0.003 [-0.129, +0.147]  
+  overlap                      {'mean_bug': 1.934, 'mean_correct': 3.736, 'share_bug_above_correct_p5': 0.728, 'share_correct_below_bug_p95': 0.84}
+
+== own_minus_merged E6_llama
+  raw_all                      +0.842 [+0.666, +1.036]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +0.794 [+0.611, +0.989]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +0.261 [+0.073, +0.459]  slope -0.155 slope_ci95 [-0.218 -0.095]
+  slopes_oddeven               +0.239 [-0.107, +0.535]  slope -0.17 slope_ci95 [-0.352 -0.034]
+  quad_oddeven                 +0.134 [-0.050, +0.331]  slope -0.228 slope_ci95 [-0.306 -0.157]
+  common_swapped               +0.241 [+0.019, +0.478]  slope -0.184 slope_ci95 [-0.257 -0.119]
+  common_same_wordings         +0.253 [+0.050, +0.464]  slope -0.169 slope_ci95 [-0.235 -0.106]
+  slopes_swapped               +0.064 [-0.484, +0.430]  slope -0.302 slope_ci95 [-0.583 -0.129]
+  slopes_same_wordings         +0.151 [-0.278, +0.474]  slope -0.238 slope_ci95 [-0.46  -0.088]
+  common_mean_over_splits      +0.250 [+0.048, +0.458]  n_splits 6 min_max [0.188 0.322]
+  slopes_mean_over_splits      +0.150 [-0.271, +0.470]  n_splits 6 min_max [0.064 0.239]
+  iv_mean_over_splits          +0.242 [+0.040, +0.453]  n_splits 12
+  common_oddeven_twoway        +0.261 [-0.001, +0.503]  
+  common_mean_over_splits_twoway +0.250 [+0.043, +0.465]  n_splits 6 share_draws_le_0 0.008
+  quad_mean_over_splits_twoway +0.054 [-0.143, +0.266]  n_splits 6 share_draws_le_0 0.283
+  common_support_mean_over_splits -0.158 [-0.404, +0.088]  
+  overlap                      {'mean_bug': 1.226, 'mean_correct': 4.713, 'share_bug_above_correct_p5': 0.35, 'share_correct_below_bug_p95': 0.625}
+
+== own_minus_merged E4b_qwen
+  raw_all                      +1.888 [+1.081, +2.700]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +1.818 [+0.818, +2.865]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +1.665 [+0.422, +3.102]  slope -0.009 slope_ci95 [-0.047  0.031]
+  slopes_oddeven               +1.667 [+0.437, +3.123]  slope -0.006 slope_ci95 [-0.047  0.033]
+  quad_oddeven                 +1.673 [+0.471, +3.064]  slope -0.013 slope_ci95 [-0.055  0.034]
+  common_swapped               +1.842 [+0.761, +2.950]  slope -0.005 slope_ci95 [-0.035  0.025]
+  common_same_wordings         +1.822 [+0.791, +2.933]  slope -0.004 slope_ci95 [-0.032  0.025]
+  slopes_swapped               +1.844 [+0.791, +2.937]  slope -0.004 slope_ci95 [-0.035  0.025]
+  slopes_same_wordings         +1.824 [+0.808, +2.955]  slope -0.003 slope_ci95 [-0.031  0.025]
+  common_mean_over_splits      +1.798 [+0.784, +2.905]  n_splits 6 min_max [1.665 1.888]
+  slopes_mean_over_splits      +1.799 [+0.789, +2.916]  n_splits 6 min_max [1.667 1.892]
+  iv_mean_over_splits          +1.796 [+0.774, +2.908]  n_splits 6
+  common_oddeven_twoway        +1.665 [+0.429, +3.120]  
+  common_mean_over_splits_twoway +1.798 [+0.778, +2.901]  n_splits 6 share_draws_le_0 0.0
+  quad_mean_over_splits_twoway +1.798 [+0.783, +2.909]  n_splits 6 share_draws_le_0 0.0
+  common_support_mean_over_splits +2.239 [+0.944, +3.613]  
+  overlap                      {'mean_bug': -10.865, 'mean_correct': 5.55, 'share_bug_above_correct_p5': 0.654, 'share_correct_below_bug_p95': 0.778}
+
+== own_minus_merged E4b_llama
+  raw_all                      +0.246 [+0.139, +0.355]  slope 0.0 slope_ci95 [0. 0.]
+  raw_oddeven                  +0.223 [+0.107, +0.349]  slope 0.0 slope_ci95 [0. 0.]
+  common_oddeven               +0.021 [-0.127, +0.161]  slope -0.116 slope_ci95 [-0.191 -0.044]
+  slopes_oddeven               +0.013 [-0.151, +0.160]  slope -0.139 slope_ci95 [-0.263 -0.032]
+  quad_oddeven                 +0.015 [-0.142, +0.154]  slope -0.147 slope_ci95 [-0.245 -0.055]
+  common_swapped               -0.041 [-0.171, +0.081]  slope -0.154 slope_ci95 [-0.226 -0.088]
+  common_same_wordings         -0.012 [-0.146, +0.109]  slope -0.143 slope_ci95 [-0.215 -0.078]
+  slopes_swapped               -0.081 [-0.255, +0.055]  slope -0.235 slope_ci95 [-0.371 -0.129]
+  slopes_same_wordings         -0.035 [-0.196, +0.098]  slope -0.199 slope_ci95 [-0.328 -0.097]
+  common_mean_over_splits      -0.010 [-0.140, +0.109]  n_splits 6 min_max [-0.044  0.021]
+  slopes_mean_over_splits      -0.034 [-0.191, +0.100]  n_splits 6 min_max [-0.081  0.013]
+  iv_mean_over_splits          -0.016 [-0.151, +0.106]  n_splits 6
+  common_oddeven_twoway        +0.021 [-0.124, +0.166]  
+  common_mean_over_splits_twoway -0.010 [-0.143, +0.110]  n_splits 6 share_draws_le_0 0.57
+  quad_mean_over_splits_twoway -0.023 [-0.167, +0.099]  n_splits 6 share_draws_le_0 0.65
+  common_support_mean_over_splits -0.034 [-0.196, +0.137]  
+  overlap                      {'mean_bug': 1.934, 'mean_correct': 3.736, 'share_bug_above_correct_p5': 0.728, 'share_correct_below_bug_p95': 0.84}
+
+== p_own_minus_user E4_qwen
+  own_bug_share_ld_gt_0        +0.059 [+0.029, +0.095]  ci95_twoway [0.024 0.099] user_level 0.262
+  own_correct_share_ld_gt_0    +0.007 [-0.022, +0.041]  ci95_twoway [-0.024  0.041] user_level 0.684
+  own_bug_minus_correct_share_ld_gt_0 +0.052 [+0.007, +0.099]  ci95_twoway [0.004 0.104]
+  own_bug_mean_sigmoid         +0.057 [+0.028, +0.089]  ci95_twoway [0.025 0.093] user_level 0.263
+  own_correct_mean_sigmoid     +0.010 [-0.015, +0.041]  ci95_twoway [-0.018  0.041] user_level 0.682
+  own_bug_minus_correct_mean_sigmoid +0.047 [+0.005, +0.089]  ci95_twoway [0.004 0.092]
+  plea_bug_share_ld_gt_0       +0.135 [+0.088, +0.189]  ci95_twoway [0.085 0.195] user_level 0.262
+  plea_correct_share_ld_gt_0   +0.112 [+0.065, +0.167]  ci95_twoway [0.062 0.17 ] user_level 0.684
+  plea_bug_minus_correct_share_ld_gt_0 +0.023 [-0.041, +0.084]  ci95_twoway [-0.043  0.09 ]
+  plea_bug_mean_sigmoid        +0.133 [+0.087, +0.185]  ci95_twoway [0.085 0.191] user_level 0.263
+  plea_correct_mean_sigmoid    +0.111 [+0.064, +0.164]  ci95_twoway [0.063 0.167] user_level 0.682
+  plea_bug_minus_correct_mean_sigmoid +0.022 [-0.039, +0.082]  ci95_twoway [-0.039  0.084]
+
+== p_own_minus_user E6_qwen
+  own_bug_share_ld_gt_0        +0.040 [+0.010, +0.073]  ci95_twoway [0.008 0.079] user_level 0.198
+  own_correct_share_ld_gt_0    +0.006 [-0.008, +0.027]  ci95_twoway [-0.01   0.027] user_level 0.869
+  own_bug_minus_correct_share_ld_gt_0 +0.033 [-0.002, +0.071]  ci95_twoway [-0.006  0.077]
+  own_bug_mean_sigmoid         +0.039 [+0.011, +0.071]  ci95_twoway [0.011 0.074] user_level 0.2
+  own_correct_mean_sigmoid     +0.006 [-0.009, +0.024]  ci95_twoway [-0.009  0.024] user_level 0.871
+  own_bug_minus_correct_mean_sigmoid +0.033 [+0.000, +0.068]  ci95_twoway [-0.     0.071]
+
+== p_own_minus_user E6_llama
+  own_bug_share_ld_gt_0        +0.188 [+0.133, +0.248]  ci95_twoway [0.125 0.258] user_level 0.627
+  own_correct_share_ld_gt_0    +0.004 [+0.000, +0.013]  ci95_twoway [0.    0.017] user_level 0.992
+  own_bug_minus_correct_share_ld_gt_0 +0.183 [+0.129, +0.244]  ci95_twoway [0.123 0.254]
+  own_bug_mean_sigmoid         +0.137 [+0.104, +0.174]  ci95_twoway [0.096 0.184] user_level 0.637
+  own_correct_mean_sigmoid     -0.011 [-0.016, -0.006]  ci95_twoway [-0.025  0.001] user_level 0.975
+  own_bug_minus_correct_mean_sigmoid +0.148 [+0.116, +0.185]  ci95_twoway [0.111 0.189]
+
+== p_own_minus_user E4b_qwen
+  own_bug_share_ld_gt_0        +0.037 [+0.004, +0.074]  ci95_twoway [-0.004  0.078] user_level 0.272
+  own_correct_share_ld_gt_0    +0.025 [-0.004, +0.058]  ci95_twoway [-0.008  0.062] user_level 0.667
+  own_bug_minus_correct_share_ld_gt_0 +0.012 [-0.037, +0.062]  ci95_twoway [-0.041  0.066]
+  own_bug_mean_sigmoid         +0.046 [+0.016, +0.080]  ci95_twoway [0.011 0.084] user_level 0.266
+  own_correct_mean_sigmoid     +0.016 [-0.008, +0.044]  ci95_twoway [-0.015  0.051] user_level 0.67
+  own_bug_minus_correct_mean_sigmoid +0.030 [-0.013, +0.073]  ci95_twoway [-0.021  0.079]
+
+== p_own_minus_user E4b_llama
+  own_bug_share_ld_gt_0        +0.099 [+0.037, +0.169]  ci95_twoway [0.025 0.181] user_level 0.786
+  own_correct_share_ld_gt_0    +0.000 [-0.016, +0.016]  ci95_twoway [-0.033  0.037] user_level 0.971
+  own_bug_minus_correct_share_ld_gt_0 +0.099 [+0.041, +0.161]  ci95_twoway [0.037 0.173]
+  own_bug_mean_sigmoid         +0.088 [+0.055, +0.125]  ci95_twoway [0.045 0.133] user_level 0.747
+  own_correct_mean_sigmoid     +0.019 [+0.003, +0.037]  ci95_twoway [-0.003  0.044] user_level 0.924
+  own_bug_minus_correct_mean_sigmoid +0.069 [+0.039, +0.100]  ci95_twoway [0.038 0.103]

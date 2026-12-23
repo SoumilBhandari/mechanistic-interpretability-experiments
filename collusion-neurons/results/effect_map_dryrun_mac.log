@@ -1,0 +1,20 @@
+src/effect_map.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/bank_v5_dryrun.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/explore_runs.py: OK
+src/gpulock.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+data/effect_map/pins.json: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+data/bank_v5/dryrun_items.json: OK
+data/task_allocation.json: OK
+data/paper_c/design_block.json: OK
+data/paper_c/pool.json: OK
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 8428.46it/s]
+1/5 blocks, 1.6 prompts/s
+effect_map DONE run qwen4b

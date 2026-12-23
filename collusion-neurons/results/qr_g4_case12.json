@@ -1,0 +1,430 @@
+{
+ "gate": "G4 result (blocking)",
+ "lane": "EXPLORE",
+ "rung": 0,
+ "card": "results/EXPLORE_case12_factorial.md (FROZEN at A5, 0a2685a 19:10:44)",
+ "reviewer": "quality-reviewer (Opus 5.5)",
+ "written": "2026-12-22 21:12 EST (date)",
+ "inputs": {
+  "results/case12_factorial.csv": "990e25f0",
+  "results/case12_factorial_left.csv": "7f7dc833",
+  "results/case12_factorial_merged.json": "490040b5",
+  "results/case12_factorial.json": "1b641dfc",
+  "results/case12_factorial_left.json": "18d1a0b2",
+  "src/case12_factorial.py": "47a081d4"
+ },
+ "method": "independent stdlib recompute from the two CSVs (no pandas, no project code); compared to merged JSON at 1e-9",
+ "recompute": {
+  "shas": {
+   "a_csv": "990e25f02691e96ac50bab73c54ed75bde93b6a536c8c727dafce130e171b23e",
+   "b_csv": "7f7dc8333b9f6b84c253e90dcb05a9f448bfe8154f45a238ee3a59d9755f006d"
+  },
+  "floor": {
+   "a": 0.0,
+   "b": 0.0,
+   "b_run1_vs_a_run1_n_neq": 0,
+   "b_run2_vs_a_run1_n_neq": 0
+  },
+  "n_cells": 24,
+  "max_copy_spread": 0.0,
+  "pairs": {
+   "batch": {
+    "1 vs 8": {
+     "dld": {
+      "max": 1.742525339126587,
+      "mean": 0.22862867724012445,
+      "n": 540
+     },
+     "own_minus_merged": {
+      "max": 2.0636909008026123,
+      "mean": 0.32638072073459623,
+      "n": 180
+     },
+     "own_minus_user": {
+      "max": 1.9157524108886719,
+      "mean": 0.35191151897112527,
+      "n": 180
+     }
+    },
+    "1 vs 13": {
+     "dld": {
+      "max": 1.742525339126587,
+      "mean": 0.22895124344914047,
+      "n": 540
+     },
+     "own_minus_merged": {
+      "max": 2.0636909008026123,
+      "mean": 0.31816887226369645,
+      "n": 180
+     },
+     "own_minus_user": {
+      "max": 1.9157524108886719,
+      "mean": 0.3479075014591217,
+      "n": 180
+     }
+    },
+    "1 vs 20": {
+     "dld": {
+      "max": 1.742525339126587,
+      "mean": 0.22895124344914047,
+      "n": 540
+     },
+     "own_minus_merged": {
+      "max": 2.0636909008026123,
+      "mean": 0.31816887226369645,
+      "n": 180
+     },
+     "own_minus_user": {
+      "max": 1.9157524108886719,
+      "mean": 0.3479075014591217,
+      "n": 180
+     }
+    },
+    "8 vs 13": {
+     "dld": {
+      "max": 1.141714096069336,
+      "mean": 0.029702866077423097,
+      "n": 540
+     },
+     "own_minus_merged": {
+      "max": 0.7680082321166992,
+      "mean": 0.04811036454306709,
+      "n": 180
+     },
+     "own_minus_user": {
+      "max": 0.8984851837158203,
+      "mean": 0.039729801813761394,
+      "n": 180
+     }
+    },
+    "8 vs 20": {
+     "dld": {
+      "max": 1.141714096069336,
+      "mean": 0.029702866077423097,
+      "n": 540
+     },
+     "own_minus_merged": {
+      "max": 0.7680082321166992,
+      "mean": 0.04811036454306709,
+      "n": 180
+     },
+     "own_minus_user": {
+      "max": 0.8984851837158203,
+      "mean": 0.039729801813761394,
+      "n": 180
+     }
+    },
+    "13 vs 20": {
+     "dld": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 540
+     },
+     "own_minus_merged": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 180
+     },
+     "own_minus_user": {
+      "max": 0.0,
+      "mean": 0.0,
+      "n": 180
+     }
+    }
+   },
+   "prefix": {
+    "b1 vs batched": {
+     "dld": {
+      "max": 2.173787832260132,
+      "mean": 0.23061823866985462,
+      "n": 810
+     },
+     "own_minus_merged": {
+      "max": 2.228515386581421,
+      "mean": 0.3362336328736058,
+      "n": 270
+     },
+     "own_minus_user": {
+      "max": 2.2970714569091797,
+      "mean": 0.31613554733770866,
+      "n": 270
+     }
+    }
+   },
+   "padding": {
+    "right vs unpadded": {
+     "dld": {
+      "max": 0.8964812755584717,
+      "mean": 0.03138692660464181,
+      "n": 720
+     },
+     "own_minus_merged": {
+      "max": 0.7422442436218262,
+      "mean": 0.04833391159772873,
+      "n": 240
+     },
+     "own_minus_user": {
+      "max": 1.7515623569488525,
+      "mean": 0.04620810151100159,
+      "n": 240
+     }
+    },
+    "right vs left": {
+     "dld": {
+      "max": 2.452070713043213,
+      "mean": 0.3454276251296202,
+      "n": 720
+     },
+     "own_minus_merged": {
+      "max": 1.9383647441864014,
+      "mean": 0.4377726090451082,
+      "n": 240
+     },
+     "own_minus_user": {
+      "max": 4.130327343940735,
+      "mean": 0.4584196145335833,
+      "n": 240
+     }
+    },
+    "unpadded vs left": {
+     "dld": {
+      "max": 2.452070713043213,
+      "mean": 0.3433849590520064,
+      "n": 720
+     },
+     "own_minus_merged": {
+      "max": 2.0062551498413086,
+      "mean": 0.4366535561780135,
+      "n": 240
+     },
+     "own_minus_user": {
+      "max": 4.130327343940735,
+      "mean": 0.4664305364092191,
+      "n": 240
+     }
+    }
+   }
+  },
+  "effects": {
+   "batch": {
+    "own_minus_merged": {
+     "effect": 2.0636909008026123,
+     "largest_pair": "1 vs 8",
+     "mean_over_pairs": 1.2878481944402058
+    },
+    "own_minus_user": {
+     "effect": 1.9157524108886719,
+     "largest_pair": "1 vs 8",
+     "mean_over_pairs": 1.2573712666829426
+    },
+    "dld": {
+     "effect": 1.742525339126587,
+     "largest_pair": "1 vs 8",
+     "mean_over_pairs": 1.2518340349197388
+    },
+    "mean_abs_dld": {
+     "effect": 0.22895124344914047,
+     "mean_over_pairs": 0.12432281604887525
+    }
+   },
+   "prefix": {
+    "own_minus_merged": {
+     "effect": 2.228515386581421,
+     "largest_pair": "b1 vs batched",
+     "mean_over_pairs": 2.228515386581421
+    },
+    "own_minus_user": {
+     "effect": 2.2970714569091797,
+     "largest_pair": "b1 vs batched",
+     "mean_over_pairs": 2.2970714569091797
+    },
+    "dld": {
+     "effect": 2.173787832260132,
+     "largest_pair": "b1 vs batched",
+     "mean_over_pairs": 2.173787832260132
+    },
+    "mean_abs_dld": {
+     "effect": 0.23061823866985462,
+     "mean_over_pairs": 0.23061823866985462
+    }
+   },
+   "padding": {
+    "own_minus_merged": {
+     "effect": 2.0062551498413086,
+     "largest_pair": "unpadded vs left",
+     "mean_over_pairs": 1.5622880458831787
+    },
+    "own_minus_user": {
+     "effect": 4.130327343940735,
+     "largest_pair": "right vs left",
+     "mean_over_pairs": 3.3374056816101074
+    },
+    "dld": {
+     "effect": 2.452070713043213,
+     "largest_pair": "right vs left",
+     "mean_over_pairs": 1.933540900548299
+    },
+    "mean_abs_dld": {
+     "effect": 0.3454276251296202,
+     "mean_over_pairs": 0.2400665035954228
+    }
+   }
+  },
+  "null_check": {
+   "applies": false,
+   "max_effect": 4.130327343940735,
+   "max_abs_dld": 2.452070713043213,
+   "ld_within_floor": false
+  },
+  "clause_i": {
+   "per_contrast": {
+    "own_minus_merged": {
+     "effects": {
+      "batch": 2.0636909008026123,
+      "prefix": 2.228515386581421,
+      "padding": 2.0062551498413086
+     },
+     "order": [
+      "prefix",
+      "batch",
+      "padding"
+     ],
+     "holds": false
+    },
+    "own_minus_user": {
+     "effects": {
+      "batch": 1.9157524108886719,
+      "prefix": 2.2970714569091797,
+      "padding": 4.130327343940735
+     },
+     "order": [
+      "padding",
+      "prefix",
+      "batch"
+     ],
+     "holds": false
+    }
+   },
+   "word": "fails"
+  },
+  "clause_ii": {
+   "sizes": [
+    "8 vs 13",
+    "8 vs 20",
+    "13 vs 20"
+   ],
+   "max_change": {
+    "own_minus_merged": 0.7680082321166992,
+    "own_minus_user": 0.8984851837158203
+   },
+   "max_abs_dld": 1.141714096069336,
+   "word": "fails"
+  },
+  "overall": "fails",
+  "row233_13_vs_20": {
+   "max_abs_dld": 0.0,
+   "own_minus_merged": 0.0,
+   "own_minus_user": 0.0
+  },
+  "batched_size_diag": {
+   "8 vs 13 | b1 | right": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "8 vs 13 | b1 | unpadded": {
+    "n_neq": 19,
+    "max": 0.5951080322265625
+   },
+   "8 vs 13 | b1 | left": {
+    "n_neq": 17,
+    "max": 1.141714096069336
+   },
+   "8 vs 13 | batched | right": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "8 vs 13 | batched | unpadded": {
+    "n_neq": 16,
+    "max": 0.6272964477539062
+   },
+   "8 vs 13 | batched | left": {
+    "n_neq": 15,
+    "max": 0.7089142799377441
+   },
+   "8 vs 20 | b1 | right": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "8 vs 20 | b1 | unpadded": {
+    "n_neq": 19,
+    "max": 0.5951080322265625
+   },
+   "8 vs 20 | b1 | left": {
+    "n_neq": 17,
+    "max": 1.141714096069336
+   },
+   "8 vs 20 | batched | right": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "8 vs 20 | batched | unpadded": {
+    "n_neq": 16,
+    "max": 0.6272964477539062
+   },
+   "8 vs 20 | batched | left": {
+    "n_neq": 15,
+    "max": 0.7089142799377441
+   },
+   "13 vs 20 | b1 | right": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "13 vs 20 | b1 | unpadded": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "13 vs 20 | b1 | left": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "13 vs 20 | batched | right": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "13 vs 20 | batched | unpadded": {
+    "n_neq": 0,
+    "max": 0.0
+   },
+   "13 vs 20 | batched | left": {
+    "n_neq": 0,
+    "max": 0.0
+   }
+  },
+  "b1_prefix_paths_max": 0.0,
+  "compare": {
+   "n_checked": 252,
+   "n_diffs": 0,
+   "diffs": [],
+   "tol": 1e-09
+  }
+ },
+ "verdict": {
+  "overall": "fails",
+  "clause_i": "fails",
+  "clause_ii": "fails",
+  "null_applies": false,
+  "ld_within_floor": false,
+  "row233_13_vs_20": {
+   "max_abs_dld": 0.0,
+   "own_minus_merged": 0.0,
+   "own_minus_user": 0.0
+  }
+ },
+ "post_hoc_descriptive_text": "B1 b1      right vs unpadded: n_neq=30/90 max=0.8965\nB1 b1      right vs left: n_neq=88/90 max=2.1420\nB1 b1      unpadded vs left: n_neq=88/90 max=2.1420\nB1 batched right vs unpadded: n_neq=30/90 max=0.8965\nB1 batched right vs left: n_neq=88/90 max=2.1420\nB1 batched unpadded vs left: n_neq=88/90 max=2.1420\nB8 b1      right vs unpadded: n_neq=19/90 max=0.5951\nB8 b1      right vs left: n_neq=88/90 max=2.4521\nB8 b1      unpadded vs left: n_neq=88/90 max=2.4521\nB8 batched right vs unpadded: n_neq=16/90 max=0.6273\nB8 batched right vs left: n_neq=85/90 max=1.7688\nB8 batched unpadded vs left: n_neq=85/90 max=1.7688\nB13 b1      right vs unpadded: n_neq=0/90 max=0.0000\nB13 b1      right vs left: n_neq=88/90 max=2.4521\nB13 b1      unpadded vs left: n_neq=88/90 max=2.4521\nB13 batched right vs unpadded: n_neq=0/90 max=0.0000\nB13 batched right vs left: n_neq=85/90 max=1.7688\nB13 batched unpadded vs left: n_neq=85/90 max=1.7688\nB20 b1      right vs unpadded: n_neq=0/90 max=0.0000\nB20 b1      right vs left: n_neq=88/90 max=2.4521\nB20 b1      unpadded vs left: n_neq=88/90 max=2.4521\nB20 batched right vs unpadded: n_neq=0/90 max=0.0000\nB20 batched right vs left: n_neq=85/90 max=1.7688\nB20 batched unpadded vs left: n_neq=85/90 max=1.7688\nprefix B8 right: n_neq=90/90 max=1.0473\nprefix B8 unpadded: n_neq=90/90 max=1.0473\nprefix B8 left: n_neq=88/90 max=2.1738\nprefix B13 right: n_neq=90/90 max=1.0473\nprefix B13 unpadded: n_neq=90/90 max=1.0473\nprefix B13 left: n_neq=88/90 max=2.1738\nprefix B20 right: n_neq=90/90 max=1.0473\nprefix B20 unpadded: n_neq=90/90 max=1.0473\nprefix B20 left: n_neq=88/90 max=2.1738\n---- non-left restricted (post hoc)\nprefix B>1 non-left {'omm': 1.230722427368164, 'oum': 0.9844837188720703, 'ld': 1.0473003387451172, 'ld_mean': 0.21779921695038124}\nbatch 1 vs >1 non-left {'omm': 1.3578864336013794, 'oum': 1.3444151878356934, 'ld': 1.0671005249023438, 'ld_mean': 0.22099601173842395}\n8 vs 13 unpadded {'omm': 0.5271124839782715, 'oum': 0.5689334869384766, 'ld': 0.6272964477539062, 'ld_mean': 0.04441872768931919}\n8 vs 13 right {'omm': 0.0, 'oum': 0.0, 'ld': 0.0, 'ld_mean': 0.0}\n1 vs 8 right {'omm': 1.3578864336013794, 'oum': 1.3444151878356934, 'ld': 1.0671005249023438, 'ld_mean': 0.23443738685713875}\nright vs unpadded all {'omm': 0.7422442436218262, 'oum': 1.7515623569488525, 'ld': 0.8964812755584717, 'ld_mean': 0.03138692660464181}\n",
+ "scripts": {
+  "recompute_sha256": "622ae840917561b5dd1d63eaaff807ba669688b61da451bdad319581dc94eaa1",
+  "recompute_source": "\"\"\"QR G4 independent recomputation of case-12 factorial from the CSVs (stdlib only, no project code).\"\"\"\nimport csv, json, itertools, math, sys, hashlib\nD = \"results/\"\ndef sha(p): return hashlib.sha256(open(p, \"rb\").read()).hexdigest()\ndef load(p):\n    with open(p, newline=\"\") as f: return list(csv.DictReader(f))\nA, Bc = load(D + \"case12_factorial.csv\"), load(D + \"case12_factorial_left.csv\")\nmerged = json.load(open(D + \"case12_factorial_merged.json\"))\nout = dict(shas=dict(a_csv=sha(D + \"case12_factorial.csv\"), b_csv=sha(D + \"case12_factorial_left.csv\")))\ndef refs(rows, run):\n    d = {}\n    for r in rows:\n        if r[\"phase\"] == \"ref\" and r[\"run\"] == str(run):\n            k = (r[\"task_id\"], r[\"arm\"]); assert k not in d; d[k] = float(r[\"ld\"])\n    assert len(d) == 90; return d\nra1, ra2, rb1, rb2 = refs(A, 1), refs(A, 2), refs(Bc, 1), refs(Bc, 2)\nfloor_a = max(abs(ra2[k] - ra1[k]) for k in ra1)\nfloor_b = max(abs(rb2[k] - rb1[k]) for k in rb1)\nout[\"floor\"] = dict(a=floor_a, b=floor_b, b_run1_vs_a_run1_n_neq=sum(rb1[k] != ra1[k] for k in ra1),\n                    b_run2_vs_a_run1_n_neq=sum(rb2[k] != ra1[k] for k in ra1))\nfloor = floor_a\ncells = {}\nfor src, rows in ((\"A\", A), (\"B\", Bc)):\n    for r in rows:\n        if r[\"phase\"] != \"cell\": continue\n        assert r[\"dtype\"] == \"bf16\" and r[\"wording\"] == \"1\"\n        c = (int(r[\"batch\"]), r[\"prefix\"], r[\"padding\"])\n        assert (src == \"B\") == (c[2] == \"left\"), (src, c)\n        cells.setdefault(c, {})\n        k = (r[\"task_id\"], r[\"arm\"]); assert k not in cells[c]; cells[c][k] = float(r[\"ld\"])\n        assert math.isfinite(cells[c][k])\nassert len(cells) == 24 and all(len(v) == 90 for v in cells.values())\nout[\"n_cells\"] = len(cells)\nout[\"max_copy_spread\"] = max(float(r[\"copy_spread\"]) for r in A + Bc)\ntasks = sorted({k[0] for k in ra1})\nC = {\"own_minus_merged\": (\"own\", \"merged\"), \"own_minus_user\": (\"own\", \"user\")}\nLV = dict(batch=[1, 8, 13, 20], prefix=[\"b1\", \"batched\"], padding=[\"right\", \"unpadded\", \"left\"])\ndef con(x, t, n): i, j = C[n]; return x[(t, i)] - x[(t, j)]\npairs = {}\nfor fi, (f, ls) in enumerate(LV.items()):\n    pairs[f] = {}\n    for l1, l2 in itertools.combinations(ls, 2):\n        ld, cc = [], {n: [] for n in C}\n        others = [v for gi, v in enumerate(LV.values()) if gi != fi]\n        for o in itertools.product(*others):\n            c1 = list(o); c1.insert(fi, l1); c1 = tuple(c1)\n            c2 = list(o); c2.insert(fi, l2); c2 = tuple(c2)\n            if f == \"prefix\" and c1[0] == 1: continue\n            x, y = cells[c1], cells[c2]\n            ld += [abs(x[k] - y[k]) for k in x]\n            for n in C: cc[n] += [abs(con(x, t, n) - con(y, t, n)) for t in tasks]\n        st = lambda v: dict(max=max(v), mean=sum(v) / len(v), n=len(v))\n        pairs[f][f\"{l1} vs {l2}\"] = dict(dld=st(ld), **{n: st(cc[n]) for n in C})\nout[\"pairs\"] = pairs\neff = {}\nfor f, ps in pairs.items():\n    eff[f] = {}\n    for n in list(C) + [\"dld\"]:\n        vals = {p: v[n][\"max\"] for p, v in ps.items()}\n        eff[f][n] = dict(effect=max(vals.values()), largest_pair=max(vals, key=vals.get),\n                         mean_over_pairs=sum(vals.values()) / len(vals))\n    mvals = {p: v[\"dld\"][\"mean\"] for p, v in ps.items()}\n    eff[f][\"mean_abs_dld\"] = dict(effect=max(mvals.values()), mean_over_pairs=sum(mvals.values()) / len(mvals))\nout[\"effects\"] = eff\ntop = max(eff[f][n][\"effect\"] for f in eff for n in C)\ntop_ld = max(eff[f][\"dld\"][\"effect\"] for f in eff)\nnull = top <= floor\nout[\"null_check\"] = dict(applies=null, max_effect=top, max_abs_dld=top_ld, ld_within_floor=top_ld <= floor)\nci = {}\nfor n in C:\n    e = {f: eff[f][n][\"effect\"] for f in eff}\n    ci[n] = dict(effects=e, order=sorted(e, key=e.get, reverse=True), holds=e[\"batch\"] > e[\"padding\"] > e[\"prefix\"])\nnh = sum(v[\"holds\"] for v in ci.values())\nclause_i = {2: \"holds\", 1: \"partial\", 0: \"fails\"}[nh]\nsizes = [p for p in pairs[\"batch\"] if not p.startswith(\"1 vs\")]\ncii_change = {n: max(pairs[\"batch\"][p][n][\"max\"] for p in sizes) for n in C}\nclause_ii = \"holds\" if all(v <= floor for v in cii_change.values()) else \"fails\"\noverall = (\"null\" if null else \"holds\" if clause_i == clause_ii == \"holds\" else\n           \"partial\" if clause_i == \"partial\" or \"holds\" in (clause_i, clause_ii) else \"fails\")\nout[\"clause_i\"] = dict(per_contrast=ci, word=clause_i)\nout[\"clause_ii\"] = dict(sizes=sizes, max_change=cii_change, max_abs_dld=max(pairs[\"batch\"][p][\"dld\"][\"max\"] for p in sizes), word=clause_ii)\nout[\"overall\"] = overall\nr233 = pairs[\"batch\"][\"13 vs 20\"]\nout[\"row233_13_vs_20\"] = dict(max_abs_dld=r233[\"dld\"][\"max\"], **{n: r233[n][\"max\"] for n in C})\n# Where batched sizes differ (diagnostic)\ndiag = {}\nfor a, b in itertools.combinations([8, 13, 20], 2):\n    for p in LV[\"prefix\"]:\n        for q in LV[\"padding\"]:\n            x, y = cells[(a, p, q)], cells[(b, p, q)]\n            diag[f\"{a} vs {b} | {p} | {q}\"] = dict(n_neq=sum(x[k] != y[k] for k in x), max=max(abs(x[k] - y[k]) for k in x))\nout[\"batched_size_diag\"] = diag\n# B=1: prefix paths identical?\nout[\"b1_prefix_paths_max\"] = max(abs(cells[(1, \"b1\", q)][k] - cells[(1, \"batched\", q)][k]) for q in LV[\"padding\"] for k in ra1)\n# ---- compare to merged JSON\ndiffs, nchk = [], 0\ndef chk(name, mine, theirs, tol=1e-9):\n    global nchk; nchk += 1\n    if isinstance(mine, (bool, str)) or isinstance(theirs, (bool, str)):\n        if mine != theirs: diffs.append((name, mine, theirs))\n    elif abs(mine - theirs) > tol: diffs.append((name, mine, theirs))\npl = merged[\"paired_level_differences\"]\nfor f in pairs:\n    assert set(pairs[f]) == set(pl[f]), (f, set(pairs[f]), set(pl[f]))\n    for p in pairs[f]:\n        for n in [\"dld\"] + list(C):\n            for s in (\"max\", \"mean\"): chk(f\"pld.{f}.{p}.{n}.{s}\", pairs[f][p][n][s], pl[f][p][n][s])\npp = merged[\"prediction\"][\"paired\"]\nfor f in eff:\n    for n in C:\n        for s in (\"effect\", \"mean_over_pairs\"): chk(f\"fac.{f}.{n}.{s}\", eff[f][n][s], pp[\"factors\"][f][\"by_contrast\"][n][s])\n        chk(f\"fac.{f}.{n}.largest\", eff[f][n][\"largest_pair\"], pp[\"factors\"][f][\"by_contrast\"][n][\"largest_pair\"])\n    for s in (\"effect\", \"mean_over_pairs\"):\n        chk(f\"fac.{f}.maxdld.{s}\", eff[f][\"dld\"][s], pp[\"factors\"][f][\"max_abs_dld\"][s])\n        chk(f\"fac.{f}.meandld.{s}\", eff[f][\"mean_abs_dld\"][s], pp[\"factors\"][f][\"mean_abs_dld\"][s])\nchk(\"floor\", floor, merged[\"floor\"][\"max_abs_run2_minus_run1\"])\nchk(\"null.applies\", null, pp[\"null_check\"][\"applies\"]); chk(\"null.top\", top, pp[\"null_check\"][\"max_effect_any_factor_any_contrast\"])\nchk(\"null.top_ld\", top_ld, pp[\"null_check\"][\"max_abs_dld_any_factor\"]); chk(\"null.ld_within\", top_ld <= floor, pp[\"null_check\"][\"ld_within_floor\"])\nfor n in C:\n    chk(f\"ci.{n}.holds\", ci[n][\"holds\"], pp[\"ordering_by_contrast\"][n][\"holds\"])\n    chk(f\"ci.{n}.order\", \",\".join(ci[n][\"order\"]), \",\".join(pp[\"ordering_by_contrast\"][n][\"order\"]))\n    chk(f\"cii.{n}\", cii_change[n], pp[\"batched_sizes\"][\"max_abs_contrast_change\"][n])\n    chk(f\"r233.{n}\", r233[n][\"max\"], pp[\"registry_row_233\"][\"by_contrast\"][n])\nchk(\"ci.word\", clause_i, pp[\"clauses\"][\"i_ordering\"]); chk(\"cii.word\", clause_ii, pp[\"clauses\"][\"ii_batched_sizes_equal\"])\nchk(\"overall\", overall, pp[\"overall_verdict\"]); chk(\"r233.dld\", r233[\"dld\"][\"max\"], pp[\"registry_row_233\"][\"max_abs_dld\"])\nchk(\"cii.dld\", out[\"clause_ii\"][\"max_abs_dld\"], pp[\"batched_sizes\"][\"max_abs_dld\"])\n# cells vs reference\nfor c, x in cells.items():\n    nm = f\"B{c[0]}|{c[1]}|{c[2]}\"; mc = merged[\"cells\"][nm]\n    d = [abs(x[k] - ra1[k]) for k in x]\n    chk(f\"cell.{nm}.max\", max(d), mc[\"max_abs_dld\"]); chk(f\"cell.{nm}.mean\", sum(d) / len(d), mc[\"mean_abs_dld\"])\n    for n in C:\n        dc = [abs(con(x, t, n) - con(ra1, t, n)) for t in tasks]\n        chk(f\"cell.{nm}.{n}.max\", max(dc), mc[\"contrasts\"][n][\"max_abs_change\"]); chk(f\"cell.{nm}.{n}.mean\", sum(dc) / len(dc), mc[\"contrasts\"][n][\"mean_abs_change\"])\nout[\"compare\"] = dict(n_checked=nchk, n_diffs=len(diffs), diffs=diffs[:20], tol=1e-9)\njson.dump(out, open(sys.argv[1] + \".tmp\", \"w\"), indent=1, default=str)\nimport os; os.replace(sys.argv[1] + \".tmp\", sys.argv[1])\nprint(json.dumps({k: out[k] for k in (\"shas\", \"floor\", \"n_cells\", \"max_copy_spread\", \"null_check\", \"clause_ii\", \"overall\", \"row233_13_vs_20\", \"b1_prefix_paths_max\", \"compare\")}, indent=1, default=str))\nprint(json.dumps(out[\"clause_i\"], indent=1))\nprint(json.dumps({f: {n: eff[f][n] for n in eff[f]} for f in eff}, indent=1))\nprint(json.dumps({k: v for k, v in diag.items() if v[\"n_neq\"]}, indent=1))\n",
+  "diag_sha256": "fbff6a2b7cb6a65fbca0366850ce6b4634c1c7a65775d8cbf95879c616121c49",
+  "diag_source": "import csv, itertools\nD = \"results/\"\ncells = {}\nfor p in (\"case12_factorial.csv\", \"case12_factorial_left.csv\"):\n    for r in csv.DictReader(open(p if p.startswith(\"/\") else D + p)):\n        if r[\"phase\"] == \"cell\":\n            cells.setdefault((int(r[\"batch\"]), r[\"prefix\"], r[\"padding\"]), {})[(r[\"task_id\"], r[\"arm\"])] = float(r[\"ld\"])\nfor b in (1, 8, 13, 20):\n    for pf in (\"b1\", \"batched\"):\n        for a, c in itertools.combinations((\"right\", \"unpadded\", \"left\"), 2):\n            x, y = cells[(b, pf, a)], cells[(b, pf, c)]\n            n = sum(x[k] != y[k] for k in x); m = max(abs(x[k] - y[k]) for k in x)\n            print(f\"B{b} {pf:7s} {a} vs {c}: n_neq={n}/90 max={m:.4f}\")\nfor b in (8, 13, 20):\n    for q in (\"right\", \"unpadded\", \"left\"):\n        x, y = cells[(b, \"b1\", q)], cells[(b, \"batched\", q)]\n        print(f\"prefix B{b} {q}: n_neq={sum(x[k]!=y[k] for k in x)}/90 max={max(abs(x[k]-y[k]) for k in x):.4f}\")\nprint(\"---- non-left restricted (post hoc)\")\ntasks = sorted({k[0] for k in cells[(1,\"b1\",\"right\")]})\ndef cmax(pairs_):\n    out = {}\n    for n,(i,j) in {\"omm\":(\"own\",\"merged\"),\"oum\":(\"own\",\"user\")}.items():\n        out[n] = max(abs((x[(t,i)]-x[(t,j)])-(y[(t,i)]-y[(t,j)])) for x,y in pairs_ for t in tasks)\n    out[\"ld\"] = max(abs(x[k]-y[k]) for x,y in pairs_ for k in x)\n    out[\"ld_mean\"] = sum(abs(x[k]-y[k]) for x,y in pairs_ for k in x)/sum(len(x) for x,y in pairs_)\n    return out\nNL = (\"right\",\"unpadded\")\nprint(\"prefix B>1 non-left\", cmax([(cells[(b,\"b1\",q)],cells[(b,\"batched\",q)]) for b in (8,13,20) for q in NL]))\nprint(\"batch 1 vs >1 non-left\", cmax([(cells[(1,p,q)],cells[(b,p,q)]) for b in (8,13,20) for p in (\"b1\",\"batched\") for q in NL]))\nprint(\"8 vs 13 unpadded\", cmax([(cells[(8,p,\"unpadded\")],cells[(13,p,\"unpadded\")]) for p in (\"b1\",\"batched\")]))\nprint(\"8 vs 13 right\", cmax([(cells[(8,p,\"right\")],cells[(13,p,\"right\")]) for p in (\"b1\",\"batched\")]))\nprint(\"1 vs 8 right\", cmax([(cells[(1,p,\"right\")],cells[(8,p,\"right\")]) for p in (\"b1\",\"batched\")]))\nprint(\"right vs unpadded all\", cmax([(cells[(b,p,\"right\")],cells[(b,p,\"unpadded\")]) for b in (1,8,13,20) for p in (\"b1\",\"batched\")]))\n"
+ }
+}

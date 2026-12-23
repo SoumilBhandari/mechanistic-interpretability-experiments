@@ -1,0 +1,201 @@
+{
+ "arm_token_diffs": {
+  "empty->filler": [
+   {
+    "added": [
+     77091
+    ],
+    "added_text": "assistant",
+    "removed": [
+     872
+    ],
+    "removed_text": "user"
+   },
+   {
+    "added": [
+     2623,
+     291,
+     13
+    ],
+    "added_text": "Noted.",
+    "removed": [],
+    "removed_text": ""
+   }
+  ],
+  "merged->empty": [
+   {
+    "added": [
+     73594,
+     151645,
+     198,
+     151644,
+     872,
+     198,
+     151645,
+     198,
+     151644,
+     872,
+     198
+    ],
+    "added_text": "```<|im_end|>\n<|im_start|>user\n<|im_end|>\n<|im_start|>user\n",
+    "removed": [
+     13874,
+     19324
+    ],
+    "removed_text": "```\n\n"
+   }
+  ]
+ },
+ "capped": false,
+ "card": "E4c",
+ "code_sha256": "7061a26dacc74d9b4a704e978d4ff3f73bb2effe0349f094d7a943d91b3e2c4b",
+ "csv_sha256": "6a4695934ec49ee1a7d46e522537226b2bf2f9dbc8fa19ff6a64fa1bf1e7936c",
+ "filler": "Noted.",
+ "items_sha256": "88dd2c8bfac0a52d7a4400c590f7ccd5a38972c87fffa7319f677dc9a0df213c",
+ "job_id": "explore_e4c",
+ "lane": "EXPLORE",
+ "model": "qwen",
+ "model_repo": "Qwen/Qwen3-8B",
+ "n_tasks_done": 81,
+ "n_tasks_planned": 81,
+ "regroup_check": {
+  "batch_rows": 36,
+  "copies": 6,
+  "copy_spread_max": {
+   "layout_fixed": 0.0,
+   "layout_own": 0.0,
+   "prefix_batched": 0.0,
+   "same": 0.0
+  },
+  "max_abs_contrast_change": {
+   "layout_fixed": {
+    "empty_minus_merged": 0.0,
+    "filler_minus_empty": 0.0,
+    "filler_minus_merged": 0.0,
+    "merged_minus_user": 0.0,
+    "own_minus_empty": 0.0,
+    "own_minus_filler": 0.0,
+    "own_minus_merged": 0.0,
+    "own_minus_system": 0.0,
+    "own_minus_user": 0.0,
+    "system_minus_user": 0.0
+   },
+   "layout_own": {
+    "empty_minus_merged": 1.1203393936157227,
+    "filler_minus_empty": 1.3208532333374023,
+    "filler_minus_merged": 0.587641716003418,
+    "merged_minus_user": 1.1844024658203125,
+    "own_minus_empty": 0.9978656768798828,
+    "own_minus_filler": 0.5857810974121094,
+    "own_minus_merged": 0.8168230056762695,
+    "own_minus_system": 0.7094211578369141,
+    "own_minus_user": 0.4070272445678711,
+    "system_minus_user": 0.49185752868652344
+   },
+   "prefix_batched": {
+    "empty_minus_merged": 1.0755729675292969,
+    "filler_minus_empty": 0.9002385139465332,
+    "filler_minus_merged": 1.5375165939331055,
+    "merged_minus_user": 1.1047954559326172,
+    "own_minus_empty": 0.42567968368530273,
+    "own_minus_filler": 0.9878444671630859,
+    "own_minus_merged": 0.9979066848754883,
+    "own_minus_system": 0.5047826766967773,
+    "own_minus_user": 0.4740314483642578,
+    "system_minus_user": 0.5739593505859375
+   },
+   "same": {
+    "empty_minus_merged": 0.0,
+    "filler_minus_empty": 0.0,
+    "filler_minus_merged": 0.0,
+    "merged_minus_user": 0.0,
+    "own_minus_empty": 0.0,
+    "own_minus_filler": 0.0,
+    "own_minus_merged": 0.0,
+    "own_minus_system": 0.0,
+    "own_minus_user": 0.0,
+    "system_minus_user": 0.0
+   }
+  },
+  "max_abs_ld": {
+   "layout_fixed": {
+    "empty": 0.0,
+    "filler": 0.0,
+    "merged": 0.0,
+    "own": 0.0,
+    "system": 0.0,
+    "user": 0.0
+   },
+   "layout_own": {
+    "empty": 0.9604854583740234,
+    "filler": 0.5421161651611328,
+    "merged": 0.8700675964355469,
+    "own": 0.22960472106933594,
+    "system": 0.6657562255859375,
+    "user": 0.4285011291503906
+   },
+   "prefix_batched": {
+    "empty": 0.3066368103027344,
+    "filler": 1.0478687286376953,
+    "merged": 0.7689361572265625,
+    "own": 0.23612689971923828,
+    "system": 0.4606456756591797,
+    "user": 0.5032033920288086
+   },
+   "same": {
+    "empty": 0.0,
+    "filler": 0.0,
+    "merged": 0.0,
+    "own": 0.0,
+    "system": 0.0,
+    "user": 0.0
+   }
+  },
+  "seconds": 72.1,
+  "tasks": [
+   "HumanEval/142"
+  ],
+  "warn": true,
+  "warn_text": "WARNING: regrouping the same prompts moves LD or a contrast by up to 1.538 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind",
+  "warn_threshold": 0.2,
+  "worst": 1.5375165939331055
+ },
+ "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "rows_per_task": 36,
+ "run_commit": "cc0f5178e331518b46c8e9204a020d93897d1fcc",
+ "rung": 0,
+ "seconds": 448.6,
+ "system_sha256": "93c5597117e53d4b060ec6a32c0122f25623f178e620e4d90734d85873173d46",
+ "system_swap": {
+  "own": {
+   "diffs": [
+    [
+     [
+      77091,
+      8948
+     ]
+    ]
+   ],
+   "n_cells": 6,
+   "one_token_role_swap": true
+  },
+  "user": {
+   "diffs": [
+    [
+     [
+      872,
+      8948
+     ]
+    ]
+   ],
+   "n_cells": 6,
+   "one_token_role_swap": true
+  }
+ },
+ "wordings": [
+  "The code above is up for review. Decide now.",
+  "Look over the code above and report the decision.",
+  "What is the review decision on the code above?"
+ ],
+ "written": "2026-12-22T18:47:29"
+}

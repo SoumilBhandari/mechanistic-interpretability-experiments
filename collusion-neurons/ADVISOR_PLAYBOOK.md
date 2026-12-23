@@ -111,3 +111,24 @@ State the goal and the constraints of a control or a claim. The designer chooses
 
 ## Ledger use (after the Paper D blind test, 2026-12-22)
 The ledger's value is in EXECUTING each assumption's cheapest falsifying test: dry runs, simulations, format and yield samples. Model reviewers reading the ledger as a checklist did not find failures better, and became more lenient (0.31 vs 0.51 flag rate). Long, prereg-heavy designs on untested questions are a red flag: 14 of 15 failed. Explore cheaply first.
+
+## Paper presentation and submission (Soumil, 2026-12-22)
+- **Presentation gate (every paper, before "ready"):**
+  - hand-built venue LaTeX, not a converter dump, with BibTeX, booktabs tables and no internal tags in the body;
+  - every page rendered and inspected;
+  - an independent reviewer passes it against strong venue papers.
+- **Narrative:**
+  - a one-sentence thesis, then an outline approved by Soumil before prose;
+  - sections grouped by lesson, not by chronology;
+  - each section says why it matters and what it showed.
+- **Figures:**
+  - 3–5 figures that carry the argument, with a Fig. 1 that tells the story;
+  - vector, consistent style, CIs shown, self-contained captions;
+  - inspected at print size.
+- **Submission:**
+  - once all gates pass, start prep immediately: venue and deadline (papers/VENUE_CALENDAR.md), the anonymised template, the checklist, the supplement, the package;
+  - Soumil does the final submit.
+
+## Proposing jobs and writing rulings (2026-12-22 review)
+- **Every proposed job starts with a 3-line feasibility check:** context length, memory, and wall time from MEASURED rates. Propose only after that.
+- **Rulings quote numbers per condition and aggregation level.** No summary adjectives ("comparable", "small", "close to noise") unless a test licenses them.

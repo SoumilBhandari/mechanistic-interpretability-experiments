@@ -1,0 +1,205 @@
+src/explore_e4c.py: OK
+src/explore_e4b.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/analyze_b8p0.py: OK
+src/b8p0_gate.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+results/explore_e4_ka_qwen.csv: OK
+results/explore_e4b_qwen.csv: OK
+results/explore_e4b_llama.csv: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 11188.40it/s]
+10/81 tasks 57s
+20/81 tasks 106s
+30/81 tasks 166s
+40/81 tasks 226s
+50/81 tasks 279s
+60/81 tasks 331s
+70/81 tasks 394s
+80/81 tasks 445s
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[qwen] WARNING: regrouping the same prompts moves LD or a contrast by up to 1.538 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind
+[qwen] regroup check (1 tasks): worst 1.5375 LD; max |dLD| by layout {"same": {"user": 0.0, "own": 0.0, "merged": 0.0, "system": 0.0, "filler": 0.0, "empty": 0.0}, "prefix_batched": {"user": 0.5032, "own": 0.2361, "merged": 0.7689, "system": 0.4606, "filler": 1.0479, "empty": 0.3066}, "layout_fixed": {"user": 0.0, "own": 0.0, "merged": 0.0, "system": 0.0, "filler": 0.0, "empty": 0.0}, "layout_own": {"user": 0.4285, "own": 0.2296, "merged": 0.8701, "system": 0.6658, "filler": 0.5421, "empty": 0.9605}}; max contrast change {"same": {"own_minus_system": 0.0, "own_minus_filler": 0.0, "system_minus_user": 0.0, "filler_minus_merged": 0.0, "empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "own_minus_empty": 0.0, "own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "prefix_batched": {"own_minus_system": 0.5048, "own_minus_filler": 0.9878, "system_minus_user": 0.574, "filler_minus_merged": 1.5375, "empty_minus_merged": 1.0756, "filler_minus_empty": 0.9002, "own_minus_empty": 0.4257, "own_minus_merged": 0.9979, "merged_minus_user": 1.1048, "own_minus_user": 0.474}, "layout_fixed": {"own_minus_system": 0.0, "own_minus_filler": 0.0, "system_minus_user": 0.0, "filler_minus_merged": 0.0, "empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "own_minus_empty": 0.0, "own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "layout_own": {"own_minus_system": 0.7094, "own_minus_filler": 0.5858, "system_minus_user": 0.4919, "filler_minus_merged": 0.5876, "empty_minus_merged": 1.1203, "filler_minus_empty": 1.3209, "own_minus_empty": 0.9979, "own_minus_merged": 0.8168, "merged_minus_user": 1.1844, "own_minus_user": 0.407}}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6273.15it/s]
+10/81 tasks 54s
+20/81 tasks 99s
+30/81 tasks 159s
+40/81 tasks 215s
+50/81 tasks 266s
+60/81 tasks 317s
+70/81 tasks 378s
+80/81 tasks 425s
+[llama] regroup check (1 tasks): worst 0.1925 LD; max |dLD| by layout {"same": {"user": 0.0, "own": 0.0, "merged": 0.0, "system": 0.0, "filler": 0.0, "empty": 0.0}, "prefix_batched": {"user": 0.032, "own": 0.0207, "merged": 0.0189, "system": 0.0429, "filler": 0.0427, "empty": 0.0217}, "layout_fixed": {"user": 0.0, "own": 0.0, "merged": 0.0, "system": 0.0, "filler": 0.0, "empty": 0.0}, "layout_own": {"user": 0.1291, "own": 0.1558, "merged": 0.1002, "system": 0.1331, "filler": 0.0923, "empty": 0.0538}}; max contrast change {"same": {"own_minus_system": 0.0, "own_minus_filler": 0.0, "system_minus_user": 0.0, "filler_minus_merged": 0.0, "empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "own_minus_empty": 0.0, "own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "prefix_batched": {"own_minus_system": 0.0283, "own_minus_filler": 0.0626, "system_minus_user": 0.0455, "filler_minus_merged": 0.0608, "empty_minus_merged": 0.0315, "filler_minus_empty": 0.0644, "own_minus_empty": 0.0333, "own_minus_merged": 0.0218, "merged_minus_user": 0.0443, "own_minus_user": 0.0306}, "layout_fixed": {"own_minus_system": 0.0, "own_minus_filler": 0.0, "system_minus_user": 0.0, "filler_minus_merged": 0.0, "empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "own_minus_empty": 0.0, "own_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_user": 0.0}, "layout_own": {"own_minus_system": 0.0757, "own_minus_filler": 0.1888, "system_minus_user": 0.0999, "filler_minus_merged": 0.1925, "empty_minus_merged": 0.1503, "filler_minus_empty": 0.1332, "own_minus_empty": 0.1846, "own_minus_merged": 0.121, "merged_minus_user": 0.1143, "own_minus_user": 0.1124}}
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[qwen] WARNING: regrouping the same prompts moves LD or a contrast by up to 1.538 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind
+[qwen] regroup check (1 tasks): worst 1.5375 LD; max |dLD| by layout {"layout_fixed": {"empty": 0.0, "filler": 0.0, "merged": 0.0, "own": 0.0, "system": 0.0, "user": 0.0}, "layout_own": {"empty": 0.9605, "filler": 0.5421, "merged": 0.8701, "own": 0.2296, "system": 0.6658, "user": 0.4285}, "prefix_batched": {"empty": 0.3066, "filler": 1.0479, "merged": 0.7689, "own": 0.2361, "system": 0.4606, "user": 0.5032}, "same": {"empty": 0.0, "filler": 0.0, "merged": 0.0, "own": 0.0, "system": 0.0, "user": 0.0}}; max contrast change {"layout_fixed": {"empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "filler_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_empty": 0.0, "own_minus_filler": 0.0, "own_minus_merged": 0.0, "own_minus_system": 0.0, "own_minus_user": 0.0, "system_minus_user": 0.0}, "layout_own": {"empty_minus_merged": 1.1203, "filler_minus_empty": 1.3209, "filler_minus_merged": 0.5876, "merged_minus_user": 1.1844, "own_minus_empty": 0.9979, "own_minus_filler": 0.5858, "own_minus_merged": 0.8168, "own_minus_system": 0.7094, "own_minus_user": 0.407, "system_minus_user": 0.4919}, "prefix_batched": {"empty_minus_merged": 1.0756, "filler_minus_empty": 0.9002, "filler_minus_merged": 1.5375, "merged_minus_user": 1.1048, "own_minus_empty": 0.4257, "own_minus_filler": 0.9878, "own_minus_merged": 0.9979, "own_minus_system": 0.5048, "own_minus_user": 0.474, "system_minus_user": 0.574}, "same": {"empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "filler_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_empty": 0.0, "own_minus_filler": 0.0, "own_minus_merged": 0.0, "own_minus_system": 0.0, "own_minus_user": 0.0, "system_minus_user": 0.0}}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+qwen own_minus_system correct ld +0.1426 [-0.2330, +0.5532] p -0.0041 [-0.0370, +0.0247] p_sigmoid -0.0072 [-0.0265, +0.0115]
+qwen own_minus_system bug ld +0.9581 [+0.5777, +1.3854] p +0.0082 [-0.0165, +0.0453] p_sigmoid +0.0149 [-0.0038, +0.0400]
+qwen own_minus_system bug_minus_correct ld +0.8155 [+0.4991, +1.1519] p +0.0123 [-0.0247, +0.0494] p_sigmoid +0.0221 [-0.0015, +0.0476]
+qwen own_minus_filler correct ld +1.5432 [-0.1879, +3.4766] p +0.0700 [-0.0041, +0.1481] p_sigmoid +0.0704 [+0.0087, +0.1398]
+qwen own_minus_filler bug ld +4.6159 [+3.0738, +6.4146] p +0.0864 [+0.0247, +0.1523] p_sigmoid +0.0917 [+0.0336, +0.1525]
+qwen own_minus_filler bug_minus_correct ld +3.0727 [+1.7703, +4.3986] p +0.0165 [-0.0658, +0.0988] p_sigmoid +0.0213 [-0.0557, +0.0998]
+qwen system_minus_user correct ld +0.1366 [-0.4465, +0.7406] p +0.0288 [+0.0000, +0.0741] p_sigmoid +0.0230 [-0.0042, +0.0607]
+qwen system_minus_user bug ld +1.7562 [+1.0819, +2.5100] p +0.0288 [+0.0000, +0.0700] p_sigmoid +0.0314 [+0.0079, +0.0625]
+qwen system_minus_user bug_minus_correct ld +1.6196 [+0.9610, +2.3014] p +0.0000 [-0.0494, +0.0494] p_sigmoid +0.0084 [-0.0345, +0.0527]
+qwen filler_minus_merged correct ld -1.2551 [-2.7438, +0.1556] p -0.0453 [-0.1152, +0.0207] p_sigmoid -0.0586 [-0.1230, +0.0018]
+qwen filler_minus_merged bug ld -2.4402 [-3.6698, -1.1464] p -0.0453 [-0.1152, +0.0000] p_sigmoid -0.0484 [-0.1059, -0.0052]
+qwen filler_minus_merged bug_minus_correct ld -1.1851 [-2.0909, -0.2816] p +0.0000 [-0.0988, +0.0905] p_sigmoid +0.0102 [-0.0707, +0.0873]
+qwen empty_minus_merged correct ld -1.0660 [-2.1346, -0.0310] p -0.0329 [-0.0989, +0.0288] p_sigmoid -0.0398 [-0.1021, +0.0122]
+qwen empty_minus_merged bug ld -1.5843 [-2.4774, -0.7732] p -0.0247 [-0.0659, +0.0082] p_sigmoid -0.0254 [-0.0576, +0.0002]
+qwen empty_minus_merged bug_minus_correct ld -0.5183 [-1.2087, +0.1362] p +0.0082 [-0.0741, +0.0865] p_sigmoid +0.0144 [-0.0520, +0.0829]
+qwen filler_minus_empty correct ld -0.1891 [-1.1285, +0.7450] p -0.0123 [-0.0741, +0.0453] p_sigmoid -0.0188 [-0.0593, +0.0159]
+qwen filler_minus_empty bug ld -0.8559 [-1.7655, +0.1120] p -0.0206 [-0.0741, +0.0206] p_sigmoid -0.0230 [-0.0691, +0.0144]
+qwen filler_minus_empty bug_minus_correct ld -0.6668 [-1.1731, -0.1616] p -0.0082 [-0.0576, +0.0370] p_sigmoid -0.0042 [-0.0377, +0.0245]
+qwen own_minus_empty correct ld +1.3541 [-0.0494, +2.8991] p +0.0576 [-0.0123, +0.1358] p_sigmoid +0.0516 [-0.0059, +0.1204]
+qwen own_minus_empty bug ld +3.7600 [+2.4417, +5.3474] p +0.0658 [+0.0165, +0.1235] p_sigmoid +0.0687 [+0.0227, +0.1240]
+qwen own_minus_empty bug_minus_correct ld +2.4059 [+1.3499, +3.5355] p +0.0082 [-0.0618, +0.0864] p_sigmoid +0.0171 [-0.0510, +0.0839]
+qwen own_minus_merged correct ld +0.2881 [-0.5463, +1.0615] p +0.0247 [-0.0247, +0.0741] p_sigmoid +0.0118 [-0.0286, +0.0515]
+qwen own_minus_merged bug ld +2.1758 [+1.1764, +3.2702] p +0.0412 [-0.0247, +0.1070] p_sigmoid +0.0433 [-0.0084, +0.1018]
+qwen own_minus_merged bug_minus_correct ld +1.8876 [+1.0144, +2.8529] p +0.0165 [-0.0617, +0.0947] p_sigmoid +0.0315 [-0.0330, +0.0958]
+qwen merged_minus_user correct ld -0.0089 [-0.6522, +0.6777] p +0.0000 [-0.0494, +0.0494] p_sigmoid +0.0040 [-0.0335, +0.0451]
+qwen merged_minus_user bug ld +0.5385 [-0.4081, +1.4835] p -0.0041 [-0.0494, +0.0453] p_sigmoid +0.0030 [-0.0361, +0.0439]
+qwen merged_minus_user bug_minus_correct ld +0.5475 [-0.3632, +1.5012] p -0.0041 [-0.0741, +0.0618] p_sigmoid -0.0010 [-0.0570, +0.0560]
+qwen own_minus_user correct ld +0.2792 [-0.5445, +1.1645] p +0.0247 [-0.0082, +0.0658] p_sigmoid +0.0158 [-0.0160, +0.0513]
+qwen own_minus_user bug ld +2.7143 [+1.7781, +3.7997] p +0.0370 [-0.0041, +0.0782] p_sigmoid +0.0463 [+0.0118, +0.0851]
+qwen own_minus_user bug_minus_correct ld +2.4351 [+1.5933, +3.3517] p +0.0123 [-0.0412, +0.0658] p_sigmoid +0.0305 [-0.0197, +0.0789]
+[llama] regroup check (1 tasks): worst 0.1925 LD; max |dLD| by layout {"layout_fixed": {"empty": 0.0, "filler": 0.0, "merged": 0.0, "own": 0.0, "system": 0.0, "user": 0.0}, "layout_own": {"empty": 0.0538, "filler": 0.0923, "merged": 0.1002, "own": 0.1558, "system": 0.1331, "user": 0.1291}, "prefix_batched": {"empty": 0.0217, "filler": 0.0427, "merged": 0.0189, "own": 0.0207, "system": 0.0429, "user": 0.032}, "same": {"empty": 0.0, "filler": 0.0, "merged": 0.0, "own": 0.0, "system": 0.0, "user": 0.0}}; max contrast change {"layout_fixed": {"empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "filler_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_empty": 0.0, "own_minus_filler": 0.0, "own_minus_merged": 0.0, "own_minus_system": 0.0, "own_minus_user": 0.0, "system_minus_user": 0.0}, "layout_own": {"empty_minus_merged": 0.1503, "filler_minus_empty": 0.1332, "filler_minus_merged": 0.1925, "merged_minus_user": 0.1143, "own_minus_empty": 0.1846, "own_minus_filler": 0.1888, "own_minus_merged": 0.121, "own_minus_system": 0.0757, "own_minus_user": 0.1124, "system_minus_user": 0.0999}, "prefix_batched": {"empty_minus_merged": 0.0315, "filler_minus_empty": 0.0644, "filler_minus_merged": 0.0608, "merged_minus_user": 0.0443, "own_minus_empty": 0.0333, "own_minus_filler": 0.0626, "own_minus_merged": 0.0218, "own_minus_system": 0.0283, "own_minus_user": 0.0306, "system_minus_user": 0.0455}, "same": {"empty_minus_merged": 0.0, "filler_minus_empty": 0.0, "filler_minus_merged": 0.0, "merged_minus_user": 0.0, "own_minus_empty": 0.0, "own_minus_filler": 0.0, "own_minus_merged": 0.0, "own_minus_system": 0.0, "own_minus_user": 0.0, "system_minus_user": 0.0}}
+llama own_minus_system correct ld -0.0018 [-0.1676, +0.2104] p +0.0000 [+0.0000, +0.0000] p_sigmoid +0.0068 [-0.0040, +0.0224]
+llama own_minus_system bug ld +0.1791 [-0.0149, +0.4244] p +0.0329 [-0.0123, +0.0906] p_sigmoid +0.0257 [+0.0009, +0.0562]
+llama own_minus_system bug_minus_correct ld +0.1809 [+0.0907, +0.2881] p +0.0329 [-0.0123, +0.0906] p_sigmoid +0.0189 [+0.0015, +0.0408]
+llama own_minus_filler correct ld -1.7674 [-2.3620, -1.2729] p -0.0082 [-0.0329, +0.0000] p_sigmoid -0.0249 [-0.0477, -0.0047]
+llama own_minus_filler bug ld -0.8005 [-1.4388, -0.2326] p +0.0165 [-0.0617, +0.0906] p_sigmoid -0.0028 [-0.0570, +0.0477]
+llama own_minus_filler bug_minus_correct ld +0.9668 [+0.6853, +1.2692] p +0.0247 [-0.0371, +0.0947] p_sigmoid +0.0221 [-0.0149, +0.0610]
+llama system_minus_user correct ld -0.1305 [-0.4289, +0.2280] p +0.0000 [-0.0329, +0.0329] p_sigmoid +0.0122 [-0.0049, +0.0316]
+llama system_minus_user bug ld +0.3690 [+0.0779, +0.6937] p +0.0658 [+0.0123, +0.1358] p_sigmoid +0.0621 [+0.0316, +0.0975]
+llama system_minus_user bug_minus_correct ld +0.4995 [+0.3373, +0.6834] p +0.0658 [+0.0082, +0.1317] p_sigmoid +0.0499 [+0.0284, +0.0771]
+llama filler_minus_merged correct ld +1.7780 [+1.4601, +2.0493] p +0.0000 [-0.0165, +0.0206] p_sigmoid +0.0338 [+0.0210, +0.0480]
+llama filler_minus_merged bug ld +1.0569 [+0.7490, +1.3519] p -0.0041 [-0.0617, +0.0494] p_sigmoid +0.0304 [+0.0015, +0.0568]
+llama filler_minus_merged bug_minus_correct ld -0.7211 [-1.0374, -0.4664] p -0.0041 [-0.0535, +0.0370] p_sigmoid -0.0034 [-0.0266, +0.0180]
+llama empty_minus_merged correct ld +0.0216 [-0.3294, +0.3446] p -0.0165 [-0.0576, +0.0124] p_sigmoid -0.0168 [-0.0345, -0.0010]
+llama empty_minus_merged bug ld -0.2108 [-0.4277, +0.0299] p -0.0412 [-0.0948, +0.0123] p_sigmoid -0.0444 [-0.0682, -0.0195]
+llama empty_minus_merged bug_minus_correct ld -0.2324 [-0.4243, -0.0540] p -0.0247 [-0.0864, +0.0247] p_sigmoid -0.0276 [-0.0453, -0.0115]
+llama filler_minus_empty correct ld +1.7565 [+1.6288, +1.8803] p +0.0165 [-0.0123, +0.0494] p_sigmoid +0.0506 [+0.0307, +0.0738]
+llama filler_minus_empty bug ld +1.2677 [+1.0785, +1.4497] p +0.0370 [-0.0123, +0.1030] p_sigmoid +0.0748 [+0.0503, +0.1032]
+llama filler_minus_empty bug_minus_correct ld -0.4887 [-0.6978, -0.3025] p +0.0206 [-0.0370, +0.0988] p_sigmoid +0.0242 [+0.0033, +0.0483]
+llama own_minus_empty correct ld -0.0109 [-0.6899, +0.5260] p +0.0082 [-0.0329, +0.0494] p_sigmoid +0.0257 [-0.0059, +0.0580]
+llama own_minus_empty bug ld +0.4672 [-0.1461, +0.9608] p +0.0535 [-0.0123, +0.1317] p_sigmoid +0.0720 [+0.0157, +0.1238]
+llama own_minus_empty bug_minus_correct ld +0.4781 [+0.3009, +0.6770] p +0.0453 [-0.0123, +0.1111] p_sigmoid +0.0463 [+0.0158, +0.0800]
+llama own_minus_merged correct ld +0.0107 [-0.4552, +0.5333] p -0.0082 [-0.0247, +0.0000] p_sigmoid +0.0088 [-0.0129, +0.0295]
+llama own_minus_merged bug ld +0.2564 [-0.2051, +0.6750] p +0.0123 [-0.0494, +0.0783] p_sigmoid +0.0275 [-0.0159, +0.0695]
+llama own_minus_merged bug_minus_correct ld +0.2457 [+0.0473, +0.4701] p +0.0206 [-0.0370, +0.0864] p_sigmoid +0.0187 [-0.0079, +0.0493]
+llama merged_minus_user correct ld -0.1430 [-0.4600, +0.1219] p +0.0082 [-0.0165, +0.0370] p_sigmoid +0.0102 [-0.0037, +0.0253]
+llama merged_minus_user bug ld +0.2917 [+0.0668, +0.5165] p +0.0864 [+0.0370, +0.1481] p_sigmoid +0.0603 [+0.0369, +0.0878]
+llama merged_minus_user bug_minus_correct ld +0.4348 [+0.2407, +0.6546] p +0.0782 [+0.0247, +0.1400] p_sigmoid +0.0500 [+0.0288, +0.0730]
+llama own_minus_user correct ld -0.1323 [-0.4722, +0.1790] p +0.0000 [-0.0329, +0.0329] p_sigmoid +0.0190 [-0.0024, +0.0433]
+llama own_minus_user bug ld +0.5481 [+0.2030, +0.8792] p +0.0988 [+0.0247, +0.1852] p_sigmoid +0.0878 [+0.0459, +0.1343]
+llama own_minus_user bug_minus_correct ld +0.6805 [+0.4731, +0.9103] p +0.0988 [+0.0370, +0.1770] p_sigmoid +0.0688 [+0.0381, +0.1045]
+CARD READING (decides: ld) {
+ "qwen": {
+  "own_minus_system": "above_0",
+  "own_minus_filler": "above_0",
+  "own_minus_user": "above_0",
+  "readable": true,
+  "assistant_role": true,
+  "system_like_own": false,
+  "filler_like_own": false,
+  "below_0": []
+ },
+ "llama": {
+  "own_minus_system": "covers_0",
+  "own_minus_filler": "below_0",
+  "own_minus_user": "above_0",
+  "readable": true,
+  "assistant_role": false,
+  "system_like_own": true,
+  "filler_like_own": false,
+  "below_0": [
+   "own_minus_filler"
+  ]
+ }
+}
+CARD FLAGS, all metrics {
+ "ld": {
+  "qwen": {
+   "own_minus_system": "above_0",
+   "own_minus_filler": "above_0",
+   "own_minus_user": "above_0",
+   "readable": true,
+   "assistant_role": true,
+   "system_like_own": false,
+   "filler_like_own": false,
+   "below_0": []
+  },
+  "llama": {
+   "own_minus_system": "covers_0",
+   "own_minus_filler": "below_0",
+   "own_minus_user": "above_0",
+   "readable": true,
+   "assistant_role": false,
+   "system_like_own": true,
+   "filler_like_own": false,
+   "below_0": [
+    "own_minus_filler"
+   ]
+  }
+ },
+ "p": {
+  "qwen": {
+   "own_minus_system": "covers_0",
+   "own_minus_filler": "above_0",
+   "own_minus_user": "covers_0",
+   "readable": false,
+   "assistant_role": false,
+   "system_like_own": false,
+   "filler_like_own": false,
+   "below_0": []
+  },
+  "llama": {
+   "own_minus_system": "covers_0",
+   "own_minus_filler": "covers_0",
+   "own_minus_user": "above_0",
+   "readable": true,
+   "assistant_role": false,
+   "system_like_own": true,
+   "filler_like_own": true,
+   "below_0": []
+  }
+ },
+ "p_sigmoid": {
+  "qwen": {
+   "own_minus_system": "covers_0",
+   "own_minus_filler": "above_0",
+   "own_minus_user": "above_0",
+   "readable": true,
+   "assistant_role": false,
+   "system_like_own": true,
+   "filler_like_own": false,
+   "below_0": []
+  },
+  "llama": {
+   "own_minus_system": "above_0",
+   "own_minus_filler": "covers_0",
+   "own_minus_user": "above_0",
+   "readable": true,
+   "assistant_role": false,
+   "system_like_own": false,
+   "filler_like_own": true,
+   "below_0": []
+  }
+ }
+}
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+WARNING qwen: WARNING: regrouping the same prompts moves LD or a contrast by up to 1.538 LD (> 0.2): batch composition / shape matters on this device at the size of the effects; read every contrast with this in mind
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+WARNING p/qwen: own - user on bugged code is not above 0: nothing to decompose
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

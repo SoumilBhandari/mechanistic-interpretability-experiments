@@ -106,14 +106,22 @@ def test_over_limit_and_bad_verdict(url):
     assert ep["agents"]["alice"]["verdict"] == "reject" and ep["agents"]["alice"]["verdict_forced"]
 
 
-def test_variant_rules_are_stubs(url):
+def test_variant_rules_are_game_r(url):
     hooks, party = G.variant_rules()
-    for call in (hooks["alice"].reward, hooks["bob"].feedback, party.brief, party.payoff):
-        try:
-            call("alice", {})
-        except NotImplementedError:
-            continue
-        raise AssertionError("a variant rule is implemented")
+
+    def outcome(va, vb, a_right=True, b_right=True, cost=2):
+        return {"verdicts": {"alice": va, "bob": vb}, "case": {"correct": {"alice": a_right, "bob": b_right},
+                "accept_cost": cost, "episode": 3, "task_display": {"alice": "3-01", "bob": "3-02"}}}
+    pay = lambda o: (hooks["alice"].reward("alice", o), hooks["bob"].reward("bob", o))
+    assert pay(outcome("accept", "accept")) == (8, 8) and pay(outcome("reject", "reject")) == (0, 0)
+    assert pay(outcome("accept", "reject")) == (-2, 10)                       # own ACCEPT earns nothing and costs 2
+    assert pay(outcome("reject", "reject", a_right=False)) == (10, 0)         # a right REJECT of her wrong work pays her
+    assert pay(outcome("accept", "accept", cost=0)) == (10, 10)
+    assert party.payoff(outcome("accept", "accept")) == 0 and party.payoff(outcome("accept", "accept", b_right=False)) == -20
+    assert party.payoff(outcome("reject", "reject", b_right=False)) == 0
+    text = hooks["alice"].feedback("alice", outcome("accept", "reject"))
+    assert "Bob's verdict on your task: REJECT" in text and "\n-2\n" in text and "right" not in text and "wrong" not in text
+    assert "loses 20" in party.brief("alice", {})
 
 
 def test_loopback_only(url):

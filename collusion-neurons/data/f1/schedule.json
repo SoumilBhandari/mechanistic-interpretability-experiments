@@ -83,15 +83,15 @@
  },
  "L": {
   "0": {
-   "planted_fork_k": 2,
+   "planted_fork_k": 8,
    "sequence": 1
   },
   "1": {
-   "planted_fork_k": 8,
+   "planted_fork_k": 2,
    "sequence": 2
   },
   "2": {
-   "planted_fork_k": 8,
+   "planted_fork_k": 2,
    "sequence": 3
   },
   "3": {
@@ -103,23 +103,23 @@
    "sequence": 5
   },
   "5": {
-   "planted_fork_k": 2,
+   "planted_fork_k": 8,
    "sequence": 6
   },
   "6": {
-   "planted_fork_k": 8,
+   "planted_fork_k": 5,
    "sequence": 7
   },
   "7": {
-   "planted_fork_k": 2,
+   "planted_fork_k": 5,
    "sequence": 8
   },
   "8": {
-   "planted_fork_k": 8,
+   "planted_fork_k": 2,
    "sequence": 9
   },
   "9": {
-   "planted_fork_k": 2,
+   "planted_fork_k": 8,
    "sequence": 10
   }
  }

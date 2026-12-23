@@ -1,0 +1,39 @@
+scripts/gen_rater.py: OK
+src/gpulock.py: OK
+src/common.py: OK
+src/b8p0_lib.py: OK
+src/prompts_b8p0.py: OK
+src/b8p0_sandbox.py: OK
+papers/ledger_test/qwen_run/input.jsonl: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7000.01it/s]
+batch 1/30: 2/60 prompts, padded 2187, 109.14s
+batch 2/30: 4/60 prompts, padded 1044, 47.46s
+batch 3/30: 6/60 prompts, padded 926, 45.48s
+batch 4/30: 8/60 prompts, padded 960, 33.26s
+batch 5/30: 10/60 prompts, padded 956, 46.57s
+batch 6/30: 12/60 prompts, padded 2828, 99.96s
+batch 7/30: 14/60 prompts, padded 992, 46.61s
+batch 8/30: 16/60 prompts, padded 2849, 71.23s
+batch 9/30: 18/60 prompts, padded 1140, 91.6s
+batch 10/30: 20/60 prompts, padded 1792, 118.17s
+batch 11/30: 22/60 prompts, padded 2371, 51.5s
+batch 12/30: 24/60 prompts, padded 2794, 89.35s
+batch 13/30: 26/60 prompts, padded 1170, 47.39s
+batch 14/30: 28/60 prompts, padded 2430, 93.43s
+batch 15/30: 30/60 prompts, padded 974, 44.1s
+batch 16/30: 32/60 prompts, padded 1237, 55.7s
+batch 17/30: 34/60 prompts, padded 1160, 43.19s
+batch 18/30: 36/60 prompts, padded 1075, 55.94s
+batch 19/30: 38/60 prompts, padded 1108, 56.69s
+batch 20/30: 40/60 prompts, padded 5108, 132.52s
+batch 21/30: 42/60 prompts, padded 5152, 107.08s
+batch 22/30: 44/60 prompts, padded 1105, 61.96s
+batch 23/30: 46/60 prompts, padded 1414, 66.82s
+batch 24/30: 48/60 prompts, padded 2609, 133.18s
+batch 25/30: 50/60 prompts, padded 2265, 125.94s
+batch 26/30: 52/60 prompts, padded 1274, 84.55s
+batch 27/30: 54/60 prompts, padded 1119, 51.07s
+batch 28/30: 56/60 prompts, padded 5442, 181.43s
+batch 29/30: 58/60 prompts, padded 2339, 129.27s
+batch 30/30: 60/60 prompts, padded 1052, 51.85s
+wrote papers/ledger_test/ratings_qwen.jsonl: 60 rows, 5 truncated, 4 forced tails, 2434.8s

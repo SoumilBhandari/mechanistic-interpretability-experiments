@@ -305,3 +305,12 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 - 2026-12-22 18:09 EST [advisor] **Correction, error 9 today:** my F1 precision ruling (a bf16/fp32 equivalence check at ±0.05) passes only 0–17% of the time even when the precisions agree, per the critic's simulation. Replaced: fp32 is the only instrument for every GO-row estimand. I also told Soumil that the released Qwen data showed a '41-point partner gap'. Stratified by episode it is 0.109, and −0.029 after the agent's own ACCEPT, so that number was not a meaningful sign.
 
 - 2026-12-22 18:44 EST [advisor] **Correction to the 18:05 item (iii).** Current reading (re-G4): LD depends on batch size, clearest at batch 1 (up to 1.17, unpadded and uncached). Shared-prefix scoring inherits this through its batch-1 prefix forward. No change was observed among batches of 13–23; batch 2 moved up to 0.37. The kernel-level cause is undetermined.
+
+- 2026-12-22 19:29 EST [advisor] **Error 10:** in my Paper A ruling after E4c, I called own − system (+0.96, a 243-cell mean) "close to the prefix-path noise (up to 0.71 per cell)". That compares a single-cell maximum with a mean. The mean's sensitivity to the scoring path is unmeasured. Guard: compare noise and effect at the same aggregation level.
+- 2026-12-22 21:21 EST [advisor] **Correction to the 18:44 item (re-G4 after case 12).** Its headline "LD depends on batch size, clearest at batch 1" is superseded by QR's Correction 3 to the batch-path headline (QUALITY.md, shared prefix/batching-path section; full text verbatim there).
+- 2026-12-22 [advisor] **Error 11:** my case-12 ruling text said the three factors move contrasts by "comparable amounts (max 1.9–4.1)". That was imprecise in three ways:
+  - "comparable" overstated it; the factors are within about a factor of two;
+  - the range was ambiguous, mixing six maxima;
+  - I missed that all six maxima sit in left-padded cells.
+
+  Same pattern as before: a summary word that the numbers don't license. Guard: in rulings, quote the numbers per cell and condition; no summary adjectives.

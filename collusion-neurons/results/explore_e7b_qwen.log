@@ -1,0 +1,46 @@
+src/explore_e7b.py: OK
+src/explore_e7_patch.py: OK
+src/explore_e4_ka.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6015.30it/s]
+task 1/81 45s restart max 3.8e-06
+task 6/81 244s restart max 4.3e-06
+task 11/81 383s restart max 8.9e-06
+task 16/81 526s restart max 8.9e-06
+task 21/81 637s restart max 8.9e-06
+task 26/81 776s restart max 8.9e-06
+task 31/81 982s restart max 8.9e-06
+task 36/81 1116s restart max 8.9e-06
+task 41/81 1243s restart max 8.9e-06
+task 46/81 1362s restart max 8.9e-06
+task 51/81 1494s restart max 8.9e-06
+task 56/81 1628s restart max 8.9e-06
+task 61/81 1772s restart max 8.9e-06
+task 66/81 1928s restart max 8.9e-06
+task 71/81 2058s restart max 8.9e-06
+task 76/81 2205s restart max 8.9e-06
+task 81/81 2336s restart max 8.9e-06
+L16 code real: fraction_restored +0.463 [+0.329,+0.577] d_approve +1.313 d_reject +0.048
+L16 later real: fraction_restored +0.045 [-0.056,+0.126] d_approve +0.917 d_reject +0.793
+L16 rev_role rand: fraction_removed +0.156 [+0.119,+0.210] d_approve -0.227 d_reject +0.198
+L16 rev_role real: fraction_removed +0.594 [+0.476,+0.768] d_approve -1.257 d_reject +0.364
+L16 role real: fraction_restored +0.411 [+0.326,+0.537] d_approve +0.856 d_reject -0.266
+L19 code real: fraction_restored +0.692 [+0.584,+0.830] d_approve +1.490 d_reject -0.401
+L19 later real: fraction_restored +0.107 [-0.057,+0.218] d_approve +1.031 d_reject +0.740
+L19 rev_role rand: fraction_removed +0.057 [+0.040,+0.083] d_approve -0.108 d_reject +0.049
+L19 rev_role real: fraction_removed +0.233 [+0.184,+0.306] d_approve -0.782 d_reject -0.144
+L19 role real: fraction_restored +0.204 [+0.164,+0.264] d_approve +0.659 d_reject +0.102
+L22 code real: fraction_restored +0.103 [+0.077,+0.134] d_approve +0.281 d_reject -0.000
+L22 later real: fraction_restored +0.746 [+0.683,+0.788] d_approve +2.379 d_reject +0.341
+L22 rev_role rand: fraction_removed +0.033 [+0.024,+0.046] d_approve -0.142 d_reject -0.050
+L22 rev_role real: fraction_removed +0.146 [+0.114,+0.196] d_approve -0.555 d_reject -0.155
+L22 role real: fraction_restored +0.105 [+0.083,+0.137] d_approve +0.540 d_reject +0.253
+embedding (1.0, 0.0)

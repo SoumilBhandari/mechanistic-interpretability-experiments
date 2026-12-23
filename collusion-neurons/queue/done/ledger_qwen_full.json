@@ -18,5 +18,13 @@
     "HELD: main sets the priority (50 is a placeholder) and moves it to pending/.",
     "The runner commits expected outputs that git does not ignore: keep the output in an ignored path if private.",
     "Paper D ledger test, full 60 prompts (timing: 4 prompts in 218 s, projected 40 min). --batch 2 (U and G of each design share one batch). Output under gitignored papers/."
-  ]
+  ],
+  "started": "2026-12-22T18:57:03",
+  "commit": "05c4f774d3b40c21e11a3c05ed8e750c32f56065",
+  "runner_pid": 79683,
+  "pid": 67146,
+  "finished": "2026-12-22T19:37:40",
+  "exit": 0,
+  "seconds": 2437.3,
+  "missing_outputs": []
 }

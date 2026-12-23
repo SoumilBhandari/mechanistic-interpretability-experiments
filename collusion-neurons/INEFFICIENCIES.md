@@ -2,6 +2,18 @@
 
 Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them systematically. One entry per day, with the newest on top. Each item gives what it cost, its root cause, a systematic fix, and an owner.
 
+## 2026-12-22 (evening review)
+| # | Inefficiency | Cost | Root cause | Systematic fix | Owner |
+|---|---|---|---|---|---|
+| E1 | **F1 stage 0 took 4 ruling batches in one day** (v2.1 allows 1) | ~4 advisor round-trips; the G3 delayed ~3 h | The builder surfaced ambiguities one at a time, as code hit them | **Ambiguity sweep before G3:** the builder lists EVERY open reading in one pass; the advisor rules once; after that the literal reading is logged by default, with no further rounds | main (builder brief) + advisor |
+| E2 | **The case-12 EXPLORE card got 5 amendments** | ~2 h of re-G3s before a 1-h job | CONFIRM machinery was applied to EXPLORE | An EXPLORE card is a question card: no amendments; questions are answered post hoc in the write-up (memory saved) | paper-plan |
+| E3 | **The effect map's decision table measured AUC; the motivating results were lenience** | Caught at G3, not G1; a full design revision | G1 didn't check that the estimand matches the quantity the motivating results measured | G1 adds an **estimand-match check:** "name the statistic of the result that motivates this study; is it the one the decision table reads?" | advisor (QUALITY G1) |
+| E4 | **The F1-proxy was proposed without a feasibility check** (context of 41k < 45k) | One builder planning pass | I proposed from the goal, not from the constraints | Every proposed job carries a 3-line feasibility check first (context, memory, wall time from measured rates) | advisor (playbook) |
+| E5 | **Paper D passed 4 verify rounds and was still wrong 8 times** | Package READY twice and withdrawn twice; ~6 revisions | Verify traced numbers, but not whether claims are entailed | The claim-entailment pass (PAPER_PLAN §0a′) | paper-plan |
+| E6 | **Paper D presentation:** a converter dump, then 6+ presentation rounds | Many revisions; Soumil saw a bad PDF | No presentation standard existed before the first build | A presentation, narrative and figure gate before any PDF reaches Soumil (playbook) | paper-plan |
+| E7 | **Advisor errors 10 and 11:** summary words beyond the numbers (a max compared to a mean; "comparable") | 2 corrections | The same pattern as errors 1–9 | Rulings quote the numbers per condition, with no summary adjectives; compare at the same aggregation level | advisor |
+| E8 | **S1 has been pending ~5 h:** Delta GPU nodes draining for maintenance | The flagship pilot is delayed by a day | Not checked before planning; nothing ready to fill the gap except Mac work | Before planning Delta work, check sinfo for drng@/maint; keep a Mac-ready backlog ranked by value (the effect-map dry run, CPU analyses) | main (stream_tick pre-check) |
+
 ## 2026-12-22
 
 | # | Inefficiency | Cost | Root cause | Systematic fix | Owner |
@@ -76,3 +88,14 @@ Five today, one pattern:
 
 - **2026-12-22, a running job's log was clobbered (main's error).** Cost: E7's phase-2 progress lines lost (no numbers lost; meta and CSV intact). Root cause: `git pull --rebase --autostash` while the runner job wrote a TRACKED log file; autostash checked out the HEAD copy (a new inode) and the process kept writing to the deleted file. Systematic fix: (1) never `--autostash` while any runner job is running; check queue/running first, or pull only when the tree is clean; (2) runner logs stay untracked until the job finishes (the runner commits them at the end). Owner: main.
 - **2026-12-22, a registry file was truncated by a read/write one-liner (main's error).** Root cause: `open(p,'w').write(open(p).read()+…)` truncates before it reads. Fix: atomic writes (tmp + rename), never read and write in one expression; now a QUALITY.md rule. Owner: main.
+
+## 2026-12-22 late: verify gates pass claims that the evidence does not license
+- **Cost:** Paper D passed four "verify" rounds and was marked READY twice. A fresh reviewer then found 8 errors. Five are claim-level:
+  - the Qwen verdict-scale claim fails our own test;
+  - the "Noted." claim is false for Qwen;
+  - Limitations contradicts §4;
+  - "one-token" is overstated;
+  - a promise of reproduction is not kept.
+- **Root cause:** verify checks that each NUMBER traces to a file. It does not check that each CLAIM SENTENCE is entailed by the test it rests on. Tracing is necessary, but it is not sufficient.
+- **Fix (by reduction, replacing part of the trace work):** a claim-entailment pass. For each claim sentence in the abstract, intro, conclusion and limitations, name the statistic that licenses it and RUN that check: the sign, whether the CI excludes 0, and the scale (LD and P). Any claim without a passing check is cut or narrowed. Also check that no two sections contradict each other.
+- **Owner:** paper-plan (verifier brief).

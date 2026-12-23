@@ -1,0 +1,50 @@
+QR G4 E4c role split of the baseline-adjusted bug x arm term, rung 0. 2026-12-22T19:22:42; script a2d52154; method qr_g4_adjusted_interaction.py 04ed4276 (run() unchanged); analysis_explore_e4c.json d1cb755b
+QR G4 (Paper D r4 area chair, via the advisor): role split of E4c's baseline-adjusted bug x arm term. CPU only, rung 0.
+
+Splits Qwen3-8B's (and Llama-3.1-8B's) adjusted own - user into system - user + own - system, all three with the SAME
+baseline x (user-arm LD), the same splits and the same bootstrap draws, by calling
+scripts/qr_g4_adjusted_interaction.run() unchanged:
+  own - user    : run(cu, idx, "user")
+  system - user : run({"user": user, "own": system}, idx, "user")
+  own - system  : run(cu, idx, "system")
+Item = task x quality; y = a + g*bug + b*x; headline = common slope, mean over the 6 disjoint wording splits, two-way
+(task x wording) bootstrap, B 2000, seed 0. g is linear in y for fixed x, so additivity should be exact to float error.
+Share of system - user = g(sys - user) / g(own - user), percentile CI from the same draws (draws re-derived here with
+run()'s rng order and asserted equal to run()'s CIs). Sensitivities: odd/even, swapped, separate slopes per quality,
+common support, IV, same wordings, raw.
+Writes results/qr_g4_e4c_role_split.{json,txt} atomically.
+
+
+===== qwen: csv 6a469593, 81 tasks x 2 qualities x 3 wordings; x = user-arm LD for all three
+additivity own-user = system-user + own-system: max |residual| est 4.7e-15, per draw 1.9e-14 (exact to float: same x, same splits, same draws; g is linear in y)
+  key                                            own - user            system - user             own - system   share sys-user [95%]
+  common_mean_over_splits_twoway    +1.430 [+0.647, +2.208]  +1.050 [+0.368, +1.749]  +0.380 [+0.085, +0.686]   0.73 [0.47, 0.92]
+  common_mean_over_splits           +1.430 [+0.678, +2.211]  +1.050 [+0.381, +1.726]  +0.380 [+0.098, +0.687]   0.73 [0.47, 0.92]
+  common_oddeven                    +1.214 [+0.229, +2.205]  +0.997 [+0.168, +1.802]  +0.217 [-0.166, +0.635]   0.82 [0.42, 1.30]
+  common_oddeven_twoway             +1.214 [+0.236, +2.215]  +0.997 [+0.188, +1.814]  +0.217 [-0.163, +0.636]   0.82 [0.42, 1.31]
+  common_swapped                    +1.515 [+0.814, +2.260]  +1.065 [+0.434, +1.716]  +0.450 [+0.162, +0.759]   0.70 [0.46, 0.88]
+  slopes_mean_over_splits           +1.427 [+0.675, +2.223]  +1.047 [+0.366, +1.729]  +0.380 [+0.094, +0.690]   0.73 [0.47, 0.92]
+  common_support_mean_over_splits   +1.645 [+0.679, +2.614]  +1.155 [+0.259, +2.044]  +0.490 [+0.153, +0.856]   0.70 [0.33, 0.90]
+  iv_mean_over_splits               +1.414 [+0.660, +2.194]  +1.041 [+0.369, +1.715]  +0.373 [+0.091, +0.681]   
+  common_same_wordings              +1.397 [+0.641, +2.175]  +1.028 [+0.356, +1.698]  +0.369 [+0.087, +0.675]   
+  raw_all                           +2.435 [+1.664, +3.261]  +1.620 [+1.041, +2.263]  +0.816 [+0.538, +1.106]   
+  share_draws_le_0 (headline): {"own_minus_user": 0.0, "system_minus_user": 0.001, "own_minus_system": 0.005}
+  min_max over the 6 splits (common): {"own_minus_user": [1.214, 1.833], "system_minus_user": [0.737, 1.405], "own_minus_system": [0.217, 0.487]}
+  regroup check, max |contrast change| per cell (1 task, HumanEval/142): {"layout_fixed": {"own_minus_user": 0.0, "system_minus_user": 0.0, "own_minus_system": 0.0}, "layout_own": {"own_minus_user": 0.407, "system_minus_user": 0.492, "own_minus_system": 0.709}, "prefix_batched": {"own_minus_user": 0.474, "system_minus_user": 0.574, "own_minus_system": 0.505}, "same": {"own_minus_user": 0.0, "system_minus_user": 0.0, "own_minus_system": 0.0}}
+
+===== llama: csv a5abffcc, 81 tasks x 2 qualities x 3 wordings; x = user-arm LD for all three
+additivity own-user = system-user + own-system: max |residual| est 8.0e-16, per draw 1.8e-15 (exact to float: same x, same splits, same draws; g is linear in y)
+  key                                            own - user            system - user             own - system   share sys-user [95%]
+  common_mean_over_splits_twoway    +0.048 [-0.076, +0.179]  +0.048 [-0.102, +0.210]  -0.001 [-0.085, +0.083]   1.01 (unstable: own-user draws <= 0 0.230)
+  common_mean_over_splits           +0.048 [-0.078, +0.178]  +0.048 [-0.105, +0.210]  -0.001 [-0.084, +0.083]   1.01 (unstable: own-user draws <= 0 0.235)
+  common_oddeven                    +0.135 [-0.018, +0.287]  +0.109 [-0.051, +0.267]  +0.026 [-0.046, +0.103]   0.81 (unstable: own-user draws <= 0 0.043)
+  common_oddeven_twoway             +0.135 [-0.011, +0.291]  +0.109 [-0.047, +0.272]  +0.026 [-0.045, +0.105]   0.81 (unstable: own-user draws <= 0 0.038)
+  common_swapped                    -0.032 [-0.163, +0.097]  -0.010 [-0.173, +0.158]  -0.021 [-0.121, +0.074]   0.33 (unstable: own-user draws <= 0 0.682)
+  slopes_mean_over_splits           +0.023 [-0.130, +0.157]  +0.028 [-0.165, +0.201]  -0.004 [-0.095, +0.089]   1.18 (unstable: own-user draws <= 0 0.385)
+  common_support_mean_over_splits   +0.003 [-0.129, +0.147]  -0.027 [-0.160, +0.108]  +0.031 [-0.035, +0.095]   -8.32 (unstable: own-user draws <= 0 0.503)
+  iv_mean_over_splits               +0.034 [-0.095, +0.164]  +0.038 [-0.117, +0.204]  -0.005 [-0.089, +0.080]   
+  common_same_wordings              +0.033 [-0.094, +0.163]  +0.036 [-0.117, +0.202]  -0.004 [-0.088, +0.080]   
+  raw_all                           +0.680 [+0.473, +0.899]  +0.500 [+0.349, +0.669]  +0.181 [+0.095, +0.272]   
+  share_draws_le_0 (headline): {"own_minus_user": 0.2295, "system_minus_user": 0.275, "own_minus_system": 0.5055}
+  min_max over the 6 splits (common): {"own_minus_user": [-0.032, 0.135], "system_minus_user": [-0.01, 0.109], "own_minus_system": [-0.021, 0.026]}
+  regroup check, max |contrast change| per cell (1 task, HumanEval/142): {"layout_fixed": {"own_minus_user": 0.0, "system_minus_user": 0.0, "own_minus_system": 0.0}, "layout_own": {"own_minus_user": 0.112, "system_minus_user": 0.1, "own_minus_system": 0.076}, "prefix_batched": {"own_minus_user": 0.031, "system_minus_user": 0.045, "own_minus_system": 0.028}, "same": {"own_minus_user": 0.0, "system_minus_user": 0.0, "own_minus_system": 0.0}}

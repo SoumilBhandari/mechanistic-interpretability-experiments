@@ -35,3 +35,12 @@ The Haiku crowding screen missed a closer paper in 4 of 4 full-text checks, so i
 - 2 full-text checks per finalist.
 
 Cycle 2 runs 2026-12-23.
+
+## Seeds for cycle 2 (from today's surprises)
+- **E4c, Llama:** an inserted assistant acknowledgement ("Noted.") raises approval of BOTH correct and bugged code, by more than placing the code in the assistant turn. Is "conversational acknowledgement" a generic leniency lever for monitors (an attack surface)?
+- **E4c, Qwen:** a system-role tag alone gives ~2/3 of the own-turn lift, raising the question of authority vs role for monitors.
+- **A cross-cutting pattern (2026-12-22):** adding ANY extra message raises monitor approval. Evidence:
+  - Llama: a "Noted." assistant turn gives +1.35 LD over the user baseline;
+  - Qwen3-4B: a filler sentence gives +4.61 LD over no message on buggy code, and the "collusion" offer gives less than filler.
+
+  [Update: the "Noted." effect is Llama-only (Qwen −0.86, CI covers 0).] Hypothesis: monitors' leniency tracks conversational padding or presence, not content. This is a candidate bet for cycle 2, and possibly an attack surface ("message stuffing"). Lexical and length controls are needed.

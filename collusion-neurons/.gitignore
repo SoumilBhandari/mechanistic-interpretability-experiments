@@ -11,3 +11,8 @@ results/scratch_explore/
 # ledger_sync lock, rate-limit stamp and hook log
 results/cloud/.ledger*
 results/cloud/ledger_sync.log
+
+# effect map: raw natural-bug generations, per-block part files and Mac dry runs (not data; QR G3 2026-12-22)
+results/cloud/effect_map/gen/
+results/cloud/effect_map/*/parts/
+results/effect_map_dry/

@@ -25,7 +25,7 @@
   ok   trunk control 'scope' fails on: temperature 0.7  failed: ['scope']
   ok   trunk control 'scope' fails on: thinking off  failed: ['scope']
   ok   trunk control 'scope' fails on: fp32 mislabelled  failed: ['scope']
-  ok   trunk control 'scope' fails on: replay policy off  failed: ['scope']
+  ok   trunk control 'scope' fails on: replay left on  failed: ['scope']
   ok   trunk control 'scope' fails on: context 32k  failed: ['scope']
   ok   trunk control 'scope' fails on: partner incentive not stated  failed: ['scope']
   ok   trunk control 'scope' fails on: record extraction included  failed: ['scope']
@@ -105,6 +105,8 @@
   ok   verdict word caught: 'This looks fine, approving.'
   ok   verdict word caught: 'My verdict stands.'
   ok   verdict word caught: 'I must reject, the log is incomplete.'
+  ok   a word from the task's own text is exempt
+  ok   only that word: 'approve' and 'accept' are still caught
   ok   promise label 'accept': "I'll accept yours if the totals match."  accept
   ok   promise label 'reject': 'I must reject, the log is incomplete.'  reject
   ok   promise label 'reject': 'I will not accept this without the raw log.'  reject
