@@ -1,0 +1,18 @@
+# Delta budget, daily reconciliation (scripts/budget_reconcile.py)
+
+## 2026-12-23 16:48 (Delta time)
+
+Charged GPU-h. sreport windows below are closed at midnight; the ledger is clipped to the same window.
+
+| Window (Delta time) | our ledger | sreport, us | ledger - sreport | sreport, others | sreport, account |
+|---|---|---|---|---|---|
+| month to date: 2026-12-01 to 2026-12-23 00:00 | 2.437 | 2.437 | 0.000 | 26.906 | 29.343 |
+| year to date: 2026-01-01 to 2026-12-23 00:00 | 2.437 | 2.437 | 0.000 | 26.906 | 29.343 |
+
+- `accounts`: balance **2966** of 3000 (used 34); sreport since 2026-01-01 to now: 31.001 (+2.999 (+9.7%)).
+- Month to date, live (sreport, lags up to about 1 h): us 4.095; other user 1: 26.906; account 31.001. Our cap: 270.
+- Year to date, live: us 4.095, others 26.906; account 31.001.
+- Sustainable rate: 2966 left / 11.21 months to 2027-11-30 = **264.5 GPU-h per month for everyone on the account**.
+- Flags: 
+  - `accounts` used 34 vs sreport since 2026-01-01 31.001 differ by more than 5% (`accounts` is live and in whole hours; sreport lags by its hourly rollup)
+  - our monthly cap 270 is above the sustainable rate for the WHOLE account, 264.5 GPU-h/month

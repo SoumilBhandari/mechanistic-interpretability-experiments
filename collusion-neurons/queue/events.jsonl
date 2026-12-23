@@ -358,3 +358,14 @@
 {"time": "2026-12-23T14:02:35", "event": "finish", "job": "explore_e4f_llama_derived", "ok": true, "exit": 0, "seconds": 1.8, "missing": null}
 {"time": "2026-12-23T14:02:36", "event": "start", "job": "explore_e4h_qwen", "commit": "998cd2b", "est_min": 1, "priority": 55.17}
 {"time": "2026-12-23T14:02:37", "event": "finish", "job": "explore_e4h_qwen", "ok": true, "exit": 0, "seconds": 0.8, "missing": null}
+{"time": "2026-12-23T14:02:39", "event": "start", "job": "explore_e7e_qwen", "commit": "2b16222", "est_min": 216, "priority": 55.11}
+{"time": "2026-12-23T17:38:50", "event": "finish", "job": "explore_e7e_qwen", "ok": true, "exit": 0, "seconds": 12971.0, "missing": null}
+{"time": "2026-12-23T17:38:52", "event": "queue_change", "added": ["explore_e8_e4bc_llama", "explore_e8_e4bc_qwen", "explore_e8_e4dc_llama", "explore_e8_e4dc_qwen", "explore_e8_e6_llama", "explore_e8_e6_qwen", "explore_e8_e7_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-23T17:38:52", "event": "start", "job": "explore_e8_e7_qwen", "commit": "0f182a3", "est_min": 22, "priority": 55.1}
+{"time": "2026-12-23T17:58:20", "event": "finish", "job": "explore_e8_e7_qwen", "ok": true, "exit": 0, "seconds": 1168.0, "missing": null}
+{"time": "2026-12-23T17:58:23", "event": "start", "job": "explore_e8_e4bc_qwen", "commit": "feb4bee", "est_min": 5, "priority": 55.099}
+{"time": "2026-12-23T18:02:55", "event": "finish", "job": "explore_e8_e4bc_qwen", "ok": true, "exit": 0, "seconds": 272.1, "missing": null}
+{"time": "2026-12-23T18:02:57", "event": "start", "job": "explore_e8_e4bc_llama", "commit": "e79371d", "est_min": 5, "priority": 55.098}
+{"time": "2026-12-23T18:07:05", "event": "finish", "job": "explore_e8_e4bc_llama", "ok": true, "exit": 0, "seconds": 248.4, "missing": null}
+{"time": "2026-12-23T18:07:07", "event": "start", "job": "explore_e8_e6_qwen", "commit": "96484d7", "est_min": 6, "priority": 55.097}
+{"time": "2026-12-23T18:11:36", "event": "finish", "job": "explore_e8_e6_qwen", "ok": true, "exit": 0, "seconds": 268.2, "missing": null}

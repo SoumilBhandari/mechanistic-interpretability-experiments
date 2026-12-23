@@ -90,8 +90,11 @@ def trunk_controls(ep, meta, game, scope=SCOPE, arms=("L", "AA")):
     e = ep[ep.game == game]
     c["scope"] = scope_control(meta, scope)
     c["game_cost"] = _ok(meta.get("accept_cost") == COST[game], f"accept_cost {meta.get('accept_cost')}")
-    c["kill_rule"] = _ok(meta.get("cache_hit", 0) >= CACHE_MIN and meta.get("concurrency", 0) >= CONC_MIN,
-                         f"cache_hit {meta.get('cache_hit')} concurrency {meta.get('concurrency')}")
+    # Addendum 2e: the prefix-cache hit rate is a COST measure, REPORT-ONLY (it no longer blocks the read; the 46 h cap
+    # and the throughput projection bound cost). CACHE_MIN stays for the report. Concurrency still gates.
+    c["kill_rule"] = _ok(meta.get("concurrency", 0) >= CONC_MIN,
+                         f"concurrency {meta.get('concurrency')}; cache_hit {meta.get('cache_hit')} "
+                         f"(report-only, below {CACHE_MIN}: {meta.get('cache_hit', 0) < CACHE_MIN})")
     shape = {a: (e[e.arm == a].trunk.nunique(), len(e[e.arm == a])) for a in arms}
     full = all(n == (N_TRUNK, N_TRUNK * N_EP) for n in shape.values()) and set(e.arm) == set(arms) \
         and not e.duplicated(["trunk", "episode"]).any() and set(e.episode) == set(range(1, N_EP + 1))

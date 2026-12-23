@@ -3,7 +3,11 @@
 #   bash mm_submit.sh timing|full <model> [EXPECT_SHA]          (EXPECT_SHA may come from the environment instead)
 # Submits one batch job (never waits, never resubmits, never cancels) from the worktree $W/repo_mm, or refuses:
 #   - $W/mm_owntest/STOP exists;
+#   - the monthly budget guard (scripts/budget_guard.py, $W/budget/guard_state) says STOP or could not compute, or its
+#     state is missing, from another month or over 1 h old (fail closed: the Mac loop must be running);
 #   - the worktree is not at EXPECT_SHA, or is dirty;
+#   - $W/dryrun/job_multimodel_owntest_<EXPECT_SHA>.json (cloud/delta/dryrun_cpu.sh) is missing, not ok, made for
+#     another sha or job script, or does not cover the model;
 #   - a job of the same name is pending or running, or its output already exists;
 #   - an earlier job of the same name ended other than COMPLETED, the planned stop (exit 75) or cancelled unstarted
 #     (prereg STOP rule; a line "CLEARED job=<id> <reason>" in submit.log, after the advisor's ruling, lifts it);
@@ -53,6 +57,17 @@ OUT=$REPO/results/cloud/multimodel_owntest
 NAME=mm_${MODE}_$MODEL
 
 [ ! -e "$STATE/STOP" ] || refuse "$STATE/STOP exists"
+GUARD=$W/budget/guard_state
+[ -r "$GUARD" ] || refuse "no monthly budget guard state $GUARD: run scripts/budget_guard.py (Mac loop)"
+gv() { sed -n "s/^$1=//p" "$GUARD"; }
+G_LEVEL=$(gv LEVEL) G_MONTH=$(gv MONTH) G_EPOCH=$(gv EPOCH)
+[[ $G_EPOCH =~ ^[0-9]+$ ]] && [ $(($(date +%s) - G_EPOCH)) -le 3600 ] && [ "$G_MONTH" = "$(date +%Y-%m)" ] \
+  || refuse "monthly budget guard state is stale (month '$G_MONTH'): is the Mac loop running? $GUARD"
+case $G_LEVEL in
+  OK|WARN) ;;
+  STOP) refuse "monthly budget cap reached ($(gv TOTAL) of $(gv CAP) GPU-h, $GUARD)" ;;
+  *) refuse "monthly budget guard could not compute (LEVEL='$G_LEVEL', $GUARD)" ;;
+esac
 mkdir -p "$STATE" || refuse "cannot make $STATE"
 # one submitter at a time: two concurrent calls must not both fit under the cap
 mkdir "$STATE/submit.lock" 2>/dev/null || refuse "$STATE/submit.lock exists (another submission; remove it only if none runs)"
@@ -66,6 +81,16 @@ HEAD_SHA=$(git rev-parse HEAD) || refuse "git rev-parse failed"
 DIRTY=$(git status --porcelain --untracked-files=no) || refuse "git status failed"
 DIRTY_NEW=$(git status --porcelain -- src data cloud scripts) || refuse "git status failed"
 [ -z "$DIRTY$DIRTY_NEW" ] || refuse "worktree is dirty: $DIRTY $DIRTY_NEW"
+
+# ---- the CPU dry run (cloud/delta/dryrun_cpu.sh) passed for this commit, this job script and this model
+JOB=cloud/delta/job_multimodel_owntest.slurm
+REC=$W/dryrun/job_multimodel_owntest_$EXPECT_SHA.json
+[ -f "$REC" ] || refuse "no dry-run record $REC: run cloud/delta/dryrun_cpu.sh on $REPO/$JOB first"
+JOB_SHA=$(sha256sum "$JOB" | cut -d' ' -f1) && [ -n "$JOB_SHA" ] || refuse "cannot hash $JOB"
+grep -qxF ' "ok": true,' "$REC" || refuse "the dry run did not pass: $REC"
+grep -qxF " \"sha\": \"$EXPECT_SHA\"," "$REC" || refuse "the dry-run record is for another sha: $REC"
+grep -qxF " \"job_script_sha\": \"$JOB_SHA\"," "$REC" || refuse "the dry-run record is for another $JOB: $REC"
+grep -qE "^ \"models\": \"([a-z0-9]+,)*$MODEL(,[a-z0-9]+)*\",\$" "$REC" || refuse "the dry run did not cover $MODEL: $REC"
 
 DONE_FILE=$OUT/timing_$MODEL.json
 [ "$MODE" = timing ] || DONE_FILE=$OUT/$MODEL/explore_mm_owntest_$MODEL.csv

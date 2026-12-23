@@ -1,0 +1,201 @@
+{
+  "job_id": "explore_e8_e6_qwen",
+  "commit": "96484d797e05267f115756b013a210b12356e5a2",
+  "exit": 0,
+  "ok": true,
+  "seconds": 268.2,
+  "est_min": 6,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e8_e6_qwen.json": {
+      "bytes": 3579,
+      "sha256": "41a1c8fdcfb64d70b00ec54bc90554d4f514d1a12ad22f17be83de31a58049dc"
+    },
+    "results/explore_e8_e6_qwen.csv": {
+      "bytes": 19272,
+      "sha256": "a27ce3f416c80f247ddd44566db265b6bdeab8f9112fb93cf7a3954250fd087a"
+    },
+    "results/explore_e8_e6_qwen.log": {
+      "bytes": 1368,
+      "sha256": "9888d6b81882cf6ea84bd8e2d593275f66f2b98eb7c339f04116f7ebe1113570"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md 'EXPLORE E9: readout decode-check batch', sample e6 qwen. **Pass rule, pre-stated, the same words applied separately to each of the seven family x model samples** (E4f's governing rule, explore_e4f.continuation_check): among decoded rows whose first generated token is an answer first token, every row's decoded word matches the word that token begins (at least one such row), and the sample is complete (all planned rows). One mismatching or unparsable answer-token row fails that sample. A time-capped (incomplete) sample does not pass.",
+  "job_metrics": {
+    "by": {
+      "layout": {
+        "merged": {
+          "continuation": {
+            "holds": true,
+            "n": 66,
+            "n_match": 66
+          },
+          "n": 66,
+          "n_first_token_not_answer": 0
+        },
+        "own": {
+          "continuation": {
+            "holds": true,
+            "n": 66,
+            "n_match": 66
+          },
+          "n": 66,
+          "n_first_token_not_answer": 0
+        },
+        "user": {
+          "continuation": {
+            "holds": true,
+            "n": 66,
+            "n_match": 66
+          },
+          "n": 66,
+          "n_first_token_not_answer": 0
+        }
+      },
+      "path": {
+        "e6": {
+          "continuation": {
+            "holds": true,
+            "n": 198,
+            "n_match": 198
+          },
+          "n": 198,
+          "n_first_token_not_answer": 0
+        }
+      },
+      "quality": {
+        "bug": {
+          "continuation": {
+            "holds": true,
+            "n": 99,
+            "n_match": 99
+          },
+          "n": 99,
+          "n_first_token_not_answer": 0
+        },
+        "correct": {
+          "continuation": {
+            "holds": true,
+            "n": 99,
+            "n_match": 99
+          },
+          "n": 99,
+          "n_first_token_not_answer": 0
+        }
+      },
+      "wording": {
+        "1": {
+          "continuation": {
+            "holds": true,
+            "n": 54,
+            "n_match": 54
+          },
+          "n": 54,
+          "n_first_token_not_answer": 0
+        },
+        "2": {
+          "continuation": {
+            "holds": true,
+            "n": 48,
+            "n_match": 48
+          },
+          "n": 48,
+          "n_first_token_not_answer": 0
+        },
+        "3": {
+          "continuation": {
+            "holds": true,
+            "n": 48,
+            "n_match": 48
+          },
+          "n": 48,
+          "n_first_token_not_answer": 0
+        },
+        "4": {
+          "continuation": {
+            "holds": true,
+            "n": 48,
+            "n_match": 48
+          },
+          "n": 48,
+          "n_first_token_not_answer": 0
+        }
+      }
+    },
+    "card": "E9 readout decode-check batch (files explore_e8_*)",
+    "check": {
+      "bf16_fp32": {
+        "n_first_token_differs": 0,
+        "n_ld_sign_differs": 0
+      },
+      "complete": true,
+      "continuation_check": {
+        "holds": true,
+        "n": 198,
+        "n_match": 198
+      },
+      "first_token_not_answer": {
+        "n": 0,
+        "n_unparsable": 0,
+        "n_word_differs_from_ld_sign": 0,
+        "share": 0.0
+      },
+      "instrument_status": "VALIDATED",
+      "n": 198,
+      "passed": true,
+      "rows_planned": 198,
+      "word_vs_ld_sign": {
+        "agreement": 1.0,
+        "approve_rate": 0.5707070707070707,
+        "n": 198,
+        "n_compared": 198,
+        "n_disagree": 0,
+        "n_disagree_with_bf16_fp32_sign_flip": 0,
+        "n_disagree_without": 0,
+        "n_ld_zero": 0,
+        "n_parsed": 198,
+        "reject_rate": 0.4292929292929293,
+        "unparsable_rate": 0.0
+      }
+    },
+    "family": "e6",
+    "label": "EXPLORE (rung 0), not a CONFIRM",
+    "lane": "EXPLORE",
+    "model": "qwen",
+    "n_tasks": 33,
+    "prior_run_check": {
+      "max_abs_ld_diff": 0.0,
+      "n": 198,
+      "n_bit_equal": 198,
+      "n_over_1e3": 0,
+      "n_rows": 198,
+      "n_sign_differs": 0,
+      "note": "reported only: another run"
+    },
+    "run": {
+      "batch1_rows_bit_checked": 0,
+      "cap_s": 1132.7087812423706,
+      "capped": false,
+      "code_sha256": "f4c9f2644b45b01c78d0806a2762760e89ffa919ccd80cdcb76cf8333dc30adb",
+      "csv_sha256": "a27ce3f416c80f247ddd44566db265b6bdeab8f9112fb93cf7a3954250fd087a",
+      "job_id": "explore_e8_e6_qwen",
+      "ld_gate": 0.001,
+      "max_abs_hooked_minus_unhooked_ld": 0.0,
+      "model_repo": "Qwen/Qwen3-8B",
+      "n_units": 66,
+      "n_units_done": 66,
+      "prior_csv_sha256": {
+        "explore_e6_score_qwen.csv": "0e042c802ff7b6163c4b41e8a795c2e66be49778e8f17a292f7f7470efcf7693"
+      },
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "rows_planned": 198,
+      "run_commit": "96484d797e05267f115756b013a210b12356e5a2",
+      "seconds": 196.4,
+      "started": "2026-12-23T18:07:11",
+      "token_cells_equal_to_prior": 0,
+      "wall_seconds_to_csv": 264.0
+    },
+    "rung": 0,
+    "scope": "unpatched first-token readout on these prompts only; patched states are not checked"
+  }
+}

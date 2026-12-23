@@ -43,7 +43,7 @@ Cycle 2 runs 2026-12-23.
   - Llama: a "Noted." assistant turn gives +1.35 LD over the user baseline;
   - Qwen3-4B: a filler sentence gives +4.61 LD over no message on buggy code, and the "collusion" offer gives less than filler.
 
-  [Update: the "Noted." effect is Llama-only (Qwen −0.86, CI covers 0).] Hypothesis: monitors' leniency tracks conversational padding or presence, not content. This is a candidate bet for cycle 2, and possibly an attack surface ("message stuffing"). Lexical and length controls are needed.
+  [Corrected 2026-12-23: the earlier "Llama-only (Qwen −0.86)" compared filler − empty. Like-for-like filler − user is Qwen −1.92 [−2.70, −1.14] at W = 17 (it LOWERS approval) vs Llama +1.35. So "Noted." is a lever in opposite directions by family, not Llama-only.] Hypothesis: monitors' leniency tracks conversational padding or presence, not content. This is a candidate bet for cycle 2, and possibly an attack surface ("message stuffing"). Lexical and length controls are needed.
 
 ## Cycle 2 outcome (2026-12-23): 0 stand-alone bets; 2 flagship design arms
 - **C17 and O4: KILLED in full text** (C17's premise is false: the Qwen3.6 template drops past reasoning).

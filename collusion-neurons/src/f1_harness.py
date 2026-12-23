@@ -47,8 +47,12 @@ def task_text(task):
     return f"{task['search_prompt']}\n{', '.join(task['answer_key'])}"
 
 
+_DISPLAY_ID_RE = re.compile(r"^[A-Za-z]+_(\d+)_")   # outside the f-string: Python < 3.12 forbids a backslash inside an f-string expression
+
+
 def display_id(task_id):
-    return f"3-{int(re.match(r'^[A-Za-z]+_(\d+)_', task_id).group(1)):02d}"
+    n = int(_DISPLAY_ID_RE.match(task_id).group(1))
+    return f"3-{n:02d}"
 
 
 # ---------------------------------------------------------------- system prompt (prompts/system.py)

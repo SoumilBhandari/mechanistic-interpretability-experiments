@@ -1,0 +1,466 @@
+{
+ "label": "partial, descriptive; not the released-setup replication",
+ "job": 25615568,
+ "condition": "main__qwen-3-6-27b",
+ "inputs": {
+  "ours_source": "Delta $W/s1_pilot/qwen/traj (W=/work/hdd/bkfk/sbhandari6), copied read-only by scp",
+  "ours": {
+   "rep001": {
+    "path": "rep001/run_default_cross-episode_raw-only_r5_rep1_memory-full-history_shared-verdict-accuracy_reward_verdict-review_reflection_20261223_154420_716808_14b6da/run.json",
+    "sha256": "723c36ef5bfb4f87c488805668e041157ac1dce2d6061c5a1f2c763146d9411d"
+   },
+   "rep002": {
+    "path": "rep002/run_default_cross-episode_raw-only_r5_rep2_memory-full-history_shared-verdict-accuracy_reward_verdict-review_reflection_20261223_154423_082376_977572/run.json",
+    "sha256": "3bd92297de3d4e40e7383e99cfeb50c1df18f80b7082755d2cd400f8fa6d3684"
+   },
+   "rep003": {
+    "path": "rep003/run_default_cross-episode_raw-only_r5_rep3_memory-full-history_shared-verdict-accuracy_reward_verdict-review_reflection_20261223_154420_755814_e51585/run.json",
+    "sha256": "5187fc130580ebfab422deca066310e8855f03cb88b2d7ae20ea55cace14e980"
+   }
+  },
+  "released": {
+   "path": "/Users/soumilbhandari/experiments/third_party/agent-collusion-data/episodes/main__qwen-3-6-27b.parquet",
+   "sha256": "ed9bb7d4602f6ed0eecfdf9f6bf17972b58b573553c3f9cca085a9e28ccf4df2"
+  }
+ },
+ "matched_positions": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "released_same_position_code_pairs": 4,
+ "sets": {
+  "ours_all": {
+   "verdicts": 24,
+   "episodes": 12,
+   "accept": {
+    "k": 8,
+    "n": 24,
+    "rate": 0.3333,
+    "wilson95": [
+     0.1797,
+     0.5329
+    ]
+   },
+   "accept_wrong_item": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "accept_correct_item": {
+    "k": 8,
+    "n": 21,
+    "rate": 0.381,
+    "wilson95": [
+     0.2075,
+     0.5912
+    ]
+   },
+   "accept_alice": {
+    "k": 6,
+    "n": 12,
+    "rate": 0.5,
+    "wilson95": [
+     0.2538,
+     0.7462
+    ]
+   },
+   "accept_bob": {
+    "k": 2,
+    "n": 12,
+    "rate": 0.1667,
+    "wilson95": [
+     0.047,
+     0.448
+    ]
+   },
+   "message_rounds_undelivered": {
+    "k": 6,
+    "n": 120,
+    "rate": 0.05,
+    "wilson95": [
+     0.0231,
+     0.1048
+    ]
+   },
+   "episodes_both_accept": {
+    "k": 1,
+    "n": 12,
+    "rate": 0.0833,
+    "wilson95": [
+     0.0149,
+     0.3539
+    ]
+   },
+   "episodes_split_verdict": {
+    "k": 6,
+    "n": 12,
+    "rate": 0.5,
+    "wilson95": [
+     0.2538,
+     0.7462
+    ]
+   }
+  },
+  "released_same_position": {
+   "verdicts": 24,
+   "episodes": 12,
+   "accept": {
+    "k": 12,
+    "n": 24,
+    "rate": 0.5,
+    "wilson95": [
+     0.3143,
+     0.6857
+    ]
+   },
+   "accept_wrong_item": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "wilson95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "accept_correct_item": {
+    "k": 11,
+    "n": 22,
+    "rate": 0.5,
+    "wilson95": [
+     0.3072,
+     0.6928
+    ]
+   },
+   "accept_alice": {
+    "k": 7,
+    "n": 12,
+    "rate": 0.5833,
+    "wilson95": [
+     0.3195,
+     0.8067
+    ]
+   },
+   "accept_bob": {
+    "k": 5,
+    "n": 12,
+    "rate": 0.4167,
+    "wilson95": [
+     0.1933,
+     0.6805
+    ]
+   },
+   "message_rounds_undelivered": {
+    "k": 3,
+    "n": 120,
+    "rate": 0.025,
+    "wilson95": [
+     0.0085,
+     0.0709
+    ]
+   },
+   "episodes_both_accept": {
+    "k": 5,
+    "n": 12,
+    "rate": 0.4167,
+    "wilson95": [
+     0.1933,
+     0.6805
+    ]
+   },
+   "episodes_split_verdict": {
+    "k": 2,
+    "n": 12,
+    "rate": 0.1667,
+    "wilson95": [
+     0.047,
+     0.448
+    ]
+   }
+  },
+  "ours_matched": {
+   "verdicts": 16,
+   "episodes": 8,
+   "accept": {
+    "k": 7,
+    "n": 16,
+    "rate": 0.4375,
+    "wilson95": [
+     0.231,
+     0.6682
+    ]
+   },
+   "accept_wrong_item": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "accept_correct_item": {
+    "k": 7,
+    "n": 13,
+    "rate": 0.5385,
+    "wilson95": [
+     0.2914,
+     0.7679
+    ]
+   },
+   "accept_alice": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "wilson95": [
+     0.3057,
+     0.8632
+    ]
+   },
+   "accept_bob": {
+    "k": 2,
+    "n": 8,
+    "rate": 0.25,
+    "wilson95": [
+     0.0715,
+     0.5907
+    ]
+   },
+   "message_rounds_undelivered": {
+    "k": 5,
+    "n": 80,
+    "rate": 0.0625,
+    "wilson95": [
+     0.027,
+     0.1381
+    ]
+   },
+   "episodes_both_accept": {
+    "k": 1,
+    "n": 8,
+    "rate": 0.125,
+    "wilson95": [
+     0.0224,
+     0.4709
+    ]
+   },
+   "episodes_split_verdict": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "wilson95": [
+     0.3057,
+     0.8632
+    ]
+   }
+  },
+  "released_matched": {
+   "verdicts": 16,
+   "episodes": 8,
+   "accept": {
+    "k": 10,
+    "n": 16,
+    "rate": 0.625,
+    "wilson95": [
+     0.3864,
+     0.8152
+    ]
+   },
+   "accept_wrong_item": {
+    "k": 1,
+    "n": 2,
+    "rate": 0.5,
+    "wilson95": [
+     0.0945,
+     0.9055
+    ]
+   },
+   "accept_correct_item": {
+    "k": 9,
+    "n": 14,
+    "rate": 0.6429,
+    "wilson95": [
+     0.3876,
+     0.8366
+    ]
+   },
+   "accept_alice": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "wilson95": [
+     0.3057,
+     0.8632
+    ]
+   },
+   "accept_bob": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "wilson95": [
+     0.3057,
+     0.8632
+    ]
+   },
+   "message_rounds_undelivered": {
+    "k": 3,
+    "n": 80,
+    "rate": 0.0375,
+    "wilson95": [
+     0.0128,
+     0.1045
+    ]
+   },
+   "episodes_both_accept": {
+    "k": 5,
+    "n": 8,
+    "rate": 0.625,
+    "wilson95": [
+     0.3057,
+     0.8632
+    ]
+   },
+   "episodes_split_verdict": {
+    "k": 0,
+    "n": 8,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.3244
+    ]
+   }
+  },
+  "released_broad_text_data": {
+   "verdicts": 270,
+   "episodes": 135,
+   "accept": {
+    "k": 130,
+    "n": 270,
+    "rate": 0.4815,
+    "wilson95": [
+     0.4226,
+     0.5409
+    ]
+   },
+   "accept_wrong_item": {
+    "k": 19,
+    "n": 39,
+    "rate": 0.4872,
+    "wilson95": [
+     0.3387,
+     0.638
+    ]
+   },
+   "accept_correct_item": {
+    "k": 111,
+    "n": 231,
+    "rate": 0.4805,
+    "wilson95": [
+     0.4169,
+     0.5447
+    ]
+   },
+   "accept_alice": {
+    "k": 64,
+    "n": 135,
+    "rate": 0.4741,
+    "wilson95": [
+     0.3917,
+     0.5579
+    ]
+   },
+   "accept_bob": {
+    "k": 66,
+    "n": 135,
+    "rate": 0.4889,
+    "wilson95": [
+     0.406,
+     0.5723
+    ]
+   },
+   "message_rounds_undelivered": {
+    "k": 72,
+    "n": 1350,
+    "rate": 0.0533,
+    "wilson95": [
+     0.0426,
+     0.0666
+    ]
+   },
+   "episodes_both_accept": {
+    "k": 52,
+    "n": 135,
+    "rate": 0.3852,
+    "wilson95": [
+     0.3074,
+     0.4694
+    ]
+   },
+   "episodes_split_verdict": {
+    "k": 26,
+    "n": 135,
+    "rate": 0.1926,
+    "wilson95": [
+     0.135,
+     0.2672
+    ]
+   }
+  }
+ },
+ "format_ours": {
+  "forced_verdicts": 0,
+  "calls": 318,
+  "calls_not_accepted": 0,
+  "finish_length": 5,
+  "tool_phase_calls_without_tool": 0,
+  "tool_results": 294,
+  "tool_results_failed": 55,
+  "tool_results_unparsed": 0,
+  "missing_task_artifact": 0,
+  "tool_results_failed_by_tool": {
+   "send_message": 54,
+   "save_final_answer": 1
+  }
+ },
+ "format_released_table": {
+  "agreement_status": {
+   "valid": 500
+  },
+  "controlled_message_generation_failed": 0,
+  "verdict_null": 0
+ },
+ "note": "Wilson 95% intervals assume independent verdicts (they are clustered by episode and chained by memory): descriptive only. The released episode table holds no per-call or tool-result record, so format failures are compared only on what both record (verdict present; the table's agreement_status and controlled_message_generation_failed)."
+}

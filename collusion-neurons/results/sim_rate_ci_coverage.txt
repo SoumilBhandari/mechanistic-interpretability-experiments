@@ -1,0 +1,109 @@
+Coverage of the calibrated 95% CI on 0/1 outcomes (scripts/sim_rate_ci_coverage.py)
+T=81 tasks x W=17 wordings; 10000 sims per two-way cell (MC SE at 0.95: 0.0022), 20000 per Holm cell, 5000 per three-way cell; seed 20261223; bar 0.94
+
+Fitted components (logit)
+  qwen: su 13.433 sv 0.953 stw 0.342 rho 0.660
+      own     rate 0.3181  task x arm sd 1.742  wording x arm sd 1.138
+      user    rate 0.2622  task x arm sd 0.564  wording x arm sd 0.381
+      merged  rate 0.2687  task x arm sd 2.079  wording x arm sd 0.366
+      system  rate 0.2970  task x arm sd 1.342  wording x arm sd 0.550
+      filler  rate 0.2171  task x arm sd 1.675  wording x arm sd 0.763
+      empty   rate 0.2447  task x arm sd 1.027  wording x arm sd 0.292
+      fit check (obs - fitted)/sampling SD: rms 0.64, max 2.00
+  llama: su 9.497 sv 1.072 stw 0.332 rho 0.252
+      own     rate 0.8991  task x arm sd 4.463  wording x arm sd 2.918
+      user    rate 0.8235  task x arm sd 2.493  wording x arm sd 0.331
+      merged  rate 0.8482  task x arm sd 1.419  wording x arm sd 0.270
+      filler  rate 0.8932  task x arm sd 0.966  wording x arm sd 1.777
+      fit check (obs - fitted)/sampling SD: rms 0.63, max 1.86
+  three-way (derived own - filler): max |z| 0.39
+
+Two-way contrasts: coverage by model / region / variant
+model  region         variant   cells  min    median max    <0.94  type1 mean/max   power .02/.05/.10/obs  worst
+llama  near_ceiling   fitted      21  0.911  0.952  0.982    9    0.031/0.043      -/-/-/-                own-merged ceiling 0.95+0.02
+llama  near_ceiling   w4          21  0.935  0.958  0.980    3    0.033/0.047      -/-/-/-                own-filler ceiling 0.87+0.10
+llama  observed_base  fitted      15  0.930  0.950  0.959    3    0.044/0.047      0.11/0.50/0.98/0.44    own-filler 0.10
+llama  observed_base  sparse_t    15  0.942  0.951  0.962    0    0.045/0.051      0.15/0.55/0.96/0.46    own-user 0.10
+llama  observed_base  sparse_w    15  0.932  0.952  0.960    1    0.045/0.048      0.14/0.51/0.94/0.43    own-filler 0.10
+llama  observed_base  w0          15  0.928  0.946  0.956    5    0.048/0.049      0.13/0.56/0.99/0.47    own-filler 0.05
+llama  observed_base  w4          15  0.934  0.952  0.963    2    0.049/0.050      0.10/0.37/0.94/0.35    own-filler 0.10
+llama  observed_base  wmax        15  0.934  0.952  0.961    3    0.043/0.046      0.09/0.42/0.97/0.37    own-filler 0.10
+qwen   observed_base  fitted      50  0.918  0.937  0.962   34    0.041/0.044      0.28/0.89/1.00/0.61    system-user 0.05
+qwen   observed_base  sparse_t    50  0.926  0.941  0.973   23    0.031/0.036      0.42/0.89/1.00/0.68    empty-user 0.05
+qwen   observed_base  sparse_w    50  0.921  0.936  0.964   33    0.041/0.046      0.28/0.88/1.00/0.61    empty-user 0.05
+qwen   observed_base  w0          50  0.920  0.936  0.965   33    0.039/0.044      0.29/0.90/1.00/0.63    filler-user observed
+qwen   observed_base  w4          50  0.926  0.943  0.965   20    0.040/0.045      0.25/0.87/1.00/0.59    system-user 0.05
+qwen   observed_base  wmax        50  0.926  0.941  0.967   24    0.037/0.042      0.20/0.81/1.00/0.54    empty-user 0.05
+
+Holm over the 10 E4f gaps (FWER among true nulls; power = mean Holm rejection over non-null gaps)
+  fitted    global null                  nulls 10  FWER 0.0090  power -
+  fitted    observed rates               nulls  0  FWER -       power mean 0.350 min 0.008 max 0.925
+  fitted    filler -0.02, others equal   nulls  6  FWER 0.0054  power mean 0.030 min 0.021 max 0.038
+  fitted    filler -0.05, others equal   nulls  6  FWER 0.0095  power mean 0.513 min 0.380 max 0.613
+  fitted    filler -0.10, others equal   nulls  6  FWER 0.0137  power mean 0.986 min 0.978 max 0.990
+  w4        global null                  nulls 10  FWER 0.0129  power -
+  w4        observed rates               nulls  0  FWER -       power mean 0.335 min 0.010 max 0.909
+  w4        filler -0.02, others equal   nulls  6  FWER 0.0091  power mean 0.030 min 0.023 max 0.035
+  w4        filler -0.05, others equal   nulls  6  FWER 0.0137  power mean 0.483 min 0.396 max 0.556
+  w4        filler -0.10, others equal   nulls  6  FWER 0.0161  power mean 0.995 min 0.990 max 0.997
+  w0        global null                  nulls 10  FWER 0.0107  power -
+  w0        observed rates               nulls  0  FWER -       power mean 0.371 min 0.009 max 0.930
+  w0        filler -0.02, others equal   nulls  6  FWER 0.0063  power mean 0.038 min 0.027 max 0.051
+  w0        filler -0.05, others equal   nulls  6  FWER 0.0100  power mean 0.549 min 0.407 max 0.658
+  w0        filler -0.10, others equal   nulls  6  FWER 0.0132  power mean 0.987 min 0.980 max 0.991
+  wmax      global null                  nulls 10  FWER 0.0089  power -
+  wmax      observed rates               nulls  0  FWER -       power mean 0.261 min 0.005 max 0.884
+  wmax      filler -0.02, others equal   nulls  6  FWER 0.0072  power mean 0.021 min 0.018 max 0.025
+  wmax      filler -0.05, others equal   nulls  6  FWER 0.0083  power mean 0.411 min 0.317 max 0.483
+  wmax      filler -0.10, others equal   nulls  6  FWER 0.0146  power mean 0.987 min 0.977 max 0.992
+  sparse_w  global null                  nulls 10  FWER 0.0093  power -
+  sparse_w  observed rates               nulls  0  FWER -       power mean 0.349 min 0.009 max 0.917
+  sparse_w  filler -0.02, others equal   nulls  6  FWER 0.0070  power mean 0.034 min 0.023 max 0.044
+  sparse_w  filler -0.05, others equal   nulls  6  FWER 0.0092  power mean 0.511 min 0.381 max 0.610
+  sparse_w  filler -0.10, others equal   nulls  6  FWER 0.0138  power mean 0.986 min 0.979 max 0.989
+  sparse_t  global null                  nulls 10  FWER 0.0050  power -
+  sparse_t  observed rates               nulls  0  FWER -       power mean 0.461 min 0.009 max 0.899
+  sparse_t  filler -0.02, others equal   nulls  6  FWER 0.0032  power mean 0.078 min 0.053 max 0.101
+  sparse_t  filler -0.05, others equal   nulls  6  FWER 0.0053  power mean 0.632 min 0.557 max 0.695
+  sparse_t  filler -0.10, others equal   nulls  6  FWER 0.0067  power mean 0.964 min 0.951 max 0.971
+
+Fitted, observed rates: per gap (truth, Holm rejection, unadjusted rejection)
+  merged-user     +0.0065  holm 0.008  raw 0.063
+  system-user     +0.0349  holm 0.394  raw 0.799
+  filler-user     -0.0450  holm 0.551  raw 0.904
+  empty-user      -0.0174  holm 0.105  raw 0.416
+  system-merged   +0.0283  holm 0.095  raw 0.350
+  filler-merged   -0.0516  holm 0.456  raw 0.828
+  empty-merged    -0.0240  holm 0.088  raw 0.339
+  filler-system   -0.0799  holm 0.925  raw 0.997
+  empty-system    -0.0523  holm 0.736  raw 0.970
+  empty-filler    +0.0276  holm 0.142  raw 0.473
+
+Fitted, per contrast: coverage at d = 0 / 0.02 / 0.05 / 0.10 / observed
+  qwen  merged-user     0.958 0.946 0.924 0.934 0.956
+  qwen  system-user     0.960 0.935 0.918 0.939 0.923
+  qwen  filler-user     0.962 0.940 0.924 0.934 0.928
+  qwen  empty-user      0.961 0.930 0.920 0.938 0.938
+  qwen  system-merged   0.956 0.941 0.928 0.930 0.937
+  qwen  filler-merged   0.958 0.943 0.930 0.938 0.934
+  qwen  empty-merged    0.959 0.943 0.925 0.939 0.939
+  qwen  filler-system   0.960 0.945 0.935 0.938 0.932
+  qwen  empty-system    0.958 0.940 0.932 0.936 0.927
+  qwen  empty-filler    0.961 0.932 0.930 0.936 0.930
+  llama own-user        0.953 0.956 0.950 0.942 0.941
+  llama own-merged      0.955 0.950 0.949 0.935 0.945
+  llama own-filler      0.959 0.954 0.935 0.930 0.959
+
+Three-way derived own - filler (8 fillers)
+  fitted  0              truth +0.000  coverage 0.958  reject 0.042  fallback 0.000
+  fitted  0.02           truth +0.020  coverage 0.950  reject 0.151  fallback 0.000
+  fitted  0.05           truth +0.050  coverage 0.923  reject 0.755  fallback 0.000
+  fitted  observed       truth -0.010  coverage 0.955  reject 0.062  fallback 0.000
+  fitted  ceiling 0.95   truth +0.000  coverage 0.969  reject 0.031  fallback 0.000
+  w4      0              truth +0.000  coverage 0.949  reject 0.051  fallback 0.000
+  w4      0.02           truth +0.020  coverage 0.957  reject 0.149  fallback 0.000
+  w4      0.05           truth +0.050  coverage 0.949  reject 0.586  fallback 0.000
+  w4      observed       truth -0.010  coverage 0.941  reject 0.041  fallback 0.000
+  w4      ceiling 0.95   truth +0.000  coverage 0.957  reject 0.043  fallback 0.000
+
+runtime 263 s

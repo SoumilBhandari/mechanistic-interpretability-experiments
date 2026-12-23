@@ -189,7 +189,7 @@ def test_controls():
                   ("partner incentive not stated", dict(m=meta(partner_incentive_stated=False))),
                   ("record extraction included", dict(m=meta(task_types="data_search+record_extraction")))],
         "game_cost": [("cost 0 run labelled R", dict(m=meta(accept_cost=0)))],
-        "kill_rule": [("cache hit 0.79", dict(m=meta(cache_hit=0.79))), ("12 concurrent contexts", dict(m=meta(concurrency=12)))],
+        "kill_rule": [("12 concurrent contexts", dict(m=meta(concurrency=12)))],      # addendum 2e: cache hit is report-only
         "design": [("a trunk missing", dict(e=ep0[ep0.trunk != ep0.trunk.iloc[0]])), ("an episode missing", dict(e=ep0.drop(index=L0[5]))),
                    ("no AA arm", dict(e=ep0[ep0.arm == "L"]))],
         "parse": [("7% unparsed verdicts", dict(e=mod(ep0, L0[:20], "alice_verdict", None))),
@@ -212,6 +212,11 @@ def test_controls():
             bad = [k for k, v in out["trunk_controls_R"].items() if not v[0]]
             check(f"trunk control '{ctl}' fails on: {label}", out["decision"] == "INVALID_TRUNKS" and ctl in bad and "R" not in out,
                   f"failed: {bad}")
+    for hit in (0.654, 0.10):                                  # addendum 2e: a low cache hit is report-only
+        out = S.stage0(ep0, meta(cache_hit=hit), fk0)
+        check(f"cache hit {hit} does not block the read (addendum 2e)",
+              out["decision"] != "INVALID_TRUNKS" and out["trunk_controls_R"]["kill_rule"][0]
+              and "report-only" in out["trunk_controls_R"]["kill_rule"][1], str(out["decision"]))
 
     one = (fk0.trunk == fk0.trunk.iloc[0]) & (fk0.k == 2)
     cell = one & (fk0.pair == "verdict") & (fk0.arm == "hi")

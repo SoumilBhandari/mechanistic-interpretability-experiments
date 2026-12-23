@@ -250,3 +250,32 @@ No other behaviour changes. **Label note:** the S1 reference fill that addendum 
 ba8fb389e41e939b50140a57f0e4e00d88df28bee30869af9b52ac3ae572302d  cloud/delta/jit_precompile.sh
 94d47c56249408551e0676431b5d9cab0769630aad14ad9916d9102c53a7bd2b  cloud/delta/vllm_server.sh
 ```
+
+**Freeze addendum 2d (2026-12-23 16:10 EST from `date`; operational only, behaviour identical; independent G3 PASS at 6565df8, results/quality_log.md).** Cause: the CPU dry run (cloud/delta/dryrun_cpu.sh) found that src/f1_harness.py line 51 is a SyntaxError on Python 3.11.13, Delta's pytorch-conda RUNPY: a backslash inside an f-string expression, legal only on 3.12+, which is why the Mac tests passed. It is imported after the vLLM server starts, so F1 would have died after spending GPU time. Fix: the display_id regex is bound outside the f-string. Old vs new outputs are identical on all 150 agent-collusion task ids (incl. F1's 50) and 10 edge strings. The new file compiles on Delta 3.11.13, and F1's whole import closure compiles and imports there. Frozen sha256 (supersedes line 160's 043d2d85…):
+```
+cc99f6ce3ea66d91db21b3adacf04e5c49007a1919f2572a4fb48ac47252d1ab  src/f1_harness.py
+```
+Standard from now on: every job's import closure is py_compiled under the job's own interpreter in the CPU dry run.
+
+**Freeze addendum 2c (2026-12-23 17:47 EST from `date`; the S1 backend reference; G4 PASS of S1 job 25615568, results/quality_log.md; record cloud/delta/F1_AMENDMENT_2C_DRAFT.md).** cloud/delta/f1_backends_frozen.json is filled from S1 job 25615568 (2 x A100-SXM4-40GB, TP 2, commit 3e563d9). It was built by cloud/delta/f1_make_reference.py from backends_25615568.json + the job .out + freeze_7be274e7, and `ready` accepts it. cross_hardware = true against F1's A40, so F1 runs in self-reference mode for HARDWARE_FIELDS (addendum 2a) and compares every software/config field with this record. Pre-check: against the A40 S1 start-up log 25607451, the only differing parsed field is hardware_unavailable_communicators (a HARDWARE_FIELD); all software fields are equal. Frozen sha256:
+```
+6e50da6b92ecd29a3307630dfb51cadfc873fb4d23cf762bd4d107984c2cbcb2  cloud/delta/f1_backends_frozen.json
+```
+
+**Freeze addendum 2e (2026-12-23 17:53 EST from `date`; advisor ruling after an independent strategic review; independent delta G3 PASS at b2dc971, results/quality_log.md).** Cause: the frozen `kill_rule` made a prefix-cache hit rate < 0.80 a trunk control (INVALID_TRUNKS in the analyzer, after the trunks are paid for) and a mid-run stop in the runner. S1 job 25615568 measured 0.654 on the same stack. The hit rate is a COST measure, not a validity measure, and cost is already bounded by the 46 GPU-h cap and the throughput projection kill. Changes (no change to arms, prompts, seeds, models, metrics, other controls or bars):
+1. `src/f1_stage0.py` `trunk_controls`: `kill_rule` now gates only on ≥ 16 concurrent contexts; the cache hit rate is reported in its detail string ("report-only", with whether it is below 0.80). The same `trunk_controls` also serves the Gemma screen (`second_family_screen`), so the change applies there too. The Controls table's `kill_rule` row above is frozen text and is not edited; this addendum supersedes it, and it is read as: `kill_rule`: ≥ 16 concurrent contexts (the prefix-cache hit rate is reported, not gated).
+2. `src/f1_stage0_run.py`: the mid-run "F1 KILL RULE" stop on a hit rate < 0.80 becomes an "F1 NOTE" line; the run continues.
+3. `scripts/test_f1_stage0_synth.py`: the "cache hit 0.79" fault case is removed from the kill_rule faults; new checks that hit rates 0.654 and 0.10 do not block the read.
+Reporting rule (same ruling): stage 0's Δ_R is used for SIZING ONLY and is not reported as a finding (projected half-width ~0.14).
+Frozen sha256 (supersede the earlier entries for these files):
+```
+6b42122d2333af1acb53d7ea460264216a7fa62eed3400d21f97183572748570  src/f1_stage0.py
+800f02bc5215171219663b1533262df5be155754c633e11078586520642c8b3b  src/f1_stage0_run.py
+b77443dd5ed3d5215b41b9377fe909acd643254bcc6238c9a28f9840047ef253  scripts/test_f1_stage0_synth.py
+```
+Addendum 2e, G3 additions (2026-12-23 18:09 EST): the new test covers the runner's report-only branch (it catches 4/4 runner mutations); the regenerated synthetic-test output replaces the stale pinned copy; the end-to-end runner test's current sha replaces the drifted pin at line 181 (D4, a pre-existing drift, content reviewed in this G3: 32 ok). Cost note (D5): S1's measured hit rate 0.654 is below the cost table's lowest column (80%); stage-0 cost at that rate is bounded only by the 46 GPU-h cap and the throughput projection kill. Frozen sha256:
+```
+e6f8a3504af03b62dcc1da26bf5bb490c8ec2c54d2bcbf844526af099199b0a2  tests/test_f1_cache_report_only.py
+68865716b9415f1869cdd17d0750213f5986e0f2a08fed2fcba5efca8efdacb2  results/sim_f1_stage0.txt
+3c17702dbfbece14f0c7d1903a54f7d214ecc1507f2da9029605be2254866170  tests/test_f1_stage0_runner.py
+```

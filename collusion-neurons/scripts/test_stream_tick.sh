@@ -344,7 +344,7 @@ printf '#!/bin/bash\necho "$*" >> $M/alerts\n' > "$T/mac/osascript"
 chmod +x "$T"/mac/*
 mac() {   # ssh plan
   M=$T/mac; : > "$M/args"; : > "$M/n"; : > "$M/alerts"; rm -f "$M/log"; printf '%s\n' "$@" > "$M/plan"; LOG=$M/log
-  OUT=$(env M="$M" LEDGER_SYNC=0 LOG="$M/log" CYCLES=$# INTERVAL=0 TIMEOUT_S="${TMO:-20}" PATH="$M:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?; }
+  OUT=$(env M="$M" BUDGET=0 LEDGER_SYNC=0 LOG="$M/log" CYCLES=$# INTERVAL=0 TIMEOUT_S="${TMO:-20}" PATH="$M:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?; }
 alerts() { local n; n=$(grep -c -- "$1" "$T/mac/alerts"); [ "$n" = "$2" ] && ok || bad "alerts /$1/ $n != $2: $(cat "$T/mac/alerts")"; }
 NAME=mac_alerts; mac ok repA repA finA finA; rc 0
 alerts 'Stream a stopped' 1; alerts 'Stream b FINISHED' 1; alerts 'Stream a FINISHED' 1; alerts . 3
@@ -364,7 +364,7 @@ NAME=mac_real; new mac_real; stream b gpuA100x4-interactive; unit b v1; mkdir -p
 cp "$TICK" "$X/w/stream_ctl/"; echo "export W=$X/w REPO=$X/repo" > "$X/repo/cloud/delta/env.sh"
 M=$T/mac; : > "$M/alerts"; rm -f "$M/log"; LOG=$M/log
 printf '#!/bin/bash\nfor a; do cmd=$a; done\nexec /bin/bash -c "$cmd"\n' > "$M/ssh.real"; chmod +x "$M/ssh.real"; mkdir -p "$M/real"; cp "$M/ssh.real" "$M/real/ssh"; cp "$M/osascript" "$M/real/"
-OUT=$(env M="$M" LEDGER_SYNC=0 X="$X" FAKE_HEAD=$SHA DELTA_REPO="$X/repo" LOG="$M/log" CYCLES=1 INTERVAL=0 HOME="$X" PATH="$M/real:$T/bin:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?
+OUT=$(env M="$M" BUDGET=0 LEDGER_SYNC=0 X="$X" FAKE_HEAD=$SHA DELTA_REPO="$X/repo" LOG="$M/log" CYCLES=1 INTERVAL=0 HOME="$X" PATH="$M/real:$T/bin:$PATH" /bin/bash "$R/scripts/stream_tick_mac.sh" 2>&1); RC=$?
 rc 0; has '@@END a 0'; has '@@END b 0'
 
 echo "passed $PASS failed $FAIL"

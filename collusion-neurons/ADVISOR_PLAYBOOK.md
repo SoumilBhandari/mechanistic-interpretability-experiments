@@ -132,3 +132,19 @@ The ledger's value is in EXECUTING each assumption's cheapest falsifying test: d
 ## Proposing jobs and writing rulings (2026-12-22 review)
 - **Every proposed job starts with a 3-line feasibility check:** context length, memory, and wall time from MEASURED rates. Propose only after that.
 - **Rulings quote numbers per condition and aggregation level.** No summary adjectives ("comparable", "small", "close to noise") unless a test licenses them.
+
+## First-principles rules (2026-12-23 synthesis; see INEFFICIENCIES R1–R5, P1–P2)
+1. **Instrument before result:** no result rests on an instrument that hasn't been validated (INSTRUMENTS.md). If it does, it's labelled PROVISIONAL.
+2. **Claim = quote:** use the G4 sentence verbatim, or a statistic with its scale, CI, scope and rung. The banned words need a named licensing test.
+3. **Path + sha or it doesn't exist:** verify before citing, and copy frozen definitions verbatim.
+4. **Three lines before any proposal:** the decision served, how the number transfers, measured feasibility.
+5. **CPU-first:** nothing goes to a GPU queue that could have failed on CPU.
+6. **Attention follows allocation:** flagship > A > C > D. Paper sessions report in batches.
+7. **One ruling round per study per day.** A second round is logged with its cause.
+
+## Claim rules from the 2026-12-23 claim audit (ADVISOR_CLAIM_AUDIT_2026-12-23.md: 13/27 accurate, 7 overstated, 4 wrong, 3 stale)
+1. **Every result number** carries its registry row id, scale, CI, W, rung, and a PROVISIONAL flag if one applies (or "UNREGISTERED").
+2. **Write each effect as "a − b".** Numbers compared in one sentence share arms, pool, aggregation level and null dimension.
+3. **Word lint before sending:** necessary, sufficient, causes, clean, any, only, is-layout, robust, confirms, generalises. Each hit names its licensing test or gets deleted, even when a G4 used the word.
+4. **Cause, role or specificity claims state what Varies and what Also differs, on which scales (LD, P, generated).** An empty "Varies" means untested.
+5. **A correction closes only** when a search for the old number or phrase finds no live copy. List each file:line fixed.

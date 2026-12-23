@@ -1,0 +1,30 @@
+Coverage of E7e's ratio CI (linearisation + tci_fixed), nominal 0.95; T = 81, 20000 sims per entry, MC SE about 0.0015. 2026-12-23T17:41:42
+Components: E7e's own CSV. Columns: generator and multiplier of the wording covariance.
+
+== W = 17 ==
+cell                                    normal|x1      semi|x1
+code@19|forward|rand                        0.962        0.956
+code@19|forward|real                        0.955        0.952
+code@19|forward|real-rand                   0.957        0.945
+code@19|forward|real-shuf                   0.960        0.948
+code@19|forward|shuf                        0.955        0.950
+code@19|reverse|rand                        0.961        0.956
+code@19|reverse|real                        0.955        0.951
+code@19|reverse|real-rand                   0.952        0.955
+code@19|reverse|real-shuf                   0.961        0.958
+code@19|reverse|real-shufdiff               0.960        0.945
+code@19|reverse|shuf                        0.958        0.957
+code@19|reverse|shufdiff                    0.955        0.947
+role@10|forward|rand                        0.957        0.954
+role@10|forward|real                        0.959        0.951
+role@10|forward|real-rand                   0.959        0.950
+role@10|forward|real-shuf                   0.961        0.960
+role@10|forward|shuf                        0.961        0.951
+role@10|reverse|rand                        0.952        0.951
+role@10|reverse|real                        0.961        0.956
+role@10|reverse|real-rand                   0.955        0.960
+role@10|reverse|real-shuf                   0.961        0.959
+role@10|reverse|real-shufdiff               0.961        0.954
+role@10|reverse|shuf                        0.959        0.955
+role@10|reverse|shufdiff                    0.961        0.954
+min 0.9449  median 0.9556  max 0.9619  entries below 0.94: 0/48

@@ -2,6 +2,27 @@
 
 Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them systematically. One entry per day, with the newest on top. Each item gives what it cost, its root cause, a systematic fix, and an owner.
 
+## 2026-12-23: first-principles synthesis of two days (17 advisor errors and ~40 caught defects)
+Reduced to five root causes. Each fix is structural, not "be careful".
+
+| # | Root cause | Evidence | Structural fix | Owner |
+|---|---|---|---|---|
+| R1 | **Results were built on instruments nobody had validated.** CI coverage, readout validity, reader validity and the scoring path were each checked only AFTER many results used them. | The W=3 bootstrap under-covered (found day 2); the tci df formula; first-token mass unmeasured until E4e; no gating blind read had catch items; the batch/padding path | **INSTRUMENTS.md register:** every instrument, its validation test, its status and the sha. Any result that cites an unvalidated instrument is labelled PROVISIONAL automatically. A new instrument is validated (coverage sim, catch items, readout mass) BEFORE first use. | main (register) + advisor (rule) |
+| R2 | **Words got ahead of numbers.** I compressed results into English before checking what the test licenses. | Advisor errors 1–11, 14, 17 ("comparable", "small", "necessary and sufficient", rung labels); Paper D verify rounds 10–17 | **Claim = quote:** a result claim in a ruling or a message is the G4 sentence verbatim, or a statistic with its scale, CI, scope and rung. Banned unless a named test licenses them: necessary, sufficient, causes, comparable, small, robust, confirms, generalises. | advisor |
+| R3 | **Citing from memory.** | Error 13 (family transcribed wrong), error 15 (a nonexistent check), stale lit entries, wrong commit hashes between sessions | **Reference only by path + sha, verified to exist at the time of writing.** A frozen definition is copied verbatim from its file, never re-described. | everyone |
+| R4 | **Components added without asking whether their value transfers to the decision.** | Error 16 (the S1 seeded segment); the F1-proxy (context too short); the pilot fit check (record-chunk speed ≠ fork speed); the effect map at W=3 can't carry claims | **Every proposed job or measurement states three lines first:** the decision it serves, how its number transfers to that decision, and feasibility from measured rates. If a line can't be filled, it isn't proposed. | advisor + builders |
+| R5 | **Discovering problems inside scarce, slow resources.** Each Delta failure cost a multi-hour queue wait: cache, ninja, curand, three chunks. | S1 chunks 1–3; the frozen F1 needing amendments 2, 2a, 2b | **A CPU-first dry run:** the full job script runs on a login or CPU node with GPU steps stubbed (imports, PATH, headers, JIT compile, cache dirs, config parse) before any GPU submit. Only GPU-only steps can fail on GPU. | main |
+
+**Two process causes:**
+- **P1, attention drift:** Paper D (tier 4) took more of today than the flagship (60%), because I answered whatever message arrived. **Fix:**
+  - the paper sessions batch their reports to me (decisions and check results only);
+  - I review the allocation in every daily review;
+  - priority order flagship > A > C > D when choosing what to rule on first.
+- **P2, ruling churn:** F1 took 4 batches, F1-R 3 rounds, case-12 5 amendments, Paper D about 25 revisions. **Fix:**
+  - the ambiguity sweep before G3 (in place);
+  - one paper revision per evidence batch (in place);
+  - the rule that a second ruling round on the same study in one day must be logged here with its cause.
+
 ## 2026-12-22 (evening review)
 | # | Inefficiency | Cost | Root cause | Systematic fix | Owner |
 |---|---|---|---|---|---|

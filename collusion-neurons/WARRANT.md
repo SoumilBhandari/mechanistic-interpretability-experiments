@@ -70,3 +70,8 @@ Where the prereg is ambiguous about which bar decides, the stricter reading gove
 - "d′ preserved" is not claimed from boundary items when one class sits near ceiling.
 
 **Numerical stack as the variable (Soumil, 2026-12-22):** when precision or quantisation is itself the variable under study, the fp32 run is the reference instrument, and the lower-precision or quantised arms are the treatments. Such a contrast can reach rung 1 if the fp32 reference meets every other rung-1 requirement.
+
+## Precision rule by estimand type (2026-12-23, advisor; from the flagship strategic review)
+- **When a logit / LD is the readout** (scoring designs, patching), the fp32 reference instrument is required at rung ≥ 1 (unchanged).
+- **When the estimand is a SAMPLED outcome** (generated verdicts in multi-turn games), bf16 is the declared scope, plus a PRE-REGISTERED fp32 agreement subsample (≥ 10% of states, all arms of each sampled state). The rung-1 claim is scoped "bf16 generation; fp32 agreement X% [CI] on a subsample". If the agreement subsample shows a contrast-level disagreement (its CI excludes 0 for the bf16 − fp32 difference in the contrast), the claim drops to rung 0.
+- **Why:** sampled outcomes don't read a logit, fp32 at 27B needs 2× the GPUs, and the precision effect on a sampled RATE is itself measurable on a subsample.

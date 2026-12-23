@@ -1098,9 +1098,9 @@ def run_step(step, client, pool, out, job, workers, sample_s=5.0, budget=None):
         print(f"F1 KILL PROJECTION: {p['gpuh_spent_this_chunk']:.1f} GPU-h spent this chunk + {p['gpuh_left']:.1f} projected "
               f"> {p['cap_left']:.1f} left under the cap ({p['tokens_per_s']:.0f} tokens/s, {p['tokens_left']:.2e} tokens left)")
         return 1
-    if hit is not None and st["cache_queries"] > 5e6 and hit < S.CACHE_MIN:       # the registered kill rule
-        print(f"F1 KILL RULE: prefix-cache hit rate {hit:.3f} < {S.CACHE_MIN}")
-        return 1
+    if hit is not None and st["cache_queries"] > 5e6 and hit < S.CACHE_MIN:       # addendum 2e: report-only, no stop
+        print(f"F1 NOTE: prefix-cache hit rate {hit:.3f} < {S.CACHE_MIN} (report-only, addendum 2e; cost is bounded "
+              f"by the cap and the throughput projection)", flush=True)
     if not left and step == "record":
         stop = record_summary(out)
         if stop:                                       # exit 1: a REPORT, and no DONE.json

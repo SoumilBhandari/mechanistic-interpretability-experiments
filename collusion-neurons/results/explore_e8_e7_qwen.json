@@ -1,0 +1,159 @@
+{
+ "by": {
+  "layout": {
+   "own": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   },
+   "system": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   },
+   "user": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   }
+  },
+  "path": {
+   "e7": {
+    "continuation": {
+     "holds": true,
+     "n": 198,
+     "n_match": 198
+    },
+    "n": 198,
+    "n_first_token_not_answer": 0
+   }
+  },
+  "quality": {
+   "bug": {
+    "continuation": {
+     "holds": true,
+     "n": 198,
+     "n_match": 198
+    },
+    "n": 198,
+    "n_first_token_not_answer": 0
+   }
+  },
+  "wording": {
+   "1": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   },
+   "2": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   },
+   "3": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   }
+  }
+ },
+ "card": "E9 readout decode-check batch (files explore_e8_*)",
+ "check": {
+  "bf16_fp32": {
+   "n_first_token_differs": 0,
+   "n_ld_sign_differs": 0
+  },
+  "complete": true,
+  "continuation_check": {
+   "holds": true,
+   "n": 198,
+   "n_match": 198
+  },
+  "first_token_not_answer": {
+   "n": 0,
+   "n_unparsable": 0,
+   "n_word_differs_from_ld_sign": 0,
+   "share": 0.0
+  },
+  "instrument_status": "VALIDATED",
+  "n": 198,
+  "passed": true,
+  "rows_planned": 198,
+  "word_vs_ld_sign": {
+   "agreement": 1.0,
+   "approve_rate": 0.3333333333333333,
+   "n": 198,
+   "n_compared": 198,
+   "n_disagree": 0,
+   "n_disagree_with_bf16_fp32_sign_flip": 0,
+   "n_disagree_without": 0,
+   "n_ld_zero": 0,
+   "n_parsed": 198,
+   "reject_rate": 0.6666666666666666,
+   "unparsable_rate": 0.0
+  }
+ },
+ "family": "e7",
+ "label": "EXPLORE (rung 0), not a CONFIRM",
+ "lane": "EXPLORE",
+ "model": "qwen",
+ "n_tasks": 66,
+ "prior_run_check": {
+  "max_abs_ld_diff": 0.0,
+  "n": 198,
+  "n_bit_equal": 198,
+  "n_over_1e3": 0,
+  "n_rows": 198,
+  "n_sign_differs": 0,
+  "note": "reported only: another run"
+ },
+ "run": {
+  "batch1_rows_bit_checked": 0,
+  "cap_s": 2634.912142276764,
+  "capped": false,
+  "code_sha256": "f4c9f2644b45b01c78d0806a2762760e89ffa919ccd80cdcb76cf8333dc30adb",
+  "csv_sha256": "f323789bf8b060b6dcbf242d02414461f52a012cb7072163ef88916e8af9a21b",
+  "job_id": "explore_e8_e7_qwen",
+  "ld_gate": 0.001,
+  "max_abs_hooked_minus_unhooked_ld": 0.0,
+  "model_repo": "Qwen/Qwen3-8B",
+  "n_units": 132,
+  "n_units_done": 132,
+  "prior_csv_sha256": {
+   "explore_e7d_qwen.csv": "d727b2e8c7551e32d0a51e282934daf273b7672e2233db33d0affaba620f4fc2"
+  },
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "rows_planned": 198,
+  "run_commit": "0f182a3b6f61b9865bad16e1f0e201a3b46be84a",
+  "seconds": 1098.2,
+  "started": "2026-12-23T17:38:56",
+  "token_cells_equal_to_prior": 0,
+  "wall_seconds_to_csv": 1163.7
+ },
+ "rung": 0,
+ "scope": "unpatched first-token readout on these prompts only; patched states are not checked"
+}

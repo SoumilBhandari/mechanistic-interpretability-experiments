@@ -7,6 +7,9 @@
 # A REPORT stops only its stream: the loop goes on, and picks the stream up again once it is CLEARED. The loop does not
 # stop by itself (streams and units can be added at any time). bash 3.2.
 # ssh runs with BatchMode=yes; after a login-node reboot open `ssh delta` again by hand.
+# Budget (cloud/delta/budget.env): scripts/budget_guard.py runs BEFORE each tick (its own ssh). If it cannot compute,
+# the tick is skipped (no new submissions; streams are left as they are). scripts/budget_reconcile.py runs once a day.
+# BUDGET=0 switches both off (tests of the tick itself).
 set -uo pipefail
 [ $# -eq 0 ] || { echo "usage: $0" >&2; exit 2; }
 cd "$(dirname "$0")/.." || exit 1
@@ -57,8 +60,23 @@ ledger() {
   [ "${LEDGER_SYNC:-1}" = 0 ] && return 0
   { python3 scripts/ledger_sync.py --min-interval 900; python3 scripts/ledger_mac.py; } </dev/null >> results/cloud/ledger_sync.log 2>&1 &
 }
-DOWN=0 BROKEN=0 N=0
-while :; do
+# 0 = computed (the guard itself holds streams at the warn level); anything else = do not tick
+guard() {
+  [ "${BUDGET:-1}" = 0 ] && return 0
+  local rc line
+  python3 scripts/budget_guard.py --host "$DELTA_HOST" > "$D/guard" 2>&1; rc=$?
+  stamp < "$D/guard"
+  while IFS= read -r line; do
+    case "$line" in "BUDGET_ALERT "*) notify "${line#BUDGET_ALERT }" ;; esac
+  done < "$D/guard"
+  return "$rc"
+}
+daily() {
+  [ "${BUDGET:-1}" = 0 ] && return 0
+  python3 scripts/budget_reconcile.py --once-a-day --host "$DELTA_HOST" </dev/null 2>&1 | stamp
+}
+
+tick() {
   ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$DELTA_HOST" "$REMOTE" > "$TMP" 2>&1 &
   SSH=$!
   ( sleep "$TIMEOUT_S"; kill "$SSH" ) >/dev/null 2>&1 &
@@ -67,7 +85,6 @@ while :; do
   kill "$DOG" 2>/dev/null; wait "$DOG" 2>/dev/null
   stamp < "$TMP"
   scan
-  ledger
   case "$RC" in
     0) [ "$DOWN" = 0 ] || notify "Delta ssh is back; the stream loop continues"
        DOWN=0 BROKEN=0 ;;
@@ -80,6 +97,24 @@ while :; do
        [ "$BROKEN" = 1 ] || notify "Delta stream tick cannot run (exit $RC): needs a look"
        BROKEN=1 ;;
   esac
+}
+
+DOWN=0 BROKEN=0 NOGUARD=0 N=0
+while :; do
+  guard; GRC=$?
+  if [ "$GRC" = 0 ]; then
+    NOGUARD=0
+    tick
+  else
+    echo "budget guard could not compute (exit $GRC): tick skipped, nothing submitted, retry in ${INTERVAL}s" | stamp
+    if [ "$GRC" = 255 ]; then
+      [ "$DOWN" = 1 ] || { notify "Delta ssh is DOWN (login needed: ssh delta). The stream loop is paused"; DOWN=1; }
+    elif [ "$NOGUARD" = 0 ]; then
+      notify "Delta budget guard cannot compute: ticks are skipped until it can"; NOGUARD=1
+    fi
+  fi
+  ledger
+  [ "$GRC" != 0 ] || daily
   N=$((N + 1))
   [ "$CYCLES" = 0 ] || [ "$N" -lt "$CYCLES" ] || exit 0
   sleep "$INTERVAL"

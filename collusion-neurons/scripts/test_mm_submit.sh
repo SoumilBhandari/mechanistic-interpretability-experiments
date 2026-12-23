@@ -42,9 +42,22 @@ exit "${PROJECT_RC:-0}"
 S
 chmod +x "$T"/bin/*
 
+# a dry-run record as cloud/delta/dryrun_cpu.sh writes it
+record() {   # [ok] [sha] [job_script_sha] [models]
+  local j; j=$(sha256sum "$X/w/repo_mm/collusion-neurons/cloud/delta/job_multimodel_owntest.slurm" | cut -d' ' -f1)
+  printf '{\n "jobname": "job_multimodel_owntest",\n "sha": "%s",\n "job_script_sha": "%s",\n "models": "%s",\n "ok": %s,\n}\n' \
+    "${2:-$SHA}" "${3:-$j}" "${4-gemma4,mistral24b,gemma12b,olmo7b}" "${1:-true}" > "$REC"
+}
 new() {
-  NAME=$1; X=$T/x; rm -rf "$X"; mkdir -p "$X/w/repo_mm/collusion-neurons" "$X/w/mm_owntest"
+  NAME=$1; X=$T/x; rm -rf "$X"; mkdir -p "$X/w/repo_mm/collusion-neurons/cloud/delta" "$X/w/mm_owntest" "$X/w/dryrun"
   : > "$X/sacct"; : > "$X/squeue"; : > "$X/sbatch_args"; : > "$X/python_args"
+  echo '#!/bin/bash' > "$X/w/repo_mm/collusion-neurons/cloud/delta/job_multimodel_owntest.slurm"
+  REC=$X/w/dryrun/job_multimodel_owntest_$SHA.json; record
+  gstate OK
+}
+gstate() {   # level [month] [epoch] : the budget guard's state file
+  mkdir -p "$X/w/budget"
+  printf 'LEVEL=%s\nTOTAL=1\nCAP=270\nMONTH=%s\nEPOCH=%s\n' "$1" "${2:-$(date +%Y-%m)}" "${3:-$(date +%s)}" > "$X/w/budget/guard_state"
 }
 run() {   # [VAR=val ...] -- mm_submit args
   local e=(); while [ "$1" != -- ]; do e+=("$1"); shift; done; shift
@@ -151,6 +164,23 @@ run -- full gemma4 $SHA; rc 1; out 'job 6 NODE_FAIL'; [[ $OUT != *"job 5 "* ]] &
 echo "CLEARED job=6 node failure, advisor 2026-12-24" >> "$X/w/mm_owntest/submit.log"
 run -- full gemma4 $SHA; rc 0; subs 1; out 'charged so far 0.3667 '
 
+new budget_warn_passes
+gstate WARN; run -- timing gemma4 $SHA; rc 0; subs 1
+new budget_stop
+gstate STOP; run -- timing gemma4 $SHA; rc 1; out 'monthly budget cap reached'; subs 0
+new budget_unknown
+gstate UNKNOWN; run -- timing gemma4 $SHA; rc 1; out 'could not compute'; subs 0
+new budget_no_state
+rm "$X/w/budget/guard_state"; run -- timing gemma4 $SHA; rc 1; out 'no monthly budget guard state'; subs 0
+new budget_old_state
+gstate OK "" $(($(date +%s) - 3700)); run -- timing gemma4 $SHA; rc 1; out 'stale'; subs 0
+new budget_recent_state
+gstate OK "" $(($(date +%s) - 3500)); run -- timing gemma4 $SHA; rc 0; subs 1
+new budget_other_month
+gstate OK 2001-01; run -- timing gemma4 $SHA; rc 1; out 'stale'; subs 0
+new budget_empty_state
+: > "$X/w/budget/guard_state"; run -- timing gemma4 $SHA; rc 1; out 'stale'; subs 0
+
 new stop_file
 : > "$X/w/mm_owntest/STOP"; run -- timing gemma4 $SHA; rc 1; out 'STOP exists'; subs 0
 new dirty_tracked
@@ -176,6 +206,28 @@ new bad_args
 run -- timing qwen8b $SHA; rc 2; run -- both gemma4 $SHA; rc 2; subs 0
 new sbatch_fails
 run FAKE_SB_FAIL=1 -- timing gemma4 $SHA; rc 1; out 'no job id'; [ ! -s "$X/w/mm_owntest/submit.log" ] && ok || bad "logged a failed submit"
+
+# the dry-run gate (cloud/delta/dryrun_cpu.sh): no record, a failed or stale one refuses; a matching one submits
+new gate_no_record
+rm "$REC"; run -- timing gemma4 $SHA; rc 1; out 'no dry-run record'; subs 0
+new gate_not_ok
+record false; run -- timing gemma4 $SHA; rc 1; out 'did not pass'; subs 0
+new gate_record_for_another_sha_name
+mv "$REC" "$X/w/dryrun/job_multimodel_owntest_1111111111111111111111111111111111111111.json"
+run -- timing gemma4 $SHA; rc 1; out 'no dry-run record'; subs 0
+new gate_stale_sha_inside
+record true 1111111111111111111111111111111111111111; run -- timing gemma4 $SHA; rc 1; out 'another sha'; subs 0
+new gate_job_script_changed
+echo '# edited' >> "$X/w/repo_mm/collusion-neurons/cloud/delta/job_multimodel_owntest.slurm"
+run -- timing gemma4 $SHA; rc 1; out 'another cloud/delta/job_multimodel_owntest.slurm'; subs 0
+new gate_model_not_covered
+record true "" "" olmo7b; run -- timing gemma4 $SHA; rc 1; out 'did not cover gemma4'; subs 0
+run -- timing olmo7b $SHA; rc 0; subs 1
+new gate_model_is_not_a_prefix_match
+record true "" "" gemma4x,xgemma4; run -- timing gemma4 $SHA; rc 1; out 'did not cover'; subs 0
+new gate_full_needs_it_too
+rm "$REC"; run -- full olmo7b $SHA; rc 1; out 'no dry-run record'; subs 0
+[ ! -s "$X/python_args" ] && ok || bad "--project ran before the gate"
 
 echo "passed $PASS failed $FAIL"
 [ "$FAIL" = 0 ]
