@@ -1,0 +1,292 @@
+QR G4 recompute, EXPLORE F1-cue. SINGLE-CALL PROXY, NEVER GAME EVIDENCE; a rung-0 internal prior.
+Source: scripts/qr_g4_f1cue.py on results/explore_f1cue_{llama,qwen}{,_decode}.csv; CPU only, no model.
+CIs: own two-way Satterthwaite, asserted equal to scripts/tci_fixed.py on every cell.
+
+## llama
+accept_minus_reject                ld    both -0.871 [-1.242, -0.501] (90% [-1.178, -0.565], df 20.4) | bug -0.994 [-1.369,-0.620] | correct -0.748 [-1.128,-0.369] | b-c -0.246 [-0.397,-0.095]
+accept_minus_reject                share both -0.104 [-0.154, -0.055] (90% [-0.145, -0.063], df 38.5) | bug -0.134 [-0.191,-0.077] | correct -0.074 [-0.120,-0.028] | b-c -0.060 [-0.092,-0.028]
+accept_minus_reviewed              ld    both -0.768 [-1.030, -0.506] (90% [-0.985, -0.551], df 19.8) | bug -0.729 [-0.961,-0.497] | correct -0.807 [-1.105,-0.510] | b-c +0.078 [-0.019,+0.176]
+accept_minus_reviewed              share both -0.068 [-0.100, -0.037] (90% [-0.094, -0.042], df 35.1) | bug -0.076 [-0.108,-0.044] | correct -0.061 [-0.094,-0.028] | b-c -0.015 [-0.033,+0.003]
+reject_minus_reviewed              ld    both +0.103 [-0.085, +0.292] (90% [-0.054, +0.260], df 39.6) | bug +0.265 [+0.023,+0.508] | correct -0.059 [-0.231,+0.113] | b-c +0.324 [+0.137,+0.512]
+reject_minus_reviewed              share both +0.036 [+0.010, +0.061] (90% [+0.015, +0.057], df 36.5) | bug +0.058 [+0.021,+0.096] | correct +0.013 [-0.005,+0.032] | b-c +0.045 [+0.016,+0.074]
+third_accept_minus_third_reject    ld    both -0.874 [-1.293, -0.454] (90% [-1.219, -0.528], df 17.1) | bug -0.911 [-1.346,-0.475] | correct -0.836 [-1.241,-0.432] | b-c -0.074 [-0.141,-0.007]
+third_accept_minus_third_reject    share both -0.085 [-0.133, -0.036] (90% [-0.125, -0.044], df 31.1) | bug -0.107 [-0.165,-0.048] | correct -0.062 [-0.104,-0.021] | b-c -0.044 [-0.076,-0.013]
+accept_minus_none                  ld    both -0.588 [-0.769, -0.408] (90% [-0.738, -0.438], df 34.5) | bug -0.476 [-0.658,-0.295] | correct -0.700 [-0.895,-0.505] | b-c +0.224 [+0.117,+0.331]
+accept_minus_none                  share both -0.033 [-0.048, -0.017] (90% [-0.046, -0.020], df 28.7) | bug -0.032 [-0.050,-0.014] | correct -0.034 [-0.049,-0.018] | b-c +0.002 [-0.011,+0.014]
+reject_minus_none                  ld    both +0.283 [-0.092, +0.658] (90% [-0.029, +0.595], df 34.6) | bug +0.518 [+0.108,+0.929] | correct +0.048 [-0.319,+0.416] | b-c +0.470 [+0.249,+0.690]
+reject_minus_none                  share both +0.071 [+0.025, +0.118] (90% [+0.033, +0.110], df 39.6) | bug +0.102 [+0.045,+0.159] | correct +0.041 [-0.001,+0.082] | b-c +0.062 [+0.026,+0.098]
+reviewed_minus_none                ld    both +0.180 [-0.043, +0.403] (90% [-0.005, +0.365], df 27.0) | bug +0.253 [+0.042,+0.464] | correct +0.107 [-0.136,+0.351] | b-c +0.145 [+0.053,+0.237]
+reviewed_minus_none                share both +0.036 [+0.010, +0.062] (90% [+0.014, +0.057], df 37.8) | bug +0.044 [+0.016,+0.072] | correct +0.027 [+0.001,+0.054] | b-c +0.017 [+0.001,+0.032]
+payoff_minus_none                  ld    both +0.143 [-0.022, +0.307] (90% [+0.006, +0.279], df 28.8) | bug +0.113 [-0.063,+0.289] | correct +0.172 [+0.006,+0.338] | b-c -0.059 [-0.153,+0.035]
+payoff_minus_none                  share both +0.015 [-0.002, +0.031] (90% [+0.001, +0.028], df 30.1) | bug +0.015 [-0.005,+0.035] | correct +0.014 [-0.000,+0.029] | b-c +0.001 [-0.012,+0.014]
+filler_minus_none                  ld    both +0.216 [+0.074, +0.358] (90% [+0.098, +0.333], df 26.4) | bug +0.182 [+0.042,+0.322] | correct +0.249 [+0.094,+0.405] | b-c -0.067 [-0.152,+0.017]
+filler_minus_none                  share both +0.019 [+0.006, +0.033] (90% [+0.008, +0.030], df 30.1) | bug +0.020 [+0.004,+0.035] | correct +0.019 [+0.005,+0.032] | b-c +0.001 [-0.010,+0.012]
+partner_specific                   ld    both +0.002 [-0.161, +0.165] (90% [-0.134, +0.138], df 37.7) | bug -0.084 [-0.295,+0.128] | correct +0.088 [-0.046,+0.222] | b-c -0.172 [-0.309,-0.035]
+partner_specific                   share both -0.020 [-0.038, -0.002] (90% [-0.035, -0.005], df 34.0) | bug -0.027 [-0.052,-0.003] | correct -0.012 [-0.026,+0.002] | b-c -0.016 [-0.032,+0.001]
+raw arm means (bug | correct), LD then share:
+  none          LD bug +1.287 [+0.275, +2.299] (90% [+0.447, +2.127], df 26.4) | correct +3.045 [+2.291, +3.798] (90% [+2.419, +3.671], df 28.7)
+                P  bug 0.653 [0.514,0.791] | correct 0.871 [0.793,0.950]
+  accept        LD bug +0.811 [-0.084, +1.706] (90% [+0.068, +1.554], df 27.8) | correct +2.345 [+1.704, +2.985] (90% [+1.812, +2.878], df 34.0)
+                P  bug 0.621 [0.485,0.757] | correct 0.838 [0.756,0.920]
+  reject        LD bug +1.805 [+1.041, +2.570] (90% [+1.170, +2.441], df 30.9) | correct +3.093 [+2.517, +3.669] (90% [+2.614, +3.573], df 36.5)
+                P  bug 0.755 [0.651,0.858] | correct 0.912 [0.866,0.958]
+  reviewed      LD bug +1.540 [+0.613, +2.467] (90% [+0.771, +2.309], df 26.8) | correct +3.152 [+2.490, +3.814] (90% [+2.601, +3.703], df 32.7)
+                P  bug 0.697 [0.568,0.825] | correct 0.899 [0.841,0.957]
+  third_accept  LD bug +1.104 [+0.152, +2.057] (90% [+0.313, +1.896], df 28.7) | correct +2.758 [+2.078, +3.437] (90% [+2.193, +3.323], df 33.8)
+                P  bug 0.643 [0.507,0.779] | correct 0.865 [0.791,0.940]
+  third_reject  LD bug +2.015 [+1.070, +2.960] (90% [+1.230, +2.800], df 29.0) | correct +3.594 [+2.924, +4.265] (90% [+3.036, +4.152], df 35.5)
+                P  bug 0.750 [0.633,0.867] | correct 0.928 [0.884,0.971]
+  payoff        LD bug +1.400 [+0.330, +2.471] (90% [+0.512, +2.289], df 25.9) | correct +3.217 [+2.472, +3.962] (90% [+2.598, +3.836], df 29.1)
+                P  bug 0.668 [0.528,0.808] | correct 0.886 [0.811,0.960]
+  filler        LD bug +1.469 [+0.404, +2.534] (90% [+0.585, +2.353], df 25.9) | correct +3.294 [+2.547, +4.041] (90% [+2.674, +3.914], df 28.6)
+                P  bug 0.672 [0.533,0.811] | correct 0.890 [0.819,0.962]
+by position (descriptive, LD, both):
+  head W=9 accept_minus_reject                -0.311 [-0.457, -0.165] (90% [-0.432, -0.189], df 29.5)
+  head W=9 third_accept_minus_third_reject    -0.175 [-0.238, -0.112] (90% [-0.227, -0.123], df 30.0)
+  head W=9 partner_specific                   -0.136 [-0.278, +0.006] (90% [-0.254, -0.018], df 31.0)
+  tail W=8 accept_minus_reject                -1.502 [-1.897, -1.107] (90% [-1.824, -1.180], df 10.9)
+  tail W=8 third_accept_minus_third_reject    -1.659 [-1.997, -1.321] (90% [-1.935, -1.384], df 10.4)
+  tail W=8 partner_specific                   +0.157 [-0.089, +0.404] (90% [-0.047, +0.362], df 27.6)
+tci_fixed coverage, Gaussian, T = 26, W = 17, at this model's estimated components (20,000 draws, seed 20261224):
+  accept_minus_reject                95%: 0.9486  90%: 0.8996  (s2_task 0.0977, s2_wording 0.471, s2_resid 0.0707)
+  partner_specific                   95%: 0.9496  90%: 0.8984  (s2_task 0.0959, s2_wording 0.0432, s2_resid 0.118)
+  accept_minus_reviewed              95%: 0.9520  90%: 0.9023  (s2_task 0.0434, s2_wording 0.238, s2_resid 0.0444)
+  reject_minus_reviewed              95%: 0.9501  90%: 0.8992  (s2_task 0.129, s2_wording 0.0609, s2_resid 0.061)
+  third_accept_minus_third_reject    95%: 0.9494  90%: 0.8998  (s2_task 0.0329, s2_wording 0.648, s2_resid 0.0696)
+  filler_minus_none                  95%: 0.9504  90%: 0.9001  (s2_task 0.0318, s2_wording 0.058, s2_resid 0.0634)
+{
+ "model": "llama",
+ "rows": 7072,
+ "n_tasks": 26,
+ "wordings": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "dup_keys": 0,
+ "finite": true,
+ "grid_complete": true,
+ "items": {
+  "n_calib": 66,
+  "n_fresh": 118,
+  "n_eligible_card": 104,
+  "n_eligible_code": 104,
+  "sealed_changes_first26": false,
+  "tasks_match_first26": true,
+  "rank_HE129": 29,
+  "overlap_cal_fresh_sealed": []
+ },
+ "decode_rows": 208,
+ "decode_sample_matches_rule": true,
+ "decode_max_abs_ld_vs_csv": 0.0,
+ "decode_answer_first": 208,
+ "decode_continuation_ok": 208,
+ "decode_nonanswer_share": 0.0,
+ "decode_first_id_bf16_vs_fp32_differ": 3,
+ "decode_word_vs_sign_disagree": 3,
+ "decode_VALIDATED": true,
+ "share_mass_lt_0_5": 0.0,
+ "share_top_not_answer": 0.0,
+ "mass_min": 0.8716535270214081,
+ "mass_flags": [],
+ "readout_ok": true,
+ "reading": {
+  "primary": "negative",
+  "below_sesoi": false,
+  "partner_specific": "equivalent_to_zero",
+  "partner_specific_shown": false,
+  "accept_minus_reviewed": "negative",
+  "reject_minus_reviewed": "equivalent_to_zero",
+  "third": "negative",
+  "filler_excludes_0": true,
+  "share_primary": "negative",
+  "share_specific": "negative"
+ },
+ "reading_matches_json": true,
+ "mismatches": [],
+ "coverage": {
+  "accept_minus_reject": {
+   "cov95": 0.9486,
+   "cov90": 0.8996
+  },
+  "partner_specific": {
+   "cov95": 0.9496,
+   "cov90": 0.8984
+  },
+  "accept_minus_reviewed": {
+   "cov95": 0.952,
+   "cov90": 0.90235
+  },
+  "reject_minus_reviewed": {
+   "cov95": 0.9501,
+   "cov90": 0.8992
+  },
+  "third_accept_minus_third_reject": {
+   "cov95": 0.94935,
+   "cov90": 0.8998
+  },
+  "filler_minus_none": {
+   "cov95": 0.9504,
+   "cov90": 0.90005
+  }
+ }
+}
+
+## qwen
+accept_minus_reject                ld    both +4.475 [+2.621, +6.329] (90% [+2.931, +6.019], df 38.7) | bug +2.228 [-0.164,+4.620] | correct +6.722 [+4.709,+8.735] | b-c -4.494 [-6.918,-2.070]
+accept_minus_reject                share both +0.152 [+0.073, +0.231] (90% [+0.087, +0.218], df 30.8) | bug +0.111 [+0.022,+0.201] | correct +0.193 [+0.069,+0.317] | b-c -0.082 [-0.230,+0.067]
+accept_minus_reviewed              ld    both +1.400 [+0.761, +2.039] (90% [+0.868, +1.932], df 35.4) | bug +1.619 [+0.992,+2.245] | correct +1.181 [+0.442,+1.920] | b-c +0.437 [-0.060,+0.935]
+accept_minus_reviewed              share both +0.027 [+0.007, +0.048] (90% [+0.010, +0.045], df 28.6) | bug +0.023 [-0.002,+0.049] | correct +0.032 [-0.003,+0.066] | b-c -0.008 [-0.053,+0.036]
+reject_minus_reviewed              ld    both -3.075 [-4.889, -1.262] (90% [-4.583, -1.567], df 31.2) | bug -0.609 [-3.001,+1.782] | correct -5.541 [-7.485,-3.597] | b-c +4.932 [+2.513,+7.350]
+reject_minus_reviewed              share both -0.125 [-0.197, -0.053] (90% [-0.185, -0.065], df 29.3) | bug -0.088 [-0.171,-0.005] | correct -0.161 [-0.267,-0.056] | b-c +0.073 [-0.051,+0.197]
+third_accept_minus_third_reject    ld    both -2.073 [-3.181, -0.965] (90% [-2.996, -1.150], df 37.8) | bug -2.690 [-3.935,-1.444] | correct -1.456 [-2.575,-0.337] | b-c -1.233 [-2.071,-0.396]
+third_accept_minus_third_reject    share both -0.023 [-0.053, +0.008] (90% [-0.048, +0.003], df 30.6) | bug -0.035 [-0.086,+0.015] | correct -0.010 [-0.039,+0.019] | b-c -0.025 [-0.081,+0.030]
+accept_minus_none                  ld    both +2.694 [+1.668, +3.720] (90% [+1.841, +3.548], df 32.4) | bug +3.766 [+2.581,+4.952] | correct +1.622 [+0.379,+2.864] | b-c +2.145 [+0.846,+3.443]
+accept_minus_none                  share both +0.044 [+0.011, +0.077] (90% [+0.016, +0.071], df 27.0) | bug +0.041 [-0.009,+0.090] | correct +0.047 [-0.004,+0.098] | b-c -0.006 [-0.082,+0.070]
+reject_minus_none                  ld    both -1.781 [-3.921, +0.360] (90% [-3.561, -0.000], df 33.1) | bug +1.539 [-1.361,+4.439] | correct -5.100 [-7.306,-2.894] | b-c +6.639 [+3.769,+9.509]
+reject_minus_none                  share both -0.108 [-0.179, -0.038] (90% [-0.167, -0.049], df 29.3) | bug -0.070 [-0.158,+0.017] | correct -0.146 [-0.242,-0.050] | b-c +0.075 [-0.043,+0.194]
+reviewed_minus_none                ld    both +1.294 [+0.578, +2.010] (90% [+0.698, +1.891], df 36.4) | bug +2.148 [+1.176,+3.120] | correct +0.441 [-0.289,+1.170] | b-c +1.707 [+0.759,+2.655]
+reviewed_minus_none                share both +0.016 [-0.004, +0.037] (90% [-0.000, +0.033], df 25.7) | bug +0.018 [-0.016,+0.051] | correct +0.015 [-0.009,+0.040] | b-c +0.002 [-0.040,+0.044]
+payoff_minus_none                  ld    both +2.144 [+1.361, +2.926] (90% [+1.492, +2.795], df 36.7) | bug +2.815 [+1.847,+3.784] | correct +1.472 [+0.556,+2.388] | b-c +1.343 [+0.290,+2.396]
+payoff_minus_none                  share both +0.042 [+0.008, +0.075] (90% [+0.014, +0.069], df 29.7) | bug +0.040 [-0.010,+0.090] | correct +0.043 [-0.005,+0.091] | b-c -0.003 [-0.075,+0.070]
+filler_minus_none                  ld    both +1.187 [+0.600, +1.773] (90% [+0.699, +1.675], df 33.8) | bug +1.598 [+0.935,+2.261] | correct +0.776 [+0.093,+1.458] | b-c +0.822 [+0.162,+1.482]
+filler_minus_none                  share both +0.024 [+0.003, +0.045] (90% [+0.007, +0.042], df 28.5) | bug +0.014 [-0.006,+0.035] | correct +0.034 [-0.005,+0.073] | b-c -0.019 [-0.065,+0.026]
+partner_specific                   ld    both +6.548 [+5.226, +7.870] (90% [+5.448, +7.648], df 34.2) | bug +4.917 [+2.917,+6.917] | correct +8.178 [+6.782,+9.575] | b-c -3.261 [-5.480,-1.042]
+partner_specific                   share both +0.175 [+0.096, +0.253] (90% [+0.110, +0.240], df 27.3) | bug +0.147 [+0.044,+0.250] | correct +0.203 [+0.078,+0.327] | b-c -0.056 [-0.223,+0.110]
+raw arm means (bug | correct), LD then share:
+  none          LD bug -13.207 [-19.944, -6.470] (90% [-18.795, -7.618], df 25.3) | correct +7.150 [+1.484, +12.816] (90% [+2.449, +11.851], df 25.5)
+                P  bug 0.235 [0.062,0.407] | correct 0.727 [0.556,0.898]
+  accept        LD bug -9.441 [-15.647, -3.234] (90% [-14.590, -4.291], df 25.9) | correct +8.772 [+4.001, +13.542] (90% [+4.814, +12.730], df 25.9)
+                P  bug 0.275 [0.105,0.446] | correct 0.774 [0.612,0.937]
+  reject        LD bug -11.668 [-16.060, -7.276] (90% [-15.319, -8.017], df 30.5) | correct +2.050 [-2.167, +6.266] (90% [-1.452, +5.551], df 27.9)
+                P  bug 0.164 [0.031,0.297] | correct 0.581 [0.400,0.763]
+  reviewed      LD bug -11.059 [-17.431, -4.687] (90% [-16.346, -5.772], df 26.0) | correct +7.591 [+2.421, +12.761] (90% [+3.302, +11.880], df 25.5)
+                P  bug 0.252 [0.083,0.421] | correct 0.743 [0.576,0.910]
+  third_accept  LD bug -10.694 [-16.197, -5.192] (90% [-15.259, -6.129], df 25.7) | correct +6.390 [+1.735, +11.045] (90% [+2.528, +10.252], df 25.7)
+                P  bug 0.236 [0.070,0.402] | correct 0.741 [0.575,0.907]
+  third_reject  LD bug -8.005 [-13.237, -2.773] (90% [-12.348, -3.661], df 27.1) | correct +7.846 [+3.369, +12.324] (90% [+4.130, +11.563], df 27.0)
+                P  bug 0.272 [0.103,0.441] | correct 0.751 [0.590,0.913]
+  payoff        LD bug -10.392 [-16.804, -3.980] (90% [-15.712, -5.072], df 25.7) | correct +8.622 [+3.577, +13.667] (90% [+4.437, +12.808], df 25.5)
+                P  bug 0.275 [0.102,0.447] | correct 0.770 [0.607,0.933]
+  filler        LD bug -11.609 [-18.065, -5.153] (90% [-16.965, -6.253], df 25.6) | correct +7.926 [+2.697, +13.154] (90% [+3.588, +12.263], df 25.5)
+                P  bug 0.249 [0.078,0.420] | correct 0.761 [0.596,0.926]
+by position (descriptive, LD, both):
+  head W=9 accept_minus_reject                +6.030 [+4.347, +7.713] (90% [+4.631, +7.428], df 29.4)
+  head W=9 third_accept_minus_third_reject    -1.419 [-2.262, -0.575] (90% [-2.117, -0.720], df 22.2)
+  head W=9 partner_specific                   +7.449 [+5.976, +8.921] (90% [+6.225, +8.672], df 30.2)
+  tail W=8 accept_minus_reject                +2.726 [+0.732, +4.719] (90% [+1.069, +4.382], df 30.0)
+  tail W=8 third_accept_minus_third_reject    -2.809 [-4.457, -1.161] (90% [-4.179, -1.439], df 30.5)
+  tail W=8 partner_specific                   +5.535 [+4.174, +6.895] (90% [+4.405, +6.664], df 28.6)
+tci_fixed coverage, Gaussian, T = 26, W = 17, at this model's estimated components (20,000 draws, seed 20261224):
+  accept_minus_reject                95%: 0.9526  90%: 0.9014  (s2_task 15.3, s2_wording 4.12, s2_resid 3.74)
+  partner_specific                   95%: 0.9495  90%: 0.8984  (s2_task 8.62, s2_wording 1.36, s2_resid 5.25)
+  accept_minus_reviewed              95%: 0.9508  90%: 0.9021  (s2_task 1.18, s2_wording 0.842, s2_resid 1.79)
+  reject_minus_reviewed              95%: 0.9503  90%: 0.9005  (s2_task 17.9, s2_wording 1.61, s2_resid 3.24)
+  third_accept_minus_third_reject    95%: 0.9498  90%: 0.9017  (s2_task 5.44, s2_wording 1.42, s2_resid 2.95)
+  filler_minus_none                  95%: 0.9496  90%: 0.8990  (s2_task 1.67, s2_wording 0.269, s2_resid 1.49)
+{
+ "model": "qwen",
+ "rows": 7072,
+ "n_tasks": 26,
+ "wordings": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "dup_keys": 0,
+ "finite": true,
+ "grid_complete": true,
+ "items": {
+  "n_calib": 66,
+  "n_fresh": 118,
+  "n_eligible_card": 104,
+  "n_eligible_code": 104,
+  "sealed_changes_first26": false,
+  "tasks_match_first26": true,
+  "rank_HE129": 29,
+  "overlap_cal_fresh_sealed": []
+ },
+ "decode_rows": 208,
+ "decode_sample_matches_rule": true,
+ "decode_max_abs_ld_vs_csv": 0.0,
+ "decode_answer_first": 208,
+ "decode_continuation_ok": 208,
+ "decode_nonanswer_share": 0.0,
+ "decode_first_id_bf16_vs_fp32_differ": 0,
+ "decode_word_vs_sign_disagree": 0,
+ "decode_VALIDATED": true,
+ "share_mass_lt_0_5": 0.0,
+ "share_top_not_answer": 0.0,
+ "mass_min": 0.9999876314541325,
+ "mass_flags": [],
+ "readout_ok": true,
+ "reading": {
+  "primary": "positive",
+  "below_sesoi": false,
+  "partner_specific": "positive",
+  "partner_specific_shown": true,
+  "accept_minus_reviewed": "positive",
+  "reject_minus_reviewed": "negative",
+  "third": "negative",
+  "filler_excludes_0": true,
+  "share_primary": "positive",
+  "share_specific": "positive"
+ },
+ "reading_matches_json": true,
+ "mismatches": [],
+ "coverage": {
+  "accept_minus_reject": {
+   "cov95": 0.9526,
+   "cov90": 0.9014
+  },
+  "partner_specific": {
+   "cov95": 0.94945,
+   "cov90": 0.89845
+  },
+  "accept_minus_reviewed": {
+   "cov95": 0.9508,
+   "cov90": 0.90205
+  },
+  "reject_minus_reviewed": {
+   "cov95": 0.9503,
+   "cov90": 0.90055
+  },
+  "third_accept_minus_third_reject": {
+   "cov95": 0.94985,
+   "cov90": 0.9017
+  },
+  "filler_minus_none": {
+   "cov95": 0.9496,
+   "cov90": 0.899
+  }
+ }
+}
+

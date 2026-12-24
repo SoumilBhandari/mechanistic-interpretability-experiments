@@ -1,0 +1,44 @@
+src/explore_f1cue.py: OK
+src/explore_e4d.py: OK
+src/explore_e4e.py: OK
+src/explore_e4f.py: OK
+src/explore_e4c.py: OK
+src/explore_e4b.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/analyze_b8p0.py: OK
+src/b8p0_gate.py: OK
+src/task_allocation.py: OK
+src/gpulock.py: OK
+scripts/tci_fixed.py: OK
+scripts/tci_3way.py: OK
+scripts/qr_coverage_w3.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+data/b8p0/wordings_final.json: OK
+data/bank_v5/used_pool_v2.json.gz: OK
+data/bank_v5/final_pools.json: OK
+data/f1cue/lines.json: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7750.75it/s]
+decode check done 161s
+wording 1/17 146s
+wording 2/17 292s
+wording 3/17 437s
+wording 4/17 583s
+wording 5/17 728s
+wording 6/17 874s
+wording 7/17 1020s
+wording 8/17 1166s
+wording 9/17 1312s
+wording 10/17 1458s
+wording 11/17 1604s
+wording 12/17 1750s
+wording 13/17 1895s
+wording 14/17 2041s
+wording 15/17 2187s
+wording 16/17 2333s
+wording 17/17 2478s
+written explore_f1cue_qwen.csv explore_f1cue_qwen.json
