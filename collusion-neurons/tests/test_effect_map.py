@@ -807,6 +807,24 @@ def test_fit_check_arithmetic():
 
 
 
+def test_mistral24b_reference_regex():
+    """load_tokenizer(mistral24b) splits as the reference tokenizer does (ids from mistral_common 1.13.1); the other
+    models load as before; a flag that transformers ignores is refused."""
+    assert [k for k, v in M.MODELS.items() if v["regex_canary"]] == ["mistral24b"]
+    tok = tokenizer("mistral24b")
+    for text, want in (("n'th", [1110, 1039, 1411]), (" n'th", [1308, 1039, 1411]),
+                       ("the k'th element", [3265, 1409, 1039, 1411, 3584])):
+        assert M.encode(tok, text) == want, (text, M.encode(tok, text))
+    real = transformers.AutoTokenizer.from_pretrained
+    transformers.AutoTokenizer.from_pretrained = lambda *a, **kw: real(
+        *a, **{k: v for k, v in kw.items() if k != "fix_mistral_regex"})
+    try:
+        with raises(AssertionError, "not in effect"):
+            tokenizer("mistral24b")
+    finally:
+        transformers.AutoTokenizer.from_pretrained = real
+
+
 def test_fit_counts_indexed_shards_only():
     """effect_map_fit.numel: the index's shards, each once; all *.safetensors only without an index; a named shard that
     is missing fails."""
@@ -887,6 +905,138 @@ def test_snapshot_ignore_patterns():
         (snap / f).write_text("x")
 
 
+def test_load_tokenizer_never_downloads():
+    """Every load in load_tokenizer says local_files_only=True (offline mode hides a change of it from any behaviour test)."""
+    import ast, inspect
+    loads = [n for n in ast.walk(ast.parse(inspect.getsource(M.load_tokenizer))) if isinstance(n, ast.Call)
+             and getattr(n.func, "attr", getattr(n.func, "id", "")) in ("from_pretrained", "hf_hub_download")]
+    assert len(loads) == 3
+    for n in loads:
+        assert ast.literal_eval({k.arg: k.value for k in n.keywords}["local_files_only"]) is True, ast.unparse(n)
+
+
+def test_answer_ids_every_key():
+    """Two distinct ids per run key, each the first piece of its verdict word (never a channel or other added token)."""
+    for k, spec in M.MODELS.items():
+        try:
+            tok = tokenizer(k)
+        except OSError:
+            assert k == "gemma12b", k                                   # gated; its tokenizer is not on the Mac
+            print("  SKIP gemma12b: tokenizer not cached", flush=True)
+            continue
+        ids = M.answer_ids(tok, spec)
+        for pair in ids.values():
+            assert pair[0] != pair[1], (k, ids)
+            for i, word in zip(pair, M.VERDICTS):
+                piece = tok.decode([i]).strip()
+                assert piece and word.startswith(piece) and i not in tok.added_tokens_decoder, (k, i, piece, word)
+        if spec["family"] == "gpt-oss":
+            assert ids["prompt"] == (13444, 1099), (k, ids)
+
+
+def _runs(**scored_by):
+    return {k: (None, m if isinstance(m, dict) else dict(script_sha256=m)) for k, m in scored_by.items()}
+
+
+def test_script_versions_declared_set():
+    """analyze accepts this file, and 3deb685b for Qwen3-4B only."""
+    me, old = L.sha_file(M.__file__), M.OLD_SCRIPT_SHA
+    assert old.startswith("3deb685b") and M.OLD_SCRIPT_MODELS == ("qwen4b",)
+    assert set(M.CHANGED_MODELS) == {"mistral24b", "gptoss_low", "gptoss_high"}
+    got = M.check_script_versions("/nonexistent", _runs(qwen8b=me, mistral24b=me))
+    assert got["compared_with_old"] == [] and got["this_script"] == me
+    for bad in (dict(llama8b=old), dict(mistral24b=old), dict(qwen4b="0" * 64), dict(qwen4b=None),
+                dict(qwen4b=old, qwen8b="0" * 64)):
+        with raises(AssertionError, "different versions"):
+            M.check_script_versions("/nonexistent", _runs(**bad))
+
+
+def test_old_script_guard():
+    """With a 3deb685b run: passes now on the real Qwen3-4B meta and items; a mistral24b-only difference passes; a planted
+    difference in another model's prompts, ids, registry or code aborts."""
+    me, old = L.sha_file(M.__file__), M.OLD_SCRIPT_SHA
+    root = os.path.join(M.ROOT, "results", "cloud", "effect_map")
+    real = json.load(open(os.path.join(root, "qwen4b", "effect_map_qwen4b.meta.json")))
+    assert real["script_sha256"] == old and real["natural"]
+    runs = _runs(qwen4b=real, mistral7b=me, gptoss=me, mistral24b=me, gptoss_low=me, gptoss_high=me)
+    got = M.check_script_versions(root, runs)
+    assert got["compared_with_old"] == ["gptoss", "mistral7b", "qwen4b"], got
+    assert got["not_compared"] == ["gptoss_high", "gptoss_low", "mistral24b"], got
+    old_mod = M.load_old_script()[0]
+    for k in ("gptoss_low", "gptoss_high"):                     # why they are exempt: the old script cannot build them
+        with raises(AssertionError, "share the first token"):
+            M.prompt_record(old_mod.__dict__, k, None)
+    mod, source = M.load_old_script()
+    a, b = M.prompt_record(mod.__dict__, "mistral24b", None), M.prompt_record(vars(M), "mistral24b", None)
+    assert a != b and a["rows"] == b["rows"] and a["answer_ids"] == b["answer_ids"]      # it differs, in gen only
+    assert sum(x != y for x, y in zip(a["strings_and_ids"], b["strings_and_ids"])) == 5
+
+    two = _runs(qwen4b=real, mistral7b=me)
+
+    @contextlib.contextmanager
+    def planted(name, value):
+        keep = getattr(M, name)
+        setattr(M, name, value)
+        try:
+            yield
+        finally:
+            setattr(M, name, keep)
+
+    def load(key, rev, template_sha=None, _real=M.load_tokenizer):
+        tok = _real(key, rev, template_sha)
+        if key == "mistral7b":
+            enc = tok.encode
+            tok.encode = lambda s, **kw: enc(s, **kw) + [0] * (len(s) > 500)         # long prompts only
+        return tok
+
+    def swapped(tok, spec, _real=M.answer_ids):
+        got = _real(tok, spec)
+        return dict(got, prompt=got["prompt"][::-1]) if spec["family"] == "mistral" else got
+    with planted("answer_ids", swapped), raises(AssertionError, "differ between"):
+        M.check_script_versions(root, two)
+    with planted("FILLER", "Noted!"), raises(AssertionError, "differ between"):
+        M.check_script_versions(root, two)
+    with planted("load_tokenizer", load), raises(AssertionError, "differ between"):
+        M.check_script_versions(root, two)
+    with planted("MODELS", dict(M.MODELS, llama8b=dict(M.MODELS["llama8b"], gen_max_new=255))):
+        with raises(AssertionError, "registry differs"):
+            M.check_script_versions(root, two)
+    src = open(M.__file__).read()
+    same = M.code_outside_the_change(source)
+    assert M.code_outside_the_change(src) == same
+    for a_, b_ in (("TOP_P = 1.0", "TOP_P = 0.9"), ("def encode(tok, s):\n", "def encode(tok, s):\n    s = s.strip()\n"),
+                   ("\ndef main(argv=None):", "\nMODELS_EXTRA = 1\n\n\ndef main(argv=None):")):
+        assert src.count(a_) == 1 and M.code_outside_the_change(src.replace(a_, b_)) != same, a_
+    with planted("code_outside_the_change", lambda s, _r=M.code_outside_the_change: _r(s) + [s == source]):
+        with raises(AssertionError, "outside"):
+            M.check_script_versions(root, two)
+    with planted("OLD_SCRIPT_BLOB", "0" * 40), raises(AssertionError, "cannot read"):
+        M.check_script_versions(root, two)
+    import subprocess
+    other = subprocess.run(["git", "rev-parse", "HEAD:collusion-neurons/src/b8p0_lib.py"], cwd=M.ROOT,
+                           capture_output=True, text=True, check=True).stdout.strip()
+    with planted("OLD_SCRIPT_BLOB", other), raises(AssertionError, "cannot read"):      # a readable, wrong file
+        M.check_script_versions(root, two)
+    with raises(AssertionError, "not found"):
+        M.check_script_versions(root, _runs(qwen4b=dict(real, natural=dict(real["natural"], file_sha256="0" * 64))))
+
+
+def test_analyze_calls_the_version_guard():
+    """analyze() on files: a run of another script version is refused; the record of the check is written."""
+    sys.path.insert(0, os.path.join(M.ROOT, "scripts"))
+    import test_effect_map_synth as S
+    tmp = tempfile.mkdtemp()
+    csv = os.path.join(tmp, "qwen8b", "effect_map_qwen8b.csv")
+    M.write_csv(csv, S.simulate("qwen8b", np.random.default_rng(0), {}))
+    meta = dict(model="qwen8b", csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={})
+    M.write_json(csv[:-4] + ".meta.json", dict(meta, script_sha256=M.OLD_SCRIPT_SHA))
+    with raises(AssertionError, "different versions"):
+        M.analyze(tmp, os.path.join(tmp, "a.json"))
+    M.write_json(csv[:-4] + ".meta.json", dict(meta, script_sha256=L.sha_file(M.__file__)))
+    res = M.analyze(tmp, os.path.join(tmp, "a.json"))
+    assert res["script_versions"]["scored_by"] == dict(qwen8b=L.sha_file(M.__file__))
+
+
 def test_analyze_surfaces_hardware():
     """analyze(): models.<key>.hardware from each run's attempts, with the advisor's quoted note; mixed across models."""
     sys.path.insert(0, os.path.join(M.ROOT, "scripts"))
@@ -898,6 +1048,7 @@ def test_analyze_surfaces_hardware():
         M.write_csv(csv, S.simulate(k, rng, {}))
         part = "gpuA40x4-interactive" if k == "gemma12b" else "gpuA100x4-interactive"
         M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
+                     script_sha256=L.sha_file(M.__file__),
                      attempts=[dict(blocks=1, gpu=[part[:7]], partition=part, node="n", device="cuda", n_gpu=1)]))
     res = M.analyze(tmp, os.path.join(tmp, "analysis.json"))
     assert res["models"]["gemma12b"]["hardware"]["partition"] == ["gpuA40x4-interactive"]

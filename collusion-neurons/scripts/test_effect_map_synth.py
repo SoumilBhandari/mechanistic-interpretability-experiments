@@ -290,7 +290,7 @@ def end_to_end(tmp):
         d = os.path.join(tmp, k)
         csv = os.path.join(d, f"effect_map_{k}.csv")
         M.write_csv(csv, simulate(k, rng, drop(0.09) if k in MIXED else {}))
-        M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={}))
+        M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={}, script_sha256=L.sha_file(M.__file__)))
     out = os.path.join(tmp, "analysis.json")
     res = M.analyze(tmp, out)
     assert role_shaped(res["decision"]) and not res["decision"]["provisional"]
@@ -335,7 +335,7 @@ def end_to_end_lenience(tmp):
             f.loc[f.arm.isin(ROLE), "ld"] += shift
             csv = os.path.join(root, k, f"effect_map_{k}.csv")
             M.write_csv(csv, f)
-            M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
+            M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={}, script_sha256=L.sha_file(M.__file__),
                                                        swap_check=swap[k]))
         res = M.analyze(root, os.path.join(root, "analysis.json"))
         d, le = res["decision"], res["decision"]["lenience"]

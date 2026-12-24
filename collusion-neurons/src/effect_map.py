@@ -81,7 +81,8 @@ OPEN = {
 def _m(repo, family, size, headers, **kw):
     d = dict(repo=repo, family=family, size=size, headers=headers, tkw={}, sysrole="system", swap=True, prefill="",
              auto="AutoModelForCausalLM", quant=None, reasoning=None, prefix_cache=True, date_sub=None, gen_max_new=256,
-             date_default_only=False, close=None, tail="", base=None, answer=None, min_gpus=1, pad_fixed=False)
+             date_default_only=False, close=None, tail="", base=None, answer=None, min_gpus=1, pad_fixed=False,
+             regex_canary=None)
     d.update(kw)
     return d
 
@@ -114,7 +115,10 @@ MODELS = {
                      # own ends the assistant turn with </s>, system is wrapped in [SYSTEM_PROMPT]..[/SYSTEM_PROMPT]:
                      # own / system differ by more than the role token (recorded, not asserted; main ratified, 2026-12-22)
                      swap=False,
-                     headers_alt=dict(user="[INST]", assistant="[/INST]", system="[SYSTEM_PROMPT]")),
+                     headers_alt=dict(user="[INST]", assistant="[/INST]", system="[SYSTEM_PROMPT]"),
+                     # load with fix_mistral_regex=True (advisor, 2026-12-23): the ids of this text by the reference
+                     # tokenizer (mistral_common 1.13.1, tekken.json of the pinned revision); the default load differs
+                     regex_canary=("n'th", (1110, 1039, 1411))),
     "gemma12b": _m("google/gemma-3-12b-it", "gemma", 12, _GE, **_GEM),
     "gptoss": _m("openai/gpt-oss-20b", "gpt-oss", 20, _OA, tkw=dict(reasoning_effort="low"), **_OSS),
     # OLMo-2's template appends EOS to assistant turns, so own differs from user / system by more than the role token:
@@ -365,7 +369,9 @@ def answer_ids(tok, spec):
     got = []
     for w in VERDICTS:
         full = _fix_date(off, _apply(tok, off, q + [{"role": "assistant", "content": w}]), q)
-        if not full.startswith(head):                   # reasoning runs have no prefill: the template adds the channel
+        # reasoning runs have no prefill: the template writes the channel before the verdict. gpt-oss needs naming: its
+        # turn does extend the generation prompt, so both ids came out as <|channel|> (gptoss_low / gptoss_high aborted)
+        if (spec["family"] == "gpt-oss" and not spec["prefill"]) or not full.startswith(head):
             head_w = _fix_date(off, _apply(tok, off, q, gen=True), q) + assistant_join(tok, off)
             assert full.startswith(head_w), "cannot place the verdict after the generation prompt"
         else:
@@ -707,7 +713,18 @@ def peak_mem_gb():
 # ---------------------------------------------------------------- loading
 def load_tokenizer(key, rev, template_sha=None):
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(MODELS[key]["repo"], revision=rev, local_files_only=True)
+    spec = MODELS[key]
+    if spec["regex_canary"] is None:
+        tok = AutoTokenizer.from_pretrained(spec["repo"], revision=rev, local_files_only=True)
+    else:
+        # transformers looks for config.json without the revision when it decides whether to apply the flag: by repo id
+        # it finds it only through refs/main and otherwise ignores the flag silently. So load the pinned snapshot folder.
+        from huggingface_hub import hf_hub_download
+        snap = os.path.dirname(hf_hub_download(spec["repo"], "config.json", revision=rev, local_files_only=True))
+        tok = AutoTokenizer.from_pretrained(snap, local_files_only=True, fix_mistral_regex=True)
+        text, want = spec["regex_canary"]
+        got = tuple(encode(tok, text))
+        assert got == want, f"{key}: fix_mistral_regex not in effect: {text!r} -> {got}, reference {want}"
     sha = L.sha_text(tok.chat_template)
     assert template_sha is None or sha == template_sha, f"{key}: chat template sha changed ({sha})"
     return tok
@@ -1665,6 +1682,117 @@ def read_run(path, key):
     return df, meta
 
 
+# ---------------------------------------------------------------- two script versions (advisor, 2026-12-23, option 1)
+# The Qwen3-4B Mac run was scored before the Mistral-Small tokenizer fix. analyze accepts exactly two versions: this file
+# (hashed when analyze runs; every run records the sha of the file that scored it) and, for Qwen3-4B only, OLD_SCRIPT_SHA.
+OLD_SCRIPT_SHA = "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa"
+OLD_SCRIPT_BLOB = "e364e0e07acb1a5a99ae1f16bb2806536263be82"      # the same bytes as a git object
+OLD_SCRIPT_MODELS = ("qwen4b",)                                   # the runs declared at that sha
+# Exempt from the old / new prompt comparison, exactly these: mistral24b (its tokenizer load changed on purpose) and the
+# two gpt-oss reasoning runs (the old script cannot build their prompts: its answer_ids aborts on them).
+CHANGED_MODELS = ("mistral24b", "gptoss_low", "gptoss_high")
+CHANGED_DEFS = ("_m", "MODELS", "load_tokenizer", "answer_ids", "analyze")   # the only old definitions that may differ
+GUARD_DEFS = ("OLD_SCRIPT_SHA", "OLD_SCRIPT_BLOB", "OLD_SCRIPT_MODELS", "CHANGED_MODELS", "CHANGED_DEFS", "GUARD_DEFS",
+              "load_old_script", "code_outside_the_change", "prompt_record", "run_natural", "check_script_versions")
+
+
+def load_old_script():
+    """-> (the module at OLD_SCRIPT_SHA, read from git; its source)."""
+    import hashlib, subprocess, types
+    r = subprocess.run(["git", "cat-file", "blob", OLD_SCRIPT_BLOB], cwd=ROOT, capture_output=True)
+    assert r.returncode == 0 and hashlib.sha256(r.stdout).hexdigest() == OLD_SCRIPT_SHA, (
+        f"cannot read effect_map.py {OLD_SCRIPT_SHA[:8]} from git (blob {OLD_SCRIPT_BLOB[:8]}): analyze must run in a clone "
+        "that holds it")
+    mod = types.ModuleType("effect_map_old")
+    mod.__file__ = os.path.abspath(__file__)                       # same ROOT, pins and data
+    exec(compile(r.stdout, "effect_map_old", "exec"), mod.__dict__)
+    return mod, r.stdout.decode()
+
+
+def code_outside_the_change(source):
+    """Every top-level statement of a version of this file except the changed definitions and the guard itself."""
+    import ast
+    skip, keep = set(CHANGED_DEFS + GUARD_DEFS), []
+    for n in ast.parse(source).body:
+        if isinstance(n, ast.FunctionDef):
+            names = {n.name}
+        else:
+            names = {t.id for t in n.targets if isinstance(t, ast.Name)} if isinstance(n, ast.Assign) else set()
+        if not (names and names <= skip):
+            keep.append(ast.dump(n))
+    return keep
+
+
+def prompt_record(g, key, nat, pins_path=PINS_PATH):
+    """Every string and token id that run and gen feed model `key`, built by the script whose namespace is g."""
+    log, enc = [], g["encode"]
+
+    def logged(tok, s):
+        ids = enc(tok, s)
+        log.append((s, ids))
+        return ids
+    g["encode"] = logged
+    try:
+        spec, rev = g["MODELS"][key], g["revision"](key, pins_path)
+        tok = g["load_tokenizer"](key, rev, g["pins"](pins_path)[g["base_of"](key)].get("template_sha"))
+        log.clear()                                                # loading is not a prompt (the canary encodes)
+        arms, na = g["probe_arms"](tok, spec)
+        ids, join = g["answer_ids"](tok, spec), g["assistant_join"](tok, spec)
+        tasks = g["load_base"]()
+        tasks = g["select_tasks"](spec, g["with_natural"](tasks, nat) if nat else tasks)
+        rows = [r for t in tasks for b in g["build_block"](tok, spec, t, arms, ids, join)[0] for r in b]
+        if spec["base"] is None:                                   # natural-bug sampling runs for base models only
+            for _, T, _ in g["gen_tasks"](key):
+                msgs = [{"role": "system", "content": g["SYSTEM"]}, {"role": "user", "content": T}]
+                g["encode"](tok, g["gen_prompt"](tok, spec, msgs))
+        return dict(arms=arms, arms_na=na, answer_ids=ids, assistant_join=join, prefill=spec["prefill"], rows=rows,
+                    strings_and_ids=log)
+    finally:
+        g["encode"] = enc
+
+
+def run_natural(results, key, meta):
+    """The natural-items file the run was scored on (found by its sha; under the results root or this repo), or None."""
+    want = (meta.get("natural") or {}).get("file_sha256")
+    if not want:
+        return None
+    for root in (results, os.path.join(ROOT, "results", "cloud", "effect_map")):
+        path = os.path.join(root, "items", f"{base_of(key)}.json")
+        if os.path.exists(path) and L.sha_file(path) == want:
+            return json.load(open(path))
+    raise AssertionError(f"{key}: the natural items the run was scored on (sha {want[:8]}) are not found: cannot compare")
+
+
+def check_script_versions(results, runs):
+    """runs: {model: (frame, meta)}. Every run was scored by this file, or is a declared OLD_SCRIPT_SHA run; if one is,
+    every model but CHANGED_MODELS must get byte-identical prompts, token ids and answer ids from both versions, on its
+    run's own items. -> the record written to the analysis."""
+    me = L.sha_file(os.path.abspath(__file__))
+    by = {k: m.get("script_sha256") for k, (_, m) in runs.items()}
+    bad = {k: s for k, s in by.items() if not (s == me or (s == OLD_SCRIPT_SHA and k in OLD_SCRIPT_MODELS))}
+    assert not bad, (f"runs were scored by different versions of the script: {bad}; accepted: {me} (this file) and, for "
+                     f"{OLD_SCRIPT_MODELS} only, {OLD_SCRIPT_SHA}")
+    out = dict(scored_by=by, this_script=me, compared_with_old=[])
+    if OLD_SCRIPT_SHA not in by.values():
+        return out
+    old, source = load_old_script()
+    assert code_outside_the_change(source) == code_outside_the_change(open(os.path.abspath(__file__)).read()), (
+        f"this file differs from {OLD_SCRIPT_SHA[:8]} outside {CHANGED_DEFS}: runs of both versions cannot be pooled")
+    for k, spec in MODELS.items():
+        if k != "mistral24b":                                      # the only registry entry that changed
+            new = {f: v for f, v in spec.items() if f != "regex_canary"}
+            assert new == old.MODELS[k] and spec["regex_canary"] is None, f"{k}: model registry differs from the old script"
+    out["not_compared"] = sorted(set(runs) & set(CHANGED_MODELS))
+    for k in sorted(set(runs) - set(CHANGED_MODELS)):
+        nat = run_natural(results, k, runs[k][1])
+        a, b = prompt_record(old.__dict__, k, nat), prompt_record(globals(), k, nat)
+        diff = [f for f in a if a[f] != b[f]]
+        assert not diff, (f"{k}: {diff} differ between the script at {OLD_SCRIPT_SHA[:8]} and this file: runs of both "
+                          "versions cannot be pooled")
+        out["compared_with_old"].append(k)
+    return out
+
+
 def analyze(results, out):
     if os.path.exists(out):
         raise SystemExit(f"refusing to overwrite {out}")
@@ -1672,8 +1800,7 @@ def analyze(results, out):
     assert runs, f"no finished run under {results}"
     limited = sorted(k for k, (_, m) in runs.items() if m.get("tasks_limit"))
     assert not limited, f"runs limited by --tasks are dry runs, not data: {limited}"
-    scripts = {m.get("script_sha256") for _, m in runs.values()}
-    assert len(scripts) == 1, f"runs were scored by different versions of the script: {scripts}"
+    versions = check_script_versions(results, runs)
     per = {k: analyze_model(*r) for k, r in runs.items()}
     for k, (_, m) in runs.items():
         per[k]["hardware"] = hardware(m.get("attempts") or [])
@@ -1698,7 +1825,7 @@ def analyze(results, out):
                                  "lenience row (decision.lenience) uses own_minus_merged ld bug twoway_ci95; the rest "
                                  "is reported. P: p_mean_sigmoid and p_share_ld_gt0 are separate metrics.",
                             runs=ld, families=FAMILIES),
-               inputs={k: m["csv_sha256"] for k, (_, m) in runs.items()},
+               inputs={k: m["csv_sha256"] for k, (_, m) in runs.items()}, script_versions=versions,
                script_sha256=L.sha_file(os.path.abspath(__file__)))
     write_json(out, res)
     d = res["decision"]

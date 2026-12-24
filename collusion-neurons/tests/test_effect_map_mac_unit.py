@@ -120,6 +120,35 @@ def test_resume_refusals():
             W.check_resume(d, "m", "gen", [], HOST)
 
 
+def test_script_versions():
+    """New units need the current src/effect_map.py; the earlier version is valid for the Qwen3-4B files only."""
+    assert W.SCRIPT_SHA == sha(os.path.join(W.ROOT, "src", "effect_map.py")), "SCRIPT_SHA is stale"
+    assert W.OLD_SCRIPT_SHA.startswith("3deb685b") and W.OLD_SCRIPT_MODELS == ("qwen4b",)
+    for model, made_by, ok in (("qwen4b", W.SCRIPT_SHA, True), ("qwen4b", W.OLD_SCRIPT_SHA, True),
+                               ("olmo7b", W.SCRIPT_SHA, True), ("olmo7b", W.OLD_SCRIPT_SHA, False),
+                               ("qwen4b", "0" * 64, False)):
+        with tempfile.TemporaryDirectory() as d:
+            g = fake_gen(d, model, script=made_by)
+            os.makedirs(os.path.join(d, "items"))
+            it = os.path.join(d, "items", f"{model}.json")
+            json.dump(dict(gen_sha256=sha(g), script_sha256=made_by), open(it, "w"))
+            log = [dict(stage="items", exit=0, output_sha256=sha(it))]
+            for stage in ("items", "run"):
+                if ok:
+                    W.check_inputs(d, model, stage, log, HOST)
+                else:
+                    with raises("not the file of this machine"):
+                        W.check_inputs(d, model, stage, log, HOST)
+            fake_gen(d, model)                                  # a good gen, items of the other version
+            json.dump(dict(gen_sha256=sha(g), script_sha256=made_by), open(it, "w"))
+            log = [dict(stage="items", exit=0, output_sha256=sha(it))]
+            if ok:
+                W.check_inputs(d, model, "run", log, HOST)
+            else:
+                with raises("not the output of this machine's items"):
+                    W.check_inputs(d, model, "run", log, HOST)
+
+
 def test_input_checks():
     with tempfile.TemporaryDirectory() as d:
         g = fake_gen(d, "m")
@@ -134,6 +163,7 @@ def test_input_checks():
         json.dump(dict(gen_sha256=sha(g), script_sha256=W.SCRIPT_SHA), open(it, "w"))
         ok = [dict(stage="items", exit=0, output_sha256=sha(it))]
         W.check_inputs(d, "m", "run", ok, HOST)
+        W.check_inputs(d, "m", "run", ok + [dict(stage="gen", exit=0, output_sha256="0" * 64)], HOST)   # items attempts only
         with raises("not the output of this machine's items"):                 # no successful items attempt here
             W.check_inputs(d, "m", "run", [dict(stage="items", exit=1)], HOST)
         json.dump(dict(gen_sha256="0" * 64, script_sha256=W.SCRIPT_SHA), open(it, "w"))

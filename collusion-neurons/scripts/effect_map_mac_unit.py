@@ -21,7 +21,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "results", "cloud", "effect_map")
 VERSIONS = dict(torch="2.16.0", numpy="2.5.5",                       # the dry run's (queue/done/effect_map_dryrun_mac)
                 transformers="5.8.1", tokenizers="0.22.2", huggingface_hub="1.33.0")   # = cloud/delta/effect_map_job.sh
-SCRIPT_SHA = "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa"
+SCRIPT_SHA = "584ac2ecbdc2e99fc6d86105bcc11b02f678ed2684879a1471f273ae4d5f5021"   # src/effect_map.py, for new units
+# the Qwen3-4B files of 2026-12-23 were made by the version before the Mistral-Small tokenizer fix (advisor, option 1)
+OLD_SCRIPT_SHA, OLD_SCRIPT_MODELS = "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa", ("qwen4b",)
+
+
+def script_ok(made_by, model):
+    return made_by == SCRIPT_SHA or (made_by == OLD_SCRIPT_SHA and model in OLD_SCRIPT_MODELS)
 
 
 def sha_file(path):
@@ -94,14 +100,14 @@ def check_inputs(base, model, stage, log, host):
     gen = os.path.join(base, "gen", f"{model}.jsonl")
     meta = json.load(open(gen[:-6] + ".meta.json"))
     sha = sha_file(gen)
-    if not (meta["sha256"] == sha and meta["script_sha256"] == SCRIPT_SHA and meta["info"]["device"] == "mps"
+    if not (meta["sha256"] == sha and script_ok(meta["script_sha256"], model) and meta["info"]["device"] == "mps"
             and meta["info"]["host"] == host):
         die(f"{gen}: not the file of this machine's gen (sha, script or device/host differ)")
     if stage == "run":
         path = os.path.join(base, "items", f"{model}.json")
         nat = json.load(open(path))
         made = [a.get("output_sha256") for a in log if a["stage"] == "items" and a.get("exit") == 0]
-        if not (made and made[-1] == sha_file(path) and nat["gen_sha256"] == sha and nat["script_sha256"] == SCRIPT_SHA):
+        if not (made and made[-1] == sha_file(path) and nat["gen_sha256"] == sha and script_ok(nat["script_sha256"], model)):
             die(f"{path}: not the output of this machine's items step on {gen}")
 
 
