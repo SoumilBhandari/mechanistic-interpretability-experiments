@@ -18,6 +18,7 @@ import explore_e4b as B
 import explore_e4c as C
 import explore_e4d as D
 import explore_e4e as X
+from _spec_lookup import find_spec
 import tci_3way as T3
 import tci_fixed as T2
 from test_explore_e4b import FIXTURE, ITEMS, TOKS, fires, tiny
@@ -378,8 +379,7 @@ def test_score_end_to_end_atomic_and_prints_no_ld():
 
 def test_held_spec_pins_and_no_private_paths():
     """The spec (in held/, or wherever main has moved it) pins the files now on disk, and every module the job loads."""
-    path = next(p for d in ("held", "pending", "running", "done", "failed")
-                if os.path.exists(p := os.path.join(ROOT, "queue", d, "explore_e4e_llama.json")))
+    path = find_spec("explore_e4e_llama")
     spec = json.load(open(path))
     pins = dict((rel, h) for h, rel in re.findall(r'echo "([0-9a-f]{64})  ([^"]+)"', spec["cmd"]))
     assert all(L.sha_file(os.path.join(ROOT, rel)) == h for rel, h in pins.items())

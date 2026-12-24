@@ -18,6 +18,7 @@ import explore_e4c as C
 import explore_e4d as D
 import explore_e4e as X
 import explore_e4f as F
+from _spec_lookup import find_spec
 from test_explore_e4b import FIXTURE, ITEMS, TOKS, fires, tiny
 
 FILLERS = X.load_fillers()
@@ -343,7 +344,7 @@ def test_llama_sample_job_end_to_end():
 
 def test_sample_spec_pins():
     import runner
-    path = os.path.join(ROOT, "queue", "held", "explore_e4f_llama_sample.json")
+    path = find_spec("explore_e4f_llama_sample")
     j = json.load(open(path))
     pins = runner.pinned_files(j["cmd"])
     for f in ("src/explore_e4f.py", "src/explore_e4e.py", "src/explore_e4d.py", "results/explore_e4e_llama.csv",

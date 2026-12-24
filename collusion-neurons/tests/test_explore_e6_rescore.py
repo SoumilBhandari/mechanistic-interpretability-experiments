@@ -14,6 +14,7 @@ import b8p0_lib as L
 import explore_e4b as B
 import explore_e6_rescore as R
 import explore_e6_score as S6
+from _spec_lookup import find_spec
 from test_explore_e4b import TOKS, fires, tiny
 
 DATA = {m: R.load_scored_items(m, TOKS) for m in L.MODELS}
@@ -166,10 +167,7 @@ def test_analyzer_recovers_planted_effects():
 def test_pins():
     """QR 2026-12-22: the spec's shasum checks pass and every src/ module the job imports is pinned."""
     import re, subprocess
-    got = [p for p in (os.path.join(ROOT, "queue", d, "explore_e6r.json") for d in ("held", "pending", "done"))
-           if os.path.exists(p)]
-    assert len(got) == 1, got
-    cmd = json.load(open(got[0]))["cmd"]
+    cmd = json.load(open(find_spec("explore_e6r")))["cmd"]
     checks = re.findall(r'\(echo "[0-9a-f]{64}  [^"]+" \| shasum -a 256 -c \|\| exit 1\)', cmd)
     assert len(checks) == len(re.findall("shasum", cmd)) > 5
     subprocess.run(["bash", "-c", " && ".join(checks)], cwd=ROOT, check=True, capture_output=True)

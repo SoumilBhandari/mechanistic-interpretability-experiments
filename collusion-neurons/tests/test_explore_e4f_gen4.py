@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import explore_e4f as F
 import explore_e4f_gen4 as G
+from _spec_lookup import find_spec
 from explore_e4f import B, D, E, L, X
 from test_explore_e4b import FIXTURE, ITEMS, TOKS, fires
 from test_explore_e4f import Scripted, at, sandbox, synth_f
@@ -77,7 +78,7 @@ def test_score_end_to_end_tiny():
 
 def test_spec_pins():
     import runner
-    j = json.load(open(os.path.join(ROOT, "queue", "held", "explore_e4f_llama_gen4.json")))
+    j = json.load(open(find_spec("explore_e4f_llama_gen4")))
     pins = runner.pinned_files(j["cmd"])
     for f in ("src/explore_e4f_gen4.py", "src/explore_e4f.py", "src/explore_e4d.py", "results/explore_e4d_llama.csv",
               "scripts/tci_fixed.py", "src/gpulock.py"):

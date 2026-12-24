@@ -9,6 +9,8 @@ import contextlib, copy, io, json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+from _spec_lookup import find_spec
 import p1_reimpl_compare as CMP
 import p1_mark_control as MC
 
@@ -359,7 +361,7 @@ PASS_LINE("(h1) headline sidecar carries the 8B sham and wiring status (the read
 
 # ---------------------------------------------------------------- specs
 def spec(name):
-    with open(f"{ROOT}/queue/held/{name}.json") as fh:
+    with open(find_spec(name)) as fh:
         return json.load(fh)
 
 

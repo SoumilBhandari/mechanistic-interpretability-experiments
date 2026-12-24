@@ -20,6 +20,7 @@ import explore_e7b as B7
 import explore_e7c as S7c
 import explore_e7d as S7d
 import explore_e7e as S
+from _spec_lookup import find_spec
 from test_explore_e14 import stub_items
 from test_explore_e7b import Base
 from test_explore_e7d import items
@@ -303,7 +304,7 @@ class Records(unittest.TestCase):
     def test_card_and_spec_carry_no_categorical_wording(self):
         s = open(os.path.join(ROOT, "EXPLORE_CARDS.md")).read()
         sec = re.search(r"(?ms)^## E7e:.*?(?=^## |\Z)", s).group(0).lower()
-        spec = open(os.path.join(ROOT, "queue", "held", "explore_e7e_qwen.json")).read().lower()
+        spec = open(find_spec("explore_e7e_qwen")).read().lower()
         note = open(os.path.join(ROOT, "results", "feasibility", "explore_e7e.md")).read().lower()
         for text in (sec, spec, note):
             for word in ("necess", "suffic", "papers/"):

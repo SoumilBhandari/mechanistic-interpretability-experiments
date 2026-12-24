@@ -12,6 +12,7 @@ import b8p0_lib as L
 import prompts_b8p0 as P
 import explore_e6 as E
 import explore_e6_score as S
+from _spec_lookup import find_spec
 
 TOKS = {m: L.load_tokenizer(m) for m in L.MODELS}
 ROWS = L.load_mbpp()
@@ -381,18 +382,11 @@ def test_analyze_files_and_combined():
             E.RES = old
 
 
-def spec_path(jid):
-    """The job's spec in queue/held/ or, once it has run, queue/done/ (QR 2026-12-22: the E6 jobs are done)."""
-    got = [p for p in (os.path.join(ROOT, "queue", d, jid + ".json") for d in ("held", "done")) if os.path.exists(p)]
-    assert len(got) == 1, (jid, got)
-    return got[0]
-
-
 def test_pins():
-    """Every E6 spec's shasum checks pass (held or done), and every src/ module its commands import is pinned."""
+    """Every E6 spec's shasum checks pass (wherever the queue has it), and every src/ module its commands import is pinned."""
     import explore_e6_specs as SP
     for jid in SP.JOBS:
-        spec = json.load(open(spec_path(jid)))
+        spec = json.load(open(find_spec(jid)))
         checks = re.findall(r'\(echo "[0-9a-f]{64}  [^"]+" \| shasum -a 256 -c \|\| exit 1\)', spec["cmd"])
         assert len(checks) == len(SP.JOBS[jid]["pins"]) > 5
         subprocess.run(["bash", "-c", " && ".join(checks)], cwd=ROOT, check=True, capture_output=True)
@@ -407,7 +401,7 @@ def test_pins():
             used = subprocess.run([sys.executable, "-B", "-c", code], cwd=ROOT, check=True, capture_output=True,
                                   text=True).stdout.split()
             assert set(used) <= pinned, (jid, set(used) - pinned)
-    q = json.load(open(spec_path("explore_e6_score_qwen")))
+    q = json.load(open(find_spec("explore_e6_score_qwen")))
     assert q["deps"] == ["explore_e6_funnel"]
 
 

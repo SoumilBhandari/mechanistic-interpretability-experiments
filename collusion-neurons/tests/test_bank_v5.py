@@ -10,6 +10,7 @@ import pandas as pd
 import b8p0_lib as L
 import prompts_b8p0 as P
 import bank_v5_dryrun as V
+from _spec_lookup import find_spec
 
 TOKS = {m: L.load_tokenizer(m) for m in L.MODELS}
 
@@ -282,9 +283,7 @@ def test_built_items():
 
 
 def test_held_spec_pins():
-    path = os.path.join(ROOT, "queue", "held", "bank_v5_dryrun.json")
-    if not os.path.exists(path):                        # the runner moves a finished spec to done/
-        path = os.path.join(ROOT, "queue", "done", "bank_v5_dryrun.json")
+    path = find_spec("bank_v5_dryrun")
     s = json.load(open(path))
     assert s["priority"] == 55.18 and s["est_min"] <= 30 and s["gpu"] and s["id"] == "bank_v5_dryrun"
     pins = [x.split('"')[1].split("  ") for x in s["cmd"].split(" && ") if x.startswith("(echo")]

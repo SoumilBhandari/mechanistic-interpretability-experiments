@@ -11,6 +11,7 @@ import b8p0_lib as L
 import bank_v5_dryrun as V
 import bank_v5_stability as S
 import bank_v5_calib as K
+from _spec_lookup import find_spec
 
 TOK = L.load_tokenizer("qwen")
 IDS = L.token_ids(TOK, "qwen")
@@ -178,7 +179,7 @@ def test_score_end_to_end_tiny_model():
 
 
 def test_held_spec_pins():
-    path = os.path.join(ROOT, "queue", "held", "bank_v5_calib_qwen.json")
+    path = find_spec("bank_v5_calib_qwen")
     j = json.load(open(path))
     assert j["id"] == "bank_v5_calib_qwen" and j["priority"] == 55.13 and j["gpu"] is True
     pins = re.findall(r'"([0-9a-f]{64})  ([^"\\]+)"', j["cmd"])
