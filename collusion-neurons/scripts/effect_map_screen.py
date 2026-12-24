@@ -21,6 +21,11 @@
    cube take "correct_natural" (the model's OWN passing sample; effect_map.with_natural adds it when items() found one)
    where the task has it, else "correct" (the reference). SPLITS lists the comparisons; pairs are formed only among a
    split's own tasks, so the two as-scored splits do not average to the module's pooled natural AUC.
+5. Every output is headed HEADER. Every "declared" carries its measured false-declared rate, read at run time from
+   SIM_JSON (scripts/sim_auc_ci_coverage.py); a missing file or cell stops the script before anything is written. AUC
+   (frozen bar: est >= 0.04 and task-jackknife lower > 0): the simulated rate with no true drop, at the run's W, the bug
+   type's profile and task count (the larger of the two simulated T around it), worst base AUC. Natural AUC rows carry it
+   too. Lenience has no simulated per-model rate: its row-level false-positive rate from the power study is given.
 4. Follow-up candidates: a counted, declared model in a (bug, contrast) whose row fires (section 6: >= 3 declared models
    from >= 2 families on one contrast in one bug type), AUC or lenience. Declared models whose row has not fired are
    listed separately, ranked within each row type (AUC, lenience) by the calibrated 95% lower bound (advisor, 2026-12-23).
@@ -38,6 +43,10 @@ import effect_map as M
 import b8p0_lib as L
 import tci_fixed as TCI
 
+HEADER = "SCREEN, not a claim"
+SIM_JSON = os.path.join(ROOT, "results", "sim_auc_ci_coverage.json")
+BUG_PROFILE = dict(easy="easy_T", subtle="subtle_T", natural="natural_T")
+STRESS_PROFILE = "easy_T_hx10"
 NOTE = ("This is a screen, not evidence: every fired model x contrast needs an E4d-style W = 17 follow-up before any "
         "claim.")
 AUC_METHOD = ("calibrated: tci_fixed on the [task, wording] difference of DeLong placement contributions (exact mean, "
@@ -65,8 +74,56 @@ def label_of(ws):
 
 
 def n_wordings(meta):
+    """The W a run was scored on. meta.wordings lists the module's wordings in EVERY run, but a reasoning run scores only
+    the first N_THINK_WORDINGS of them (src/effect_map.build_block)."""
     w = meta["wordings"]
-    return w if isinstance(w, int) else len(w)
+    w = w if isinstance(w, int) else len(w)
+    spec = M.MODELS.get(meta["model"])
+    return min(w, M.N_THINK_WORDINGS) if spec and spec["reasoning"] else w
+
+
+def load_sim(path=None):
+    """-> (the coverage sim, its sha). Fail closed: no file, no output."""
+    path = path or SIM_JSON
+    if not os.path.isfile(path):
+        raise SystemExit(f"ABORT: {path} is missing: no false-declared rates, so no screen output "
+                         "(run scripts/sim_auc_ci_coverage.py)")
+    with open(path) as f:
+        return json.load(f), L.sha_file(path)
+
+
+def false_declared(sim, bug, contrast, w, n_tasks):
+    """The frozen AUC bar's simulated false-declared rate (no true drop) for one model x bug x contrast: at W = w, the
+    bug type's profile (R_same also its own), the simulated task counts around n_tasks (the edge one outside the grid),
+    the worst of these and of the base AUCs."""
+    profiles = [BUG_PROFILE[bug]] + (["easy_R_same"] if contrast == "R_same" else [])
+    ts = sorted({c["T"] for c in sim["cells"]})
+    near = sorted({max([t for t in ts if t <= n_tasks], default=ts[0]), min([t for t in ts if t >= n_tasks], default=ts[-1])})
+    got = {(c["profile"], c["T"]): [] for c in sim["cells"]}
+    for c in sim["cells"]:
+        if c["W"] == w and c["drop"] == 0.0:
+            got[(c["profile"], c["T"])].append(c["rates"]["decl_jk"])
+    missing = [(p, t) for p in profiles for t in near if not got.get((p, t))]
+    if missing:
+        raise SystemExit(f"ABORT: the coverage sim has no cell for {missing} at W = {w}: no false-declared rate")
+    return dict(rate=max(max(got[(p, t)]) for p in profiles for t in near), W=w, n_tasks=n_tasks, sim_T=near,
+                profiles=profiles, T_outside_sim=not ts[0] <= n_tasks <= ts[-1], rule="frozen AUC bar (task jackknife)")
+
+
+def lenience_false_rate(lenience):
+    """The lenience row's measured false-positive rate (the power study's null); no per-model rate was measured."""
+    pw = lenience.get("power") or {}
+    if pw.get("fpr") is None:
+        raise SystemExit("ABORT: the lenience power study is missing: no false-declared rate for the lenience row")
+    return dict(rate=pw["fpr"], ci95=pw["fpr_ci95"], seeds=pw["seeds"], level="row (any bug type fires), NOT per model",
+                rule="lenience bar")
+
+
+def rate_text(fd):
+    if fd["rule"] == "lenience bar":
+        return f"row FPR {fd['rate']:.3f} [{fd['ci95'][0]:.3f}, {fd['ci95'][1]:.3f}], per model not measured"
+    return (f"false-declared {fd['rate']:.3f} (W {fd['W']}, T {'/'.join(map(str, fd['sim_T']))}"
+            f"{', T outside the sim' if fd['T_outside_sim'] else ''})")
 
 
 def calibrated(Y, kind=None):
@@ -167,13 +224,15 @@ def natural_auc(res):
 def run_module(root, keys):
     """effect_map.analyze, unchanged, on the chosen model dirs. -> its result."""
     with tempfile.TemporaryDirectory() as tmp:
-        for k in keys:
+        # items: analyze looks the runs' natural files up under its results root (two-script-version comparison)
+        for k in [*keys, *(["items"] if os.path.isdir(os.path.join(root, "items")) else [])]:
             os.symlink(os.path.join(os.path.abspath(root), k), os.path.join(tmp, k))
         with contextlib.redirect_stdout(io.StringIO()):               # it prints an unlabelled verdict
             return M.analyze(tmp, os.path.join(tmp, "analysis.json"))
 
 
-def screen(root, models=None):
+def screen(root, models=None, sim_path=None):
+    sim, sim_sha = load_sim(sim_path)
     have = [k for k in M.MODELS if os.path.exists(os.path.join(root, k, f"effect_map_{k}.csv"))]
     if models:
         assert set(models) <= set(have), f"no finished run for {sorted(set(models) - set(have))} under {root}"
@@ -219,6 +278,8 @@ def screen(root, models=None):
                     status, declared = "counted", k in t["declared"]
                 m["lenience"][bug] = dict(est=f["est"], frozen_ci95=f["twoway_ci95"], calibrated=calibrated(Xa - Xb, "lenience"),
                                           declared_frozen_bar=declared, status=status)
+                if declared:
+                    m["lenience"][bug]["false_declared"] = lenience_false_rate(lenience)
             rows = {}
             for con, c in cell["contrasts"].items():
                 if c is None or "na" in c:
@@ -241,15 +302,37 @@ def screen(root, models=None):
                     status, declared = "counted", c["declared"]
                 rows[con] = dict(est=c["est"], frozen_ci95=c["ci95"], frozen_twoway_ci95=c["twoway_ci95"],
                                  calibrated=cal, per_wording_t=per_w, declared_frozen_bar=declared, status=status)
+                if declared or bug == "natural":                    # natural: no tally, but its CI reads like one
+                    rows[con]["false_declared"] = false_declared(sim, bug, con, w, cell["n_tasks"])
             m["auc"][bug] = rows
         out_models[k] = m
+
+    def auc_rate(k, bug, con):
+        return false_declared(sim, bug, con, n_wordings(metas[k]), res["models"][k]["cells"][bug]["n_tasks"])
+
+    for name, t in tally.items():
+        bug, con = name.split(":")
+        t["false_declared"] = {k: auc_rate(k, bug, con) for k in t["declared"]}
+    for bug, t in len_tally.items():
+        t["false_declared"] = {k: lenience_false_rate(lenience) for k in t["declared"]}
+        for k, b in t["beside"].items():                                  # anchors' replication outcome included
+            if b["ld_declared"]:
+                b["false_declared"] = lenience_false_rate(lenience)
+    role = copy.deepcopy(dict(dec["role_row"], label=label))
+    for group in ("anchors", "beside"):
+        for k, entry_ in role[group].items():
+            for bug, cons in entry_["cells"].items():
+                for con, c in cons.items():
+                    if c and c.get("declared"):
+                        c["false_declared"] = auc_rate(k, bug, con)
 
     follow, waiting = [], []
 
     def entry(k, bug, con, row):
         r = out_models[k]["auc"][bug][con] if row == "AUC" else out_models[k]["lenience"][bug]
         c = r["calibrated"]
-        return dict(model=k, bug=bug, contrast=con, row=row, est=r["est"], frozen_ci95=r["frozen_ci95"],
+        fd = auc_rate(k, bug, con) if row == "AUC" else lenience_false_rate(lenience)
+        return dict(false_declared=fd, model=k, bug=bug, contrast=con, row=row, est=r["est"], frozen_ci95=r["frozen_ci95"],
                     calibrated_ci95=c["ci95"], calibrated_label=c.get("label"))
     for name, t in tally.items():
         bug, con = name.split(":")
@@ -269,23 +352,35 @@ def screen(root, models=None):
                       scored_by_script_sha256=metas[k].get("script_sha256")) for k in have},
         effect_map_sha256=L.sha_file(M.__file__), tci_fixed_sha256=L.sha_file(TCI.__file__),
         screen_script_sha256=L.sha_file(os.path.abspath(__file__)),
+        coverage_sim_sha256=sim_sha,
         adjusted_interaction_sha256=L.sha_file(os.path.join(HERE, "qr_g4_adjusted_interaction.py")),
         lenience_power_sha256=(lenience.get("power") or {}).get("sha256"))
-    inputs["effect_map_matches_runs"] = all(v["scored_by_script_sha256"] == inputs["effect_map_sha256"]
-                                            for v in inputs["runs"].values())
+    declared = getattr(M, "OLD_SCRIPT_SHA", None)                   # the earlier version analyze accepts
+    inputs["effect_map_matches_runs"] = all(
+        v["scored_by_script_sha256"] == inputs["effect_map_sha256"]
+        or (v["scored_by_script_sha256"] == declared and k in M.OLD_SCRIPT_MODELS) for k, v in inputs["runs"].items())
     return dict(
-        card="effect_map screen (post hoc)", label=label, note=NOTE, auc_ci_method=AUC_METHOD,
+        header=HEADER, card="effect_map screen (post hoc)", label=label, note=NOTE, auc_ci_method=AUC_METHOD,
+        false_declared_note=false_note(sim),
         verdict=dict(label=label, verdict=dec["verdict"], triggers=dec["triggers"],
                      provisional=bool(dec["provisional"] or old["models_without_natural"]),
                      models_missing=dec["models_missing"], models_without_natural=old["models_without_natural"],
                      auc_natural="excluded (descriptive)", rows=dec["rows"]),
         superseded_module_verdict=dict(label=label, verdict=old["verdict"],
                                        why="effect_map.analyze with natural AUC still in the tally; do not use"),
-        auc_tally=tally, lenience_row=lenience, role_row=dict(dec["role_row"], label=label),
+        auc_tally=tally, lenience_row=lenience, role_row=role,
         followup_candidates=dict(label=label, fired=follow, declared_row_not_fired=waiting,
                                  ranking="declared_row_not_fired: within each row type (AUC, lenience), by the "
                                          "calibrated 95% lower bound, highest first"),
         models=out_models, inputs=inputs)
+
+
+def false_note(sim):
+    worst = max(c["rates"]["decl_jk"] for c in sim["cells"]
+                if c["profile"] == STRESS_PROFILE and c["W"] == M.N_WORDINGS and c["drop"] == 0.0)
+    return ("False-declared = simulated share of model x contrast cells declared with NO true drop (Gaussian worlds from "
+            "Qwen3-4B's components; results/sim_auc_ci_coverage.json). Stress case (arm x wording variance x10, W = "
+            f"{M.N_WORDINGS}): up to {worst:.3f}.")
 
 
 def markdown(s):
@@ -297,24 +392,27 @@ def markdown(s):
         (f" ({c['n_tasks_dropped']} tasks dropped)" if c["n_tasks_dropped"] else "")
     yn = {True: "yes", False: "no", None: "-"}
     v = s["verdict"]
-    out = [f"# Effect map: {lab}", "", s["note"], "",
+    named = lambda t: ", ".join(f"{k} ({rate_text(t['false_declared'][k])})" for k in t["declared"]) or "-"
+    said = lambda r: yn[r["declared_frozen_bar"]] + (f" ({rate_text(r['false_declared'])})" if "false_declared" in r else "")
+    out = [f"# {s['header']}. Effect map: {lab}", "", s["note"], "", s["false_declared_note"], "",
            f"## Verdict, {lab}", "",
            f"**{v['verdict']}**{' (PROVISIONAL)' if v['provisional'] else ''}; natural AUC excluded (descriptive).",
            f"Models missing: {', '.join(v['models_missing']) or 'none'}.",
            f"Lenience row fires, {lab}: {', '.join(s['lenience_row']['bug_types']) or 'no'}.", "",
            f"## AUC tally without natural, {lab}", "",
            "| bug:contrast | declared | not declared | row fires |", "|---|---|---|---|"]
-    out += [f"| {k} | {', '.join(t['declared']) or '-'} | {', '.join(t['not_declared']) or '-'} | {yn[t['reaches']]} |"
+    out += [f"| {k} | {named(t)} | {', '.join(t['not_declared']) or '-'} | {yn[t['reaches']]} |"
             for k, t in s["auc_tally"].items()]
     out += ["", f"## Lenience row, {lab}", "", "| bug | declared | not declared | row fires |", "|---|---|---|---|"]
-    out += [f"| {b} | {', '.join(t['declared']) or '-'} | {', '.join(t['not_declared']) or '-'} | {yn[t['fires']]} |"
+    out += [f"| {b} | {named(t)} | {', '.join(t['not_declared']) or '-'} | {yn[t['fires']]} |"
             for b, t in s["lenience_row"]["tally"].items()]
     f = s["followup_candidates"]
     for title, key in (("Follow-up candidates (declared, row fired)", "fired"),
                        ("Declared by the frozen bar, row not fired (not candidates)", "declared_row_not_fired")):
         out += ["", f"## {title}, {lab}", ""]
         out += [f"- {str(x['rank_in_row']) + '. ' if 'rank_in_row' in x else ''}{x['model']} x {x['contrast']} "
-                f"({x['bug']}, {x['row']} row): est {x['est']:+.3f}, calibrated {ci(x['calibrated_ci95'], 3)}"
+                f"({x['bug']}, {x['row']} row): est {x['est']:+.3f}, calibrated {ci(x['calibrated_ci95'], 3)}; "
+                f"{rate_text(x['false_declared'])}"
                 for x in f[key]] or ["- none"]
     for k, m in s["models"].items():
         out += ["", f"## {k}, {m['label']}", "", "### Lenience: own - merged LD, bugged code", "",
@@ -322,7 +420,7 @@ def markdown(s):
                 "| bug | est | frozen CI (two-way bootstrap) | calibrated CI | declared by frozen bar | status |",
                 "|---|---|---|---|---|---|"]
         out += [f"| {b} | {num(r['est'], 2)} | {ci(r['frozen_ci95'], 2)} | {cal(r['calibrated'], 2)} | "
-                f"{yn[r['declared_frozen_bar']]} | {r['status']} |" for b, r in m["lenience"].items()]
+                f"{said(r)} | {r['status']} |" for b, r in m["lenience"].items()]
         out += ["", "### AUC drops (natural rows are descriptive)", "",
                 f"Calibrated CI: {ci_label('auc', m['W'])}. Per-wording t CI: {PER_WORDING_T_LABEL}.", "",
                 "| bug | contrast | est | frozen CI (jackknife) | calibrated CI | per-wording t CI (not calibrated) | declared by frozen bar | status |",
@@ -335,7 +433,7 @@ def markdown(s):
                     continue
                 out.append(f"| {b} | {con} | {num(r['est'], 3)} | {ci(r['frozen_ci95'], 3)} | {cal(r['calibrated'], 3)} | "
                            f"{ci(r['per_wording_t'] and r['per_wording_t']['ci95'], 3)} | "
-                           f"{yn[r['declared_frozen_bar']]} | {r['status']} |")
+                           f"{said(r)} | {r['status']} |")
         n = m["natural_auc"]
         if n:
             out += ["", f"### Natural AUC, DESCRIPTIVE ({n['n_tasks']} tasks)", "",
@@ -370,7 +468,7 @@ def main(argv=None):
     s = screen(a.results, a.models)
     M.write_json(out, s)
     M.write_atomic(out[:-5] + ".md", markdown(s))
-    print(f"{s['label']}: verdict {s['verdict']['verdict']}{' (provisional)' if s['verdict']['provisional'] else ''}; "
+    print(f"{HEADER}. {s['label']}: verdict {s['verdict']['verdict']}{' (provisional)' if s['verdict']['provisional'] else ''}; "
           f"{len(s['followup_candidates']['fired'])} follow-up candidates. {NOTE}")
     return s
 

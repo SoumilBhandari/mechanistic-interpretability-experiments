@@ -174,6 +174,108 @@ def test_natural_split_by_correct_version():
     assert not any(k.startswith("natural:") for k in s["auc_tally"])
 
 
+def fake_sim():
+    """Every cell's rate is a distinct number: profile + T + W, worst at auc0 0.75."""
+    profiles = ("easy_T", "subtle_T", "natural_T", "easy_R_same", "easy_T_hx10")
+    cells = [dict(profile=p, T=t, W=w, auc0=a, drop=d, rates=dict(decl_jk=(i + 1) / 10 + t / 10 ** 4 + w / 10 ** 6
+                                                                  + (1e-7 if a == 0.75 else 0) + (0.05 if d else 0)))
+             for i, p in enumerate(profiles) for t in (47, 60, 81) for w in (2, 3) for a in (0.5, 0.75) for d in (0.0, 0.05)]
+    return dict(cells=cells)
+
+
+def rate(i, t, w=3):
+    return i / 10 + t / 10 ** 4 + w / 10 ** 6 + 1e-7
+
+
+def test_false_declared_lookup():
+    sim = fake_sim()
+    close = lambda a, b: abs(a - b) < 1e-12
+    r = S.false_declared(sim, "natural", "T", 3, 70)                    # between 60 and 81: the larger of the two
+    assert r["sim_T"] == [60, 81] and close(r["rate"], rate(3, 81)) and not r["T_outside_sim"]
+    assert S.false_declared(sim, "easy", "T", 3, 81)["sim_T"] == [81] and close(S.false_declared(sim, "easy", "T", 2, 81)["rate"], rate(1, 81, 2))
+    assert close(S.false_declared(sim, "subtle", "L", 3, 47)["rate"], rate(2, 47))
+    assert close(S.false_declared(sim, "easy", "R_same", 3, 60)["rate"], rate(4, 60))          # its own profile too
+    lo, hi = S.false_declared(sim, "easy", "T", 3, 10), S.false_declared(sim, "easy", "T", 3, 500)
+    assert lo["sim_T"] == [47] and hi["sim_T"] == [81] and lo["T_outside_sim"] and hi["T_outside_sim"]
+    for bad in (dict(w=5), dict(w=3, bug="natural", drop_profile="natural_T")):
+        cells = [c for c in sim["cells"] if c["profile"] != bad.get("drop_profile")]
+        try:
+            S.false_declared(dict(cells=cells), bad.get("bug", "easy"), "T", bad["w"], 81)
+        except SystemExit as e:
+            assert "no cell" in str(e)
+        else:
+            raise AssertionError("a missing cell was accepted")
+
+
+def test_header_and_rate_on_every_declared():
+    root = planted(("easy", "natural"), shift=4.0)
+    s = S.screen(root)
+    sim = json.load(open(S.SIM_JSON))
+    assert s["header"] == "SCREEN, not a claim" and s["inputs"]["coverage_sim_sha256"] == L.sha_file(S.SIM_JSON)
+
+    def walk(x):                                                        # every "declared" carries a rate
+        if isinstance(x, dict):
+            d = x.get("declared")
+            if isinstance(d, list):
+                assert set(x["false_declared"]) == set(d), x
+            elif d is True or x.get("declared_frozen_bar") is True or x.get("ld_declared") is True:
+                assert x["false_declared"]["rate"] >= 0, x
+            for y in x.values():
+                walk(y)
+        elif isinstance(x, list):
+            for y in x:
+                walk(y)
+    walk({k: s[k] for k in ("auc_tally", "lenience_row", "role_row", "followup_candidates", "models")})
+    assert all("false_declared" in x for x in s["followup_candidates"]["fired"]) and s["followup_candidates"]["fired"]
+    for x in s["followup_candidates"]["fired"] + s["followup_candidates"]["declared_row_not_fired"]:
+        assert x["false_declared"]["rule"] == ("lenience bar" if x["row"] == "lenience" else "frozen AUC bar (task jackknife)")
+    role = [c for g in ("anchors", "beside") for e in s["role_row"][g].values() for cs in e["cells"].values()
+            for c in cs.values() if c]
+    assert role and all(("false_declared" in c) == bool(c.get("declared")) for c in role)
+    stress = max(c["rates"]["decl_jk"] for c in sim["cells"]
+                 if c["profile"] == "easy_T_hx10" and c["W"] == 3 and c["drop"] == 0)
+    assert s["false_declared_note"].endswith(f"up to {stress:.3f}.")
+    assert S.false_note(fake_sim()).endswith(f"up to {rate(5, 81):.3f}.")
+    table = [l.split("|") for l in S.markdown(s).splitlines() if l.startswith(("| easy:", "| subtle:"))]
+    for cells in table:
+        t = s["auc_tally"][cells[1].strip()]
+        assert (cells[2].strip() == "-") == (not t["declared"]) and all(k in cells[2] for k in t["declared"]), cells
+    assert any(c[2].strip() == "-" for c in table) and any("false-declared" in c[2] for c in table)
+    # exact values from the file: n = 70 tasks, W = 3
+    want = {b: max(c["rates"]["decl_jk"] for c in sim["cells"] if c["profile"] == p and c["T"] in (60, 81)
+                   and c["W"] == 3 and c["drop"] == 0) for b, p in S.BUG_PROFILE.items()}
+    m = s["models"]["qwen4b"]["auc"]
+    assert m["easy"]["T"]["false_declared"]["rate"] == want["easy"]
+    for con in ("T", "R", "R_same", "L", "S"):                          # natural: every AUC row, declared or not
+        assert m["natural"][con]["false_declared"]["rate"] >= want["natural"]
+    assert m["natural"]["T"]["false_declared"]["rate"] == want["natural"] > want["easy"]
+    assert s["models"]["qwen4b"]["lenience"]["easy"]["false_declared"]["level"].startswith("row")
+    md = S.markdown(s)
+    assert md.startswith("# SCREEN, not a claim.") and f"false-declared {want['easy']:.3f} (W 3, T 60/81)" in md
+    assert f"false-declared {want['natural']:.3f}" in md and "per model not measured" in md and "Stress case" in md
+    for line in md.splitlines():
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if line.startswith("- ") and " row): est " in line:
+            assert "false-declared" in line or "row FPR" in line, line
+        if len(cells) >= 2 and line.startswith("| ") and ":" in cells[0] and cells[1] != "-":      # AUC tally rows
+            assert cells[1].count("false-declared") == cells[1].count("("+"false"), line
+        assert not any(c == "yes" for c in cells[-3:-1]) or len(cells) == 4, line                  # no bare "yes"
+
+
+def test_fails_closed_without_the_sim():
+    root = planted(("easy",), shift=4.0)
+    old, S.SIM_JSON = S.SIM_JSON, os.path.join(root, "no_such.json")
+    try:
+        S.main(["--results", root])
+    except SystemExit as e:
+        assert "missing" in str(e)
+    else:
+        raise AssertionError("screen ran without the sim")
+    finally:
+        S.SIM_JSON = old
+    assert not os.path.exists(os.path.join(root, "screen.json")) and not os.path.exists(os.path.join(root, "screen.md"))
+
+
 def test_label_present_and_deterministic():
     root = planted(("easy",), shift=4.0)
     out = [os.path.join(root, n) for n in ("a.json", "b.json")]
