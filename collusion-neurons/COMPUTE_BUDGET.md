@@ -34,3 +34,17 @@
 - **Our monthly cap is 150 charged h/month,** across all our streams, until Soumil and the other user agree a split. Raising it needs Soumil's explicit yes, per month.
 - **The January envelope above (flagship ≤ 300) is superseded:** with the cap, flagship spend in January is ≤ ~110. The gate is sized to fit, or it spans months.
 - **Coverage gaps** (cq_submit, manual sbatch, run_p1_chunks, already-queued jobs) count in the reconciliation and are checked against the cap BY HAND before each such submit.
+
+## Spend plan (2026-12-23, advisor; Soumil: "i dont want to run through compute too fast")
+**Already approved, not yet run (charged GPU-h, upper bounds):** flagship stage 0 46, Qwen confirmation 4.0, mechanism stage A 4.3, four-model test 14 (timing ~1.9 extra on the fast queue). Total ≤ ~70, inside this month's cap of 150.
+
+**The flagship is the only big spender.** Its full run is 173–432 h, and it never gets approved as one block. It goes in stages, and each stage needs a written go/no-go before the next one is asked for:
+1. stage 0 pilot (≤46, approved) → does the game behave, and what do the measured rates say about cost?
+2. stage 1, the partner gate on a small slice (≤60) → is there any partner effect worth chasing?
+3. only then, the confirmatory run, split across months to stay under 150/month.
+
+A stage that misses its bar stops the line, and its hours go back to the pool.
+
+**Everything else:** at most 20 h per job without a fresh ask. Mac first, Delta only for what the Mac can't run. No job without a written "what decision does this change".
+
+**Pace check:** the horizon is ~11 months, so even our 150/month cap would use about half of the allocation's remaining 2,966 h. The rest stays as headroom for the other user and for surprises. The daily inefficiency review reports spend against plan.
