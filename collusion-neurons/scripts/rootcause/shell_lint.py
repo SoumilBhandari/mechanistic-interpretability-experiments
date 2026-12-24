@@ -12,12 +12,13 @@ Flags, per file:
       the first match, the writer gets SIGPIPE, the pipeline returns 141, and `if` reads a MATCH as "no match" once the
       output exceeds the pipe buffer (main's feed 41: sync_main's private-path guard could never refuse). Capture first:
       `L=$(cmd); grep -q pat <<< "$L"`.
-  F5  a wait loop on `pgrep -f PATTERN` whose PATTERN is in the waiting process's own command line, so it can never end
-      (main's agent left eleven such shells running up to 23 h). -f matches full command lines: a one-liner
-      (`bash -c '...'`, an agent's shell command) carries the loop text, and a script carries its own path. In a file
-      F5 fires for a loop inside a `bash -c` string, or one whose pattern matches the script's own name; other
-      file loops are safe (`bash x.sh` does not show the loop). `--cmd STRING` lints one command line, where any such
-      loop self-matches. Wait on a pid (`while kill -0 "$pid"`) or on an output file instead.
+  F5  a wait loop on `pgrep -f PATTERN` where PATTERN is in a waiting process's command line. -f matches full command
+      lines. macOS pgrep leaves out itself and its own ancestors, so one such loop ends; but two waiters on one
+      pattern match each other and neither ever ends (main's agent left eleven such shells on the Mac, running up to
+      23 h). A one-liner (`bash -c '...'`, an agent's shell command) carries the loop text, and a script carries its own
+      path, so: in a file F5 fires for a loop inside a `bash -c` string, or one whose pattern matches the script's own
+      name; other file loops are safe (`bash x.sh` does not show the loop). `--cmd STRING` lints one command line.
+      Wait on a pid (`while kill -0 "$pid"`) or on an output file instead.
 Exit 1 if any finding, 0 if none. Stdout: path:line code text.
 Usage: shell_lint.py [paths...] | --cmd COMMAND   (default: cloud/delta scripts/ ; never descends into papers/ or data/paper_c/)
 """
@@ -53,7 +54,7 @@ def _self_matches(pat, name):
 
 def lint_cmd(cmd):
     """One command line (an agent's shell command): every pgrep -f wait loop sees its own text."""
-    return [(i, "F5", "wait loop on pgrep -f matches its own command line and never ends: " + t[:90])
+    return [(i, "F5", "wait loop on pgrep -f: a second waiter on this pattern matches it and neither ends: " + t[:90])
             for i, _, t in pgrep_waits(cmd)]
 SUBST_USED = re.compile(r"(?:\bif\b|&&|\|\||\bchk\b)[^\n]*\$\([^)]*(?<![|])\|(?![|])\s*(?:tail|head|grep|sed|awk|tr)\b")
 
@@ -89,7 +90,7 @@ def lint_text(path, text):
     name = os.path.basename(path)
     for i, pat, t in pgrep_waits(text):
         if _self_matches(pat, name) and not any(x[0] == i and x[1] == "F5" for x in out):
-            out.append((i, "F5", f"wait loop on pgrep -f matches this script's own name ({name}) and never ends: " + t[:70]))
+            out.append((i, "F5", f"wait loop on pgrep -f matches this script's own name ({name}); a second copy never ends: " + t[:70]))
     return out
 
 

@@ -411,3 +411,14 @@ def test_f5_in_files_only_when_it_can_self_match():
     assert "F5" not in codes("scripts/queue_a.sh", other)
     assert "F5" in codes("scripts/queue_a.sh", own)
     assert "F5" in codes("scripts/w.sh", inner)
+
+
+def test_f5_premise_two_waiters_on_one_pattern_keep_each_other_alive():
+    """Two concurrent pgrep -f waiters on one token: each sees the other on every poll (poll limit keeps it finite)."""
+    if not shutil.which("pgrep"):
+        pytest.skip("no pgrep")
+    tag = f"rootcause_f5_{os.getpid()}"
+    loop = f"n=0; m=0; until [ $n -ge 8 ]; do pgrep -f '{tag}' >/dev/null && m=$((m+1)); n=$((n+1)); sleep 0.2; done; echo $m"
+    ps = [subprocess.Popen(["bash", "-c", loop], stdout=subprocess.PIPE, text=True) for _ in range(2)]
+    got = [int(p.communicate(timeout=30)[0].strip()) for p in ps]
+    assert got == [8, 8]
