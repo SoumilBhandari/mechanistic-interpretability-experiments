@@ -319,7 +319,8 @@ b72664432140b784bbaf869b19e4617d3d3d8d06d28da4b5f4fed3cd922b5eb3  scripts/f1_lon
 107813715289a93cd52eaa5f42b6344688a4bb3b2207f9884bbe9b708b6a7c6b  scripts/test_stream_tick.sh
 28b5232646947a5ba63660c3b37152466cc341e885867dfc1126ad67d7aafd6e  tests/test_f1_long_job.py
 5e6b13c1c54914232bfdc7128fbdd5375f97012ef3b8bbbcfd0118f035cd9035  tests/test_f1_stop_tick.py
-3181eba3e690508ea2e3aa4405f956d85beb8b40ae9e640cf5c5b64abeade00f  cloud/delta/dryrun_cpu.sh
+6668394a49ea5044e479380c3bfcae4b9a994aabd98082941626fa7b21a6e7ba  cloud/delta/dryrun_cpu.sh
+9bcbe4e15dc98b7bd8929bc8b79dd72cfe8973abb93875d6a9df1fc2e9136f06  scripts/test_dryrun_cpu.sh
 5f9cdf8d40abccd67084606b33628e20bd23bdc02a6b8f90cb7797ea8e4e956c  scripts/f1_context_check.py
 8755db170a94d3b532d8bbd8bb202970985b102f2c882717622a6eba4b4a7868  scripts/test_f1_stage0_synth.py
 53b27f0bac8bfd125142c60937b05c5f309ddead36f60352036bcca3386b06f5  scripts/test_vllm_venv.sh
@@ -330,3 +331,4 @@ a7e7a1e7709f42a870e75c33edc6f4390bf35d505fe5f5d7618b6d4ee1f0e307  tests/test_f1_
 f33f7e8e890a456ffb179f2d0d104cb39b02802c0e5b92010dd48409eba5414c  results/f1_context_check.txt
 61391749233c655586b801fb3b60fdce79bb5991ca67b2ecdd2c9631c2582813  results/sim_f1_stage0.txt
 ```
+Addendum 2f frozen 2026-12-24 12:50 EST: independent G3 PASS over three rounds (results/quality_log.md). CPU dry runs of the record and long steps on a Delta login node at d834b14: 0 failed, 0 pending. The first dry run of the long step, at 419c191, failed one check of the dry-run tool, which still expected the refusal that item 8's planned stop replaced; the tool was corrected and tested in d834b14, and the job script is the same in both. Nothing was submitted between.
