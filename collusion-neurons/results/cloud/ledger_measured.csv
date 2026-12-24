@@ -7,4 +7,18 @@ job_id,job_name,study,partition,start,end,elapsed_s,attempts,gpus,billing,gpu_h,
 25560859,cn-p1-8b,P1,gpuA40x4,None,2026-12-22T14:10:53,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
 25560860,cn-p1-4b,P1,gpuA40x4,None,2026-12-22T14:10:53,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
 25601892,cn-p1-8b,P1,gpuA40x4-interactive,2026-12-22T14:40:24,2026-12-22T15:32:11,3107,1,1,1280,0.863056,1.104711,FAILED,75:0,"billing=1280,cpu=8,gres/gpu=1,mem=80G,node=1",1
-25602684,cn-p1-8b,P1,gpuA40x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25602684,cn-p1-8b,P1,gpuA40x4-interactive,None,2026-12-22T17:58:38,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
+25603792,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,2026-12-22T23:12:23,2026-12-22T23:33:39,1276,1,2,2000,0.708889,0.708889,FAILED,1:0,"billing=2000,cpu=16,gres/gpu=2,mem=96G,node=1",1
+25607451,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,2026-12-23T07:39:35,2026-12-23T07:44:33,298,1,2,2000,0.165556,0.165556,FAILED,1:0,"billing=2000,cpu=16,gres/gpu=2,mem=96G,node=1",1
+25611886,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,2026-12-23T14:00:05,2026-12-23T14:01:23,78,1,2,2000,0.043333,0.043333,FAILED,1:0,"billing=2000,cpu=16,gres/gpu=2,mem=96G,node=1",1
+25613681,mm_timing_olmo7b,multimodel own-turn,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25613682,mm_timing_gemma12b,multimodel own-turn,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25613683,mm_timing_mistral24b,multimodel own-turn,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25613684,mm_timing_gemma4,multimodel own-turn,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25614070,cns.s1pilot.qwen13.a100,flagship: s1 pilot,gpuA100x4-interactive,None,2026-12-23T14:00:42,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
+25615568,cns.s1pilot.qwen13.a100,flagship: s1 pilot,gpuA100x4-interactive,2026-12-23T15:38:16,2026-12-23T16:33:28,3312,1,2,4000,1.840000,3.680000,FAILED,75:0,"billing=4000,cpu=16,gres/gpu=2,mem=96G,node=1",1
+25615616,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,None,2026-12-23T15:38:43,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
+25615723,cq_confirm,unmapped,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25617645,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,None,2026-12-23T16:35:26,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
+25618705,cns.f1_s0.record,unmapped,gpuA40x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25619182,mech_stageA,mechanism stage A,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0

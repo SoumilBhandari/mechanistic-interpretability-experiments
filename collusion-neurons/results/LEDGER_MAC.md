@@ -25,15 +25,16 @@ holds only what LOG.md says was run, so CPU work that was not logged is missing.
 
 | Group | Attempts | Mac GPU-h | CPU-only h |
 |---|---|---|---|
-| finished ok | 71 | 26.250 | 0.033 |
+| finished ok | 101 | 43.807 | 0.181 |
 | failed (measured) | 8 | 3.096 | 0.000 |
 | interrupted (upper bound) | 2 | 0.960 | 0.000 |
-| **total** | 81 | 30.306 | 0.033 |
+| **total** | 111 | 47.863 | 0.181 |
 
 | Start day | Attempts | Mac GPU-h | CPU-only h |
 |---|---|---|---|
 | 2026-12-21 | 42 | 12.227 | 0.033 |
-| 2026-12-22 | 39 | 18.079 | 0.000 |
+| 2026-12-22 | 47 | 21.714 | 0.000 |
+| 2026-12-23 | 22 | 13.922 | 0.148 |
 
 Running now (not counted): none.
 <!-- ledger_mac:end -->
