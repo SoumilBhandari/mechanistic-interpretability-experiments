@@ -345,7 +345,8 @@ def test_k8_count_line_and_row_sentence(tmp_path):
     m = re.search(r"(\d+) VALIDATED, ", open(os.path.join(REPO, "INSTRUMENTS.md")).read())   # read today's count, don't pin it
     got = _k78(tmp_path, ins_edit=(m.group(0), f"{int(m.group(1)) + 1} VALIDATED, "))
     assert any(k == "K8" and "count line" in m for k, m in got)
-    got = _k78(tmp_path, ins_edit=("98 rows with a reported result", "97 rows with a reported result"))
+    m = re.search(r"(\d+) rows with a reported result", open(os.path.join(REPO, "INSTRUMENTS.md")).read())
+    got = _k78(tmp_path, ins_edit=(m.group(0), f"{int(m.group(1)) - 1} rows with a reported result"))
     assert any(k == "K8" and "PROVISIONAL rows" in m for k, m in got)
 
 
