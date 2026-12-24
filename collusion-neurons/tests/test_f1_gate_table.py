@@ -18,7 +18,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESIGN = os.path.join(ROOT, "DESIGN_F1_GATE_v3_1.md")
 V32_DOC = os.path.join(ROOT, "DESIGN_F1_GATE_v3_2_PROPOSED_EDITS.md")
-TABLE_SHA = "6e8922e25717c3039f04e8233334a9db0d7143cc91a217a480317113b6638e9c"       # sha256 of the doc's section 1 (from "## 1." to "## 2.")
+TABLE_SHA = "7d112b3747e54f68a6de5b7325341c660ee1f67a2c3c52c9fc6ce741513ac969"       # sha256 of the doc's section 1 (from "## 1." to "## 2.")
 DESIGN_SHA = "a9bed5baadc802e464e4ccaa4bd841c588041eb1c7d3f685dfcfeba33d1e2ead"
 
 P, F, I, N = "pass", "fail", "inc", "notrun"
