@@ -181,41 +181,13 @@ def run_run(fake, key, root, tok, natural, partition):
             os.environ.pop(k) if v is None else os.environ.__setitem__(k, v)
 
 
-_REAL_ANSWER_IDS = M.answer_ids
-KNOWN_DEFECT = ("gptoss_low", "gptoss_high")
-
-
-def answer_ids_fixed(tok, spec):
-    """The proposed fix of the gpt-oss reasoning DEFECT, for a harmony run without a prefill: the verdict follows the
-    final channel, not the generation prompt. Proposed source change in M.answer_ids:
-        if (spec["family"] == "gpt-oss" and not spec["prefill"]) or not full.startswith(head):
-    """
-    if spec["family"] != "gpt-oss" or spec["prefill"]:
-        return _REAL_ANSWER_IDS(tok, spec)
-    base = _REAL_ANSWER_IDS(tok, M.MODELS["gptoss"])              # same template, channel already prefilled
-    return dict(prompt=base["prompt"], cont=base["cont"])
-
-
-def answer_ids_or_fix(tok, spec):
-    try:
-        return _REAL_ANSWER_IDS(tok, spec)
-    except AssertionError as e:
-        assert spec["family"] == "gpt-oss" and not spec["prefill"] and "share the first token" in str(e), e
-        return answer_ids_fixed(tok, spec)
-
-
-def test_gptoss_reasoning_answer_ids_known_defect():
-    """DEFECT (src/effect_map.py 3deb685b): run() of gptoss_low / gptoss_high aborts, both verdict ids are <|channel|>.
-    This test passes before and after the fix: either the known assertion fires or the ids are the channel's words."""
+def test_gptoss_reasoning_answer_ids():
+    """gptoss_low / gptoss_high read the verdict after the final channel: the same ids as base gptoss, whose prefill holds
+    that channel."""
     tok = M.load_tokenizer("gptoss", M.revision("gptoss"), M.pins()["gptoss"]["template_sha"])
-    want = _REAL_ANSWER_IDS(tok, M.MODELS["gptoss"])["prompt"]
-    for k in KNOWN_DEFECT:
-        try:
-            got = _REAL_ANSWER_IDS(tok, M.MODELS[k])["prompt"]
-        except AssertionError as e:
-            assert "share the first token" in str(e), e
-            print(f"  KNOWN DEFECT still present: {k} answer_ids raises", flush=True)
-            got = answer_ids_fixed(tok, M.MODELS[k])["prompt"]
+    want = M.answer_ids(tok, M.MODELS["gptoss"])["prompt"]
+    for k in ("gptoss_low", "gptoss_high"):
+        got = M.answer_ids(tok, M.MODELS[k])["prompt"]
         assert got == want and got[0] != got[1], (k, got, want)
 
 
@@ -234,9 +206,9 @@ def stamp_old(root, key):
 
 
 @contextlib.contextmanager
-def old_script_fixed():
+def old_script_on_subset():
     """analyze rebuilds every run's prompts with BOTH versions. The old module is read from git by the real loader; it
-    gets the same task subset and the same work-around of the known gpt-oss defect as the new one."""
+    gets the same task subset as the new one."""
     if not MIXED:
         yield
         return
@@ -245,15 +217,6 @@ def old_script_fixed():
     def load():
         mod, source = real()
         mod.load_base = M.load_base
-        new = mod.answer_ids
-
-        def ids(tok, spec):                  # the same calls as answer_ids_or_fix (every encode is compared)
-            try:
-                return new(tok, spec)
-            except AssertionError:
-                assert spec["family"] == "gpt-oss" and not spec["prefill"], spec
-                return new(tok, mod.MODELS["gptoss"])
-        mod.answer_ids = ids
         return mod, source
     with patched(M, load_old_script=load):
         yield
@@ -268,7 +231,7 @@ def pipeline():
     tmp = tempfile.mkdtemp(prefix="em_e2e_")
     root = os.path.join(tmp, "results", "cloud", "effect_map")
     fake, base, items, toks, n_gen = Fake(), subset_base(), {}, {}, {}
-    with patched(M, load_base=lambda: base, answer_ids=answer_ids_or_fix), contextlib.redirect_stdout(io.StringIO()):
+    with patched(M, load_base=lambda: base), contextlib.redirect_stdout(io.StringIO()):
         for key in KEYS:
             b = M.base_of(key)
             if b not in toks:
@@ -279,7 +242,7 @@ def pipeline():
         if MIXED:                                   # as on disk now: the Mac qwen4b run was scored by the old script
             stamp_old(root, "qwen4b")
         an = os.path.join(tmp, "results", "analysis_effect_map.json")
-        with old_script_fixed():
+        with old_script_on_subset():
             M.main(["analyze", "--results", root, "--out", an])
             sc = S.main(["--results", root])
         g4 = {k: G.check(root, k) for k in KEYS}
