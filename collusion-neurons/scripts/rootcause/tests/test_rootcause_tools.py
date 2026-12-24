@@ -176,3 +176,12 @@ def test_f4_premise_sigpipe_reads_match_as_no_match():
     r = subprocess.run(["bash", "-c", "set -o pipefail; if seq 1 300000 | grep -q 5; then echo m; else echo n; fi"],
                        capture_output=True, text=True)
     assert r.stdout.strip() == "n"
+
+
+def test_remap_shas_only_known_commits(tmp_path):
+    import remap_shas
+    mp = tmp_path / "map.tsv"
+    mp.write_text("old_sha\tnew_sha\told_subject\n" + "a" * 7 + "1" * 33 + "\t" + "b" * 40 + "\tx\n")
+    f = tmp_path / "doc.md"; f.write_text("commit aaaaaaa1 and file pin 15d07901 stay apart\n")
+    assert remap_shas.main([str(mp), str(f), "--write"]) == 0
+    assert f.read_text() == "commit bbbbbbbb and file pin 15d07901 stay apart\n"

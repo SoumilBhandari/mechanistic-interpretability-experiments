@@ -117,7 +117,7 @@ Each class gives the symptom → proximate cause → root (why × n) → existin
   nobody thought of, and it was never run against the real `git ls-files`. Main's widened regex is still a deny-list.
 - **Final (12-23, advisor: privacy by path):** the 16 files now live in gitignored `data/paper_c/private/` (main); the rest of data/paper_c/ is public.
   `scripts/rootcause/private_paths.py` refuses any path under `papers/` or `data/paper_c/private/`, whatever the names (modes `--staged`, `--tracked`,
-  `--tree REV`). precommit.sh calls it (untracking is allowed); main's sync_main.sh does its own path check (ee5653b). Tests: planted papers/x and
+  `--tree REV`). precommit.sh calls it (untracking is allowed); main's sync_main.sh does its own path check (a4f494b). Tests: planted papers/x and
   data/paper_c/private/innocent_name.json are refused; data/paper_c/pool.json passes. A short-lived allow-list variant was built and then dropped when the advisor ruled.
 - **The sync guard itself failed open (feed 41):** `git ls-tree | grep -q` under `set -o pipefail` returns 141 on a match (SIGPIPE), and `if`
   reads 141 as "no match", so once the listing outgrew the pipe buffer the guard could never refuse. This is the mirror image of C1's
@@ -205,7 +205,7 @@ Regression tests now pin the committed lines 355 and 379. The lint flags both on
 **X5 revised (main's point):** a manual copy often uses a different `--job-name`, so name-matching alone misses it. Every submit path
 tags `--comment=stream:<name>`. The cap counts `sacct --format=Comment` for our user, and a job with no tag counts against the **monthly** guard
 (it already does). This is deferred to F1 v3.2: stream_tick.sh is frozen (15d07901 in PREREG_F1_STAGE0). Until then the ENABLED=0 rule stays.
-**X7 done** by main (a2a0b7b).
+**X7 done** by main (72d528d).
 
 **Secondary metric for C2 (from today):** the share of environment defects caught *before* a GPU slot. That share is the cost that matters
 (each in-slot hit costs a queue wait); the raw count does not. Day 1 of the dry run: 7 of 9 were caught before a GPU slot.
@@ -214,13 +214,20 @@ tags `--comment=stream:<name>`. The cap counts `sacct --format=Comment` for our 
 worktree): v1 gave 3/13 killed, but 6 of the survivors were noise (mutations inside f-strings, comments and `flush=`). v2 skips strings, comments and flag kwargs:
 **3/8 killed; 5 real survivors** on decision lines 1093 (record STOP check), 1096 (`over and left`), 1101 (the cache-note gate) and 1104
 (the DONE condition, 2 mutants), **against that one test file only**. Main notes that tests/test_f1_stage0_runner.py (32 tests) may
-kill them, and a reviewer is re-running mutate.py against the full runner test set. **Resolved (main, 3fa1287):** against the full pinned set,
+kill them, and a reviewer is re-running mutate.py against the full runner test set. **Resolved (main, 72d528d):** against the full pinned set,
 3 were killed by the end-to-end test and **2 were genuine** (1101, the log-only NOTE; 1104, the DONE/record-summary condition, crash window only).
 The new tests/test_f1_runner_decisions.py kills 8/8, and was disclosed tests-only. The frozen code is unchanged, and the running code does not act wrongly.
 **Tool change:** `mutate.py --auto-tests` runs every test that imports the target, *transitively* (the two runner test files reach it
 only via `import test_f1_stage0_runner`). On f1_stage0_run.py it finds 5 files. One named test file overstated the gap 5 vs 2.
 
-**Hook live:** main reports the pre-commit hook's first real warning (F1, warn-only) on 6ce8b78.
+**Hook live:** main reports the pre-commit hook's first real warning (F1, warn-only) on 72d528d.
+
+**History rewrite (12-23, Soumil's yes; public repo is now `main` only).** Commit ids in this file were remapped with
+`scripts/rootcause/remap_shas.py docs/COMMIT_MAP_2026-12-23.tsv` (squashed: several old ids map to one new commit). Ids cited in my earlier
+messages and in the "Sources" narrative predate the rewrite. **Repo-wide:** 627 stale commit tokens in 264 tracked files (results/quality_log.md 201,
+TEST_REGISTRY 79, LOG 31, PREREG_F1_STAGE0 12, ...). Do **not** bulk-rewrite them: frozen preregs are sha256-pinned, and editing them breaks their
+freeze records. The reduction: leave history-citing text as written and **resolve** old ids through the map (old → new). New writing cites
+the new ids.
 
 ## 6. Measurement log
 
