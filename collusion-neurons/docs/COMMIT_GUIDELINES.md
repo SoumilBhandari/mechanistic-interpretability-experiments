@@ -11,7 +11,10 @@ with no other context should see what changed and, where it isn't obvious, why.
 
 Not commits on their own: a typo or wording tweak, a follow-up to something committed an hour ago, a ledger or log
 sync, a rename that finishes an earlier change, a test added after its code. **Amend or squash these into the
-commit they belong to before pushing.** If three commits touch the same tool on the same day, they are probably one.
+commit they belong to before pushing.**
+
+**How many:** 20 to 30 commits a day across all sessions is healthy, as long as each is a real change. Don't
+force unrelated work together just to cut the count; squash only true follow-ups.
 
 ## Messages
 - Subject: a short imperative sentence, at most 60 characters, in plain English. "Add Qwen confirmation analysis",
@@ -27,7 +30,7 @@ commit they belong to before pushing.** If three commits touch the same tool on 
   `pr.sh open "<title>"` checks the title, pushes and opens the PR; merge with squash (the only option), so the
   PR lands as one commit; then `pr.sh done <topic>`. Runner, queue, ledger, Delta and pinned files stay
   main-direct: `open` refuses a PR that touches them.
-- Before pushing, squash related local commits: `git reset --soft <first>^ && git commit`.
+- Before pushing, squash true follow-ups into their parent: `git reset --soft <first>^ && git commit`.
 - Ledgers and logs (`results/**/LEDGER*`, `ledger_*.csv`, `BUDGET_DAILY.md`) never get a commit of their own. They
   ride in the commit for the work that spent the compute, or in the daily review commit. ADVISOR.md error-log lines
   ride in the daily review commit too.
