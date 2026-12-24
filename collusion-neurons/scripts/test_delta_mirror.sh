@@ -37,14 +37,16 @@ B=1 go; ok "[ $? = 1 ]"; ok 'grep -q "over its budget" "$T/out"'
 mv "$S" "$S.gone"; go; ok "[ $? = 1 ]"; ok 'grep -q "rsync failed" "$T/out"'
 # the loop's nightly step (scripts/stream_tick_mac.sh), with the two scripts it calls replaced
 N=$T/loop; mkdir -p "$N/scripts" "$N/d"; git init -q "$N"
-echo 'print("free ok")' > "$N/scripts/disk_hygiene.py"
+echo 'import os, sys; w = "--drive" in sys.argv; print("budgets ok" if w else "free ok"); sys.exit(int(os.environ.get("DRIVE_RC", 0)) if w else 0)' > "$N/scripts/disk_hygiene.py"
 echo 'echo run >> runs; echo "delta mirror: said"; exit ${MIRROR_RC:-0}' > "$N/scripts/delta_mirror.sh"
 night() { ( cd "$N" && D=$N/d; stamp() { cat; }; notify() { echo "ALERT $1"; }
   eval "$(sed -n '/^nightly() {/,/^}/p' "$R/stream_tick_mac.sh")"; nightly ) > "$T/out" 2>&1; }
 runs() { cat "$N/runs" 2>/dev/null | wc -l | tr -d ' '; }
 BUDGET=0 NIGHTLY_HOUR=0 night; ok '[ "$(runs)" = 0 ]'                 # off in the loop's own tests
 NIGHTLY_HOUR=24 night; ok '[ "$(runs)" = 0 ]'                          # too early
-NIGHTLY_HOUR=0 night; ok '[ "$(runs)" = 1 ]'; ok 'grep -q "free ok" "$T/out" && ! grep -q ALERT "$T/out"'
+NIGHTLY_HOUR=0 night; ok '[ "$(runs)" = 1 ]'; ok 'grep -q "free ok" "$T/out" && grep -q "budgets ok" "$T/out" && ! grep -q ALERT "$T/out"'
 NIGHTLY_HOUR=0 night; ok '[ "$(runs)" = 1 ]'                           # once a day
 rm "$N/.git/nightly.stamp"; MIRROR_RC=1 NIGHTLY_HOUR=0 night; ok 'grep -q "^ALERT The nightly copy" "$T/out"'
+ok '! grep -q "budgets ok" "$T/out"'                                   # the drive check once a week
+rm "$N/.git/nightly.stamp"; echo 2020-01 > "$N/.git/weekly.stamp"; DRIVE_RC=1 NIGHTLY_HOUR=0 night; ok 'grep -q "^ALERT Archive drive" "$T/out"'
 [ "$FAIL" = 0 ] && echo "all passed"; exit $FAIL

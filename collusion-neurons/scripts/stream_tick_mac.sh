@@ -91,7 +91,8 @@ dailypush() {   # once a day at a quiet hour (04-05 local): push main, taking in
   esac
 }
 
-nightly() {   # once a day from 05:00 local, after the push: Delta results to the external drive, and the low-disk alert
+nightly() {   # once a day from 05:00 local, after the push: Delta results to the external drive, and the low-disk alert;
+              # on the first night of each week also the drive's folder budgets (a report only)
   [ "${NIGHTLY:-${BUDGET:-1}}" = 0 ] && return 0
   local st rc; st="$(git rev-parse --git-common-dir)/nightly.stamp"
   [ "$((10#$(date +%H)))" -ge "${NIGHTLY_HOUR:-5}" ] || return 0
@@ -101,6 +102,12 @@ nightly() {   # once a day from 05:00 local, after the push: Delta results to th
   bash scripts/delta_mirror.sh </dev/null > "$D/mirror" 2>&1; rc=$?
   stamp < "$D/mirror"
   [ "$rc" = 0 ] || notify "The nightly copy of Delta results failed (see the loop log)"
+  st=${st%nightly.stamp}weekly.stamp
+  [ "$(cat "$st" 2>/dev/null)" = "$(date +%G-%V)" ] && return 0
+  date +%G-%V > "$st"
+  python3 scripts/disk_hygiene.py --drive </dev/null > "$D/drive" 2>&1; rc=$?
+  stamp < "$D/drive"
+  [ "$rc" = 0 ] || notify "Archive drive: a folder is over its budget, or the drive is not mounted (see the loop log)"
 }
 
 tick() {
