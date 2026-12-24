@@ -78,7 +78,7 @@ def check(states, stale_h=12.0, at=None):
     superseded = {}
     for s, st in states.items():
         for i, it in st["items"].items():
-            if it.get("supersedes"):
+            if it.get("supersedes") and it["supersedes"] != f"{s}:{i}":   # self-reference = updated in place
                 superseded[it["supersedes"]] = f"{s}:{i}"
     for s, st in states.items():
         for i, it in st["items"].items():
@@ -128,6 +128,9 @@ def main(argv=None):
             it = st["items"].setdefault(a.item, {}); it.update(kind=a.kind, text=a.text)
             for k in ("supersedes", "waits_on"):
                 v = getattr(a, k)
+                if v == f"{a.session}:{a.item}":
+                    print(f"note: {a.item} names itself; an item is replaced in place by `set`, no --{k.replace('_', '-')} needed")
+                    continue
                 if v:
                     if ":" not in v:
                         sys.exit(f"--{k.replace('_', '-')} takes SESSION:ITEM")

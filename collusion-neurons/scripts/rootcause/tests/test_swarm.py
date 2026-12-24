@@ -54,3 +54,12 @@ def test_swarm_old_open_item(tmp_path):
     _sw(tmp_path, "set", "main", "f1-chunk2", "open", "run chunk 2")
     later = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=13)
     assert "S4" in {c for c, _, _ in swarm.check(swarm.all_states(str(tmp_path / "swarm")), 12.0, later)}
+
+
+def test_swarm_self_supersede_is_update_not_fault(tmp_path):
+    import json
+    _sw(tmp_path, "set", "main", "f1cue-build", "open", "build v2")
+    p = tmp_path / "swarm" / "main.json"; st = json.loads(p.read_text())
+    st["items"]["f1cue-build"]["supersedes"] = "main:f1cue-build"; p.write_text(json.dumps(st))   # as main's file has it
+    assert "S3" not in _codes(tmp_path)
+    assert _sw(tmp_path, "set", "main", "f1cue-build", "open", "build v3", "--supersedes", "main:f1cue-build") == 0
