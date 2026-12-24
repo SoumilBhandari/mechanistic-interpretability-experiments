@@ -1,6 +1,6 @@
 # Research bets (portfolio; reviewed at every check-in, re-ranked weekly)
 
-**Rule:** at least 5 live bets with *independent* failure modes. **80% of effort goes to the core bet and 20% to the other bets** (Soumil, 2026-12-21). **Re-weighting (advisor, delegated by Soumil, 2026-12-22):** the core moves to **B8, monitor self-collusion**, because it is the bet most likely to give a conclusive positive NeurIPS-level result at rung ≥ 2 (WARRANT.md). B1 shrinks to finishing P1, plus D3 if its extension passes, and joins the 20%. The 20% is spread across adjacent and long-shot bets by their value per hour. Each bet has a cheapest decisive test and a kill criterion. A bet that is killed frees its slot for the best idea in IDEAS.md.
+**Rule:** at least 5 live bets with *independent* failure modes. **80% of effort goes to the core bet and 20% to the other bets** (Soumil, 2026-12-21). **Re-weighting (advisor, delegated by Soumil, 2026-12-22):** the core moves to **B8, monitor self-collusion**, because it is the bet most likely to give a conclusive positive top-venue-level result at rung ≥ 2 (WARRANT.md). B1 shrinks to finishing P1, plus D3 if its extension passes, and joins the 20%. The 20% is spread across adjacent and long-shot bets by their value per hour. Each bet has a cheapest decisive test and a kill criterion. A bet that is killed frees its slot for the best idea in IDEAS.md.
 
 | # | Bet (one line) | Why it might hit | Cheapest decisive test | Kill if | Stage | P(paper) |
 |---|---|---|---|---|---|---|

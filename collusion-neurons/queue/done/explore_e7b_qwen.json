@@ -28,7 +28,7 @@
     "Later site at these blocks (<= 22) is counted as in E7; E7b runs no later placebo. Restarted-LD agreement with E7's CSV (same layout) is reported in meta.agreement_with_e7 (n = 0 if E7 wrote none).",
     "est: 1.77M full-forward-equivalent tokens at 750 tok/s = 39 min + 2.0 min load and analysis = 42 min. The rate is E7's phase 2 while it ran (760 tok/s); the restart charge is not measured separately. CAP: no task starts unless predicted to end by 42 in-job min (safety 1.5 x the next task).",
     "PARTIAL RUN / NO OVERWRITE: tasks are the outer loop, finished tasks are complete (read meta.capped); rows also appended to results/scratch_explore/; the job refuses if the CSV or JSON exists. Rows: 8091.",
-    "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"
+    "PAPER_PLAN: B8' line, EXPLORE (mechanism stage)"
   ],
   "started": "2026-12-22T22:20:25",
   "commit": "b71ccb59d58547923833b41ff7fb4a51d5a6a783",

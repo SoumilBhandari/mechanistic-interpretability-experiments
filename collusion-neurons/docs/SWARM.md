@@ -9,7 +9,7 @@ The advisor orchestrates. Each session owns one job, writes to its own files, an
 | Main | experiments, Mac and Delta, gates G3/G4 | code, results, registry, INSTRUMENTS | rule on science |
 | Researcher | literature, novelty audits, monitoring | lit_AUDIT_*.md, weekly digest, miss log | run models |
 | Paper plan | the paper portfolio, verification, committees | private papers/ drafts and reviews | edit public results |
-| Paper review | Paper D with Soumil | Paper D revisions | change other papers |
+| Paper review | Baseline-sensitivity work with Soumil | baseline-sensitivity revisions | change other papers |
 | Root cause | why defects happen, structural fixes | ROOTCAUSE.md, scripts/rootcause/ tools | edit frozen files |
 | Repo cleaner | repo structure and commit hygiene | layout, commit rules | rewrite pinned history |
 

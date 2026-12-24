@@ -1,4 +1,4 @@
-# B8′ CONFIRM design (Paper A): role or layout, two branches fixed in advance
+# B8′ CONFIRM design (own-turn / role leniency): role or layout, two branches fixed in advance
 
 **Tue Dec 22 16:10 EST 2026 (`date`), Fable. Design only: not a prereg, registers no bar, no model run.** Written without opening any E4b or E7 output; this file does not know which branch holds. Sources: BETS.md B8′ row; registry rows `explore-e4-ka-8B`, `explore-e6-self-8B`; BANK_V5_SPEC.md; WARRANT.md; REVIEW_B8P1_CRITIC.md. Tags: **[guess]** unmeasured; **†** CPU arithmetic in `results/design_sims/b8_confirm/variance_components.{py,out}` (py 6984c81f, out e962a194), read from `results/explore_e6_score_{qwen,llama}.csv` and `results/explore_e4_ka_qwen.csv`.
 

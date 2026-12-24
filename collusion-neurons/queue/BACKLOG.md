@@ -9,7 +9,7 @@ This is not the project's BACKLOG.md at the top level.
   deps in done/, unfilled placeholders, sha pins and git gates, and skips a READY row that fails.
 - Check every row: `python3 scripts/backlog_check.py --all`.
 
-Seeded 2026-12-22; ranked by the advisor 2026-12-22 22:1x (value to live lines: Paper A Qwen-centred, flagship on Delta). Originally the rank was PROVISIONAL: READY rows are in the order of their specs' `priority`, not a new value
+Seeded 2026-12-22; ranked by the advisor 2026-12-22 22:1x (value to live lines: the B8′ line, Qwen-centred, flagship on Delta). Originally the rank was PROVISIONAL: READY rows are in the order of their specs' `priority`, not a new value
 judgment. The 2026-12-22 PARK ruling (LOG.md: effect size first, breadth before depth) held several of these on purpose;
 check that before releasing one.
 

@@ -7,11 +7,11 @@
   "est_min": 45.0,
   "missing_outputs": [],
   "outputs": {
-    "papers/ledger_test/ratings_qwen.jsonl": {
+    "$PRIVATE_DIR/ratings_qwen.jsonl": {
       "bytes": 249882,
       "sha256": "764f8e62e39db7da395d52733e2f18859048433e1b44606d6bf4f5d59dfe9774"
     },
-    "papers/ledger_test/ratings_qwen.jsonl.meta.json": {
+    "$PRIVATE_DIR/ratings_qwen.jsonl.meta.json": {
       "bytes": 7929,
       "sha256": "157c83baf9dad40d6915ad53d7e2ef42d4b54f23a2d0118a0b425d9ed75e99dc"
     },

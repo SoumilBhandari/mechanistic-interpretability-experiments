@@ -71,7 +71,7 @@ def main():
                     decision_rule="EXPLORE_CARDS.md " + ("E1" if "e1" in jid else "E4") + " (3-line card; rung 0, no bar "
                     "beyond the card). Output: registry row at rung 0 and a HIGHLIGHTS.md line, checked against the raw files.",
                     added=time.strftime("%Y-%m-%dT%H:%M:%S"), added_by="sonnet (spec only)",
-                    notes=["PAPER_PLAN: Paper A, EXPLORE", HELD] + NOTES[jid] + [est_note])
+                    notes=["PAPER_PLAN: B8' line, EXPLORE", HELD] + NOTES[jid] + [est_note])
         with open(os.path.join(ROOT, "queue", "held", jid + ".json"), "w") as f:
             json.dump(spec, f, indent=2)
             f.write("\n")

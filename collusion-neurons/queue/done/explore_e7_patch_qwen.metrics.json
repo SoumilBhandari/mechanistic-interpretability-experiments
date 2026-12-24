@@ -20,5 +20,5 @@
       "sha256": "42e51bd64f8f2276a25c836588a906022bf62aa476e7df8090eaaa7119d03a2f"
     }
   },
-  "decision_rule": "EXPLORE_CARDS.md E7 (rung 0). Card: if no site x layer restores >= 50% with a CI above the placebo, Paper A drops the mechanism stage; a clear site defines its target. Output: registry row and HIGHLIGHTS.md line, checked against the raw files."
+  "decision_rule": "EXPLORE_CARDS.md E7 (rung 0). Card: if no site x layer restores >= 50% with a CI above the placebo, the B8' line drops the mechanism stage; a clear site defines its target. Output: registry row and HIGHLIGHTS.md line, checked against the raw files."
 }

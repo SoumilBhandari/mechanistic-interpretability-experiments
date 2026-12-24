@@ -600,16 +600,16 @@ def test_spec():
     assert a["est_min"] == dry["a"]["est_min"] == int(np.ceil(dry["a"]["bf16_min"] + C.LOAD_MIN + 1)) <= 120
     assert b["est_min"] == dry["b"]["est_min"] == int(np.ceil(dry["b"]["bf16_min"] + C.LOAD_MIN)) <= 60
     assert not dry["fp32_runs_on_mac"]
+    rel = os.path.relpath(C.OUT, os.path.dirname(os.path.dirname(os.path.abspath(C.__file__))))  # private, git-ignored
     for s_ in (a, b):
-        assert "metrics_file" not in s_ and all(p.startswith("papers/derived/") for p in s_["expect"])
+        assert "metrics_file" not in s_ and all(p.startswith(rel + "/") for p in s_["expect"])
         assert not any("fp32" in p for p in s_["expect"]) and "shasum -a 256 -c" in s_["cmd"]
         for p in ("src/case12_factorial.py", "src/explore_e4b.py", "src/b8p0_lib.py", "src/gpulock.py",
                   "src/explore_items.py", "results/explore_e4b_qwen.csv", "data/explore/items_hep.json"):
             assert p in files and f"{S.sha(p)}  {p}" in s_["cmd"]
     assert a["cmd"].index(" score") < a["cmd"].index(" anchor") and " left" not in a["cmd"]
     assert b["cmd"].endswith("case12_factorial.py left") and " score" not in b["cmd"]
-    assert set(b["expect"]) == {"papers/derived/case12_factorial_left.csv", "papers/derived/case12_factorial_left.json",
-                                "papers/derived/case12_factorial_merged.json"}
+    assert set(b["expect"]) == {f"{rel}/case12_factorial_{n}" for n in ("left.csv", "left.json", "merged.json")}
 
 if __name__ == "__main__":
     torch.set_num_threads(2)

@@ -30,7 +30,7 @@
     "est: repeat step about 30 min (UNVERIFIED: 5 layouts x baseline + A30; 94.5 s per evaluation is measured at chunk 48 only, smaller chunks are slower) + 29 cycles x 567 s = 274 min. Cycle = discovery about 350 s wall (gaps between manifest records of the 2026-12-21 p2_placebo and ctrl_brake runs, 348-357 s) + causal.py --draws 0 at 2 x 94.5 s + about 28 s load = 217 s. The --draws 0 figure is UNVERIFIED.",
     "If the chunk-48 repeat does not reproduce the confirm_brake effect within 0.01 LD, the analyzer refuses to read.",
     "G3 QR 2026-12-22 01:04 EST: pins refreshed (prereg 183a39c5 with A1 clarifications; analyzer and p2c3_repeat edited by QR, see results/quality_log.md).",
-    "PAPER_PLAN: Paper D, tier T4 (compute filter, advisor 2026-12-22)"
+    "PAPER_PLAN: baseline-sensitivity work, tier T4 (compute filter, advisor 2026-12-22)"
   ],
   "metrics_file": "results/analysis_p2c3_split_collude.json",
   "started": "2026-12-22T16:05:17",

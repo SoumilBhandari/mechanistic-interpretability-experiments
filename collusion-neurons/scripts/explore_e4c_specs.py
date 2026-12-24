@@ -82,7 +82,7 @@ def main():
             f"{OVERHEAD_MIN} min = {est} min. 30-min cap per model on the main pass.",
             "PARTIAL RUN / NO OVERWRITE: score refuses if its CSV or meta or the analysis JSON exists; if llama fails "
             "after qwen wrote its CSV, re-run without the qwen step.",
-            "PAPER_PLAN: Paper A / B8', EXPLORE"])
+            "PAPER_PLAN: B8' line, EXPLORE"])
     path = os.path.join(ROOT, "queue", "held", JID + ".json")
     with open(path, "w") as f:
         json.dump(spec, f, indent=1)

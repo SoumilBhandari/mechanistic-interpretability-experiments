@@ -295,7 +295,7 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 
 - 2026-12-22 15:57 EST [advisor] **Miss:** I restated the B8′ claim on E4's own − user contrast without flagging that the contrast also changes message layout (three user messages vs alternating). The merged arm exists for exactly that reason. E6 shows that for Llama most of the lift is layout. **Guard:** every contrast I adopt as a claim names what else differs between its arms.
 
-- 2026-12-22 18:05 EST [advisor] **Corrections from the D-r1 committee:**
+- 2026-12-22 18:05 EST [advisor] **Corrections from the baseline-sensitivity round-1 review:**
   - (i) Same-model blind readers are highly correlated, not identical; the QUALITY rule's wording is fixed.
   - (ii) I told Soumil that 2603.04582 'has our layout confound'. Its contrast matches our own − merged, not own − user; own vs user is the one-role-token contrast. It does not have the three-user-message confound.
   - (iii) The 'batch-shape' 1.18 LD finding conflates batch shape with prefix path, and 300/300 outputs were bit-identical across two batch geometries. The cause is undetermined.
@@ -306,7 +306,7 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 
 - 2026-12-22 18:44 EST [advisor] **Correction to the 18:05 item (iii).** Current reading (re-G4): LD depends on batch size, clearest at batch 1 (up to 1.17, unpadded and uncached). Shared-prefix scoring inherits this through its batch-1 prefix forward. No change was observed among batches of 13–23; batch 2 moved up to 0.37. The kernel-level cause is undetermined.
 
-- 2026-12-22 19:29 EST [advisor] **Error 10:** in my Paper A ruling after E4c, I called own − system (+0.96, a 243-cell mean) "close to the prefix-path noise (up to 0.71 per cell)". That compares a single-cell maximum with a mean. The mean's sensitivity to the scoring path is unmeasured. Guard: compare noise and effect at the same aggregation level.
+- 2026-12-22 19:29 EST [advisor] **Error 10:** in my ruling on the B8′ line after E4c, I called own − system (+0.96, a 243-cell mean) "close to the prefix-path noise (up to 0.71 per cell)". That compares a single-cell maximum with a mean. The mean's sensitivity to the scoring path is unmeasured. Guard: compare noise and effect at the same aggregation level.
 - 2026-12-22 21:21 EST [advisor] **Correction to the 18:44 item (re-G4 after case 12).** Its headline "LD depends on batch size, clearest at batch 1" is superseded by QR's Correction 3 to the batch-path headline (QUALITY.md, shared prefix/batching-path section; full text verbatim there).
 - 2026-12-22 [advisor] **Error 11:** my case-12 ruling text said the three factors move contrasts by "comparable amounts (max 1.9–4.1)". That was imprecise in three ways:
   - "comparable" overstated it; the factors are within about a factor of two;
@@ -317,11 +317,11 @@ D1's bank failed its third blind read, on the E cell only: naturalness 2.05 → 
 
 - 2026-12-23 00:17 EST [advisor] **Error 12:** at 00:05 I ruled code-fitted subspaces on the grounds that "prose U holds less of the code difference than random (0.112 vs 0.184)". Those draws were 50-d share-matched, not 8-d. Against equal-dimension random, U wins (0.112 vs 0.030). The ruling stands on other grounds (code-fitted is the direct target). Guard: before reading any "vs random" comparison, check that the dimension and share matching are what the bar assumes.
 
-- 2026-12-23 02:24 EST [advisor] **Error 13:** when inlining Paper D's fallback family into the E4d card, I wrote it as the 10 gaps "among user/own/merged/filler/system". The fixed family (t_baseline_gaps.json) is the 10 gaps among FIVE BASELINES (user, merged, filler, system, empty). The builder caught it before G3. Guard: copy a frozen family from its source file verbatim; don't re-describe it.
+- 2026-12-23 02:24 EST [advisor] **Error 13:** when inlining the baseline-sensitivity work's fallback family into the E4d card, I wrote it as the 10 gaps "among user/own/merged/filler/system". The fixed family (t_baseline_gaps.json) is the 10 gaps among FIVE BASELINES (user, merged, filler, system, empty). The builder caught it before G3. Guard: copy a frozen family from its source file verbatim; don't re-describe it.
 
 - 2026-12-23 03:56 EST [advisor] **Error 14:** I labelled E4d a "rung 0→1 replication". Under WARRANT, rung 1 needs a prereg/freeze, fp32 or a reimplementation, and E4d has none of them, so it is rung 0. The G4 caught it. Guard: check WARRANT's rung criteria before writing any rung label.
 
-- 2026-12-23 06:10 EST [advisor] **Error 15:** in the D r17 ruling I told the paper to cite "the answer-format check" as justification for the first-sub-token readout. No such committed check exists; I assumed it from memory. Guard: name a check only by its file path, after confirming the file exists.
+- 2026-12-23 06:10 EST [advisor] **Error 15:** in the baseline-sensitivity round-17 ruling I told the paper to cite "the answer-format check" as justification for the first-sub-token readout. No such committed check exists; I assumed it from memory. Guard: name a check only by its file path, after confirming the file exists.
 
 - 2026-12-23 09:16 EST [advisor] **Error 16:** I ruled a seeded S1 segment to measure F1-path throughput, but S1 runs ≤ 3 concurrent trajectories against F1's ~48, so its throughput can't transfer. The segment added a barrier and a verdict-scope problem for no information. Reversed by reduction: F1 measures its own throughput in chunk 1. Guard: before adding a measurement, state how its value transfers to the decision it serves.
 

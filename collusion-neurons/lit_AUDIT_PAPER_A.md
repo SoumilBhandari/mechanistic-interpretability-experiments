@@ -1,4 +1,4 @@
-# Novelty audit: Paper A (own-turn / role leniency in code-review judges)
+# Novelty audit: the B8′ line (own-turn / role leniency in code-review judges)
 
 Researcher, 2026-12-23. No model was run.
 - **Method:** step 0 grep (lit_E_RESULTS.md and lit_B8_SELFCOLLUSION.md were the base); a Haiku sweep (32 queries: mech-interp, safety/refusal, prompt-injection and judge-bias vocabularies, plus citation searches on 2603.04582, 2507.02778, 2611.03198, 2610.16717 and 2611.40519); two Sonnet full-text waves (14 papers); the paper-plan session's full reads of 2610.16717 and 2612.27167 (shared note paperA_reads_paperplan.md); and an opus-critic adversarial pass (13 searches of its own, every id fetched).

@@ -24,7 +24,7 @@
     "GATES (hard): restarted user AND own rows within 0.001 of their full forwards; E7b's embedding patch within 0.05 of the own full forward (first 8 tasks, 3 wordings). CSV columns ld_own_full / ld_user_full carry the references. The job log prints no LD, fraction or logit.",
     "est: E7b 2414 s x token-charge ratio 0.920 = 37 min (restart charge not measured separately). CAP: no task starts unless predicted to end by 55 in-job min (safety 1.5 x the next task).",
     "PARTIAL RUN / NO OVERWRITE: tasks are the outer loop, finished tasks are complete (read meta.capped); rows also rewritten atomically to results/scratch_explore/; the job refuses if the CSV or JSON exists. Rows: 3960.",
-    "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"
+    "PAPER_PLAN: B8' line, EXPLORE (mechanism stage)"
   ],
   "started": "2026-12-23T00:03:42",
   "commit": "2a6520f5b4de2d352b4baec9a25a5d0d2999c109",

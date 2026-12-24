@@ -24,6 +24,6 @@
   "REGROUP CHECK (reported, not a gate): E4b's four variants on the first 3 tasks, 24-row batches; > 0.2 LD warns.",
   "est: dry-run padded tokens, main + regroup: Qwen 258,155 + 76,171, Llama 317,410 + 49,080 = 700,816; E4b's measured rate 730 tok/s (Qwen; Llama 746) = 16.0 min, plus E4b's non-scoring overhead (715 - 579 s = 2.3 min) and the extra bootstraps (about 1 min) = 20 min. 30-min cap per model.",
   "PARTIAL RUN: no new task starts after 30 min per model (meta.capped, n_tasks_done). Outputs are never overwritten; if the llama step fails after qwen wrote its CSV, re-run without the qwen step.",
-  "PAPER_PLAN: Paper A / B8', EXPLORE"
+  "PAPER_PLAN: B8' line, EXPLORE"
  ]
 }

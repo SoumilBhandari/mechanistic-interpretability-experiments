@@ -187,7 +187,7 @@ collusion-specific behaviour exists at 4B or 8B, so the only route to (ii) is P3
   sizes, which is P3's scale axis, not this one. Request-response vs size sits next to sycophancy-vs-size.
 - **P(main) 0.03 alone · P(workshop) 0.35.** Run its experiments as P1's Figure 3 and P3's scale axis.
 
-### Joint odds
+### Combined outlook
 P1 0.13, P2 0.09, P3 0.11, P4 0.05, strongly correlated (same author, family and environment).
 **P(≥ 1 main-track acceptance) ≈ 0.25**, assuming the cloud lane, roughly four months of work, and a 2027
 deadline. Without cloud it is ≈ 0.12. P(≥ 1 workshop paper) ≈ 0.85. The cheapest increases are the cross-family

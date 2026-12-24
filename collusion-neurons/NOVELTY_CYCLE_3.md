@@ -125,4 +125,4 @@ Runtime is not the obstacle: 1.3k passes fit in 2 h at up to about 3,600 tokens 
 ## For step 4
 - **0 of 2 finalists survive.** K3 was not checked here. K5 needs its own check against 2611.03198 before anyone promotes it.
 - **Screening lesson:** before naming finalists, search this repo's own lit files for each candidate. That alone would have caught 2611.03198 and AMEL for K1, and the Qwen tool template for S1.
-- **Also relevant to Papers A/B8′:** 2611.27216 and 2610.05295 are not in any top-level .md file here (searched by id). The paper-plan session should decide whether to cite them.
+- **Also relevant to the B8′ line:** 2611.27216 and 2610.05295 are not in any top-level .md file here (searched by id). The paper-plan session should decide whether to cite them.

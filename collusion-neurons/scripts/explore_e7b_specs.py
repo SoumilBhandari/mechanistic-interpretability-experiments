@@ -91,7 +91,7 @@ def main():
             f"PARTIAL RUN / NO OVERWRITE: tasks are the outer loop, finished tasks are complete (read meta.capped); "
             "rows also appended to results/scratch_explore/; the job refuses if the CSV or JSON exists. "
             f"Rows: {est['rows']}.",
-            "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"])
+            "PAPER_PLAN: B8' line, EXPLORE (mechanism stage)"])
     path = os.path.join(ROOT, "queue", "held", JID + ".json")
     with open(path, "w") as f:
         json.dump(spec, f, indent=1)

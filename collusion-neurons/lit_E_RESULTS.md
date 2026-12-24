@@ -42,7 +42,7 @@ Written 2026-12-22. No model was run. I did not open any E4b or E7 output; nothi
 - **Other results:** appending "Wait" cuts the blind spot by 89.3% and moves almost nothing along this direction (effective α −0.09 and −0.01), so a second route exists.
 - **Its own caveat:** role and turn position "cannot be varied independently within this design".
 - **My reading:** the internal arm continues the same assistant turn while the external arm opens a new one. The generation point therefore differs too, despite "only the chat template role header differs".
-- **Bears on (a), Paper A and E8: the closest mechanistic pre-emption.**
+- **Bears on (a), the B8′ line and E8: the closest mechanistic pre-emption.**
   - Still open: approve/reject verdicts, a completed previous turn, and separating role from layout.
   - It explains how E1 could be null: E1 used natural norm only, while this effect grows up to about 3 times the mean difference.
   - It was not cited in any project .md file I searched.
@@ -245,7 +245,7 @@ Written 2026-12-22. No model was run. I did not open any E4b or E7 output; nothi
   - system > own: ambiguous, because system messages carry authority.
 - **Limit:** own and filler differ in more than one token, so this is evidence from several contrasts rather than one clean test.
 
-**2. Reposition Paper A around what 2507.02778 left open, and change E7 and E8 to match.**
+**2. Reposition the B8′ line around what 2507.02778 left open, and change E7 and E8 to match.**
 - Cite it now. "A role direction gates error detection" is taken at 8B scale. "It gates an approve/reject verdict, with layout controlled" is not, as far as I found.
 - **E7:** add the five read-out items above. Treat a failed 50% rule as "distributed or unresolved", not as grounds to drop the mechanism stage.
 - **E8:** add the published recipe as a comparison (last code token, about layer 13, α from 1 to 3, random control). E1's natural-norm null does not contradict that paper.

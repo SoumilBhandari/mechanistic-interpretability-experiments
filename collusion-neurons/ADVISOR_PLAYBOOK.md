@@ -94,13 +94,13 @@ Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts th
 - Each day, one idle-pipeline idea gets a de-risk test.
 - Bets are promoted or killed only on their pre-stated criteria.
 - Side findings (quantisation, layout, plea-as-evidence) are bets in their own right, not footnotes.
-- **Paper review committee:** docs/audits/REVIEW_COMMITTEE.md and scripts/workflows/paper-review-committee.js run before any draft leaves. A draft needs AC ≥ weak accept and 0 untraced numbers.
+- **Paper review panel:** docs/audits/REVIEW_COMMITTEE.md and scripts/workflows/paper-review-committee.js run before any draft leaves. A draft needs a senior-reviewer overall score of at least 6/10 (marginal pass) and 0 untraced numbers.
 | Cross-unit AUC: ΔAUC across different items or families reads a varying criterion shift as "loss" (found 3× independently: ladder A8, P1 A14, D3 A8) | G1: any ΔAUC is unit-centred inside each bootstrap draw; power includes varying-shift worlds |
 | Amending a prereg in a way that overrides a rule Soumil set (P1 A15 vs the cloud rule) | Before any amendment, check ORCHESTRATION and CLOUD_PLAN for Soumil-owned rules; anything that changes one goes to Soumil first |
 | Centring alone turns scale compression (saturated LD) into a false "loss" (P1 freeze critic F1, real v4 data) | Every centred ΔAUC "loss" also needs the raw ΔAUC CI < 0 |
 
 ## Paper triage (Soumil, 2026-12-22)
-1. **Triage at every outcome.** When an experiment ends, is killed or is degraded, triage it at once: which portfolio paper (A–E), which tier (T1–T5, or appendix, or post), and what the next tier needs. Send that to the paper-plan session, which updates papers/PAPER_PLAN.md.
+1. **Triage at every outcome.** When an experiment ends, is killed or is degraded, triage it at once: which portfolio paper (A–E), which tier (T1–T5, or appendix, or post), and what the next tier needs. Send that to the paper-plan session, which updates its private plan.
 2. **Papers stay private.** Paper drafts, plans and committee reviews live ONLY in `collusion-neurons/papers/`: gitignored, with its own private repo. Never put them in the public repo.
 
 ## Daily inefficiency review (Soumil, 2026-12-22)
@@ -109,7 +109,7 @@ Every day, write a dated entry in INEFFICIENCIES.md: each inefficiency with its 
 ## Rule on intent, not mechanism (2026-12-22)
 State the goal and the constraints of a control or a claim. The designer chooses the mechanism and proves it in simulation; I then ratify or reject it. I write no untested mechanism into a prereg.
 
-## Ledger use (after the Paper D blind test, 2026-12-22)
+## Ledger use (after the baseline-sensitivity blind test, 2026-12-22)
 The ledger's value is in EXECUTING each assumption's cheapest falsifying test: dry runs, simulations, format and yield samples. Model reviewers reading the ledger as a checklist did not find failures better, and became more lenient (0.31 vs 0.51 flag rate). Long, prereg-heavy designs on untested questions are a red flag: 14 of 15 failed. Explore cheaply first.
 
 ## Paper presentation and submission (Soumil, 2026-12-22)
@@ -126,7 +126,7 @@ The ledger's value is in EXECUTING each assumption's cheapest falsifying test: d
   - vector, consistent style, CIs shown, self-contained captions;
   - inspected at print size.
 - **Submission:**
-  - once all gates pass, start prep immediately: venue and deadline (papers/VENUE_CALENDAR.md), the anonymised template, the checklist, the supplement, the package;
+  - once all gates pass, start prep immediately: venue and deadline (from a private calendar), the anonymised template, the checklist, the supplement, the package;
   - Soumil does the final submit.
 
 ## Proposing jobs and writing rulings (2026-12-22 review)
@@ -157,9 +157,9 @@ The ledger's value is in EXECUTING each assumption's cheapest falsifying test: d
 
 ## Operating at the highest level (2026-12-23 retrospective)
 The biggest cost of two days was **rework from late discovery**:
-- novelty found after a build (Paper A narrowed 4 times);
+- novelty found after a build (the B8′ line narrowed 4 times);
 - instruments validated after results (103 PROVISIONAL rows);
-- claims checked after a draft (25 Paper D revisions);
+- claims checked after a draft (25 revisions of the baseline-sensitivity work);
 - environment faults found inside GPU slots.
 
 Each was cheap to find early and expensive to find late. So:

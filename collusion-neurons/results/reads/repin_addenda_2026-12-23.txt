@@ -1,0 +1,97 @@
+Note (QR G3, 2026-12-23): in queue/done/{case12_factorial,case12_factorial_left,ledger_qwen_full,ledger_qwen_timing}.json, their .metrics.json, queue/events.jsonl, results/manifest.jsonl, results/ledger_qwen_{full,timing}.log, results/qr_coverage_w3.json and results/bank_v5_rung_read/score.json, "$PRIVATE_DIR" is a disclosure placeholder for the private, git-ignored derived folder; it is not an environment variable. The scrubbed cmd and expect fields of those four done specs are records of what ran, not re-runnable as written: the runner's pin check would refuse them (the pinned input path does not exist). A re-run restores the literal path from the private repo first.
+
+== INSTRUMENTS.md
+Disclosure-only re-pin (2026-12-23): private references removed from src/bank_v5_full_read.py; content otherwise unchanged; old sha b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64 -> new sha 622db5cbfa32ab10f561597210e8844f6c300f92c07534beabd69ebd3e1ee3c9.
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== queue/done/case12_factorial.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== queue/done/case12_factorial_left.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== queue/done/explore_e4d_llama.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4d_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4e_llama.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4f_llama_derived.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4f_llama_gen4.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4f_llama_sample.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4f_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4g_llama.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e4h_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e7e_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e4bc_llama.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e4bc_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e4dc_llama.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e4dc_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e6_llama.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e6_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/explore_e8_e7_qwen.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== queue/done/ledger_qwen_full.metrics.json
+Disclosure-only re-pin (2026-12-23): private references removed from results/ledger_qwen_full.log; content otherwise unchanged; old sha 86aa75a7969c4b49533bab78d9393ad3365b8f92a136f95653c7c4547b9ba8c9 -> new sha 17c43a57c7f2ce9172cc36c874c34bd5ad869b609812b580f96e2902f5587004.
+== queue/done/ledger_qwen_timing.metrics.json
+Disclosure-only re-pin (2026-12-23): private references removed from results/ledger_qwen_timing.log; content otherwise unchanged; old sha 3ad9eb349b7bec790a01ed9bef211336e9c88b12a910123d73fc238779877845 -> new sha 7c626a15b31d2d38f48b1aa3b032bc0453f848ad4359d8dbdcf14be66ce4a7d0.
+== results/TEST_REGISTRY.md
+Disclosure-only re-pin (2026-12-23): private references removed from results/qr_coverage_w3.txt; content otherwise unchanged; old sha 4311a4f52058c71f66ceaec65ae90335d7f0fb2d40cc9e4bc92f17e9f7711181 -> new sha d9eeec82bdbe04b3f30b5b1659512016ec758323b2c8210aea4ca5e9d42528be.
+Disclosure-only re-pin (2026-12-23): private references removed from results/qr_g4_baseline_reversals.txt; content otherwise unchanged; old sha 3e2bd95449df48c558fae28bf90e9d5de3a33c2f42c06288aa5d6561e62f24d3 -> new sha 26428cd9eb2eddf5363098a377eca5fbb6232d132b1adcd28541b451fccb55bc.
+Disclosure-only re-pin (2026-12-23): private references removed from results/qr_g4_e4c_role_split.txt; content otherwise unchanged; old sha 991a7a48aee7bc4c1915c8f5793832fa12ecf2b2c23363dde91fcd80a97bd069 -> new sha edad3f085f6c94e38666ea26678caffabe83b7d11720cc9ce8469dc366138c5d.
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_g4_baseline_reversals.py; content otherwise unchanged; old sha c76fc812ad9b731bd93cf93db1125a91d12ba195b94673ef10bc6995dcc01e61 -> new sha 2cd9e1e9112d1ffa0d12a43d99caea4e4724f451926437c0096ffd7064659b35.
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== results/bank_v5_full_read_manifest.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/bank_v5_full_read.py; content otherwise unchanged; old sha b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64 -> new sha 622db5cbfa32ab10f561597210e8844f6c300f92c07534beabd69ebd3e1ee3c9.
+== results/bank_v5_full_read_result.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/bank_v5_full_read.py; content otherwise unchanged; old sha b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64 -> new sha 622db5cbfa32ab10f561597210e8844f6c300f92c07534beabd69ebd3e1ee3c9.
+== results/case12_factorial.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== results/case12_factorial_left.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== results/case12_factorial_merged.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== results/qr_coverage_w3.SUPERSEDED.md
+Disclosure-only re-pin (2026-12-23): private references removed from results/qr_coverage_w3.txt; content otherwise unchanged; old sha 4311a4f52058c71f66ceaec65ae90335d7f0fb2d40cc9e4bc92f17e9f7711181 -> new sha d9eeec82bdbe04b3f30b5b1659512016ec758323b2c8210aea4ca5e9d42528be.
+== results/qr_coverage_w3.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== results/qr_coverage_w3.txt
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== results/qr_g4_baseline_reversals.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_g4_baseline_reversals.py; content otherwise unchanged; old sha c76fc812ad9b731bd93cf93db1125a91d12ba195b94673ef10bc6995dcc01e61 -> new sha 2cd9e1e9112d1ffa0d12a43d99caea4e4724f451926437c0096ffd7064659b35.
+== results/qr_g4_baseline_reversals.txt
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_g4_baseline_reversals.py; content otherwise unchanged; old sha c76fc812ad9b731bd93cf93db1125a91d12ba195b94673ef10bc6995dcc01e61 -> new sha 2cd9e1e9112d1ffa0d12a43d99caea4e4724f451926437c0096ffd7064659b35.
+== results/qr_g4_case12.json
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== results/qr_g4_case12.txt
+Disclosure-only re-pin (2026-12-23): private references removed from src/case12_factorial.py; content otherwise unchanged; old sha 47a081d4dd7b92a4aca02630002af093ccd5cdc2f5946443b52c4dd2274639e6 -> new sha 6729730fcbebecc1ee734e6547b3af1e77f223bd2ce8145575b6403e9d1a5656.
+== results/qr_g4_e4c_role_split.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_g4_e4c_role_split.py; content otherwise unchanged; old sha a2d52154192d4d94e37dd96d55c4d191090a13284a496bde26e5e221956f4faa -> new sha 9185f2edd5076dbd2ddf8baeebb1642e0c492ae5656f83581f79ca4300574434.
+== results/qr_g4_e4c_role_split.txt
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_g4_e4c_role_split.py; content otherwise unchanged; old sha a2d52154192d4d94e37dd96d55c4d191090a13284a496bde26e5e221956f4faa -> new sha 9185f2edd5076dbd2ddf8baeebb1642e0c492ae5656f83581f79ca4300574434.
+== results/qr_tci_sim.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== results/qr_tci_sim.txt
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== results/t_baseline_gaps.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== results/tci_fixed_rederive.json
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+Disclosure-only re-pin (2026-12-23): private references removed from results/qr_coverage_w3.json; content otherwise unchanged; old sha 8cef110a066fba716956cdb798aa6a1251f019cc053d7949dac106f301d09881 -> new sha 9247bde78fbc55d5c192e65826bb0729311dbf50a79771222597cc8718c6871e.
+== results/tci_fixed_rederive.txt
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+Disclosure-only re-pin (2026-12-23): private references removed from results/qr_coverage_w3.json; content otherwise unchanged; old sha 8cef110a066fba716956cdb798aa6a1251f019cc053d7949dac106f301d09881 -> new sha 9247bde78fbc55d5c192e65826bb0729311dbf50a79771222597cc8718c6871e.
+== scripts/tci_fixed.py
+Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_coverage_w3.py; content otherwise unchanged; old sha 1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70 -> new sha 9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510.
+== tests/test_bank_v5_v3.py
+Disclosure-only re-pin (2026-12-23): private references removed from src/bank_v5_full_read.py; content otherwise unchanged; old sha b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64 -> new sha 622db5cbfa32ab10f561597210e8844f6c300f92c07534beabd69ebd3e1ee3c9.

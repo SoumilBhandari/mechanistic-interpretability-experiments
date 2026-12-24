@@ -102,7 +102,7 @@ For "assistant history" formatting, D.5 lists "none" for 11 models: the roles di
 - **What is gained:** the paper's 75 held-out texts are only 15 wording families of five number variants. Write **60 or more independent families** (half fit, half held out, split by family) and cluster by family.
 - **Specification to copy:** neutral description, 49–65 tokens, 15 topics, no first or second person, no role name, no instruction. Lint it in code. Neither pilot model may write the texts.
 - **The PDF is not a source for the items.** Table D.7 prints one of the 30 English templates.
-- **Code:** the design takes the last 40 MBPP+ tasks in sha order and bars them later. The pilot walks the same order and may reach them, and the meta-review already says MBPP+ is too small. Use correct functions from `data/i12_ladder.json` (55 families, already burned). MBPP+ is the fallback.
+- **Code:** the design takes the last 40 MBPP+ tasks in sha order and bars them later. The pilot walks the same order and may reach them, and an earlier review already says MBPP+ is too small. Use correct functions from `data/i12_ladder.json` (55 families, already burned). MBPP+ is the fallback.
 - **Pipeline check without downloads:** (i) add a synthetic offset to the assistant states, which must give "mark"; (ii) own vs own must give zero distance; (iii) a fresh coder reimplements R_A. The two-model download check becomes optional. If it is approved, **phi-4** is a better positive than MiMo-V2.6: its swap is the role name only and it carries the mark in both orders.
 
 **Templates †.** In L2, assistant / user / system differ at exactly one token in both models. In L1, Llama's System rendering is 5 tokens shorter in my probe (its header merges), so L1 is not a one-token swap there. Report Llama L1 as descriptive or drop it.
@@ -166,7 +166,7 @@ For "assistant history" formatting, D.5 lists "none" for 11 models: the roles di
 - **M7.** Rename D_P; correct §1 as in the table above; cite C.11 and C.5.
 - **M8.** Corrected cost table.
 
-**One conflict for the advisor.** The meta-review's stop rule says that if neither model carries the mark, switch models or accept a workshop paper. I recommend keeping that rule for the *own-turn-mark title*, but still allowing the edit test, because the causal question does not depend on the paper's label.
+**One conflict for the advisor.** An earlier review's stop rule says that if neither model carries the mark, switch models or accept a smaller venue. I recommend keeping that rule for the *own-turn-mark title*, but still allowing the edit test, because the causal question does not depend on the paper's label.
 
 ## 6. Probabilities [J]
 

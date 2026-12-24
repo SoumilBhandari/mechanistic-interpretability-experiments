@@ -3,7 +3,7 @@ QR G4 (post hoc, rung 0): two "baseline reversal" readings from the Paper D sess
 
 Independent re-derivation from committed results/ CSVs (papers/ is not read; papers/ledger_test is never touched).
 
-Definition (as papers/scripts/baseline_sensitivity.py uses it): for a treatment T and baseline arms B, the effect is
+Definition (as a private script uses it): for a treatment T and baseline arms B, the effect is
 Delta(T, B) = mean over cells of score(T) - score(B). Its sign class is + / 0 / - by whether the 95% CI lies above 0,
 covers 0 or lies below 0. The effect REVERSES WITH ITS BASELINE when the classes over the baselines include both +
 and -. Robustness: (a) point estimates of opposite sign (weaker); (b) the baseline-adjusted bug x arm term of

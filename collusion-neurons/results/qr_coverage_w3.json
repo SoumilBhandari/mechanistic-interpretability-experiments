@@ -291,7 +291,7 @@
    "E4b|llama|own-merged/gap": false,
    "E4b|llama|merged-user/gap": false
   },
-  "holm": "exact (p and p_holm to 1e-12) vs papers/derived/holm_baselines.json"
+  "holm": "exact (p and p_holm to 1e-12) vs $PRIVATE_DIR/holm_baselines.json"
  },
  "part1_power_spot_checks": {
   "A|pilot|N71|W3|bug|null": {

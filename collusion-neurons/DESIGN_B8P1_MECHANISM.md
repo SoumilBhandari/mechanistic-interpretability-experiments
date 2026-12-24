@@ -212,7 +212,7 @@ K = 1, 2, 4, 8, 16, 64; 8-layer windows × position groups; leave one direction 
 ## Mechanism-stage target (advisor ruling, 2026-12-22, after E7; registry explore-e7-patch-8B)
 - **Primary target: the code positions at block 19** in Qwen3-8B (E7: 69% [58, 83] of the own − user effect restored; random null 6%; task-specific, real − shuffled +0.41). It has the largest margin over its null.
 - **Secondary: the role tag at block 10** (64% [52, 75], random 15%). It is task-general (real − shuffled +0.02, CI covers 0) and marginal under a 13-cell Bonferroni check; it may be partly a layout carrier, pending E4c.
-- No mechanism run now: Paper A is in the 20% lane, and its mechanism stage follows the effect map.
+- No mechanism run now: the B8′ line is in the 20% lane, and its mechanism stage follows the effect map.
 
 **Advisor ruling (2026-12-22 ~00:05 EST, pre-data for the mechanism stage; after the B8′-1 subspace read, registry b8p1-gate-subspace-8B):** at Qwen block 19, a prose-fitted 8-d U holds less of the gate-layout code difference than share-matched random subspaces (0.112 vs 0.184). Therefore any steering or edit on code@19 uses a subspace FITTED ON CODE POSITIONS from E7's bugged verdict prompts, with disjoint items for fit and test, and is compared against an EQUAL-DIMENSION random comparator (random subspaces of the same dimension inside the same span, ≥ 200 draws). The prose-fitted U is reported only as a transfer check. Candidate reframe recorded in BETS.md by the advisor ("user-role scrutiny": the late user-is-odd pattern matches E4c's non-user lenience); not a claim — the effect map's own − system / own − filler rows decide.
 

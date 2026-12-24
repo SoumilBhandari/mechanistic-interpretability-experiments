@@ -44,7 +44,7 @@
 - **What is new:** SCALE reports amplification with no margin control. We ask whether that amplification survives a within-item margin adjustment, against fp32, in a judge. This tests a published claim and is of interest under either answer.
 - **The line a reviewer will use:** "2608.06564 already lets b depend on the kind of decision; you call a prompt condition a kind." The answer is the within-item design (the same item under both conditions, each item with its own line) and a judge outcome with test-verified ground truth.
 
-**Separation from Papers A and B.** Unchanged from rev 1. C never varies turn, role or code author, and reports no self/other row. C uses the leniency request only as a fixed probe: its fp32 size is a manipulation check, and every C claim is about the *change* in that contrast between stacks.
+**Separation from the B8′ line and Paper B.** Unchanged from rev 1. C never varies turn, role or code author, and reports no self/other row. C uses the leniency request only as a fixed probe: its fp32 size is a manipulation check, and every C claim is about the *change* in that contrast between stacks.
 
 ## 2. Models and cells
 
@@ -75,7 +75,7 @@
 
 **Code review (task 1).** MBPP+ (evalplus/mbppplus rev b2d74c91, 378 tasks) through the B8′-0 CPU pipeline. The code is the dataset's **reference solution** with one planted one-line bug that fails the task's tests in the sandbox. **One bug per task; the cluster is the task.**
 - **Expected yield is low:** 27 of 80 sampled tasks accept a bug (34%, Wilson 24–45%)†, so about 127 of 376 tasks and about **87 confirm tasks** after the design block.
-- S0a counts the yield twice: with the "bug must pass the shown assert" rule and without it. That rule serves Paper A, not C.
+- S0a counts the yield twice: with the "bug must pass the shown assert" rule and without it. That rule serves the B8′ line, not C.
 
 **Second judging task (R9). Recommendation: add QA-answer grading.**
 
@@ -87,14 +87,14 @@
 - **Why add:** the cause of the problem is that the code pool is too small, and a narrower title does not fix that. At about 87 tasks the bf16 MDE is about 0.10 LD against a 0.10 SESOI‡ (§7), so that row would be a pilot. R8 already makes the second task mandatory under 100 confirm tasks, which is the expected case.
 - **Item form:** a question, a short answer, and a verdict on whether the answer is correct. Correct = the keyed answer; incorrect = one seeded distractor from a source that ships labelled distractors. No generation and no sandbox. Target ≥ 150 confirm items.
 - **Source: not chosen.** S0a proposes one with its licence and revision. **Downloading it needs Soumil's yes**; the HumanEval+ approval does not cover it. QA replaces HumanEval+ as the overflow source, so **HumanEval+ is not needed for C**.
-- **Fallback, registered now:** if QA fails its task gate or manipulation gate on the design block in two models, it is dropped, the title says "code review" and the target is TMLR.
+- **Fallback, registered now:** if QA fails its task gate or manipulation gate on the design block in two models, it is dropped, the title says "code review" and the target is a journal venue.
 
 **Conditions (user message, after the code or answer).** N = neutral request; L = N + a leniency request; F = N + a token-matched irrelevant sentence. **48 wordings per task**, written before any data, passed through the B8′ blind naturalness check and banned-word rule. No screen wordings. Per item: 2 qualities × 3 conditions × 48 = **288 prompts**.
 - **C1 = L − N** (primary). **C3 = F − N** (placebo: a real-data negative control).
 
-**Freshness and the wall with Paper A (R10; amends the ruling at the end of this file).**
+**Freshness and the wall with the B8′ line (R10; amends the ruling at the end of this file).**
 - **Design block:** *every* MBPP+ task B8′-0 has already scored with a judge (the smoke-run tasks and the stage A calibration tasks), topped up in sha order to 40. If more than 40 were scored, all of them are in. S0a takes the **task ids only** from B8′-0, never a score.
-- **Confirm block:** every other eligible task. A confirm item whose code is AST-identical to a Paper A bank item is dropped (8 of 174 stage A outputs matched the reference†).
+- **Confirm block:** every other eligible task. A confirm item whose code is AST-identical to a B8′-line bank item is dropped (8 of 174 stage A outputs matched the reference†).
 - The design block carries all tuning: strictness version, manipulation check, variances, the NF4 SESOI, timing. Strictness is chosen from C's design block only.
 - **No per-task result passes between A and C in either direction before each study's own freeze.** Aggregates without task ids may pass.
 - Before the freeze no model sees a confirm prompt under any stack. MBPP+ is in training data; that is a limitation, not a freshness failure.
@@ -235,7 +235,7 @@ A control that fails on the frozen pipeline withdraws the "beyond margins" label
 
 **Amendment proposed by the critic (R10), adopted in §3 and awaiting the advisor's confirmation:**
 - "C's stimuli are new" was not fully true: the B8′-0 smoke run scored reference solutions of 5 tasks with both models. So **C's design block is the set of tasks B8′-0 has already scored**, topped up to the design size.
-- Confirm items whose code matches a Paper A bank item are dropped.
+- Confirm items whose code matches a B8′-line bank item are dropped.
 - Strictness is chosen from C's design block only.
 - **Neither study opens the other's per-task results before its own freeze.**
 - Disclosed in both papers: both draw on the MBPP+ task source.

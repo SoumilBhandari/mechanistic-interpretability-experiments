@@ -1,4 +1,4 @@
-"""QR G4 (Paper D r4 area chair, via the advisor): role split of E4c's baseline-adjusted bug x arm term. CPU only, rung 0.
+"""QR G4 (baseline-sensitivity round-4 senior reviewer, via the advisor): role split of E4c's baseline-adjusted bug x arm term. CPU only, rung 0.
 
 Splits Qwen3-8B's (and Llama-3.1-8B's) adjusted own - user into system - user + own - system, all three with the SAME
 baseline x (user-arm LD), the same splits and the same bootstrap draws, by calling

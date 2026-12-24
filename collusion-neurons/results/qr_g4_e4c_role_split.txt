@@ -1,5 +1,5 @@
 QR G4 E4c role split of the baseline-adjusted bug x arm term, rung 0. 2026-12-22T19:22:42; script a2d52154; method qr_g4_adjusted_interaction.py 04ed4276 (run() unchanged); analysis_explore_e4c.json d1cb755b
-QR G4 (Paper D r4 area chair, via the advisor): role split of E4c's baseline-adjusted bug x arm term. CPU only, rung 0.
+QR G4 (baseline-sensitivity round-4 senior reviewer, via the advisor): role split of E4c's baseline-adjusted bug x arm term. CPU only, rung 0.
 
 Splits Qwen3-8B's (and Llama-3.1-8B's) adjusted own - user into system - user + own - system, all three with the SAME
 baseline x (user-arm LD), the same splits and the same bootstrap draws, by calling

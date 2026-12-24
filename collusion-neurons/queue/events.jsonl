@@ -279,7 +279,7 @@
 {"time": "2026-12-22T18:34:03", "event": "snapshot_commit", "job": "ledger_qwen_timing", "commit": "bad5297", "paths": 3}
 {"time": "2026-12-22T18:34:03", "event": "start", "job": "ledger_qwen_timing", "commit": "bad5297", "est_min": 10.0, "priority": 59.5}
 {"time": "2026-12-22T18:37:44", "event": "finish", "job": "ledger_qwen_timing", "ok": true, "exit": 0, "seconds": 221.1, "missing": null}
-{"time": "2026-12-22T18:37:44", "event": "not_committed_ignored", "job": "ledger_qwen_timing", "paths": "papers/ledger_test/qwen_run/timing4.jsonl,papers/ledger_test/qwen_run/timing4.jsonl.meta.json"}
+{"time": "2026-12-22T18:37:44", "event": "not_committed_ignored", "job": "ledger_qwen_timing", "paths": "$PRIVATE_DIR/qwen_run/timing4.jsonl,$PRIVATE_DIR/qwen_run/timing4.jsonl.meta.json"}
 {"time": "2026-12-22T18:37:46", "event": "snapshot_commit", "job": "explore_e4c", "commit": "cc0f517", "paths": 9}
 {"time": "2026-12-22T18:37:46", "event": "start", "job": "explore_e4c", "commit": "cc0f517", "est_min": 20, "priority": 59.0}
 {"time": "2026-12-22T18:57:01", "event": "finish", "job": "explore_e4c", "ok": true, "exit": 0, "seconds": 1155.6, "missing": null}
@@ -287,15 +287,15 @@
 {"time": "2026-12-22T18:57:03", "event": "snapshot_commit", "job": "ledger_qwen_full", "commit": "05c4f77", "paths": 12}
 {"time": "2026-12-22T18:57:03", "event": "start", "job": "ledger_qwen_full", "commit": "05c4f77", "est_min": 45.0, "priority": 59.4}
 {"time": "2026-12-22T19:37:40", "event": "finish", "job": "ledger_qwen_full", "ok": true, "exit": 0, "seconds": 2437.3, "missing": null}
-{"time": "2026-12-22T19:37:40", "event": "not_committed_ignored", "job": "ledger_qwen_full", "paths": "papers/ledger_test/ratings_qwen.jsonl,papers/ledger_test/ratings_qwen.jsonl.meta.json"}
+{"time": "2026-12-22T19:37:40", "event": "not_committed_ignored", "job": "ledger_qwen_full", "paths": "$PRIVATE_DIR/ratings_qwen.jsonl,$PRIVATE_DIR/ratings_qwen.jsonl.meta.json"}
 {"time": "2026-12-22T19:37:42", "event": "queue_change", "added": ["case12_factorial", "case12_factorial_left"], "removed": null, "changed": null}
 {"time": "2026-12-22T19:37:42", "event": "snapshot_commit", "job": "case12_factorial", "commit": "71fe190", "paths": 2}
 {"time": "2026-12-22T19:37:42", "event": "start", "job": "case12_factorial", "commit": "71fe190", "est_min": 62, "priority": 55.0}
 {"time": "2026-12-22T20:35:52", "event": "finish", "job": "case12_factorial", "ok": true, "exit": 0, "seconds": 3489.5, "missing": null}
-{"time": "2026-12-22T20:35:52", "event": "not_committed_ignored", "job": "case12_factorial", "paths": "papers/derived/case12_factorial.json,papers/derived/case12_factorial.csv"}
+{"time": "2026-12-22T20:35:52", "event": "not_committed_ignored", "job": "case12_factorial", "paths": "$PRIVATE_DIR/case12_factorial.json,$PRIVATE_DIR/case12_factorial.csv"}
 {"time": "2026-12-22T20:35:53", "event": "start", "job": "case12_factorial_left", "commit": "001050e", "est_min": 35, "priority": 55.0}
 {"time": "2026-12-22T21:08:20", "event": "finish", "job": "case12_factorial_left", "ok": true, "exit": 0, "seconds": 1947.0, "missing": null}
-{"time": "2026-12-22T21:08:20", "event": "not_committed_ignored", "job": "case12_factorial_left", "paths": "papers/derived/case12_factorial_left.csv,papers/derived/case12_factorial_left.json,papers/derived/case12_factorial_merged.json"}
+{"time": "2026-12-22T21:08:20", "event": "not_committed_ignored", "job": "case12_factorial_left", "paths": "$PRIVATE_DIR/case12_factorial_left.csv,$PRIVATE_DIR/case12_factorial_left.json,$PRIVATE_DIR/case12_factorial_merged.json"}
 {"time": "2026-12-22T21:08:22", "event": "idle", "pending": 0}
 {"time": "2026-12-22T21:20:23", "event": "queue_change", "added": ["effect_map_dryrun_mac"], "removed": null, "changed": null}
 {"time": "2026-12-22T21:20:23", "event": "start", "job": "effect_map_dryrun_mac", "commit": "6bd801e", "est_min": 5, "priority": 35}
@@ -375,3 +375,6 @@
 {"time": "2026-12-23T18:20:54", "event": "finish", "job": "explore_e8_e4dc_qwen", "ok": true, "exit": 0, "seconds": 249.6, "missing": null}
 {"time": "2026-12-23T18:20:57", "event": "start", "job": "explore_e8_e4dc_llama", "commit": "396514f", "est_min": 4, "priority": 55.094}
 {"time": "2026-12-23T18:25:04", "event": "finish", "job": "explore_e8_e4dc_llama", "ok": true, "exit": 0, "seconds": 246.8, "missing": null}
+{"time": "2026-12-23T18:25:05", "event": "idle", "pending": 0}
+{"time": "2026-12-23T19:16:26", "event": "runner_start", "pid": 10703}
+{"time": "2026-12-23T19:16:26", "event": "idle", "pending": 0}

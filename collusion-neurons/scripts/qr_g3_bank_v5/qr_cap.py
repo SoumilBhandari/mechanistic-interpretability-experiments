@@ -1,10 +1,10 @@
-import sys, json, collections, time, hashlib
+import os, sys, json, collections, time, hashlib
 sys.path.insert(0, "src")
 import warnings; warnings.filterwarnings("ignore")
 from concurrent.futures import ThreadPoolExecutor
 import bank_v5_full_read as F, b8p0_lib as L
 by_pool, counts = F.pools()
-key = json.load(open("papers/derived/bank_v5_full_read_key.json"))
+key = json.load(open(os.path.join("papers", "derived", "bank_v5_full_read_key.json")))
 judged = collections.defaultdict(set)
 for i in key["items"]:
     if not i["control"]:

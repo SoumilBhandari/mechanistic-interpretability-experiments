@@ -4,7 +4,7 @@ import hashlib, json, os, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROSE = "data/b8p1/gate_prose.json"
-NOTE = "PAPER_PLAN: Paper A (mechanism), rung-0 label gate"
+NOTE = "PAPER_PLAN: B8' line (mechanism), rung-0 label gate"
 RULE = ("PREREG_B8P1_GATE.md (rung 0; the registered rule is src/b8p1_gate.py): a per-model LABEL, not a veto; no APPROVE / "
         "REJECT logit; no gate result changes any B8'-0 grid, bar, N, S or redesign. ")
 HELD = ("HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, "

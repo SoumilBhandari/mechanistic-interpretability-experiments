@@ -15,7 +15,7 @@
   "added": "2026-12-22T13:10:31",
   "added_by": "sonnet (spec only)",
   "notes": [
-    "PAPER_PLAN: Paper A (mechanism), rung-0 label gate",
+    "PAPER_PLAN: B8' line (mechanism), rung-0 label gate",
     "HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, read 55.4; below the whole B8' grid (57 and 56), above the P2C3 deciding pair (55 and 54).",
     "est 60 min: the first run (6 rounds, 76 batches of 12) took 1490 s, about 19.6 s a batch with load. A topic stops at 6 texts; the cap is 15 topics x 20 rounds = 300 batches, about 98 min. Rounds 0-5 reuse the first run's seeds.",
     "Raw generations: results/scratch_b8p1/gate_prose_raw.jsonl (gitignored). The log prints 5 raw-sample headers (tokens, reasons) and never any sample text (advisor 2026-12-22)."

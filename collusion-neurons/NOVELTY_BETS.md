@@ -1,5 +1,5 @@
 # Novelty bets: the 20% lane (Soumil, 2026-12-22)
-**80% is the current core work:** Papers A and C, plus the B and D follow-through.
+**80% is the current core work:** the own-turn / role leniency line (B8′) and Paper C, plus the Paper B and baseline-sensitivity follow-through.
 **20% is novelty bets:** questions picked BECAUSE they sit in unsaturated space, found by a weekly engine.
 
 ## Why a separate engine

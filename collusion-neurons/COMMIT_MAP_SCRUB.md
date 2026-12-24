@@ -59,7 +59,7 @@ History was rewritten on 2026-12-22 08:32 EST at Soumil's request, to remove the
 | bba1ce1 | 91d5297 | 2026-12-21 18:59 | Portfolio split 80/20 (Soumil) |
 | 0903ba8 | e12fe35 | 2026-12-21 19:00 | B2 quant bet: lit partial; first test = generated vs logit verdicts |
 | 38b7b48 | 57f0e43 | 2026-12-21 19:01 | B3 layout bet: lit partial; v4 same-layout rescore is first test |
-| 6d3c24a | 60ab35c | 2026-12-21 19:02 | Paper review committee: 5 blind reviewers + verification + AC meta-review |
+| 6d3c24a | 60ab35c | 2026-12-21 19:02 | Paper review panel: 5 blind reviewers + verification + AC summary review |
 | 550e6bf | 541195e | 2026-12-21 19:06 | Phase 0 FAIL: cross-hardware verdict shift concentrated at boundary items |
 | 18c7399 | 6678c18 | 2026-12-21 19:06 | P1 A13: hardware-sensitivity rows |
 | 33c229c | 0017b16 | 2026-12-21 19:06 | D3 scorer + analyzer (pre-G3, unfrozen); A12-rule nulls hold size |

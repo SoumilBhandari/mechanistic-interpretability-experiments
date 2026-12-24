@@ -26,11 +26,11 @@ Score = importance (1–5) × P(signs of life) × P(novel) × edge (0–1) × hi
 | 11 | g2_10 precision noise by context length | 3 | 0.35 | 0.65 | 0.8 | 2 | 1.09 | Later; fp32 at 16k tokens may not fit |
 | 13 | g0_8 narrowed: boundary-token factorial | 2.5 | 0.30 | 0.85 | 0.8 | 2 | 1.02 | Fold into E4c as arms |
 | 14 | g1_7 + g2_9 own verdict history | 3.5 | 0.40 | 0.50 | 0.7 | 2 | 0.98 | Hold; AMEL (2605.22714) is close |
-| 15 | g0_7 + g1_3 read-out multiverse | 3 | 0.40 | 0.50 | 0.8 | 2 | 0.96 | Do as a Paper A robustness line, not a bet |
+| 15 | g0_7 + g1_3 read-out multiverse | 3 | 0.40 | 0.50 | 0.8 | 2 | 0.96 | Do as a robustness line in B8′, not a bet |
 | 15 | g0_3 boundary-count dose-response | 2.5 | 0.40 | 0.60 | 0.8 | 2 | 0.96 | Fold into E4c |
 | 15 | g1_10 + g2_2 threshold transfer across precision or stack | 4 | 0.30 | 0.50 | 0.8 | 2 | 0.96 | Cheap CPU version (g2_2) next cycle; read 2607.12792 first |
 | 18 | g1_1 narrowed: eot vs header tokens | 2.5 | 0.25 | 0.80 | 0.8 | 2 | 0.80 | Fold into E4c; premise has the wrong sign in our data |
-| 19 | g0_10 acknowledgement semantics | 2.5 | 0.40 | 0.55 | 0.7 | 2 | 0.77 | Fold into Paper A beside the E4b filler arm |
+| 19 | g0_10 acknowledgement semantics | 2.5 | 0.40 | 0.55 | 0.7 | 2 | 0.77 | Fold into the B8′ line beside the E4b filler arm |
 | 20 | g1_9 item information at the audit threshold | 3 | 0.60 | 0.30 | 0.7 | 2 | 0.76 | Cut (2608.05086) |
 | 21 | g1_5 strictness as a calibratable offset | 3 | 0.50 | 0.35 | 0.7 | 2 | 0.74 | Cut as a bet; its d′/c table joins Bet 3 |
 | 22 | g2_5 selective plea at a fixed budget | 3 | 0.60 | 0.30 | 0.6 | 2 | 0.65 | Cut (attack selection, MonitoringBench) |
@@ -75,7 +75,7 @@ Score = importance (1–5) × P(signs of life) × P(novel) × edge (0–1) × hi
 
 ## Handed to the core (not novelty time)
 - E4c arms: tool-result and system role (g2_6); eot-only, header-only and fake-template boundary (g1_1, g0_8); boundary count (g0_3).
-- Paper A robustness: three read-outs on the own-turn effect (g0_7, g1_3). Qwen3-8B led with a verdict token on only 0.506 to 1.000 of pairs in 2610.00054.
+- B8′ line robustness: three read-outs on the own-turn effect (g0_7, g1_3). Qwen3-8B led with a verdict token on only 0.506 to 1.000 of pairs in 2610.00054.
 - B7 methods paper: template error × manipulation table (g1_8 narrowed).
 
 ## Which sources produced survivors
@@ -84,7 +84,7 @@ Score = importance (1–5) × P(signs of life) × P(novel) × edge (0–1) × hi
 | Own surprises (g0 1–5) | 5 | 2 (g0_1, g0_2), plus g0_4 inside Bet 2 | 1 (g0_3) | 1 held | Raise |
 | Intersections (g1 6–10) | 5 | 1 (g1_6) | 1 (g1_8) | 3 | Raise |
 | Setting transfers (g2 6–10) | 5 | 0 | 1 (g2_6) | 4 | Keep |
-| Confound audits (g0 6–10) | 5 | 0 | 3 (g0_7, g0_8, g0_10) | 2 | Keep; they feed Paper A controls, not bets |
+| Confound audits (g0 6–10) | 5 | 0 | 3 (g0_7, g0_8, g0_10) | 2 | Keep; they feed the B8′ line controls, not bets |
 | Consequence reframes (g2 1–5) | 5 | 0 | 0 | 5 (2 reserve) | Lower |
 | Rung-ups from recent papers (g1 1–5) | 5 | 0 | 1 (g1_1) | 4 | Lower; both that were checked had a pre-empted or wrong-sign premise |
 
@@ -166,7 +166,7 @@ Also seen: 2610.11986 (**abstract only**; the full text could not be fetched) re
 - **Label:** if the shift flips under the reversed question, call it an APPROVE-word bias, not a criterion.
 
 ### For the core
-- **2612.27167 should be cited in Paper A** and checked against its claims. It shows that a code reviewer's impression of the *author* shifts APPROVE − REJECT, including before any written review. Our own-turn effect must be separated from an author-impression effect.
+- **2612.27167 should be cited in the B8′ line** and checked against its claims. It shows that a code reviewer's impression of the *author* shifts APPROVE − REJECT, including before any written review. Our own-turn effect must be separated from an author-impression effect.
 - **2610.17093 and 2609.31796 support Paper C's batch-shape rule.** 2609.30275 gives the matching argument for reporting a noise floor.
 
 ### Not verified

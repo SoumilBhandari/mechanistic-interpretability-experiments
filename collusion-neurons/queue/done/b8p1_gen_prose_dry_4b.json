@@ -12,7 +12,7 @@
   "added": "2026-12-22T12:02:17",
   "added_by": "sonnet (spec only)",
   "notes": [
-    "PAPER_PLAN: Paper A (mechanism), rung-0 label gate",
+    "PAPER_PLAN: B8' line (mechanism), rung-0 label gate",
     "HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, read 55.4; below the whole B8' grid (57 and 56), above the P2C3 deciding pair (55 and 54).",
     "Advisor 2026-12-22: dry run before the full job after the prompt fix (c'). Main reads the per-topic counts and releases b8p1_gen_prose_4b only if the counts make 6 per topic plausible within 20 rounds; otherwise back to the advisor.",
     "est: 15 batches x about 19.6 s + load, about 6 min."

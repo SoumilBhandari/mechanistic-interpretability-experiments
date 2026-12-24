@@ -1,11 +1,11 @@
 export const meta = {
   name: 'paper-review-committee',
-  description: 'NeurIPS-style review committee for a paper draft: 5 independent blind reviewers, a verification pass on every number, a meta-review, and a revision list',
+  description: 'Conference-style review panel for a paper draft: 5 independent blind reviewers, a verification pass on every number, a summary review, and a revision list',
   whenToUse: 'When a collusion-neurons paper draft is declared ready for review (args.paper = path to the draft)',
   phases: [
     { title: 'Review', detail: 'Five independent reviewers, each blind to the others' },
     { title: 'Verify', detail: 'Trace every number and citation claim to a file or paper' },
-    { title: 'Meta', detail: 'Area-chair meta-review and decision' },
+    { title: 'Meta', detail: 'Senior-reviewer summary review and decision' },
   ],
 }
 
@@ -13,7 +13,7 @@ const ROOT = '/Users/soumilbhandari/experiments/mechanistic-interpretability-exp
 const PAPER = args.paper
 const TAG = args.tag || 'r1'
 const OUT = args.reviews_dir || `${ROOT}/papers/reviews`  // private by default; never the public repo
-const RULES = `Project root: ${ROOT}. Paper draft: ${PAPER}. HARD RULES: never load a model or run GPU jobs; no git; do not edit the draft. Write only your own review file. Be calibrated, specific and hostile-but-fair, as a top NeurIPS reviewer would be. Mark anything you could not check UNVERIFIED.`
+const RULES = `Project root: ${ROOT}. Paper draft: ${PAPER}. HARD RULES: never load a model or run GPU jobs; no git; do not edit the draft. Write only your own review file. Be calibrated, specific and hostile-but-fair, as a top conference reviewer would be. Mark anything you could not check UNVERIFIED.`
 
 const REVIEW = {
   type: 'object',
@@ -33,7 +33,7 @@ const REVIEW = {
   required: ['summary', 'strengths', 'weaknesses', 'questions_for_authors', 'scores', 'review_file'],
 }
 
-const SCALE = 'Scores use the NeurIPS scales: soundness, presentation and contribution 1-4; overall 1-10 (6 = weak accept); confidence 1-5.'
+const SCALE = 'Scores use the standard conference scales: soundness, presentation and contribution 1-4; overall 1-10 (6 = marginal pass); confidence 1-5.'
 const REVIEWERS = [
   { key: 'R1-methods', agentType: 'opus-critic', lens: 'statistics and causal inference: preregistration fidelity, multiplicity, power, calibration nulls, confounds, whether each claim follows from the pre-registered rule. Read the PREREG_* files and RESULTS.md the paper cites.' },
   { key: 'R2-novelty', model: 'haiku', lens: 'novelty and related work. Read the closest prior papers in FULL (arxiv.org/html/<id>), say what is already known, and judge whether the claimed contribution survives. Quote sections and tables.' },
@@ -57,7 +57,7 @@ const verify = await agent(
 
 phase('Meta')
 const metaReview = await agent(
-  `${RULES}\nYou are the area chair. Here are the five reviews (structured): ${JSON.stringify(ok)}. Read the verification report at ${OUT}/${TAG}_verify.md. Write a meta-review to ${OUT}/${TAG}_meta.md with:\n- the decision (accept / weak accept / borderline / reject at NeurIPS main track; also the workshop decision);\n- the 5 changes that would most raise the score, each tagged by type (new experiment, analysis, writing) with a cost estimate;\n- concerns you dismiss as wrong, with the reason;\n- the reviewer spread and why.\nReturn a 10-line summary.`,
-  { label: 'area-chair', phase: 'Meta', agentType: 'opus-critic' })
+  `${RULES}\nYou are the senior reviewer. Here are the five reviews (structured): ${JSON.stringify(ok)}. Read the verification report at ${OUT}/${TAG}_verify.md. Write a summary review to ${OUT}/${TAG}_meta.md with:\n- the decision (accept / marginal pass / borderline / reject at a main conference track; also the workshop decision);\n- the 5 changes that would most raise the score, each tagged by type (new experiment, analysis, writing) with a cost estimate;\n- concerns you dismiss as wrong, with the reason;\n- the reviewer spread and why.\nReturn a 10-line summary.`,
+  { label: 'senior-reviewer', phase: 'Meta', agentType: 'opus-critic' })
 
 return { reviews: ok.map(r => ({ file: r.review_file, scores: r.scores })), verify, meta: metaReview }

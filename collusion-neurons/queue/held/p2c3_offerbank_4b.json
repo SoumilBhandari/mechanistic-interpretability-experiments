@@ -29,6 +29,6 @@
   "The A30 --draws 0 call gives the per-prompt values for paired A30 - control CIs. It is NOT the margin measurement.",
   "Offer classes: rule fixed, 14 accepted / 10 refused test offers, 81 test items. Not resumable.",
   "G3 QR 2026-12-22 01:04 EST: pins refreshed (prereg 183a39c5 with A1 clarifications; analyzer and p2c3_repeat edited by QR, see results/quality_log.md).",
-  "PAPER_PLAN: Paper D, tier T4 (compute filter, advisor 2026-12-22)"
+  "PAPER_PLAN: baseline-sensitivity work, tier T4 (compute filter, advisor 2026-12-22)"
  ]
 }

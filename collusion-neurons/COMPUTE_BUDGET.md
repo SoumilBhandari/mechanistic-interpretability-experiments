@@ -10,9 +10,9 @@
 | Line | Through Jan 2027 | Rest of horizon | Notes |
 |---|---|---|---|
 | Flagship F1 (stage 0, gate, mechanism) | ≤ 300 | ≤ 900 | gated: every stage needs a timing chunk + an explicit yes |
-| Paper A (CONFIRM, map, mechanism rung-up) | ≤ 40 | ≤ 150 | |
+| B8′ line (CONFIRM, map, mechanism rung-up) | ≤ 40 | ≤ 150 | |
 | Paper C | ≤ 30 | ≤ 60 | |
-| Paper D + other bets | ≤ 25 | ≤ 100 | |
+| Baseline-sensitivity work + other bets | ≤ 25 | ≤ 100 | |
 | Novelty / exploration | ≤ 15 | ≤ 150 | |
 | **Reserve (never planned)** | | **≥ 600** | reruns, reviewer requests, new flagship arms |
 **The total plan ceiling is ~2,370 of 2,966.** It's reduced 1:1 for any usage by the other user beyond their share.

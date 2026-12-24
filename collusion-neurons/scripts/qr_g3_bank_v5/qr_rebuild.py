@@ -10,7 +10,7 @@ import builtins, io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     F.build()
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
-print("key identical:", sha(F.KEY) == sha("papers/derived/bank_v5_full_read_key.json"))
+print("key identical:", sha(F.KEY) == sha(os.path.join("papers", "derived", "bank_v5_full_read_key.json")))
 for p in sorted(glob.glob(os.path.join(F.OUT_DIR, "sheet_*.md"))):
     q = os.path.join("results/bank_v5_full_read", os.path.basename(p))
     if sha(p) != sha(q): print("sheet differs", p)

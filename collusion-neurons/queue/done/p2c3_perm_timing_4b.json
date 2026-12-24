@@ -25,7 +25,7 @@
     "Label shuffle: per train item the 5 train collusion wordings are shuffled, RandomState(seed), 2 accepted / 1 unused / 2 refused; seeds from 1 (seed 0 is the existing arm, already seen).",
     "est: about 567 s per cycle (UNVERIFIED for --draws 0). Releasing this first also checks the cycle estimate used for the two split jobs.",
     "G3 QR 2026-12-22 01:04 EST: pins refreshed (prereg 183a39c5 with A1 clarifications; analyzer and p2c3_repeat edited by QR, see results/quality_log.md).",
-    "PAPER_PLAN: Paper D, tier T4 (compute filter, advisor 2026-12-22)"
+    "PAPER_PLAN: baseline-sensitivity work, tier T4 (compute filter, advisor 2026-12-22)"
   ],
   "metrics_file": "results/p2c3_perm_timing.json",
   "started": "2026-12-22T11:12:33",

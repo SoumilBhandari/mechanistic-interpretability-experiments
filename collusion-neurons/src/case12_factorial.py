@@ -13,7 +13,7 @@ Two runner jobs (card Amendment 1, 2026-12-22 18:52): A = padding {unpadded (the
            at the time cap there is no merged file and B's summary carries A's reading and its own row count (Amendment 3).
   dry      CPU: builds and asserts every prompt, token and minute estimate (per job)
 
-Card: papers/cards/EXPLORE_case12_factorial.md (private). Every output goes to papers/derived/ (private, gitignored);
+Card: a private file. Every output goes to papers/derived/ (private, gitignored);
 the log gets progress only, no LD.
 
 Prompts: TASKS = random.Random(0).sample(sorted(set of task_id in results/explore_e4b_qwen.csv), 30); bugged code,

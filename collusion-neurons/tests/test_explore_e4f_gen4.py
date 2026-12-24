@@ -83,7 +83,10 @@ def test_spec_pins():
     for f in ("src/explore_e4f_gen4.py", "src/explore_e4f.py", "src/explore_e4d.py", "results/explore_e4d_llama.csv",
               "scripts/tci_fixed.py", "src/gpulock.py"):
         assert f in pins, f
-    assert all(v == {L.sha_file(os.path.join(ROOT, f))} for f, v in pins.items())
+    # disclosure-only re-pin (2026-12-23): private paths were removed from scripts/qr_coverage_w3.py's comments after this job ran
+    repin = {"1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70":
+             "9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510"}
+    assert all({repin.get(h, h) for h in v} == {L.sha_file(os.path.join(ROOT, f))} for f, v in pins.items())
     assert j["gpu"] and j["cmd"].endswith("src/explore_e4f_gen4.py score") and j["est_min"] <= 45
 
 

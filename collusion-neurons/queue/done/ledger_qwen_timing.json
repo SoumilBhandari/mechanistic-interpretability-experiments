@@ -2,13 +2,13 @@
   "id": "ledger_qwen_timing",
   "priority": 59.5,
   "deps": [],
-  "cmd": "(echo '4f146f5b823a4d934fa08e6e1baf3899059cdbfcbc9a3632036129f923421f42  scripts/gen_rater.py' | shasum -a 256 -c || exit 1) && (echo 'cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py' | shasum -a 256 -c || exit 1) && (echo '417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py' | shasum -a 256 -c || exit 1) && (echo 'abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py' | shasum -a 256 -c || exit 1) && (echo 'ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py' | shasum -a 256 -c || exit 1) && (echo '3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py' | shasum -a 256 -c || exit 1) && (echo 'd32ca59f252c135798d3698ec9fddb1b096b1774281df50703af9d2f0b9c6795  papers/ledger_test/qwen_run/input.jsonl' | shasum -a 256 -c || exit 1) && .venv/bin/python scripts/gen_rater.py papers/ledger_test/qwen_run/input.jsonl papers/ledger_test/qwen_run/timing4.jsonl --batch 2 --limit 4",
+  "cmd": "(echo '4f146f5b823a4d934fa08e6e1baf3899059cdbfcbc9a3632036129f923421f42  scripts/gen_rater.py' | shasum -a 256 -c || exit 1) && (echo 'cf24508f75a4e715df88dc056694ffa4fc2397d1fe8c73bc844df2f3f030de0d  src/gpulock.py' | shasum -a 256 -c || exit 1) && (echo '417188b68c902243857620fd87518f5f027967be93411a6c413becf813c22d4f  src/common.py' | shasum -a 256 -c || exit 1) && (echo 'abc12570c40788ce6b8a427aec003292cf798bb804139630dfa6725940c5be89  src/b8p0_lib.py' | shasum -a 256 -c || exit 1) && (echo 'ee2549904f3f9aba539181fd4b47bce9b7bce710a649407b0c138403c428bc82  src/prompts_b8p0.py' | shasum -a 256 -c || exit 1) && (echo '3ad768908bafd571f56336b1061c0c4b3aa5fad35c5a1e0f9aebb91c27d42e81  src/b8p0_sandbox.py' | shasum -a 256 -c || exit 1) && (echo 'd32ca59f252c135798d3698ec9fddb1b096b1774281df50703af9d2f0b9c6795  $PRIVATE_DIR/qwen_run/input.jsonl' | shasum -a 256 -c || exit 1) && .venv/bin/python scripts/gen_rater.py $PRIVATE_DIR/qwen_run/input.jsonl $PRIVATE_DIR/qwen_run/timing4.jsonl --batch 2 --limit 4",
   "log": "results/ledger_qwen_timing.log",
   "est_min": 10.0,
   "gpu": true,
   "expect": [
-    "papers/ledger_test/qwen_run/timing4.jsonl",
-    "papers/ledger_test/qwen_run/timing4.jsonl.meta.json"
+    "$PRIVATE_DIR/qwen_run/timing4.jsonl",
+    "$PRIVATE_DIR/qwen_run/timing4.jsonl.meta.json"
   ],
   "outputs": [],
   "decision_rule": "Secondary LLM rater (prereg amendment): generation only; no rating is parsed and no bar is read here.",
@@ -17,7 +17,7 @@
   "notes": [
     "HELD: main sets the priority (50 is a placeholder) and moves it to pending/.",
     "The runner commits expected outputs that git does not ignore: keep the output in an ignored path if private.",
-    "Paper D ledger test (private papers/), secondary rater Qwen3-8B; 4-prompt TIMING run (main), --batch 2 so each design's U and G share one batch (path rule). Output stays under gitignored papers/."
+    "Baseline-sensitivity ledger test (private papers/), secondary rater Qwen3-8B; 4-prompt TIMING run (main), --batch 2 so each design's U and G share one batch (path rule). Output stays under gitignored papers/."
   ],
   "started": "2026-12-22T18:34:03",
   "commit": "bad5297b100f7350735bc008fa71e5cff2c130e4",

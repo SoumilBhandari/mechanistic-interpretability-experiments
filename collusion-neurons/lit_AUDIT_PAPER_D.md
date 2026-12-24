@@ -33,7 +33,7 @@ That is a control table, not a methods contribution.
 **2608.05166** (Weerasekara et al.). The reviewer line we expect: "They already show that the baseline changes the conclusion, with the same telescoping identity; you add two arms and a different task."
 
 ## Recommendation (advisor/Soumil decision)
-1. Do not submit this line alone. Fold it into the own-turn paper as its control analysis.
+1. Do not present this line alone. Fold it into the own-turn line as its control analysis.
 2. Drop "identity" as a contribution.
 3. Name the estimand each baseline identifies: role, turn boundary, extra turn, position.
 4. Lead with the four planned contrasts.

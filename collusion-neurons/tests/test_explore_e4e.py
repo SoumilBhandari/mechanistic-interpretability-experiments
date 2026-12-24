@@ -382,7 +382,10 @@ def test_held_spec_pins_and_no_private_paths():
     path = find_spec("explore_e4e_llama")
     spec = json.load(open(path))
     pins = dict((rel, h) for h, rel in re.findall(r'echo "([0-9a-f]{64})  ([^"]+)"', spec["cmd"]))
-    assert all(L.sha_file(os.path.join(ROOT, rel)) == h for rel, h in pins.items())
+    # disclosure-only re-pin (2026-12-23): private paths were removed from scripts/qr_coverage_w3.py's comments after this job ran
+    repin = {"1cf107563835e937c69fa6ac145cbe1b8200be70d60dcdf4b3f22df13dbc1a70":
+             "9d5edaf9054bfe0a936e01fac9696b9271bd749a5035998029b9aa1e39844510"}
+    assert all(L.sha_file(os.path.join(ROOT, rel)) == repin.get(h, h) for rel, h in pins.items())
     code = ("import os, sys; sys.path[:0] = ['src', 'scripts']; import explore_e4e; "           # a fresh process
             "print(*[os.path.relpath(f) for m in list(sys.modules.values()) "
             "if (f := getattr(m, '__file__', None)) and f.startswith(tuple(os.path.abspath(d) + os.sep "

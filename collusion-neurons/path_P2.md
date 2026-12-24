@@ -339,7 +339,7 @@ Judgments, not results.
 | E6: ≥ 3 of 4 cases reproduce at 8B | 0.60 |
 | **Publishable at workshop level** (audit of four cases with whichever of E1–E3 land; survives both E2 outcomes, as recipe or as negative note) | **0.70** |
 | **Methods paper with a validated recipe** (E2 not "releases" × E4 valid × E6 ≥ 3/4, some correlation) | **0.25** |
-| **NeurIPS main track** (the line above plus a published-result re-audit and review luck) | **0.08** (0.12 if a suitable re-audit target is found this week) |
+| **Main track at a top venue** (the line above plus a published-result re-audit and review luck) | **0.08** (0.12 if a suitable re-audit target is found this week) |
 
 P(survives to a publishable claim) = **0.70** at workshop level, **0.08–0.12** at NeurIPS main-track level. The
 number most worth buying down is E2: 32 GPU-minutes on built code that decides whether the paper's strongest case

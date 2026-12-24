@@ -7,11 +7,11 @@
   "est_min": 62,
   "missing_outputs": [],
   "outputs": {
-    "papers/derived/case12_factorial.json": {
+    "$PRIVATE_DIR/case12_factorial.json": {
       "bytes": 40762,
       "sha256": "1b641dfcd18875275ad684bce2beddced74a8ce61d6690d1003e4a46700c3bc1"
     },
-    "papers/derived/case12_factorial.csv": {
+    "$PRIVATE_DIR/case12_factorial.csv": {
       "bytes": 141850,
       "sha256": "990e25f02691e96ac50bab73c54ed75bde93b6a536c8c727dafce130e171b23e"
     },

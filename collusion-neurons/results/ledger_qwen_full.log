@@ -4,7 +4,7 @@ src/common.py: OK
 src/b8p0_lib.py: OK
 src/prompts_b8p0.py: OK
 src/b8p0_sandbox.py: OK
-papers/ledger_test/qwen_run/input.jsonl: OK
+$PRIVATE_DIR/qwen_run/input.jsonl: OK
 Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 7000.01it/s]
 batch 1/30: 2/60 prompts, padded 2187, 109.14s
 batch 2/30: 4/60 prompts, padded 1044, 47.46s
@@ -36,4 +36,4 @@ batch 27/30: 54/60 prompts, padded 1119, 51.07s
 batch 28/30: 56/60 prompts, padded 5442, 181.43s
 batch 29/30: 58/60 prompts, padded 2339, 129.27s
 batch 30/30: 60/60 prompts, padded 1052, 51.85s
-wrote papers/ledger_test/ratings_qwen.jsonl: 60 rows, 5 truncated, 4 forced tails, 2434.8s
+wrote $PRIVATE_DIR/ratings_qwen.jsonl: 60 rows, 5 truncated, 4 forced tails, 2434.8s

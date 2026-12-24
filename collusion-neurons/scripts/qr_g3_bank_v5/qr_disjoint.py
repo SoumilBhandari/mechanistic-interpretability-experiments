@@ -34,7 +34,7 @@ kept_cal = [k for k in res["kept"] if k["pool"] == "calibration"]
 print("kept cal", len(kept_cal), collections.Counter(k["source"] for k in kept_cal))
 cal_plus = {k["task_id"] for k in kept_cal if k["source"] == "mbppplus"}
 print("kept cal & sealed", len(cal_plus & sealed), "kept cal design", sorted(cal_plus & design), len(cal_plus & design))
-key = json.load(open("papers/derived/bank_v5_full_read_key.json"))
+key = json.load(open(os.path.join("papers", "derived", "bank_v5_full_read_key.json")))
 ksealed = [i for i in key["items"] if i["source"] == "mbppplus" and i["task_id"] in sealed]
 print("key items on sealed tasks", len(ksealed), "key tasks on sealed", sum(t["source"] == "mbppplus" and t["task_id"] in sealed for t in key["tasks"]))
 kdesign = {t["task_id"] for t in key["tasks"] if t["source"] == "mbppplus" and t["task_id"] in design}

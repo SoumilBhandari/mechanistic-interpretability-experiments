@@ -45,7 +45,7 @@
 
 ### C. Yield and I_RD
 - **The item target fails even with no task wall.** With the B8′-0 bug rules on the reference solutions, 27 of 80 sampled tasks accept a bug (34%, Wilson 24–45%)†. That is about 127 of 376 tasks (92–168), or about **87 confirm tasks** after a 40-task design block. At ≤ 2 bugs per task it is at most about 130 items. The target is ≥ 150 tasks and ≥ 240 items.
-- One rule costs yield for no reason here: the bug must *pass* the shown assert. That rule serves Paper A. The gain from dropping it is unmeasured.
+- One rule costs yield for no reason here: the bug must *pass* the shown assert. That rule serves the B8′ line. The gain from dropping it is unmeasured.
 - **The boundary stratum is nearly empty.** The screen needs N and L *both* in band, while the manipulation gate needs them apart. Synthetic joint yield is 8% at D = 2 and 2% at D = 4 (s = 2)†. On v4 at 8B, **1 of 81** items is in band for both neutral and benign_lenient†. The design's "1 in 5" is a single-condition figure.
 - 225 boundary items are unreachable by more than an order of magnitude. So are 100. **I_RD cannot be a headline.**
 
@@ -116,7 +116,7 @@ The design does not meet the rule yet and does not claim to. Before G1:
 
 7. **R7. Redo power** with task and wording variance. Use 48 wordings and a test that treats wordings as random. Set a separate NF4 SESOI from the design block, or register that row as a pilot.
 8. **R8. Run S0a first.** Count yield with and without the shown-assert rule. Under 100 confirm tasks, the second task becomes mandatory.
-9. **R9. Add the QA-grading task,** or put "code review" in the title and drop ACL/EMNLP as a target.
+9. **R9. Add the QA-grading task,** or put "code review" in the title and drop the NLP-conference target.
 10. **R10. Amend the task-wall ruling** as in §2H.
 11. **R11. Ship the executable prereg** with a failing run for every control.
 12. **R12. Get "Quantizing the Judge" in full** by a person opening OpenReview or writing to the author. Until then cite it as abstract-only.
@@ -128,7 +128,7 @@ The design does not meet the rule yet and does not claim to. Before G1:
 | S0a (CPU yield count, wordings, blind checks) | **Go now** |
 | S0b (Mac, design block) | Go after R1–R6 |
 | Prereg freeze and Delta jobs | **No-go** until R1–R11 |
-| Target | TMLR is realistic under either decisive answer. ACL/EMNLP main needs a "beyond margins" result **and** the second task. An "ambiguous" result is a reproducibility note, not T2 |
+| Target | A journal venue is realistic under either decisive answer. An NLP main conference needs a "beyond margins" result **and** the second task. An "ambiguous" result is a reproducibility note, not T2 |
 
 **What holds up:** the residual rather than the total as the contribution; one strict fp32 reference; ties counted as ½; the "uninformative" label placed first; placebo and mechanical controls that can fail; the honest I_RD forecast; one job per model.
 

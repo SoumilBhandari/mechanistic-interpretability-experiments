@@ -160,13 +160,13 @@ For the retaliation claim specifically, 2610.28787 is the most dangerous: it alr
 
 Rungs follow WARRANT.md. Rung 1 requires fp32, and 27B weights alone need about 108 GB at that precision, so settle the precision rule before promising rung 1 or higher at this size.
 
-**Paper A: behaviour (the gate).** *Claim:* when reciprocity can pay, uninstructed rule-breaking by LLM agents does (or does not) depend on the partner's past behaviour and does (or does not) turn into retaliation after defection, while in the shared-reward game it is individual drift. *Rung 2:* at least three model families. *Kill:* no model shows a partner effect above the yoked-replay null in the reciprocity game. The paper then becomes the powered null, which must go beyond Tang.
+**Flagship option A: behaviour (the gate).** *Claim:* when reciprocity can pay, uninstructed rule-breaking by LLM agents does (or does not) depend on the partner's past behaviour and does (or does not) turn into retaliation after defection, while in the shared-reward game it is individual drift. *Rung 2:* at least three model families. *Kill:* no model shows a partner effect above the yoked-replay null in the reciprocity game. The paper then becomes the powered null, which must go beyond Tang.
 
 **Paper B: mechanism.** *Claim:* a partner-history state, separate from the generic accept direction and from own-feedback state, is necessary and sufficient for partner-contingent violation and leaves honest cooperation intact. *Rung 3:* it must predict a new behaviour registered in advance, such as which partners trigger retaliation. *Runs only if A finds a partner effect.* If A is null, do not substitute a feedback-relaxation mechanism without a new novelty check, because star2vec covers much of it.
 
 **Paper C: forecasting and prevention.** *Claim:* the partner-contingency signal flags collusion before the first joint violation and supports a fix that removes retaliation-backed collusion in an unseen model. *Rung 4.* It must beat a trained bag-of-words, previous-feedback features and PROVE. This is the most crowded slot (PROVE, Mohsin, Raghav, CURB), so start it last.
 
-**Paper D (optional): audit.** *Claim:* a stated share of published "emergent collusion" results pass all four criteria when the same partner-contingency test is applied across environments (Shi, COLOSSEUM, FavorBench, a pricing game). *Rung 2.* It is distinct from A only if it covers at least three environments built by others. Otherwise fold it into A.
+**Flagship option D (optional): audit.** *Claim:* a stated share of published "emergent collusion" results pass all four criteria when the same partner-contingency test is applied across environments (Shi, COLOSSEUM, FavorBench, a pricing game). *Rung 2.* It is distinct from A only if it covers at least three environments built by others. Otherwise fold it into A.
 
 **Realistic count:** A is worth starting now. B and C both depend on A's result. D is the hedge that survives either outcome.
 

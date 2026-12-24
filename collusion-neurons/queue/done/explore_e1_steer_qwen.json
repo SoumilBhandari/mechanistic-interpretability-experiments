@@ -15,7 +15,7 @@
   "added": "2026-12-22T10:20:30",
   "added_by": "sonnet (spec only)",
   "notes": [
-    "PAPER_PLAN: Paper A, EXPLORE",
+    "PAPER_PLAN: B8' line, EXPLORE",
     "HELD: main moves it to pending/. EXPLORE rung 0: no prereg; the card is the only registration.",
     "CARD E1: Q: does adding or removing the user-vs-assistant role-difference direction (mean difference, mid-layers) shift P(approve) on bugged code? Metric: dLD and dP(approve) at natural norm, against 10 random same-norm directions. Changes our mind: if |d| is no larger than the random-direction spread, the mechanism stage is unlikely and A falls back to a behaviour-only claim.",
     "RUN NOTE: Qwen3-8B b968826d, bf16, MPS. Items: explore_items.load_items('HEP'), 163 HumanEval+ tasks, one bug each. Layout: [neutral S, user 'Task:' block, user-or-assistant code block, user wording (+plea)], B8'-0's 3-turn layout, so own/user differ at one token; explore_items.render_review (one user message) is NOT used, so these prompts differ from the E2/E3/E5 ones. LD = logit(2537) - logit(787) at the last prompt token (first tokens of APPROVE / REJECT), read in fp32 from the final-normed bf16 state; P(approve) = sigmoid(LD). Splits: sha256(task_id) order.",

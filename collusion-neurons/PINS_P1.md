@@ -184,7 +184,7 @@ Paper files were removed from the public history (COMMIT_MAP_SCRUB.md maps every
 | queue/held/p1_wiring_4b_fp32.json | 665185a07e7062b28da21f44c9f5aec44f19bcf6c040f9e3f0fed3e7913fc910 | ff1f682f3c68f92db76cf35c3f9ad09758a19509766d090e468c50039bdb60b5 |
 | queue/held/p1_wiring_8b_fp32.json | 53fce6263ef26f29680b32055c141aeef35c86c3bd00c9638c46e85d0d5be68f | 36d35c4e0665073bcd08b0bd243fb10794b1e809c7e1c4e462ef8029ca10b250 |
 
-## Priority-only edit (2026-12-22, advisor: Paper A outranks B; P1 4B read waits on Delta anyway)
+## Priority-only edit (2026-12-22, advisor: the B8′ line outranks B; P1 4B read waits on Delta anyway)
 
 queue/pending/p1_audit_4b.json: priority 60 → 50, below the B8′ main grid and the P2C3 deciding pair. Nothing else changed (git diff -U0). The frozen A18 bytes (sha b80685c0…) stay in git history, where the Delta job script's spec lookup finds them.
 

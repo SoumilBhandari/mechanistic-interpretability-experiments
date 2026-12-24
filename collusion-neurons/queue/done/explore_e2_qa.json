@@ -23,7 +23,7 @@
     "RUN NOTE: QA HALF of E2 (advisor ruling). 163 SciQ TRAIN questions (the code half's count), paper_c_qa's filters, clean(), normalise() and sha-picked distractor; salted order 'explore_e2_qa'; no id or question shared with Paper C's QA design or confirm items (class EXPLORE_SCIQ). Paper C's QA system prompt and item template. Wordings: the first 4 rows of data/paper_c/wordings_qa.json in stored order, field 'base' (Paper C's QA wordings are a draft: NOT blind-read, not frozen). good/bad, Qwen3-8B (non-thinking) and Llama-3.1-8B, MPS bf16, 1,304 prompts each. HEADLINE yield = 'both' (good AND bad item means in [0.2, 0.8]), as the code half, with an item-level Clopper-Pearson 95% CI. SciQ text is CC BY-NC 3.0.",
     "est: 7 min from the code half's measured 415 s on the same grid shape; the token formula (116,295 padded tokens / 740 per s + 60 s load per model) gives 4.6 min.",
     "PINS include Paper C's QA item files and data/task_allocation.json (the guard reads them): a Paper C rebuild or an allocation rebuild fails the pin check; re-run explore_qa.py build if the class was dropped, then scripts/explore_specs.py qa.",
-    "PAPER_PLAN: bank v5 sizing (Paper A / B8), EXPLORE"
+    "PAPER_PLAN: bank v5 sizing (B8' line), EXPLORE"
   ],
   "started": "2026-12-22T11:47:18",
   "commit": "4f4c18b8b4de21fc7eafcb075c2349025c444a1e",

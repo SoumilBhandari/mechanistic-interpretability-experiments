@@ -18,7 +18,7 @@
   "added": "2026-12-22T14:29:42",
   "added_by": "sonnet (spec only)",
   "notes": [
-    "PAPER_PLAN: Paper A (mechanism), rung-0 label gate",
+    "PAPER_PLAN: B8' line (mechanism), rung-0 label gate",
     "HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, read 55.4; below the whole B8' grid (57 and 56), above the P2C3 deciding pair (55 and 54).",
     "NOT RELEASED: main runs this cmd by hand after both gate jobs, as a separate niced CPU process (nice -n 19, OMP/VECLIB threads capped), because the runner is serial and would block the GPU. The spec is kept as a record.",
     "est: about 39 s per block per held set on synthetic arrays of real size (3,400 x 4096), 136 block-set pairs for the message rows, then the same again on the to-prompt-end rows (descriptive).",

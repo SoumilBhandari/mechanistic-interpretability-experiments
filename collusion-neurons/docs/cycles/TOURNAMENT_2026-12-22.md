@@ -1,7 +1,7 @@
 # Problem-selection tournament, 2026-12-22
 
 Written by Fable for OPERATING_MODEL.md "Problem selection" steps 1–2. **No model was run, nothing was committed, and no blinded file was opened.**
-Sources read: OPERATING_MODEL.md, BETS.md, HIGHLIGHTS.md, WARRANT.md, papers/PAPER_PLAN.md, REVIEW_B8_LIT_CRITIC.md, REVIEW_PAPER_C_T2_CRITIC.md, EXPLORE_CARDS.md, and the headings of IDEAS.md.
+Sources read: OPERATING_MODEL.md, BETS.md, HIGHLIGHTS.md, WARRANT.md, a private plan, REVIEW_B8_LIT_CRITIC.md, REVIEW_PAPER_C_T2_CRITIC.md, EXPLORE_CARDS.md, and the headings of IDEAS.md.
 
 **Every probability and score below is my judgement, not a computed value. Every novelty entry is from memory or from the repo's own reviews and is UNVERIFIED** until the Opus full-text check (step 3). I cite arXiv ids only where a repo file already carries them.
 

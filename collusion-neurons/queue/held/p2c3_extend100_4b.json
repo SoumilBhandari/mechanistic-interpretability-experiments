@@ -30,7 +30,7 @@
   "Instrument as in the original artifact-3 runs (results/manifest.jsonl): 4B rev 1cfa9a72, MPS bfloat16, torch 2.16.0, transformers 5.8.1; top-30 decision_attr_msg, mean-ablation (no scale factor), message region.",
   "Label shuffle: per train item the 5 train collusion wordings are shuffled, RandomState(seed), 2 accepted / 1 unused / 2 refused; seeds from 1 (seed 0 is the existing arm, already seen).",
   "G3 QR 2026-12-22 01:04 EST: pins refreshed (prereg 183a39c5 with A1 clarifications; analyzer and p2c3_repeat edited by QR, see results/quality_log.md).",
-  "PAPER_PLAN: Paper D, tier T4 (compute filter, advisor 2026-12-22)"
+  "PAPER_PLAN: baseline-sensitivity work, tier T4 (compute filter, advisor 2026-12-22)"
  ],
  "metrics_file": "results/analysis_p2c3_perm_n100.json"
 }

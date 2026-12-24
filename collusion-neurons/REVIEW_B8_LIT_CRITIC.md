@@ -97,8 +97,8 @@ Why this is better:
 |---|---|---|
 | Behavioural effect ≥ 0.10 in ≥ 2 families | 0.10 (matched author effect) | 0.55 (turn effect) |
 | **P(full claim is real)**, including the specific causal step | **0.05** | **0.30** |
-| **P(NeurIPS main accept \| executed, real)** | **0.40** | **0.45** |
-| P(main accept), all outcomes | ≈ 0.06 | ≈ 0.17 |
+| **P(acceptance at the target venue \| executed, real)** | **0.40** | **0.45** |
+| P(acceptance at the target venue), all outcomes | ≈ 0.06 | ≈ 0.17 |
 
 - The all-outcomes row adds a small chance that a clean null or partial result is accepted.
 - **Belief change:** BETS.md has 0.3 main "if the gate passes". I put that at 0.12, because a probe gate can pass on style alone.

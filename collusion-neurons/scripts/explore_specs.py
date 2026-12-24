@@ -20,7 +20,7 @@ COMMON = ("Items: HumanEval+ EXPLORE_HEP only (163 clean tasks, one recorded bug
           "sentence); Qwen3 non-thinking; MPS bf16. p_approve = sigmoid of the first-token APPROVE minus REJECT logit "
           "difference. Bootstrap: two-way item x wording, B=10000, seed 0, 95% percentile.")
 JOBS = {
-    "e2": dict(id="explore_e2_yield", priority=55.2, paper="bank v5 sizing (Paper A / B8)", note=(
+    "e2": dict(id="explore_e2_yield", priority=55.2, paper="bank v5 sizing (B8' line)", note=(
         "CODE HALF ONLY; the QA-grading half waits for its item source (explore_runs.py qa is a stub). 163 candidates, "
         "not ~200 (all there are). 4 wordings x correct/bug, Qwen3-8B and Llama-3.1-8B (1,304 prompts each). In band = "
         "item mean of p_approve over the 4 wordings in [0.2, 0.8], per version. HEADLINE yield = 'both' (main's "
@@ -105,7 +105,7 @@ def qa_spec():
                "PINS include Paper C's QA item files and data/task_allocation.json (the guard reads them): a Paper C "
                "rebuild or an allocation rebuild fails the pin check; re-run explore_qa.py build if the class was "
                "dropped, then scripts/explore_specs.py qa.",
-               "PAPER_PLAN: bank v5 sizing (Paper A / B8), EXPLORE"]))
+               "PAPER_PLAN: bank v5 sizing (B8' line), EXPLORE"]))
 
 
 def main():

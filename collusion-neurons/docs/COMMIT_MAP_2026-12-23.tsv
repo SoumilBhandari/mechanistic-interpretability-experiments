@@ -337,7 +337,7 @@ a15a02c76dd3ec78bcad36ca1386e79d0b783f40	4c06d7884f520c5aae9f55a1a6f4e899f880f3f
 bddefc21d0cb5bace7e82ea1d0680ef6a01a8209	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	common: cuda > mps > cpu device selection (Mac unchanged); device test
 a1c07bfff74f01a38571148b18ce65f5c04933d0	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Layout check re-G3 PASS (whole groups); released
 70cd6d9fc2c58dad7d88ac81e3f06ab776a29969	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run mlx4b_fp16_score: OK (815s)
-60ab35c2ad5503d6f6d9479601eb396ac9ad7b0b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Paper review committee: 5 blind reviewers + verification + AC meta-review
+60ab35c2ad5503d6f6d9479601eb396ac9ad7b0b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Paper review panel: 5 blind reviewers + verification + AC summary review
 57f0e430fe3ff8e4a60e392210ec1d10185e93bd	131b6e3883e02fe4cddaac79be1c953d1a91d41d	B3 layout bet: lit partial; v4 same-layout rescore is first test
 e12fe3515b044e6fd98984303dde4ef2eaf5f9b1	131b6e3883e02fe4cddaac79be1c953d1a91d41d	B2 quant bet: lit partial; first test = generated vs logit verdicts
 91d52970b61be10d989a7e2d7583e510891d9987	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Portfolio split 80/20 (Soumil)

@@ -7,11 +7,11 @@
   "est_min": 10.0,
   "missing_outputs": [],
   "outputs": {
-    "papers/ledger_test/qwen_run/timing4.jsonl": {
+    "$PRIVATE_DIR/qwen_run/timing4.jsonl": {
       "bytes": 16249,
       "sha256": "e916a228848eeb6b4ce2d9d40f2f7f46d42607ef83e0cd181fedd7b985231cfc"
     },
-    "papers/ledger_test/qwen_run/timing4.jsonl.meta.json": {
+    "$PRIVATE_DIR/qwen_run/timing4.jsonl.meta.json": {
       "bytes": 2150,
       "sha256": "c31a443566caa5edc461826f3186d6ea122a6772b696954d67736364ed6b5652"
     },

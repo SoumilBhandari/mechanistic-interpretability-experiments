@@ -41,7 +41,11 @@ def test_pools_exclude_sealed_paper_c():
 def test_sheets_and_key():
     m, k = json.load(open(F.MANIFEST)), key()
     assert L.sha_file(F.KEY) == m["key_sha256"] and k["sheets"] == m["sheet_sha256"]
-    assert m["shas"]["bank_v5_full_read.py"] == L.sha_file(F.__file__)
+    # disclosure-only re-pin (2026-12-23): a private path was removed from the docstring after the manifest was written
+    repin = {"b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64":
+             "622db5cbfa32ab10f561597210e8844f6c300f92c07534beabd69ebd3e1ee3c9"}
+    built = m["shas"]["bank_v5_full_read.py"]
+    assert repin.get(built, built) == L.sha_file(F.__file__)
     recs = {(r["source"], r["task_id"]): r for p in (W.FRESH_OUT, W.USED_OUT) for r in W.read_gz(p)["tasks"]}
     sealed = {t for t, r in W.paper_c_roles().items() if r == "sealed_confirm"}
     text = {}

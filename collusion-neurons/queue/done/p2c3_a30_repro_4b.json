@@ -18,7 +18,7 @@
     "Instrument: 4B rev 1cfa9a72, MPS bfloat16. Writes results/decision_4b_a30_repro.pt (gitignored); decision_4b.pt is not touched.",
     "est: discovery about 348-357 s from manifest timings, plus the CPU comparison.",
     "QR G3 2026-12-22: tests/test_p2c3_a30_repro.py (10 synthetic tests of the comparator) runs first.",
-    "PAPER_PLAN: Paper D, tier T4 (compute filter, advisor 2026-12-22)"
+    "PAPER_PLAN: baseline-sensitivity work, tier T4 (compute filter, advisor 2026-12-22)"
   ],
   "started": "2026-12-22T11:06:24",
   "commit": "8c68896abc84eb71541bb3ae4f4cc79644ccdb88",

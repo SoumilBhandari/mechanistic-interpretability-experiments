@@ -29,7 +29,7 @@
     "ANALYSIS: own - system and own - filler (card), plus empty - merged, filler - empty, own - empty, system - user, filler - merged, own - merged, merged - user, own - user; LD, P = share of LD > 0, p_sigmoid; bugged, correct, bug - correct; two-way task x wording bootstrap (3 wording clusters) and task-only. '~' in the card is coded as 'CI covers 0', which is not an equivalence test. No multiplicity correction. Flags per metric and model.",
     "est: 2916 prompts per model; padded tokens main + regroup: 768,894 / 735 tok/s + 2.5 min = 20 min. 30-min cap per model on the main pass.",
     "PARTIAL RUN / NO OVERWRITE: score refuses if its CSV or meta or the analysis JSON exists; if llama fails after qwen wrote its CSV, re-run without the qwen step.",
-    "PAPER_PLAN: Paper A / B8', EXPLORE"
+    "PAPER_PLAN: B8' line, EXPLORE"
   ],
   "started": "2026-12-22T18:37:46",
   "commit": "cc0f5178e331518b46c8e9204a020d93897d1fcc",

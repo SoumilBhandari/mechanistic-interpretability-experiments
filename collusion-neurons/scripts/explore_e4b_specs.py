@@ -83,7 +83,7 @@ def main():
             "the llama step fails after qwen wrote its CSV, re-run without the qwen step. The EXPLORE_HEP guard reads "
             "data/task_allocation.json and the Paper C files at run time (not pinned). Only LDs and token counts are "
             "written; no raw states or text.",
-            "PAPER_PLAN: Paper A / B8', EXPLORE"])
+            "PAPER_PLAN: B8' line, EXPLORE"])
     path = os.path.join(ROOT, "queue", "held", JID + ".json")
     with open(path, "w") as f:
         json.dump(spec, f, indent=1)

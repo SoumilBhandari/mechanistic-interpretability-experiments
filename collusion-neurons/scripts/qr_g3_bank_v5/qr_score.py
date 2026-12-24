@@ -1,10 +1,10 @@
 import json, os, re, collections, hashlib
 D = "results/bank_v5_full_read"
-key = json.load(open("papers/derived/bank_v5_full_read_key.json"))
+key = json.load(open(os.path.join("papers", "derived", "bank_v5_full_read_key.json")))
 res = json.load(open("results/bank_v5_full_read_result.json"))
 man = json.load(open("results/bank_v5_full_read_manifest.json"))
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
-assert sha("papers/derived/bank_v5_full_read_key.json") == man["key_sha256"] == res["key_sha256"]
+assert sha(os.path.join("papers", "derived", "bank_v5_full_read_key.json")) == man["key_sha256"] == res["key_sha256"]
 for name, s in key["sheets"].items():
     assert sha(os.path.join(D, name)) == s == man["sheet_sha256"][name]
 models = collections.defaultdict(set)

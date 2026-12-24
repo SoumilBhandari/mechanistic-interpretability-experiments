@@ -43,7 +43,7 @@ Calibrated intervals
   A bootstrap-t is not used: at W = 3 a third of the wording resamples hold one or two distinct wordings, so the
   resampled wording SE is 0 or rests on 1 df, and the studentised pivot is degenerate.
 
-Paper D's Holm family (papers/scripts/holm_baselines.py, read only; reimplemented here so nothing in papers/ is run or
+The baseline-sensitivity work's Holm family (a private script, read only; reimplemented here so nothing in papers/ is run or
 written): the 200,000-draw seed-1 p-values are reproduced exactly, then re-derived as t p-values and as widened
 bootstrap p-values (draws scaled about the estimate by k95), Holm within each family.
 
@@ -406,7 +406,7 @@ def part1(e4c):
     return out
 
 
-# ---------------------------------------------------------------- Holm (papers/scripts/holm_baselines.py, reimplemented)
+# ---------------------------------------------------------------- Holm (a private script, reimplemented)
 HOLM_BASES = ["user", "system", "merged", "empty", "filler"]
 
 
@@ -654,7 +654,7 @@ def main():
                 analyzers=dict(twoway="src/analyze_b8p0.boot", task_only="src/explore_e14_lib.boot_weights/ci",
                                adj="scripts/power_qwen_confirm.adj_from/moments/pool"))
     J = dict(meta=meta, reproduction=dict(twoway=repro, adj=adj_obs, ratio={k: v["reproduced"] for k, v in robs.items()},
-                                          holm="exact (p and p_holm to 1e-12) vs papers/derived/holm_baselines.json" if holm_out else None),
+                                          holm="exact (p and p_holm to 1e-12) vs the private Holm file" if holm_out else None),
              part1_power_spot_checks=p1, twoway=dict(obs=grid, sim=sim_tw), ratio=dict(obs=robs, sim=sim_r), adj=dict(obs=adj_obs, sim=sim_a), holm=holm_out)
     txt = report(J)
     if QUICK:
@@ -792,7 +792,7 @@ def report(J):
     for k, v in J["part1_power_spot_checks"].items():
         L.append(f"  {k}: " + ", ".join(f"{a} {b:.4f}" if isinstance(b, float) else f"{a} {b}" for a, b in v.items()))
     if J["holm"]:
-        L.append("\n== 7. Paper D Holm family (papers/derived/holm_baselines.json), re-derived ==")
+        L.append("\n== 7. Baseline-sensitivity Holm family (the private Holm file), re-derived ==")
         L.append("  comparison | est | p_boot -> Holm (reproduced) | k95 | p_wide -> Holm | p_t -> Holm")
         for fk, rows in J["holm"].items():
             L.append(f"  -- {fk}")

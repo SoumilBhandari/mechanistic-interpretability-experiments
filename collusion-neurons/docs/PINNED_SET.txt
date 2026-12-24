@@ -1544,3 +1544,4 @@ tests/test_sim_f1_gate_checks_v3.py
 tests/test_vllm_backends.py
 tests/test_wordings_confirm_tally.py
 tests/test_wordings_confirm_tally_v2.py
+# PREREG_PAPER_C.md, src/task_allocation.py, src/paper_c_s0a.py, data/paper_c/design_block.json, scripts/qr_coverage_w3.py, scripts/qr_g4_{adjusted_interaction,baseline_reversals,e4c_role_split}.py, scripts/tci_fixed_rederive.py, results/{qr_coverage_w3,qr_g4_adjusted_interaction,qr_g4_baseline_reversals,qr_g4_e4c_role_split,tci_fixed_rederive}.txt contain pre-2026-12-23 private labels; exempt by advisor@8

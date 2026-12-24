@@ -4,7 +4,7 @@
 
 Refuses a provisional design block, a pool other than the one the block was built from, and fewer than 40 bug-accepting
 design items (prereg ratification 3: 40 ITEMS). The bug is re-made with b8p0_lib.mutate and checked against S0a's sha.
-The confirm item file is NOT built here yet: it needs the AST-identity drop against Paper A's bank.
+The confirm item file is NOT built here yet: it needs the AST-identity drop against the B8' line's bank.
 """
 import json, os, sys
 

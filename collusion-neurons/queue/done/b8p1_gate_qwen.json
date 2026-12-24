@@ -16,7 +16,7 @@
   "added": "2026-12-22T14:29:42",
   "added_by": "sonnet (spec only)",
   "notes": [
-    "PAPER_PLAN: Paper A (mechanism), rung-0 label gate",
+    "PAPER_PLAN: B8' line (mechanism), rung-0 label gate",
     "HELD: main moves it to pending/ after G3. Priority (main's ruling, 2026-12-22, superseding 56.5/56.4): gen and gates 55.5, read 55.4; below the whole B8' grid (57 and 56), above the P2C3 deciding pair (55 and 54).",
     "est: 1625 forwards x 0.446 s (sec_per_resid_prompt, results/b8p0_rates_qwen.json, longer prompts than these) + load.",
     "The prereg freezes when the extractor and prose shas are added to it; re-run scripts/b8p1_specs.py then. The cmd refuses to run until the prereg names both shas (grep guards).",

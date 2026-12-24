@@ -4,7 +4,7 @@ kept bug, and its scoring. CPU only; no model.
   nice -n 15 .venv/bin/python -B src/bank_v5_full_read.py build    # sheets, private key, public manifest
   .venv/bin/python -B src/bank_v5_full_read.py score               # needs the 3 answer files of every sheet
 
-build writes results/bank_v5_full_read/sheet_NN.md, papers/derived/bank_v5_full_read_key.json (private) and
+build writes results/bank_v5_full_read/sheet_NN.md, a private key file and
 results/bank_v5_full_read_manifest.json. score reads results/bank_v5_full_read/answers/sheet_NN_reader{1,2,3}.txt
 (one line per item, "<item>: IN|OUT|UNSURE") and writes results/bank_v5_full_read_result.json.
 Paper C: only the task_id fields of its committed pool.json / design_block.json are read.

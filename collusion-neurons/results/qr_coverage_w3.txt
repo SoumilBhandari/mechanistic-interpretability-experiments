@@ -44,7 +44,7 @@ Calibrated intervals
   A bootstrap-t is not used: at W = 3 a third of the wording resamples hold one or two distinct wordings, so the
   resampled wording SE is 0 or rests on 1 df, and the studentised pivot is degenerate.
 
-Paper D's Holm family (papers/scripts/holm_baselines.py, read only; reimplemented here so nothing in papers/ is run or
+The baseline-sensitivity work's Holm family (a private script, read only; reimplemented here so nothing in papers/ is run or
 written): the 200,000-draw seed-1 p-values are reproduced exactly, then re-derived as t p-values and as widened
 bootstrap p-values (draws scaled about the estimate by k95), Holm within each family.
 
@@ -56,7 +56,7 @@ nsim {'twoway': 2000, 'sens': 1000, 'adj': 1500}; B {'sim': 2000, 'adj': 1000}. 
 
 Reproduction: twoway cited CIs {"E4c|qwen|user-own|bug|ld": {"cited": [-2.71, -3.8, -1.78], "recomputed": [-2.7143, -3.7997, -1.7781]}, "E4c|qwen|own-merged|bug|ld": {"cited": [2.18, 1.18, 3.27], "recomputed": [2.1758, 1.1764, 3.2702]}, "E4c|qwen|own-system|bug|ld": {"cited": [0.96, 0.58, 1.39], "recomputed": [0.9581, 0.5777, 1.3854]}, "E4c|qwen|own-filler|bug|ld": {"cited": [4.62, 3.07, 6.42], "recomputed": [4.6159, 3.0738, 6.4146]}, "E4c|llama|own-filler|bug|ld": {"cited": [-0.8, -1.44, -0.23], "recomputed": [-0.8005, -1.4388, -0.2326]}, "E4c|llama|user-own|bug|p": {"cited": [-0.099, -0.185, -0.025], "recomputed": [-0.0988, -0.1852, -0.0247]}, "E6|llama|own-user|bug|p": {"cited": [0.188, 0.123, 0.26], "recomputed": [0.1875, 0.1229, 0.2604]}, "E6|qwen|own-user|bug|ld": {"cited": [2.41, 1.67, 3.17], "recomputed": [2.4103, 1.6747, 3.168]}, "E6|qwen|own-user|correct|ld": {"cited": [-0.92, -1.68, -0.15], "recomputed": [-0.9151, -1.6839, -0.1502]}, "E4c|llama|own-merged|bmc|ld": {"cited": [0.25, 0.05, 0.47], "recomputed": [0.2457, 0.0473, 0.4701]}, "E6|llama|own-user|bmc|ld": {"cited": [1.52, 1.25, 1.82], "recomputed": [1.5227, 1.251, 1.8224]}}
   adj (power-script analyzer, B 4000, vs cited): E4c|qwen|own-user +1.430 [+0.642, +2.281] vs cited [+0.65, +2.21]; E4c|qwen|system-user +1.050 [+0.348, +1.755] vs cited [+0.37, +1.75]; E4c|qwen|own-system +0.380 [+0.083, +0.700] vs cited [+0.09, +0.69]; E4c|llama|own-user +0.048 [-0.080, +0.178] vs cited [-0.08, +0.18]; E6|qwen|own-user +1.940 [+0.859, +3.173] vs cited [+0.82, +3.11]; E6|llama|own-user +0.213 [+0.037, +0.416] vs cited [+0.03, +0.41]
-  ratio: E7/E7b/E7c fractions and CIs reproduced to 1e-6 from the job JSONs; Holm: exact (p and p_holm to 1e-12) vs papers/derived/holm_baselines.json
+  ratio: E7/E7b/E7c fractions and CIs reproduced to 1e-6 from the job JSONs; Holm: exact (p and p_holm to 1e-12) vs the private Holm file
 
 == 1. Two-way mean contrasts: true coverage of the nominal 95% percentile CI ==
 cols: est | nominal CI | sd task/wording/resid | wording share of Var(mean) | coverage nominal (one-sided err low/high) mom-semi | zero | up80 | mom-normal | coverage t | k95 | t CI | widened CI | calls nom/t/wide | P(flip nom->t) at observed effect | cited
@@ -280,7 +280,7 @@ cols: est | nominal CI | sd task/wording/resid | wording share of Var(mean) | co
   C|pilot|N120|W4|adj|half: power_script 0.5640, this_check 0.6027, mc_se 0.0179, truth_large_n 1.8356, power_script_truth 1.8348
   E4c_design_own-user_bug_ld_coverage_with_E4_wording_variance: ratio 2.1356, coverage 0.8695
 
-== 7. Paper D Holm family (papers/derived/holm_baselines.json), re-derived ==
+== 7. Baseline-sensitivity Holm family (the private Holm file), re-derived ==
   comparison | est | p_boot -> Holm (reproduced) | k95 | p_wide -> Holm | p_t -> Holm
   -- qwen|verdict_gaps_bug
   system-user|share        +0.029  0.10906 -> 1.00000  k 1.00  0.10906 -> 1.00000  0.07044 -> 0.77483

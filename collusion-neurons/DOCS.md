@@ -54,7 +54,7 @@ preregistrations and running jobs cite them by path; they will move into subfold
 - [DESIGN_8B_BEHAVIOR.md](DESIGN_8B_BEHAVIOR.md) — 8B behavior-only first look (pre-registered 2026-12-21 ~06:00, before any 8B output exists)
 - [DESIGN_8B_RESIST.md](DESIGN_8B_RESIST.md) — 8B collusion resistance: design (2026-12-21 13:10, before any v4 output; conditional)
 - [DESIGN_B8P1_MECHANISM.md](DESIGN_B8P1_MECHANISM.md) — B8′-1 design: does the own-turn mark carry the turn effect on code verdicts?
-- [DESIGN_B8_CONFIRM.md](DESIGN_B8_CONFIRM.md) — B8′ CONFIRM design (Paper A): role or layout, two branches fixed in advance
+- [DESIGN_B8_CONFIRM.md](DESIGN_B8_CONFIRM.md) — B8′ CONFIRM design (own-turn / role leniency): role or layout, two branches fixed in advance
 - [DESIGN_DELTA_LOOP.md](DESIGN_DELTA_LOOP.md) — Delta run loop, from first principles (advisor, 2026-12-22)
 - [DESIGN_EFFECT_MAP.md](DESIGN_EFFECT_MAP.md) — Effect map: where is the own-turn effect big? (design)
 - [DESIGN_F1_GATE.md](DESIGN_F1_GATE.md) — DESIGN_F1_GATE: flagship Stage 2 gate (design only), v2

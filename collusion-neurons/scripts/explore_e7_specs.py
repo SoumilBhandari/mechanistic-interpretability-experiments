@@ -73,7 +73,7 @@ def main():
         cmd=" && ".join([pin(p)[0] for p in PINS] + [".venv/bin/python -B src/explore_e7_patch.py"]),
         expect=out, outputs=[],
         decision_rule="EXPLORE_CARDS.md E7 (rung 0). Card: if no site x layer restores >= 50% with a CI above the "
-                      "placebo, Paper A drops the mechanism stage; a clear site defines its target. Output: registry row "
+                      "placebo, the B8' line drops the mechanism stage; a clear site defines its target. Output: registry row "
                       "and HIGHLIGHTS.md line, checked against the raw files.",
         added=datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), added_by="sonnet (spec only)",
         notes=[
@@ -126,7 +126,7 @@ def main():
             "Rows are also appended per task to results/scratch_explore/explore_e7_patch_qwen_rows_<stamp>.csv; no resume. Outputs are "
             "never overwritten: the job refuses if the CSV or JSON exists. Raw states (code means only) go to "
             f"results/scratch_explore/. Rows: {est['rows']}.",
-            "PAPER_PLAN: Paper A, EXPLORE (mechanism stage)"])
+            "PAPER_PLAN: B8' line, EXPLORE (mechanism stage)"])
     path = os.path.join(ROOT, "queue", "held", JID + ".json")
     with open(path, "w") as f:
         json.dump(spec, f, indent=1)

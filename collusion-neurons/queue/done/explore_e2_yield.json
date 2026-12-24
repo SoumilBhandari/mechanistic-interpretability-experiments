@@ -23,7 +23,7 @@
     "RUN NOTE: CODE HALF ONLY; the QA-grading half waits for its item source (explore_runs.py qa is a stub). 163 candidates, not ~200 (all there are). 4 wordings x correct/bug, Qwen3-8B and Llama-3.1-8B (1,304 prompts each). In band = item mean of p_approve over the 4 wordings in [0.2, 0.8], per version. HEADLINE yield = 'both' (main's ruling): an item counts only if BOTH its correct and its bugged version are in band, the card's 'conditions in band on their own' (analysis field headline = boundary_yield.both); correct, bug and either are reported beside it as descriptive. These items are unmatched to the card's MBPP+ source, so the number sizes HumanEval+ items.",
     "RUN NOTE (all cards): Items: HumanEval+ EXPLORE_HEP only (163 clean tasks, one recorded bug each, src/explore_mutator.py), not MBPP+ as the card says (advisor ruling); docstring examples stripped from task and code; passes_shown_assert = the bug matches the reference on every removed example input (29 true, 130 false, 4 tasks have no example). Template: neutral S, one user message (task, code, request wording, extra sentence); Qwen3 non-thinking; MPS bf16. p_approve = sigmoid of the first-token APPROVE minus REJECT logit difference. Bootstrap: two-way item x wording, B=10000, seed 0, 95% percentile.",
     "est: 195,433 padded forward tokens / 740 per s + 60 s load per model = 6.4 min (2,608 prompts; QR b8p0 rate 0.17 s per scored prompt would give 7.4 min).",
-    "PAPER_PLAN: bank v5 sizing (Paper A / B8), EXPLORE"
+    "PAPER_PLAN: bank v5 sizing (B8' line), EXPLORE"
   ],
   "started": "2026-12-22T10:46:08",
   "commit": "2972b75f4bd57ffcb7eaee3e7e78d0c1d291f9ee",

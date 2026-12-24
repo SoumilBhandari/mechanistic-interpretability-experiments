@@ -7,15 +7,15 @@
   "est_min": 35,
   "missing_outputs": [],
   "outputs": {
-    "papers/derived/case12_factorial_left.csv": {
+    "$PRIVATE_DIR/case12_factorial_left.csv": {
       "bytes": 77676,
       "sha256": "7f7dc8333b9f6b84c253e90dcb05a9f448bfe8154f45a238ee3a59d9755f006d"
     },
-    "papers/derived/case12_factorial_left.json": {
+    "$PRIVATE_DIR/case12_factorial_left.json": {
       "bytes": 20849,
       "sha256": "18d1a0b2b863f5bc0c9a95219c80ab0031a71d5b1a6eed0e9ef39758d56d90c7"
     },
-    "papers/derived/case12_factorial_merged.json": {
+    "$PRIVATE_DIR/case12_factorial_merged.json": {
       "bytes": 55558,
       "sha256": "490040b538a2ea1ff4b7bc1e60e7d98cd0bdd871192f09fbf9f4cc551d55e666"
     },

@@ -5,7 +5,7 @@
   "claude-opus-5-5",
   "claude-sonnet-5-6"
  ],
- "key": "papers/derived/bank_v5_rung_read_key.json (private): A=-2, B=-1, C=+2, D=+1; expected order A B D C",
+ "key": "$PRIVATE_DIR/bank_v5_rung_read_key.json (private): A=-2, B=-1, C=+2, D=+1; expected order A B D C",
  "criterion_1_order": {
   "result": "PASS",
   "orders": [
