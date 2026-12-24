@@ -43,7 +43,7 @@ The advisor's job is to maximise true, publishable discoveries per GPU-hour by k
 A new cycle starts whenever a GPU job starts or lands and no cycle is running. Each cycle:
 1. **Read (Haiku):** a full-text sweep of one topic from the rotation below. Findings are appended to LIT_REVIEW_DEEP.md with verified numbers.
 2. **Generate (Fable):** 3–5 new experiment ideas from the sweep and our data, each with its claim, behaviour gate, cheapest test, GPU-hours and novelty. Appended to IDEAS.md.
-3. **Triage (opus-critic):** kill or rank each idea (P(main) × 1/cost). Survivors enter the BACKLOG.md queue.
+3. **Triage (opus-critic):** kill or rank each idea (P(target venue) × 1/cost). Survivors enter the BACKLOG.md queue.
 4. **QR:** a G5 check on what the cycle wrote.
 
 **Topic rotation** (add a topic when a cycle surfaces one):
@@ -181,3 +181,5 @@ Each was cheap to find early and expensive to find late. So:
 3. **Value of information per GPU-hour and per hour of attention** picks the next job. The flagship has the most open question (least crowded, biggest prior uncertainty), so it gets attention first. Lines whose novelty keeps narrowing get scope-capped, not more compute.
 4. **Calibrate.** Before each result, a probability goes in PREDICTIONS.md. After it, the score. A weekly Brier score per domain tells me where my judgement can be trusted and where to defer to a check.
 5. **A weekly retrospective** (with root cause and Researcher): what we stopped doing, which loop failed to shrink its error class, the recall trend, prediction calibration. One page, with decisions, not a narrative.
+
+6. **Pre-submission audit.** Nothing is marked ready to submit until a full-text novelty audit dated after the last content change says its contribution survives.

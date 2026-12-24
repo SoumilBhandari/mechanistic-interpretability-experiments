@@ -2,6 +2,16 @@
 
 Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them systematically. One entry per day, with the newest on top. Each item gives what it cost, its root cause, a systematic fix, and an owner.
 
+## 2026-12-23 (evening): late findings, queue choice, privacy cleanup
+
+| # | What happened | Cost | Root cause | Systematic fix | Owner |
+|---|---|---|---|---|---|
+| E1 | The baseline-sensitivity paper was marked ready, then a full-text audit found its core idea already published | ~25 revisions written before novelty was checked; 2 write-up-stage misses (the costliest kind) | Novelty was screened from abstracts at the idea stage and never re-checked against full texts before packaging | Kill-first gate (step a) before any build, PLUS a pre-submission full-text audit before anything is marked ready | Researcher + paper plan |
+| E2 | 250 private references sat in public files after the repo was recreated | Sweep of ~131 files, an independent G3, ~20 re-pins, 2 G3 failures caught | The guard was by path only; content was never checked | Content hook on every added line (done, 47dde37); list owned by paper plan; add terms only on a real leak | Root cause (done) |
+| E3 | Batch jobs waited ~10 h behind a 5,500-job batch drain while the interactive queue was short | ~10 h of queue time on 6 jobs; decisions blocked (four-model test, confirmation) | Partition picked by habit; queue depth and the 2x interactive price never compared at submit time | Before each submit: read queue depth per partition and pick by expected wait vs charged cost; small jobs default to interactive when batch pending > 1,000 | Main |
+| E4 | Test suite failed 5/51 on queue paths | One triage round | Tests read live queue paths | Shared spec lookup (done, 6ba5475); "full suite green" is part of G3 | Main (done) |
+| E5 | Sessions asked for rulings that were already recorded, and the label list kept growing in small rounds | ~4 extra message rounds | Relayed state; no stop rule for the list | Swarm board read before asking (adopted); list grows only on a real leak | All sessions |
+
 ## 2026-12-23: first-principles synthesis of two days (17 advisor errors and ~40 caught defects)
 Reduced to five root causes. Each fix is structural, not "be careful".
 
