@@ -481,10 +481,8 @@ profile_f1() {
   chk "data/f1 has no extra file" clean "$REPO" -- data/f1
   for s in ${F1_STEP:-record trunks fallback forks long}; do chk "step $s not DONE" absent "$OUT/$s/DONE.json"; done
   chk "no F1_STOP.json" absent "$OUT/F1_STOP.json"
-  if [ "${F1_STEP:-}" = long ]; then      # the job's own refusal, on the job's plain python3
-    if [ -e "$OUT/GO.json" ]; then chk "long job may start (job's)" bash -c 'cd "$1" && python3 -B scripts/f1_long_go.py check --out "$2" --sha "$3"' _ "$REPO" "$OUT" "$EXPECT_SHA"
-    else chk "long job refuses without GO.json" bash -c 'cd "$1" && ! out=$(python3 -B scripts/f1_long_go.py check --out "$2" --sha "$3" 2>&1) && grep "^ABORT: " <<< "$out"' _ "$REPO" "$OUT" "$EXPECT_SHA"
-    fi
+  if [ "${F1_STEP:-}" = long ]; then      # the job's own check, on the job's plain python3: go, or a planned stop before the model loads
+    chk "long job may start or stops as planned" bash -c 'cd "$1" || exit 1; out=$(python3 -B scripts/f1_long_go.py check --out "$2" --sha "$3" 2>&1); rc=$?; echo "$out"; [ "$rc" = 0 ] || { [ "$rc" = 75 ] && grep -q "^F1 PLANNED STOP: long, " <<< "$out"; }' _ "$REPO" "$OUT" "$EXPECT_SHA"
   fi
   export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
   if grep -q '"placeholder": *true' "$ref" 2>/dev/null; then

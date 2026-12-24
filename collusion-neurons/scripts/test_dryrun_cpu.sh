@@ -192,6 +192,15 @@ export CUDA_HOME=$T/cuda; step "nvcc release 12.9"; rc 1
 sed -i.bak 's/exit 1$/exit 0/' "$T/cuda/bin/nvcc"; step "nvcc release 12.9"; rc 0
 unset CUDA_HOME
 
+# the long F1 job's own check, run for real: a queue faster than the record step is a planned stop, a refusal fails
+NAME=f1_long_check; saved_out=${OUT:-}
+long_check() { ( REPO=$R; OUT=$T/f1out; EXPECT_SHA=$M; step "long job may start"; echo "$OUT"; exit "$RC" ); }
+mkdir -p "$T/f1out"
+got=$(long_check); RC=$?; OUT=$got; rc 0; out '^F1 PLANNED STOP: long, record is not DONE'
+echo '{}' > "$T/f1out/NO_GO.json"; echo '{}' > "$T/f1out/F1_STOP.json"
+got=$(long_check); RC=$?; OUT=$got; rc 1; out '^ABORT: '
+OUT=$saved_out
+
 # S1 / F1 share vllm_common: fake checkouts fail closed (no jit_env.sh, no venv_vllm, no agent-collusion)
 new f1_fails_closed job_f1_stage0
 run -- "$(job)" "$SHA"; failrec "source jit_env.sh"; rj ' "complete": true,'
