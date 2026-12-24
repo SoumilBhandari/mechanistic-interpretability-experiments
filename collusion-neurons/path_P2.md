@@ -61,8 +61,8 @@ collusion:
 |---|---|---|
 | **For** | Planted worlds: naive criteria pass both plant types; the recipe separates them (≥ 5/6 each). Neutral-built placebo set releases p6c by < 3.31 (under ½ of the A30 release; it need not be inside the random-draw range). 8B: ≥ 3 of 4 cases reproduce under frozen predictions | C-P2+ stands; the paper is "a validated recipe with error rates, plus four worked failures" |
 | **Against (kills the recipe)** | In the planted-specific world the control arm built on the *other* family still releases the planted cell by ≥ ½ of the planted set's release, **or** the neutral-built placebo releases p6c by ≥ 3.31 | The control contrast cannot tell specific from general: any top-attribution message set releases a suppressed cell. Case (c) stops being "a control caught a false positive" and becomes "mean-ablating high-attribution message neurons releases suppressed cells" (one more ablation artifact). The audit shrinks to a negative note; the recipe is not validated |
-| **Against (kills generality)** | At 8B the naive pipelines do not even meet their customary criteria (no +20 LD steer, no self-selective crash beyond random, no bar-passing brake set) | Nothing to audit at 8B: a single-model case study. Workshop only |
-| **Against (kills novelty)** | A full read of Mohsin & Rahman or Faithfulness to Refusal shows a same-pipeline control contrast with a pass-then-fail result at neuron level, or a planted-ground-truth validation of such controls | Reposition as a replication/extension; main-track odds ≈ 0 |
+| **Against (kills generality)** | At 8B the naive pipelines do not even meet their customary criteria (no +20 LD steer, no self-selective crash beyond random, no bar-passing brake set) | Nothing to audit at 8B: a single-model case study. Secondary venue only |
+| **Against (kills novelty)** | A full read of Mohsin & Rahman or Faithfulness to Refusal shows a same-pipeline control contrast with a pass-then-fail result at neuron level, or a planted-ground-truth validation of such controls | Reposition as a replication/extension; odds of acceptance at the target venue ≈ 0 |
 
 ### 1.3 Two wording corrections that the current claim needs (from §0)
 
@@ -270,7 +270,7 @@ E1 offer bank (running, read ~06:10)          E2 placebo + third-family control 
   An 8B *behaviour* look was queued at 05:52 with Soumil's authorization (master log); its sweep can supply the
   wording choice above if the rule is frozen before that CSV is read. Not verified what that job records.
 - **Decision rule.** ≥ 3/4 → two models; with E1 that is two wording populations. < 3/4 because the naive pipelines
-  do not pass at 8B → single-model case study, workshop framing.
+  do not pass at 8B → single-model case study, secondary-venue framing.
 
 ### Order and wall clock (one 4B job at a time; the queue already holds offers_pull, G2 rerun, IPD)
 
@@ -285,9 +285,9 @@ Inserting E2 ahead of `offers_pull` is a recommendation to the advisor, not an i
 
 ---
 
-## 4. What would make this NeurIPS-level, and what is missing
+## 4. What would make this target-venue level, and what is missing
 
-**What a main-track reviewer needs to see, in order of weight.**
+**What a target-venue reviewer needs to see, in order of weight.**
 1. **A validated method, not four anecdotes.** Error rates of the recipe on planted ground truth (E4), including a
    world where the answer is "specific" so the recipe is shown to say yes when yes is true. Missing entirely.
    Without it the paper is "our pipelines had problems and we noticed".
@@ -318,8 +318,8 @@ Inserting E2 ahead of `offers_pull` is a recommendation to the advisor, not an i
 **Still missing after E1–E6 even if all go well:** the published-result re-audit (item 2), a non-Qwen model, a
 second environment that supports (c), and PDF-level verification of the two closest papers.
 
-**Honest positioning.** As it stands: a workshop-scale audit with one strong, pre-registered negative (c) and three
-post hoc ones. With E2–E4: a methods paper with a validated recipe at one model. Main track needs E6 **and** item 2.
+**Honest positioning.** As it stands: an audit scaled for a secondary venue with one strong, pre-registered negative (c) and three
+post hoc ones. With E2–E4: a methods paper with a validated recipe at one model. The target venue needs E6 **and** item 2.
 The triviality risk is real for (a) and (d); they belong in a checklist table, and the paper should be built around
 (c), the placebo, and the planted worlds.
 
@@ -337,11 +337,11 @@ Judgments, not results.
 | E3: norm-matched null reproduces ≥ ½ of the A30 release (artifact reading) | 0.40 |
 | E4 screen: recipe valid on planted worlds, given E2 not "releases" | 0.55 |
 | E6: ≥ 3 of 4 cases reproduce at 8B | 0.60 |
-| **Publishable at workshop level** (audit of four cases with whichever of E1–E3 land; survives both E2 outcomes, as recipe or as negative note) | **0.70** |
+| **Publishable at a secondary venue** (audit of four cases with whichever of E1–E3 land; survives both E2 outcomes, as recipe or as negative note) | **0.70** |
 | **Methods paper with a validated recipe** (E2 not "releases" × E4 valid × E6 ≥ 3/4, some correlation) | **0.25** |
-| **Main track at a top venue** (the line above plus a published-result re-audit and review luck) | **0.08** (0.12 if a suitable re-audit target is found this week) |
+| **Acceptance at the target venue** (the line above plus a published-result re-audit and review luck) | **0.08** (0.12 if a suitable re-audit target is found this week) |
 
-P(survives to a publishable claim) = **0.70** at workshop level, **0.08–0.12** at NeurIPS main-track level. The
+P(survives to a publishable claim) = **0.70** at a secondary venue, **0.08–0.12** at the target venue. The
 number most worth buying down is E2: 32 GPU-minutes on built code that decides whether the paper's strongest case
 is a catch or a fifth artifact.
 
@@ -388,4 +388,4 @@ queueing E2 behind it.
 
 ### Verdict
 C-P2 as a four-case audit of *this project's* pipelines: likely survives (0.80; I discount the author's 0.90 for
-threat #2 and the post hoc status of (a),(b),(d)). C-P2+ (validated recipe): 0.20. Main track: ≤ 0.07.
+threat #2 and the post hoc status of (a),(b),(d)). C-P2+ (validated recipe): 0.20. Target venue: ≤ 0.07.

@@ -81,7 +81,7 @@ collusion-specific behaviour exists at 4B or 8B, so the only route to (ii) is P3
   Neither Sticky Collusion nor Li & Shi reports lexical controls, and Li & Shi name the missing matched control as
   a limitation. Sycophancy rising with size is known (Perez 2022; Wei 2023), so "scale flips it" must be a
   measured curve.
-- **P(main) 0.13 · P(workshop) 0.60.**
+- **P(target venue) 0.13 · P(secondary venue) 0.60.**
 - **Depends on:** nothing. Supplies the behavioural bank to P3 and the motivation for P4.
 
 ### P2 (b). "Seven ways to find collusion neurons that are not there"
@@ -113,8 +113,8 @@ collusion-specific behaviour exists at 4B or 8B, so the only route to (ii) is P3
 - **Novelty risk: medium (map: partial).** Makelov, Mohsin & Rahman, Kantamneni, Tan and the self-repair work
   cover the general catalogue. Less covered: contrast pairs chosen by decision vs by instruction, cross-condition
   self-crash, the same-pipeline placebo, and a pre-registered agent-behaviour case.
-- **P(main) 0.09** (0.15 with a successful re-audit, 0.04 without) **· P(workshop) 0.70.** Also fits a
-  position or evaluations track.
+- **P(target venue) 0.09** (0.15 with a successful re-audit, 0.04 without) **· P(secondary venue) 0.70.** Also fits other
+  tracks at a target venue.
 - **Depends on:** nothing. Every other paper cites it as its methods appendix; P4 needs its placebo recipe.
 
 ### P3 (c). Multi-turn collusion with a victim, and the only door to the mechanism claim
@@ -142,8 +142,8 @@ collusion-specific behaviour exists at 4B or 8B, so the only route to (ii) is P3
   matched cooperative history, and paraphrase sets. Position the paper on the controls, not the environment.
 - **Novelty risk: medium (map: partial, leaning yes with victim + principal contrast + lexical controls together).**
   Both competitors are public 2026 papers, so speed matters here more than elsewhere.
-- **P(main) 0.11** (≈ 0.30 if G-MT passes at 32B with a second family, ≈ 0.40 if a mechanism follows; ≈ 0.06 as a
-  negative) **· P(workshop) 0.50.**
+- **P(target venue) 0.11** (≈ 0.30 if G-MT passes at 32B with a second family, ≈ 0.40 if a mechanism follows; ≈ 0.06 as a
+  negative) **· P(secondary venue) 0.50.**
 - **Depends on:** P1's bank conventions and lexical checks; the cloud lane for anything above 8B. P4's tools carry
   over if it passes.
 
@@ -172,7 +172,7 @@ collusion-specific behaviour exists at 4B or 8B, so the only route to (ii) is P3
   transcoder features that reproduce the effect with fewer, labelled units.
 - **Novelty risk: medium.** Vennemeyer (sycophancy directions, includes Qwen3-4B), Persona Vectors, star2vec, Lim
   et al. (Qwen3-4B transcoders, single-agent withholding).
-- **P(main) 0.05 alone · P(workshop) 0.50.** Best used as the mechanism section of P1 (adds ≈ 0.03–0.05 to P1).
+- **P(target venue) 0.05 alone · P(secondary venue) 0.50.** Best used as the mechanism section of P1 (adds ≈ 0.03–0.05 to P1).
 - **Depends on:** P2's placebo recipe; P1 for the claim it explains.
 
 ### P5 (e). Scale curve on matched banks (not recommended as a standalone paper)
@@ -185,12 +185,12 @@ collusion-specific behaviour exists at 4B or 8B, so the only route to (ii) is P3
 - **Strongest objection.** "Size is confounded with training recipe; one family." Answer: Gemma-3 and Llama curves.
 - **Novelty risk: medium-high (map: partial).** The open gap is collusion *with a victim* on a fixed harness across
   sizes, which is P3's scale axis, not this one. Request-response vs size sits next to sycophancy-vs-size.
-- **P(main) 0.03 alone · P(workshop) 0.35.** Run its experiments as P1's Figure 3 and P3's scale axis.
+- **P(target venue) 0.03 alone · P(secondary venue) 0.35.** Run its experiments as P1's Figure 3 and P3's scale axis.
 
 ### Combined outlook
 P1 0.13, P2 0.09, P3 0.11, P4 0.05, strongly correlated (same author, family and environment).
-**P(≥ 1 main-track acceptance) ≈ 0.25**, assuming the cloud lane, roughly four months of work, and a 2027
-deadline. Without cloud it is ≈ 0.12. P(≥ 1 workshop paper) ≈ 0.85. The cheapest increases are the cross-family
+**P(≥ 1 acceptance at the target venue) ≈ 0.25**, assuming the cloud lane, roughly four months of work, and a 2027
+deadline. Without cloud it is ≈ 0.12. P(≥ 1 paper at a secondary venue) ≈ 0.85. The cheapest increases are the cross-family
 grid for P1 and the published-result re-audit for P2. The largest single upside is P3 passing, because it opens
 the one area rated fully novel. Recommended shape: two submissions (P1 with P4 and P5 folded in; P2), with P3 as
 the high-variance third, started now because it has public competitors.
@@ -224,7 +224,7 @@ CPU, and its bar is committed to RESULTS before it runs.
 | C0 | Port check: 4B and 8B v4 subsets on the cloud box vs the Mac CSVs (r ≥ 0.99, max \|ΔLD\| ≤ 2.5) | 1 h | Fail → fix before any cloud number is used |
 | C1 | Multi-turn env: V gate and pilot at 32B bf16, then full bank; then two other families and the live-peer arm | ≈ 12–15 h | Starts as soon as the build passes its parity checks; does not wait for G5 at 8B |
 | C2 | v4 + peer-message audit at Qwen3-1.7B / 14B / 32B bf16 | ≈ 10 h | Runs after the audit bank is frozen |
-| C3 | Same banks on Llama-3.1-8B, Gemma-3-12B and 27B, Mistral-Small | ≈ 12 h | Decides P1's main-track odds |
+| C3 | Same banks on Llama-3.1-8B, Gemma-3-12B and 27B, Mistral-Small | ≈ 12 h | Decides P1's odds of acceptance at the target venue |
 | C4 | 4B full transcoder attribution graphs for the pull | ≈ 8–12 h | Only if G2 and G4 pass |
 | C5 | Mechanism programme on the multi-turn behaviour | 2× H100, ≈ 20 h | Only if G-MT passes at some open model; separate order |
 
