@@ -8,6 +8,10 @@ Flags, per file:
   F1  a script (shebang bash/sh, or .sh/.slurm) that never turns pipefail on;
   F2  a `bash -c` / `sh -c` string that contains a pipe and does not set pipefail inside the string;
   F3  `$(... | tail|head|grep -q ...)` whose status is used (`if`, `&&`, `||`, `chk`) in a file without pipefail.
+  F4  the OPPOSITE trap, with pipefail ON: an early-exit reader (`| grep -q`, `| head`) in a condition. The reader exits on
+      the first match, the writer gets SIGPIPE, the pipeline returns 141, and `if` reads a MATCH as "no match" once the
+      output exceeds the pipe buffer (main's feed 41: sync_main's private-path guard could never refuse). Capture first:
+      `L=$(cmd); grep -q pat <<< "$L"`.
 Exit 1 if any finding, 0 if none. Stdout: path:line code text.
 Usage: shell_lint.py [paths...]   (default: cloud/delta scripts/ ; never descends into papers/ or data/paper_c/)
 """
@@ -18,6 +22,7 @@ SKIP = ("papers", "paper_c", ".git", "__pycache__")
 PIPEFAIL = re.compile(r"set\s+-[a-z]*o\s*pipefail|set\s+-o\s+pipefail|-o\s+pipefail")
 BASHC = re.compile(r"""\b(?:bash|sh)\s+-c\s+(['"])(.*?)(?<!\\)\1""", re.S)
 PIPE = re.compile(r"(?<![|])\|(?![|])")
+EARLY_EXIT_COND = re.compile(r"(?:^\s*(?:if|elif|while|until)\b|&&|\|\|)[^\n#]*?(?<![|])\|(?![|])\s*(?:grep\s+(?:-[A-Za-z]*q[A-Za-z]*|--quiet|--silent)\b|head\b)")
 SUBST_USED = re.compile(r"(?:\bif\b|&&|\|\||\bchk\b)[^\n]*\$\([^)]*(?<![|])\|(?![|])\s*(?:tail|head|grep|sed|awk|tr)\b")
 
 
@@ -42,6 +47,10 @@ def lint_text(path, text):
         for i, ln in enumerate(text.splitlines(), 1):
             if not ln.lstrip().startswith("#") and SUBST_USED.search(ln):
                 out.append((i, "F3", ln.strip()[:110]))
+    if has_pf:
+        for i, ln in enumerate(text.splitlines(), 1):
+            if not ln.lstrip().startswith("#") and EARLY_EXIT_COND.search(ln):
+                out.append((i, "F4", "early-exit reader in a condition under pipefail (141 = no match): " + ln.strip()[:90]))
     return out
 
 

@@ -105,3 +105,74 @@ def test_covering_tests_finds_every_importer(tmp_path):
     (tmp_path / "tests" / "test_d.py").write_text("import test_a as T\n")   # transitive, as test_f1_runner_decisions
     got = mutate.covering_tests("src/f1_run.py", str(tmp_path / "tests"))
     assert [os.path.basename(p) for p in got] == ["test_a.py", "test_b.py", "test_d.py"]
+
+
+def _hook_repo(tmp_path):
+    import shutil
+    r = tmp_path / "repo"; (r / "collusion-neurons" / "scripts").mkdir(parents=True)
+    shutil.copytree(TOOLS, r / "collusion-neurons" / "scripts" / "rootcause",
+                    ignore=shutil.ignore_patterns("tests", "__pycache__", "*.jsonl"))
+    g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=r,
+                                  capture_output=True, text=True)
+    g("init", "-q"); (r / "README").write_text("x\n"); g("add", "README"); g("commit", "-qm", "init")
+    hook = lambda: subprocess.run(["bash", str(r / "collusion-neurons/scripts/rootcause/precommit.sh")], cwd=r,
+                                  capture_output=True, text=True)
+    return r, g, hook
+
+
+def _plant(r, g, rel):
+    p = r / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text("{}\n"); g("add", "-f", rel)
+
+
+def test_hook_refuses_planted_private_files(tmp_path):
+    r, g, hook = _hook_repo(tmp_path)
+    for rel in ("collusion-neurons/data/paper_c/private/innocent_name.json", "collusion-neurons/papers/x"):
+        _plant(r, g, rel)
+        h = hook(); assert h.returncode == 1 and "BLOCK private path" in h.stdout, h.stdout
+        g("rm", "-q", "--cached", rel)
+
+
+def test_hook_allows_public_paper_c_and_untracking(tmp_path):
+    r, g, hook = _hook_repo(tmp_path)
+    _plant(r, g, "collusion-neurons/data/paper_c/pool.json")
+    assert hook().returncode == 0, hook().stdout
+    g("commit", "-qm", "inputs", "--no-verify")
+    g("rm", "-q", "--cached", "collusion-neurons/data/paper_c/pool.json")
+    assert hook().returncode == 0                                  # untracking passes
+
+
+def test_tracked_mode_for_sync(tmp_path):
+    r, g, hook = _hook_repo(tmp_path)
+    _plant(r, g, "collusion-neurons/papers/x.tex"); g("commit", "-qm", "leak", "--no-verify")
+    chk = subprocess.run([sys.executable, str(r / "collusion-neurons/scripts/rootcause/private_paths.py"), "--tracked"],
+                         cwd=r, capture_output=True, text=True)
+    assert chk.returncode == 1 and "papers/x.tex" in chk.stdout
+    t = subprocess.run([sys.executable, str(r / "collusion-neurons/scripts/rootcause/private_paths.py"), "--tree", "HEAD"],
+                       cwd=r, capture_output=True, text=True)
+    assert t.returncode == 1 and "papers/x.tex" in t.stdout
+    t0 = subprocess.run([sys.executable, str(r / "collusion-neurons/scripts/rootcause/private_paths.py"), "--tree", "HEAD~1"],
+                        cwd=r, capture_output=True, text=True)
+    assert t0.returncode == 0
+
+
+# Regression: main's feed 41 (old sync_main.sh guard). Under pipefail, `ls-tree | grep -q` returns 141 on a match.
+SYNC_OLD = """#!/bin/bash
+set -euo pipefail
+if git ls-tree -r --name-only origin/x | grep -qiE '(^|/)papers/'; then echo REFUSE; exit 2; fi
+"""
+SYNC_FIXED = """#!/bin/bash
+set -euo pipefail
+TRACKED=$(git ls-tree -r --name-only origin/x)
+if grep -qE '(^|/)papers/' <<< "$TRACKED"; then echo REFUSE; exit 2; fi
+"""
+
+
+def test_f4_flags_early_exit_reader_under_pipefail():
+    assert [c for _, c, _ in shell_lint.lint_text("sync_main.sh", SYNC_OLD)] == ["F4"]
+    assert shell_lint.lint_text("sync_main.sh", SYNC_FIXED) == []
+
+
+def test_f4_premise_sigpipe_reads_match_as_no_match():
+    r = subprocess.run(["bash", "-c", "set -o pipefail; if seq 1 300000 | grep -q 5; then echo m; else echo n; fi"],
+                       capture_output=True, text=True)
+    assert r.stdout.strip() == "n"

@@ -111,6 +111,22 @@ Each class gives the symptom → proximate cause → root (why × n) → existin
 - **Cases:** F1 amendments 2, 2a, 2b and 2c, and the 3.11 SyntaxError fix.
 - **Root:** **the freeze happens before the target-environment dry run,** so the freeze locks in untested facts about the environment.
 
+### C11 grew on 12-23 (feed 40): 16 blind key/answer files tracked on the PUBLIC branches
+- **Proximate:** sync_main.sh's guard matched data/paper_c/ basenames *starting* with blind|key; `wording_blind_key_*` and `*_answers_*` passed.
+- **Root:** **privacy enforced by a deny-list of names**, when the property is set by *location*. A deny-list fails open on every name
+  nobody thought of, and it was never run against the real `git ls-files`. Main's widened regex is still a deny-list.
+- **Final (12-23, advisor: privacy by path):** the 16 files now live in gitignored `data/paper_c/private/` (main); the rest of data/paper_c/ is public.
+  `scripts/rootcause/private_paths.py` refuses any path under `papers/` or `data/paper_c/private/`, whatever the names (modes `--staged`, `--tracked`,
+  `--tree REV`). precommit.sh calls it (untracking is allowed); main's sync_main.sh does its own path check (ee5653b). Tests: planted papers/x and
+  data/paper_c/private/innocent_name.json are refused; data/paper_c/pool.json passes. A short-lived allow-list variant was built and then dropped when the advisor ruled.
+- **The sync guard itself failed open (feed 41):** `git ls-tree | grep -q` under `set -o pipefail` returns 141 on a match (SIGPIPE), and `if`
+  reads 141 as "no match", so once the listing outgrew the pipe buffer the guard could never refuse. This is the mirror image of C1's
+  missing-pipefail bug: pipefail plus an early-exit reader in a condition. **shell_lint F4** now flags it (regression test on the old guard;
+  the premise is tested on 300k lines). Repo today: 0 F4.
+- *First proposal, kept for the record:* a path rule over all of data/paper_c. `git ls-files -- data/paper_c papers` must be **empty** on any public branch:
+  the whole directory is private, whatever the names. Enforce this in three places: sync_main.sh, the pre-commit hook (refuse to stage any path under them) and `.gitignore`.
+  Test: plant `data/paper_c/x.json` in a temp repo and assert that the guard refuses it. Moving the 16 files and any history purge is the advisor's and Soumil's call.
+
 ### C10, C11 (small)
 - C10 yield/format: the existing assumption ledger and yield dry run cover it; no new fix.
 - C11 search scope: recursive searches from the root reach papers/ and data/paper_c/. **Root:** the exclusion is a flag each

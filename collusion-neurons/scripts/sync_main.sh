@@ -4,8 +4,9 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 git fetch -q origin
-if git ls-tree -r --name-only origin/collusion-4b-iteration | grep -qE '(^|/)papers/|(^|/)data/paper_c/(blind|key)'; then
-  echo "REFUSE: private paths tracked on the working branch"; exit 2; fi
+# Private paths: the shared checker (papers/ never; data/paper_c/ only if allow-listed; fails closed). Same rule as the hook.
+python3 collusion-neurons/scripts/rootcause/private_paths.py --tree origin/collusion-4b-iteration \
+  || { echo "REFUSE: private paths tracked on the working branch"; exit 2; }
 if git diff --quiet origin/main origin/collusion-4b-iteration; then echo "main already in sync"; exit 0; fi
 WT="$(mktemp -d)/mainsync"
 git worktree add -q "$WT" -B main-sync origin/main

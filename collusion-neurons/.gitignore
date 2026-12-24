@@ -38,3 +38,6 @@ results/**/*_mac.log
 results/cloud/*.state
 results/cloud/.budget_daily.stamp
 results/**/*.part
+
+# Private by path: never tracked (Paper C blind-read keys and reader answers live here)
+data/paper_c/private/
