@@ -14,11 +14,25 @@ CLASS = {  # extraction label -> ROOTCAUSE class
     "prose-code-mismatch": "C5", "other:missing-implementation": "C5", "other:unpinned-or-stale-pin": "C5",
     "other:unpinned-default": "C5", "other:missing-required-artifact": "C5", "other:missing-registry-row": "C5",
     "other:uncommitted-evidence": "C5", "other:underspecified-rule": "C5",
+    "coordination": "C12",
     "accounting-bypass": "C6", "code-bug-other": "C7", "frozen-artifact-edit": "C9",
     "yield/format-unmeasured": "C10", "other:blinding-leak": "C11", "other:shared-scratch": "C11", "other:privacy-leak": "C11",
 }
 ADVISOR_ERR = {1: "C3", 2: "C3", 3: "C3", 4: "C1", 5: "C3", 6: "C3", 7: "C3", 8: "C3", 9: "C1", 10: "C3", 11: "C3",
                12: "C3", 13: "C4", 14: "C3", 15: "C4", 16: "C8", 17: "C3", 18: "C1"}
+
+
+def lit_misses(path):
+    """C13: the Researcher's miss log. Table rows `| date | paper | found at | should have been caught at | search ... |`;
+    counts by the 'should have been caught at' stage (idea / design / build / write-up)."""
+    if not os.path.exists(path):
+        return None
+    c = collections.Counter()
+    for ln in open(path, encoding="utf-8"):
+        f = [x.strip() for x in ln.strip().strip("|").split("|")]
+        if ln.startswith("|") and len(f) >= 4 and re.match(r"\d{4}-\d{2}-\d{2}", f[0]):
+            c[f[3].lower() or "?"] += 1
+    return c
 
 
 def main():
@@ -35,6 +49,11 @@ def main():
     print("class " + " ".join(days) + "  total late")
     for c in sorted(tab, key=lambda k: -sum(tab[k].values())):
         print(f"{c:5} " + " ".join(f"{tab[c][d]:10}" for d in days) + f"  {sum(tab[c].values()):5} {late[c]:4}")
+    lit = lit_misses(os.path.join(ROOT, "lit_MISSES.md"))
+    if lit is None:
+        print("C13 literature misses: lit_MISSES.md not found (Researcher's log; format in ROOTCAUSE.md)")
+    else:
+        print(f"C13 literature misses: {sum(lit.values())} total; by stage it should have been caught: {dict(lit)}")
     errs = collections.Counter(ADVISOR_ERR.values())
     print("advisor errors 1-18 by class:", dict(errs))
 

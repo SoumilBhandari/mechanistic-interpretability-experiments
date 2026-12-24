@@ -267,6 +267,49 @@ are facts that live only in prose. Under the `[row: id]` convention each must mo
 4. Retire INSTRUMENTS.md's hand-kept row table: K6 shows it is a pure duplicate of the dependents column, so `render` could generate it.
 **Recurrence metric:** C4 defects/day (28 on 12-23) and K-check FAILs at the hook.
 
+## 5d. C12: cross-session coordination failures (scope extended by the advisor, 12-23; docs/SWARM.md)
+
+**Cases (8 logged on 12-23, all late):**
+- crossed messages: main's pipefail correction and mine; ruling rounds crossing;
+- stale relayed state: "tell me when final" after the commit; the review session believing a verify was pending;
+- decisions not propagated: the allow-list built after the path ruling; main unaware of a ruling; the rewrite
+  invalidating ids in 264 files;
+- state assumed: the hook running a never-committed script.
+- While writing this section, it happened again: I held a K7/K8 "handover" that main had already committed (a428fe7).
+
+**Root:** **each session's picture of the others is the sum of unversioned messages it happened to receive.** A message is a delta;
+the receiver applies it to whatever base it last saw. Nothing says which base the sender assumed, and nothing tells a session when
+its base moves. The one coordination step that worked today was a **file + hook** (PUSH_PAUSED), which is read and not relayed.
+
+**Fix X8: a shared status board, read, not relayed** (`scripts/rootcause/swarm.py`, tests in tests/test_swarm.py, which replay
+the cases above):
+- One JSON per session in the shared notes folder (`swarm/<session>.json`, outside the repo, so it never needs a commit). Each is
+  **written only by its owner** (no write conflicts) and has a version that bumps on every write.
+- Items have stable ids and a kind (open / waiting / blocked / offer / decision / done / superseded), and may carry `waits_on`,
+  `supersedes` and `ref`.
+- **Messages carry pointers, not state:** "see advisor@31 privacy-v2". The receiver runs `swarm.py stale advisor@31`. A message built on
+  an older version is detectably stale. This removes the crossing class: the board is current, whatever order messages arrive in.
+- `swarm.py check` flags:
+  - S1: waiting on something already done or superseded (my allow-list; main's "tell me when final");
+  - S2: waiting on something nobody recorded (a lost message; the "verify pending" case);
+  - S3: a live item another session's decision superseded (a ruling not propagated);
+  - S4: an open or waiting item untouched for more than 12 h;
+  - S5: the same item open in two sessions (duplicated work).
+- **Adoption (advisor's call):**
+  1. Every session writes its live items to its own file at the end of each turn.
+  2. The advisor's rulings are items (kind decision, `supersedes` the item they replace).
+  3. A message names `session@version item`.
+  4. The advisor's daily status = `swarm.py show` + `check`.
+  Cost: one command per turn per session; it replaces most status relays.
+- **Seeded:** `rootcause.json` holds my live items. Its first `check` flagged S2 on my K7 handover, correctly, because main has no board
+  yet. Recording main's commit then cleared it.
+- **Recurrence metric:** C12 defects per day, logged as coordination (8 on 12-23), plus `check` faults per day once boards exist.
+
+## 5e. C13: literature misses (Researcher's lit_MISSES.md)
+recount.py reads lit_MISSES.md when it exists, from table rows `| date | paper | found at | should have been caught at | search that would have found it |`,
+and counts them by the stage at which each should have been caught (idea / design / build / write-up). The SWARM recall metric
+(share caught at idea) comes from the same rows. **Not yet present**; the format above is proposed to the Researcher.
+
 ## 6. Measurement log
 
 | Date | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Notes |
