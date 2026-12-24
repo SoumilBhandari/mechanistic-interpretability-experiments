@@ -91,6 +91,18 @@ dailypush() {   # once a day at a quiet hour (04-05 local): push main, taking in
   esac
 }
 
+nightly() {   # once a day from 05:00 local, after the push: Delta results to the external drive, and the low-disk alert
+  [ "${NIGHTLY:-${BUDGET:-1}}" = 0 ] && return 0
+  local st rc; st="$(git rev-parse --git-common-dir)/nightly.stamp"
+  [ "$((10#$(date +%H)))" -ge "${NIGHTLY_HOUR:-5}" ] || return 0
+  [ "$(cat "$st" 2>/dev/null)" = "$(date +%F)" ] && return 0
+  date +%F > "$st"
+  python3 scripts/disk_hygiene.py --check </dev/null 2>&1 | stamp      # shows its own alert below the floor
+  bash scripts/delta_mirror.sh </dev/null > "$D/mirror" 2>&1; rc=$?
+  stamp < "$D/mirror"
+  [ "$rc" = 0 ] || notify "The nightly copy of Delta results failed (see the loop log)"
+}
+
 tick() {
   ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 "$DELTA_HOST" "$REMOTE" > "$TMP" 2>&1 &
   SSH=$!
@@ -131,6 +143,7 @@ while :; do
   ledger
   [ "$GRC" != 0 ] || daily
   dailypush
+  [ "$GRC" != 0 ] || nightly
   N=$((N + 1))
   [ "$CYCLES" = 0 ] || [ "$N" -lt "$CYCLES" ] || exit 0
   sleep "$INTERVAL"
