@@ -21,7 +21,12 @@ commit they belong to before pushing.** If three commits touch the same tool on 
 - Body: 1–3 lines saying why, whenever the subject doesn't make that obvious. Plain English, no jargon.
 
 ## How it works day to day
-- Sessions commit locally on `main` (one shared checkout; never switch branches).
+- **Small work:** commit locally on `main` in the shared checkout (never switch branches there).
+- **Larger work** (a new tool, analysis or study across several files): one PR, in its own worktree.
+  `scripts/rootcause/pr.sh start <topic>` makes `../wt/<topic>` off `origin/main`; commit there freely;
+  `pr.sh open "<title>"` checks the title, pushes and opens the PR; merge with squash (the only option), so the
+  PR lands as one commit; then `pr.sh done <topic>`. Runner, queue, ledger, Delta and pinned files stay
+  main-direct: `open` refuses a PR that touches them.
 - Before pushing, squash related local commits: `git reset --soft <first>^ && git commit`.
 - Ledgers and logs (`results/**/LEDGER*`, `ledger_*.csv`, `BUDGET_DAILY.md`) never get a commit of their own. They
   ride in the commit for the work that spent the compute, or in the daily review commit. ADVISOR.md error-log lines
