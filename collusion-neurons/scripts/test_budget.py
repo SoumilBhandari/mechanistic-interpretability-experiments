@@ -2,7 +2,7 @@
 """Tests of budget_guard.py, budget_reconcile.py and their use in stream_tick_mac.sh. Strict fake ssh / sacct / squeue /
 accounts / sreport / osascript in a temp dir; nothing leaves this machine. Run: python3 scripts/test_budget.py
 """
-import datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, unittest
+import datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, time, unittest
 from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -629,11 +629,12 @@ class Replay(Base):
 
 
 class Loop(Base):
-    def loop(self, cycles=1):
+    def loop(self, cycles=1, **env):
         for p in ("ticks", "alerts"):
             self.put(f"{self.f}/{p}", "")
         r = subprocess.run(["/bin/bash", self.root + "/scripts/stream_tick_mac.sh"], capture_output=True, text=True,
-                           env=dict(self.env, CYCLES=str(cycles), INTERVAL="0", LEDGER_SYNC="0", MAINSYNC="0"), timeout=90)
+                           env=dict(self.env, **dict(dict(CYCLES=str(cycles), INTERVAL="0", LEDGER_SYNC="0", DAILYPUSH="0"), **env)),
+                           timeout=90)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         return r.stdout, self.get(self.f + "/ticks").count("tick"), self.get(self.f + "/alerts")
 
@@ -667,6 +668,43 @@ class Loop(Base):
         self.assertEqual(ticks, 2)                 # the tick still resolves jobs; the streams are held
         self.assertEqual(alerts.count("Delta budget WARN"), 1)
         self.assertIn("ALERT Delta budget WARN", self.get(self.root + "/results/cloud/stream_tick_mac.log"))
+
+    def git(self, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                               *a], cwd=self.root, capture_output=True, text=True, check=True).stdout.strip()
+
+    def test_daily_push_sends_commits_and_never_makes_one(self):
+        remote, led = self.t + "/remote.git", self.root + "/results/cloud/LEDGER.md"
+        subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "core.hooksPath", "/dev/null")
+        self.git("remote", "add", "origin", remote)
+        self.put(led, "old\n")
+        self.git("add", "results/cloud/LEDGER.md")
+        self.git("commit", "-q", "-m", "init")
+        head = self.git("rev-parse", "HEAD")
+        self.put(led, "new\n")
+        now = dt.datetime.now()
+        if now.minute == 59:                                    # do not straddle the hour the loop compares with
+            time.sleep(61 - now.second)
+        hour = dt.datetime.now().strftime("%H")
+        other = "%02d" % ((int(hour) + 2) % 24)
+        sent = lambda: subprocess.run(["git", "ls-remote", remote, "refs/heads/main"], capture_output=True, text=True).stdout.split()[:1]
+        self.loop(1, DAILYPUSH="1", PUSH_HOUR=other)
+        self.assertEqual(sent(), [])                            # outside the hour
+        _, _, alerts = self.loop(2, DAILYPUSH="1", PUSH_HOUR=hour)
+        self.assertEqual((sent(), alerts), ([head], ""))
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)   # no commit made, nothing staged, the ledger still changed
+        self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
+        self.assertEqual(self.git("diff", "--name-only"), "results/cloud/LEDGER.md")
+        self.git("commit", "-q", "--allow-empty", "-m", "later")
+        self.loop(1, DAILYPUSH="1", PUSH_HOUR=hour)
+        self.assertEqual(sent(), [head])                        # once a day
+        os.remove(self.root + "/.git/main_sync.stamp")
+        shutil.rmtree(remote)
+        _, _, alerts = self.loop(1, DAILYPUSH="1", PUSH_HOUR=hour)
+        self.assertIn("daily push failed", alerts)              # and a failed push is retried: no stamp
+        self.assertFalse(os.path.exists(self.root + "/.git/main_sync.stamp"))
 
 
 if __name__ == "__main__":

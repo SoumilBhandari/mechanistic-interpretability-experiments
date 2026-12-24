@@ -10,6 +10,7 @@
 # Budget (cloud/delta/budget.env): scripts/budget_guard.py runs BEFORE each tick (its own ssh). If it cannot compute,
 # the tick is skipped (no new submissions; streams are left as they are). scripts/budget_reconcile.py runs once a day.
 # BUDGET=0 switches both off (tests of the tick itself).
+# The loop never commits: the ledger files it refreshes go into the next real commit. It pushes main once a day.
 set -uo pipefail
 [ $# -eq 0 ] || { echo "usage: $0" >&2; exit 2; }
 cd "$(dirname "$0")/.." || exit 1
@@ -76,19 +77,12 @@ daily() {
   python3 scripts/budget_reconcile.py --once-a-day --host "$DELTA_HOST" </dev/null 2>&1 | stamp
 }
 
-mainsync() {   # once a day at a quiet hour (04-05 local): commit the day's ledger/log syncs to main and push (rule 2026-12-23)
-  [ "${MAINSYNC:-${BUDGET:-1}}" = 0 ] && return 0
-  local h st; h=$(date +%H); st="$(git rev-parse --git-common-dir)/main_sync.stamp"
-  [ "$h" = 04 ] || return 0
+dailypush() {   # once a day at a quiet hour (04-05 local): push the commits already on main; makes none itself
+  [ "${DAILYPUSH:-${BUDGET:-1}}" = 0 ] && return 0
+  local st; st="$(git rev-parse --git-common-dir)/main_sync.stamp"
+  [ "$(date +%H)" = "${PUSH_HOUR:-04}" ] || return 0
   [ "$(cat "$st" 2>/dev/null)" = "$(date +%F)" ] && return 0
-  local L=(results/cloud/LEDGER.md results/cloud/ledger_measured.csv results/cloud/BUDGET_DAILY.md
-           results/LEDGER_MAC.md results/ledger_mac.csv)
-  local C=(); for f in "${L[@]}"; do [ -n "$(git status --porcelain -- "$f")" ] && C+=("$f"); done
-  if [ "${#C[@]}" -gt 0 ]; then
-    git add -- "${C[@]}" && git -c user.name="Soumil Bhandari" -c user.email=soumil.bhandari@gmail.com \
-      commit -q -m "Daily ledger sync ($(date +%F))" -- "${C[@]}" </dev/null 2>&1 | stamp
-  fi
-  if git push -q origin main </dev/null 2>&1 | stamp; then date +%F > "$st"; else notify "daily ledger push failed (see the loop log)"; fi
+  if git push -q origin main </dev/null 2>&1 | stamp; then date +%F > "$st"; else notify "daily push failed (see the loop log)"; fi
 }
 
 tick() {
@@ -130,7 +124,7 @@ while :; do
   fi
   ledger
   [ "$GRC" != 0 ] || daily
-  mainsync
+  dailypush
   N=$((N + 1))
   [ "$CYCLES" = 0 ] || [ "$N" -lt "$CYCLES" ] || exit 0
   sleep "$INTERVAL"

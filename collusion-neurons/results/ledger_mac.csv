@@ -112,3 +112,5 @@ explore_e8_e4dc_qwen,2026-12-23T18:16:45,2026-12-23T18:20:54,249.6,True,True,mea
 explore_e8_e4dc_llama,2026-12-23T18:20:57,2026-12-23T18:25:04,246.8,True,True,measured
 explore_f1cue_llama,2026-12-23T22:35:02,2026-12-23T23:21:54,2812.0,True,True,measured
 explore_f1cue_qwen,2026-12-23T23:21:54,2026-12-24T00:07:06,2712.0,True,True,measured
+fm_scout1_qwen8,2026-12-24T08:30:28,2026-12-24T08:31:01,33.0,False,True,upper_bound
+fm_scout1_qwen8,2026-12-24T08:31:01,,,,True,running
