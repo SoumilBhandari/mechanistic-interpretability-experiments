@@ -34,3 +34,11 @@ def test_hook_blocks_added_line_not_legacy(tmp_path):
     assert hook().returncode == 0                                     # legacy rule text does not block
     d.write_text(d.read_text() + "ruling at papers@deadbeef1\n"); g("add", str(d))
     h = hook(); assert h.returncode == 1 and "private reference" in h.stdout, h.stdout
+
+
+def test_file_mode_skips_binary_and_keeps_scanning(tmp_path):
+    b = tmp_path / "a.gz"; b.write_bytes(b"\x1f\x8b\x08\x00binary")
+    t = tmp_path / "z.md"; t.write_text("see papers@deadbeef1\n")
+    r = subprocess.run([sys.executable, os.path.join(TOOLS, "private_text.py"), str(b), str(t)], capture_output=True, text=True,
+                       env={**os.environ, "ROOTCAUSE_PRIVATE_LABELS": str(tmp_path / "none")})
+    assert r.returncode == 1 and "papers@deadbeef1" in r.stdout

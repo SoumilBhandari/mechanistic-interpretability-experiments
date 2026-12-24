@@ -80,7 +80,13 @@ def main(argv=None):
     if a.staged:
         src = staged_added()
     else:
-        src = {f: list(enumerate(open(f, encoding="utf-8").read().splitlines(), 1)) for f in a.files}
+        src = {}
+        for f in a.files:
+            try:
+                src[f] = list(enumerate(open(f, encoding="utf-8").read().splitlines(), 1))
+            except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
+                continue                                   # binary or missing: no text to leak through
+
     res = []
     for f, lines in src.items():
         r = norm(f)

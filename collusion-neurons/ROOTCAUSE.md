@@ -70,7 +70,7 @@ Each class gives the symptom → proximate cause → root (why × n) → existin
   real output per fake is replayed in a test. A fake that accepts anything is a check that cannot fail (C1).
 
 ### C3: Claim words exceed the test
-- **Cases:** 12 advisor errors; 14+6 audit claims; 32 in quality_log, 29 of them late; the Paper D verify rounds (8 errors after 4 passes);
+- **Cases:** 12 advisor errors; 14+6 audit claims; 32 in quality_log, 29 of them late; the the baseline-sensitivity work verify rounds (8 errors after 4 passes);
   about 25 revisions with claim drift on each rewrite.
 - **Root:** **a claim is free prose, and its licence is checked by a different reader, later.** Each rewrite of the prose re-opens
   every claim, because the claim has no identity apart from its sentence. So claims drift on rewrites, and a rewrite has to be verified again
@@ -102,7 +102,7 @@ Each class gives the symptom → proximate cause → root (why × n) → existin
   to tests, and it is fixed by the same mechanism (X1, mutation).
 
 ### C8: Components whose value doesn't transfer, and ruling churn
-- **Cases:** error 16 (the seeded S1 segment); the F1-proxy; F1's 4 ruling batches; case-12's 5 amendments; Paper D at about 25 revisions.
+- **Cases:** error 16 (the seeded S1 segment); the F1-proxy; F1's 4 ruling batches; case-12's 5 amendments; the baseline-sensitivity work at about 25 revisions.
 - **Root:** **decisions are negotiated in serial message rounds over prose.** Each round surfaces one ambiguity, because nothing
   enumerates the ambiguities mechanically.
 - **Existing fixes:** the ambiguity sweep, "one revision per evidence batch", the 3-line transfer check. These are too new to measure.
