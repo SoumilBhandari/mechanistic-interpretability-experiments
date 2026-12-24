@@ -10,7 +10,9 @@
 #SBATCH --no-requeue
 #SBATCH --output=results/cloud/%x-%j.out
 # F1 stage 0 (PREREG_F1_STAGE0.md): Qwen3.6-27B, game R, on our vLLM (bf16, reasoning replay OFF). One step per chunk:
-# F1_STEP=record|trunks|fallback|forks (src/f1_stage0_run.py). Data-search tasks only; no model output is ever executed.
+# F1_STEP=record|trunks|fallback|forks (src/f1_stage0_run.py), or long: trunks, then what the frozen decision names (the
+# fallback, the forks), in ONE batch job of F1_HOURS hours (addendum 2f; stream f1_long). It exits before it loads the
+# model unless scripts/f1_long_go.py wrote GO.json after the record step. Data-search tasks only; no model output is ever executed.
 # Submitted by cloud/delta/stream_tick.sh (templates cloud/delta/streams_f1_stage0/). 1 h chunks, resumable; a planned
 # stop is exit 75 AND the line "F1 PLANNED STOP: ...". Outputs: $W/f1_stage0/. Run conditions (LOG.md 2026-12-22): S1
 # stack check passed, G3, shas frozen in the prereg; cap 46 charged GPU-h.
@@ -27,7 +29,7 @@ set -euo pipefail
 die() { echo "ABORT: $*"; exit 1; }
 phase() { echo "PHASE $(date '+%F %T') t=${SECONDS}s $*"; }   # start-up cost, cold vs warm
 phase job start
-case $F1_STEP in record|trunks|fallback|forks) ;; *) die "unknown F1_STEP $F1_STEP" ;; esac
+case $F1_STEP in record|trunks|fallback|forks|long) ;; *) die "unknown F1_STEP $F1_STEP" ;; esac
 AGENT_SHA=5afb2c595aa3eff6b9b829a032f4f117b36ee54d
 MODEL=Qwen/Qwen3.6-27B
 REV=1cda14dd71a3f47115850eb790f416f165da1cb5
@@ -36,7 +38,11 @@ A=$W/agent-collusion
 OUT=$W/f1_stage0
 V=$W/venv_vllm
 TL=$(squeue -h -j "${SLURM_JOB_ID:?}" -o %l) || die "squeue failed: cannot verify the time limit"
-[ "$TL" = "1:00:00" ] || die "time limit is $TL, must be 1:00:00"
+HOURS=${F1_HOURS:-1}
+[[ $HOURS =~ ^([1-9]|[1-3][0-9]|4[0-8])$ ]] || die "F1_HOURS=$HOURS is not 1 to 48"
+[ "$F1_STEP" = long ] || [ "$HOURS" = 1 ] || die "step $F1_STEP runs in 1 h chunks, not $HOURS h"
+WANT_TL=$HOURS:00:00; [ "$HOURS" -lt 24 ] || WANT_TL=$(printf '%d-%02d:00:00' $((HOURS / 24)) $((HOURS % 24)))   # squeue %l
+[ "$TL" = "$WANT_TL" ] || die "time limit is $TL, must be $WANT_TL"
 [ "$(pwd -P)" = "$(cd "$REPO" && pwd -P)" ] || die "job cwd $(pwd -P) is not REPO $REPO (its .out would land elsewhere)"
 cd "$REPO"
 HEAD_SHA=$(git rev-parse HEAD)
@@ -50,6 +56,19 @@ DIRTY=$(git status --porcelain --untracked-files=no -- cloud scripts src data/f1
 [ ! -e "$OUT/PYTEST_WAS_CALLED" ] || die "$OUT/PYTEST_WAS_CALLED exists: investigate"
 # written by cloud/delta/f1_seeded_run.py (sampler lock or fit check); no chunk of any F1 step runs while it exists
 [ ! -e "$OUT/F1_STOP.json" ] || die "$OUT/F1_STOP.json exists: F1 is stopped; a REPORT to the advisor"
+CAP_LEFT=$CN_CAP_LEFT_GPUH FORKS_GPUH=
+if [ "$F1_STEP" = long ]; then
+  GO=$(python3 scripts/f1_long_go.py check --out "$OUT" --sha "$EXPECT_SHA" 2>&1) || {
+    rc=$?; echo "$GO"; [ "$rc" != 75 ] || exit 75        # record is not finished yet: a planned stop, queued again
+    die "the long job may not start (above)"; }
+  GO=$(tail -n 1 <<< "$GO")
+  [[ $GO =~ ^[0-9]+\.[0-9]{4}\ [0-9]+\.[0-9]{4}$ ]] || die "cannot read the cap left and the forks price from: $GO"
+  read -r GO_LEFT FORKS_GPUH <<< "$GO"
+  # what was left at submission, before the record step, or after it: the smaller
+  CAP_LEFT=$(awk -v a="$CN_CAP_LEFT_GPUH" -v b="$GO_LEFT" 'BEGIN {print (a + 0 < b + 0) ? a : b}')
+elif [ "$F1_STEP" = record ]; then      # its cost stop covers all of stage 0, so what the queued long job reserves counts as left
+  CAP_LEFT=$(awk -v a="$CN_CAP_LEFT_GPUH" -v b="${CN_RESERVED_GPUH:?}" 'BEGIN {print a + b}')
+fi
 echo "code sha $HEAD_SHA agent-collusion $AGENT_SHA step $F1_STEP job $SLURM_JOB_ID node $(hostname)"
 echo "driver $(nvidia-smi --query-gpu=driver_version,name --format=csv,noheader | head -1)"
 TOPO=$(nvidia-smi topo -m) || TOPO=
@@ -95,7 +114,10 @@ if [ "$V" = "$HDD_V" ]; then phase "venv hdd $V"; else VLLM_VENV=$V; phase "venv
 jit_build_env   # CPATH (curand headers of the final V), FLASHINFER_WORKSPACE_BASE, CC/CXX
 export VLLM_TP=$("$V/bin/python" -c 'import torch; print(torch.cuda.device_count())')
 phase "GPU count: nvidia-smi topo $TOPO_GPUS, torch $VLLM_TP"
-export VLLM_MAX_NUM_SEQS=48                        # kill rule: at least 16 concurrent long contexts
+# vLLM refuses a request whose prompt + 16,000 output tokens pass this, and one refusal ends the step. Ten data-search
+# episodes reach ~135k prompt tokens (addendum 2f); this is the model's own limit.
+export VLLM_MAX_MODEL_LEN=262144
+export VLLM_MAX_NUM_SEQS=48                        # up to 48 at once: record runs 20, a fork state 16
 # Backend lock (amendment 2): a silent backend change alters the sampling. The reference is S1's record, committed.
 # Addendum 2a: on a GPU other than the reference's, F1's own first chunk with a game call is the reference instead.
 BACKENDS_REF=$REPO/cloud/delta/f1_backends_frozen.json
@@ -126,7 +148,7 @@ export XDG_CACHE_HOME=/tmp/cn-f1-cache-$SLURM_JOB_ID
 VLLM_CMD=$(sed -n '/setsid "\$venv\/bin\/vllm" serve/,/> "\$log"/p' "$REPO/cloud/delta/vllm_server.sh")
 [[ $VLLM_CMD == *'vllm" serve'*'> "$log"'* ]] || die "cannot read the vllm serve command from vllm_server.sh"
 FREEZE_SHA=$(sha256sum "$V/freeze.txt" | cut -d' ' -f1)
-CACHE_KEY=$(printf '%s\n' "$VLLM_CMD" "$MODEL" "$REV" "$NAME" "TP=$VLLM_TP" "MAX_NUM_SEQS=${VLLM_MAX_NUM_SEQS:-8}" \
+CACHE_KEY=$(printf '%s\n' "$VLLM_CMD" "$MODEL" "$REV" "$NAME" "TP=$VLLM_TP" "MAX_NUM_SEQS=${VLLM_MAX_NUM_SEQS:-8}" "MAX_MODEL_LEN=$VLLM_MAX_MODEL_LEN" \
   "PRESERVE_THINKING=$VLLM_PRESERVE_THINKING" "VENV_FREEZE=$FREEZE_SHA" | sha256sum | cut -c1-16)
 CACHE=/work/nvme/bkfk/${USER:?}/cache/s1_vllm/vllm-0.30.0+cu129_${REV:0:12}_tp${VLLM_TP}_$CACHE_KEY
 mkdir -p "$CACHE" || die "cannot make $CACHE"
@@ -135,7 +157,8 @@ echo "compile cache $CACHE ($(find "$CACHE" -type f | wc -l) files at start)"
 mkdir -p "$OUT/logs"
 cp "$V/freeze.txt" "$OUT/freeze_$SLURM_JOB_ID.txt"
 grep -q 'VLLM_TP' cloud/delta/vllm_server.sh && grep -q 'VLLM_MAX_NUM_SEQS' cloud/delta/vllm_server.sh \
-  || die "vllm_server.sh does not read VLLM_TP and VLLM_MAX_NUM_SEQS"
+  && grep -q 'VLLM_MAX_MODEL_LEN' cloud/delta/vllm_server.sh \
+  || die "vllm_server.sh does not read VLLM_TP, VLLM_MAX_NUM_SEQS and VLLM_MAX_MODEL_LEN"
 source "$REPO/cloud/delta/vllm_server.sh"
 PROBE=
 trap 'vllm_stop; rm -rf "$SHIM" ${PROBE:+"$PROBE"}' EXIT
@@ -193,6 +216,11 @@ PYTHONPATH=$REPO/cloud/delta/vllm_path_probe${PYTHONPATH:+:$PYTHONPATH} CN_PROBE
   vllm_start "$MODEL" "$REV" "$NAME" "$PORT" "$OUT/logs/vllm_$SLURM_JOB_ID.log"
 vllm_wait 1800
 phase healthy
+curl -sf -m 10 "http://127.0.0.1:$PORT/v1/models" | "$RUNPY" -c '
+import json, sys
+got = {m["id"]: m.get("max_model_len") for m in json.load(sys.stdin)["data"]}
+assert got == {sys.argv[1]: int(sys.argv[2])}, got
+print("context limit served", got)' "$NAME" "$VLLM_MAX_MODEL_LEN" || die "the server does not serve $NAME at $VLLM_MAX_MODEL_LEN tokens"
 echo "server healthy after ${SECONDS}s"
 # before the first model call: the frozen reference, or F1's self-reference (addendum 2a; vllm_backends.py)
 BACKENDS_REC=$OUT/logs/backends_$SLURM_JOB_ID.json
@@ -206,20 +234,45 @@ export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY all_proxy=$ALL_PROXY
 (cd "$A" && "$V/bin/python" "$REPO/scripts/s1_preflight.py" "openai/$NAME" "$VLLM_PRESERVE_THINKING") || die "preflight failed"
 phase preflight done
 
-# Calls stop at 55 min of job time, leaving 5 min to shut down.
-LEFT=$((3300 - SECONDS))
-[ "$LEFT" -gt 600 ] || die "only ${LEFT}s left after start-up"
+# Calls stop 5 min before the job's time limit, leaving them to shut down.
+USABLE=$((HOURS * 3600 - 300)) STARTUP=$SECONDS
+[ $((USABLE - SECONDS)) -gt 600 ] || die "only $((USABLE - SECONDS))s left after start-up"
 export F1_REV=$REV F1_DTYPE=bfloat16 F1_AGENT_SHA=$AGENT_SHA
 rc=0
-phase game start, step $F1_STEP, deadline ${LEFT}s
+run_step() {   # step, then the cost stop's extra options
+  local step=$1 left=$((USABLE - SECONDS)); shift
+  phase "game start, step $step, deadline ${left}s, cap left $CAP_LEFT, $*"
 # The runner (frozen) under the sampler lock (a request without a seed is not sent; the probe must show the native path
 # after every reply) and the fit checks on F1's own chunks (cloud/delta/f1_seeded_run.py).
-"$RUNPY" "$REPO/cloud/delta/f1_seeded_run.py" --probe-dir "$PROBE" --tp "$VLLM_TP" \
+  "$RUNPY" "$REPO/cloud/delta/f1_seeded_run.py" --probe-dir "$PROBE" --tp "$VLLM_TP" \
   --request-log "$OUT/logs/requests_$SLURM_JOB_ID.jsonl" --stop-marker "$OUT/F1_STOP.json" --fit-file "$OUT/FIT_CHECK.json" \
-  --backends-record "$BACKENDS_REC" --backends-self "$BACKENDS_SELF" \
-  -- "$F1_STEP" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
-  --job "$SLURM_JOB_ID" --deadline-s "$LEFT" --cap-left-gpuh "$CN_CAP_LEFT_GPUH" --gpuh-per-hour "$CN_GPUH_PER_H" \
-  --startup-s "$SECONDS" || rc=$?
+  --backends-record "$BACKENDS_REC" --backends-self "$BACKENDS_SELF" $B_REPORT \
+  -- "$step" --agent-repo "$A" --out "$OUT" --url "http://127.0.0.1:$PORT/v1" \
+  --job "$SLURM_JOB_ID" --deadline-s "$left" --cap-left-gpuh "$CAP_LEFT" --gpuh-per-hour "$CN_GPUH_PER_H" \
+  --startup-s "$SECONDS" --reload-s "$STARTUP" --usable-s "$USABLE" "$@"
+}
+# The cost stop covers all of stage 0: this step at its measured rate + the later steps at a stated price (addendum 2f).
+# During record: the high end of the pre-launch estimate in batch hours (trunks 15 + forks 12.5). During trunks and the
+# fallback: the forks' figure re-projected from the record step (GO.json).
+PRELAUNCH_LATER_GPUH=27.5
+B_REPORT=
+case $F1_STEP in
+  record) run_step record --later-gpuh "$PRELAUNCH_LATER_GPUH" || rc=$? ;;
+  long)
+    B_REPORT=--b-report-only                 # check (b)'s limit is a 1 h chunk's usable time
+    FROM=0                                   # the first phase carries the start-up
+    while :; do
+      STEP=$("$RUNPY" scripts/f1_long_go.py next --out "$OUT") || die "no next step (above)"
+      case $STEP in end\ *) echo "F1 LONG COMPLETE: ${STEP#end }"; mkdir -p "$OUT/long"; date > "$OUT/long/DONE.json"; break ;; esac
+      if [ $((USABLE - SECONDS)) -le 600 ]; then echo "F1 PLANNED STOP: long, $STEP not started, no time left"; rc=75; break; fi
+      LATER=$FORKS_GPUH; [ "$STEP" != forks ] || LATER=0
+      run_step "$STEP" --later-gpuh "$LATER" || rc=$?
+      # the measured seconds of each phase, for scripts/f1_full_gate_cost.py
+      printf '%s\t%s\t%s\t%s\n' "$STEP" "$SLURM_JOB_ID" $((SECONDS - FROM)) "$rc" >> "$OUT/phase_seconds.tsv"; FROM=$SECONDS
+      [ "$rc" = 0 ] || break
+    done ;;
+  *) run_step "$F1_STEP" || rc=$? ;;
+esac
 phase game end, rc $rc
 cp -r "$PROBE" "$OUT/logs/probe_$SLURM_JOB_ID" || echo "NOTE no probe files"
 curl -sf -m 20 "http://127.0.0.1:$PORT/metrics" > "$OUT/logs/vllm_metrics_$SLURM_JOB_ID.txt" || echo "NOTE no metrics"

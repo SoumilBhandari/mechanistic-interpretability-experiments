@@ -1,0 +1,6 @@
+trunks: 14.2 charged GPU-h
+forks: 11.6 charged GPU-h
+fallback (conditional, not in the total): 9.4 charged GPU-h
+f1_long: 26 charged GPU-h at the expensive end, 1 server start(s), cap 32
+inputs_stamp 4d5f8c1e2a8fe7bb
+evaluated_at {"prefill_tok_s": 2650, "decode_power": 0.7, "server_start_s": 900, "chunk_hours": 32, "trunk_parallel": 3, "fork_reuse": 0.8, "fork_parallel": 12}

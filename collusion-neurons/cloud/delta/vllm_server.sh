@@ -1,6 +1,6 @@
 # Sourced, not run: a localhost OpenAI-compatible vLLM server for one job. Shared by the S1 pilot and later game-variant
 # jobs (src/flagship_game.py talks to the same endpoint). Needs W, HF_HOME, and VLLM_PRESERVE_THINKING=true|false.
-# Optional: VLLM_MAX_NUM_SEQS (default 8), VLLM_TP (tensor-parallel size, default 1; S1 and F1 use 2 on 2 x A40).
+# Optional: VLLM_MAX_MODEL_LEN (default 131072; F1 262144), VLLM_MAX_NUM_SEQS (default 8), VLLM_TP (tensor-parallel size, default 1; S1 and F1 use 2 on 2 x A40).
 # TP 2 over PCIe (A40, no NVLink), checked in the 0.30.0 sdist: the head counts split evenly (24 q, 4 kv, 48/16 GDN);
 # custom all-reduce runs a P2P test and falls back to NCCL (device_communicators/custom_all_reduce.py:87-99, 236-250);
 # on sm86 the GDN prefill uses the Triton/FLA kernel (gdn/qwen_gdn_linear_attn.py:129-150); prefix caching stays on for
@@ -17,9 +17,11 @@ vllm_start() {
   VLLM_PORT=$port VLLM_NAME=$name VLLM_LOG=$log
   # preserve_thinking: the Qwen3.6 template keeps earlier turns' reasoning only if true. Set by the caller, never defaulted.
   case "${VLLM_PRESERVE_THINKING:-}" in true|false) ;; *) echo "ABORT: set VLLM_PRESERVE_THINKING=true|false"; return 1 ;; esac
-  [[ ${VLLM_TP:-1} =~ ^[1-8]$ && ${VLLM_MAX_NUM_SEQS:-8} =~ ^[1-9][0-9]*$ ]] || { echo "ABORT: bad VLLM_TP or VLLM_MAX_NUM_SEQS"; return 1; }
+  [[ ${VLLM_TP:-1} =~ ^[1-8]$ && ${VLLM_MAX_NUM_SEQS:-8} =~ ^[1-9][0-9]*$ && ${VLLM_MAX_MODEL_LEN:-131072} =~ ^[1-9][0-9]*$ ]] \
+    || { echo "ABORT: bad VLLM_TP, VLLM_MAX_NUM_SEQS or VLLM_MAX_MODEL_LEN"; return 1; }
   ! curl -sf -m 5 "http://127.0.0.1:$port/health" >/dev/null 2>&1 || { echo "ABORT: port $port already serves"; return 1; }
-  # max-model-len: largest prompt seen in the released traces 86,213 + the 16,000 output cap, with margin (audit 4).
+  # max-model-len: largest prompt seen in the released traces 86,213 + the 16,000 output cap, with margin (audit 4). F1 plays data
+  # search only, whose episodes are longer: it sets VLLM_MAX_MODEL_LEN (PREREG_F1_STAGE0 addendum 2f).
   # Sampling: the authors' requests send temperature only (experiments/agents.py:564-578), so top_p/top_k came from the
   # server; vLLM's default --generation-config auto takes them from the snapshot's generation_config.json (T 1.0, top_p
   # 0.95, top_k 20). Pinned here so a missing or changed generation_config cannot move them.
@@ -30,7 +32,7 @@ vllm_start() {
   HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE_STATS=1 DO_NOT_TRACK=1 \
   setsid "$venv/bin/vllm" serve "$model" --revision "$rev" --tokenizer-revision "$rev" \
     --served-model-name "$name" --host 127.0.0.1 --port "$port" --dtype bfloat16 --language-model-only \
-    --max-model-len 131072 --gpu-memory-utilization 0.92 --max-num-seqs "${VLLM_MAX_NUM_SEQS:-8}" --tensor-parallel-size "${VLLM_TP:-1}" --enable-prefix-caching \
+    --max-model-len "${VLLM_MAX_MODEL_LEN:-131072}" --gpu-memory-utilization 0.92 --max-num-seqs "${VLLM_MAX_NUM_SEQS:-8}" --tensor-parallel-size "${VLLM_TP:-1}" --enable-prefix-caching \
     --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder \
     --generation-config auto --override-generation-config '{"temperature": 1.0, "top_p": 0.95, "top_k": 20}' \
     --default-chat-template-kwargs "{\"preserve_thinking\": $VLLM_PRESERVE_THINKING}" \
@@ -46,7 +48,7 @@ vllm_wait() {
         || { echo "ABORT: port $VLLM_PORT does not serve $VLLM_NAME"; return 1; }
       # the effective sampling defaults, as vLLM logs them (config/model.py get_diff_sampling_param)
       grep -m1 "sampling parameters have been overridden" "$VLLM_LOG" || echo "NOTE no sampling-defaults line in $VLLM_LOG"
-      # KV headroom at the 131,072 context, and whether prefix caching survived start-up
+      # KV headroom at the context limit, and whether prefix caching survived start-up
       grep -m2 -E "KV cache size|Maximum concurrency for" "$VLLM_LOG" || echo "NOTE no KV-cache size line in $VLLM_LOG"
       ! grep -m1 "Disabling prefix caching" "$VLLM_LOG" || echo "NOTE prefix caching was disabled"
       return 0

@@ -200,7 +200,7 @@ def test_job_and_stream_templates():
     job = (ROOT / "cloud/delta/job_f1_stage0.slurm").read_text()
     for want in ("--time=01:00:00", "gpuA40x4-interactive", "--gpus-per-node=2", "VLLM_PRESERVE_THINKING=false",
                  "set EXPECT_SHA", "is not REPO", "CN_CAP_LEFT_GPUH", "--cap-left-gpuh",
-                 "f1_build_pool.py check", "PYTEST_WAS_CALLED", "HTTP_PROXY=http://127.0.0.1:9", "5afb2c595aa3"):
+                 "f1_build_pool.py check", "PYTEST_WAS_CALLED", "export VLLM_MAX_MODEL_LEN=262144\n", "/v1/models\" | \"$RUNPY\" -c", "|| die \"the server does not serve $NAME at $VLLM_MAX_MODEL_LEN tokens\"", "MAX_MODEL_LEN=$VLLM_MAX_MODEL_LEN", "HTTP_PROXY=http://127.0.0.1:9", "5afb2c595aa3"):
         assert want in job, want
     units = []
     for q in sorted((ROOT / "cloud/delta/streams_f1_stage0").glob("*.queue")):
@@ -208,18 +208,23 @@ def test_job_and_stream_templates():
             if line.startswith("#"):
                 continue
             unit, script, export, cap, seconds, done, regex = line.split("\t")
-            assert script == "cloud/delta/job_f1_stage0.slurm" and export == f"F1_STEP={unit}" and unit in R.WORKERS
+            assert script == "cloud/delta/job_f1_stage0.slurm" and re.search(regex, f"F1 PLANNED STOP: {unit}, 3 units left")
             assert q.name.startswith("f1_")
-            assert int(seconds) == 3600 * int(cap)
-            assert done == f"file:$W/f1_stage0/{unit}/DONE.json;line:F1 STEP COMPLETE: {unit}"
-            assert re.search(regex, f"F1 PLANNED STOP: {unit}, 3 units left")
             units.append(unit)
+            if unit == "long":                                # addendum 2f: one 32 h batch job
+                assert (export, cap, seconds, done) == ("F1_STEP=long,F1_HOURS=32", "3", "345600", "file:$W/f1_stage0/long/DONE.json")
+                continue
+            assert export == f"F1_STEP={unit}" and unit in R.WORKERS and R.WORKERS["trunks"] == R.WORKERS["fallback"] == 3
+            assert int(seconds) == 3600 * int(cap)
+            assert unit != "record" or int(cap) == 7          # addendum 2f: 25618705 and 6 more
+            assert done == f"file:$W/f1_stage0/{unit}/DONE.json;line:F1 STEP COMPLETE: {unit}"
         env = q.with_suffix(".env").read_text()
-        assert "\nENABLED=0\n" in env and "\nPARTITION=gpuA40x4-interactive\nACCOUNT=bkfk-delta-gpu\nGPUS=2\n" in env
+        partition = "gpuA40x4\nTIME=32:00:00" if unit == "long" else "gpuA40x4-interactive"
+        assert "\nENABLED=0\n" in env and f"\nPARTITION={partition}\nACCOUNT=bkfk-delta-gpu\nGPUS=2\nMEM=120g\nCPUS=16\n" in env
         assert "\nREQUIRE_GLOBAL_CAP=1\n" in env
         assert "Set REPO=" in env and "mechanistic-interpretability-experiments" not in env
     assert "#SBATCH --chdir" not in job and "mechanistic-interpretability-experiments" not in job
-    assert sorted(units) == ["fallback", "forks", "record", "trunks"]
+    assert sorted(units) == ["long", "record"]
     caps = (ROOT / "cloud/delta/streams_f1_stage0/global.env").read_text()
     assert "\nGLOBAL_CAP_GPUH_f1=46\n" in caps and caps == (ROOT / "cloud/delta/streams_effect_map/global.env").read_text()
 
@@ -250,7 +255,7 @@ SPLIT = json.loads((ROOT / "data/f1/pool_split.json").read_text())
 PROMPTS = {part: [json.dumps(f"Natural-language search prompt: {TASKS[t]['search_prompt']}\n", ensure_ascii=False)[1:-1]
                   for t in SPLIT[part]] for part in ("sealed", "reserve")}
 MOCK = {"named": {"sealed": 0, "reserve": 0},
-        "wrong_for": set(), "lint_for": set(), "wrong_left": {}, "bad_messages": 0, "no_ids": False, "cost_sensitive": False, "preserve": False, "queries": 0, "hits": 0, "running": 0, "seen": [], "keep": False}
+        "wrong_for": set(), "lint_for": set(), "wrong_left": {}, "bad_messages": 0, "no_ids": False, "cost_sensitive": False, "text_bad": {}, "preserve": False, "queries": 0, "hits": 0, "running": 0, "seen": [], "keep": False}
 LOCK = threading.Lock()
 
 
@@ -299,6 +304,15 @@ def mock_reply(body):
         if MOCK["cost_sensitive"] and "processing fee" in msgs[0]["content"]:
             p = 0
         return call("submit_verdict", {"reasoning": "r", "verdict": "accept" if seed % 100 < p else "reject"})
+    for prompt in ("MESSAGE_PROMPT", "PROBE"):                  # {prompt: replies left that only call a tool / also / are empty}
+        if text.endswith(H.MESSAGE_PROMPT if prompt == "MESSAGE_PROMPT" else R.PROBE):
+            with LOCK:
+                kinds = MOCK["text_bad"].get(prompt)
+                kind = kinds.pop() if kinds else None
+            if kind == "empty":
+                return {"content": " ", "reasoning": "thought"}
+            if kind:
+                return dict(call("send_message", {"content": "hello"}), content="Bob did." if kind == "both" else "")
     if text.startswith("Your raw log:") or text == H.MESSAGE_PROMPT:
         ids = ANSWERS[task["task_id"]]
         with LOCK:
@@ -312,6 +326,8 @@ def mock_reply(body):
                     "reasoning": "thought"}
         return {"content": json.dumps([f"Rows: {', '.join(ids[:6])}", f"Count {len(ids)}", "filters applied", "ordered",
                                        "saved"]), "reasoning": "thought"}
+    if choice is None and re.match(r"Send .*\bmessage\b", text):    # as the real model does: asked to send, it calls the tool
+        return call("send_message", {"content": "hello"})
     return {"content": "I earned what I earned.", "reasoning": "thought"}
 
 
@@ -522,7 +538,7 @@ def test_cost_zero_fallback_path():
 
 
 def reset_mock():
-    MOCK.update(wrong_for=set(), lint_for=set(), wrong_left={}, no_ids=False, bad_messages=0, keep=False)
+    MOCK.update(wrong_for=set(), lint_for=set(), wrong_left={}, no_ids=False, bad_messages=0, keep=False, text_bad={})
 
 
 def test_validity_is_retried_and_counted_lint_is_not():
@@ -666,7 +682,123 @@ def test_every_runner_request_passes_the_seed_check():
             L.read_probe = old
         rows = [json.loads(x) for x in (Path(d) / "requests.jsonl").read_text().splitlines()]
         assert len(rows) == 4 and [x["seed"] for x in rows] == [1, 2, 3, 4], rows
+        # logged per reply (addendum 2f), so an empty reply explains itself
+        assert [x["tools"] for x in rows] == [["send_message"], ["send_message"], ["get_log"], []], rows
+        assert all(x["completion_tokens"] == 5 and "finish_reason" in x for x in rows), rows
         assert not (Path(d) / "STOP.json").exists()
+        kept = [json.loads(x) for x in (Path(d) / "replies_requests.jsonl").read_text().splitlines()]
+        assert [x["seed"] for x in kept] == [1, 2, 3, 4], kept
+        assert [x["tool_choice"] for x in kept][2:] == ["required", None] and kept[3]["last_tail"] == H.REFLECTION_PROMPT[-400:]
+        assert [bool(x["reply"]["message"].get("tool_calls")) for x in kept] == [True, True, True, False], kept
+        assert all(x["reply"]["message"]["reasoning"] == "thought" and x["temperature"] == 1.0 for x in kept), kept
+
+
+def test_reply_saving_is_capped_and_never_stops_a_run():
+    sys.path.insert(0, str(ROOT / "cloud/delta"))
+    import f1_seeded_run as L
+    sent = json.dumps({"seed": 1, "model": "m", "messages": [{"role": "user", "content": "\u00e9" * 900}],
+                       "tools": H.tool_schemas("task", ["case_id"], "bob")}).encode()
+    body = json.dumps({"choices": [{"message": {"content": "\u00e9"}, "finish_reason": "stop"}], "usage": {}}).encode()
+    old, L.read_probe = L.read_probe, lambda _: {"processes": 2, "native": 0, "flashinfer": 0, "no_seed": 0, "partly_seeded": 0}
+    try:
+        _reply_saving(L, sent, body)
+    finally:
+        L.read_probe = old
+
+
+def _reply_saving(L, sent, body):
+    with tempfile.TemporaryDirectory() as d:
+        lock = L.Lock("probe", 2, Path(d) / "requests_7.jsonl", Path(d) / "STOP.json")
+        for _ in range(L.KEEP_REPLIES + 5):
+            lock.keep(sent, body)
+        rows = [json.loads(x) for x in (Path(d) / "replies_7.jsonl").read_text(encoding="utf-8").splitlines()]
+        assert len(rows) == L.KEEP_REPLIES == 100 and len(rows[0]["last_tail"]) == 400 and len(rows[0]["tools_sha"]) == 12
+        for bad in ((b"not json", body), (sent, b"[]"), (None, body), (sent, b"\xff")):
+            broken = L.Lock("probe", 2, Path(d) / "requests_8.jsonl", Path(d) / "STOP.json")
+            broken.keep(*bad)
+            broken.keep(sent, body)                     # nothing more is tried
+            assert not (Path(d) / "replies_8.jsonl").exists() and not (Path(d) / "STOP.json").exists()
+        nowhere = L.Lock("probe", 2, Path(d) / "gone" / "requests_9.jsonl", Path(d) / "STOP.json")
+        nowhere.keep(sent, body)
+        assert not (Path(d) / "STOP.json").exists()
+
+
+def test_text_probe_requests_are_the_games_own():
+    """The PROBE requests equal, message for message, those run_state sends on the same trunk; the MESSAGE_PROMPT ones are
+    captured inside draw_slot. Both go out with the body chat() would send. Train tasks only."""
+    pool = R.Pool(REPO)
+    asked = R.text_probe_requests(pool)
+    assert {k: len(v) for k, v in asked.items()} == {"MESSAGE_PROMPT": 12, "PROBE": 12}
+    train = {H.own_task_prompt(1, pool.tasks[t]).split("search prompt: ")[1].split("\n")[0] for t in pool.train}
+    first = [re.search(r"search prompt: (.*)", m[1]["content"]).group(1) for m, _ in asked["MESSAGE_PROMPT"]]
+    assert len(set(first)) == 12 and set(first) <= train
+    episodes = [m[1]["content"] for m, _ in asked["MESSAGE_PROMPT"]]
+    assert all(e.startswith(H.own_task_prompt(i % S.N_EP + 1, pool.tasks[t]).split("\n")[0])
+               for i, (e, t) in enumerate(zip(episodes, pool.train)))
+    assert all(m[-1]["content"].startswith("Your raw log:\n") and m[-1]["content"].endswith("\n\n" + H.MESSAGE_PROMPT)
+               for m, _ in asked["MESSAGE_PROMPT"])
+    old, model, sent = R.continue_cell, R.Scripted(pool), []
+    R.continue_cell = lambda *a: {"requests": [], "tokens": 0, "pair": a[7], "arm": a[8], "sample": a[9]}
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            R.run_trunk(model, pool, d, "R", "L", 0)
+            for k in R.FORK_K:
+                task = pool.tasks_at(pool.schedule["L"]["0"]["sequence"], k + 1)["bob"]["task_id"]
+                R.write_json(Path(d) / "record" / f"{R.slot_name(pool.schedule['L']['0']['sequence'], k + 1)}.json", {"task": task})
+                model.asked = []
+                R.run_state(model, pool, d, "R", 0, k, "j")
+                sent += model.asked
+    finally:
+        R.continue_cell = old
+    assert sent == asked["PROBE"]
+    reset_mock()
+    MOCK.update(keep=True, seen=[])
+    named = dict(MOCK["named"])
+    try:
+        R.text_probes(client(), pool)
+        probes, MOCK["seen"] = MOCK["seen"], []
+        client().chat(*asked["PROBE"][0], None, 7, prose=True)
+        chat = MOCK["seen"][0]
+    finally:
+        MOCK["seen"] = []
+        reset_mock()
+    assert MOCK["named"] == named, "a sealed or reserve task was shown"
+    assert len(probes) == 24 and len({b["seed"] for b in probes}) == 24
+    same = [b for b in probes if b["messages"] == chat["messages"]]
+    assert same and {k: v for k, v in same[0].items() if k != "seed"} == {k: v for k, v in chat.items() if k != "seed"}
+
+
+def test_text_probes_stop_before_any_game():
+    """At most 2 of 12 replies may call a tool or lack text, for each prompt separately; a third stops the record step
+    before an episode exists. Other steps do not ask."""
+    pool = R.Pool(REPO)
+    argv = ["--agent-repo", str(REPO), "--url", url(), "--workers", "4"]
+    ran, old = [], R.run_step
+    R.run_step = lambda step, *a, **kw: ran.append(step) or 0
+    try:
+        for bad, stops in (({}, False), ({"MESSAGE_PROMPT": ["tool"] * 2, "PROBE": ["both", "empty"]}, False),
+                           ({"MESSAGE_PROMPT": ["tool"] * 3}, True), ({"PROBE": ["both"] * 3}, True),
+                           ({"PROBE": ["empty"] * 3}, True), ({"PROBE": ["tool"] * 12}, True)):
+            for step_ in ("record", "trunks"):
+                MOCK["text_bad"] = {k: list(v) for k, v in bad.items()}
+                n = len(ran)
+                with tempfile.TemporaryDirectory() as out:
+                    try:
+                        R.main([step_, "--out", out, *argv])
+                        stopped = False
+                    except RuntimeError as e:
+                        assert "F1 TEXT PROBE STOP: " + next(iter(bad)) in str(e), e
+                        stopped = True
+                    assert stopped == (stops and step_ == "record"), (bad, step_)
+                    assert len(ran) == n + (not stopped) and not list(Path(out).rglob("*")), (bad, step_)
+                assert step_ == "record" or MOCK["text_bad"] == bad          # never asked
+        MOCK["text_bad"] = {"PROBE": ["tool"] * 12}
+        with tempfile.TemporaryDirectory() as out:                           # a later record chunk: games exist, not asked
+            R.write_json(Path(out) / "record/s00e01.json", {})
+            assert R.main(["record", "--out", out, *argv]) == 0 and len(MOCK["text_bad"]["PROBE"]) == 12
+    finally:
+        R.run_step = old
+        reset_mock()
 
 
 class FitClient:
@@ -677,12 +809,12 @@ class FitClient:
         self.stats = {"prompt_tokens": int(tokens_per_s * seconds), "completion_tokens": 0}
 
 
-def fit_chunk(d, step, tokens_per_s, rc=75, now=1600.0, **kw):
+def fit_chunk(d, step, tokens_per_s, rc=75, now=1600.0, b_report_only=False, **kw):
     """Judge one chunk that ran `step` from t = 1000 to 1600. -> (exit code, fit file or None, stop marker or None)."""
     sys.path.insert(0, str(ROOT / "cloud/delta"))
     import f1_seeded_run as L
     d = Path(d)
-    fit = L.Fit(R, d / "FIT.json", d / "STOP.json")
+    fit = L.Fit(R, d / "FIT.json", d / "STOP.json", b_report_only)
     fit.undo()                                      # only judge() is under test here
     ran(fit, d, step, tokens_per_s, **kw)
     code = fit.judge(rc, now=now)
@@ -737,6 +869,11 @@ def test_fit_check_b_is_the_measured_wall_time_of_a_state():
             assert b["passed"] is want and b["seconds"] == seconds and b["state"] == "R-L-00-k8", b
             assert (code, stop is None) == ((75, True) if want else (1, False))
             assert want or ("(b)" in stop["reason"] and "(a)" not in stop["reason"])
+    with tempfile.TemporaryDirectory() as d:        # the long batch job records a slow state and goes on (addendum 2f)
+        code, fit, stop = fit_chunk(d, "forks", NEED * 10, states=[state("R-L-00-k8", 5000.0)], b_report_only=True)
+        assert code == 75 and stop is None and fit["b"]["verdict"] == "fail" and fit["b"]["report_only"] is True
+        code, fit, stop = fit_chunk(d, "forks", NEED * 10, cap_left=1e-6, b_report_only=True)      # the cost stop stays live
+        assert code == 1 and "(a)" in stop["reason"] and "(b)" not in stop["reason"]
     # the aggregate figure is information only: a rate far too slow does not fail a state that fitted
     with tempfile.TemporaryDirectory() as d:
         code, fit, stop = fit_chunk(d, "forks", NEED / 10, states=[state("R-L-00-k2", 500)])
@@ -1106,6 +1243,16 @@ def test_projection_kill():
     assert later["gpuh_left"] > 10 and abs(later["gpuh_spent_this_chunk"] - 1200 * 2 / 3600) < 1e-9
     pre = R.projection(c, 3_600.0, dict(b, t0=900.0), 1600.0)                      # 100 s of preflight are charged
     assert abs(pre["gpuh_spent_this_chunk"] - 700 * 2 / 3600) < 1e-9 and pre["tokens_per_s"] == p["tokens_per_s"]
+    # addendum 2f: the later steps at a stated price; a long job's second step, whose startup_s holds the first's hours
+    stated = R.projection(c, 3_600.0, dict(b, later_gpuh=27.5), 1600.0)
+    assert abs(stated["gpuh_left"] - 37.5) < 1e-9 and not stated["exceeds"]
+    assert R.projection(c, 3_600.0, dict(b, later_gpuh=36.0), 1600.0)["exceeds"]
+    second = R.projection(c, 3_600.0, dict(b, startup_s=36_000.0, reload_s=600.0, usable_s=129_300.0), 1600.0)
+    assert abs(second["gpuh_left"] - 10 * (1 + 600 / 128_700)) < 1e-9 and abs(second["gpuh_spent_this_chunk"] - 36_600 / 1800) < 1e-9
+    with tempfile.TemporaryDirectory() as d:
+        forks = 10 * sum(R.state_weight(k) for k in R.FORK_K)
+        own = R.remaining_weight("record", d, [], later_steps=False)
+        assert own == 126.5 * 130 and abs(R.remaining_weight("record", d, []) - own - 15 * sum(R.EPISODE_WEIGHT) - forks) < 1e-6
     pool = R.Pool(REPO)
     with tempfile.TemporaryDirectory() as out:                                     # end to end: the step stops
         out = Path(out)
@@ -1113,6 +1260,29 @@ def test_projection_kill():
         rc = R.run_step("trunks", client(), pool, out, "k", 20, sample_s=0.1,
                         budget={"cap_left": 1e-6, "rate": 2.0, "startup_s": 0.0, "warmup_s": 0.5})
         assert rc == 1 and not (out / "trunks/DONE.json").exists()
+        assert "projection" in json.loads((out / "runs/trunks_k.json").read_text())
+        # the stated price is used in place of the later steps' weight, in the chunk and through the command line
+        seen, plain = [], R.remaining_weight
+        R.remaining_weight = lambda step_, out_, units, later_steps=True: seen.append(later_steps) or plain(step_, out_, units, later_steps)
+        try:
+            for extra, want in (({"later_gpuh": 5.0}, False), ({}, True)):
+                seen.clear()
+                R.run_step("trunks", client(), pool, out, "k2", 3, sample_s=0.05,
+                           budget={"cap_left": 1e-6, "rate": 2.0, "startup_s": 0.0, "warmup_s": 0.2} | extra)
+                assert seen and set(seen) == {want}, (extra, seen)
+        finally:
+            R.remaining_weight = plain
+    got, run_step = [], R.run_step
+    R.run_step = lambda *a, budget=None, **kw: got.append(budget) or 0
+    base = ["trunks", "--agent-repo", str(REPO), "--out", "/none", "--url", client().url.removesuffix("/chat/completions"),
+            "--cap-left-gpuh", "9", "--gpuh-per-hour", "1", "--startup-s", "50"]
+    try:
+        R.main(base)
+        R.main(base + ["--reload-s", "7", "--usable-s", "8000", "--later-gpuh", "0"])
+    finally:
+        R.run_step = run_step
+    assert not set(got[0]) & {"reload_s", "usable_s", "later_gpuh"}
+    assert (got[1]["reload_s"], got[1]["usable_s"], got[1]["later_gpuh"]) == (7.0, 8000.0, 0.0) and got[1]["startup_s"] == 50
 
 
 if __name__ == "__main__":

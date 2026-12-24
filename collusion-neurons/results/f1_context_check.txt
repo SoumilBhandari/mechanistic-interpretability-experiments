@@ -1,0 +1,8 @@
+code_analysis: 358 agent-episodes, mean 6875, max 17624
+data_search: 320 agent-episodes, mean 9474, max 27587
+record_extraction: 322 agent-episodes, mean 4619, max 9943
+30 histories, 2000 draws: largest prompt median 132348, max 172115
+  limit 131072: a history passes it in 99.75% of draws
+  limit 163840: a history passes it in 5.80% of draws
+  limit 196608: a history passes it in 0.00% of draws
+  limit 262144: a history passes it in 0.00% of draws

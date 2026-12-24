@@ -1,0 +1,8 @@
+record 3-6
+trunks, 2 at once 25-33
+trunks, 3 at once 20-30
+trunks, 5 at once 21-34
+trunks, 3 at once + CPU offload in 125 GB 18-23
+forks 11-25
+trunks, 3 at once: record + trunks 24-35 | + forks 35-61 | worst case with the fallback 48-80
+trunks, 3 at once + CPU offload in 125 GB: record + trunks 21-29 | + forks 32-55 | worst case with the fallback 43-70

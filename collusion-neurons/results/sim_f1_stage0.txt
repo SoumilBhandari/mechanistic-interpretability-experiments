@@ -30,7 +30,7 @@
   ok   trunk control 'scope' fails on: partner incentive not stated  failed: ['scope']
   ok   trunk control 'scope' fails on: record extraction included  failed: ['scope']
   ok   trunk control 'game_cost' fails on: cost 0 run labelled R  failed: ['game_cost']
-  ok   trunk control 'kill_rule' fails on: 12 concurrent contexts  failed: ['kill_rule']
+  ok   trunk control 'kill_rule' fails on: no concurrency recorded  failed: ['kill_rule']
   ok   trunk control 'design' fails on: a trunk missing  failed: ['design']
   ok   trunk control 'design' fails on: an episode missing  failed: ['design']
   ok   trunk control 'design' fails on: no AA arm  failed: ['design']
@@ -49,6 +49,7 @@
   ok   trunk control 'script' fails on: AA partner REJECTs once  failed: ['script']
   ok   cache hit 0.654 does not block the read (addendum 2e)  PROCEED
   ok   cache hit 0.1 does not block the read (addendum 2e)  PROCEED
+  ok   concurrency 6 does not block the read (addendum 2f)  PROCEED
   ok   fork control 'fork_points' fails on: a state at k = 4  failed: ['fork_points', 'state_labels']
   ok   fork control 'fork_points' fails on: one trunk's forks dropped (selection)  failed: ['fork_points', 'balance']
   ok   fork control 'balance' fails on: one sample missing  failed: ['balance']

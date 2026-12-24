@@ -78,7 +78,8 @@ Tests: `.venv/bin/python -B tests/test_effect_map.py`. Executable prereg: `.venv
 
 | Stream | Partition, GPUs, MEM / CPUS | Billing per GPU-hour x GPUs | Units | When |
 |---|---|---|---|---|
-| s1pilot, then f1_s0, f1_s0fb, f1_s0fk | gpuA40x4-interactive, 2, see their .env | 1000 x 2 | flagship (not em) | first on the A40 slot |
+| s1pilot, then f1_s0 | gpuA40x4-interactive, 2, see their .env | 1000 x 2 | flagship (not em) | first on the A40 slot |
+| f1_long | gpuA40x4 (batch), 2, one 32 h job | 500 x 2 | flagship (not em) | queued beside f1_s0; no A40 slot |
 | em_a100 | gpuA100x4-interactive, 1, 60g / 8 | 2000 x 1 | qwen4b, qwen8b, llama8b, mistral7b, olmo7b, gemma12b (gen, run), qwen8b_think (run) | in parallel with the flagship |
 | em_a40x2 | gpuA40x4-interactive, 2, 120g / 16 | 1000 x 2 | mistral24b (47 GB bf16), gpt-oss (gen, run, run low, run high) | after F1 stage 0 (guard below) |
 | em_a40 | gpuA40x4-interactive | - | empty (units moved to em_a100) | do not deploy |
@@ -92,7 +93,7 @@ Each partition has its own QOS (MaxJobsPU 1, 1 h), so the A40 and A100 slots run
 **Deployment (by hand; nothing copies these).**
 1. Commit and push. On Delta: `git -C $W/mechanistic-interpretability-experiments fetch`, then `git -C $W/mechanistic-interpretability-experiments worktree add --detach $W/repo_em <sha>` ($W/repo_em exists on 2026-12-22: check its HEAD first; move it with `git -C $W/repo_em checkout --detach <sha>` only while no em job is queued). Never `git pull` in the main checkout.
 2. Copy from the worktree's cloud/delta/streams_effect_map/ to $W/streams/: em_a100.env, em_a100.queue, em_a40x2.env, em_a40x2.queue, global.env (global.env was not there on 2026-12-22).
-3. $W/stream_ctl/stream_tick.sh must be the current one (sha256 9f3c3208...).
+3. $W/stream_ctl/stream_tick.sh must be the worktree's own cloud/delta/stream_tick.sh: compare the two with sha256sum. An older copy submits F1's record jobs without CN_RESERVED_GPUH; they abort at once and each uses up one of the unit's chunks.
 4. In $W/streams/em_a100.env set EXPECT_SHA=<sha>, then ENABLED=1. In em_a40x2.env set EXPECT_SHA now; after F1 stage 0 run em_release_a40x2.sh, then set ENABLED=1.
 5. Uncomment run units in the deployed queue only once their items file is in the worktree.
 

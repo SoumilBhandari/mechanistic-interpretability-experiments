@@ -9,7 +9,8 @@
 #                                    Exit 0. Run every 300 s from the Mac: scripts/stream_tick_mac.sh.
 #
 # $W/streams/<stream>.env   KEY=VALUE lines (parsed, not sourced; no quotes):
-#   PARTITION ACCOUNT GPUS          required; PARTITION must be a *-interactive one (the caps assume a 1 h chunk)
+#   PARTITION ACCOUNT GPUS          required; PARTITION must be a *-interactive one (1 h chunks), or the batch partition
+#                                   gpuA40x4 with TIME=<h>:00:00, 1 to 48 h: a chunk is then that long, and is reserved whole
 #   QUEUE                           default $W/streams/<stream>.queue
 #   MEM CPUS TIME                   optional sbatch overrides of the job script's own (MEM like 80g)
 #   EXPECT_SHA                      optional: HEAD of $REPO must equal it at submit; also exported to the job
@@ -23,7 +24,7 @@
 #                                   caller's $REPO for EXPECT_SHA, script and file: paths, --chdir, and the job's $REPO
 # $W/streams/global.env (optional; not a stream)   GLOBAL_CAP_GPUH=<charged GPU-h>, optional UNKNOWN_BILLING=<billing>.
 #   If present, no chunk of any stream is submitted unless billed + outstanding + this chunk <= the cap: billed = sum of
-#   billing x elapsed_s over the result lines of ALL $W/streams/*.log; outstanding = 1 h per job still unresolved in any
+#   billing x elapsed_s over the result lines of ALL $W/streams/*.log; outstanding = 1 h (or its PREP line's chunk_s) per job still unresolved in any
 #   log; billing units are 1000 per charged GPU-h per hour. A log line without billing= takes its PREP line's estimate,
 #   else UNKNOWN_BILLING, else the tick REPORTs.
 #   PER-PREFIX caps, same file: GLOBAL_CAP_GPUH_<prefix>=<charged GPU-h> covers the streams named <prefix>_*, summed over
@@ -31,7 +32,7 @@
 #   its first "_". The plain GLOBAL_CAP_GPUH stays optional and still covers ALL logs; a stream must pass every cap that
 #   applies to it. A stream to which none applies is not capped, unless it says REQUIRE_GLOBAL_CAP=1 (then it REPORTs).
 #   A capped submit also exports CN_CAP_LEFT_GPUH (the tightest cap minus billed and outstanding, this chunk included in
-#   what is left) and CN_GPUH_PER_H (this chunk's rate) to the job.
+#   what is left), CN_RESERVED_GPUH (the outstanding part, same cap) and CN_GPUH_PER_H (this chunk's rate) to the job.
 # $W/streams/<stream>.queue  one unit per line, run in order, 7 TAB-separated non-empty fields (# comments allowed):
 #   unit_id  script  export_vars  chunk_cap  total_seconds_cap  done_check  planned_stop_regex
 #   script: absolute, or relative to $REPO; a leading $W/ or $REPO/ is expanded. export_vars: K=V,K=V or "-".
@@ -45,7 +46,7 @@
 # A REPORT is sticky and stops THIS stream only, until the cause is understood and you append
 #   CLEARED unit=<id> <reason>        (unit=- for a config or queue REPORT; add elapsed_s=<s> for time not yet counted)
 # Jobs are named cns.<stream>.<unit>. A stream never cancels anything and only resolves job ids from its own log (or,
-# after a cut-off submit, jobs of its own name). Streams on one partition share the single slot (MaxJobsPU=1): each
+# after a cut-off submit, jobs of its own name). Streams on one interactive partition share its single slot (MaxJobsPU=1): each
 # waits while any job of this user is there, so none has a guaranteed turn.
 set -uo pipefail
 
@@ -56,7 +57,7 @@ SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0") || exit 1
 SDIR=$W/streams
 NAME_RE='^[A-Za-z0-9_][A-Za-z0-9_-]*$'
 UNIT_RE='^[A-Za-z0-9_][A-Za-z0-9_.-]*$'
-CHUNK_S=3600                           # MaxTime of every interactive partition
+CHUNK_S=3600                           # MaxTime of every interactive partition; a batch stream's TIME replaces it (read_env)
 
 if [ "$1" = --all ]; then
   trap '' HUP PIPE
@@ -104,8 +105,8 @@ U=-
 PARTITION="" ACCOUNT="" GPUS="" QUEUE=$SDIR/$S.queue MEM="" CPUS="" TIME="" E_SHA="" SINCE="" ENABLED=1 GUARD_FILE="" GUARD_SHA256=""
 REQUIRE_GLOBAL_CAP=0
 STOP_FILE=""
-CAP_LEFT="" RATE_H=""
-unset CN_CAP_LEFT_GPUH CN_GPUH_PER_H          # only this tick's own figures may reach a job
+CAP_LEFT="" RATE_H="" RESERVED=""
+unset CN_CAP_LEFT_GPUH CN_GPUH_PER_H CN_RESERVED_GPUH          # only this tick's own figures may reach a job
 QUNITS=""
 GLOBAL=$SDIR/global.env
 GLOCK=$SDIR/global.lock
@@ -198,7 +199,8 @@ cap_check() {   # billing estimate, UNKNOWN_BILLING, cap's name, cap, then the l
       k = FILENAME SUBSEP $2; last[k] = $1
       b = val("billing=")
       if (b != "" && b + 0 > top[FILENAME]) top[FILENAME] = b + 0
-      if ($1 == "PREP") { e = val("billing_est="); if (e == "") e = val("billing_floor="); prep[k] = e }
+      if ($1 == "PREP") { e = val("billing_est="); if (e == "") e = val("billing_floor="); prep[k] = e
+                         c = val("chunk_s="); len[k] = (c == "") ? 3600 : c }
       s = val("elapsed_s=")
       if (s != "" && $1 != "PREP" && $1 != "SUBMIT") {
         if (b == "") b = prep[k]
@@ -215,7 +217,7 @@ cap_check() {   # billing estimate, UNKNOWN_BILLING, cap's name, cap, then the l
         if (top[a[1]] > r + 0) r = top[a[1]]
         if (r == "") r = ub
         if (r == "") unknown++
-        res += r * chunk
+        res += r * ((k in len) ? len[k] : 3600)
       }
       if (top[me] > nxt + 0) nxt = top[me]     # a floor estimate can be low: never below what this stream was billed
       used /= 3600000; res /= 3600000; n = nxt * chunk / 3600000
@@ -225,7 +227,8 @@ cap_check() {   # billing estimate, UNKNOWN_BILLING, cap's name, cap, then the l
   [ "$unknown" = 0 ] || report "global cap: $unknown log entries have no billing figure: set UNKNOWN_BILLING in global.env"
   [ "$over" = 0 ] || report "global cap: billed $used + outstanding $res + this chunk $nxt GPU-h > $key=$cap: not submitting"
   if [ -z "$CAP_LEFT" ] || awk -v a="$left" -v b="$CAP_LEFT" 'BEGIN {exit !(a + 0 < b + 0)}'; then CAP_LEFT=$left; fi
-  RATE_H=$nxt
+  RESERVED=$res                  # the prefix cap is checked last: its own streams only
+  RATE_H=$(awk -v n="$nxt" -v c="$CHUNK_S" 'BEGIN {printf "%.4f", n * 3600 / c}')
 }
 
 take_lock() {
@@ -271,7 +274,12 @@ read_env() {
   done < "$SDIR/$S.env"
   [[ $ENABLED =~ ^[01]$ ]] || report "ENABLED must be 0 or 1"
   [[ $REQUIRE_GLOBAL_CAP =~ ^[01]$ ]] || report "REQUIRE_GLOBAL_CAP must be 0 or 1"
-  [[ $PARTITION =~ ^[A-Za-z0-9_-]+-interactive$ ]] || report "PARTITION missing, bad or not *-interactive in $S.env"
+  if [ "$PARTITION" = gpuA40x4 ]; then
+    [[ $TIME =~ ^([1-9]|[1-3][0-9]|4[0-8]):00:00$ ]] || report "batch partition $PARTITION needs TIME=<1 to 48>:00:00 in $S.env"
+    CHUNK_S=$((${BASH_REMATCH[1]} * 3600))
+  else
+    [[ $PARTITION =~ ^[A-Za-z0-9_-]+-interactive$ ]] || report "PARTITION missing, bad or not *-interactive in $S.env"
+  fi
   [[ $ACCOUNT =~ ^[A-Za-z0-9_-]+$ ]] || report "ACCOUNT missing or bad in $S.env"
   [[ $GPUS =~ ^[1-8]$ ]] || report "GPUS must be 1-8"
   [[ -z $MEM || $MEM =~ ^[0-9]+[gG]$ ]] || report "MEM must look like 80g"
@@ -456,8 +464,10 @@ while IFS= read -r f; do
   [ -z "$f" ] || [ ! -e "$f" ] || report "$f already exists: one run only"
 done <<< "$(files_of_done)"
 
-jobs=$(squeue -h -u "$ME" -p "$PARTITION" -o '%i %j %T') || wait_tick "squeue failed, retry next tick"
-[ -z "$jobs" ] || wait_tick "interactive slot taken: $(echo $jobs)"
+if [[ $PARTITION = *-interactive ]]; then         # a batch partition has no single slot; this stream's own job is checked above
+  jobs=$(squeue -h -u "$ME" -p "$PARTITION" -o '%i %j %T') || wait_tick "squeue failed, retry next tick"
+  [ -z "$jobs" ] || wait_tick "interactive slot taken: $(echo $jobs)"
+fi
 
 n=$(n_subs "$U")
 [ "$n" -lt "$U_CAP" ] || report "chunk cap $U_CAP reached, not finished"
@@ -471,6 +481,7 @@ n=$((n + 1))
 est="" b=""
 case $PARTITION in
   gpuA40x4-interactive) gw=1000 cw=625 mw=16 ;;
+  gpuA40x4) gw=500 cw=313 mw=8 ;;          # 31.25 per CPU, rounded up
   gpuA100x4-interactive) gw=2000 cw=1250 mw=32 ;;
   gpuA100x8-interactive) gw=3000 cw=1875 mw=12 ;;
   gpuH200x8-interactive) gw=6000 cw=5000 mw=24 ;;
@@ -487,10 +498,11 @@ if [ -f "$GLOBAL" ]; then global_check "$b"
 elif [ "$REQUIRE_GLOBAL_CAP" = 1 ]; then report "REQUIRE_GLOBAL_CAP=1 but there is no $GLOBAL"
 fi
 
+len=""; [[ $PARTITION = *-interactive ]] || len=" chunk_s=$CHUNK_S"     # also how a batch log is told from an interactive one
 exports=ALL
 [ "$U_EXPORT" = - ] || exports="$exports,$U_EXPORT"
 [ -z "$E_SHA" ] || exports="$exports,EXPECT_SHA=$E_SHA"
-[ -z "$CAP_LEFT" ] || exports="$exports,CN_CAP_LEFT_GPUH=$CAP_LEFT,CN_GPUH_PER_H=$RATE_H"
+[ -z "$CAP_LEFT" ] || exports="$exports,CN_RESERVED_GPUH=$RESERVED,CN_CAP_LEFT_GPUH=$CAP_LEFT,CN_GPUH_PER_H=$RATE_H"
 opts=(--parsable --partition="$PARTITION" --account="$ACCOUNT" --gpus-per-node="$GPUS" --job-name="$PREFIX$U"
       --dependency=singleton --chdir="$REPO" --output="results/cloud/%x-%j.out")
 [ -z "$MEM" ] || opts+=(--mem="$MEM")
@@ -499,7 +511,7 @@ opts=(--parsable --partition="$PARTITION" --account="$ACCOUNT" --gpus-per-node="
 mkdir -p "$REPO/results/cloud" || report "cannot make results/cloud"
 
 say "START time=$(now) unit=$U script_sha256=$(sha256sum "$script" | cut -d' ' -f1) driver_sha256=$(sha256sum "$SELF" | cut -d' ' -f1)"
-say "PREP unit=$U n=$n time=$(now) t=$(date +%s) used_s=$used$est" || { echo "REPORT unit=$U cannot write $LOG: not submitting"; exit 1; }
+say "PREP unit=$U n=$n time=$(now) t=$(date +%s) used_s=$used$est$len" || { echo "REPORT unit=$U cannot write $LOG: not submitting"; exit 1; }
 global_unlock
 errf=$LOCKDIR.sbatch.err
 jid=$(sbatch "${opts[@]}" --export="$exports" "$script" 2>"$errf")

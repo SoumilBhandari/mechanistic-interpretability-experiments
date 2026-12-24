@@ -1,0 +1,3 @@
+Released Qwen3.6-27B traces (SALT-NLP/agent-collusion, main__qwen-3-6-27b, 50 runs), tokens per agent-episode, computed 2026-12-24.
+data search, all episodes: n 320, prompt mean 536282, output mean 3699
+data search, first episode: n 26, prompt mean 209924, output mean 8658

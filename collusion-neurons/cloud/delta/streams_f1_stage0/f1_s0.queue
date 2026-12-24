@@ -1,3 +1,2 @@
-# unit	script	export	chunk_cap	seconds_cap	done_check	planned_stop_regex   (2.0 GPU-h a chunk: at most 4 + 20; the f1 cap of 46 binds over all three streams)
-record	cloud/delta/job_f1_stage0.slurm	F1_STEP=record	2	7200	file:$W/f1_stage0/record/DONE.json;line:F1 STEP COMPLETE: record	^F1 PLANNED STOP:
-trunks	cloud/delta/job_f1_stage0.slurm	F1_STEP=trunks	10	36000	file:$W/f1_stage0/trunks/DONE.json;line:F1 STEP COMPLETE: trunks	^F1 PLANNED STOP:
+# unit	script	export	chunk_cap	seconds_cap	done_check	planned_stop_regex   (2.0 GPU-h a chunk: at most 12.4: 25618705, which died in preflight, and 6 more; the f1 cap of 46 binds over both streams)
+record	cloud/delta/job_f1_stage0.slurm	F1_STEP=record	7	25200	file:$W/f1_stage0/record/DONE.json;line:F1 STEP COMPLETE: record	^F1 PLANNED STOP:

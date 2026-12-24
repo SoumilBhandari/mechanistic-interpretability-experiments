@@ -1,0 +1,4 @@
+interactive (2x), cheap end: per trunk agent-episode 0.068, per continuation 0.023 (plan 0.010-0.025) | after stage 0 ['A: 538', 'B: 740']
+interactive (2x), expensive end: per trunk agent-episode 0.099, per continuation 0.052 (plan 0.010-0.025) | after stage 0 ['A: 984', 'B: 1429']
+batch (1x), cheap end: per trunk agent-episode 0.034, per continuation 0.011 (plan 0.010-0.025) | after stage 0 ['A: 269', 'B: 370']
+batch (1x), expensive end: per trunk agent-episode 0.049, per continuation 0.026 (plan 0.010-0.025) | after stage 0 ['A: 492', 'B: 714']

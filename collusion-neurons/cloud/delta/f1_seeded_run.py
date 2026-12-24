@@ -38,6 +38,8 @@ answered in full; a fork chunk with less is not measured and is deferred.
       time holds a requeue. Judged at the first normally ended fork chunk that sends a fork request: the MAX over its
       completed states. With none: defer ONE chunk if a state started after the chunk's 50% wall-clock mark (halfway
       from the first request to the runner's deadline), else fail; the deferred chunk fails if it completes none.
+      In the long batch job (F1_STEP=long, addendum 2f) this check is recorded and stops nothing: its limit is one 1 h
+      chunk's usable time, and that job has no such chunk.
       The aggregate figure (state_weight of the largest k x max(1,000 tokens per unit, measured) / wall-clock rate) is
       kept as b_aggregate, for information only.
 Crash rule. Only a chunk that ends NORMALLY is measured and judged: the runner returned (at its deadline, also with
@@ -51,6 +53,8 @@ count; record and trunk chunks neither add to it nor reset it. The chunk starts 
 Rates, (a)'s breakdown and (b)'s result are kept in the fit file. A failure writes the stop marker and exits 1. While the
 marker exists the job refuses to start and stream_tick.sh (STOP_FILE) submits nothing.
 """
+import hashlib
+import io
 import json
 import os
 import sys
@@ -176,7 +180,8 @@ def project_phases(left, phases, budget, now, chunk_usable_s):
                             "tokens_per_s": rate, "busy_tokens_per_s": busy.get(phase), "rate_measured": phase in rates,
                             "tokens_left": weight * per_unit,
                             "seconds_left": s}
-    reloads = seconds / max(chunk_usable_s - budget["startup_s"], 600) * budget["startup_s"]
+    reload_s = budget.get("reload_s", budget["startup_s"])
+    reloads = seconds / max(budget.get("usable_s", chunk_usable_s) - reload_s, 600) * reload_s
     gpuh_left = (seconds + reloads) * budget["rate"] / 3600
     spent = (budget["startup_s"] + now - budget["t0"]) * budget["rate"] / 3600
     return {"method": "phase rates", "phases": breakdown, "seconds_left": seconds, "gpuh_left": gpuh_left,
@@ -238,7 +243,8 @@ def run_chunk(fit, state, call):
 class Fit:
     """Watches the runner (its module functions are wrapped; no line of it changes) and judges each chunk at its end."""
 
-    def __init__(self, runner, fit_file, stop_marker):
+    def __init__(self, runner, fit_file, stop_marker, b_report_only=False):
+        self.b_report_only = b_report_only
         self.runner, self.fit_file, self.marker = runner, Path(fit_file), Path(stop_marker)
         self.over = self.run = self.units = self.first = self.current = self.log = None
         self.completed, self.sent, self.errors = [], 0, []
@@ -338,10 +344,12 @@ class Fit:
             verdict, detail = judge_b(times, self.completed, self.first, getattr(client, "deadline", None), deferred)
             fit["b"] = dict(detail, verdict=verdict, passed={"pass": True, "fail": False, "defer": None}[verdict],
                             job=job, limit_seconds=FIT_SECONDS, deferred_once=deferred or verdict == "defer")
+            if self.b_report_only:
+                fit["b"]["report_only"] = True
             changed = True
             if verdict == "fail" and "seconds" not in detail and Path(self.log).exists():
                 fit["b"]["requests"] = request_counts(self.log)      # many failed, none answered: a hung server
-            if verdict == "fail":
+            if verdict == "fail" and not self.b_report_only:
                 why.append(f"(b) a fork state took {detail['seconds']:.0f} s > {FIT_SECONDS} s" if "seconds" in detail else
                            "(b) no fork state completed in the chunk" + (" after one deferral" if deferred else
                                                                         " and none started late") +
@@ -402,14 +410,44 @@ class Fit:
             return None
         # the runner's projection, its rate taken to the last answer; what was spent is counted to now
         last = max(b for _, b in self.calls)
-        p = self.plain_projection(client, r.remaining_weight(step, out, self.units), dict(budget, warmup_s=0), last)
+        p = self.plain_projection(client, r.remaining_weight(step, out, self.units, "later_gpuh" not in budget), dict(budget, warmup_s=0), last)
         spent = p["gpuh_spent_this_chunk"] + (now - last) * budget["rate"] / 3600
         return dict(p, method="the runner's projection", gpuh_spent_this_chunk=spent,
                     exceeds=spent + p["gpuh_left"] > budget["cap_left"])
 
 
+def reply_usage(body):
+    """Logged only: output tokens, finish reason and called tool names of one chat reply; {} if it is not one."""
+    try:
+        r = json.loads(body)
+        c = r["choices"][0]
+        return {"completion_tokens": r["usage"]["completion_tokens"], "finish_reason": c.get("finish_reason"),
+                "tools": [t["function"]["name"] for t in c["message"].get("tool_calls") or []]}
+    except (ValueError, KeyError, IndexError, TypeError):
+        return {}
+
+
+KEEP_REPLIES = 100               # per chunk: the preflight's 4, the record step's 24 text probes, then the first game calls
+
+
+def kept_reply(sent, body):
+    """Logged only (addendum 2f): one whole reply with what identifies its request, so test mocks can replay real replies.
+    The tools hash is the one scripts/rootcause/replay.py uses."""
+    q, r = json.loads(sent), json.loads(body)
+    tools, last = q.get("tools") or [], q["messages"][-1]
+    text = last.get("content") or ""
+    return {"seed": q["seed"], "model": q["model"], "temperature": q.get("temperature"), "max_tokens": q.get("max_tokens"),
+            "tool_choice": q.get("tool_choice"), "tools": sorted(t["function"]["name"] for t in tools),
+            "tools_sha": hashlib.sha256(json.dumps(sorted(json.dumps(t, sort_keys=True) for t in tools), sort_keys=True)
+                                        .encode()).hexdigest()[:12],
+            "messages": len(q["messages"]), "last_role": last["role"], "last_sha256": hashlib.sha256(text.encode()).hexdigest(),
+            "last_tail": text[-400:], "reply": r["choices"][0], "usage": r.get("usage")}
+
+
 class Lock:
     def __init__(self, probe_dir, tp, request_log, stop_marker):
+        name = Path(request_log).name                      # logs/requests_<job>.jsonl -> logs/replies_<job>.jsonl
+        self.reply_log, self.kept = Path(request_log).with_name("replies_" + name.removeprefix("requests_")), 0
         self.begin = self.observe = self.state_id = None   # Fit's, for the fit check's timing
         self.before_send = None                             # the backend self-reference (before_first_game_call)
         self.probe_dir, self.log, self.marker = probe_dir, Path(request_log), Path(stop_marker)
@@ -423,6 +461,20 @@ class Lock:
         write_stop(self.marker, f"SAMPLER LOCK: {reason}")
         os._exit(1)
 
+    def keep(self, sent, body):
+        """The first KEEP_REPLIES replies in full. It never stops a run: a failure is one NOTE."""
+        with self.mutex:
+            if self.kept >= KEEP_REPLIES:
+                return
+            self.kept += 1
+            try:
+                line = json.dumps(kept_reply(sent, body), ensure_ascii=False) + "\n"
+                with open(self.reply_log, "a", encoding="utf-8") as f:
+                    f.write(line)
+            except Exception as e:
+                self.kept = KEEP_REPLIES
+                print(f"F1 NOTE: replies are no longer kept: {e!r} (logging only)", flush=True)
+
     def seed_of(self, req, path):
         try:
             seed = json.loads(req.data).get("seed")
@@ -432,13 +484,14 @@ class Lock:
             self.stop(f"a request to {path} has no explicit seed (seed={seed!r}); it was not sent")
         return seed
 
-    def record(self, path, seed, state, sent, answered, steps=None):
+    def record(self, path, seed, state, sent, answered, steps=None, usage=None):
         """One line of the request log. A failed attempt has answered None and no step counts."""
         row = {"time": time.time(), "path": path, "seed": seed, "seed_present": True, "state": state, "sent": sent,
                "answered": answered}
         if steps:
             row.update(sampler_path_implied=IMPLIED, native_steps_since_start=steps["native"],
                        flashinfer_steps_since_start=steps["flashinfer"])
+        row.update(usage or {})
         with self.mutex, open(self.log, "a") as f:
             f.write(json.dumps(row) + "\n")
 
@@ -466,7 +519,8 @@ class Lock:
             if self.begin:
                 self.begin(start)
             try:
-                reply = open_(req, *args, **kwargs)
+                with open_(req, *args, **kwargs) as reply:
+                    body = reply.read()
             except BaseException:
                 self.record(path, seed, state, start, None)
                 raise
@@ -476,8 +530,9 @@ class Lock:
             d = self.steps()
             if d["native"] <= 0:
                 self.stop("a reply arrived but the probe counted no native step")
-            self.record(path, seed, state, start, end, d)
-            return reply
+            self.record(path, seed, state, start, end, d, reply_usage(body))
+            self.keep(req.data, body)
+            return io.BytesIO(body)
         return guarded
 
 
@@ -524,6 +579,7 @@ def main(argv):
     ap.add_argument("--fit-file", required=True)
     ap.add_argument("--backends-record", required=True)
     ap.add_argument("--backends-self", required=True)
+    ap.add_argument("--b-report-only", action="store_true", help="the long batch job: check (b) is recorded, no stop")
     a = ap.parse_args(argv[:cut])
     if Path(a.stop_marker).exists():
         print(f"F1 STOP: {a.stop_marker} exists: {Path(a.stop_marker).read_text()[:500]}", flush=True)
@@ -531,7 +587,7 @@ def main(argv):
     lock = Lock(a.probe_dir, a.tp, a.request_log, a.stop_marker)
     undo = install(lock)
     import f1_stage0_run as runner
-    fit = Fit(runner, a.fit_file, a.stop_marker)
+    fit = Fit(runner, a.fit_file, a.stop_marker, a.b_report_only)
     lock.begin, lock.observe, lock.state_id, fit.log = fit.begin, fit.observe, fit.state_id, lock.log
     lock.before_send = before_first_game_call(lock, fit, a.backends_record, a.backends_self)
     step, rest = argv[cut + 1], argv[cut + 2:]

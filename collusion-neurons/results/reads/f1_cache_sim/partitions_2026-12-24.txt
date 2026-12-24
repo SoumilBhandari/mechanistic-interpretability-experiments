@@ -1,0 +1,29 @@
+Thu Dec 24 10:06:55 CST 2026
+PartitionName=gpuA40x4
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=gpua40x4qos
+   DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=UNLIMITED MaxTime=2-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=gpub[003-100]
+   PriorityJobFactor=100 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=6272 TotalNodes=98 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=1000 MaxMemPerNode=UNLIMITED
+   TRES=cpu=6272,mem=25248426M,node=98,billing=197253,gres/gpu=392
+   TRESBillingWeights=CPU=31.25,Mem=8G,GRES/gpu=500
+
+PartitionName=gpuA40x4-interactive
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=gpua40x4intqos
+   DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=4 MaxTime=01:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=gpub[001-100]
+   PriorityJobFactor=10000 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=6400 TotalNodes=100 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=1000 MaxMemPerNode=UNLIMITED
+   TRES=cpu=6400,mem=25763700M,node=100,billing=402557,gres/gpu=400
+   TRESBillingWeights=CPU=62.5,Mem=16G,GRES/gpu=1000
+

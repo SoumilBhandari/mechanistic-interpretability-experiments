@@ -15,8 +15,8 @@ mk "$T/w/venv_vllm" "$T/w/venv_vllm/bin/python"
 mk "$T/other" "$T/other/bin/python"
 
 # 1) the argv vllm_start runs; setsid and curl are stand-ins
-argv() {  # [VLLM_VENV]
-  ( W=$T/w VLLM_PRESERVE_THINKING=false VLLM_TP=2; unset VLLM_VENV VLLM_MAX_NUM_SEQS; [ -z "${1:-}" ] || VLLM_VENV=$1
+argv() {  # [VLLM_VENV] [VLLM_MAX_MODEL_LEN]
+  ( W=$T/w VLLM_PRESERVE_THINKING=false VLLM_TP=2; unset VLLM_VENV VLLM_MAX_NUM_SEQS VLLM_MAX_MODEL_LEN; [ -z "${2:-}" ] || VLLM_MAX_MODEL_LEN=$2; [ -z "${1:-}" ] || VLLM_VENV=$1
     curl() { return 1; }; setsid() { printf '%s\n' "$@"; }
     source "$ROOT/cloud/delta/vllm_server.sh"
     vllm_start M R N 1234 "$T/argv.log" > "$T/start.out"; wait ) ; cat "$T/argv.log"
@@ -31,6 +31,9 @@ want() {  # <venv>: the command as it was before VLLM_VENV
 ok "unset argv" "$(argv)" "$(want "$T/w/venv_vllm")"
 ok "unset log" "$(grep -c "^vllm venv $T/w/venv_vllm (resolved .*entry_sha256=[0-9a-f]\{64\} freeze_sha256=[0-9a-f]\{64\}" "$T/start.out")" 1
 ok "set argv" "$(argv "$T/other")" "$(want "$T/other")"
+
+ok "context limit" "$(argv "" 262144)" "$(want "$T/w/venv_vllm" | sed 's/^131072$/262144/')"
+ok "bad context limit" "$(argv "" 0 >/dev/null; cat "$T/start.out")" "ABORT: bad VLLM_TP, VLLM_MAX_NUM_SEQS or VLLM_MAX_MODEL_LEN"
 
 # 2) both jobs' cache-key sed still finds the command
 for j in job_s1_pilot_qwen job_f1_stage0; do

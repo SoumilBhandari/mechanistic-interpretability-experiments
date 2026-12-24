@@ -1,0 +1,4 @@
+record: 8.4 charged GPU-h
+f1_s0: 11.9 charged GPU-h at the expensive end, 7 server start(s), cap 12
+inputs_stamp 70fee4903d2f4f3d
+evaluated_at {"prefill_tok_s": 2650, "decode_power": 0.7, "server_start_s": 900, "record_reuse": 0.5, "record_parallel": 12}

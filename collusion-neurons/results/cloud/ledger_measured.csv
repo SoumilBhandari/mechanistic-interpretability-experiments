@@ -20,7 +20,7 @@ job_id,job_name,study,partition,start,end,elapsed_s,attempts,gpus,billing,gpu_h,
 25615616,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,None,2026-12-23T15:38:43,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
 25615723,cq_confirm,unmapped,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
 25617645,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,None,2026-12-23T16:35:26,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
-25618705,cns.f1_s0.record,unmapped,gpuA40x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25618705,cns.f1_s0.record,unmapped,gpuA40x4-interactive,2026-12-24T08:45:57,2026-12-24T08:56:33,636,1,2,2000,0.353333,0.353333,FAILED,1:0,"billing=2000,cpu=16,gres/gpu=2,mem=120G,node=1",1
 25619182,mech_stageA,mechanism stage A,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
 25624319,cns.em_a100.gen_qwen8b,effect map,gpuA100x4-interactive,2026-12-24T03:17:53,2026-12-24T03:37:34,1181,1,1,2000,0.328056,0.656111,COMPLETED,0:0,"billing=2000,cpu=8,gres/gpu=1,mem=60G,node=1",1
 25627720,cns.em_a100.gen_mistral7b,effect map,gpuA100x4-interactive,2026-12-24T03:43:38,2026-12-24T04:20:56,2238,1,1,2000,0.621667,1.243333,COMPLETED,0:0,"billing=2000,cpu=8,gres/gpu=1,mem=60G,node=1",1

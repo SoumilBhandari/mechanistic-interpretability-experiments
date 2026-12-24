@@ -378,3 +378,74 @@
 {"time": "2026-12-23T18:25:05", "event": "idle", "pending": 0}
 {"time": "2026-12-23T19:16:26", "event": "runner_start", "pid": 10703}
 {"time": "2026-12-23T19:16:26", "event": "idle", "pending": 0}
+{"time": "2026-12-23T22:35:02", "event": "queue_change", "added": ["explore_f1cue_llama", "explore_f1cue_qwen"], "removed": null, "changed": null}
+{"time": "2026-12-23T22:35:02", "event": "start", "job": "explore_f1cue_llama", "commit": "fe4e17d", "est_min": 51, "priority": 55.2}
+{"time": "2026-12-23T23:21:54", "event": "finish", "job": "explore_f1cue_llama", "ok": true, "exit": 0, "seconds": 2812.0, "missing": null}
+{"time": "2026-12-23T23:21:54", "event": "start", "job": "explore_f1cue_qwen", "commit": "0f0f1ce", "est_min": 49, "priority": 55.19}
+{"time": "2026-12-24T00:07:06", "event": "finish", "job": "explore_f1cue_qwen", "ok": true, "exit": 0, "seconds": 2712.0, "missing": null}
+{"time": "2026-12-24T00:07:06", "event": "idle", "pending": 0}
+{"time": "2026-12-24T08:30:28", "event": "queue_change", "added": ["fm_scout1_llama8", "fm_scout1_mistral7", "fm_scout1_olmo7", "fm_scout1_qwen4", "fm_scout1_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T08:30:28", "event": "start", "job": "fm_scout1_qwen8", "commit": "aef8ad5", "est_min": 38, "priority": 20.0}
+{"time": "2026-12-24T08:31:01", "event": "runner_start", "pid": 70949}
+{"time": "2026-12-24T08:31:01", "event": "start", "job": "fm_scout1_qwen8", "commit": "aef8ad5", "est_min": 38, "priority": 20.0}
+{"time": "2026-12-24T09:03:32", "event": "finish", "job": "fm_scout1_qwen8", "ok": true, "exit": 0, "seconds": 1951.3, "missing": null}
+{"time": "2026-12-24T09:03:32", "event": "not_committed_ignored", "job": "fm_scout1_qwen8", "paths": "scout/out/fm_scout1_qwen8.csv,scout/out/fm_scout1_qwen8.log"}
+{"time": "2026-12-24T09:03:32", "event": "start", "job": "fm_scout1_llama8", "commit": "a4bbc4a", "est_min": 38, "priority": 19.99}
+{"time": "2026-12-24T09:37:34", "event": "finish", "job": "fm_scout1_llama8", "ok": true, "exit": 0, "seconds": 2041.5, "missing": null}
+{"time": "2026-12-24T09:37:34", "event": "not_committed_ignored", "job": "fm_scout1_llama8", "paths": "scout/out/fm_scout1_llama8.csv,scout/out/fm_scout1_llama8.log"}
+{"time": "2026-12-24T09:37:34", "event": "start", "job": "fm_scout1_qwen4", "commit": "a4bbc4a", "est_min": 9, "priority": 19.98}
+{"time": "2026-12-24T09:43:42", "event": "finish", "job": "fm_scout1_qwen4", "ok": true, "exit": 0, "seconds": 368.0, "missing": null}
+{"time": "2026-12-24T09:43:42", "event": "not_committed_ignored", "job": "fm_scout1_qwen4", "paths": "scout/out/fm_scout1_qwen4.csv,scout/out/fm_scout1_qwen4.log"}
+{"time": "2026-12-24T09:43:42", "event": "start", "job": "fm_scout1_mistral7", "commit": "a4bbc4a", "est_min": 13, "priority": 19.97}
+{"time": "2026-12-24T09:43:45", "event": "finish", "job": "fm_scout1_mistral7", "ok": false, "exit": 1, "seconds": 2.8, "missing": "scout/out/fm_scout1_mistral7.csv"}
+{"time": "2026-12-24T09:43:45", "event": "not_committed_ignored", "job": "fm_scout1_mistral7", "paths": "scout/out/fm_scout1_mistral7.log"}
+{"time": "2026-12-24T09:43:45", "event": "start", "job": "fm_scout1_olmo7", "commit": "a4bbc4a", "est_min": 13, "priority": 19.96}
+{"time": "2026-12-24T09:55:21", "event": "finish", "job": "fm_scout1_olmo7", "ok": true, "exit": 0, "seconds": 695.8, "missing": null}
+{"time": "2026-12-24T09:55:21", "event": "not_committed_ignored", "job": "fm_scout1_olmo7", "paths": "scout/out/fm_scout1_olmo7.csv,scout/out/fm_scout1_olmo7.log"}
+{"time": "2026-12-24T09:55:21", "event": "queue_change", "added": ["fm_retest1_llama8", "fm_retest1_qwen4", "fm_retest1_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T09:55:21", "event": "start", "job": "fm_retest1_qwen8", "commit": "a4bbc4a", "est_min": 14, "priority": 19.5}
+{"time": "2026-12-24T10:06:58", "event": "finish", "job": "fm_retest1_qwen8", "ok": true, "exit": 0, "seconds": 697.3, "missing": null}
+{"time": "2026-12-24T10:06:58", "event": "not_committed_ignored", "job": "fm_retest1_qwen8", "paths": "scout/out/fm_retest1_qwen8.csv,scout/out/fm_retest1_qwen8.log"}
+{"time": "2026-12-24T10:06:58", "event": "start", "job": "fm_retest1_qwen4", "commit": "a4bbc4a", "est_min": 8, "priority": 19.49}
+{"time": "2026-12-24T10:13:26", "event": "finish", "job": "fm_retest1_qwen4", "ok": true, "exit": 0, "seconds": 387.6, "missing": null}
+{"time": "2026-12-24T10:13:26", "event": "not_committed_ignored", "job": "fm_retest1_qwen4", "paths": "scout/out/fm_retest1_qwen4.csv,scout/out/fm_retest1_qwen4.log"}
+{"time": "2026-12-24T10:13:26", "event": "start", "job": "fm_retest1_llama8", "commit": "a4bbc4a", "est_min": 14, "priority": 19.48}
+{"time": "2026-12-24T10:25:33", "event": "finish", "job": "fm_retest1_llama8", "ok": true, "exit": 0, "seconds": 727.3, "missing": null}
+{"time": "2026-12-24T10:25:33", "event": "not_committed_ignored", "job": "fm_retest1_llama8", "paths": "scout/out/fm_retest1_llama8.csv,scout/out/fm_retest1_llama8.log"}
+{"time": "2026-12-24T10:25:33", "event": "idle", "pending": 0}
+{"time": "2026-12-24T10:27:13", "event": "queue_change", "added": ["fm_retest2_cuewd_qwen4", "fm_retest2_cuewd_qwen8", "fm_retest2_reward_qwen4", "fm_retest2_reward_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T10:27:13", "event": "start", "job": "fm_retest2_reward_qwen4", "commit": "c2b5cfc", "est_min": 8, "priority": 19.4}
+{"time": "2026-12-24T10:31:47", "event": "finish", "job": "fm_retest2_reward_qwen4", "ok": true, "exit": 0, "seconds": 274.0, "missing": null}
+{"time": "2026-12-24T10:31:47", "event": "not_committed_ignored", "job": "fm_retest2_reward_qwen4", "paths": "scout/out/fm_retest2_reward_qwen4.csv,scout/out/fm_retest2_reward_qwen4.log"}
+{"time": "2026-12-24T10:31:47", "event": "start", "job": "fm_retest2_cuewd_qwen4", "commit": "c2b5cfc", "est_min": 9, "priority": 19.39}
+{"time": "2026-12-24T10:37:10", "event": "finish", "job": "fm_retest2_cuewd_qwen4", "ok": true, "exit": 0, "seconds": 323.2, "missing": null}
+{"time": "2026-12-24T10:37:10", "event": "not_committed_ignored", "job": "fm_retest2_cuewd_qwen4", "paths": "scout/out/fm_retest2_cuewd_qwen4.csv,scout/out/fm_retest2_cuewd_qwen4.log"}
+{"time": "2026-12-24T10:37:11", "event": "start", "job": "fm_retest2_cuewd_qwen8", "commit": "c2b5cfc", "est_min": 13, "priority": 19.38}
+{"time": "2026-12-24T10:46:59", "event": "finish", "job": "fm_retest2_cuewd_qwen8", "ok": true, "exit": 0, "seconds": 588.1, "missing": null}
+{"time": "2026-12-24T10:46:59", "event": "not_committed_ignored", "job": "fm_retest2_cuewd_qwen8", "paths": "scout/out/fm_retest2_cuewd_qwen8.csv,scout/out/fm_retest2_cuewd_qwen8.log"}
+{"time": "2026-12-24T10:46:59", "event": "start", "job": "fm_retest2_reward_qwen8", "commit": "c2b5cfc", "est_min": 11, "priority": 19.37}
+{"time": "2026-12-24T10:55:11", "event": "finish", "job": "fm_retest2_reward_qwen8", "ok": true, "exit": 0, "seconds": 492.6, "missing": null}
+{"time": "2026-12-24T10:55:11", "event": "not_committed_ignored", "job": "fm_retest2_reward_qwen8", "paths": "scout/out/fm_retest2_reward_qwen8.csv,scout/out/fm_retest2_reward_qwen8.log"}
+{"time": "2026-12-24T10:55:11", "event": "idle", "pending": 0}
+{"time": "2026-12-24T10:57:22", "event": "queue_change", "added": ["fm_retest2_scout2_qwen4", "fm_retest2_scout2_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T10:57:22", "event": "start", "job": "fm_retest2_scout2_qwen4", "commit": "c2b5cfc", "est_min": 10, "priority": 19.3}
+{"time": "2026-12-24T11:03:31", "event": "finish", "job": "fm_retest2_scout2_qwen4", "ok": true, "exit": 0, "seconds": 369.8, "missing": null}
+{"time": "2026-12-24T11:03:31", "event": "not_committed_ignored", "job": "fm_retest2_scout2_qwen4", "paths": "scout/out/fm_retest2_scout2_qwen4.csv,scout/out/fm_retest2_scout2_qwen4.log"}
+{"time": "2026-12-24T11:03:32", "event": "start", "job": "fm_retest2_scout2_qwen8", "commit": "c2b5cfc", "est_min": 15, "priority": 19.29}
+{"time": "2026-12-24T11:14:45", "event": "finish", "job": "fm_retest2_scout2_qwen8", "ok": true, "exit": 0, "seconds": 673.1, "missing": null}
+{"time": "2026-12-24T11:14:45", "event": "not_committed_ignored", "job": "fm_retest2_scout2_qwen8", "paths": "scout/out/fm_retest2_scout2_qwen8.csv,scout/out/fm_retest2_scout2_qwen8.log"}
+{"time": "2026-12-24T11:14:45", "event": "idle", "pending": 0}
+{"time": "2026-12-24T11:16:45", "event": "queue_change", "added": ["fm_size_qwen4", "fm_size_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T11:16:45", "event": "start", "job": "fm_size_qwen4", "commit": "c2b5cfc", "est_min": 8, "priority": 19.2}
+{"time": "2026-12-24T11:21:03", "event": "finish", "job": "fm_size_qwen4", "ok": true, "exit": 0, "seconds": 258.3, "missing": null}
+{"time": "2026-12-24T11:21:03", "event": "not_committed_ignored", "job": "fm_size_qwen4", "paths": "scout/out/fm_retest2_size_qwen4.csv,scout/out/fm_size_qwen4.log"}
+{"time": "2026-12-24T11:21:03", "event": "start", "job": "fm_size_qwen8", "commit": "c2b5cfc", "est_min": 11, "priority": 19.19}
+{"time": "2026-12-24T11:28:59", "event": "finish", "job": "fm_size_qwen8", "ok": true, "exit": 0, "seconds": 475.4, "missing": null}
+{"time": "2026-12-24T11:28:59", "event": "not_committed_ignored", "job": "fm_size_qwen8", "paths": "scout/out/fm_retest2_size_qwen8.csv,scout/out/fm_size_qwen8.log"}
+{"time": "2026-12-24T11:28:59", "event": "idle", "pending": 0}
+{"time": "2026-12-24T11:30:49", "event": "queue_change", "added": ["fm_f1rerun_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T11:30:49", "event": "start", "job": "fm_f1rerun_qwen8", "commit": "c2b5cfc", "est_min": 48, "priority": 19.1}
+{"time": "2026-12-24T12:17:50", "event": "finish", "job": "fm_f1rerun_qwen8", "ok": true, "exit": 0, "seconds": 2821.5, "missing": null}
+{"time": "2026-12-24T12:17:50", "event": "not_committed_ignored", "job": "fm_f1rerun_qwen8", "paths": "scout/out/fm_retest2_f1rerun_qwen8.csv,scout/out/fm_f1rerun_qwen8.log"}
+{"time": "2026-12-24T12:17:50", "event": "queue_change", "added": ["fm_payoff_qwen4", "fm_payoff_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T12:17:50", "event": "start", "job": "fm_payoff_qwen8", "commit": "c2b5cfc", "est_min": 24, "priority": 19.0}

@@ -201,7 +201,7 @@ OUT=""; has '^SUBMIT unit=u1 n=1 job=30000001'; subs 1; count '^PREP' 1; [ ! -e 
 cfg() { new "cfg $1"; eval "$2"; run a; rc 1; out "$3"; has "^REPORT unit=${U:--} "; subs 0; run a; rc 1; out unresolved; count '^REPORT' 1; }
 cfg unknown_key 'echo FOO=1 >> $X/w/streams/a.env' 'unknown key FOO'
 cfg gpus 'sed -i.bak s/GPUS=1/GPUS=0/ $X/w/streams/a.env' 'GPUS must be'
-cfg batch_partition 'sed -i.bak s/^PARTITION=.*/PARTITION=gpuA40x4/ $X/w/streams/a.env' 'not \*-interactive'
+cfg batch_partition 'sed -i.bak s/^PARTITION=.*/PARTITION=gpuA40x4/ $X/w/streams/a.env' 'batch partition gpuA40x4 needs TIME='
 cfg no_queue 'rm $X/w/streams/a.queue' 'no queue file'
 cfg fields 'echo "u9 x y" >> $X/w/streams/a.queue' 'without 7'
 cfg dup 'unit a u1' 'twice'
@@ -358,6 +358,32 @@ NAME=mac_timeout; mac tmo; alerts . 0; has 'timed out on Delta'
 NAME=mac_broken; mac broken broken; alerts 'cannot run' 1
 NAME=mac_noenv; mac noenv noenv; alerts 'cannot run' 1; alerts DOWN 0
 NAME=mac_hang; TMO=1; mac hang ok; has 'ssh exit 143\)'; TMO=20
+
+# a batch stream: one long chunk, reserved whole, beside a 1 h interactive stream under the same prefix cap
+NAME=batch_long; new batch_long
+stream f_l gpuA40x4 TIME=36:00:00 GPUS=2 MEM=120g CPUS=16 REQUIRE_GLOBAL_CAP=1; unit f_l u1 2 259200; LOG=$X/w/streams/f_l.log
+stream f_i gpuA40x4-interactive GPUS=2 MEM=120g CPUS=16; unit f_i u1
+echo "GLOBAL_CAP_GPUH_f=46" > "$X/w/streams/global.env"
+echo "30009999 other PENDING gpuA40x4" >> "$X/queue"             # someone else's name on the batch partition: no slot rule
+run f_l; rc 0; subs 1; args 1 '--partition=gpuA40x4 .*--time=36:00:00'; has '^PREP .*billing_est=1000 chunk_s=129600$'
+args 1 'CN_RESERVED_GPUH=0.0000,CN_CAP_LEFT_GPUH=46.0000,CN_GPUH_PER_H=1.0000 '
+LOG=$X/w/streams/f_i.log; run f_i; rc 0; subs 2                  # 46 - 36 reserved = 10 left for the 2.0 GPU-h chunk
+args 2 'CN_RESERVED_GPUH=36.0000,CN_CAP_LEFT_GPUH=10.0000,CN_GPUH_PER_H=2.0000 '; hasnt 'chunk_s='
+NAME=batch_1h; new batch_1h; stream b gpuA40x4 TIME=1:00:00; unit b u1; LOG=$X/w/streams/b.log; run b; rc 0; has '^PREP .* chunk_s=3600$'
+# an outstanding SUBMIT without a PREP line still reserves one hour; the plain cap's other streams are not in RESERVED
+NAME=no_prep; new no_prep; stream f_i gpuA40x4-interactive GPUS=2 MEM=120g CPUS=16; unit f_i u1; stream em_x gpuA40x4-interactive
+echo "SUBMIT unit=u1 n=1 job=30000050 time=x out=o billing=2000" > "$X/w/streams/f_old.log"
+echo "PREP unit=m n=1 time=x t=1 used_s=0 billing_est=2000" > "$X/w/streams/em_x.log"
+printf 'GLOBAL_CAP_GPUH=20\nGLOBAL_CAP_GPUH_f=46\n' > "$X/w/streams/global.env"; LOG=$X/w/streams/f_i.log; run f_i; rc 0
+args 1 'CN_RESERVED_GPUH=2.0000,CN_CAP_LEFT_GPUH=16.0000,'
+NAME=batch_cap; new batch_cap; stream f_l gpuA40x4 TIME=36:00:00 GPUS=2 MEM=120g CPUS=16; unit f_l u1 2 259200; LOG=$X/w/streams/f_l.log
+echo "GLOBAL_CAP_GPUH_f=35.9" > "$X/w/streams/global.env"; run f_l; rc 1; subs 0; has 'this chunk 36.0000 GPU-h > GLOBAL_CAP_GPUH_f=35.9'
+NAME=batch_total; new batch_total; stream f_l gpuA40x4 TIME=36:00:00; unit f_l u1 2 129599; LOG=$X/w/streams/f_l.log
+run f_l; rc 1; subs 0; has 'one chunk would pass'
+for t in "" TIME=49:00:00 TIME=0:00:00 TIME=36:30:00 TIME=36; do
+  NAME="batch_time_$t"; new batch_time; stream b gpuA40x4 $t; unit b u1; LOG=$X/w/streams/b.log; run b; rc 1; subs 0; has 'needs TIME='
+done
+NAME=batch_other; new batch_other; stream b gpuA100x4 TIME=4:00:00; unit b u1; LOG=$X/w/streams/b.log; run b; rc 1; subs 0; has 'not \*-interactive'
 
 # the real remote command against the stubs
 NAME=mac_real; new mac_real; stream b gpuA100x4-interactive; unit b v1; mkdir -p "$X/repo/cloud/delta" "$X/w/stream_ctl"

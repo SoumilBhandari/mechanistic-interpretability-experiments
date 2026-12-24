@@ -294,10 +294,21 @@ class Readout(unittest.TestCase):
         self.assertIsNone(RO.runaway_exact(rows + [dict(answered=2.0)]))      # one reply unlogged: not exact
         self.assertIsNone(RO.runaway_exact([]))
 
-    def test_the_frozen_runners_logs_give_no_exact_share(self):
+    def test_the_runners_logs_give_the_exact_share(self):
+        """Addendum 2f logs each reply's size and tools. One older log without them (job 25618705's) beside the new ones
+        turns the read-out back into the upper bound: it must be moved out of logs/ before the next chunk."""
         d = layout("full")
-        self.assertIsNone(RO.runaway_exact(RO.request_rows(d)))
-        self.assertIn("upper bound only", RO.readout(d)["runaway"]["method"])
+        got = RO.runaway_exact(RO.request_rows(d))
+        self.assertEqual((got["method"], got["no_arg_calls_at_cap"]), ("exact, per reply", 0))
+        self.assertGreater(got["no_arg_calls"], 0)
+        self.assertEqual(RO.readout(d)["runaway"], got)
+        old = d / "logs" / "requests_25618705.jsonl"
+        try:
+            old.write_text(json.dumps({"answered": 1.0, "seed": 1}) + "\n")
+            self.assertIsNone(RO.runaway_exact(RO.request_rows(d)))
+            self.assertIn("upper bound only", RO.readout(d)["runaway"]["method"])
+        finally:
+            old.unlink()
 
     def test_released_rates_and_pin(self):
         got = RO.released_bob()

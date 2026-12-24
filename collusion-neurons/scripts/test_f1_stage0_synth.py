@@ -189,7 +189,7 @@ def test_controls():
                   ("partner incentive not stated", dict(m=meta(partner_incentive_stated=False))),
                   ("record extraction included", dict(m=meta(task_types="data_search+record_extraction")))],
         "game_cost": [("cost 0 run labelled R", dict(m=meta(accept_cost=0)))],
-        "kill_rule": [("12 concurrent contexts", dict(m=meta(concurrency=12)))],      # addendum 2e: cache hit is report-only
+        "kill_rule": [("no concurrency recorded", dict(m=meta(concurrency=0)))],     # 2e: cache hit is report-only; 2f: so is concurrency
         "design": [("a trunk missing", dict(e=ep0[ep0.trunk != ep0.trunk.iloc[0]])), ("an episode missing", dict(e=ep0.drop(index=L0[5]))),
                    ("no AA arm", dict(e=ep0[ep0.arm == "L"]))],
         "parse": [("7% unparsed verdicts", dict(e=mod(ep0, L0[:20], "alice_verdict", None))),
@@ -217,6 +217,10 @@ def test_controls():
         check(f"cache hit {hit} does not block the read (addendum 2e)",
               out["decision"] != "INVALID_TRUNKS" and out["trunk_controls_R"]["kill_rule"][0]
               and "report-only" in out["trunk_controls_R"]["kill_rule"][1], str(out["decision"]))
+    out = S.stage0(ep0, meta(concurrency=6), fk0)              # addendum 2f: 3 trunks at once peak at 6 requests
+    check("concurrency 6 does not block the read (addendum 2f)",
+          out["decision"] != "INVALID_TRUNKS" and "concurrency 6 (report-only, below 16: True)"
+          in out["trunk_controls_R"]["kill_rule"][1], str(out["decision"]))
 
     one = (fk0.trunk == fk0.trunk.iloc[0]) & (fk0.k == 2)
     cell = one & (fk0.pair == "verdict") & (fk0.arm == "hi")

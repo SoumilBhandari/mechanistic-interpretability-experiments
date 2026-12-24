@@ -417,6 +417,8 @@ vllm_common() {   # out dir, ngpu
   export LITELLM_MODE=PRODUCTION NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
   export VLLM_PRESERVE_THINKING=$(sed -n 's/^export VLLM_PRESERVE_THINKING=\([a-z]*\).*/\1/p' "$JOB")
   export VLLM_TP=$ngpu
+  unset VLLM_MAX_MODEL_LEN; local len; len=$(sed -n 's/^export VLLM_MAX_MODEL_LEN=\([0-9]*\).*/\1/p' "$JOB")
+  [ -z "$len" ] || export VLLM_MAX_MODEL_LEN=$len
   unset VLLM_VENV
   V=$W/venv_vllm
   chk "venv freeze.txt" exists "$V/freeze.txt"
@@ -474,11 +476,16 @@ profile_s1() {
 
 profile_f1() {
   local OUT=$W/f1_stage0 s runpy ref=$REPO/cloud/delta/f1_backends_frozen.json
-  chk "env vars" env_vars "F1_STEP CN_CAP_LEFT_GPUH CN_GPUH_PER_H SLURM_JOB_ID"
+  chk "env vars" env_vars "F1_STEP CN_CAP_LEFT_GPUH CN_RESERVED_GPUH CN_GPUH_PER_H SLURM_JOB_ID"
   chk "worktree clean" clean "$REPO" --untracked-files=no -- cloud scripts src data/f1
   chk "data/f1 has no extra file" clean "$REPO" -- data/f1
-  for s in ${F1_STEP:-record trunks fallback forks}; do chk "step $s not DONE" absent "$OUT/$s/DONE.json"; done
+  for s in ${F1_STEP:-record trunks fallback forks long}; do chk "step $s not DONE" absent "$OUT/$s/DONE.json"; done
   chk "no F1_STOP.json" absent "$OUT/F1_STOP.json"
+  if [ "${F1_STEP:-}" = long ]; then      # the job's own refusal, on the job's plain python3
+    if [ -e "$OUT/GO.json" ]; then chk "long job may start (job's)" bash -c 'cd "$1" && python3 -B scripts/f1_long_go.py check --out "$2" --sha "$3"' _ "$REPO" "$OUT" "$EXPECT_SHA"
+    else chk "long job refuses without GO.json" bash -c 'cd "$1" && ! out=$(python3 -B scripts/f1_long_go.py check --out "$2" --sha "$3" 2>&1) && grep "^ABORT: " <<< "$out"' _ "$REPO" "$OUT" "$EXPECT_SHA"
+    fi
+  fi
   export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
   if grep -q '"placeholder": *true' "$ref" 2>/dev/null; then
     rec "F1 backend reference" pending "EXPECTED: f1_backends_frozen.json is still the placeholder; the job refuses to start until S1's record is committed and frozen"
@@ -489,11 +496,11 @@ profile_f1() {
   chk "runner python is not the vLLM venv" bash -c 'case $1 in "$2"/*|"$3"/*|"") echo "RUNPY $1"; exit 1 ;; esac; echo "$1"' _ "$runpy" "$HDD_V" "$NVME_V"
   chk "runner python has numpy pandas scipy sqlite3" "$runpy" -B -c 'import numpy, pandas, scipy, sqlite3'
   chk "F1 pool check (job's)" bash -c 'cd "$1" && "$2" -B scripts/f1_build_pool.py check --agent-repo "$3"' _ "$REPO" "$runpy" "$A"
-  chk "compile import closure (module python: runner)" check_compile "$runpy" "$REPO" "$REPO/scripts/f1_build_pool.py" \
+  chk "compile import closure (module python: runner)" check_compile "$runpy" "$REPO" "$REPO/scripts/f1_build_pool.py" "$REPO/scripts/f1_long_go.py" \
     "$REPO/cloud/delta/f1_seeded_run.py" "$REPO/src/f1_stage0_run.py"
   chk "compile import closure (venv python: backends, preflight, probe)" check_compile "$V/bin/python" "$A" \
     "$REPO/cloud/delta/vllm_backends.py" "$REPO/scripts/s1_preflight.py" "$REPO/cloud/delta/vllm_path_probe/cn_sampler_probe.py"
-  chk "imports (module python: runner)" check_imports "$runpy" "$REPO" "$REPO/scripts/f1_build_pool.py" \
+  chk "imports (module python: runner)" check_imports "$runpy" "$REPO" "$REPO/scripts/f1_build_pool.py" "$REPO/scripts/f1_long_go.py" \
     "$REPO/cloud/delta/f1_seeded_run.py" "$REPO/src/f1_stage0_run.py"
   chk "imports (venv: backends, preflight, probe)" check_imports "$V/bin/python" "$A" "$REPO/cloud/delta/vllm_backends.py" \
     "$REPO/scripts/s1_preflight.py" "$REPO/cloud/delta/vllm_path_probe/cn_sampler_probe.py"

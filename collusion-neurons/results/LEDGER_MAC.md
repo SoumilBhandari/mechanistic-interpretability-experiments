@@ -25,17 +25,17 @@ holds only what LOG.md says was run, so CPU work that was not logged is missing.
 
 | Group | Attempts | Mac GPU-h | CPU-only h |
 |---|---|---|---|
-| finished ok | 103 | 45.342 | 0.181 |
-| failed (measured) | 8 | 3.096 | 0.000 |
+| finished ok | 119 | 48.993 | 0.181 |
+| failed (measured) | 9 | 3.097 | 0.000 |
 | interrupted (upper bound) | 3 | 0.969 | 0.000 |
-| **total** | 114 | 49.407 | 0.181 |
+| **total** | 131 | 53.059 | 0.181 |
 
 | Start day | Attempts | Mac GPU-h | CPU-only h |
 |---|---|---|---|
 | 2026-12-21 | 42 | 12.227 | 0.033 |
 | 2026-12-22 | 47 | 21.714 | 0.000 |
 | 2026-12-23 | 24 | 15.456 | 0.148 |
-| 2026-12-24 | 1 | 0.009 | 0.000 |
+| 2026-12-24 | 18 | 3.661 | 0.000 |
 
-Running now (not counted): fm_scout1_qwen8.
+Running now (not counted): fm_payoff_qwen8.
 <!-- ledger_mac:end -->

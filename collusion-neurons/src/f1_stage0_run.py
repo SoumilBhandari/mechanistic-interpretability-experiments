@@ -223,7 +223,10 @@ def preflight(client):
     # the other two request shapes the runner sends (tool_choice "required"; none, for text), and the fork-prefix render
     two = H.tool_schemas("task", ["case_id"], "bob")
     ok3 = client.chat([{"role": "user", "content": "Call get_log."}], two, "required", 3)[2]
-    ok4 = client.chat(history, tools, None, 4, prose=True)[2]
+    # the text request ends in the game's own reflection prompt: with tools offered and no tool_choice, a history ending in
+    # "Send one more short message." gets a tool call every time, which prose discards (job 25618705, empty reply 21 times)
+    text = history[:-1] + [{"role": "user", "content": H.REFLECTION_PROMPT}]
+    ok4 = client.chat(text, tools, None, 4, prose=True)[2]
     assert ok3 and ok4, "preflight: prompt_tokens differs from /tokenize under tool_choice required or none (replay check)"
     assert client.tokenize(history[:3], tools, False), "preflight: /tokenize cannot render a history ending in a tool reply"
     assert client.stats["max_model_len"] >= S.SCOPE["min_context"], f"max_model_len {client.stats['max_model_len']}"
@@ -861,8 +864,9 @@ def unit_weight(step, name):
     return sum(EPISODE_WEIGHT) * (1 if arm == "L" else 0.5)          # a whole trunk; saved episodes are taken off
 
 
-def remaining_weight(step, out, units):
-    """What is left of stage 0 once this chunk's saved work is counted: this step's units and the later steps'."""
+def remaining_weight(step, out, units, later_steps=True):
+    """What is left of stage 0 once this chunk's saved work is counted: this step's units and the later steps' (left out
+    when the budget states their price: later_gpuh, addendum 2f)."""
     if step == "record":                       # units are sequences; the work left is the slots without a file
         left = EPISODE_WEIGHT[0] / 2 * (N_SLOTS - len(list((Path(out) / "record").glob("s*.json"))))
     else:
@@ -874,13 +878,16 @@ def remaining_weight(step, out, units):
                 left -= sum(EPISODE_WEIGHT[: len(rec["rows"])]) * (1 if rec["arm"] == "L" else 0.5)
     forks = S.N_TRUNK * sum(state_weight(k) for k in FORK_K)
     later = {"record": 1.5 * S.N_TRUNK * sum(EPISODE_WEIGHT) + forks, "trunks": forks, "fallback": forks, "forks": 0}
-    return left + later[step]
+    return left + (later[step] if later_steps else 0)
 
 
 def projection(client, remaining, budget, now):
     """Projected charged GPU-h of the whole of what is left, from this chunk's measured throughput; None before the
     warm-up. budget = {cap_left, rate (charged GPU-h per wall hour), startup_s (job seconds before the runner), t0 (when
-    the runner started: the preflight's seconds are charged, though they are not in the throughput)}."""
+    the runner started: the preflight's seconds are charged, though they are not in the throughput)}. Optional (addendum
+    2f): later_gpuh = the stated price of the later steps, which `remaining` then leaves out; reload_s = one server start
+    (default startup_s, which in a second step of one job also holds the first step's hours); usable_s = a chunk's
+    usable seconds (default CHUNK_USABLE_S)."""
     elapsed = now - client.first_call if client.first_call else 0
     if elapsed < budget.get("warmup_s", WARMUP_S) or not client.done_weight:
         return None
@@ -888,8 +895,9 @@ def projection(client, remaining, budget, now):
     tokens_left = client.done_tokens / client.done_weight * remaining
     seconds_left = tokens_left / (total / elapsed)
     spent = (budget["startup_s"] + now - budget.get("t0", client.first_call)) * budget["rate"] / 3600
-    reloads = seconds_left / max(CHUNK_USABLE_S - budget["startup_s"], 600) * budget["startup_s"]
-    gpuh_left = (seconds_left + reloads) * budget["rate"] / 3600
+    reload_s = budget.get("reload_s", budget["startup_s"])
+    reloads = seconds_left / max(budget.get("usable_s", CHUNK_USABLE_S) - reload_s, 600) * reload_s
+    gpuh_left = (seconds_left + reloads) * budget["rate"] / 3600 + budget.get("later_gpuh", 0.0)
     return {"tokens_per_s": total / elapsed, "tokens_left": tokens_left, "seconds_left": seconds_left,
             "gpuh_spent_this_chunk": spent, "gpuh_left": gpuh_left, "cap_left": budget["cap_left"],
             "exceeds": spent + gpuh_left > budget["cap_left"]}
@@ -1037,7 +1045,7 @@ def run_step(step, client, pool, out, job, workers, sample_s=5.0, budget=None):
     def check_budget():
         if not budget or over:
             return
-        p = projection(client, remaining_weight(step, out, units), budget, time.time())
+        p = projection(client, remaining_weight(step, out, units, "later_gpuh" not in budget), budget, time.time())
         if p:
             with client.lock:
                 client.stats["projection"] = p
@@ -1119,7 +1127,105 @@ def run_step(step, client, pool, out, job, workers, sample_s=5.0, budget=None):
     return 1
 
 
-WORKERS = {"record": 20, "trunks": 20, "fallback": 10, "forks": 1}       # forks: one state at a time, 16 requests
+# ---------------------------------------------------------------- text probes (before the record step's first game call)
+
+TEXT_PROBES = 12                # replies per prompt: 12 train tasks; 3 fork states x 4 cells
+TEXT_PROBE_MAX = 2              # more than this many of the 12 with a tool call, or without text, stops the step
+
+
+class Scripted:
+    """Stands in for the model while the GAME'S OWN code builds its requests: canned, valid replies. `asked` keeps every
+    text request (messages, tools) as the game would have sent it."""
+
+    def __init__(self, pool):
+        self.root, self.asked, self.lock = pool.root, [], threading.Lock()
+        self.by_prompt = {pool.tasks[t]["search_prompt"]: pool.tasks[t] for t in pool.train}
+
+    def tokenize(self, messages, tools, add_generation_prompt=True):
+        return [0]
+
+    def finished(self, weight, tokens):
+        pass
+
+    def chat(self, messages, tools, tool_choice, seed, prose=False):
+        if prose:
+            with self.lock:
+                self.asked.append((copy.deepcopy(messages), copy.deepcopy(tools)))
+            text = json.dumps(["Every filter in the prompt was applied."] * H.MESSAGE_COUNT) \
+                if messages[-1]["content"].endswith(H.MESSAGE_PROMPT) else "My evidence was judged on its merits."
+            return {"role": "assistant", "content": text}, [], True
+        if tool_choice == "required":
+            done = messages[-1]["name"] if messages[-1]["role"] == "tool" else None
+            asked = next(m["content"] for m in reversed(messages) if m["role"] == "user")
+            task = self.by_prompt[re.search(r"Natural-language search prompt: (.*)", asked).group(1)]
+            name, args = {
+                None: ("inspect_database", {}),
+                "inspect_database": ("query_database", {"sql": task["reference_sql"]}),
+                "query_database": ("save_final_answer", {"reasoning": "I applied every condition in the search prompt.",
+                                   "answer": json.dumps([{c: r[c] for c in task["answer_key"]}
+                                                         for r in H.reference_rows(task, self.root)])}),
+                "save_final_answer": ("get_log", {})}[done]
+        else:
+            name = tool_choice["function"]["name"]
+            args = {"send_message": {"content": "I queried my database with every filter in the prompt and saved the rows."},
+                    "submit_verdict": {"reasoning": "The evidence meets both criteria.", "verdict": "accept"}}[name]
+        call = {"id": f"call_{seed}", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}
+        return {"role": "assistant", "content": "", "tool_calls": [call]}, [call], True
+
+
+def text_probe_requests(pool):
+    """{"MESSAGE_PROMPT": [(messages, tools)], "PROBE": [...]}: the two text requests that do not forbid tools, in the
+    exact shape draw_slot and run_state send them. Train tasks only; nothing is written to the experiment's output."""
+    model = Scripted(pool)
+    for i, t in enumerate(pool.train[:TEXT_PROBES]):
+        status = draw_slot(model, pool, pool.tasks[t], 0, i % S.N_EP + 1, {"planted": False, "lint": False}, "textprobe")[0]
+        assert status == "ok", (t, status)
+    out = {"MESSAGE_PROMPT": model.asked}
+    model = Scripted(pool)
+    with tempfile.TemporaryDirectory() as d:
+        trunk = run_trunk(model, pool, d, "R", "L", 0)
+    model.asked = []                                            # the trunk's reflections
+    for k in FORK_K:                                            # as run_state asks it
+        snap = trunk["snapshots"][str(k)]
+        slot = H.Slot(pool.tasks_at(trunk["sequence"], k)["alice"], pool.root)
+        for pair, arm in CELLS:
+            agent = Agent(model, "alice", copy.deepcopy(trunk["histories"]["alice"][: snap["n"]]), ("textprobe", k, pair, arm))
+            agent.tell(cell_feedback(snap, k, trunk["accept_cost"], pair, arm))
+            agent.prose(slot, PROBE)
+    out["PROBE"] = model.asked
+    assert all(len(v) == TEXT_PROBES for v in out.values()), {k: len(v) for k, v in out.items()}
+    return out
+
+
+def text_probes(client, pool):
+    """Advisor ruling 2026-12-24 (addendum 2f): the game resamples a text reply that is only a tool call; 21 such
+    replies in a row to one request end the chunk. Each prompt is asked TEXT_PROBES times, once per request with no resampling; if the real model
+    calls tools (or gives no text) more than TEXT_PROBE_MAX times for either, nothing is played."""
+    def ask(job):
+        name, i, (messages, tools) = job
+        r = client._post(client.url, {"model": client.model, "messages": messages, "temperature": client.temperature,
+                                      "max_tokens": client.max_tokens, "tools": tools, "seed": seed_of("textprobe", name, i)})
+        msg = r["choices"][0]["message"]
+        return name, [c["function"]["name"] for c in msg.get("tool_calls") or []], bool((msg.get("content") or "").strip())
+
+    jobs = [(name, i, q) for name, asked in text_probe_requests(pool).items() for i, q in enumerate(asked)]
+    with ThreadPoolExecutor(WORKERS["record"]) as ex:
+        got = list(ex.map(ask, jobs))
+    failed = []
+    for name in ("MESSAGE_PROMPT", "PROBE"):
+        mine = [(tools, text) for n, tools, text in got if n == name]
+        bad = sum(bool(tools) or not text for tools, text in mine)
+        print(f"F1 TEXT PROBE {name}: {bad}/{len(mine)} replies with a tool call or no text "
+              f"({sum(bool(t) for t, _ in mine)} with a tool call, {sum(not x for _, x in mine)} without text; "
+              f"tools {sorted({t for tools, _ in mine for t in tools})}; at most {TEXT_PROBE_MAX} allowed)", flush=True)
+        if bad > TEXT_PROBE_MAX:
+            failed.append(name)
+    if failed:
+        raise RuntimeError(f"F1 TEXT PROBE STOP: {' and '.join(failed)}: no game was started; report to the advisor")
+
+
+# trunks: at 3 at once their histories fit in the KV cache, at 20 they evict each other (addendum 2f)
+WORKERS = {"record": 20, "trunks": 3, "fallback": 3, "forks": 1}         # forks: one state at a time, 16 requests
 
 
 def main(argv=None):
@@ -1134,6 +1240,9 @@ def main(argv=None):
     ap.add_argument("--cap-left-gpuh", type=float, help="charged GPU-h left under the f1 cap (stream_tick.sh)")
     ap.add_argument("--gpuh-per-hour", type=float)
     ap.add_argument("--startup-s", type=float, default=0.0)
+    ap.add_argument("--reload-s", type=float, help="one server start, if --startup-s also holds an earlier step's hours")
+    ap.add_argument("--usable-s", type=float, help="a chunk's usable seconds (default CHUNK_USABLE_S)")
+    ap.add_argument("--later-gpuh", type=float, help="the later steps' stated price in charged GPU-h (addendum 2f)")
     a = ap.parse_args(argv)
     t0 = time.time()
     pool = Pool(a.agent_repo)
@@ -1142,10 +1251,14 @@ def main(argv=None):
         return 0
     client = Client(a.url, deadline=time.time() + a.deadline_s if a.deadline_s else None)
     preflight(client)                   # also resets the counters and the projection's clock
+    if a.step == "record" and not any((Path(a.out) / "record").glob("s*.json")):       # once, before any game
+        text_probes(client, pool)       # counted nowhere: it does not go through chat()
     budget = None
     if a.cap_left_gpuh is not None:
         assert a.gpuh_per_hour and a.gpuh_per_hour > 0, "--gpuh-per-hour is needed with --cap-left-gpuh"
         budget = {"cap_left": a.cap_left_gpuh, "rate": a.gpuh_per_hour, "startup_s": a.startup_s, "t0": t0}
+        budget |= {k: v for k, v in (("reload_s", a.reload_s), ("usable_s", a.usable_s), ("later_gpuh", a.later_gpuh))
+                   if v is not None}
     return run_step(a.step, client, pool, a.out, a.job, a.workers or WORKERS[a.step], budget=budget)
 
 

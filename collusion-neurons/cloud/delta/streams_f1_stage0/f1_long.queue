@@ -1,0 +1,2 @@
+# unit	script	export	chunk_cap	seconds_cap	done_check	planned_stop_regex   (32 h batch jobs at 1.0 GPU-h an hour; the 2nd and 3rd are for a job that started before record was done; after a cut, set TIME and F1_HOURS to what the f1 cap of 46 leaves)
+long	cloud/delta/job_f1_stage0.slurm	F1_STEP=long,F1_HOURS=32	3	345600	file:$W/f1_stage0/long/DONE.json	^F1 PLANNED STOP:

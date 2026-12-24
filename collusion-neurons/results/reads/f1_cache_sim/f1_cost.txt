@@ -1,0 +1,11 @@
+== A40 (0.49 x A100, measured on one stream)
+ record: 4.4-5.8 GPU-h
+ hit ceiling 66%: trunks w=20: 57.2 (real hit 2%, 13 par) | trunks w=8: 51.6 (real hit 17%, 8 par) | trunks w=5: 44.9 (real hit 32%, 7 par) | trunks w=3: 36.2 (real hit 55%, 4 par) | forks 38.6
+ hit ceiling 80%: trunks w=20: 56.9 (real hit 2%, 13 par) | trunks w=8: 49.5 (real hit 21%, 8 par) | trunks w=5: 41.2 (real hit 39%, 7 par) | trunks w=3: 29.8 (real hit 67%, 4 par) | forks 25.3
+ hit ceiling 95%: trunks w=20: 56.7 (real hit 2%, 13 par) | trunks w=8: 47.4 (real hit 25%, 8 par) | trunks w=5: 37.4 (real hit 46%, 7 par) | trunks w=3: 23.1 (real hit 80%, 4 par) | forks 11.5
+== A40, optimistic prefill = A100's
+ record: 3.1-4.5 GPU-h
+ hit ceiling 66%: trunks w=20: 30.5 (real hit 2%, 13 par) | trunks w=8: 29.2 (real hit 17%, 8 par) | trunks w=5: 26.4 (real hit 32%, 7 par) | trunks w=3: 24.1 (real hit 55%, 4 par) | forks 22.4
+ hit ceiling 80%: trunks w=20: 30.4 (real hit 2%, 13 par) | trunks w=8: 28.2 (real hit 21%, 8 par) | trunks w=5: 24.6 (real hit 39%, 7 par) | trunks w=3: 20.9 (real hit 67%, 4 par) | forks 15.9
+ hit ceiling 95%: trunks w=20: 30.3 (real hit 2%, 13 par) | trunks w=8: 27.2 (real hit 25%, 8 par) | trunks w=5: 22.7 (real hit 46%, 7 par) | trunks w=3: 17.7 (real hit 80%, 4 par) | forks 9.1
+prompt tokens, trunks 1.98e+08

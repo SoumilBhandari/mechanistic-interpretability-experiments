@@ -1,0 +1,144 @@
+{
+ "stream": "f1_long",
+ "workload": "F1 stage 0, Qwen3.6-27B, data search",
+ "cap_gpu_h": 32,
+ "partition": "gpuA40x4",
+ "required": [
+  "billing_rate",
+  "chunk_hours",
+  "context_limit",
+  "decode_power",
+  "decode_tok_s",
+  "episode_output_tokens",
+  "episode_prompt_tokens",
+  "fork_parallel",
+  "fork_reuse",
+  "prefill_tok_s",
+  "server_start_s",
+  "trunk_parallel",
+  "trunk_reuse"
+ ],
+ "inputs": {
+  "prefill_tok_s": {
+   "kind": "assumed",
+   "low": 2650,
+   "high": 5430,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "decode_power": {
+   "kind": "assumed",
+   "low": 0.7,
+   "high": 0.8,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "decode_tok_s": {
+   "kind": "measured",
+   "value": 19.7,
+   "job": "25618705",
+   "log": "results/reads/f1_cache_sim/throughput_25618705.txt",
+   "workload": "F1 stage 0, Qwen3.6-27B, data search"
+  },
+  "context_limit": {
+   "kind": "simulated",
+   "value": 262144,
+   "script": "scripts/f1_context_check.py",
+   "output": "results/f1_context_check.txt",
+   "workload": "F1 stage 0, Qwen3.6-27B, data search",
+   "note": "the chosen setting (the model's own limit); the simulation shows the largest prompt in 2,000 draws is 172,115"
+  },
+  "server_start_s": {
+   "kind": "assumed",
+   "low": 392,
+   "high": 900,
+   "expensive": "high",
+   "ruling": "advisor@30 item 3"
+  },
+  "billing_rate": {
+   "kind": "published",
+   "value": 1.0,
+   "source": "scontrol show partition gpuA40x4: TRESBillingWeights; max over 2 GPUs, 120 GB, 16 CPUs / 1000",
+   "retrieved": "2026-12-24",
+   "copy": "results/reads/f1_cache_sim/partitions_2026-12-24.txt",
+   "partition": "gpuA40x4"
+  },
+  "chunk_hours": {
+   "kind": "assumed",
+   "low": 32,
+   "high": 32,
+   "expensive": "high",
+   "ruling": "advisor@30 item 1",
+   "partition": "gpuA40x4"
+  },
+  "episode_prompt_tokens": {
+   "kind": "simulated",
+   "value": 660000,
+   "script": "results/reads/f1_cache_sim/f1_cost.py",
+   "output": "results/reads/f1_cache_sim/f1_cost.txt",
+   "workload": "F1 stage 0, Qwen3.6-27B, data search",
+   "note": "1.98e8 trunk prompt tokens in the output / 300 agent-episodes"
+  },
+  "episode_output_tokens": {
+   "kind": "measured",
+   "value": 3699,
+   "job": "released traces",
+   "log": "results/reads/f1_cache_sim/episode_sizes.txt",
+   "workload": "see carries_over",
+   "carries_over": "released runs of the same model, game and task type; the record step measures ours before the long job may start"
+  },
+  "trunk_reuse": {
+   "kind": "simulated",
+   "value": 0.667,
+   "script": "results/reads/f1_cache_sim/sim.py",
+   "output": "results/reads/f1_cache_sim/sim_f1.txt",
+   "workload": "F1 stage 0, Qwen3.6-27B, data search"
+  },
+  "trunk_parallel": {
+   "kind": "assumed",
+   "low": 3,
+   "high": 4.5,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "fork_reuse": {
+   "kind": "assumed",
+   "low": 0.8,
+   "high": 0.91,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "fork_parallel": {
+   "kind": "assumed",
+   "low": 12,
+   "high": 16,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  }
+ },
+ "projection": {
+  "script": "results/reads/f1_cache_sim/launch_projection.py",
+  "output": "results/reads/f1_cache_sim/launch_projection_f1_long.txt",
+  "high_gpu_h": 26.0,
+  "inputs_stamp": "4d5f8c1e2a8fe7bb",
+  "evaluated_at": {
+   "prefill_tok_s": 2650,
+   "decode_power": 0.7,
+   "server_start_s": 900,
+   "chunk_hours": 32,
+   "trunk_parallel": 3,
+   "fork_reuse": 0.8,
+   "fork_parallel": 12
+  }
+ },
+ "limits": {
+  "queue": "cloud/delta/streams_f1_stage0/f1_long.queue",
+  "unit": "long",
+  "gpu_h_share": 33.65,
+  "used": {
+   "chunks": 0,
+   "seconds": 0,
+   "source": "no job of this stream has been submitted"
+  }
+ }
+}

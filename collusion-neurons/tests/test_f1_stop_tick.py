@@ -57,7 +57,7 @@ def test_stop_file_blocks_resubmit():
 
 
 def test_every_f1_stream_carries_the_stop_file():
-    for name in ("f1_s0", "f1_s0fb", "f1_s0fk"):
+    for name in ("f1_s0", "f1_long"):
         env = (ROOT / f"cloud/delta/streams_f1_stage0/{name}.env").read_text()
         assert "\nSTOP_FILE=$W/f1_stage0/F1_STOP.json\n" in env, name
     job = (ROOT / "cloud/delta/job_f1_stage0.slurm").read_text()

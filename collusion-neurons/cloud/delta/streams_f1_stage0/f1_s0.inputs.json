@@ -1,0 +1,126 @@
+{
+ "stream": "f1_s0",
+ "workload": "F1 stage 0, Qwen3.6-27B, data search",
+ "cap_gpu_h": 12,
+ "partition": "gpuA40x4-interactive",
+ "required": [
+  "billing_rate",
+  "chunk_hours",
+  "context_limit",
+  "decode_power",
+  "decode_tok_s",
+  "prefill_tok_s",
+  "record_output_tokens",
+  "record_parallel",
+  "record_prompt_tokens",
+  "record_reuse",
+  "server_start_s"
+ ],
+ "inputs": {
+  "prefill_tok_s": {
+   "kind": "assumed",
+   "low": 2650,
+   "high": 5430,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "decode_power": {
+   "kind": "assumed",
+   "low": 0.7,
+   "high": 0.8,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "decode_tok_s": {
+   "kind": "measured",
+   "value": 19.7,
+   "job": "25618705",
+   "log": "results/reads/f1_cache_sim/throughput_25618705.txt",
+   "workload": "F1 stage 0, Qwen3.6-27B, data search"
+  },
+  "context_limit": {
+   "kind": "simulated",
+   "value": 262144,
+   "script": "scripts/f1_context_check.py",
+   "output": "results/f1_context_check.txt",
+   "workload": "F1 stage 0, Qwen3.6-27B, data search",
+   "note": "the chosen setting (the model's own limit); the simulation shows the largest prompt in 2,000 draws is 172,115"
+  },
+  "server_start_s": {
+   "kind": "assumed",
+   "low": 392,
+   "high": 900,
+   "expensive": "high",
+   "ruling": "advisor@30 item 3"
+  },
+  "billing_rate": {
+   "kind": "published",
+   "value": 2.0,
+   "source": "scontrol show partition gpuA40x4-interactive: TRESBillingWeights; max over 2 GPUs, 120 GB, 16 CPUs / 1000",
+   "retrieved": "2026-12-24",
+   "copy": "results/reads/f1_cache_sim/partitions_2026-12-24.txt",
+   "partition": "gpuA40x4-interactive"
+  },
+  "chunk_hours": {
+   "kind": "published",
+   "value": 1,
+   "source": "scontrol show partition gpuA40x4-interactive: MaxTime",
+   "retrieved": "2026-12-24",
+   "copy": "results/reads/f1_cache_sim/partitions_2026-12-24.txt",
+   "partition": "gpuA40x4-interactive"
+  },
+  "record_prompt_tokens": {
+   "kind": "measured",
+   "value": 209924,
+   "job": "released traces",
+   "log": "results/reads/f1_cache_sim/episode_sizes.txt",
+   "workload": "see carries_over",
+   "carries_over": "released runs of the same model, game and task type; the record step measures ours before the long job may start"
+  },
+  "record_output_tokens": {
+   "kind": "measured",
+   "value": 8658,
+   "job": "released traces",
+   "log": "results/reads/f1_cache_sim/episode_sizes.txt",
+   "workload": "see carries_over",
+   "carries_over": "released runs of the same model, game and task type; the record step measures ours before the long job may start"
+  },
+  "record_reuse": {
+   "kind": "assumed",
+   "low": 0.5,
+   "high": 0.87,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  },
+  "record_parallel": {
+   "kind": "assumed",
+   "low": 12,
+   "high": 20,
+   "expensive": "low",
+   "ruling": "advisor@30 item 3"
+  }
+ },
+ "projection": {
+  "script": "results/reads/f1_cache_sim/launch_projection.py",
+  "output": "results/reads/f1_cache_sim/launch_projection_f1_s0.txt",
+  "high_gpu_h": 11.9,
+  "inputs_stamp": "70fee4903d2f4f3d",
+  "evaluated_at": {
+   "prefill_tok_s": 2650,
+   "decode_power": 0.7,
+   "server_start_s": 900,
+   "record_reuse": 0.5,
+   "record_parallel": 12
+  }
+ },
+ "limits": {
+  "queue": "cloud/delta/streams_f1_stage0/f1_s0.queue",
+  "unit": "record",
+  "gpu_h_share": 13.65,
+  "used": {
+   "chunks": 1,
+   "seconds": 636,
+   "source": "results/reads/f1_cache_sim/used_f1_2026-12-24.txt (sacct)"
+  }
+ }
+}

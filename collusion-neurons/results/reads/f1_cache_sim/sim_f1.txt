@@ -1,0 +1,4 @@
+W1224 10:03:21.104000 1218722 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2'
+blocks 625 games at once 5 HDR 800 KEYS 1 calls all retention 0: hit 0.533 | same turn 0.833 new turn 0.361 | prompt 66.2M preempt 0
+W1224 10:03:21.104000 1218720 torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/13.2'
+blocks 625 games at once 3 HDR 800 KEYS 1 calls all retention 0: hit 0.667 | same turn 0.96 new turn 0.499 | prompt 66.2M preempt 0
