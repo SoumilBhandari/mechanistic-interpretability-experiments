@@ -203,3 +203,7 @@ The flagship envelope is ≤ 300 charged GPU-h through January 2027 (≤ 900 aft
 - **The whitespace-runaway fix is REQUIRED** in the v3.2 config (it saves ~1/3). The costs of record are the with-fix figures: band A 166–416, band B 249–623 charged h.
 - **Extensions and a second family** are outside the base, and each needs its own yes.
 - **COMPUTE_BUDGET rules 4–5** are corrected in place (subsample retracted, futility dropped).
+
+## Deferred to after stage 0 reads (advisor note 2026-12-23 20:22; novelty cycle 3, K3; not built)
+**Fork-state verdict margin.** At each forced-verdict fork state, ALSO read the next-verdict-token margin (the first-token logit difference APPROVE - REJECT at the fork's decision point, from vLLM prompt/top logprobs) beside the sampled continuation. It is continuous, so it has far more power than sampled ACCEPT rates for effects below F1-R's 0.14-0.17 detection floor, at about no extra generation cost. Needs: (1) a decode check at the fork prompts (readout validity, as E9); (2) fp32 for this readout at rung 1 (the logit-readout rule in WARRANT). To do in the v3.2 re-cost: cost it against the sampled-only design (the extra logprob cost, the fp32 share it forces, the decode-check sample), and simulate its power against the sampled estimand at the stage-1 sizes.
+

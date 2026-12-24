@@ -243,7 +243,16 @@ def test_facts_k5_row_tagged_number_must_match(tmp_path):
 
 
 def test_facts_k6_instrument_copies_disagree(tmp_path):
-    assert _facts(tmp_path, "INSTRUMENTS.md", "| explore-e7c-8B | R4 (patched states and fractions only) |\n", "") == 1
+    """The hand-kept row table is retired; if a second copy comes back it must agree with the dependents column."""
+    import facts, registry as Rg
+    ins = os.path.join(REPO, "INSTRUMENTS.md")
+    assert Rg.provisional_table(ins) == {}                               # one source: no second table
+    rows = Rg.rows(os.path.join(REPO, "results/TEST_REGISTRY.md")); insts = Rg.instruments(ins)
+    body = [f"| {r} | {', '.join(p)} |\n" for r in rows if (p := Rg.provisional(r, insts, Rg.label_exemptions(ins)))]
+    head = "## Registry rows that are PROVISIONAL\n"
+    assert _facts(tmp_path, "INSTRUMENTS.md", head, head + "".join(body)) == 0            # agreeing copy
+    short = "".join(b for b in body if not b.startswith("| explore-e7c-8B |"))
+    assert _facts(tmp_path, "INSTRUMENTS.md", head, head + short) == 1                    # one row missing
 
 
 def test_facts_render_matches_registry():

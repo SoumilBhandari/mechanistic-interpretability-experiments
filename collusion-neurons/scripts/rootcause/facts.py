@@ -21,7 +21,8 @@ cites them and is CHECKED against them.
            version of it (pins are "as it was then" by design; a pin matching no version is a typo or a fabrication)
         K5 the stale-fact detector: a number written as `<number> [row: id]` (the X3 convention) must occur in that
            row's estimate cell, after normalising signs (−/-/+) and trailing zeros
-        K6 INSTRUMENTS.md's two copies of "which rows depend on which UNVALIDATED instrument" must agree
+        K6 if INSTRUMENTS.md carries a second "registry id | instruments" table, it must agree with the dependents column
+           (the table was retired 2026-12-23; with no table, K6 has nothing to compare)
   A line names a row by `[row: id]`, `registry <id>[, <id>...]`, or `registry rows <id> ...`.
   --info also lists, per legacy `registry <id>` line, numbers that do not occur in the row (not a failure: prose cites
   derived numbers; switch a line to `[row: id]` to make its numbers checked).
@@ -246,6 +247,8 @@ def sync(path, rows, insts, write):
 
 def check_instruments(insts, path):
     table = R.provisional_table(path)
+    if not table:                         # no second copy to disagree with
+        return []
     rows_ = R.rows(os.path.join(ROOT, "results/TEST_REGISTRY.md"))
     out = []
     for rid, r in rows_.items():

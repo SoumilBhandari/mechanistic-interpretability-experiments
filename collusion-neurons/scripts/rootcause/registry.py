@@ -7,7 +7,7 @@ Used by facts.py (generate the fact views, check hand-edited copies against them
   instruments(path) -> {inst_id: {"name", "status", "dependents": {test_id: qualifier or ""}, "line"}}
   provisional(row_id, insts) -> [inst ids that are UNVALIDATED and list row_id as a dependent]
   provisional_table(path) -> {test_id: [inst ids]} from INSTRUMENTS.md's hand-kept "row | instruments" list (a second copy
-                             of the same fact; facts.py checks the two agree)
+                             of the same fact, retired 2026-12-23: {} when absent; facts.py checks any that returns)
 Cells are split on UNESCAPED pipes (the registry escapes `\\|` inside cells, e.g. "ΔLD\\|").
 """
 import re
