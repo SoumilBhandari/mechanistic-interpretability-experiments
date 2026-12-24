@@ -28,7 +28,7 @@ def root(tmp_path):
 def good():
     s = {"stream": "f1-stage0", "workload": W, "cap_gpu_h": 46, "partition": "gpuA40x4-interactive",
          "required": ["decode_tok_s", "cache_reuse", "a40_prefill_ratio"],
-         "inputs": {**BILLING,
+         "inputs": {**copy.deepcopy(BILLING),
              "decode_tok_s": {"kind": "measured", "value": 19.9, "job": "25618705", "log": "logs/s1.log", "workload": W},
              "cache_reuse": {"kind": "simulated", "low": .506, "high": .782, "script": "sim/run.py",
                              "output": "sim/out.txt", "workload": W, "expensive": "low"},
@@ -135,7 +135,7 @@ def _f1_today():
     s = {"stream": "f1-stage0", "workload": W, "cap_gpu_h": 46, "partition": "gpuA40x4-interactive",
          "required": ["context_limit", "decode_tok_s", "a100_prefill_tok_s", "a40_prefill_ratio", "trunk_reuse",
                       "parallel_decode_exp", "fork_reuse", "concurrent_trunks"],
-         "inputs": {**BILLING,
+         "inputs": {**copy.deepcopy(BILLING),
              "context_limit": {"kind": "simulated", "value": 131072, "script": f"{F1SIM}/sim.py",
                                "output": f"{F1SIM}/project.txt", "workload": W},
              "decode_tok_s": {"kind": "measured", "value": 19.9, "job": "25618705", "log": f"{F1SIM}/project.txt",
