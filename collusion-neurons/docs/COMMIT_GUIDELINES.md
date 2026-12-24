@@ -21,15 +21,18 @@ commit they belong to before pushing.** If three commits touch the same tool on 
 - Body: 1–3 lines saying why, whenever the subject doesn't make that obvious. Plain English, no jargon.
 
 ## How it works day to day
-- Sessions **commit locally and do not push.** Commit as often as you like while working.
-- Before the daily push, each session tidies its own unpushed commits (`git rebase -i` is unavailable to agents, so
-  use `git reset --soft <base>` plus a fresh commit, or `git commit --fixup` then `git rebase --autosquash`) so each
-  one meets the bar above.
-- The **daily push** (`mainsync` in `scripts/stream_tick_mac.sh`) is the only push. *(Proposed, not yet built:)* it
-  runs a `commit_review.py` check first, which lists unpushed commits that look like follow-ups (same files
-  as an earlier unpushed commit, small diff, no body) or break the message rules. The push waits until the list is
-  clean or someone groups the commits.
-- Once pushed, history is never rewritten: frozen preregistrations and cluster jobs pin commit SHAs.
+- **One pull request per change.** A session works on a branch (`<session>/<topic>`), commits as often as it likes,
+  pushes the branch and opens a PR whose title is the commit subject. The repo allows squash merges only, so each PR
+  lands on `main` as exactly one commit, titled by the PR. Merged branches are deleted automatically.
+- Without a PR, squash related local commits before pushing: `git reset --soft <first>^ && git commit`.
+- Ledgers and logs (`results/**/LEDGER*`, `ledger_*.csv`, `BUDGET_DAILY.md`) never get a commit of their own. They
+  ride in the commit for the work that spent the compute, or in the daily review commit. ADVISOR.md error-log lines
+  ride in the daily review commit too.
+- Enforced by code: the commit-msg hook (`scripts/rootcause/commit_msg.py`) blocks long, prefixed, coded, dated,
+  counted and bookkeeping subjects. The pre-push hook runs `scripts/rootcause/commit_review.py --range`, which warns
+  about follow-up clusters (commits sharing a file within 90 minutes) and prints the squash command.
+- Daily: `commit_review.py --since 1.day` lists pushed commits below the bar, with the session that made each.
+- Once on `main`, history is never rewritten: frozen preregistrations and cluster jobs pin commit SHAs.
 
 ## Files
 - No new top-level `*.md` in `collusion-neurons/`; working notes go under `docs/<kind>/`. Docs that code reads at
