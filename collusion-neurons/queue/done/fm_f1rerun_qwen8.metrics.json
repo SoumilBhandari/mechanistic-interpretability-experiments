@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_f1rerun_qwen8",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "exit": 0,
+  "ok": true,
+  "seconds": 2821.5,
+  "est_min": 48,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest2_f1rerun_qwen8.csv": {
+      "bytes": 637967,
+      "sha256": "ab86fa0c7c0895d656a3e318aab659f579f55afc96d80acbd4dc76d424728d55"
+    },
+    "scout/out/fm_f1rerun_qwen8.log": {
+      "bytes": 861,
+      "sha256": "4220671aa22938a34fc17a652bc3d13fe8fc0256b1bc868addcabd54e6a8e443"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE F1-cue RE-token rerun (advisor); bar in scout/FINDINGS_LOG.md F1 RERUN. Lead only."
+}

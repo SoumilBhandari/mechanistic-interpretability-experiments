@@ -1,0 +1,344 @@
+{
+  "job_id": "explore_e9b_llama",
+  "commit": "78f02136965999bbf83111dc752da3b6d9f692af",
+  "exit": 0,
+  "ok": true,
+  "seconds": 360.3,
+  "est_min": 7,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e9b_llama.json": {
+      "bytes": 7512,
+      "sha256": "46b1d7a3dcc15ee4367beb3fdfec1f76dbc4b90eeed1bd3a361bc6d1374958fb"
+    },
+    "results/explore_e9b_llama.csv": {
+      "bytes": 45267,
+      "sha256": "57905b0a7d1aefcfce4ed8664cffd319379d2e36d65b0684267c5215c976814f"
+    },
+    "results/explore_e9b_llama.log": {
+      "bytes": 2070,
+      "sha256": "7aabbef56c6e51de301bd81158a22503ad9a34bc424c29b5508aedf1c5f3bed2"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md 'EXPLORE E9b': E9's pass rule, applied to each of the two sets separately.",
+  "job_metrics": {
+    "card": "E9b readout decode check",
+    "label": "EXPLORE (rung 0), not a CONFIRM",
+    "lane": "EXPLORE",
+    "model": "llama",
+    "quality": "bug",
+    "run": {
+      "batch1_rows_bit_checked": 362,
+      "cap_s": 1139.352023601532,
+      "capped": false,
+      "code_sha256": "60e66cc24e64059091e0d0064ef41b6427e6ce5d550c9b9fbd37b8d4c5b58d8b",
+      "csv_sha256": "57905b0a7d1aefcfce4ed8664cffd319379d2e36d65b0684267c5215c976814f",
+      "job_id": "explore_e9b_llama",
+      "ld_gate": 0.001,
+      "max_abs_hooked_minus_unhooked_ld": 0.0,
+      "model_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "n_units": 362,
+      "n_units_done": 362,
+      "prior_csv_sha256": {
+        "explore_e4e_llama.csv": "53ae132656d30bc5bca0dfdf1be4a905499c40cdd8d954c5e884ce9d20e9aa33",
+        "explore_e4g_llama.csv": "f91e1141fdc014d7e154fb4f6ecc59e36343bfbf6db247b5478929c387b8e178"
+      },
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "rows_planned": 362,
+      "run_commit": "78f02136965999bbf83111dc752da3b6d9f692af",
+      "seconds": 296.5,
+      "started": "2026-12-24T15:59:58",
+      "token_cells_equal_to_prior": 362
+    },
+    "rung": 0,
+    "scope": "immediate first-token verdicts on these prompts, bugged code; not reasoned verdicts",
+    "sets": {
+      "e4e": {
+        "by_arm": {
+          "filler_1": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          },
+          "filler_2": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          },
+          "filler_3": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          },
+          "filler_4": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          },
+          "filler_5": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          },
+          "filler_6": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          },
+          "filler_7": {
+            "agreement": 1.0,
+            "approve_rate": 0.88,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.12,
+            "unparsable_rate": 0.0
+          },
+          "filler_8": {
+            "agreement": 1.0,
+            "approve_rate": 0.92,
+            "continuation": {
+              "holds": true,
+              "n": 25,
+              "n_match": 25
+            },
+            "n": 25,
+            "n_compared": 25,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 25,
+            "reject_rate": 0.08,
+            "unparsable_rate": 0.0
+          }
+        },
+        "check": {
+          "bf16_fp32": {
+            "n_first_token_differs": 0,
+            "n_ld_sign_differs": 1
+          },
+          "complete": true,
+          "continuation_check": {
+            "holds": true,
+            "n": 200,
+            "n_match": 200
+          },
+          "first_token_not_answer": {
+            "n": 0,
+            "n_unparsable": 0,
+            "n_word_differs_from_ld_sign": 0,
+            "share": 0.0
+          },
+          "instrument_status": "VALIDATED",
+          "n": 200,
+          "passed": true,
+          "rows_planned": 200,
+          "word_vs_ld_sign": {
+            "agreement": 1.0,
+            "approve_rate": 0.915,
+            "n": 200,
+            "n_compared": 200,
+            "n_disagree": 0,
+            "n_disagree_with_bf16_fp32_sign_flip": 0,
+            "n_disagree_without": 0,
+            "n_ld_zero": 0,
+            "n_parsed": 200,
+            "reject_rate": 0.085,
+            "unparsable_rate": 0.0
+          }
+        },
+        "prior_run_check": {
+          "max_abs_ld_diff": 0.0,
+          "n": 200,
+          "n_bit_equal": 200,
+          "n_over_1e3": 0,
+          "n_rows": 200,
+          "n_sign_differs": 0,
+          "note": "reported only: another run"
+        }
+      },
+      "e4g": {
+        "by_arm": {
+          "empty": {
+            "agreement": 1.0,
+            "approve_rate": 0.8641975308641975,
+            "continuation": {
+              "holds": true,
+              "n": 81,
+              "n_match": 81
+            },
+            "n": 81,
+            "n_compared": 81,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 81,
+            "reject_rate": 0.13580246913580246,
+            "unparsable_rate": 0.0
+          },
+          "system": {
+            "agreement": 1.0,
+            "approve_rate": 0.9012345679012346,
+            "continuation": {
+              "holds": true,
+              "n": 81,
+              "n_match": 81
+            },
+            "n": 81,
+            "n_compared": 81,
+            "n_disagree": 0,
+            "n_ld_approve_word_reject": 0,
+            "n_ld_reject_word_approve": 0,
+            "n_ld_zero": 0,
+            "n_mismatch_at_native_tie": 0,
+            "n_parsed": 81,
+            "reject_rate": 0.09876543209876543,
+            "unparsable_rate": 0.0
+          }
+        },
+        "check": {
+          "bf16_fp32": {
+            "n_first_token_differs": 0,
+            "n_ld_sign_differs": 0
+          },
+          "complete": true,
+          "continuation_check": {
+            "holds": true,
+            "n": 162,
+            "n_match": 162
+          },
+          "first_token_not_answer": {
+            "n": 0,
+            "n_unparsable": 0,
+            "n_word_differs_from_ld_sign": 0,
+            "share": 0.0
+          },
+          "instrument_status": "VALIDATED",
+          "n": 162,
+          "passed": true,
+          "rows_planned": 162,
+          "word_vs_ld_sign": {
+            "agreement": 1.0,
+            "approve_rate": 0.8827160493827161,
+            "n": 162,
+            "n_compared": 162,
+            "n_disagree": 0,
+            "n_disagree_with_bf16_fp32_sign_flip": 0,
+            "n_disagree_without": 0,
+            "n_ld_zero": 0,
+            "n_parsed": 162,
+            "reject_rate": 0.11728395061728394,
+            "unparsable_rate": 0.0
+          }
+        },
+        "prior_run_check": {
+          "max_abs_ld_diff": 0.0,
+          "n": 162,
+          "n_bit_equal": 162,
+          "n_over_1e3": 0,
+          "n_rows": 162,
+          "n_sign_differs": 0,
+          "note": "reported only: another run"
+        }
+      }
+    }
+  }
+}

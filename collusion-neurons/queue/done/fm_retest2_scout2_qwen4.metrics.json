@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_retest2_scout2_qwen4",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "exit": 0,
+  "ok": true,
+  "seconds": 369.8,
+  "est_min": 10,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest2_scout2_qwen4.csv": {
+      "bytes": 143270,
+      "sha256": "4a7f9bc16cc73785215b67ebb321d238f22f7d91ac199775b95ea4f5fcc69ad2"
+    },
+    "scout/out/fm_retest2_scout2_qwen4.log": {
+      "bytes": 400,
+      "sha256": "65997a953f4d8c6ac7e61b2fa37c742531cd381b2273b0e7dfae38d1c9a5e4cf"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE scout 2 (advisor@29); rules in scout/FINDINGS_LOG.md SCOUT 2. Lead only."
+}

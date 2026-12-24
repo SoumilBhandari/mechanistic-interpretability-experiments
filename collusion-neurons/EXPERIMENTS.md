@@ -57,7 +57,9 @@ Core question: is byte-identical code judged more leniently when it sits in the 
 - **E4f**. Do generated verdicts follow the sign of first-token LD?
   - Status: done. Agreement 99.89% (Qwen) and 99.47% (Llama, full generations); disagreements are exact ties. Rows `explore-e4f-qwen-8B`, `-llama-gen4-8B`, `-llama-sample-8B`, `-llama-derived-8B` (derived, not generated), rung 0. Rate intervals are approximate.
 - **E4g**. Llama's 10 gaps among five baselines, including system and empty-turn arms.
-  - Status: done. 7 of 10 survive Holm. `explore-e4g-llama-8B`, rung 0, PROVISIONAL (R4, system and empty arms only).
+  - Status: done. 7 of 10 survive Holm. `explore-e4g-llama-8B`, rung 0.
+- **E9b**. Greedy decode check on Llama's system and empty arms (E4g) and its 8 fillers (E4e).
+  - Status: done. Generated word matches the first-token sign on 162/162 and 200/200 rows. `explore-e9b-e4g-llama-8B`, `explore-e9b-e4e-llama-8B`, rung 0.
 - **E4h**. How much of Qwen's first-token probability is on APPROVE plus REJECT?
   - Status: done. Minimum 0.99987 across rows. `explore-e4h-qwen-8B`, rung 0.
 - **E9** (files named `explore_e8_*`). Greedy decode checks on the prompt families scored by E4b, E4c, E4d (correct code), E6 and the E7 baselines.

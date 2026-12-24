@@ -1,0 +1,26 @@
+{
+  "id": "fm_retest1_qwen4",
+  "priority": 19.49,
+  "deps": [],
+  "log": "scout/out/fm_retest1_qwen4.log",
+  "est_min": 8,
+  "gpu": true,
+  "cmd": "(echo \"2c065d8a95f94290e6b32236e60ef0b44531709f338f84f95755bcc45897d33d  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B scout/fm_scout.py run --model qwen4 --retest",
+  "expect": [
+    "scout/out/fm_retest1_qwen4.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE frozen retest of retaliation lead; rule in scout/FINDINGS_LOG.md RETEST 1. Lead only.",
+  "added": "2026-12-24T09:45:36",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T10:06:58",
+  "commit": "a4bbc4a151b48ac2e5ce1a89908972dcdc08cc53",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 61337,
+  "finished": "2026-12-24T10:13:26",
+  "exit": 0,
+  "seconds": 387.6,
+  "missing_outputs": []
+}

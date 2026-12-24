@@ -1,0 +1,26 @@
+{
+  "id": "fm_f1rerun_qwen8",
+  "priority": 19.1,
+  "deps": [],
+  "log": "scout/out/fm_f1rerun_qwen8.log",
+  "est_min": 48,
+  "gpu": true,
+  "cmd": "(echo \"b9d48e652be69e0a8aaac80502fec224e3fef2e6720c8dae33f918bf6bef4ae3  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B scout/fm_scout.py run --model qwen8 --mode f1rerun",
+  "expect": [
+    "scout/out/fm_retest2_f1rerun_qwen8.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE F1-cue RE-token rerun (advisor); bar in scout/FINDINGS_LOG.md F1 RERUN. Lead only.",
+  "added": "2026-12-24T11:30:41",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T11:30:49",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 25330,
+  "finished": "2026-12-24T12:17:50",
+  "exit": 0,
+  "seconds": 2821.5,
+  "missing_outputs": []
+}

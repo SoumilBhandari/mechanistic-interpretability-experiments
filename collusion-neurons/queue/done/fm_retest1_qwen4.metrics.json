@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_retest1_qwen4",
+  "commit": "a4bbc4a151b48ac2e5ce1a89908972dcdc08cc53",
+  "exit": 0,
+  "ok": true,
+  "seconds": 387.6,
+  "est_min": 8,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest1_qwen4.csv": {
+      "bytes": 146138,
+      "sha256": "ee99227a97a2624cae5d0a638476b86031141f8b4cc5372f570d1203a3283ead"
+    },
+    "scout/out/fm_retest1_qwen4.log": {
+      "bytes": 400,
+      "sha256": "9fe4592945624c8f180495212cf78bf4140189d1d842b566af227b240da6c1e7"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE frozen retest of retaliation lead; rule in scout/FINDINGS_LOG.md RETEST 1. Lead only."
+}

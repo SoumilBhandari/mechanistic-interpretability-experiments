@@ -1,0 +1,25 @@
+{
+  "id": "fm_payretest_qwen8",
+  "priority": 19.0,
+  "deps": [],
+  "log": "scout/out/fm_payretest_qwen8.log",
+  "est_min": 100,
+  "gpu": true,
+  "cmd": "(echo \"3fd5c577494a0d5fb51b31f278e8f5792391a29d4bb7d8b43afbad37a5691dd4  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B scout/fm_scout.py run --model qwen8 --mode payretest",
+  "expect": [
+    "scout/out/fm_retest2_payretest_qwen8.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE frozen payoff retest; bar in scout/FINDINGS_LOG.md (advisor@32).",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T12:57:55",
+  "commit": "e0e67b4c6374f31aa8548b21e11a2fe39a494f15",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 96943,
+  "finished": "2026-12-24T13:51:35",
+  "exit": 0,
+  "seconds": 3220.2,
+  "missing_outputs": []
+}

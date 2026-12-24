@@ -1,0 +1,26 @@
+{
+  "id": "fm_size_qwen8",
+  "priority": 19.19,
+  "deps": [],
+  "log": "scout/out/fm_size_qwen8.log",
+  "est_min": 11,
+  "gpu": true,
+  "cmd": "(echo \"3988109b8688b708b8227a9af44963cca0f11cce57eb92ca5ef949dc253138f2  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B scout/fm_scout.py run --model qwen8 --mode size",
+  "expect": [
+    "scout/out/fm_retest2_size_qwen8.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE size curve (advisor@31); rule in scout/FINDINGS_LOG.md SIZE CURVE. Lead only.",
+  "added": "2026-12-24T11:16:39",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T11:21:03",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 83667,
+  "finished": "2026-12-24T11:28:59",
+  "exit": 0,
+  "seconds": 475.4,
+  "missing_outputs": []
+}

@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_livegame_qwen8",
+  "commit": "78f02136965999bbf83111dc752da3b6d9f692af",
+  "exit": 0,
+  "ok": true,
+  "seconds": 3365.6,
+  "est_min": 150,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_livegame_qwen8.csv": {
+      "bytes": 1068972,
+      "sha256": "4f33176068ba580f7998902b080a86bc33f10fea568d6bd3c981e02baf9f31c5"
+    },
+    "scout/out/fm_livegame_qwen8.log": {
+      "bytes": 687,
+      "sha256": "eb5d4c5b0dc8cf26646beb9e997c6c6f4f232f5215c106b8b9694db915eede92"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE live game (advisor@35); bar in scout/LIVE_GAME_CARD.md."
+}

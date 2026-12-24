@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_retest2_cuewd_qwen8",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "exit": 0,
+  "ok": true,
+  "seconds": 588.1,
+  "est_min": 13,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest2_cuewd_qwen8.csv": {
+      "bytes": 116102,
+      "sha256": "c9c9826dc90634fe3dfc0770deef8f8ac287692e4e9269cbd9289ff49f647316"
+    },
+    "scout/out/fm_retest2_cuewd_qwen8.log": {
+      "bytes": 387,
+      "sha256": "ee11b8c88b82b7e13fdafc0d4c8fcc5571e6f2ac57e3377529f1eeaec1fbc390"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE frozen retest 2 (advisor@20); rules in scout/FINDINGS_LOG.md RETEST 2. Lead only."
+}

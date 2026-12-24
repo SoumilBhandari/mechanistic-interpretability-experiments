@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_decomp_qwen8",
+  "commit": "78f02136965999bbf83111dc752da3b6d9f692af",
+  "exit": 0,
+  "ok": true,
+  "seconds": 4074.1,
+  "est_min": 150,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_decomp_qwen8.csv": {
+      "bytes": 1083628,
+      "sha256": "28100115b68dda02e9c6e80ff2a380fe72cf84161e5fda2157b005e057d20189"
+    },
+    "scout/out/fm_decomp_qwen8.log": {
+      "bytes": 798,
+      "sha256": "ef35419175cfa07a2eec5bb16435f1a336d3e2f787e3426d8fe830d4e259679f"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE payoff decomposition (advisor@34); bars in scout/FINDINGS_LOG.md."
+}

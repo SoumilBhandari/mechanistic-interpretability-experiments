@@ -35,6 +35,8 @@ Before the full submit:
 - [ ] Do not commit `timing_*.json` to the sha the Delta worktree moves to: git checkout would refuse over the untracked
       copies already there.
 - [ ] dry-run record `job_multimodel_owntest_<sha>.json` for the new sha, covering each model.
+- [ ] the new sha has the decode sample: `grep -c 'def decode_sample' src/multimodel_owntest.py` = 1 in the worktree.
+      The timing sha 62a9643 has none; a full run from it would give no generated verdicts.
 
 ## B. After the full units
 ```
@@ -54,6 +56,9 @@ plus ld_cc, ld_cc_uncapped, mass_inflected, mass_noun_forms), `.meta.json`, `<m>
 - [ ] `read_mm_owntest.py`: 0 failed checks (recomputes the 12 estimates, CIs, p and Holm, ld_cc, readout-gap flags,
       prefix rule and decode status, mass count, file shas). No "different code" note, or explain it.
 - [ ] every model is finished or named in `unfinished` (it keeps three Holm places, p = 1); never analyse a partial grid.
+- [ ] decode rule (INSTRUMENTS.md section 1): from `decode_<m>.csv` (`ld`, `word`, `layout`), report word vs sign(LD) per
+      model and arm, with the direction of mismatches and the ties. The report's `by_arm` has only the continuation
+      match. Scope to state: wording 4, bugged code, 33 tasks per arm (66 for the 3-arm models).
 - [ ] the job log's "mm decode sample" line per model matches `readout` in the report (before the gap lowering).
 
 | pre-registered line | statistic (analysis JSON) |

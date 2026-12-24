@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_payretest_qwen8",
+  "commit": "e0e67b4c6374f31aa8548b21e11a2fe39a494f15",
+  "exit": 0,
+  "ok": true,
+  "seconds": 3220.2,
+  "est_min": 100,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest2_payretest_qwen8.csv": {
+      "bytes": 747417,
+      "sha256": "93e6b036ba5d38800bb085679d8d3b93f3f34e56b51344765ae931540ac7041b"
+    },
+    "scout/out/fm_payretest_qwen8.log": {
+      "bytes": 921,
+      "sha256": "004da254497e3f546657680a0f962ba0f243fae4ed45e67bba0e3007cba9f6f2"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE frozen payoff retest; bar in scout/FINDINGS_LOG.md (advisor@32)."
+}

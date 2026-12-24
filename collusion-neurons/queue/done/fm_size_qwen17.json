@@ -1,0 +1,25 @@
+{
+  "id": "fm_size_qwen17",
+  "priority": 18.9,
+  "deps": [],
+  "log": "scout/out/fm_size_qwen17.log",
+  "est_min": 20,
+  "gpu": true,
+  "cmd": "(echo \"aecf7fb3f813d171f632a404973c8fdce98790038cb3aa111e3c81946f769115  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && HF_HUB_CACHE=\"/Volumes/Research Archive/models/hf-cache\" .venv/bin/python -B scout/fm_scout.py run --model qwen17 --mode size",
+  "expect": [
+    "scout/out/fm_retest2_size_qwen17.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE size-curve added rows (descriptive); prereg in scout/FINDINGS_LOG.md.",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T13:52:49",
+  "commit": "78f02136965999bbf83111dc752da3b6d9f692af",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 79044,
+  "finished": "2026-12-24T13:55:56",
+  "exit": 0,
+  "seconds": 186.4,
+  "missing_outputs": []
+}

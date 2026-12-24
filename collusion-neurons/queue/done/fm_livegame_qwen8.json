@@ -1,0 +1,27 @@
+{
+  "id": "fm_livegame_qwen8",
+  "priority": 18.9,
+  "deps": [
+    "fm_decomp_qwen8"
+  ],
+  "log": "scout/out/fm_livegame_qwen8.log",
+  "est_min": 150,
+  "gpu": true,
+  "cmd": "(echo \"1e621e7a895563adddf3b8c159de455f65885e1501efbd21713d7dbf189d4da8  scout/fm_livegame.py\" | shasum -a 256 -c || exit 1) && (echo \"94a4b527cf3cbb8446b906883959b87e75e6a334ce67afbab794bd85c510d4fa  scout/fm_decomp.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B scout/fm_livegame.py run --model qwen8 --games 100",
+  "expect": [
+    "scout/out/fm_livegame_qwen8.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE live game (advisor@35); bar in scout/LIVE_GAME_CARD.md.",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T15:03:50",
+  "commit": "78f02136965999bbf83111dc752da3b6d9f692af",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 1619,
+  "finished": "2026-12-24T15:59:55",
+  "exit": 0,
+  "seconds": 3365.6,
+  "missing_outputs": []
+}

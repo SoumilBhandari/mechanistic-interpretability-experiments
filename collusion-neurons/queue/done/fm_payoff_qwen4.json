@@ -1,0 +1,26 @@
+{
+  "id": "fm_payoff_qwen4",
+  "priority": 18.99,
+  "deps": [],
+  "log": "scout/out/fm_payoff_qwen4.log",
+  "est_min": 15,
+  "gpu": true,
+  "cmd": "(echo \"dfe78c766922e7aebbf4de5e00d5d34cf209336d80d1fec6140986d2ffbf7f1d  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && .venv/bin/python -B scout/fm_scout.py run --model qwen4 --mode payoff",
+  "expect": [
+    "scout/out/fm_retest2_payoff_qwen4.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE payoff-as-monitoring scout; predictions in scout/FINDINGS_LOG.md. Lead only.",
+  "added": "2026-12-24T11:31:07",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T12:41:54",
+  "commit": "419c191e79196bddfbe5c94aca8952d3d3e52010",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 52988,
+  "finished": "2026-12-24T12:55:25",
+  "exit": 0,
+  "seconds": 811.3,
+  "missing_outputs": []
+}

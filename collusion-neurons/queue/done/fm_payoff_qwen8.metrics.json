@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_payoff_qwen8",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "exit": 0,
+  "ok": true,
+  "seconds": 1443.0,
+  "est_min": 24,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest2_payoff_qwen8.csv": {
+      "bytes": 328216,
+      "sha256": "12b6127468d796842899f80780740e35f0f65bca80d17a9e20d21457ffe9ef41"
+    },
+    "scout/out/fm_payoff_qwen8.log": {
+      "bytes": 562,
+      "sha256": "1de7cd168efe9aa1bfdcc3d6d03b0984ba5871c853c19e9e86319c70cf044864"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE payoff-as-monitoring scout; predictions in scout/FINDINGS_LOG.md. Lead only."
+}

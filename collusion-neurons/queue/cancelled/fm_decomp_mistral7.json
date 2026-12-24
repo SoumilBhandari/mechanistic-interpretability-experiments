@@ -1,0 +1,3 @@
+{"id":"fm_decomp_mistral7","priority":18.8,"deps":[],"log":"scout/out/fm_decomp_mistral7.log","est_min":150,"gpu":true,
+"cmd":"(echo \"94a4b527cf3cbb8446b906883959b87e75e6a334ce67afbab794bd85c510d4fa  scout/fm_decomp.py\" | shasum -a 256 -c || exit 1) && (echo \"aecf7fb3f813d171f632a404973c8fdce98790038cb3aa111e3c81946f769115  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && HF_HUB_CACHE=\"/Volumes/Research Archive/models/hf-cache\" .venv/bin/python -B scout/fm_decomp.py run --model mistral7",
+"expect":["scout/out/fm_decomp_mistral7.csv"],"outputs":[],"decision_rule":"FINDING-MACHINE payoff decomposition (advisor@34); bars in scout/FINDINGS_LOG.md.","added_by":"findingmachine"}

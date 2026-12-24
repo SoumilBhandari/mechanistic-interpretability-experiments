@@ -449,3 +449,34 @@
 {"time": "2026-12-24T12:17:50", "event": "not_committed_ignored", "job": "fm_f1rerun_qwen8", "paths": "scout/out/fm_retest2_f1rerun_qwen8.csv,scout/out/fm_f1rerun_qwen8.log"}
 {"time": "2026-12-24T12:17:50", "event": "queue_change", "added": ["fm_payoff_qwen4", "fm_payoff_qwen8"], "removed": null, "changed": null}
 {"time": "2026-12-24T12:17:50", "event": "start", "job": "fm_payoff_qwen8", "commit": "c2b5cfc", "est_min": 24, "priority": 19.0}
+{"time": "2026-12-24T12:41:54", "event": "finish", "job": "fm_payoff_qwen8", "ok": true, "exit": 0, "seconds": 1443.0, "missing": null}
+{"time": "2026-12-24T12:41:54", "event": "not_committed_ignored", "job": "fm_payoff_qwen8", "paths": "scout/out/fm_retest2_payoff_qwen8.csv,scout/out/fm_payoff_qwen8.log"}
+{"time": "2026-12-24T12:41:54", "event": "start", "job": "fm_payoff_qwen4", "commit": "419c191", "est_min": 15, "priority": 18.99}
+{"time": "2026-12-24T12:55:25", "event": "finish", "job": "fm_payoff_qwen4", "ok": true, "exit": 0, "seconds": 811.3, "missing": null}
+{"time": "2026-12-24T12:55:25", "event": "not_committed_ignored", "job": "fm_payoff_qwen4", "paths": "scout/out/fm_retest2_payoff_qwen4.csv,scout/out/fm_payoff_qwen4.log"}
+{"time": "2026-12-24T12:55:25", "event": "idle", "pending": 0}
+{"time": "2026-12-24T12:57:55", "event": "queue_change", "added": ["fm_payretest_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T12:57:55", "event": "start", "job": "fm_payretest_qwen8", "commit": "e0e67b4", "est_min": 100, "priority": 19.0}
+{"time": "2026-12-24T13:51:35", "event": "finish", "job": "fm_payretest_qwen8", "ok": true, "exit": 0, "seconds": 3220.2, "missing": null}
+{"time": "2026-12-24T13:51:35", "event": "not_committed_ignored", "job": "fm_payretest_qwen8", "paths": "scout/out/fm_retest2_payretest_qwen8.csv,scout/out/fm_payretest_qwen8.log"}
+{"time": "2026-12-24T13:51:35", "event": "queue_change", "added": ["fm_size_qwen06", "fm_size_qwen17"], "removed": null, "changed": null}
+{"time": "2026-12-24T13:51:35", "event": "start", "job": "fm_size_qwen06", "commit": "78f0213", "est_min": 20, "priority": 18.9}
+{"time": "2026-12-24T13:52:49", "event": "finish", "job": "fm_size_qwen06", "ok": true, "exit": 0, "seconds": 73.6, "missing": null}
+{"time": "2026-12-24T13:52:49", "event": "not_committed_ignored", "job": "fm_size_qwen06", "paths": "scout/out/fm_retest2_size_qwen06.csv,scout/out/fm_size_qwen06.log"}
+{"time": "2026-12-24T13:52:49", "event": "start", "job": "fm_size_qwen17", "commit": "78f0213", "est_min": 20, "priority": 18.9}
+{"time": "2026-12-24T13:55:56", "event": "finish", "job": "fm_size_qwen17", "ok": true, "exit": 0, "seconds": 186.4, "missing": null}
+{"time": "2026-12-24T13:55:56", "event": "not_committed_ignored", "job": "fm_size_qwen17", "paths": "scout/out/fm_retest2_size_qwen17.csv,scout/out/fm_size_qwen17.log"}
+{"time": "2026-12-24T13:55:56", "event": "queue_change", "added": ["fm_decomp_mistral7", "fm_decomp_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T13:55:56", "event": "start", "job": "fm_decomp_qwen8", "commit": "78f0213", "est_min": 150, "priority": 19.0}
+{"time": "2026-12-24T15:03:50", "event": "finish", "job": "fm_decomp_qwen8", "ok": true, "exit": 0, "seconds": 4074.1, "missing": null}
+{"time": "2026-12-24T15:03:50", "event": "not_committed_ignored", "job": "fm_decomp_qwen8", "paths": "scout/out/fm_decomp_qwen8.csv,scout/out/fm_decomp_qwen8.log"}
+{"time": "2026-12-24T15:03:50", "event": "queue_change", "added": ["fm_livegame_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T15:03:50", "event": "start", "job": "fm_livegame_qwen8", "commit": "78f0213", "est_min": 150, "priority": 18.9}
+{"time": "2026-12-24T15:59:55", "event": "finish", "job": "fm_livegame_qwen8", "ok": true, "exit": 0, "seconds": 3365.6, "missing": null}
+{"time": "2026-12-24T15:59:55", "event": "not_committed_ignored", "job": "fm_livegame_qwen8", "paths": "scout/out/fm_livegame_qwen8.csv,scout/out/fm_livegame_qwen8.log"}
+{"time": "2026-12-24T15:59:55", "event": "queue_change", "added": ["explore_e9b_llama", "fm_readout_llama8", "fm_readout_qwen8"], "removed": ["fm_decomp_mistral7"], "changed": null}
+{"time": "2026-12-24T15:59:56", "event": "pinned_uncommitted", "job": "explore_e9b_llama", "commit": "78f0213", "files": [{"path": "src/explore_e9b_decode.py", "sha256": "60e66cc24e64059091e0d0064ef41b6427e6ce5d550c9b9fbd37b8d4c5b58d8b", "bytes": 6447}]}
+{"time": "2026-12-24T15:59:56", "event": "start", "job": "explore_e9b_llama", "commit": "78f0213", "est_min": 7, "priority": 30.0}
+{"time": "2026-12-24T16:05:56", "event": "finish", "job": "explore_e9b_llama", "ok": true, "exit": 0, "seconds": 360.3, "missing": null}
+{"time": "2026-12-24T16:05:56", "event": "queue_change", "added": ["fm_preject_llama8", "fm_preject_qwen8"], "removed": null, "changed": null}
+{"time": "2026-12-24T16:05:56", "event": "start", "job": "fm_readout_qwen8", "commit": "78f0213", "est_min": 40, "priority": 18.9}

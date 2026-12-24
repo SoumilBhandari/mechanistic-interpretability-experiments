@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_scout1_llama8",
+  "commit": "a4bbc4a151b48ac2e5ce1a89908972dcdc08cc53",
+  "exit": 0,
+  "ok": true,
+  "seconds": 2041.5,
+  "est_min": 38,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_scout1_llama8.csv": {
+      "bytes": 481322,
+      "sha256": "caa9e71c5585707bed972a1390828936e3ede388edff1d40efa3655269140b1c"
+    },
+    "scout/out/fm_scout1_llama8.log": {
+      "bytes": 1086,
+      "sha256": "a7072f3a04492aa6281220a597c6f38be2f6b59495244800f2420e70388b8f11"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE SCOUT (lead only, single-call proxy). Predictions P1-P7 logged before run in scout/FINDINGS_LOG.md; low priority, yields to main."
+}

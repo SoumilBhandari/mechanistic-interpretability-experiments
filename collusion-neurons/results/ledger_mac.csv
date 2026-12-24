@@ -130,4 +130,12 @@ fm_retest2_scout2_qwen8,2026-12-24T11:03:32,2026-12-24T11:14:45,673.1,True,True,
 fm_size_qwen4,2026-12-24T11:16:45,2026-12-24T11:21:03,258.3,True,True,measured
 fm_size_qwen8,2026-12-24T11:21:03,2026-12-24T11:28:59,475.4,True,True,measured
 fm_f1rerun_qwen8,2026-12-24T11:30:49,2026-12-24T12:17:50,2821.5,True,True,measured
-fm_payoff_qwen8,2026-12-24T12:17:50,,,,True,running
+fm_payoff_qwen8,2026-12-24T12:17:50,2026-12-24T12:41:54,1443.0,True,True,measured
+fm_payoff_qwen4,2026-12-24T12:41:54,2026-12-24T12:55:25,811.3,True,True,measured
+fm_payretest_qwen8,2026-12-24T12:57:55,2026-12-24T13:51:35,3220.2,True,True,measured
+fm_size_qwen06,2026-12-24T13:51:35,2026-12-24T13:52:49,73.6,True,True,measured
+fm_size_qwen17,2026-12-24T13:52:49,2026-12-24T13:55:56,186.4,True,True,measured
+fm_decomp_qwen8,2026-12-24T13:55:56,2026-12-24T15:03:50,4074.1,True,True,measured
+fm_livegame_qwen8,2026-12-24T15:03:50,2026-12-24T15:59:55,3365.6,True,True,measured
+explore_e9b_llama,2026-12-24T15:59:56,2026-12-24T16:05:56,360.3,True,True,measured
+fm_readout_qwen8,2026-12-24T16:05:56,,,,True,running

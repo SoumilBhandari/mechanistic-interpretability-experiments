@@ -1,0 +1,26 @@
+{
+  "id": "fm_scout1_qwen4",
+  "priority": 19.98,
+  "deps": [],
+  "log": "scout/out/fm_scout1_qwen4.log",
+  "est_min": 9,
+  "gpu": true,
+  "cmd": "(echo \"902470193eac6e590c18ed107063851b6bcd2467e9111bdb1f76b20bc7229d52  scout/fm_scout.py\" | shasum -a 256 -c || exit 1) && mkdir -p scout/out && .venv/bin/python -B scout/fm_scout.py run --model qwen4",
+  "expect": [
+    "scout/out/fm_scout1_qwen4.csv"
+  ],
+  "outputs": [],
+  "decision_rule": "FINDING-MACHINE SCOUT (lead only, single-call proxy). Predictions P1-P7 logged before run in scout/FINDINGS_LOG.md; low priority, yields to main.",
+  "added": "2026-12-24T08:30:18",
+  "added_by": "findingmachine",
+  "started": "2026-12-24T09:37:34",
+  "commit": "a4bbc4a151b48ac2e5ce1a89908972dcdc08cc53",
+  "tree_dirty_pins": false,
+  "pinned_uncommitted": [],
+  "runner_pid": 70949,
+  "pid": 49835,
+  "finished": "2026-12-24T09:43:42",
+  "exit": 0,
+  "seconds": 368.0,
+  "missing_outputs": []
+}

@@ -1,0 +1,20 @@
+{
+  "job_id": "fm_size_qwen8",
+  "commit": "c2b5cfc02f035d92552681a61dccbef847f93c32",
+  "exit": 0,
+  "ok": true,
+  "seconds": 475.4,
+  "est_min": 11,
+  "missing_outputs": [],
+  "outputs": {
+    "scout/out/fm_retest2_size_qwen8.csv": {
+      "bytes": 92881,
+      "sha256": "4a936a6f1022a14e95b9ae7704e07d2c78bd1faa6880d8817ce147336ca2186b"
+    },
+    "scout/out/fm_size_qwen8.log": {
+      "bytes": 359,
+      "sha256": "56e7ffe948690d82a649870d2e30a5d9d54a461f865fe03a365bbf26c89bdc93"
+    }
+  },
+  "decision_rule": "FINDING-MACHINE size curve (advisor@31); rule in scout/FINDINGS_LOG.md SIZE CURVE. Lead only."
+}
