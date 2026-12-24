@@ -3,7 +3,7 @@
 2026-12-23. No code, card, prereg or model run. E7e (running) and the E9 decode check: **pending** (no results JSON, no G4).
 
 ## 1. Question
-Do the role-tag and code-position states carry part of the own-turn − user-turn change in LD (APPROVE − REJECT), in Qwen3-8B and Llama-3.1-8B, on attributed and on self-written code, with tasks and wordings both random, in fp32?
+Do the role-header (Qwen: 3 tokens, <|im_start|>, the role tag, newline; Llama: 4 tokens, start_header, role, end_header, newline) and code-position states carry part of the own-turn − user-turn change in LD (APPROVE − REJECT), in Qwen3-8B and Llama-3.1-8B, on attributed and on self-written code, with tasks and wordings both random, in fp32?
 
 Now (rung 0; Qwen, bf16, 81 tasks, 3 wordings, CI for those wordings only):
 
@@ -103,3 +103,9 @@ Main reject risks: sites are coarse (claim only at this resolution); own-turn ma
 ## Stage A run spec (2026-12-23, before any stage-A data)
 The open points of stage A (the Llama dev site sweep and its selection rule, the decode-check sample and pass rule, the
 reading rows, the cost gate) are fixed in MECH_STAGEA_SPEC.md, whose sha256 src/mech_stageA.py pins.
+
+## Advisor note (2026-12-23 20:41 EST from `date`; after a literature novelty check)
+1. **Wording:** the role site is "the role header" (the multi-token header span above), never "the role token". The frozen stage-A spec (MECH_STAGEA_SPEC.md) is not edited: it already defines the span as [r-1, r+3) for Llama and E7's [r-1, r+2) for Qwen.
+2. **Stage B adds a site:** the code message's CLOSING tokens (the strongest position in Li et al., arXiv 2610.16717, a fixed-boundary role-only contrast), so the comparison with that work is fair. Stage A (queued) is unchanged and stays EXPLORE.
+3. **Stage B is decided after stage A reads**, weighing its ~7-10 GPU-h against the remaining novelty: localisation for a review verdict on fixed code, including the role header.
+
