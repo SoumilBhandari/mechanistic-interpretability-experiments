@@ -13,20 +13,26 @@ Rules:
 - A failed job skips only its dependents (transitively), never unrelated jobs.
 - Before a GPU job it waits while the GPU lock (src/gpulock.py, taken by common.load and mlx_score) is held by a live
   process, or while another python process has a model-sized footprint (RSS >= 4 GB). CPU test suites do not block it.
-- Commit before every run: if files the job pins (the paths in its cmd's `shasum -c` checks) differ from HEAD, the
-  runner makes a "run-snapshot" commit of exactly those files. Nothing else is committed. An untracked pinned file over
-  20 MB that matches its pin stays uncommitted and the job proceeds; it is recorded (path, bytes, sha256) in a
-  `snapshot_uncommitted` event and, when a snapshot commit is made, in its message body. A dirty pinned file that does
-  not match its pin (any size), or is deleted, refuses the job ("pin mismatch"), and so does a cmd with zero pins
-  ("no pins"); on a refusal the job stays pending and the runner pauses. The job then runs with RUN_JOB_ID and RUN_COMMIT in its environment, and a
-  start and an end record go to results/manifest.jsonl.
+- The runner commits and pushes NOTHING (commit rule 2026-12-23: commits are meaningful, reviewable units only; main
+  commits a job's results, one commit per job, when its G4 lands). Before every run it checks the files the job pins (the
+  paths in its cmd's `shasum -c` checks) and pins what ran in the job record: `commit` (HEAD), `tree_dirty_pins`, and
+  `pinned_uncommitted` = [{path, sha256, bytes}] for every pinned file that differs from HEAD but matches its pin (also a
+  `pinned_uncommitted` event; git-ignored files are not listed, their pin is in `cmd`). So each pinned file that ran is
+  either the listed sha256 or, if not listed, its content at `commit`. An untracked pinned file over 20 MB is listed like
+  the others and also logged in a `snapshot_uncommitted` event (keep it out of the results commit). A dirty pinned file
+  that does not match its pin (any size), or is deleted, refuses the job ("pin mismatch"), and so does a cmd with zero
+  pins ("no pins"); on a refusal the job stays pending and the runner pauses. The job then runs with RUN_JOB_ID and
+  RUN_COMMIT in its environment, and a start and an end record go to results/manifest.jsonl. RUN_COMMIT does not contain
+  the files in `pinned_uncommitted`; a job that needs a file committed must have it committed before it is queued.
 - Edits to queue/pending/ (new jobs, removed jobs, changed priority or deps), PAUSE and STOP are read only at a job
   boundary; each change is logged as a `queue_change` event, so an instruction takes effect at the next boundary.
-- After each job: one commit with the job record, its metrics, its log and its listed outputs (git ignore rules hold,
-  so smoke files and harmful-prompt generations stay out). `--push` also pushes the current branch.
+- After each job: the job record, its metrics (sha256 and size of the log and listed outputs) and the manifest are left
+  uncommitted in the work tree. Outputs over 50 MB (`output_not_committed`) and git-ignored paths
+  (`not_committed_ignored`) are logged so that they are left out of the results commit.
 
-Usage:  .venv/bin/python scripts/runner.py [--once] [--push] [--poll 10]
+Usage:  .venv/bin/python scripts/runner.py [--once] [--poll 10]
         .venv/bin/python scripts/runner.py --status
+`--push` is still accepted but does nothing (logged once at start), so old launch commands keep working.
 """
 import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
@@ -205,40 +211,36 @@ def pinned_files(cmd):
     return pins
 
 
-def snapshot_commit(jid, cmd):
-    """Commit the files the job pins if they differ from HEAD, and nothing else; return HEAD after. A cmd with no pins,
-    or a pinned file with uncommitted changes that do not match its pin, or deleted, refuses the job before anything is
-    committed. An untracked pinned file over MAX_UNTRACKED_MB that matches is recorded but not committed. A pinned file
+def snapshot_pins(jid, cmd):
+    """Check the files the job pins and say what ran, committing nothing. -> dict(commit=HEAD, tree_dirty_pins=bool,
+    pinned_uncommitted=[{path, sha256, bytes}]): the pinned files that differ from HEAD and match their pin. A cmd with no
+    pins, or a pinned file with uncommitted changes that do not match its pin, or deleted, refuses the job. A pinned file
     that is clean or git-ignored is left to the cmd's own check."""
     pins = pinned_files(cmd)
     if not pins:
         raise RuntimeError("no pins")
-    changed, bad, big = [], [], []
+    dirty, bad, big = [], [], []
     for rel, want in sorted(pins.items()):
         st = sh(["git", "--literal-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", rel])
         if not st:
             continue
         path = os.path.join(ROOT, rel)
         got = sha256(path) if os.path.isfile(path) else None
-        if got is None or (want and want != {got}):     # a deleted pinned file (checksum files too) is never committed
+        if got is None or (want and want != {got}):     # a deleted pinned file (checksum files too) refuses
             bad.append(f"{rel} (now {(got or 'missing')[:8]}, pinned {','.join(sorted(w[:8] for w in want)) or 'as a list'})")
             continue
-        if st.startswith("??") and got and os.path.getsize(path) > MAX_UNTRACKED_MB * 2**20:
-            big.append(dict(path=rel, bytes=os.path.getsize(path), sha256=got))
-            continue
-        changed.append(rel)
+        rec = dict(path=rel, sha256=got, bytes=os.path.getsize(path))
+        dirty.append(rec)
+        if st.startswith("??") and rec["bytes"] > MAX_UNTRACKED_MB * 2**20:
+            big.append(rec)
     if bad:
         raise RuntimeError(f"pin mismatch: uncommitted changes in {'; '.join(bad)}")
-    if changed:
-        sh(["git", "--literal-pathspecs", "add", "-A", "--", *changed])
-        body = "".join(f"\nuncommitted sha256={b['sha256']} bytes={b['bytes']} path={b['path']}" for b in big)
-        sh(["git", "--literal-pathspecs", "commit", "-q", "-m", f"run-snapshot: before job {jid}",
-            *(["-m", body.strip()] if body else []), "--", *changed])
-        event("snapshot_commit", job=jid, commit=sh(["git", "rev-parse", "--short", "HEAD"]), paths=len(changed))
     head = sh(["git", "rev-parse", "HEAD"])
+    if dirty:
+        event("pinned_uncommitted", job=jid, commit=head[:7], files=dirty)
     if big:
         event("snapshot_uncommitted", job=jid, commit=head[:7], files=big)
-    return head
+    return dict(commit=head, tree_dirty_pins=bool(dirty), pinned_uncommitted=dirty)
 
 
 def manifest(rec):
@@ -261,11 +263,12 @@ def expand(globs_):
     return out
 
 
-def run_job(j, push):
+def run_job(j):
     jid = j["id"]
-    commit = snapshot_commit(jid, j["cmd"])
+    snap = snapshot_pins(jid, j["cmd"])
+    commit = snap["commit"]
     log = j.get("log") or f"results/{jid}.log"
-    j.update(started=now(), commit=commit, log=log, runner_pid=os.getpid())
+    j.update(started=now(), **snap, log=log, runner_pid=os.getpid())
     move(jid, "pending", "running", j)
     manifest(dict(job_id=jid, commit=commit, phase="start", cmd=j["cmd"]))
     event("start", job=jid, commit=commit[:7], est_min=j.get("est_min"), priority=j.get("priority"))
@@ -297,29 +300,17 @@ def run_job(j, push):
     move(jid, "running", state, j)
     manifest(dict(job_id=jid, commit=commit, phase="end", exit=code, ok=ok, seconds=secs))
     event("finish", job=jid, ok=ok, exit=code, seconds=secs, missing=",".join(missing) or None)
-    # one commit per job: its record, metrics, log and outputs (ignore rules apply; big files left out)
-    add = ["queue", "results/manifest.jsonl"]
+    # nothing is committed here; log what the later results commit has to leave out
+    keep = ["queue", "results/manifest.jsonl"]
     for rel, o in outs.items():
         if o["bytes"] <= MAX_OUTPUT_MB * 2**20:
-            add.append(rel)
+            keep.append(rel)
         else:
             event("output_not_committed", job=jid, path=rel, mb=round(o["bytes"] / 2**20, 1))
-    # drop paths that are missing or gitignored (e.g. results/*smoke* logs): a pathspec git does not know fails the commit
-    add = [p for p in add if os.path.exists(os.path.join(ROOT, p))]
-    ign = subprocess.run(["git", "check-ignore", "--", *add], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    keep = [p for p in keep if os.path.exists(os.path.join(ROOT, p))]
+    ign = subprocess.run(["git", "check-ignore", "--", *keep], cwd=ROOT, capture_output=True, text=True).stdout.split()
     if ign:
         event("not_committed_ignored", job=jid, paths=",".join(ign))
-    add = [p for p in add if p not in set(ign)]
-    subprocess.run(["git", "add", "--", *add], cwd=ROOT, capture_output=True)
-    r = subprocess.run(["git", "commit", "-q", "-m", f"run {jid}: {'OK' if ok else 'FAIL'} ({secs:.0f}s)",
-                        "--", *add], cwd=ROOT, capture_output=True, text=True)
-    if r.returncode != 0 and "nothing" not in r.stdout + r.stderr:
-        event("commit_failed", job=jid, error=(r.stderr or r.stdout).strip()[:300])
-    if push:
-        br = sh(["git", "rev-parse", "--abbrev-ref", "HEAD"])
-        r = subprocess.run(["git", "push", "-q", "origin", br], cwd=ROOT, capture_output=True, text=True)
-        if r.returncode != 0:
-            event("push_failed", job=jid, error=r.stderr.strip()[:300])
     return ok
 
 
@@ -347,7 +338,7 @@ def status():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true", help="run at most one job, then exit")
-    ap.add_argument("--push", action="store_true")
+    ap.add_argument("--push", action="store_true", help="no-op: the runner never commits or pushes")
     ap.add_argument("--poll", type=float, default=10)
     ap.add_argument("--status", action="store_true")
     a = ap.parse_args()
@@ -361,7 +352,9 @@ def main():
     open(lock, "w").write(str(os.getpid()))
     try:
         recover()
-        event("runner_start", pid=os.getpid(), push=a.push)
+        event("runner_start", pid=os.getpid())
+        if a.push:
+            event("push_disabled", note="push disabled (commit rule 2026-12-23)")
         last_fp, waiting_logged, paused_logged, idle_logged = None, False, False, False
         while True:
             # --- job boundary: read instructions ---
@@ -408,7 +401,7 @@ def main():
                     continue
             waiting_logged = False
             try:
-                run_job(j, a.push)
+                run_job(j)
             except RuntimeError as e:  # snapshot refused: leave the job pending, pause, say why
                 event("refused", job=j["id"], error=str(e)[:300])
                 open(os.path.join(Q, "PAUSE"), "w").write(f"{now()} refused {j['id']}: {e}\n")

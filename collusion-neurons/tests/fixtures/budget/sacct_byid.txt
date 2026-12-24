@@ -1,0 +1,7 @@
+25613681|mm_timing_olmo7b|gpuA40x4|Unknown|Unknown|0||PENDING|0:0|45|billing=500,cpu=8,gres/gpu=1,mem=60G,node=1
+25613682|mm_timing_gemma12b|gpuA40x4|Unknown|Unknown|0||PENDING|0:0|45|billing=1000,cpu=16,gres/gpu=2,mem=100G,node=1
+25613683|mm_timing_mistral24b|gpuA40x4|Unknown|Unknown|0||PENDING|0:0|45|billing=1500,cpu=24,gres/gpu=3,mem=150G,node=1
+25613684|mm_timing_gemma4|gpuA40x4|Unknown|Unknown|0||PENDING|0:0|45|billing=2000,cpu=32,gres/gpu=4,mem=200G,node=1
+25615723|cq_confirm|gpuA40x4|Unknown|Unknown|0||PENDING|0:0|480|billing=500,cpu=8,gres/gpu=1,mem=60G,node=1
+25618705|cns.f1_s0.record|gpuA40x4-interactive|Unknown|Unknown|0||PENDING|0:0|60|billing=2000,cpu=16,gres/gpu=2,mem=120G,node=1
+25619182|mech_stageA|gpuA40x4|Unknown|Unknown|0||PENDING|0:0|480|billing=500,cpu=8,gres/gpu=1,mem=60G,node=1

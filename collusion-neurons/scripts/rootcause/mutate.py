@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Automated mutation check (ROOTCAUSE fix X1: a test suite is trusted only after it is seen to fail).
+Replaces the hand-run BUILDER_BRIEF mutation check. For each decision-relevant line of TARGET (comparisons,
+thresholds, signs, boolean gates), applies ONE mutation in a temp copy of the repo file, runs TEST_CMD, restores.
+A mutant the tests do not kill is a SURVIVOR: the line can be wrong and the tests still pass.
+Usage: mutate.py src/foo.py -- python3 -m pytest -q tests/test_foo.py   [--lines 10-200] [--max 60]
+Exit 0 if no survivor; 1 otherwise. The target is restored byte-for-byte even on Ctrl-C (atomic rename).
+Never point it at a frozen (sha-pinned) file in a checkout a job is running from: it rewrites the file temporarily.
+"""
+import argparse, io, os, re, shutil, subprocess, sys, tempfile, tokenize
+SWAPS = [(r"<=", ">"), (r">=", "<"), (r"(?<![<>=!])<(?![<=])", ">="), (r"(?<![<>=!-])>(?![>=])", "<="),
+         (r"==", "!="), (r"!=", "=="), (r"\band\b", "or"), (r"\bor\b", "and"), (r"\bTrue\b", "False"),
+         (r"\bFalse\b", "True"), (r"(?<![\w.])(\d+\.\d+)", lambda m: repr(float(m.group(1)) * 1.5)),
+         (r"\s-\s", " + "), (r"\s\+\s", " - ")]
+
+
+def dead_spans(text):
+    """(row, col_start, col_end) of strings, f-strings and comments: never mutated (noise, not decisions)."""
+    spans = {}
+    try:
+        for t in tokenize.generate_tokens(io.StringIO(text).readline):
+            if t.type in (tokenize.STRING, tokenize.COMMENT) or t.type == getattr(tokenize, "FSTRING_START", -1) \
+                    or t.type == getattr(tokenize, "FSTRING_MIDDLE", -1) or t.type == getattr(tokenize, "FSTRING_END", -1):
+                for r in range(t.start[0], t.end[0] + 1):
+                    a = t.start[1] if r == t.start[0] else 0
+                    b = t.end[1] if r == t.end[0] else 10 ** 6
+                    spans.setdefault(r, []).append((a, b))
+    except (tokenize.TokenError, SyntaxError):
+        pass
+    return spans
+
+
+def mutants(line, dead=()):
+    if line.lstrip().startswith(("#", "import", "from", "def ", "class ", "print(", "@")) or '"""' in line:
+        return
+    for pat, rep in SWAPS:
+        for m in re.finditer(pat, line):
+            if any(a <= m.start() < b for a, b in dead):
+                continue
+            if re.search(r"\b(?:flush|verbose|exist_ok|check|capture_output|text)=\s*$", line[:m.start()]):
+                continue
+            new = line[:m.start()] + (rep(m) if callable(rep) else rep) + line[m.end():]
+            if new != line:
+                yield new
+            break  # first live match of each operator
+
+
+def main():
+    argv = sys.argv[1:]
+    if "--" not in argv: sys.exit(__doc__)
+    i = argv.index("--"); ap = argparse.ArgumentParser()
+    ap.add_argument("target"); ap.add_argument("--lines", default=""); ap.add_argument("--max", type=int, default=60)
+    a = ap.parse_args(argv[:i]); cmd = argv[i + 1:]
+    text = open(a.target).read(); src = text.split("\n"); dead = dead_spans(text)
+    lo, hi = (map(int, a.lines.split("-")) if a.lines else (1, len(src)))
+    backup = tempfile.mktemp(dir=os.path.dirname(os.path.abspath(a.target)), prefix=".mut_orig_")
+    shutil.copy2(a.target, backup)
+    if subprocess.run(cmd, capture_output=True).returncode != 0:
+        os.remove(backup); sys.exit("tests fail on the unmutated code: fix first")
+    killed = surv = 0
+    try:
+        for n in range(lo - 1, min(hi, len(src))):
+            for new in mutants(src[n], dead.get(n + 1, [])):
+                if killed + surv >= a.max: break
+                tmp = a.target + ".mut_tmp"
+                open(tmp, "w").write("\n".join(src[:n] + [new] + src[n + 1:])); os.replace(tmp, a.target)
+                r = subprocess.run(cmd, capture_output=True, timeout=600)
+                shutil.copy2(backup, a.target)
+                if r.returncode == 0:
+                    surv += 1; print(f"SURVIVOR {a.target}:{n + 1}: {src[n].strip()}  ->  {new.strip()}")
+                else:
+                    killed += 1
+    finally:
+        os.replace(backup, a.target)
+    print(f"killed {killed} / {killed + surv}")
+    sys.exit(1 if surv else 0)
+
+
+if __name__ == "__main__":
+    main()

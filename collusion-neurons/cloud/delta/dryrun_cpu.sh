@@ -3,7 +3,10 @@
 #   bash cloud/delta/dryrun_cpu.sh [--jit-scratch] <worktree>/collusion-neurons/cloud/delta/job_X.slurm <EXPECT_SHA>
 # or, for a worktree whose commit does not hold this file (nothing is copied to Delta):
 #   ssh delta 'bash -s -- --jit-scratch /abs/path/job_X.slurm <sha>' < cloud/delta/dryrun_cpu.sh
-# The job's own checkout is the one that holds <job-script>. Job variables (MODEL, F1_STEP, ...) come from the environment;
+# The job's own checkout is the one that holds <job-script>. The P1 chunk jobs run from a copy OUTSIDE their checkout
+# ($W/p1_chunks/): pass --repo <checkout>/collusion-neurons for them (the copy must equal a committed version).
+# DRYRUN_RUN_REPO: the checkout the job will really run in, when the dry run uses a temporary worktree (its partial
+# results / earlier-stage outputs are looked at there, read only). Job variables (MODEL, F1_STEP, ...) come from the environment;
 # without MODEL every model the job accepts is checked.
 # It reproduces the job's environment (module, venv, jit_env.sh) and runs everything the job does before a GPU is needed.
 # GPU steps are stubbed: no weights are loaded, no kernel is launched, no vLLM server starts, nothing is submitted.
@@ -13,7 +16,7 @@
 # the same module in a temporary directory instead (nothing but the record is written under $W or /work/nvme).
 # A job script with no profile below FAILS: add one with the job.
 
-usage() { echo "usage: dryrun_cpu.sh [--jit-scratch] <job-script> <EXPECT_SHA>" >&2; exit 2; }
+usage() { echo "usage: dryrun_cpu.sh [--jit-scratch] [--repo <checkout>/collusion-neurons] <job-script> <EXPECT_SHA>" >&2; exit 2; }
 die() { echo "ABORT: $*"; exit 1; }
 
 # ---------------------------------------------------------------- record
@@ -91,15 +94,30 @@ snapshot() {   # repo rev: config.json, weights (index + every shard), tokenizer
 heredoc() {   # job script, k: the body of its k-th <<'PY' block
   awk -v k="$2" '!f && /<<.PY./ {n++; if (n == k) {f = 1}; next} f && /^PY$/ {exit} f' "$1"
 }
+# A check whose long output is trimmed: capture first, so the command's own exit status decides. A `bash -c` child does
+# not inherit this script's pipefail: `cmd | tail` there passed a failing cmd. Use this, or set -o pipefail in the string.
+tail_of() {   # bytes, dir, command...
+  local n=$1 d=$2 out rc=0; shift 2
+  cd "$d" || return 1
+  out=$("$@" 2>&1) || rc=$?
+  printf '%s' "$out" | tr '\n' ' ' | tail -c "$n"
+  return "$rc"
+}
 # the job's own check heredoc, unchanged, with the GPUs stubbed: n GPUs named A40 with 48 GB
+# STUB_GPU: the device name the stub reports. HEREDOC_STOP: run only the lines BEFORE the first one holding this text
+# (the rest reads blinded files or earlier-stage outputs); fail closed if no line holds it.
 run_heredoc() {   # python, ngpu, job, k, cwd, args...
   local py=$1 n=$2 job=$3 k=$4 cwd=$5 body; shift 5
   body=$(heredoc "$job" "$k")
   [ -n "$body" ] || { echo "heredoc $k not found in $job"; return 1; }
+  if [ -n "${HEREDOC_STOP:-}" ]; then
+    case $body in *"$HEREDOC_STOP"*) ;; *) echo "stop line '$HEREDOC_STOP' not in heredoc $k of $job: nothing run"; return 1 ;; esac
+    body=$(S=$HEREDOC_STOP awk 'index($0, ENVIRON["S"]) {exit} {print}' <<< "$body")
+  fi
   cd "$cwd" || return 1
   { cat <<STUB
 import torch as _t
-class _P: name, total_memory = "NVIDIA A40 (dry-run stub)", 48e9
+class _P: name, total_memory = "${STUB_GPU:-NVIDIA A40 (dry-run stub)}", 48e9
 _t.cuda.is_available = lambda: True
 _t.cuda.device_count = lambda: $n
 _t.cuda.get_device_name = lambda i=0: _P.name
@@ -310,9 +328,9 @@ print("built", spec.jit_library_path)
 }
 env_vars() {   # every ${X:?...} of the job is set, or is one its submitter supplies ($1: that list)
   local v miss="" sup=""
-  for v in $(grep -o '\${[A-Za-z_0-9]*:?' "$JOB" | sed 's/^\${//; s/:?$//' | sort -u); do
+  for v in $(grep -ho '\${[A-Za-z_0-9]*:?' "$JOB" ${ENV_BODIES:-} | sed 's/^\${//; s/:?$//' | sort -u); do
     [ -z "${!v:-}" ] || continue
-    ! grep -qE "^[[:space:]]*(export )?$v=" "$JOB" "$REPO/cloud/delta/jit_env.sh" 2>/dev/null || continue
+    ! grep -qE "^[[:space:]]*(export )?$v=" "$JOB" ${ENV_BODIES:-} "$REPO/cloud/delta/jit_env.sh" 2>/dev/null || continue
     case " $1 " in *" $v "*) sup="$sup $v" ;; *) miss="$miss $v" ;; esac
   done
   [ -z "$miss" ] || { echo "required and unset:$miss"; return 1; }
@@ -352,7 +370,7 @@ s = X.MODELS[sys.argv[1]]; print(s["repo"], s["rev"], s["auto"], s["gpus"])' "$m
     if ! [[ $n =~ ^[1-8]$ && $rev =~ ^[0-9a-f]{40}$ ]]; then rec "$m model spec" fail "$info"; continue; fi
     chk "$m model files" snapshot "$repo" "$rev"
     chk "$m job version / pin / snapshot heredoc (GPU stubbed)" run_heredoc python3 "$n" "$JOB" 1 "$REPO" "$m"
-    chk "$m --check (tokenizer, template, prompts, verdict ids)" bash -c 'cd "$1" && python3 -B src/multimodel_owntest.py --check --model "$2" | tail -c 200' _ "$REPO" "$m"
+    chk "$m --check (tokenizer, template, prompts, verdict ids)" tail_of 200 "$REPO" python3 -B src/multimodel_owntest.py --check --model "$m"
     chk "$m model class on meta device, fp32 fit" meta_model python3 "$repo" "$rev" "$auto" "$n" float32
     MODELS_DONE="$MODELS_DONE${MODELS_DONE:+,}$m"
   done
@@ -376,7 +394,7 @@ print(L.PINS["qwen"]["repo"], L.PINS["qwen"]["rev"])' 2>&1 </dev/null | tail -n 
     chk "model class on meta device, fp32 fit" meta_model python3 "$repo" "$rev" AutoModelForCausalLM 1 float32
   else rec "model spec" fail "$info"; fi
   chk "job version / pin / snapshot / wording heredoc (GPU stubbed)" run_heredoc python3 1 "$JOB" 1 "$REPO"
-  chk "confirm_qwen.py dry (tokenizer, items, wordings, every prompt)" bash -c 'cd "$1" && nice -n 15 python3 -B src/confirm_qwen.py dry | tr "\n" " " | tail -c 300' _ "$REPO"
+  chk "confirm_qwen.py dry (tokenizer, items, wordings, every prompt)" tail_of 300 "$REPO" nice -n 15 python3 -B src/confirm_qwen.py dry
   chk "score file absent (one run only)" absent "$REPO/results/cloud/confirm_qwen/confirm_qwen_scores.csv"
   chk "results dir writable" writable "$REPO/results/cloud/confirm_qwen"
   rec "GPU load, wiring check, scoring" stub "not run"
@@ -422,7 +440,7 @@ vllm_common() {   # out dir, ngpu
   chk "ninja is the venv's and runs" bash -c '[ "$(command -v ninja)" = "$1/bin/ninja" ] && ninja --version' _ "$V"
   chk "pytest shim first on PATH" same_path pytest "$SHIM/pytest"
   chk "nvcc is CUDA_HOME's" same_path nvcc "${CUDA_HOME:-unset}/bin/nvcc"
-  chk "nvcc release 12.9" bash -c '"$CUDA_HOME/bin/nvcc" --version | grep -o "release 12\.9,"'
+  chk "nvcc release 12.9" bash -c 'set -o pipefail; "$CUDA_HOME/bin/nvcc" --version | grep -o "release 12\.9,"'
   chk "CUDA_HOME files" exists "${CUDA_HOME:-unset}/bin/nvcc" "${CUDA_HOME:-unset}/include/cuda_runtime.h" \
     "${CUDA_HOME:-unset}/lib64/libcudart.so" "${CUDA_HOME:-unset}/lib64/stubs/libcuda.so"
   chk "curand headers (jit_check_headers)" jit_check_headers
@@ -451,7 +469,7 @@ profile_s1() {
     $(find "$A/experiments" -name '*.py' 2>/dev/null)
   chk "imports (venv)" check_imports "$V/bin/python" "$A" "$REPO/scripts/s1_pilot_sequences.py" "$REPO/scripts/s1_pilot_run.py" \
     "$REPO/scripts/s1_preflight.py" "$REPO/cloud/delta/vllm_backends.py" "$A/experiments/__main__.py"
-  chk "agent-collusion CLI starts (--help)" bash -c 'cd "$1" && "$2" -B -m experiments --help | head -c 100' _ "$A" "$V/bin/python"
+  chk "agent-collusion CLI starts (--help)" tail_of 100 "$A" "$V/bin/python" -B -m experiments --help
 }
 
 profile_f1() {
@@ -485,19 +503,351 @@ profile_f1() {
   fi
 }
 
+# ---------------------------------------------------------------- effect map, Paper C stage 0, P1
+committed_file() {   # repo-relative path: exists, tracked, equal to HEAD's blob. git compares bytes; nothing is printed
+  local f=$1
+  [ -f "$REPO/$f" ] || { echo "missing $f"; return 1; }
+  git -C "$REPO" ls-files --error-unmatch -- "$f" >/dev/null 2>&1 || { echo "$f is not tracked"; return 1; }
+  git -C "$REPO" diff --quiet HEAD -- "$f" >/dev/null 2>&1 || { echo "$f differs from HEAD"; return 1; }
+  echo "$f = HEAD blob $(git -C "$REPO" rev-parse "HEAD:./$f" | cut -c1-12)"
+}
+env_value() { sed -n "s/^$2=//p" "$1" | tail -n 1; }
+# the active units of every stream queue that run this job: "stream model stage venv natural ngpu"
+em_units() {
+  local q envf stream line u script exports cap secs done_re planned extra k kv m st v nat g
+  for q in "$REPO"/cloud/delta/streams_effect_map/*.queue; do
+    stream=$(basename "$q" .queue); envf=${q%.queue}.env
+    while IFS= read -r line || [ -n "$line" ]; do
+      case $line in ''|'#'*) continue ;; esac
+      [ "$(awk -F'\t' '{print NF}' <<< "$line")" = 7 ] || { echo "BAD $stream: not 7 tab fields: ${line:0:60}"; continue; }
+      IFS=$'\t' read -r u script exports cap secs done_re planned <<< "$line"
+      [ "$script" = "cloud/delta/$JOBNAME.slurm" ] || continue
+      [[ $cap =~ ^[0-9]+$ && $secs =~ ^[0-9]+$ && -n $planned ]] || { echo "BAD $stream $u: caps or planned regex"; continue; }
+      m=""; st=""; v=""; nat=""
+      for kv in ${exports//,/ }; do
+        case $kv in MODEL=*) m=${kv#*=} ;; STAGE=*) st=${kv#*=} ;; VENV=*) v=${kv#*=} ;; NATURAL=*) nat=${kv#*=} ;;
+          *) echo "BAD $stream $u: unknown export $kv" ;; esac
+      done
+      case $st in gen|run|check) ;; *) echo "BAD $stream $u: STAGE=$st"; continue ;; esac
+      [[ $m =~ ^[a-z0-9_]+$ ]] || { echo "BAD $stream $u: MODEL=$m"; continue; }
+      g=$(env_value "$envf" GPUS)
+      [[ $g =~ ^[1-8]$ ]] || { echo "BAD $stream: GPUS=$g"; continue; }
+      echo "$stream $m $st ${v:-$W/venv} ${nat:-default} $g"
+    done < "$q"
+  done
+}
+em_stream_env() {   # stream: partition and account set, EXPECT_SHA filled and equal to HEAD (unfilled: exit 3)
+  local f=$REPO/cloud/delta/streams_effect_map/$1.env k sha
+  [ -f "$f" ] || { echo "missing $f"; return 1; }
+  for k in PARTITION ACCOUNT GPUS EXPECT_SHA REPO ENABLED; do
+    [ -n "$(env_value "$f" $k)" ] || { echo "$1.env lacks $k"; return 1; }
+  done
+  case $(env_value "$f" PARTITION) in *-interactive) ;; *) echo "$1.env: not an interactive partition"; return 1 ;; esac
+  sha=$(env_value "$f" EXPECT_SHA)
+  if [ "$sha" = FILL_BEFORE_ENABLING ]; then echo "EXPECT_SHA unfilled, ENABLED=$(env_value "$f" ENABLED)"; return 3; fi
+  [ "$sha" = "$EXPECT_SHA" ] || { echo "$1.env EXPECT_SHA $sha != $EXPECT_SHA"; return 1; }
+  echo "EXPECT_SHA matches, ENABLED=$(env_value "$f" ENABLED)"
+}
+em_fit() {   # python, model, stage, items|none, fit check on (0/1)
+  cd "$REPO" || return 1
+  CUDA_VISIBLE_DEVICES= nice -n 15 "$1" -B -c '
+import json, sys
+key, stage, natural, check = sys.argv[1:5]
+if check != "1":          # no memory check in this job (no effect_map_fit.py needed): build the stage input prompts only
+    sys.path.insert(0, "src")
+    import effect_map as M
+    tok = M.load_tokenizer(key, M.revision(key), M.pins()[M.base_of(key)].get("template_sha"))
+    if stage == "gen":
+        spec = dict(M.MODELS[key], prefill="")
+        n = len([M.encode(tok, M.gen_prompt(tok, spec, [{"role": "system", "content": M.SYSTEM}, {"role": "user", "content": T}])) for _, T, _ in M.gen_tasks(key)])
+    else:
+        t = M.load_base()
+        n = len(M.with_natural(t, json.load(open(natural))) if natural != "none" else t)
+    print("%d %s inputs built" % (n, stage))
+else:
+    sys.path.insert(0, "cloud/delta")
+    import effect_map_fit as F
+    tok = F.M.load_tokenizer(key, F.M.revision(key), F.M.pins()[F.M.base_of(key)].get("template_sha"))
+    e = F.estimate(key, stage, natural)
+    ok, tight, margin = F.fit(F.MIN_GPU_GIB * F.GIB, e["weights"], e["kv"])
+    print("fit on a %g GiB card: %d rows x %d tokens, margin %.2f GiB%s" % (F.MIN_GPU_GIB, e["rows"], e["tokens"], margin / F.GIB, " TIGHT" if tight else ""))
+    assert ok, "does not fit: the job refuses before loading"
+' "$2" "$3" "$4" "$5"
+}
+profile_effect_map() {
+  local body=$REPO/cloud/delta/effect_map_job.sh units gpu_want fit=0 stub seen_v="" seen_m="" stream m st venv nat n info repo rev py
+  ENV_BODIES=$body chk "env vars" env_vars "MODEL STAGE SLURM_JOB_ID"
+  chk "job body committed" committed_file cloud/delta/effect_map_job.sh
+  chk "bash -n effect_map_job.sh" bash -n "$body"
+  chk "worktree clean" clean "$REPO" -- src data cloud
+  gpu_want=$(sed -n 's/^GPU_WANT=//p' "$JOB")
+  grep -q '^FIT_CHECK=1' "$JOB" && fit=1
+  case $gpu_want in A40) stub="NVIDIA A40" ;; A100) stub="NVIDIA A100-SXM4-40GB" ;;
+    *) rec "GPU_WANT" fail "'$gpu_want' in the job header"; return 0 ;; esac
+  load_module_env
+  export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+  chk "tool srun" has_tool srun
+  chk "tool squeue" has_tool squeue
+  units=$(em_units)
+  if grep -q '^BAD' <<< "$units"; then rec "stream queues parse" fail "$(grep '^BAD' <<< "$units")"; units=$(grep -v '^BAD' <<< "$units")
+  else rec "stream queues parse" pass; fi
+  if [ -n "${MODEL:-}" ]; then
+    n=$(awk -v m="$MODEL" '$2 == m' <<< "$units")
+    units=${n:-"- $MODEL ${STAGE:-check} ${VENV:-$W/venv} ${NATURAL:-default} 1"}
+  fi
+  local files="src/effect_map.py"
+  [ $fit = 0 ] || files="$files cloud/delta/effect_map_fit.py"
+  [ -n "$units" ] || { rec "stream units" fail "no active unit of any stream runs $JOBNAME (set MODEL and STAGE)"; return 0; }
+  for stream in $(awk '$1 != "-" {print $1}' <<< "$units" | sort -u); do
+    local out rc=0
+    out=$(em_stream_env "$stream" 2>&1) || rc=$?
+    case $rc in 0) rec "stream $stream env" pass "$out" ;; 3) rec "stream $stream env" pending "$out" ;; *) rec "stream $stream env" fail "$out" ;; esac
+  done
+  while read -r stream m st venv nat n <&3; do
+    py=$venv/bin/python3
+    if ! [[ " $seen_v " == *" $venv "* ]]; then
+      seen_v="$seen_v $venv"
+      chk "venv $venv" exists "$venv/bin/activate" "$py"
+      chk "compile import closure ($(basename "$venv"))" check_compile "$py" "$REPO" $files
+      chk "imports ($(basename "$venv"))" check_imports "$py" "$REPO" $files
+    fi
+    info=$(cd "$REPO" && "$py" -B -c 'import sys; sys.path.insert(0, "src"); import effect_map as M
+print(M.MODELS[sys.argv[1]]["repo"], M.revision(sys.argv[1]))' "$m" 2>&1 </dev/null | tail -n 1)
+    read -r repo rev <<< "$info"
+    if ! [[ ${rev:-} =~ ^[0-9a-f]{40}$ ]]; then rec "$m model spec" fail "$info"; continue; fi
+    if ! [[ " $seen_m " == *" $m "* ]]; then
+      seen_m="$seen_m $m"; MODELS_DONE="$MODELS_DONE${MODELS_DONE:+,}$m"
+      chk "$m model files" snapshot "$repo" "$rev"
+      chk "$m effect_map.py check (tokenizer, template, items, every prompt)" \
+        bash -c 'cd "$1" && CUDA_VISIBLE_DEVICES= nice -n 15 "$2" -B src/effect_map.py check --model "$3" >/dev/null && echo checked' _ "$REPO" "$py" "$m"
+    fi
+    STUB_GPU=$stub chk "$m $st job pins / GPU / revision heredoc on $(basename "$venv") (GPU stubbed)" \
+      run_heredoc "$py" "$n" "$body" 1 "$REPO" "$m" "$gpu_want"
+    case $st in
+      gen)
+        chk "$m gen prompts from the input data$([ $fit = 1 ] && echo ', memory fit')" em_fit "$py" "$m" gen none "$fit"
+        chk "$m gen output absent" absent "$REPO/results/cloud/effect_map/gen/$m.jsonl" ;;
+      run)
+        [ "$nat" != default ] || nat=results/cloud/effect_map/items/$m.json
+        if [ "$nat" != none ] && [ ! -f "$REPO/$nat" ]; then rec "$m run items" fail "missing $nat: the job aborts"
+        else chk "$m run prompts$([ $fit = 1 ] && echo ', memory fit')" em_fit "$py" "$m" run "$nat" "$fit"; fi
+        chk "$m run output absent" absent "$REPO/results/cloud/effect_map/$m/effect_map_$m.csv" ;;
+    esac
+  done 3<<< "$units"
+  chk "results dirs writable" writable "$REPO/results/cloud/effect_map"
+  rec "squeue time limit, GPU memory on the node, model load, scoring" stub "not run"
+}
+
+pc_tokenizer() {   # python, model: pinned tokenizer, template, hand-written render, answer ids
+  cd "$REPO" || return 1
+  CUDA_VISIBLE_DEVICES= nice -n 15 "$1" -B -c 'import sys; sys.path.insert(0, "src"); import paper_c_lib as C
+C.load_tokenizer(sys.argv[1]); print("tokenizer, template, answer ids ok")' "$2"
+}
+profile_paper_c() {
+  local kind=$1 m info repo rev models run=${DRYRUN_RUN_REPO:-$REPO} f j
+  if [ "$kind" = design ]; then chk "env vars" env_vars "MODEL SLURM_JOB_ID"; else chk "env vars" env_vars "SLURM_JOB_ID"; fi
+  chk "worktree clean" clean "$REPO" -- src data cloud
+  load_module_env; venv_env venv_c
+  chk "compile import closure (job python)" check_compile python3 "$REPO" src/paper_c_score.py
+  chk "imports" check_imports python3 "$REPO" src/paper_c_score.py
+  models="qwen llama mistral"
+  [ "$kind" != design ] || models=${MODEL:-$models}
+  for m in $models; do
+    info=$(cd "$REPO" && python3 -B -c 'import sys; sys.path.insert(0, "src"); import paper_c_lib as C
+print(C.PINS[sys.argv[1]]["repo"], C.PINS[sys.argv[1]]["rev"])' "$m" 2>&1 </dev/null | tail -n 1)
+    read -r repo rev <<< "$info"
+    if ! [[ ${rev:-} =~ ^[0-9a-f]{40}$ ]]; then rec "$m model spec" fail "$info"; continue; fi
+    chk "$m model files" snapshot "$repo" "$rev"
+    chk "$m tokenizer" pc_tokenizer python3 "$m"
+    MODELS_DONE="$MODELS_DONE${MODELS_DONE:+,}$m"
+    if [ "$kind" = design ]; then
+      # the lines from C.use_final on read the blind readers' answers: never run here
+      STUB_GPU="NVIDIA A40" HEREDOC_STOP=C.use_final chk "$m job pins / GPU / snapshot heredoc up to the wording gate (GPU stubbed)" \
+        run_heredoc python3 1 "$JOB" 1 "$REPO" "$m"
+      # an absent smoke result is an earlier stage's gate, which the job enforces itself: pending, not fail
+      j=$run/results/cloud/paper_c/nf4_smoke/smoke_${m}_nf4.json
+      if [ -e "$j" ]; then rec "$m NF4 smoke result" pass "$j"
+      else rec "$m NF4 smoke result" pending "missing $j: the job aborts until the NF4 smoke has passed"; fi
+      chk "$m output dir writable" writable "$run/results/cloud/paper_c/design/code/$m"
+    fi
+  done
+  if [ "$kind" = design ]; then
+    # existence and identity with the commit only; these files are blinded and are never read or parsed here
+    for f in items_code_design prompts wordings_code wordings_final_code wording_blind_sheet_code wording_blind_key_code \
+             wording_blind_answers_code_r1 wording_blind_answers_code_r2 wording_blind_answers_code_r3; do
+      chk "data/paper_c/$f.json committed" committed_file "data/paper_c/$f.json"
+    done
+    rec "wording gate (use_final) and NF4 smoke field asserts" stub "not run: the gate reads blinded files"
+  else
+    STUB_GPU="NVIDIA A40" chk "job pins / GPU / snapshot heredoc, all three models (GPU stubbed)" run_heredoc python3 1 "$JOB" 1 "$REPO"
+    chk "output dir writable" writable "$run/results/cloud/paper_c/nf4_smoke"
+  fi
+  chk "slurm output dir writable" writable "$run/results/cloud"
+  rec "GPU load, NF4 load, equality check, scoring" stub "not run"
+}
+
+# the job's own freeze check (spec found by sha256, then the spec's sha256 list), its spec copy moved into TMPD
+p1_freeze() {   # model
+  local m=$1 f=$TMPD/freeze_$1.sh body
+  # a range whose end line is missing would run on into the job itself (srun): take it only if it ends where it must
+  if grep -q '^freeze() {' "$JOB"; then
+    body=$(sed -n '/^pins() {/,/^}/p; /^freeze() {/,/^}/p' "$JOB")
+    [ "$(tail -n 1 <<< "$body")" = "}" ]
+  else
+    body=$(sed -n '/^SPEC=\/tmp\//,/^( eval "\$CHECKS" )/p' "$JOB")
+    [[ $(tail -n 1 <<< "$body") == '( eval "$CHECKS" )'* ]]
+  fi || { echo "cannot take the freeze check out of $JOB: nothing run"; return 1; }
+  ! grep -qE '^[[:space:]]*(srun|sbatch)[[:space:]]' <<< "$body" || { echo "cannot take the freeze check out of $JOB: it would launch; nothing run"; return 1; }
+  {
+    echo 'set -euo pipefail'
+    echo 'die() { echo "ABORT: $*"; exit 1; }'
+    echo 'srun() { die "srun in a dry run"; }; sbatch() { die "sbatch in a dry run"; }'
+    if grep -q '^freeze() {' "$JOB"; then
+      printf '%s\n' "$body"
+      echo "freeze $m"
+    else
+      echo "MODEL=$m"
+      sed -n '/^case "\$MODEL" in/,/^esac/p' "$JOB"
+      echo 'OUT=results/behavior_p1audit_${MODEL}_fp32.csv'
+      printf '%s\n' "$body"
+    fi
+  } | sed 's#SPEC=/tmp/#SPEC=$TMPD/#' > "$f"
+  grep -q 'eval "\$CHECKS"' "$f" && grep -q 'SPEC_SHA=' "$f" || { echo "cannot take the freeze check out of $JOB"; return 1; }
+  cd "$REPO" || return 1
+  TMPD=$TMPD SLURM_JOB_ID=dryrun nice -n 15 bash "$f" | tail -n 4
+}
+p1_rev() {   # model: REV as the job's case block sets it
+  awk -v m="$1)" '$1 == m {f = 1} f && match($0, /REV=[0-9a-f]+/) {print substr($0, RSTART + 4, RLENGTH - 4); exit}' "$JOB"
+}
+p1_launcher_dry() {   # model: the job's own LAUNCH wrapper running the frozen runner with --dry (tokenizer only)
+  cd "$REPO" || return 1
+  local out
+  out=$(SLURM_JOB_ID=dryrun CUDA_VISIBLE_DEVICES= nice -n 15 python3 -u -B -c "$(cat "$TMPD/launch.py")" \
+        src/behavior_p1_audit.py "$1" --dtype float32 --tag fp32 --max-minutes 50 --dry) || { tail -n 8 <<< "$out"; return 1; }
+  grep -E '^(\[dry\]|totals:|forward tokens)' <<< "$out" | tr '\n' ' '; echo
+}
+p1_resume() {   # model, part dir: the runner's own resume check (run_groups) against a COPY of the checkpoint's meta.json
+  cat > "$TMPD/resume_check.py" <<'PY'
+import os, shutil, sys
+sys.path.insert(0, "src")
+import torch
+torch.cuda.get_device_name = lambda *a, **k: "NVIDIA A40"
+import behavior_p1_audit as B
+from transformers import AutoTokenizer
+m, part, tmp = sys.argv[1:4]
+tok = AutoTokenizer.from_pretrained(B.C.MODELS[m], revision=B.C.REVISIONS[m], local_files_only=True)
+tok.padding_side = "left"
+os.makedirs(tmp, exist_ok=True)
+shutil.copy(os.path.join(part, "meta.json"), tmp)        # ids and hashes only; no logits are opened
+items = B.P.item_order()[:B.P.N_ITEMS]                     # as the runner's main() does
+rows, groups = B.build_groups(items, tok, min(B.P.N_PROBE_ITEMS, len(items)))
+
+
+class Same(Exception):
+    pass
+
+
+def stop(*a, **k):
+    raise Same
+
+
+try:
+    B.run_groups(None, tok, rows, groups, B.token_sets(tok)["ids"], tmp, stop, m, 0, dtype="float32", device="cuda:0")
+except Same:
+    n = sum(f.endswith(".npy") and not f.endswith(".blocks.npy") for f in os.listdir(part))
+    print(f"the runner would resume this checkpoint: {n}/{len(groups)} groups on disk")
+PY
+  cd "$REPO" || return 1
+  local out
+  out=$(CUDA_VISIBLE_DEVICES= nice -n 15 python3 -B "$TMPD/resume_check.py" "$1" "$2" "$TMPD/part_$1" 2>&1) || { tail -n 4 <<< "$out"; return 1; }
+  grep -q 'would resume' <<< "$out" || { tail -n 4 <<< "$out"; return 1; }
+  tail -n 1 <<< "$out"
+}
+profile_p1() {
+  local models m rev repo run=${DRYRUN_RUN_REPO:-$REPO} submit=MODEL part
+  if grep -q '^freeze() {' "$JOB"; then submit=P1_MODELS; models=${P1_MODELS:-8b+4b}; models=${models//+/ }
+  else models=${MODEL:-8b 4b}; fi
+  chk "env vars" env_vars "$submit SLURM_JOB_ID"
+  chk "worktree clean" clean "$REPO" -- src data cloud
+  load_module_env; venv_env venv
+  sed -n "/^LAUNCH='/,/__main__\")'\$/p" "$JOB" | sed "1s/^LAUNCH='//; \$s/'\$//" > "$TMPD/launch.py"
+  chk "job LAUNCH wrapper found" test -s "$TMPD/launch.py"
+  chk "compile import closure (job python)" check_compile python3 "$REPO" src/behavior_p1_audit.py "$TMPD/launch.py"
+  chk "imports" check_imports python3 "$REPO" src/behavior_p1_audit.py
+  for m in $models; do
+    case $m in 8b) repo=Qwen/Qwen3-8B ;; 4b) repo=Qwen/Qwen3-4B ;; *) rec "model $m" fail "not 8b or 4b"; continue ;; esac
+    rev=$(p1_rev "$m")
+    if ! [[ $rev =~ ^[0-9a-f]{40}$ ]]; then rec "$m model spec" fail "no REV for $m in the job"; continue; fi
+    MODELS_DONE="$MODELS_DONE${MODELS_DONE:+,}$m"
+    chk "$m model files" snapshot "$repo" "$rev"
+    chk "$m job freeze check (spec and input files by sha256)" p1_freeze "$m"
+    chk "$m output CSV absent (one run only)" absent "$run/results/behavior_p1audit_${m}_fp32.csv"
+    STUB_GPU="NVIDIA A40" chk "$m job version / GPU / snapshot heredoc (GPU stubbed)" run_heredoc python3 1 "$JOB" 2 "$REPO" "$m" "$rev"
+    chk "$m job LAUNCH + runner --dry (tokenizer, bank, every prompt)" p1_launcher_dry "$m"
+    part=$run/results/behavior_p1audit_${m}_fp32.csv.part
+    if [ -d "$part" ]; then chk "$m resume of $part" p1_resume "$m" "$part"
+    else rec "$m checkpoint" pass "no partial checkpoint in $run: a fresh start"; fi
+  done
+  chk "results dir writable" writable "$run/results"
+  chk "slurm output dir writable" writable "$run/results/cloud"
+  rec "squeue time limit, GPU load, scoring, manifest record" stub "not run"
+}
+
+# mechanism stage A (MECH_STAGEA_SPEC.md): both models on one A40, fp32
+profile_mech() {
+  local m info repo rev out=$REPO/results/cloud/mech_stageA
+  chk "env vars" env_vars "MECH_SPENT_GPUH SLURM_JOB_ID"
+  chk "worktree clean" clean "$REPO" -- src data cloud scripts
+  chk "worktree clean (tracked, anywhere: mech_submit)" clean "$REPO" --untracked-files=no
+  load_module_env; venv_env venv
+  chk "compile import closure (job python)" check_compile python3 "$REPO" src/mech_stageA.py
+  chk "imports" check_imports python3 "$REPO" src/mech_stageA.py
+  for m in qwen llama; do
+    info=$(cd "$REPO" && python3 -B -c 'import sys; sys.path.insert(0, "src"); import b8p0_lib as L
+print(L.PINS[sys.argv[1]]["repo"], L.PINS[sys.argv[1]]["rev"])' "$m" 2>&1 </dev/null | tail -n 1)
+    read -r repo rev <<< "$info"
+    if ! [[ ${rev:-} =~ ^[0-9a-f]{40}$ ]]; then rec "$m model spec" fail "$info"; continue; fi
+    chk "$m model files" snapshot "$repo" "$rev"
+    chk "$m model class on meta device, fp32 fit" meta_model python3 "$repo" "$rev" AutoModelForCausalLM 1 float32
+    MODELS_DONE="$MODELS_DONE${MODELS_DONE:+,}$m"
+  done
+  chk "job version / GPU / spec / pin / snapshot heredoc (GPU stubbed)" run_heredoc python3 1 "$JOB" 1 "$REPO"
+  chk "mech_stageA.py check (tokenizers, items, every prompt and site, sample plans, cost)" \
+    bash -c 'set -o pipefail; cd "$1" && nice -n 15 python3 -B src/mech_stageA.py check | tail -n 1' _ "$REPO"
+  chk "comparison CSVs present (E7e, E4d)" exists "$REPO/results/explore_e7e_qwen.csv" \
+    "$REPO/results/explore_e4d_qwen.csv" "$REPO/results/explore_e4d_llama.csv"
+  chk "no finished result (one run only)" absent "$out/explore_mech_stageA_llama.json"
+  chk "no cost-gate STOP" absent "$out/STOP_PROJECTION.json"
+  chk "results dir writable" writable "$out"
+  rec "GPU load, gates, scoring" stub "not run"
+}
+
 # ---------------------------------------------------------------- main
 main() {
   set -uo pipefail
   JIT_SCRATCH=0
   [ "${1:-}" != --jit-scratch ] || { JIT_SCRATCH=1; shift; }
+  local given_repo=""
+  if [ "${1:-}" = --repo ]; then
+    [ $# -ge 2 ] || usage
+    given_repo=$(cd "$2" && pwd -P) || die "no checkout $2"
+    shift 2
+  fi
   [ $# -ge 1 ] && [ $# -le 2 ] || usage
   [ -f "$1" ] || die "no job script $1"
   JOB=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
   local want=${2:-${EXPECT_SHA:-}}
   [[ $want =~ ^[0-9a-f]{40}$ ]] || die "EXPECT_SHA must be the 40-hex commit (argument 2 or environment)"
   export EXPECT_SHA=$want
-  [[ $JOB == */cloud/delta/*.slurm ]] || die "the job script must be <checkout>/cloud/delta/<name>.slurm"
-  local repo=${JOB%/cloud/delta/*}
+  local repo
+  if [ -n "$given_repo" ]; then
+    case $(basename "$JOB") in job_p1_fp32_chunk.slurm|job_p1_fp32_chunk2g.slurm) ;;
+      *) die "--repo is only for the P1 chunk jobs, which run from a copy outside their checkout" ;; esac
+    repo=$given_repo
+  else
+    [[ $JOB == */cloud/delta/*.slurm ]] || die "the job script must be <checkout>/cloud/delta/<name>.slurm"
+    repo=${JOB%/cloud/delta/*}
+  fi
   export GIT_OPTIONAL_LOCKS=0      # git status must not write into a worktree a queued job uses
   if [ -z "${W:-}" ] || [ -z "${HF_HOME:-}" ]; then source "$repo/cloud/delta/env.sh" || die "cannot source env.sh"; fi
   export W HF_HOME REPO=$repo PYTHONDONTWRITEBYTECODE=1
@@ -513,7 +863,11 @@ main() {
   cd "$REPO" || die "cannot cd $REPO"
 
   chk "HEAD is EXPECT_SHA" head_is "$REPO" "$EXPECT_SHA"
-  chk "job script is in the commit, unchanged" bash -c 'cd "$1" && git ls-files --error-unmatch "$2" >/dev/null && git diff --quiet HEAD -- "$2"' _ "$REPO" "$JOB"
+  if [ -z "$given_repo" ]; then
+    chk "job script is in the commit, unchanged" bash -c 'cd "$1" && git ls-files --error-unmatch "$2" >/dev/null && git diff --quiet HEAD -- "$2"' _ "$REPO" "$JOB"
+  else
+    chk "job script copy equals a committed version" bash -c 'set -o pipefail; cd "$1" && b=$(git hash-object "$2") && git log --all --format= --raw --no-abbrev -- "cloud/delta/$3" | awk "{print \$4}" | grep -x "$b" >/dev/null && echo "blob ${b:0:12}"' _ "$REPO" "$JOB" "$(basename "$JOB")"
+  fi
   local f
   for f in "$JOB" "$REPO"/cloud/delta/env.sh "$REPO"/cloud/delta/jit_env.sh "$REPO"/cloud/delta/jit_precompile.sh \
            "$REPO"/cloud/delta/vllm_server.sh; do
@@ -523,8 +877,13 @@ main() {
   case $JOBNAME in
     job_multimodel_owntest) profile_multimodel ;;
     job_confirm_qwen) profile_confirm_qwen ;;
+    job_mech_stageA) profile_mech ;;
     job_s1_pilot_qwen) profile_s1 ;;
     job_f1_stage0) profile_f1 ;;
+    job_effect_map_a40|job_effect_map_a100) profile_effect_map ;;
+    job_paper_c_nf4_smoke) profile_paper_c smoke ;;
+    job_paper_c_design) profile_paper_c design ;;
+    job_p1_fp32|job_p1_fp32_chunk|job_p1_fp32_chunk2g) profile_p1 ;;
     *) rec "profile" fail "no dry-run profile for $JOBNAME: add one to cloud/delta/dryrun_cpu.sh" ;;
   esac
   chk "HEAD still EXPECT_SHA" head_is "$REPO" "$EXPECT_SHA"

@@ -1,4 +1,5 @@
-"""scripts/runner.py pre-job snapshot (INEFFICIENCIES E9): only the job's pinned files are committed. Everything runs in a
+"""scripts/runner.py pre-job pin check (INEFFICIENCIES E9; commit rule 2026-12-23): the runner commits nothing; dirty
+pinned files that match their pin go into the job record as `pinned_uncommitted`. Everything runs in a
 temp git repo with its own queue/; the real queue, gpu.lock and runner are never touched (gpu: false specs, no push).
 Run: nice -n 15 .venv/bin/python -B tests/test_runner_snapshot.py"""
 import hashlib, json, os, pathlib, subprocess, sys, tempfile
@@ -49,8 +50,21 @@ def dirty():
                   "PREREG.md", "tests"], cwd=runner.ROOT, capture_output=True, text=True).stdout.splitlines())
 
 
-def committed():
-    return sorted(git("show", "--relative", "--name-only", "--format=", "HEAD").split())
+def state():
+    """What a commit, add or push would move: HEAD, the number of commits on any ref, and the index."""
+    return git("rev-parse", "HEAD"), git("rev-list", "--all", "--count"), git("diff", "--cached", "--name-only")
+
+
+def recs(*pairs):
+    return [dict(path=p, sha256=sha(text), bytes=len(text)) for p, text in pairs]
+
+
+def once(*extra):
+    argv, sys.argv = sys.argv, ["runner.py", "--once", *extra]
+    try:
+        runner.main()
+    finally:
+        sys.argv = argv
 
 
 def events():
@@ -58,23 +72,26 @@ def events():
     return [json.loads(l) for l in open(p)] if os.path.exists(p) else []
 
 
-def test_only_pinned_files_are_committed():
+def test_snapshot_records_and_commits_nothing():
     for sub in ("", "proj"):
         repo(sub)
         put("src/a.py", "v2\n")                       # pinned, edit matches the pin
         put("src/new.py", "new\n")                    # pinned, untracked
         put("src/other.py", "half-finished\n")        # unrelated, tracked
         put("scripts/junk.py", "half-finished\n")     # unrelated, untracked
-        git("add", "src/other.py")                    # even if staged by someone else
+        git("add", "src/other.py")                    # staged by someone else: must stay staged
         cmd = " && ".join([pin("src/a.py", "v2\n"), pin("src/new.py", "new\n", "'"), pin("data/d.json", "data/d.json v1\n"),
                            "true"])
-        head = runner.snapshot_commit("j1", cmd)
-        assert head == git("rev-parse", "HEAD") and git("log", "-1", "--format=%s") == "run-snapshot: before job j1"
-        assert committed() == ["src/a.py", "src/new.py"], committed()
-        assert [l.split("/", sub.count("/") + bool(sub))[-1] for l in dirty()] == ["scripts/junk.py", "src/other.py"]
+        before, tree = state(), dirty()
+        got = runner.snapshot_pins("j1", cmd)
+        want = recs(("src/a.py", "v2\n"), ("src/new.py", "new\n"))
+        assert got == dict(commit=before[0], tree_dirty_pins=True, pinned_uncommitted=want), got
+        assert state() == before and dirty() == tree
         ev = events()[-1]
-        assert ev["event"] == "snapshot_commit" and ev["paths"] == 2 and ev["job"] == "j1"
-        assert runner.snapshot_commit("j2", cmd) == head                      # nothing pinned is dirty: no commit
+        assert ev["event"] == "pinned_uncommitted" and ev["job"] == "j1" and ev["files"] == want, ev
+        n = len(events())
+        clean = runner.snapshot_pins("j2", pin("data/d.json", "data/d.json v1\n"))
+        assert clean == dict(commit=before[0], tree_dirty_pins=False, pinned_uncommitted=[]) and len(events()) == n
 
 
 def test_pinned_dirty_mismatch_aborts_before_any_commit():
@@ -86,7 +103,7 @@ def test_pinned_dirty_mismatch_aborts_before_any_commit():
     for change in (lambda: None, lambda: os.remove(os.path.join(runner.ROOT, "PREREG.md"))):   # edited; then deleted
         change()
         try:
-            runner.snapshot_commit("j", cmd)
+            runner.snapshot_pins("j", cmd)
         except RuntimeError as e:
             assert str(e).startswith("pin mismatch") and "PREREG.md" in str(e) and "src/a.py" not in str(e), e
         else:
@@ -119,60 +136,73 @@ def test_ignored_and_clean_mismatch_left_to_the_job():
     put("secret/s.txt", "s\n")
     put("src/other.py", "half-finished\n")
     cmd = f"{pin('secret/s.txt', 'something else')} && {pin('src/a.py', 'stale pin')} && true"
-    assert runner.snapshot_commit("j", cmd) == head
+    got = runner.snapshot_pins("j", cmd)
+    assert got == dict(commit=head, tree_dirty_pins=False, pinned_uncommitted=[]), got
 
 
 def test_run_job_end_to_end():
-    """main --once on the temp queue: an OK job moves to done/ with the unrelated edit left alone; a pinned dirty file
-    leaves the job pending, writes PAUSE and logs `refused` with 'pin mismatch'."""
-    repo()
-    put("src/a.py", "v2\n")
-    put("src/other.py", "half-finished\n")
+    """main --once --push on the temp queue: an OK job moves to done/ with commit + pinned_uncommitted, no commit is made
+    or pushed and the outputs stay in the work tree; a failed job likewise; a pinned dirty mismatch leaves the job pending,
+    writes PAUSE and logs `refused` with 'pin mismatch'."""
+    for sub in ("", "proj"):
+        repo(sub)
+        remote = tempfile.mkdtemp()
+        git("init", "-q", "--bare", remote)
+        git("remote", "add", "origin", remote)
+        put("src/a.py", "v2\n")
+        put("src/other.py", "half-finished\n")
+        before = state()
 
-    def queue(jid, cmd):
-        put(f"queue/pending/{jid}.json", json.dumps(dict(id=jid, cmd=cmd, gpu=False, priority=1)))
+        def queue(jid, cmd, **kw):
+            put(f"queue/pending/{jid}.json", json.dumps(dict(id=jid, cmd=cmd, gpu=False, priority=1, **kw)))
 
-    def once():
-        argv, sys.argv = sys.argv, ["runner.py", "--once"]
-        try:
-            runner.main()
-        finally:
-            sys.argv = argv
-
-    queue("ok", pin("src/a.py", "v2\n") + " && echo ran")
-    once()
-    assert os.path.exists(os.path.join(runner.Q, "done", "ok.json"))
-    snap = json.load(open(os.path.join(runner.Q, "done", "ok.json")))["commit"]
-    assert sorted(git("show", "--name-only", "--format=", snap).split()) == ["src/a.py"]
-    assert dirty() == ["src/other.py"]
-    head = git("rev-parse", "HEAD")
-    queue("no", pin("src/other.py", "wanted\n") + " && echo ran")
-    once()
-    assert os.path.exists(os.path.join(runner.Q, "pending", "no.json")) and os.path.exists(os.path.join(runner.Q, "PAUSE"))
-    ev = [e for e in events() if e["event"] == "refused"]
-    assert ev and ev[-1]["job"] == "no" and ev[-1]["error"].startswith("pin mismatch")
-    assert git("rev-parse", "HEAD") == head and dirty() == ["src/other.py"]
+        queue("ok", pin("src/a.py", "v2\n") + ' && mkdir -p results && echo "$RUN_COMMIT" > results/out.csv',
+              expect=["results/out.csv"])
+        once("--push")
+        done = json.load(open(os.path.join(runner.Q, "done", "ok.json")))
+        want = recs(("src/a.py", "v2\n"))
+        assert done["commit"] == before[0] and done["tree_dirty_pins"] is True and done["pinned_uncommitted"] == want, done
+        metrics = json.load(open(os.path.join(runner.Q, "done", "ok.metrics.json")))
+        assert metrics["commit"] == before[0] and "results/out.csv" in metrics["outputs"]
+        assert open(os.path.join(runner.ROOT, "results", "out.csv")).read().strip() == before[0]
+        assert state() == before and git("ls-remote", "origin") == ""
+        untracked = git("status", "--porcelain", "-uall")
+        for rel in ("queue/done/ok.json", "queue/done/ok.metrics.json", "results/out.csv", "results/ok.log", "src/a.py"):
+            assert rel in untracked, (rel, untracked)
+        off = [e for e in events() if e["event"] == "push_disabled"]
+        assert len(off) == 1 and off[0]["note"] == "push disabled (commit rule 2026-12-23)", off
+        queue("fail", pin("src/a.py", "v2\n") + " && exit 3")
+        once()
+        assert os.path.exists(os.path.join(runner.Q, "failed", "fail.json")) and state() == before
+        assert len([e for e in events() if e["event"] == "push_disabled"]) == 1          # not logged without --push
+        queue("no", pin("src/other.py", "wanted\n") + " && echo ran")
+        once()
+        assert os.path.exists(os.path.join(runner.Q, "pending", "no.json")) and os.path.exists(os.path.join(runner.Q, "PAUSE"))
+        ev = [e for e in events() if e["event"] == "refused"]
+        assert ev and ev[-1]["job"] == "no" and ev[-1]["error"].startswith("pin mismatch")
+        assert state() == before
 
 
 def test_checksum_file_form_snapshot():
-    """`shasum -c F`: F and the files it lists are snapshotted; a listed file that does not match its line refuses."""
+    """`shasum -c F`: F and the files it lists are checked and recorded; a listed file that does not match its line refuses."""
     repo()
     put("src/a.py", "v2\n")
     put("src/other.py", "half-finished\n")
-    put("data/list.sha256", f"{sha('v2' + chr(10))}  src/a.py\n{sha('data/d.json v1' + chr(10))} *data/d.json\n")
+    listing = f"{sha('v2' + chr(10))}  src/a.py\n{sha('data/d.json v1' + chr(10))} *data/d.json\n"
+    put("data/list.sha256", listing)
     cmd = "(shasum -a 256 -c data/list.sha256 || exit 1) && true"
-    runner.snapshot_commit("j", cmd)
-    assert committed() == ["data/list.sha256", "src/a.py"], committed()
-    assert dirty() == ["src/other.py"]
-    head = git("rev-parse", "HEAD")
+    before = state()
+    got = runner.snapshot_pins("j", cmd)
+    assert got["pinned_uncommitted"] == recs(("data/list.sha256", listing), ("src/a.py", "v2\n")), got
+    assert state() == before
     put("data/list.sha256", f"{sha('other')}  src/other.py\n")
     try:
-        runner.snapshot_commit("j2", cmd)
+        runner.snapshot_pins("j2", cmd)
     except RuntimeError as e:
         assert str(e).startswith("pin mismatch") and "src/other.py" in str(e) and "list.sha256" not in str(e), e
     else:
         raise AssertionError("not refused")
-    assert git("rev-parse", "HEAD") == head and git("diff", "--cached", "--name-only") == ""
+    assert state() == before
 
 
 def test_untracked_new_and_var_pins():
@@ -183,45 +213,45 @@ def test_untracked_new_and_var_pins():
     for cmd in (pin("src/new.py", "final\n"),
                 f"P='{sha('final' + chr(10))}'; (echo \"$P  src/new.py\" | shasum -a 256 -c || exit 1)"):
         try:
-            runner.snapshot_commit("j", cmd)
+            runner.snapshot_pins("j", cmd)
         except RuntimeError as e:
             assert str(e).startswith("pin mismatch") and "src/new.py (now " in str(e), e
         else:
             raise AssertionError(cmd)
         assert git("rev-parse", "HEAD") == head
     good = f"P='{sha('draft' + chr(10))}'; (echo \"$P  src/new.py\" | shasum -a 256 -c || exit 1)"
-    runner.snapshot_commit("j", good)
-    assert committed() == ["src/new.py"]
+    got = runner.snapshot_pins("j", good)
+    assert got["pinned_uncommitted"] == recs(("src/new.py", "draft\n")) and git("rev-parse", "HEAD") == head
+    assert git("ls-files", "src/new.py") == ""
 
 
 def test_big_untracked_and_results_pins():
-    """An untracked pinned file over 20 MB that matches is recorded, not committed; a mismatched one refuses before any
-    commit. A pinned results/ file is snapshotted like any other (tracked and dirty: committed if it matches), and a
-    git-ignored one is left to the job."""
+    """An untracked pinned file over 20 MB that matches is recorded (also as `snapshot_uncommitted`); a mismatched one
+    refuses. A dirty tracked results/ file is recorded like any other; a git-ignored one is left to the job."""
     repo()
     head = git("rev-parse", "HEAD")
     big = "x" * (runner.MAX_UNTRACKED_MB * 2**20 + 1)
     put("data/big.bin", big)
-    rec = dict(path="data/big.bin", bytes=len(big), sha256=sha(big))
-    assert runner.snapshot_commit("j", pin("data/big.bin", big)) == head          # only the big file: no commit
+    rec = recs(("data/big.bin", big))
+    before = state()
+    assert runner.snapshot_pins("j", pin("data/big.bin", big))["pinned_uncommitted"] == rec
     ev = events()[-1]
-    assert ev["event"] == "snapshot_uncommitted" and ev["job"] == "j" and ev["files"] == [rec], ev
-    assert git("diff", "--cached", "--name-only") == "" and git("ls-files", "data/big.bin") == ""
-    put("src/a.py", "v2\n")                                   # with a small one: commit holds it, body records the big
-    runner.snapshot_commit("j2", f"{pin('data/big.bin', big)} && {pin('src/a.py', 'v2' + chr(10))}")
-    assert committed() == ["src/a.py"] and git("ls-files", "data/big.bin") == ""
-    assert git("log", "-1", "--format=%s") == "run-snapshot: before job j2"
-    assert git("log", "-1", "--format=%b") == f"uncommitted sha256={sha(big)} bytes={len(big)} path=data/big.bin"
-    assert [e["event"] for e in events()[-2:]] == ["snapshot_commit", "snapshot_uncommitted"]
-    head, n = git("rev-parse", "HEAD"), len(events())
+    assert ev["event"] == "snapshot_uncommitted" and ev["job"] == "j" and ev["files"] == rec, ev
+    assert state() == before and git("ls-files", "data/big.bin") == ""
+    put("src/a.py", "v2\n")                                   # with a small one: both listed, only the big one flagged
+    got = runner.snapshot_pins("j2", f"{pin('data/big.bin', big)} && {pin('src/a.py', 'v2' + chr(10))}")
+    assert got["pinned_uncommitted"] == rec + recs(("src/a.py", "v2\n")) and state() == before
+    assert [e["event"] for e in events()[-2:]] == ["pinned_uncommitted", "snapshot_uncommitted"]
+    assert events()[-1]["files"] == rec
+    n = len(events())
     put("src/a.py", "v3\n")
     try:
-        runner.snapshot_commit("j3", f"{pin('data/big.bin', 'other')} && {pin('src/a.py', 'v3' + chr(10))}")
+        runner.snapshot_pins("j3", f"{pin('data/big.bin', 'other')} && {pin('src/a.py', 'v3' + chr(10))}")
     except RuntimeError as e:
         assert str(e).startswith("pin mismatch") and "data/big.bin (now " in str(e), e
     else:
         raise AssertionError("mismatched big file not refused")
-    assert git("rev-parse", "HEAD") == head and git("diff", "--cached", "--name-only") == "" and len(events()) == n
+    assert state() == before and len(events()) == n
     git("checkout", "-q", "--", "src/a.py")
     os.remove(os.path.join(runner.ROOT, "data/big.bin"))
     put("results/r.csv", "v1\n")
@@ -229,8 +259,10 @@ def test_big_untracked_and_results_pins():
     git("commit", "-q", "-m", "r")
     put("results/r.csv", "v2\n")
     put("secret/in.csv", "x\n")
-    runner.snapshot_commit("j", f"{pin('results/r.csv', 'v2' + chr(10))} && {pin('secret/in.csv', 'stale')}")
-    assert committed() == ["results/r.csv"]
+    head = git("rev-parse", "HEAD")
+    got = runner.snapshot_pins("j", f"{pin('results/r.csv', 'v2' + chr(10))} && {pin('secret/in.csv', 'stale')}")
+    assert got == dict(commit=head, tree_dirty_pins=True, pinned_uncommitted=recs(("results/r.csv", "v2\n"))), got
+    assert git("rev-parse", "HEAD") == head
 
 
 def test_refusal_paths_through_main():
@@ -238,13 +270,6 @@ def test_refusal_paths_through_main():
     leave the job pending, write PAUSE and log `refused`; a later --once with PAUSE present runs nothing."""
     repo()
     head = git("rev-parse", "HEAD")
-
-    def once():
-        argv, sys.argv = sys.argv, ["runner.py", "--once"]
-        try:
-            runner.main()
-        finally:
-            sys.argv = argv
 
     big = "y" * (runner.MAX_UNTRACKED_MB * 2**20 + 1)
     put("data/big.bin", big)
@@ -275,7 +300,7 @@ def test_zero_pins_refused():
     put("src/a.py", "v2\n")
     for cmd in ("python src/a.py", "shasum -a 256 src/a.py > x.log", pin("/etc/hosts", "x")):
         try:
-            runner.snapshot_commit("j", cmd)
+            runner.snapshot_pins("j", cmd)
         except RuntimeError as e:
             assert str(e) == "no pins", e
         else:
@@ -284,25 +309,22 @@ def test_zero_pins_refused():
 
 
 def test_big_untracked_job_runs_through_main():
-    """main --once: a job pinning a matching big untracked file runs to done/; the file stays untracked and the record
-    is committed with queue/events.jsonl."""
+    """main --once: a job pinning a matching big untracked file runs to done/; the file stays untracked and is listed."""
     repo()
     big = "z" * (runner.MAX_UNTRACKED_MB * 2**20 + 1)
     put("data/big.bin", big)
     put("queue/pending/b.json", json.dumps(dict(id="b", cmd=pin("data/big.bin", big) + " && echo ran", gpu=False)))
-    argv, sys.argv = sys.argv, ["runner.py", "--once"]
-    try:
-        runner.main()
-    finally:
-        sys.argv = argv
-    assert os.path.exists(os.path.join(runner.Q, "done", "b.json"))
-    assert git("ls-files", "data/big.bin") == "" and os.path.getsize(os.path.join(runner.ROOT, "data/big.bin")) == len(big)
-    assert sha(big) in git("show", "HEAD:queue/events.jsonl")
+    before = state()
+    once()
+    done = json.load(open(os.path.join(runner.Q, "done", "b.json")))
+    assert done["pinned_uncommitted"] == recs(("data/big.bin", big)) and done["commit"] == before[0]
+    assert state() == before and git("ls-files", "data/big.bin") == ""
+    assert os.path.getsize(os.path.join(runner.ROOT, "data/big.bin")) == len(big)
 
 
 def test_deleted_checksum_file_refuses():
     """A tracked checksum file named by `shasum -c F` that has been deleted refuses the job: the deletion is not swept
-    into a run-snapshot commit (QR G3 2026-12-23)."""
+    as a mere dirty file (QR G3 2026-12-23)."""
     repo()
     put("data/list.sha256", f"{sha('src/a.py v1' + chr(10))}  src/a.py\n")
     git("add", "data/list.sha256")
@@ -310,7 +332,7 @@ def test_deleted_checksum_file_refuses():
     head = git("rev-parse", "HEAD")
     os.remove(os.path.join(runner.ROOT, "data/list.sha256"))
     try:
-        runner.snapshot_commit("j", "(shasum -a 256 -c data/list.sha256 || exit 1) && true")
+        runner.snapshot_pins("j", "(shasum -a 256 -c data/list.sha256 || exit 1) && true")
     except RuntimeError as e:
         assert str(e).startswith("pin mismatch") and "data/list.sha256 (now missing" in str(e), e
     else:

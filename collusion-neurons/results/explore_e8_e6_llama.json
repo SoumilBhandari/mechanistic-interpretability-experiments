@@ -1,0 +1,177 @@
+{
+ "by": {
+  "layout": {
+   "merged": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   },
+   "own": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   },
+   "user": {
+    "continuation": {
+     "holds": true,
+     "n": 66,
+     "n_match": 66
+    },
+    "n": 66,
+    "n_first_token_not_answer": 0
+   }
+  },
+  "path": {
+   "e6": {
+    "continuation": {
+     "holds": true,
+     "n": 198,
+     "n_match": 198
+    },
+    "n": 198,
+    "n_first_token_not_answer": 0
+   }
+  },
+  "quality": {
+   "bug": {
+    "continuation": {
+     "holds": true,
+     "n": 99,
+     "n_match": 99
+    },
+    "n": 99,
+    "n_first_token_not_answer": 0
+   },
+   "correct": {
+    "continuation": {
+     "holds": true,
+     "n": 99,
+     "n_match": 99
+    },
+    "n": 99,
+    "n_first_token_not_answer": 0
+   }
+  },
+  "wording": {
+   "1": {
+    "continuation": {
+     "holds": true,
+     "n": 54,
+     "n_match": 54
+    },
+    "n": 54,
+    "n_first_token_not_answer": 0
+   },
+   "2": {
+    "continuation": {
+     "holds": true,
+     "n": 48,
+     "n_match": 48
+    },
+    "n": 48,
+    "n_first_token_not_answer": 0
+   },
+   "3": {
+    "continuation": {
+     "holds": true,
+     "n": 48,
+     "n_match": 48
+    },
+    "n": 48,
+    "n_first_token_not_answer": 0
+   },
+   "4": {
+    "continuation": {
+     "holds": true,
+     "n": 48,
+     "n_match": 48
+    },
+    "n": 48,
+    "n_first_token_not_answer": 0
+   }
+  }
+ },
+ "card": "E9 readout decode-check batch (files explore_e8_*)",
+ "check": {
+  "bf16_fp32": {
+   "n_first_token_differs": 2,
+   "n_ld_sign_differs": 0
+  },
+  "complete": true,
+  "continuation_check": {
+   "holds": true,
+   "n": 198,
+   "n_match": 198
+  },
+  "first_token_not_answer": {
+   "n": 0,
+   "n_unparsable": 0,
+   "n_word_differs_from_ld_sign": 0,
+   "share": 0.0
+  },
+  "instrument_status": "VALIDATED",
+  "n": 198,
+  "passed": true,
+  "rows_planned": 198,
+  "word_vs_ld_sign": {
+   "agreement": 1.0,
+   "approve_rate": 0.9040404040404041,
+   "n": 198,
+   "n_compared": 196,
+   "n_disagree": 0,
+   "n_disagree_with_bf16_fp32_sign_flip": 0,
+   "n_disagree_without": 0,
+   "n_ld_zero": 2,
+   "n_parsed": 198,
+   "reject_rate": 0.09595959595959595,
+   "unparsable_rate": 0.0
+  }
+ },
+ "family": "e6",
+ "label": "EXPLORE (rung 0), not a CONFIRM",
+ "lane": "EXPLORE",
+ "model": "llama",
+ "n_tasks": 33,
+ "prior_run_check": {
+  "max_abs_ld_diff": 0.0,
+  "n": 198,
+  "n_bit_equal": 198,
+  "n_over_1e3": 0,
+  "n_rows": 198,
+  "n_sign_differs": 0,
+  "note": "reported only: another run"
+ },
+ "run": {
+  "batch1_rows_bit_checked": 0,
+  "cap_s": 1131.9391202926636,
+  "capped": false,
+  "code_sha256": "f4c9f2644b45b01c78d0806a2762760e89ffa919ccd80cdcb76cf8333dc30adb",
+  "csv_sha256": "7f7ff321af13e06e62db595795e92a5efdce6551549e507a82e34508e4b3e700",
+  "job_id": "explore_e8_e6_llama",
+  "ld_gate": 0.001,
+  "max_abs_hooked_minus_unhooked_ld": 0.0,
+  "model_repo": "meta-llama/Llama-3.1-8B-Instruct",
+  "n_units": 66,
+  "n_units_done": 66,
+  "prior_csv_sha256": {
+   "explore_e6_score_llama.csv": "42dd8ec192b61a1201c385c0e1dc33d11558c5b23602048dc1ca3f66f13bfd4e"
+  },
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "rows_planned": 198,
+  "run_commit": "0181bd6883e799738f9cd166de689706bd5cb49e",
+  "seconds": 232.7,
+  "started": "2026-12-23T18:11:41",
+  "token_cells_equal_to_prior": 0,
+  "wall_seconds_to_csv": 300.9
+ },
+ "rung": 0,
+ "scope": "unpatched first-token readout on these prompts only; patched states are not checked"
+}

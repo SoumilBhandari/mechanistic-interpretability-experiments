@@ -807,6 +807,60 @@ def test_fit_check_arithmetic():
 
 
 
+def test_snapshot_ignore_patterns():
+    """effect_map_job.sh heredoc and effect_map_fit.py: the offline snapshot check skips only files no load reads. Run on
+    the real huggingface_hub with a made-up cache holding the repo listing."""
+    import ast, re
+    from huggingface_hub import snapshot_download
+    from huggingface_hub.errors import IncompleteSnapshotError
+
+    def calls(src):
+        return [n for n in ast.walk(ast.parse(src))
+                if isinstance(n, ast.Call) and getattr(n.func, "attr", getattr(n.func, "id", "")) == "snapshot_download"]
+
+    job = open(os.path.join(M.ROOT, "cloud/delta/effect_map_job.sh")).read()
+    fit = open(os.path.join(M.ROOT, "cloud/delta/effect_map_fit.py")).read()
+    consts = {t.id: ast.literal_eval(n.value) for n in ast.parse(fit).body if isinstance(n, ast.Assign)
+              for t in n.targets if getattr(t, "id", "") == "IGNORE"}
+    got = []
+    for src in (re.search(r"<<'PY'\n(.*?)\nPY\n", job, re.S).group(1), fit):
+        (c,) = calls(src)
+        kw = {k.arg: k.value for k in c.keywords}
+        assert ast.literal_eval(kw["local_files_only"]) is True
+        v = kw["ignore_patterns"]
+        got.append(consts[v.id] if isinstance(v, ast.Name) else ast.literal_eval(v))
+    assert got[0] == got[1], got
+
+    needed = ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json", "tokenizer.model",
+              "special_tokens_map.json", "chat_template.jinja", "added_tokens.json", "vocab.json", "merges.txt",
+              "model.safetensors.index.json", "model-00001-of-00002.safetensors", "model-00002-of-00002.safetensors",
+              "model.safetensors"]
+    skipped = ["original/params.json", "metal/model.bin", "consolidated.safetensors", "README.md", ".gitattributes",
+               "LICENSE", "USE_POLICY", "USAGE_POLICY"]
+    rev, repo = "a" * 40, "org/made-up"
+    cache = pathlib.Path(tempfile.mkdtemp())
+    store = cache / "models--org--made-up"
+    snap = store / "snapshots" / rev
+    snap.mkdir(parents=True)
+    (store / "trees").mkdir()
+    (store / "trees" / f"{rev}.json").write_text(json.dumps(dict(format_version=1, files={
+        f: dict(size=1, blob_id="0" * 40) for f in needed + skipped})))
+    for f in needed:
+        (snap / f).write_text("x")
+
+    def check(**kw):
+        return snapshot_download(repo, revision=rev, local_files_only=True, cache_dir=str(cache), **kw)
+
+    with raises(IncompleteSnapshotError):          # the defect: the unfiltered check refuses this cache
+        check()
+    assert os.path.realpath(check(ignore_patterns=got[0])) == os.path.realpath(snap)
+    for f in needed:                               # a missing file the load reads still refuses
+        (snap / f).unlink()
+        with raises(IncompleteSnapshotError):
+            check(ignore_patterns=got[0])
+        (snap / f).write_text("x")
+
+
 def test_analyze_surfaces_hardware():
     """analyze(): models.<key>.hardware from each run's attempts, with the advisor's quoted note; mixed across models."""
     sys.path.insert(0, os.path.join(M.ROOT, "scripts"))

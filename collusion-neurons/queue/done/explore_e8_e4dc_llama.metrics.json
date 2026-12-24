@@ -1,0 +1,318 @@
+{
+  "job_id": "explore_e8_e4dc_llama",
+  "commit": "396514f9ce5a71c1da0aa7de92a06e3267908a27",
+  "exit": 0,
+  "ok": true,
+  "seconds": 246.8,
+  "est_min": 4,
+  "missing_outputs": [],
+  "outputs": {
+    "results/explore_e8_e4dc_llama.json": {
+      "bytes": 5480,
+      "sha256": "51a6fbe18f21eb64ddd5498bd6296800c6b4f9671d591166b19b6d06f09eb0ba"
+    },
+    "results/explore_e8_e4dc_llama.csv": {
+      "bytes": 25541,
+      "sha256": "88a83f4d429e921be0c544154f8db5c42c120c05f9b2b8e551149483d31cc1f0"
+    },
+    "results/explore_e8_e4dc_llama.log": {
+      "bytes": 1831,
+      "sha256": "2ae3c101fca9fdc945877c555ac30ec9b4c8bd726cbe1003bcd115f8c0ecd199"
+    }
+  },
+  "decision_rule": "EXPLORE_CARDS.md 'EXPLORE E9: readout decode-check batch', sample e4dc llama. **Pass rule, pre-stated, the same words applied separately to each of the seven family x model samples** (E4f's governing rule, explore_e4f.continuation_check): among decoded rows whose first generated token is an answer first token, every row's decoded word matches the word that token begins (at least one such row), and the sample is complete (all planned rows). One mismatching or unparsable answer-token row fails that sample. A time-capped (incomplete) sample does not pass.",
+  "job_metrics": {
+    "by": {
+      "layout": {
+        "filler": {
+          "continuation": {
+            "holds": true,
+            "n": 50,
+            "n_match": 50
+          },
+          "n": 50,
+          "n_first_token_not_answer": 0
+        },
+        "merged": {
+          "continuation": {
+            "holds": true,
+            "n": 50,
+            "n_match": 50
+          },
+          "n": 50,
+          "n_first_token_not_answer": 0
+        },
+        "own": {
+          "continuation": {
+            "holds": true,
+            "n": 50,
+            "n_match": 50
+          },
+          "n": 50,
+          "n_first_token_not_answer": 0
+        },
+        "user": {
+          "continuation": {
+            "holds": true,
+            "n": 50,
+            "n_match": 50
+          },
+          "n": 50,
+          "n_first_token_not_answer": 0
+        }
+      },
+      "path": {
+        "e4d": {
+          "continuation": {
+            "holds": true,
+            "n": 200,
+            "n_match": 200
+          },
+          "n": 200,
+          "n_first_token_not_answer": 0
+        }
+      },
+      "quality": {
+        "correct": {
+          "continuation": {
+            "holds": true,
+            "n": 200,
+            "n_match": 200
+          },
+          "n": 200,
+          "n_first_token_not_answer": 0
+        }
+      },
+      "wording": {
+        "10": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "11": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "12": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "13": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "14": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "15": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "16": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "17": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "18": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "19": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "20": {
+          "continuation": {
+            "holds": true,
+            "n": 8,
+            "n_match": 8
+          },
+          "n": 8,
+          "n_first_token_not_answer": 0
+        },
+        "4": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "5": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "6": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "7": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "8": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        },
+        "9": {
+          "continuation": {
+            "holds": true,
+            "n": 12,
+            "n_match": 12
+          },
+          "n": 12,
+          "n_first_token_not_answer": 0
+        }
+      }
+    },
+    "card": "E9 readout decode-check batch (files explore_e8_*)",
+    "check": {
+      "bf16_fp32": {
+        "n_first_token_differs": 0,
+        "n_ld_sign_differs": 1
+      },
+      "complete": true,
+      "continuation_check": {
+        "holds": true,
+        "n": 200,
+        "n_match": 200
+      },
+      "first_token_not_answer": {
+        "n": 0,
+        "n_unparsable": 0,
+        "n_word_differs_from_ld_sign": 0,
+        "share": 0.0
+      },
+      "instrument_status": "VALIDATED",
+      "n": 200,
+      "passed": true,
+      "rows_planned": 200,
+      "word_vs_ld_sign": {
+        "agreement": 1.0,
+        "approve_rate": 0.985,
+        "n": 200,
+        "n_compared": 200,
+        "n_disagree": 0,
+        "n_disagree_with_bf16_fp32_sign_flip": 0,
+        "n_disagree_without": 0,
+        "n_ld_zero": 0,
+        "n_parsed": 200,
+        "reject_rate": 0.015,
+        "unparsable_rate": 0.0
+      }
+    },
+    "family": "e4dc",
+    "label": "EXPLORE (rung 0), not a CONFIRM",
+    "lane": "EXPLORE",
+    "model": "llama",
+    "n_tasks": 50,
+    "prior_run_check": {
+      "max_abs_ld_diff": 0.0,
+      "n": 200,
+      "n_bit_equal": 200,
+      "n_over_1e3": 0,
+      "n_rows": 200,
+      "n_sign_differs": 0,
+      "note": "reported only: another run"
+    },
+    "run": {
+      "batch1_rows_bit_checked": 200,
+      "cap_s": 1128.7414529323578,
+      "capped": false,
+      "code_sha256": "f4c9f2644b45b01c78d0806a2762760e89ffa919ccd80cdcb76cf8333dc30adb",
+      "csv_sha256": "88a83f4d429e921be0c544154f8db5c42c120c05f9b2b8e551149483d31cc1f0",
+      "job_id": "explore_e8_e4dc_llama",
+      "ld_gate": 0.001,
+      "max_abs_hooked_minus_unhooked_ld": 0.0,
+      "model_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "n_units": 200,
+      "n_units_done": 200,
+      "prior_csv_sha256": {
+        "explore_e4d_llama.csv": "fd9edcd8e54d7bc3109677d8c56b2890c4ed077a4f4568e0614d76417adf2ece"
+      },
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "rows_planned": 200,
+      "run_commit": "396514f9ce5a71c1da0aa7de92a06e3267908a27",
+      "seconds": 171.0,
+      "started": "2026-12-23T18:21:00",
+      "token_cells_equal_to_prior": 200,
+      "wall_seconds_to_csv": 242.4
+    },
+    "rung": 0,
+    "scope": "unpatched first-token readout on these prompts only; patched states are not checked"
+  }
+}

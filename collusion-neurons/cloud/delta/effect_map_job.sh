@@ -46,7 +46,9 @@ import effect_map as M
 key = sys.argv[1]
 assert len(names) >= M.MODELS[key]["min_gpus"], (key, "needs more GPUs", names)
 rev = M.revision(key)                                   # refuses an unset revision
-huggingface_hub.snapshot_download(M.MODELS[key]["repo"], revision=rev, local_files_only=True)
+# files no load reads; without this the completeness check (cached repo listing) refuses the pinned-file downloads
+huggingface_hub.snapshot_download(M.MODELS[key]["repo"], revision=rev, local_files_only=True,
+    ignore_patterns=["original/*", "metal/*", "consolidated*", "*.md", ".gitattributes", "LICENSE*", "USE_POLICY*", "USAGE_POLICY*"])
 print(M.base_of(key))
 PY
 ) || die "pins, GPU, revision or snapshot check failed"

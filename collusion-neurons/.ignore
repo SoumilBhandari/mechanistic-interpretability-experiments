@@ -1,0 +1,3 @@
+# ripgrep / Grep-tool default excludes (blinding): private paper files and blinded Paper C data
+papers/
+data/paper_c/

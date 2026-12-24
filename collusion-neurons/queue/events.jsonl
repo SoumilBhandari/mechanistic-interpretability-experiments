@@ -369,3 +369,9 @@
 {"time": "2026-12-23T18:07:05", "event": "finish", "job": "explore_e8_e4bc_llama", "ok": true, "exit": 0, "seconds": 248.4, "missing": null}
 {"time": "2026-12-23T18:07:07", "event": "start", "job": "explore_e8_e6_qwen", "commit": "96484d7", "est_min": 6, "priority": 55.097}
 {"time": "2026-12-23T18:11:36", "event": "finish", "job": "explore_e8_e6_qwen", "ok": true, "exit": 0, "seconds": 268.2, "missing": null}
+{"time": "2026-12-23T18:11:38", "event": "start", "job": "explore_e8_e6_llama", "commit": "0181bd6", "est_min": 7, "priority": 55.096}
+{"time": "2026-12-23T18:16:42", "event": "finish", "job": "explore_e8_e6_llama", "ok": true, "exit": 0, "seconds": 304.9, "missing": null}
+{"time": "2026-12-23T18:16:45", "event": "start", "job": "explore_e8_e4dc_qwen", "commit": "fd9f8d4", "est_min": 4, "priority": 55.095}
+{"time": "2026-12-23T18:20:54", "event": "finish", "job": "explore_e8_e4dc_qwen", "ok": true, "exit": 0, "seconds": 249.6, "missing": null}
+{"time": "2026-12-23T18:20:57", "event": "start", "job": "explore_e8_e4dc_llama", "commit": "396514f", "est_min": 4, "priority": 55.094}
+{"time": "2026-12-23T18:25:04", "event": "finish", "job": "explore_e8_e4dc_llama", "ok": true, "exit": 0, "seconds": 246.8, "missing": null}

@@ -28,3 +28,7 @@ data/bank_v5/mbpp_pool.json
 
 # synthetic CONFIRM reimplementation fixtures (61 MB; regenerate with scripts/confirm_qwen_reimpl_fixtures.py; shas in MANIFEST.sha256)
 results/confirm_qwen_reimpl/fixtures/
+
+# mechanism stage A: per-wording part files (the final CSVs are the data)
+results/cloud/mech_stageA/parts/
+.claude/settings.local.json

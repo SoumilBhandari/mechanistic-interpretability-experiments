@@ -1,37 +1,153 @@
 #!/usr/bin/env python3
-"""Tests of budget_guard.py, budget_reconcile.py and their use in stream_tick_mac.sh. Fake ssh / sacct / squeue /
+"""Tests of budget_guard.py, budget_reconcile.py and their use in stream_tick_mac.sh. Strict fake ssh / sacct / squeue /
 accounts / sreport / osascript in a temp dir; nothing leaves this machine. Run: python3 scripts/test_budget.py
 """
-import datetime as dt, glob, os, shutil, subprocess, sys, tempfile, unittest
+import datetime as dt, glob, json, os, shutil, subprocess, sys, tempfile, unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import budget_guard as bg, budget_reconcile as br
+import budget_guard as bg, budget_reconcile as br, ledger_sync
 
 D = dt.datetime
-STUB = {
-    "ssh": """#!/bin/bash
-for a; do last=$a; done
-if [ "$last" = "python3 -" ]; then
-  [ ! -e "$F/down" ] || { echo "Permission denied" >&2; exit 255; }
-  echo q >> "$F/queries"; echo "motd noise"; exec python3 -
-fi
-[ ! -e "$F/down" ] || { echo "Permission denied" >&2; exit 255; }
-echo tick >> "$F/ticks"
-""",
-    "sacct": '#!/bin/bash\necho "$*" >> "$F/sacct_args"\n[ ! -e "$F/sacct_fail" ] || exit 1\ncat "$F/sacct"\n',
-    "squeue": '#!/bin/bash\n[ ! -e "$F/squeue_fail" ] || exit 1\ncat "$F/squeue"\n',
-    "accounts": '#!/bin/bash\n[ ! -e "$F/accounts_fail" ] || exit 1\ncat "$F/accounts"\n',
-    "sreport": '#!/bin/bash\necho "$*" >> "$F/sreport_args"\ncat "$F/sreport"\n',
-    "osascript": '#!/bin/bash\necho "$*" >> "$F/alerts"\n',
-}
+# Strict fakes (BUILDER_BRIEF.md): each accepts ONLY the argument forms the scripts pass, else exit 1 and a line in
+# $F/rejected (tearDown fails on it, so a caller that swallows the error cannot hide it). FIELDS is spelled out here, not
+# imported from budget_guard, so a changed call has to be re-modelled. Replay mode ($F/replay = a fixtures folder) serves
+# the REAL outputs recorded on Delta for the recorded argv.
+FAKE = r"""
+import datetime as dt, json, os, re, sys
+F, name, argv = os.environ["F"], os.path.basename(sys.argv[0]), sys.argv[1:]
+FIELDS = "JobID,JobName,Partition,Start,End,ElapsedRaw,AllocTRES,State,ExitCode,TimelimitRaw,ReqTRES"
+ISO = "%Y-%m-%dT%H:%M:%S"
+STAMP = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d"
+SSH_OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4"]
+TICK = r"bash -lc 'source /[\w./-]+/cloud/delta/env\.sh && bash \$W/stream_ctl/stream_tick\.sh --all'"
+
+def reject(why="unmodelled arguments"):
+    msg = "%s: error: strict fake: %s: %r" % (name, why, argv)
+    with open(F + "/rejected", "a") as f:
+        f.write(msg + "\n")
+    sys.exit(msg)
+
+def read(p, default=""):
+    return open(p).read() if os.path.exists(p) else default
+
+def log(p, line):
+    with open(F + "/" + p, "a") as f:
+        f.write(line + "\n")
+
+def match(*pattern):                    # a str is literal, a compiled regex must match the whole argument
+    return len(argv) == len(pattern) and all(p == a if isinstance(p, str) else p.fullmatch(a) for p, a in zip(pattern, argv))
+
+def fail_flag():
+    if os.path.exists(F + "/" + name + "_fail"):
+        sys.exit(1)
+
+def replay(want_ids=None):
+    d = read(F + "/replay").strip()
+    if not d:
+        return
+    for c in json.load(open(d + "/commands.json"))["calls"]:
+        rec, text = c["argv"], read(d + "/" + c["file"])
+        if rec == [name] + argv and want_ids is None:
+            sys.stdout.write(text)
+            sys.exit(0)
+        if want_ids and rec[0] == name and "-j" in rec and set(want_ids) <= set(rec[rec.index("-j") + 1].split(",")):
+            sys.stdout.write("".join(l + "\n" for l in text.splitlines() if l.split("|")[0] in want_ids))
+            sys.exit(0)
+    reject("no recorded output for this call")
+
+user, account = read(F + "/who", "me acc").split()
+
+if name == "ssh":
+    tick = match("-n", *SSH_OPTS, "delta", re.compile(TICK))
+    if not (tick or match(*SSH_OPTS, "delta", "python3 -")):
+        reject()
+    if os.path.exists(F + "/down"):
+        sys.stderr.write("Permission denied\n")
+        sys.exit(255)
+    if tick:
+        log("ticks", "tick")
+    else:
+        log("queries", "q")
+        print("motd noise", flush=True)
+        os.execvp("python3", ["python3", "-"])
+
+elif name == "squeue":
+    if not match("-h", "-o", "%i", "-u", user, "-A", account):
+        reject()
+    fail_flag()
+    replay()
+    sys.stdout.write(read(F + "/squeue"))
+
+elif name == "sacct":
+    log("sacct_args", " ".join(argv))
+    month = re.compile(r"\d{4}-\d\d-01T00:00:00")
+    window = match("-D", "-X", "-n", "-P", "-T", "-S", month, "-E", "now", "-o", FIELDS, "-u", user, "-A", account)
+    byid = match("-D", "-X", "-n", "-P", "-j", re.compile(r"\d+(,\d+)*"), "-o", FIELDS)
+    if not (window or byid):
+        reject()
+    fail_flag()
+    replay(argv[5].split(",") if byid else None)
+    rows = read(F + "/sacct").splitlines()
+    if byid:                                                # by id: every attempt, whatever its dates, held or not
+        ids = argv[5].split(",")
+        out = [r for r in rows if r.split("|")[0] in ids]
+    else:                                                   # window: not held (Eligible Unknown), not over before -S
+        since, held, out = dt.datetime.strptime(argv[6], ISO), read(F + "/held").split(), []
+        for r in rows:
+            p = r.split("|")
+            if len(p) == 11:
+                if p[0] in held:
+                    continue
+                if re.fullmatch(STAMP, p[4]):
+                    end = dt.datetime.strptime(p[4], ISO)
+                    if end < since:
+                        continue
+                    if re.fullmatch(STAMP, p[3]) and dt.datetime.strptime(p[3], ISO) < since:     # -T clips
+                        p[3] = argv[6]
+                        p[5] = str(min(int(p[5]), int((end - since).total_seconds())))
+                        r = "|".join(p)
+            out.append(r)
+    sys.stdout.write("".join(r + "\n" for r in out))
+
+elif name == "accounts":
+    if argv:
+        reject()
+    fail_flag()
+    replay()
+    sys.stdout.write(read(F + "/accounts"))
+
+elif name == "sreport":
+    if not match("-n", "-P", "-T", "billing", "cluster", "AccountUtilizationByUser", "accounts=" + account,
+                 re.compile("start=" + STAMP), re.compile("end=" + STAMP), "-t", "Minutes", "format=Login,TRESName,Used"):
+        reject()
+    if argv[7].split("=")[1] >= argv[8].split("=")[1]:
+        reject("end is not after start")
+    log("sreport_args", " ".join(argv))
+    fail_flag()
+    replay()
+    sys.stdout.write(read(F + "/sreport"))
+
+elif name == "osascript":
+    if not match("-e", re.compile('display notification "[^"]*" with title "Delta streams" sound name "Basso"')):
+        reject()
+    log("alerts", " ".join(argv))
+
+else:
+    reject("unknown tool")
+"""
+TOOLS = ("ssh", "sacct", "squeue", "accounts", "sreport", "osascript")
+FIXTURES = os.path.join(HERE, "..", "tests", "fixtures", "budget")
+MONTH_START = f"{dt.date.today():%Y-%m}-01T00:00:00"      # synthetic jobs must fall inside sacct's month window
 
 
-def job(jid="1", name="cns.a.u", state="COMPLETED", elapsed=0, billing=1000, limit=60, gpus=1, req=None):
+def job(jid="1", name="cns.a.u", state="COMPLETED", elapsed=0, billing=1000, limit=60, gpus=1, req=None,
+        start=MONTH_START, end=None):
     alloc = "" if billing is None else f"billing={billing},cpu=8,gres/gpu={gpus},node=1"
     req = alloc if req is None else req
-    return "|".join([jid, name, "p", "2026-12-02T00:00:00", "2026-12-02T01:00:00", str(elapsed), alloc, state, "0:0",
-                     str(limit), req])
+    end = start[:11] + "01:00:00" if end is None else end
+    return "|".join([jid, name, "p", start, end, str(elapsed), alloc, state, "0:0", str(limit), req])
 
 
 def hours(h, **kw):                       # a finished job of h charged GPU-h
@@ -45,8 +161,8 @@ class Base(unittest.TestCase):
         for d in (self.f, self.w + "/streams", self.root + "/scripts", self.root + "/cloud/delta",
                   self.root + "/results/cloud", self.t + "/bin"):
             os.makedirs(d)
-        for n, body in STUB.items():
-            self.put(self.t + "/bin/" + n, body)
+        for n in TOOLS:
+            self.put(self.t + "/bin/" + n, f"#!{sys.executable}\n" + FAKE)
             os.chmod(self.t + "/bin/" + n, 0o755)
         for n in ("stream_tick_mac.sh", "budget_guard.py", "budget_reconcile.py", "ledger_sync.py"):
             shutil.copy(os.path.join(HERE, n), self.root + "/scripts/" + n)
@@ -61,7 +177,9 @@ class Base(unittest.TestCase):
         self.stream("global", "GLOBAL_CAP_GPUH=5\n")
 
     def tearDown(self):
+        bad = self.get(self.f + "/rejected") if os.path.exists(self.f + "/rejected") else ""
         shutil.rmtree(self.t)
+        self.assertEqual(bad, "", "a strict fake was called in a form it does not model")
 
     def put(self, path, text):
         with open(path, "w") as f:
@@ -269,6 +387,27 @@ class Guard(Base):
     def test_queued_job_missing_from_sacct(self):
         self.failed(squeue="99\n")
 
+    def test_held_job_fetched_by_id(self):
+        # a held pending job is outside sacct's -S/-E window; the guard fetches it with -j and reserves its limit
+        self.put(self.f + "/sacct", "\n".join([hours(10), job("99", state="PENDING", billing=1000, limit=120,
+                                                             start="Unknown", end="Unknown")]) + "\n")
+        self.put(self.f + "/held", "99\n")
+        self.put(self.f + "/squeue", "99\n")
+        r = self.guard()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("-j 99", self.get(self.f + "/sacct_args"))
+        self.assertAlmostEqual(float(self.state()["RESERVED"]), 2.0, places=3)
+
+    def test_window_drops_earlier_months_and_clips_a_straddling_job(self):
+        first = dt.datetime.strptime(MONTH_START, "%Y-%m-%dT%H:%M:%S")
+        before = f"{first - dt.timedelta(hours=2):%Y-%m-%dT%H:%M:%S}"
+        ended = f"{first - dt.timedelta(hours=1):%Y-%m-%dT%H:%M:%S}"
+        self.put(self.f + "/sacct", "\n".join([
+            job("1", elapsed=3600, start=before, end=ended),                               # over before the month: 0
+            job("2", elapsed=10800, start=before, end=MONTH_START[:11] + "01:00:00")]) + "\n")   # 1 h of 3 h inside
+        r = self.guard()
+        self.assertIn("used=1.000 reserved=0.000", r.stdout, r.stdout + r.stderr)
+
     def test_ssh_down(self):
         self.put(self.f + "/down", "")
         r = self.guard()
@@ -391,12 +530,110 @@ class Reconcile(Base):
         self.assertIn("-T billing cluster AccountUtilizationByUser accounts=acc start=", self.get(self.f + "/sreport_args"))
 
 
+class Strict(Base):
+    """The fakes themselves: the modelled forms pass, anything else fails loudly."""
+    W = ["-D", "-X", "-n", "-P", "-T", "-S", "2026-12-01T00:00:00", "-E", "now", "-o",
+         "JobID,JobName,Partition,Start,End,ElapsedRaw,AllocTRES,State,ExitCode,TimelimitRaw,ReqTRES", "-u", "me", "-A", "acc"]
+    J = W[:4] + ["-j", "1,2"] + W[9:11]
+    SQ = ["-h", "-o", "%i", "-u", "me", "-A", "acc"]
+    SR = br.sreport_cmd("acc", D(2026, 12, 1), D(2026, 12, 23))[1:]
+    OPTS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=4"]
+
+    def call(self, *cmd):
+        return subprocess.run([os.path.join(self.t, "bin", cmd[0]), *cmd[1:]], env=self.env, capture_output=True, text=True,
+                              input="")
+
+    def test_modelled_forms_pass(self):
+        self.put(self.f + "/sreport", "")
+        self.put(self.f + "/accounts", "")
+        for cmd in (["sacct", *self.W], ["sacct", *self.J], ["squeue", *self.SQ], ["accounts"], ["sreport", *self.SR]):
+            r = self.call(*cmd)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_anything_else_fails(self):
+        W, J, SQ, SR = self.W, self.J, self.SQ, self.SR
+        bad = [
+            ["sacct"], ["sacct", *W, "--json"], ["sacct", *[a for a in W if a != "-T"]], ["sacct", *[a for a in W if a != "-D"]],
+            ["sacct", *W[:6], "2026-12-05T00:00:00", *W[7:]], ["sacct", *W[:10], "JobID,State", *W[11:]],
+            ["sacct", *W[:12], "other", *W[13:]], ["sacct", *W[:11]],
+            ["sacct", *J[:4], "-S", "2026-12-01T00:00:00", *J[4:]], ["sacct", *J[:5], "", *J[6:]],
+            ["squeue"], ["squeue", "-h", "-o", "%j", *SQ[3:]], ["squeue", *SQ[:3]], ["squeue", *SQ, "-t", "PD"],
+            ["accounts", "-u", "me"],
+            ["sreport", *SR[:-1]], ["sreport", *[a for a in SR if a not in ("-t", "Minutes")]],
+            ["sreport", *SR[:6], "accounts=other", *SR[7:]], ["sreport", *SR[:7], SR[8].replace("end", "start"), SR[8], *SR[9:]],
+            ["ssh", "delta", "python3 -"], ["ssh", *self.OPTS, "other", "python3 -"],
+            ["ssh", *self.OPTS, "delta", "rm -rf x"], ["ssh", "-n", *self.OPTS, "delta", "python3 -"],
+            ["osascript", "-e", "beep"],
+        ]
+        for cmd in bad:
+            with self.subTest(cmd=cmd):
+                r = self.call(*cmd)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("strict fake", r.stderr)
+        self.assertEqual(self.get(self.f + "/rejected").count("\n"), len(bad))
+        os.remove(self.f + "/rejected")                      # these rejections are the point of this test
+
+
+class Replay(Base):
+    """The guard and the reconciliation on the outputs recorded on Delta (tests/fixtures/budget/commands.json)."""
+    def setUp(self):
+        super().setUp()
+        self.fx = os.path.join(self.t, "fx")
+        shutil.copytree(FIXTURES, self.fx)
+        self.now = D.strptime(json.loads(self.get(self.fx + "/commands.json"))["captured_delta_time"], br.ISO)
+        self.put(self.f + "/who", "sbhandari6 bkfk-delta-gpu")
+        self.put(self.f + "/replay", self.fx)
+        self.real = dict(bg.load_config(os.path.join(HERE, "..", "cloud", "delta", "budget.env")),
+                         DELTA_W=self.w, MONTHLY_CAP_GPUH="150", WARN_FRAC="0.8", ALLOC_START="2026-01-01")
+        self.window = self.get(self.fx + "/sacct_window.txt")
+
+    def parsed(self):
+        return ledger_sync.parse("".join("|".join(l.split("|")[:-2]) + "\n" for l in self.window.splitlines()))
+
+    def replayed(self):
+        with mock.patch.dict(os.environ, self.env):
+            return bg.guard(self.real, self.now, act=False)
+
+    def test_guard_on_recorded_outputs(self):
+        res = self.replayed()
+        self.assertTrue(res["ok"], res.get("error"))
+        self.assertEqual(res["used"], sum(float(r["charged"]) for r in self.parsed().values()))
+        self.assertAlmostEqual(res["used"], 379568 / 60000, places=6)      # = what sreport recorded for us
+        # the 7 queued jobs at their limits: 0.75 h x (.5+1+1.5+2) + 8 h x .5 x 2 + 1 h x 2
+        self.assertAlmostEqual(res["reserved"], 13.75, places=6)
+        self.assertEqual(res["level"], "OK")
+        self.assertNotIn("-j", self.get(self.f + "/sacct_args").split())
+
+    def test_recorded_job_held_is_fetched_by_id(self):
+        # synthetic step on real data: no job was held at capture, so one queued job is taken out of the window output
+        kept = [l for l in self.window.splitlines() if not l.startswith("25615723|")]
+        self.assertEqual(len(kept), len(self.window.splitlines()) - 1)
+        self.put(self.fx + "/sacct_window.txt", "\n".join(kept) + "\n")
+        res = self.replayed()
+        self.assertTrue(res["ok"], res.get("error"))
+        self.assertIn("-j 25615723", self.get(self.f + "/sacct_args"))
+        self.assertAlmostEqual(res["reserved"], 13.75, places=6)
+
+    def test_reconcile_on_recorded_outputs(self):
+        with mock.patch.dict(os.environ, self.env):
+            data = br.collect(self.real, self.now)
+        self.assertTrue(data["ok"], data.get("error"))
+        self.assertEqual(br.parse_accounts(data["accounts"], "bkfk-delta-gpu"), (2966, 3000))
+        total, users = br.parse_sreport(data["month_now"])
+        self.assertAlmostEqual(users["sbhandari6"], 379568 / 60000)
+        self.assertAlmostEqual(total, 1993918 / 60000)
+        out = br.section(self.real, data, list(self.parsed().values()))
+        self.assertIn("us 6.326; other user 1: 26.906; account 33.232", out)
+        self.assertIn("balance **2966** of 3000", out)
+        self.assertNotIn("user2", out)
+
+
 class Loop(Base):
     def loop(self, cycles=1):
         for p in ("ticks", "alerts"):
             self.put(f"{self.f}/{p}", "")
         r = subprocess.run(["/bin/bash", self.root + "/scripts/stream_tick_mac.sh"], capture_output=True, text=True,
-                           env=dict(self.env, CYCLES=str(cycles), INTERVAL="0", LEDGER_SYNC="0"), timeout=90)
+                           env=dict(self.env, CYCLES=str(cycles), INTERVAL="0", LEDGER_SYNC="0", MAINSYNC="0"), timeout=90)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         return r.stdout, self.get(self.f + "/ticks").count("tick"), self.get(self.f + "/alerts")
 

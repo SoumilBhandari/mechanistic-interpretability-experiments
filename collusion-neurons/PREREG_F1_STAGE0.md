@@ -279,3 +279,9 @@ e6f8a3504af03b62dcc1da26bf5bb490c8ec2c54d2bcbf844526af099199b0a2  tests/test_f1_
 68865716b9415f1869cdd17d0750213f5986e0f2a08fed2fcba5efca8efdacb2  results/sim_f1_stage0.txt
 3c17702dbfbece14f0c7d1903a54f7d214ecc1507f2da9029605be2254866170  tests/test_f1_stage0_runner.py
 ```
+
+**Disclosure (2026-12-23 19:19 EST from `date`; tests only, no code or behaviour change).** A mutation check of the runner's end-of-chunk decision lines (src/f1_stage0_run.py 1084-1106, unchanged at 800f02bc) against the pinned tests left 2 of 8 mutants alive (a log-only NOTE condition, and the DONE/record-summary condition in a post-crash window). A new test file kills all 8, and passes on the frozen runner (results/qr_mut_f1_runner_decisions.txt). Disclosed behaviour: after a crash between an unusable slot file and record/STOP.json, the runner keeps recording until the record is complete and then reports (exit 1, no DONE.json, no trunks), so record_summary counts can include slots recorded after the first trigger. A bad record still never reaches the trunks. Pinned:
+```
+3a62ae75a3d65fa6b17913eb93a381218f9c6de6fbfb61fb985b7106323e5d65  tests/test_f1_runner_decisions.py
+```
+

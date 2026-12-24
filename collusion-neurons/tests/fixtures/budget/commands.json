@@ -1,0 +1,151 @@
+{
+ "captured_delta_time": "2026-12-23T18:02:25",
+ "slurm": "25.11.8",
+ "note": "read-only captures; other users' logins scrubbed to userN, project title shortened",
+ "calls": [
+  {
+   "argv": [
+    "squeue",
+    "-h",
+    "-o",
+    "%i",
+    "-u",
+    "sbhandari6",
+    "-A",
+    "bkfk-delta-gpu"
+   ],
+   "file": "squeue.txt"
+  },
+  {
+   "argv": [
+    "sacct",
+    "-D",
+    "-X",
+    "-n",
+    "-P",
+    "-T",
+    "-S",
+    "2026-12-01T00:00:00",
+    "-E",
+    "now",
+    "-o",
+    "JobID,JobName,Partition,Start,End,ElapsedRaw,AllocTRES,State,ExitCode,TimelimitRaw,ReqTRES",
+    "-u",
+    "sbhandari6",
+    "-A",
+    "bkfk-delta-gpu"
+   ],
+   "file": "sacct_window.txt"
+  },
+  {
+   "argv": [
+    "sacct",
+    "-D",
+    "-X",
+    "-n",
+    "-P",
+    "-j",
+    "25613681,25613682,25613683,25613684,25615723,25618705,25619182",
+    "-o",
+    "JobID,JobName,Partition,Start,End,ElapsedRaw,AllocTRES,State,ExitCode,TimelimitRaw,ReqTRES"
+   ],
+   "file": "sacct_byid.txt"
+  },
+  {
+   "argv": [
+    "accounts"
+   ],
+   "file": "accounts.txt"
+  },
+  {
+   "argv": [
+    "sreport",
+    "-n",
+    "-P",
+    "-T",
+    "billing",
+    "cluster",
+    "AccountUtilizationByUser",
+    "accounts=bkfk-delta-gpu",
+    "start=2026-12-01T00:00:00",
+    "end=2026-12-23T00:00:00",
+    "-t",
+    "Minutes",
+    "format=Login,TRESName,Used"
+   ],
+   "file": "sreport_cmp_month.txt"
+  },
+  {
+   "argv": [
+    "sreport",
+    "-n",
+    "-P",
+    "-T",
+    "billing",
+    "cluster",
+    "AccountUtilizationByUser",
+    "accounts=bkfk-delta-gpu",
+    "start=2026-01-01T00:00:00",
+    "end=2026-12-23T00:00:00",
+    "-t",
+    "Minutes",
+    "format=Login,TRESName,Used"
+   ],
+   "file": "sreport_cmp_year.txt"
+  },
+  {
+   "argv": [
+    "sreport",
+    "-n",
+    "-P",
+    "-T",
+    "billing",
+    "cluster",
+    "AccountUtilizationByUser",
+    "accounts=bkfk-delta-gpu",
+    "start=2026-12-01T00:00:00",
+    "end=2026-12-23T18:02:25",
+    "-t",
+    "Minutes",
+    "format=Login,TRESName,Used"
+   ],
+   "file": "sreport_month_now.txt"
+  },
+  {
+   "argv": [
+    "sreport",
+    "-n",
+    "-P",
+    "-T",
+    "billing",
+    "cluster",
+    "AccountUtilizationByUser",
+    "accounts=bkfk-delta-gpu",
+    "start=2026-01-01T00:00:00",
+    "end=2026-12-23T18:02:25",
+    "-t",
+    "Minutes",
+    "format=Login,TRESName,Used"
+   ],
+   "file": "sreport_year_now.txt"
+  },
+  {
+   "argv": [
+    "sreport",
+    "-n",
+    "-P",
+    "-T",
+    "billing",
+    "cluster",
+    "AccountUtilizationByUser",
+    "accounts=bkfk-delta-gpu",
+    "start=2026-01-01T00:00:00",
+    "end=2026-12-23T18:02:25",
+    "-t",
+    "Minutes",
+    "format=Login,TRESName,Used"
+   ],
+   "file": "sreport_alloc_now.txt"
+  }
+ ]
+}

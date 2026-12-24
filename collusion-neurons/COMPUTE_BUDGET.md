@@ -24,8 +24,8 @@
 4. **The cheapest valid configuration by default:**
    - the batch queue (1×), not interactive (2×), unless a 1-h chunk is required;
    - A40 (500/GPU-h batch), not A100 (2× A40), unless memory forces it;
-   - bf16, with fp32 only where the instrument needs it (sign-level readouts get a validated bf16 → fp32 agreement subsample instead of a full fp32 run).
-5. **Sequential design for large studies:** pre-registered interim looks with FUTILITY stops (e.g. after stage 1 and halfway through the gate), so a null stops early.
+   - bf16, with fp32 only where the instrument needs it. [Corrected 2026-12-23: the bf16 + fp32 agreement subsample was retracted by simulation (WARRANT). For sampled outcomes, a bf16-only result is rung 0, and fp32 goes only on the primary arms.]
+5. **Early stops for large studies:** the cost guards only (caps, re-projection). [Corrected 2026-12-23: futility looks were dropped after the v3.2 simulation showed they save ~nothing and damage the null verdict.]
 6. **Prove on small before big:** the design, debugging and dry runs happen on the Mac or a CPU node, or with a ≤ 8B proxy; the 27B only runs frozen, dry-run-passed jobs.
 7. **No manual parallel copies** while a stream is enabled (the S1 incident).
 

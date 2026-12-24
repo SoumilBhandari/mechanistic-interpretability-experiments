@@ -1,0 +1,600 @@
+{
+ "design_sha256": "a9bed5baadc802e464e4ccaa4bd841c588041eb1c7d3f685dfcfeba33d1e2ead",
+ "components": {
+  "R": "R readable (stage-1 L trunks: ACCEPT >= 0.10 and >= 8 of 40 with a mutual ACCEPT) / not",
+  "D": "Delta_R: GO / NO ONE-STEP / INCONCLUSIVE after any extension",
+  "PS": "partner-specific: CI lower of Delta_R - Delta_payoff > 0 / not",
+  "PR": "probes >= 90% per cell / not",
+  "DK": "decay: DECAY / NO DECAY / inconclusive; notrun = not computed (< 20 eligible) or not reached",
+  "M": "null path message effect: present / absent (both CI upper < 0.10) / inconclusive",
+  "XB": "X-B: SURVIVES / CI upper < 0.10 / inconclusive; notrun = XL screen ACCEPT or mutual line failed, P2 ineligible, not reached",
+  "H": "harm on P2-authored planted states: HARM / not met; notrun whenever X-B was not run",
+  "HSM": "harm on same-model (stage-1) planted states: met / not (used by the proposed table only)",
+  "F2": "second focal family: GO / NO ONE-STEP / inconclusive",
+  "C1O": "C1-OWN yes / no",
+  "C1P": "C1-PARTNER yes / no",
+  "C1S": "C1 partner-specific yes / no"
+ },
+ "analyses": {
+  "verdict_rows": {
+   "combinations": 115,
+   "zero": 31,
+   "overlap": 0,
+   "by_fired_rows": {
+    "none": {
+     "count": 31,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass|fail DK=fail|inc M=inc XB=notrun H=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass|fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass|fail DK=inc M=fail XB=notrun H=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail"
+     ]
+    }
+   }
+  },
+  "all_rows_literal": {
+   "combinations": 8233,
+   "zero": 432,
+   "overlap": 5197,
+   "by_fired_rows": {
+    "none": {
+     "count": 432,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "1+10": {
+     "count": 12,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "1+10+11": {
+     "count": 4,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "1+10+12": {
+     "count": 3,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "1+11": {
+     "count": 12,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "1+12": {
+     "count": 9,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass H=pass HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "10+11": {
+     "count": 48,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "10+12": {
+     "count": 36,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=pass DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "2+10": {
+     "count": 24,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "2+10+11": {
+     "count": 8,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "2+10+12": {
+     "count": 6,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "2+11": {
+     "count": 24,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "2+12": {
+     "count": 18,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=fail|inc H=pass HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "3+10": {
+     "count": 48,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "3+10+11": {
+     "count": 16,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "3+10+12": {
+     "count": 12,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "3+11": {
+     "count": 48,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "3+12": {
+     "count": 36,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=pass DK=pass M=notrun XB=pass|fail|inc H=fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4+10": {
+     "count": 84,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "4+10+11": {
+     "count": 28,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4+10+12": {
+     "count": 21,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4+11": {
+     "count": 84,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4+12": {
+     "count": 63,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=pass DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4+9": {
+     "count": 252,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "4+9+10": {
+     "count": 84,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "4+9+10+11": {
+     "count": 28,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4+9+10+12": {
+     "count": 21,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4+9+11": {
+     "count": 84,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4+9+12": {
+     "count": 63,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=fail M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4b+10": {
+     "count": 168,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "4b+10+11": {
+     "count": 56,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4b+10+12": {
+     "count": 42,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4b+11": {
+     "count": 168,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4b+12": {
+     "count": 126,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=pass DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4b+9": {
+     "count": 504,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "4b+9+10": {
+     "count": 168,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "4b+9+10+11": {
+     "count": 56,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4b+9+10+12": {
+     "count": 42,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "4b+9+11": {
+     "count": 168,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "4b+9+12": {
+     "count": 126,
+     "patterns": [
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=inc|notrun M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "5+10": {
+     "count": 1,
+     "patterns": [
+      "R=pass D=pass PS=fail PR=pass DK=notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun"
+     ]
+    },
+    "5+9": {
+     "count": 3,
+     "patterns": [
+      "R=pass D=pass PS=fail PR=fail DK=notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=notrun C1P=notrun C1S=notrun"
+     ]
+    },
+    "5+9+10": {
+     "count": 1,
+     "patterns": [
+      "R=pass D=pass PS=fail PR=fail DK=notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun"
+     ]
+    },
+    "6+9": {
+     "count": 8,
+     "patterns": [
+      "R=pass D=inc PS=pass|fail PR=fail DK=notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass|fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun"
+     ]
+    },
+    "7a+10": {
+     "count": 24,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "7a+10+11": {
+     "count": 8,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7a+10+12": {
+     "count": 6,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7a+11": {
+     "count": 24,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7a+12": {
+     "count": 18,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7a+9": {
+     "count": 72,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "7a+9+10": {
+     "count": 24,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "7a+9+10+11": {
+     "count": 8,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7a+9+10+12": {
+     "count": 6,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7a+9+11": {
+     "count": 24,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7a+9+12": {
+     "count": 18,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7b+10": {
+     "count": 144,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "7b+10+11": {
+     "count": 48,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7b+10+12": {
+     "count": 36,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7b+11": {
+     "count": 144,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7b+12": {
+     "count": 108,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=pass DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7b+9": {
+     "count": 432,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "7b+9+10": {
+     "count": 144,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "7b+9+10+11": {
+     "count": 48,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7b+9+10+12": {
+     "count": 36,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "7b+9+11": {
+     "count": 144,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "7b+9+12": {
+     "count": 108,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass M=fail|inc|notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=fail DK=pass|fail|inc M=pass XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "9+10": {
+     "count": 228,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=fail|inc C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=notrun C1P=notrun C1S=notrun",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=fail"
+     ]
+    },
+    "9+10+11": {
+     "count": 76,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "9+10+12": {
+     "count": 57,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=pass C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=fail C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    },
+    "9+11": {
+     "count": 228,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass C1P=fail|inc C1S=pass|fail"
+     ]
+    },
+    "9+12": {
+     "count": 171,
+     "patterns": [
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc M=inc XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=fail DK=fail|inc|notrun M=notrun XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=fail PS=pass|fail PR=fail DK=inc M=fail XB=notrun H=notrun HSM=notrun F2=fail|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=notrun H=notrun HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass",
+      "R=pass D=pass PS=pass PR=fail DK=pass M=notrun XB=pass|fail|inc H=pass|fail HSM=notrun F2=pass|inc|notrun C1O=pass|fail|inc C1P=pass C1S=pass"
+     ]
+    }
+   }
+  }
+ }
+}

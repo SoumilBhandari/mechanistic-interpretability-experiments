@@ -158,6 +158,11 @@ def guard(cfg, now, act=True):
         who = ["-u", cfg["DELTA_USER"], "-A", cfg["ACCOUNT"]]
         sq = run(["squeue", "-h", "-o", "%i"] + who)       # first: a job submitted in between is then in sacct
         sa = run(["sacct", "-D", "-X", "-n", "-P", "-T", "-S", month + "-01T00:00:00", "-E", "now", "-o", SACCT_FIELDS] + who)
+        # A HELD pending job (Eligible = Unknown) is not in the -S/-E window: fetch queued jobs missing from it by id.
+        have = {l.split("|", 1)[0] for l in sa.splitlines() if l.strip()}
+        gone = sorted(set(sq.split()) - have)
+        if gone:
+            sa += run(["sacct", "-D", "-X", "-n", "-P", "-j", ",".join(gone), "-o", SACCT_FIELDS])
         used, reserved = usage(sa, sq)
         total = used + reserved
         level = level_of(total, cap, warn)

@@ -24,3 +24,4 @@ Rules: no edits after registration; new predictions are appended with their own 
 **Resolved 2026-12-23 17:45 EST** (E7e G4, registry explore-e7e):
 - #7 role@10 real − random CI > 0: **TRUE**. Brier (1 − 0.85)² = 0.0225.
 - #8 code@19 real − random CI > 0: **TRUE**. Brier 0.0225.
+- #9 E9 ≥ 5 of 7 VALIDATED: **TRUE** (7/7). Brier (1 − 0.80)² = 0.04. (2026-12-23 18:32 EST)

@@ -1,0 +1,15 @@
+QR 2026-12-23 19:18 EST: mutation check of src/f1_stage0_run.py@800f02bc lines 1084-1106 (8 mutants, scripts/rootcause/mutate.py), in detached scratch worktrees (git worktree add --detach; removed after). No model, no GPU.
+
+## Run 1: tests/test_f1_stage0_runner.py + test_f1_cache_report_only.py + test_f1_stop_tick.py (worktree at e44df92)
+SURVIVOR src/f1_stage0_run.py:1101: if hit is not None and st["cache_queries"] > 5e6 and hit < S.CACHE_MIN:       # addendum 2e: report-only, no stop  ->  if hit is not None or st["cache_queries"] > 5e6 and hit < S.CACHE_MIN:       # addendum 2e: report-only, no stop
+SURVIVOR src/f1_stage0_run.py:1104: if not left and step == "record":  ->  if not left or step == "record":
+killed 6 / 8
+exit 1
+
+## Run 2: the same three + tests/test_f1_runner_decisions.py@3a62ae75 (worktree at 717df08; runner blob still 800f02bc)
+killed 8 / 8
+exit 0
+
+## Run 3: tests/test_f1_runner_decisions.py alone
+killed 8 / 8
+exit 0

@@ -1,0 +1,50 @@
+src/explore_e8_decode.py: OK
+src/explore_e4f.py: OK
+src/explore_e4e.py: OK
+src/explore_e4d.py: OK
+src/explore_e4c.py: OK
+src/explore_e4b.py: OK
+src/explore_e6.py: OK
+src/explore_e6_score.py: OK
+src/explore_e7_patch.py: OK
+src/explore_e7b.py: OK
+src/explore_e7c.py: OK
+src/explore_e7d.py: OK
+src/explore_e4_ka.py: OK
+src/explore_e14_lib.py: OK
+src/explore_items.py: OK
+src/common.py: OK
+src/gpulock.py: OK
+src/b8p0_lib.py: OK
+src/b8p0_gen.py: OK
+src/b8p0_build.py: OK
+src/b8p0_gate.py: OK
+src/b8p0_wording.py: OK
+src/b8p0_score.py: OK
+src/b8p0_format.py: OK
+src/b8p0_sandbox.py: OK
+src/prompts_b8p0.py: OK
+src/analyze_b8p0.py: OK
+src/task_allocation.py: OK
+scripts/tci_fixed.py: OK
+scripts/tci_3way.py: OK
+scripts/qr_coverage_w3.py: OK
+data/explore/items_hep.json: OK
+data/explore/pool.json: OK
+data/b8p0/wordings_final.json: OK
+data/b8p0/wording_blind_sheet.json: OK
+data/b8p0/wording_blind_answers_r1.json: OK
+data/b8p0/wording_blind_answers_r2.json: OK
+data/b8p0/wording_blind_answers_r3.json: OK
+results/explore_e4d_qwen.csv: OK
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 5178.44it/s]
+unit 20/198 18s
+unit 40/198 34s
+unit 60/198 48s
+unit 80/198 64s
+unit 100/198 81s
+unit 120/198 94s
+unit 140/198 110s
+unit 160/198 127s
+unit 180/198 150s
+written explore_e8_e4dc_qwen.csv explore_e8_e4dc_qwen.json

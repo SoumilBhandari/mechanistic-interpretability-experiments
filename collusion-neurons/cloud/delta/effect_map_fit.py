@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import effect_map as M
 
 GIB = 2 ** 30
+# files no load reads (same list as effect_map_job.sh); the cache holds the pinned-file downloads without them
+IGNORE = ["original/*", "metal/*", "consolidated*", "*.md", ".gitattributes", "LICENSE*", "USE_POLICY*", "USAGE_POLICY*"]
 MIN_GPU_GIB, HEADROOM, TIGHT = 39.0, 3 * GIB, 4 * GIB
 
 
@@ -72,7 +74,7 @@ def estimate(key, stage, natural):
     from huggingface_hub import snapshot_download
     from transformers import AutoConfig
     rev = M.revision(key)
-    snap = snapshot_download(M.MODELS[key]["repo"], revision=rev, local_files_only=True)
+    snap = snapshot_download(M.MODELS[key]["repo"], revision=rev, local_files_only=True, ignore_patterns=IGNORE)
     cfg = AutoConfig.from_pretrained(snap, local_files_only=True)
     cfg = getattr(cfg, "text_config", cfg)
     tok = M.load_tokenizer(key, rev, M.pins()[M.base_of(key)].get("template_sha"))

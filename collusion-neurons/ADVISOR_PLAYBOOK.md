@@ -148,3 +148,9 @@ The ledger's value is in EXECUTING each assumption's cheapest falsifying test: d
 3. **Word lint before sending:** necessary, sufficient, causes, clean, any, only, is-layout, robust, confirms, generalises. Each hit names its licensing test or gets deleted, even when a G4 used the word.
 4. **Cause, role or specificity claims state what Varies and what Also differs, on which scales (LD, P, generated).** An empty "Varies" means untested.
 5. **A correction closes only** when a search for the old number or phrase finds no live copy. List each file:line fixed.
+
+## Guards must be code, not intentions (2026-12-23, ROOTCAUSE.md 11cadef)
+- **The evidence:** every guard written as an intention recurred: quote-G4 (errors 12, 14, 17), path+sha (C4 flat at 24/day), simulate-first (error 18). Guards that are code (the executable prereg, budget_guard, the completeness test) have no traced failures.
+- **X1, adopted:** no rule enters WARRANT or QUALITY without a committed simulation that includes the planted case where the rule must FIRE (and does).
+- **X3, adopted:** every result claim in an advisor message or doc carries `[row: <registry id>]`. scripts/rootcause/claim_lint.py runs at commit. A message hook needs Soumil's config OK.
+- **Intention-only guards are now treated as provisional** until they're converted to code.

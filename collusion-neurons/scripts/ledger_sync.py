@@ -22,6 +22,7 @@ STUDIES = [
     ("cn-refeed", "flagship: other"), ("cns.flag", "flagship: other"), ("cn-flag", "flagship: other"),
     ("cn-b3", "B3 precision"),
     ("mm_", "multimodel own-turn"), ("cn-mm-", "multimodel own-turn"),
+    ("mech_", "mechanism stage A"), ("cn-mech", "mechanism stage A"),
     ("cn-smoke", "Delta bring-up"), ("cn-phase0", "Delta bring-up"), ("cn-gpu2-test", "Delta bring-up"),
 ]
 FINAL = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL",

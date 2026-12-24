@@ -99,3 +99,7 @@ Main reject risks: sites are coarse (claim only at this resolution); own-turn ma
 4. **Bar:** the real - random CI must be above 0. The fraction carried is reported with its CI, with no minimum-fraction bar; the >= 0.5 flag is descriptive. Claim wording: "carries X% [CI] of the gap", never categorical.
 5. **Llama:** one dev-chosen block per site, by a pre-stated selection rule. Disclose that Qwen's sites came from EXPLORE on the 81 used tasks. A Fieller interval is used for Llama when gap/se < 4.
 
+
+## Stage A run spec (2026-12-23, before any stage-A data)
+The open points of stage A (the Llama dev site sweep and its selection rule, the decode-check sample and pass rule, the
+reading rows, the cost gate) are fixed in MECH_STAGEA_SPEC.md, whose sha256 src/mech_stageA.py pins.
