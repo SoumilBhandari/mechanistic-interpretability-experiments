@@ -49,7 +49,7 @@ A decode check at the same conditions is required (fp32, batch 1, both models an
 
 ## 7. CI and pre-stated readings
 - Fraction = Σ ΔLD / Σ gap; CI = E7e's linearisation + `tci_fixed`, tasks and wordings random.
-- E7e's pre-run sim (T = 81, W = 17): coverage ≥ 0.944 up to 4× the pilot wording variance, min 0.927 at 16×. Re-run `explore_e7e_sim.py --own` on stage A's fp32 components at T = 118 and 90; claim-grade only if both coverages ≥ 0.94.
+- E7e's pre-run sim (T = 81, W = 17): coverage ≥ 0.944 up to 4× the pilot wording variance, min 0.927 at 16×. Re-run the coverage check on stage A's fp32 components at T = 118 and 90 with `nice -n 15 .venv/bin/python -B scripts/mech_stageA_sim.py --dir results/cloud/mech_stageA` (it wraps explore_e7e_sim unchanged; do NOT run `explore_e7e_sim.py --own`, which reads E7e's bf16 CSV, simulates T = 81 only and overwrites E7e's committed outputs); claim-grade only if both coverages ≥ 0.94.
 - **Llama's gap is small** (gap/se = 3.6 in E4d). If a cell's gap/se < 4, add a Fieller interval and report real − random in LD; if the gap CI covers 0, read no fraction.
 - Each cell reads "patching SITE restored/removed F [lo, hi] of the gap; real − random D [lo, hi]". No categorical wording.
 - Registry bar: the 8 attributed real − random contrasts (2 models × 2 sites × 2 directions), Holm α = .05, passed = above 0. Self-written and shuffled are secondary.

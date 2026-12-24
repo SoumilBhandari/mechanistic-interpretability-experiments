@@ -273,3 +273,7 @@ Source: `lit_AUDIT_FLAGSHIP.md` (commit 5c6c4bb). No model was run. Where this s
 ### Decision table
 
 No new outcome or row is needed. L3a and L3b are reported checks, L3c is the existing row 4 / 7a, and L4 is not adopted. The only change to §1 is row 1's wording; `tests/test_f1_gate_table.py` re-pins that section's sha, with the row logic unchanged.
+
+**Ruling (2026-12-23 20:51 EST, advisor@12 f1-third-agent):** the three costing readings (fp32 pricing, the share of the old total, the ratio threshold) are confirmed, and so is not adopting the third-agent pair at 16.1%. The claim wording is "partner-contingent". **Pre-registered re-open:** if the fp32 timing chunk's measured fp32/bf16 ratio puts the pair at <= 15% of band A (recomputed with the same formula), the pair is ADOPTED automatically before stage 1 reads; log the measured ratio and the recomputed share, no further ruling. The unedited-replay control has no bar and stays descriptive.
+
+**v3.2 runner logging (2026-12-23 22:20 EST, advisor@16):** apply results/reads/f1_seeded_run_usage_log.diff (per-request completion_tokens, finish_reason, tools) to the v3.2 runner, so the whitespace fix's saving is measured directly (before/after) rather than bounded.

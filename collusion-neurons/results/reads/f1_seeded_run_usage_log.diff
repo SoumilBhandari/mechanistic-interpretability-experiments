@@ -1,0 +1,65 @@
+--- cloud/delta/f1_seeded_run.py	2026-12-23 13:30:06
++++ /private/tmp/claude-501/s/417230943690/scratchpad/g4reads_bld_94130/patch/f1_seeded_run.py	2026-12-23 20:28:46
+@@ -51,6 +51,7 @@
+ Rates, (a)'s breakdown and (b)'s result are kept in the fit file. A failure writes the stop marker and exits 1. While the
+ marker exists the job refuses to start and stream_tick.sh (STOP_FILE) submits nothing.
+ """
++import io
+ import json
+ import os
+ import sys
+@@ -406,6 +407,17 @@
+         spent = p["gpuh_spent_this_chunk"] + (now - last) * budget["rate"] / 3600
+         return dict(p, method="the runner's projection", gpuh_spent_this_chunk=spent,
+                     exceeds=spent + p["gpuh_left"] > budget["cap_left"])
++
++
++def reply_usage(body):
++    """Logged only: output tokens, finish reason and called tool names of one chat reply; {} if it is not one."""
++    try:
++        r = json.loads(body)
++        c = r["choices"][0]
++        return {"completion_tokens": r["usage"]["completion_tokens"], "finish_reason": c.get("finish_reason"),
++                "tools": [t["function"]["name"] for t in c["message"].get("tool_calls") or []]}
++    except (ValueError, KeyError, IndexError, TypeError):
++        return {}
+ 
+ 
+ class Lock:
+@@ -432,13 +444,14 @@
+             self.stop(f"a request to {path} has no explicit seed (seed={seed!r}); it was not sent")
+         return seed
+ 
+-    def record(self, path, seed, state, sent, answered, steps=None):
++    def record(self, path, seed, state, sent, answered, steps=None, usage=None):
+         """One line of the request log. A failed attempt has answered None and no step counts."""
+         row = {"time": time.time(), "path": path, "seed": seed, "seed_present": True, "state": state, "sent": sent,
+                "answered": answered}
+         if steps:
+             row.update(sampler_path_implied=IMPLIED, native_steps_since_start=steps["native"],
+                        flashinfer_steps_since_start=steps["flashinfer"])
++        row.update(usage or {})
+         with self.mutex, open(self.log, "a") as f:
+             f.write(json.dumps(row) + "\n")
+ 
+@@ -466,7 +479,8 @@
+             if self.begin:
+                 self.begin(start)
+             try:
+-                reply = open_(req, *args, **kwargs)
++                with open_(req, *args, **kwargs) as reply:
++                    body = reply.read()
+             except BaseException:
+                 self.record(path, seed, state, start, None)
+                 raise
+@@ -476,8 +490,8 @@
+             d = self.steps()
+             if d["native"] <= 0:
+                 self.stop("a reply arrived but the probe counted no native step")
+-            self.record(path, seed, state, start, end, d)
+-            return reply
++            self.record(path, seed, state, start, end, d, reply_usage(body))
++            return io.BytesIO(body)
+         return guarded
+ 
+ 
