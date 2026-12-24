@@ -54,7 +54,7 @@ while IFS= read -r f; do
     *.sh|*.slurm)
       out=$(python3 "$HERE/shell_lint.py" "$t" | sed "s#^[^:]*:#$f:#") || true
       [ -z "$out" ] || echo "$out" | sed 's/^/WARN /'           # F1 (no pipefail anywhere) warns
-      grep -q -E ' F[23] ' <<< "$out" && block=1 ;;            # F2/F3 (a check that cannot fail) block
+      grep -q -E ' F[235] ' <<< "$out" && block=1 ;;           # F2/F3 (a check that cannot fail), F5 (a wait that cannot end) block
     *.py)
       if [ -n "$PY311" ]; then
         out=$("$PY311" -c 'import sys; compile(open(sys.argv[1], encoding="utf-8").read(), sys.argv[2], "exec")' "$t" "$f" 2>&1) \

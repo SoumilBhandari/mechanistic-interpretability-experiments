@@ -12,8 +12,14 @@ Flags, per file:
       the first match, the writer gets SIGPIPE, the pipeline returns 141, and `if` reads a MATCH as "no match" once the
       output exceeds the pipe buffer (main's feed 41: sync_main's private-path guard could never refuse). Capture first:
       `L=$(cmd); grep -q pat <<< "$L"`.
+  F5  a wait loop on `pgrep -f PATTERN` whose PATTERN is in the waiting process's own command line, so it can never end
+      (main's agent left eleven such shells running up to 23 h). -f matches full command lines: a one-liner
+      (`bash -c '...'`, an agent's shell command) carries the loop text, and a script carries its own path. In a file
+      F5 fires for a loop inside a `bash -c` string, or one whose pattern matches the script's own name; other
+      file loops are safe (`bash x.sh` does not show the loop). `--cmd STRING` lints one command line, where any such
+      loop self-matches. Wait on a pid (`while kill -0 "$pid"`) or on an output file instead.
 Exit 1 if any finding, 0 if none. Stdout: path:line code text.
-Usage: shell_lint.py [paths...]   (default: cloud/delta scripts/ ; never descends into papers/ or data/paper_c/)
+Usage: shell_lint.py [paths...] | --cmd COMMAND   (default: cloud/delta scripts/ ; never descends into papers/ or data/paper_c/)
 """
 import os, re, sys
 
@@ -23,6 +29,32 @@ PIPEFAIL = re.compile(r"set\s+-[a-z]*o\s*pipefail|set\s+-o\s+pipefail|-o\s+pipef
 BASHC = re.compile(r"""\b(?:bash|sh)\s+-c\s+(['"])(.*?)(?<!\\)\1""", re.S)
 PIPE = re.compile(r"(?<![|])\|(?![|])")
 EARLY_EXIT_COND = re.compile(r"(?:^\s*(?:if|elif|while|until)\b|&&|\|\|)[^\n#]*?(?<![|])\|(?![|])\s*(?:grep\s+(?:-[A-Za-z]*q[A-Za-z]*|--quiet|--silent)\b|head\b)")
+PGREP_WAIT = re.compile(r"(?:^\s*|[;&|({]\s*|\bdo\s+)(?:while|until)\b[^\n#]*?\bpgrep\s+(?:-\w+\s+)*-[A-Za-z]*f[A-Za-z]*\s+"
+                        r"(?:\"([^\"]*)\"|'([^']*)'|(\S+))")
+
+
+def pgrep_waits(text):
+    """(line, pattern) for each while/until loop on pgrep -f."""
+    out = []
+    for i, ln in enumerate(text.splitlines(), 1):
+        if ln.lstrip().startswith("#"):
+            continue
+        for m in PGREP_WAIT.finditer(ln):
+            out.append((i, next(g for g in m.groups() if g is not None), ln.strip()))
+    return out
+
+
+def _self_matches(pat, name):
+    try:
+        return re.search(pat, name) is not None
+    except re.error:
+        return pat in name
+
+
+def lint_cmd(cmd):
+    """One command line (an agent's shell command): every pgrep -f wait loop sees its own text."""
+    return [(i, "F5", "wait loop on pgrep -f matches its own command line and never ends: " + t[:90])
+            for i, _, t in pgrep_waits(cmd)]
 SUBST_USED = re.compile(r"(?:\bif\b|&&|\|\||\bchk\b)[^\n]*\$\([^)]*(?<![|])\|(?![|])\s*(?:tail|head|grep|sed|awk|tr)\b")
 
 
@@ -51,6 +83,13 @@ def lint_text(path, text):
         for i, ln in enumerate(text.splitlines(), 1):
             if not ln.lstrip().startswith("#") and EARLY_EXIT_COND.search(ln):
                 out.append((i, "F4", "early-exit reader in a condition under pipefail (141 = no match): " + ln.strip()[:90]))
+    for m in BASHC.finditer(text):
+        base = text.count("\n", 0, m.start())
+        out += [(base + i, c, msg) for i, c, msg in lint_cmd(m.group(2))]
+    name = os.path.basename(path)
+    for i, pat, t in pgrep_waits(text):
+        if _self_matches(pat, name) and not any(x[0] == i and x[1] == "F5" for x in out):
+            out.append((i, "F5", f"wait loop on pgrep -f matches this script's own name ({name}) and never ends: " + t[:70]))
     return out
 
 
@@ -66,6 +105,11 @@ def walk(paths):
 
 
 def main(argv):
+    if argv[:1] == ["--cmd"]:
+        res = lint_cmd(" ".join(argv[1:]))
+        for line, code, msg in res:
+            print(f"cmd:{line} {code} {msg}")
+        return 1 if res else 0
     paths = argv or [os.path.join(ROOT, "cloud", "delta"), os.path.join(ROOT, "scripts")]
     n = 0
     for p in walk(paths):

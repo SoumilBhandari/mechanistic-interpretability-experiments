@@ -1,5 +1,6 @@
 """Every tool here must be seen to FAIL on a planted fault (ROOTCAUSE.md fix X1). Run: python3 -m pytest scripts/rootcause/tests"""
-import os, subprocess, sys
+import os, shutil, subprocess, sys
+import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 sys.path.insert(0, TOOLS)
@@ -376,3 +377,37 @@ def test_covering_tests_ignores_bare_word_but_finds_own_tests(tmp_path):
     finally:
         os.chdir(cwd)
     assert sorted(os.path.basename(p) for p in own) == ["test_imp.py", "test_own.py", "test_path.py"]
+
+
+@pytest.mark.parametrize("cmd", [
+    'until ! pgrep -f "scripts/run_x.py"; do sleep 30; done',
+    'while pgrep -f run_x.py >/dev/null; do sleep 5; done',
+    'sleep 1; until ! pgrep -af "run_x"; do sleep 9; done',
+    '  while pgrep -fl run_x > /dev/null; do sleep 1; done',
+    "cd x && { until ! pgrep -f 'src/f1.py'; do sleep 60; done; echo done; }",
+])
+def test_f5_flags_pgrep_f_wait_loops_in_a_command_line(cmd):
+    assert [c for _, c, _ in shell_lint.lint_cmd(cmd)] == ["F5"]
+    assert shell_lint.main(["--cmd", cmd]) == 1
+
+
+@pytest.mark.parametrize("cmd", [
+    'while kill -0 "$pid" 2>/dev/null; do sleep 5; done',
+    'until [ -f out/DONE ]; do sleep 30; done',
+    'while pgrep -x python >/dev/null; do sleep 5; done',        # -x matches process names, not command lines
+    'pgrep -f run_x || echo gone',                                # a one-off check, not a wait loop
+    '# until ! pgrep -f run_x; do sleep 30; done',
+])
+def test_f5_leaves_safe_waits_alone(cmd):
+    assert shell_lint.lint_cmd(cmd) == [] and shell_lint.main(["--cmd", cmd]) == 0
+
+
+def test_f5_in_files_only_when_it_can_self_match():
+    head = "#!/bin/bash\nset -euo pipefail\n"
+    other = head + 'while pgrep -f "src/.*\\.py" >/dev/null; do sleep 5; done\n'       # bash q.sh does not show the loop
+    own = head + 'while pgrep -f "queue_.*\\.sh" >/dev/null; do sleep 5; done\n'        # but it does show its own path
+    inner = head + "ssh d bash -c 'until ! pgrep -f run_x; do sleep 9; done'\n"         # a bash -c child carries the text
+    codes = lambda p, t: [c for _, c, _ in shell_lint.lint_text(p, t)]
+    assert "F5" not in codes("scripts/queue_a.sh", other)
+    assert "F5" in codes("scripts/queue_a.sh", own)
+    assert "F5" in codes("scripts/w.sh", inner)
