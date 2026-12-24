@@ -154,3 +154,30 @@ The ledger's value is in EXECUTING each assumption's cheapest falsifying test: d
 - **X1, adopted:** no rule enters WARRANT or QUALITY without a committed simulation that includes the planted case where the rule must FIRE (and does).
 - **X3, adopted:** every result claim in an advisor message or doc carries `[row: <registry id>]`. scripts/rootcause/claim_lint.py runs at commit. A message hook needs Soumil's config OK.
 - **Intention-only guards are now treated as provisional** until they're converted to code.
+
+## Operating at the highest level (2026-12-23 retrospective)
+The biggest cost of two days was **rework from late discovery**:
+- novelty found after a build (Paper A narrowed 4 times);
+- instruments validated after results (103 PROVISIONAL rows);
+- claims checked after a draft (25 Paper D revisions);
+- environment faults found inside GPU slots.
+
+Each was cheap to find early and expensive to find late. So:
+
+1. **Kill-first gate before ANY build.** A new experiment or paper section starts only after three cheap tests have tried to kill it:
+   - **(a)** a Researcher full-text novelty verdict (our own lit notes first);
+   - **(b)** the instruments it needs are VALIDATED at its conditions, or validating them is step 1;
+   - **(c)** feasibility from MEASURED rates, plus a CPU dry run.
+
+   Building first and discovering later is the failure mode.
+2. **Decisions go to the right level.** Sessions decide by written defaults: the literal reading, the stricter side, the existing caps, the freeze order. They escalate to me ONLY for:
+   - claim wording or rung;
+   - scope or priority changes;
+   - compute beyond an approval;
+   - novelty threats;
+   - conflicting rules.
+
+   Everything else I hear about as a one-line FYI, not a ruling request.
+3. **Value of information per GPU-hour and per hour of attention** picks the next job. The flagship has the most open question (least crowded, biggest prior uncertainty), so it gets attention first. Lines whose novelty keeps narrowing get scope-capped, not more compute.
+4. **Calibrate.** Before each result, a probability goes in PREDICTIONS.md. After it, the score. A weekly Brier score per domain tells me where my judgement can be trusted and where to defer to a check.
+5. **A weekly retrospective** (with root cause and Researcher): what we stopped doing, which loop failed to shrink its error class, the recall trend, prediction calibration. One page, with decisions, not a narrative.
