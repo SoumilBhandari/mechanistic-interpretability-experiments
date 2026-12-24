@@ -23,7 +23,13 @@ cites them and is CHECKED against them.
            row's estimate cell, after normalising signs (−/-/+) and trailing zeros
         K6 if INSTRUMENTS.md carries a second "registry id | instruments" table, it must agree with the dependents column
            (the table was retired 2026-12-23; with no table, K6 has nothing to compare)
-  A line names a row by `[row: id]`, `registry <id>[, <id>...]`, or `registry rows <id> ...`.
+        K7 registry <-> INSTRUMENTS: a row's estimate cell must carry "PROVISIONAL (<inst>)" for exactly the UNVALIDATED
+           instruments whose dependents column names it (minus the "report no estimate" exemptions), and vice versa
+        K8 INSTRUMENTS.md's "**Count:**" line and its "N rows with a reported result cite..." sentence must equal the
+           values recomputed from its own table and the registry
+  A line names a row by `[row: id]`, `registry <id>[, <id>...]`, `registry rows <id> ...`, or a backticked known id
+  (`id`, as EXPERIMENTS.md writes them; globs such as `i0-*` expand). "rung N" right after a backticked id counts as a
+  rung claim for K2/K3.
   --info also lists, per legacy `registry <id>` line, numbers that do not occur in the row (not a failure: prose cites
   derived numbers; switch a line to `[row: id]` to make its numbers checked).
 Never reads papers/ or data/paper_c/private/.
@@ -39,7 +45,7 @@ PRIVATE = ("papers/", "data/paper_c/private/")
 ROWTAG = re.compile(rf"\[row:\s*({R.ID_RE})\s*\]")
 REGREF = re.compile(rf"\b[Rr]egistry(?: rows?| ids?)?:?\s+((?:{R.ID_RE})(?:\s*(?:,|and|/)\s*{R.ID_RE})*)")
 TRAIL = ".,;:'′"
-RUNG = re.compile(r"\[rung\s+(\d)\]")
+RUNG = re.compile(r"\[rung\s+(\d)\]|`\s*,\s*rung\s+(\d)\b")
 PROV_START = re.compile(r"PROVISIONAL\s*\(")
 GLOBID = re.compile(r"[a-z0-9][a-z0-9_.′'{},*-]*-[A-Za-z0-9_.′'{},*-]*[A-Za-z0-9_*}]")
 
@@ -115,6 +121,11 @@ def cited(line, rows=None):
     ids = ROWTAG.findall(line)
     for m in REGREF_G.finditer(line):
         ids += re.findall(IDG, m.group(1))
+    if rows is not None:
+        for t in re.findall(r"`(" + IDG + r")`", line):
+            t = clean_id(t)
+            if t in rows or (any(c in t for c in "{*") and expand(t, rows)):
+                ids.append(t)
     out = []
     for i in dict.fromkeys(clean_id(x) for x in ids):
         if rows is not None and any(c in i for c in "{*"):
@@ -176,8 +187,9 @@ def check_line(fname, no, ln, rows, insts, info):
             out.append(("FAIL", "K1", f"row '{i}' is not in the registry"))
     known = [rows[i] for i in ids if i in rows]
     m = RUNG.search(ln)
-    if m and known and int(m.group(1)) > max((r["rung"] or 0) for r in known):
-        out.append(("FAIL", "K2", f"[rung {m.group(1)}] but registry rung is {max(r['rung'] or 0 for r in known)}"))
+    claimed = int(m.group(1) or m.group(2)) if m else None
+    if m and known and claimed > max((r["rung"] or 0) for r in known):
+        out.append(("FAIL", "K2", f"rung {claimed} claimed but registry rung is {max(r['rung'] or 0 for r in known)}"))
     labels = label_ids(ln)
     for r in known:
         need = needs_label(r, insts) if (reports(r, ln) or RUNG.search(ln)) else []
@@ -245,6 +257,49 @@ def sync(path, rows, insts, write):
     return 1
 
 
+def check_registry_labels(rows, insts, path):
+    """K7: the label at the end of each registry row's estimate cell vs the instruments' dependents columns."""
+    out = []
+    for rid, r in rows.items():
+        need = set(needs_label(r, insts))
+        have = label_ids(r["estimate"]) | label_ids(r["status"])
+        have_unval = {x for x in have if insts.get(x, {}).get("status") == "UNVALIDATED"}
+        if need - have_unval:
+            out.append((path, r["line"], "FAIL", "K7", f"{rid}: INSTRUMENTS lists it under {sorted(need - have_unval)}, "
+                                                       f"but its estimate cell carries no PROVISIONAL label for them"))
+        if have_unval - need:
+            out.append((path, r["line"], "FAIL", "K7", f"{rid}: labelled PROVISIONAL ({', '.join(sorted(have_unval - need))}) "
+                                                       f"but no such instrument lists it as a dependent"))
+        for x in sorted(have - set(insts)):
+            out.append((path, r["line"], "FAIL", "K7", f"{rid}: label names unknown instrument {x}"))
+        for x in sorted(have & set(insts) - have_unval):
+            out.append((path, r["line"], "FAIL", "K7", f"{rid}: stale label {x} (now {insts[x]['status']})"))
+    return out
+
+
+def check_counts(rows, insts, path):
+    """K8: INSTRUMENTS' own summary numbers recomputed from its table and the registry."""
+    import collections
+    text = open(path, encoding="utf-8").read()
+    out, c = [], collections.Counter(v["status"] for v in insts.values())
+    m = re.search(r"\*\*Count:\*\*\s*(\d+) instruments:\s*(\d+) VALIDATED,\s*(\d+) APPROXIMATE,\s*(\d+) UNVALIDATED,"
+                  r"\s*(\d+) PROVISIONAL", text)
+    if not m:
+        out.append((path, 0, "FAIL", "K8", "no '**Count:** N instruments: a VALIDATED, b APPROXIMATE, c UNVALIDATED, d PROVISIONAL' line"))
+    else:
+        want = (len(insts), c["VALIDATED"], c["APPROXIMATE"], c["UNVALIDATED"], c["PROVISIONAL"])
+        got = tuple(int(x) for x in m.groups())
+        if got != want:
+            no = text[:m.start()].count("\n") + 1
+            out.append((path, no, "FAIL", "K8", f"count line says {got} (total, V, A, U, P); the table gives {want}"))
+    m = re.search(r"(\d+) rows with a reported result cite at least one UNVALIDATED instrument", text)
+    nprov = sum(1 for r in rows.values() if needs_label(r, insts))
+    if m and int(m.group(1)) != nprov:
+        no = text[:m.start()].count("\n") + 1
+        out.append((path, no, "FAIL", "K8", f"says {m.group(1)} PROVISIONAL rows; recomputed {nprov}"))
+    return out
+
+
 def check_instruments(insts, path):
     table = R.provisional_table(path)
     if not table:                         # no second copy to disagree with
@@ -294,7 +349,9 @@ def main(argv=None):
                 nlines += 1; nrows.update(i for i in ids if i in rows)
             res += check_line(rel, no, ln, rows, insts, a.info)
         if os.path.basename(f) == "INSTRUMENTS.md":
-            res += check_instruments(insts, f)
+            res += check_instruments(insts, f) + check_counts(rows, insts, f)
+        if os.path.basename(f) == "TEST_REGISTRY.md":
+            res += check_registry_labels(rows, insts, rel)
     for f, no, lvl, k, msg in res:
         print(f"{lvl} {k} {f}:{no} {msg}")
     nfail = sum(1 for r in res if r[2] == "FAIL")

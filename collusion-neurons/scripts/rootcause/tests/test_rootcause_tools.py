@@ -306,3 +306,52 @@ def test_hook_facts_warns_on_staged_drift_and_blocks_on_request(tmp_path):
     b = subprocess.run(["bash", str(r / "collusion-neurons/scripts/rootcause/precommit.sh")], cwd=r, capture_output=True,
                        text=True, env={**os.environ, "ROOTCAUSE_FACTS_BLOCK": "1"})
     assert b.returncode == 1
+
+
+# ---- K7 / K8 / EXPERIMENTS citations (main's request, 12-23 evening). Each planted on copies of the REAL files; the
+# assertion is on the CHANGE in findings, so a pre-existing real finding does not mask or fake the planted one.
+def _k78(tmp_path, reg_edit=None, ins_edit=None):
+    import facts, registry as Rg, shutil
+    reg, ins = tmp_path / "TEST_REGISTRY.md", tmp_path / "INSTRUMENTS.md"
+    shutil.copy(os.path.join(REPO, "results/TEST_REGISTRY.md"), reg); shutil.copy(os.path.join(REPO, "INSTRUMENTS.md"), ins)
+    for path, edit in ((reg, reg_edit), (ins, ins_edit)):
+        if edit:
+            t = path.read_text(); assert edit[0] in t, edit[0]; path.write_text(t.replace(edit[0], edit[1], 1))
+    facts.EXEMPT.clear(); facts.EXEMPT.update(Rg.label_exemptions(str(ins)))
+    rows, insts = Rg.rows(str(reg)), Rg.instruments(str(ins))
+    return {(k, m) for _, _, _, k, m in facts.check_registry_labels(rows, insts, "reg") + facts.check_counts(rows, insts, str(ins))}
+
+
+def test_k7_missing_label_in_registry(tmp_path):
+    base = _k78(tmp_path)
+    got = _k78(tmp_path, reg_edit=("[−0.337, −0.003] LD PROVISIONAL (C14) |", "[−0.337, −0.003] LD |"))
+    assert any(k == "K7" and "carries no PROVISIONAL" in m for k, m in got - base)
+
+
+def test_k7_label_without_dependent(tmp_path):
+    import registry as Rg
+    rows = Rg.rows(os.path.join(REPO, "results/TEST_REGISTRY.md"))
+    rid = next(i for i, r in rows.items() if "PROVISIONAL" not in r["estimate"] and r["estimate"].strip().endswith(("|", ")", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9")) and r["estimate"].strip())
+    est = rows[rid]["estimate"]
+    base = _k78(tmp_path)
+    got = _k78(tmp_path, reg_edit=(est + " |", est + " PROVISIONAL (R4) |"))
+    assert any(k == "K7" and "no such instrument lists it" in m for k, m in got - base)
+
+
+def test_k8_count_line_and_row_sentence(tmp_path):
+    base = _k78(tmp_path)
+    assert not [m for k, m in base if k == "K8"]                      # the real file agrees with itself today
+    got = _k78(tmp_path, ins_edit=("21 VALIDATED, 23 APPROXIMATE", "22 VALIDATED, 23 APPROXIMATE"))
+    assert any(k == "K8" and "count line" in m for k, m in got)
+    got = _k78(tmp_path, ins_edit=("98 rows with a reported result", "97 rows with a reported result"))
+    assert any(k == "K8" and "PROVISIONAL rows" in m for k, m in got)
+
+
+def test_experiments_backtick_citation_rung_checked():
+    import facts, registry as Rg
+    rows = Rg.rows(os.path.join(REPO, "results/TEST_REGISTRY.md")); insts = Rg.instruments(os.path.join(REPO, "INSTRUMENTS.md"))
+    ok = facts.check_line("E", 1, "  - Status: killed. `mt2-reach-8B`, rung 0.", rows, insts, False)
+    ko = facts.check_line("E", 1, "  - Status: killed. `mt2-reach-8B`, rung 2.", rows, insts, False)
+    typo = facts.check_line("E", 1, "  - Status: killed. `mt2-reach-8B`, rung 0. See registry mt2-reachh-8B.", rows, insts, False)
+    assert not ok and [o for o in ko if o[3] == "K2"] and [o for o in typo if o[3] == "K1"]
+    assert facts.cited("`e0-refusal-4B`, `i0-*`, PROVISIONAL (R17).", rows)[0] == "e0-refusal-4B"
