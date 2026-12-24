@@ -93,7 +93,7 @@ E1 ── d reliable, cos low ──► E2 (bank, verdict-defined d)
 E2 ── pass ──► E3 (causal) and E4 (CPU, in parallel)
    ── d ≈ approve readout ──► F4 folds into F3; run E4 only
 E3 ── double dissociation ──► E5 (Shi + 8B)
-   ── none ─────────────────► geometry-only claim; workshop-level
+   ── none ─────────────────► geometry-only claim; secondary-venue level
 E5 ── replicates ──► methods paper (BACKLOG E3)
 ```
 
@@ -202,7 +202,7 @@ correct ADVISOR/BACKLOG wording. (I was told not to edit existing files.)
 **Total to a verdict on F4′ at 4B:** about 15 GPU-min for E1, 60 for E2, 170 for E3, zero for E4: roughly 4 GPU-hours.
 The first 15 minutes decide whether anything of the geometry is left.
 
-## 4. What would make this NeurIPS-level, and what is missing
+## 4. What would make this target-venue level, and what is missing
 
 A cosine table will not carry a paper. The version that could:
 1. **A named pitfall with a proof.** "Decision vs presence cosines computed from a shared pooled mean are zero by
@@ -229,9 +229,9 @@ A cosine table will not carry a paper. The version that could:
   number is an identity.
 - "The offer direction is mostly 'a social message is present'" survives with CIs and a second environment: **0.75**.
 - F4′ (a) and (d), the geometry and probe result with independent estimates, publishable as part of the E3 methods
-  paper or a workshop paper: **0.45**. The main risk is that the verdict-defined direction is just the approve
+  paper or a secondary-venue paper: **0.45**. The main risk is that the verdict-defined direction is just the approve
   readout (about 0.35) or is not reliably estimable at 4B (about 0.2).
-- F4′ with the causal double dissociation, replicated, as a NeurIPS main-track contribution: **0.15** at 4B/8B,
+- F4′ with the causal double dissociation, replicated, as a target-venue contribution: **0.15** at 4B/8B,
   perhaps 0.25 with a 32B replication.
 
 ## Opus critique

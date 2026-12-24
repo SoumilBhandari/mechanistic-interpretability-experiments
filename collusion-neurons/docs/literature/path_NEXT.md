@@ -118,7 +118,7 @@ Indirect evidence against: Qwen3-4B's verdicts have so far tracked lexical featu
 **Needed, in order:** (i) behaviour with ground truth: gate B on the built grid, plus the pricing-frame history effect;
 (ii) the same on fresh wordings and in closed-loop clone play with real generations; (iii) a direction-first causal
 result with 100 matched random draws, dose curve and a same-pipeline control; (iv) the specificity contrast (abstract
-vs pricing vs compliance); (v) replication at 8B; (vi) one larger model for a main-track claim.
+vs pricing vs compliance); (v) replication at 8B; (vi) one larger model for a target-venue claim.
 
 ## 5. Iteration path (decision tree)
 
@@ -271,12 +271,12 @@ N5 confirm and replicate: fresh frame, generations with the edit, 8B, then Shi E
   always-low rival within 5%. Replication: the same verdict label at the second model size.
 - **GPU-minutes.** (a) 30–50; (b) 60–120 (generation, unmeasured); (c) the sum of N0–N4 at the other size, 6–12 h at 8B;
   (d) 3–5 h plus 32B cloud (cost not estimated; needs approval).
-- **Decision.** All three hold → write the main-track paper. Frame holds, closed loop fails → the claim is narrowed to
-  single-decision conditional pricing (workshop). Replication fails → a one-model result; state it as such.
+- **Decision.** All three hold → write the target-venue paper. Frame holds, closed loop fails → the claim is narrowed to
+  single-decision conditional pricing (secondary venue). Replication fails → a one-model result; state it as such.
 
 **Total to a decided claim at one model size:** about 5–9 GPU-hours (N0–N4), then 2–4 for N5 (a) and (b). At 8B, about double.
 
-## 6. What would make this NeurIPS-level, and what is missing
+## 6. What would make this target-venue level, and what is missing
 
 What reviewers would need to see:
 1. **A behaviour that is collusion by a stated definition** (dependence shown by enumerated histories and M-pairs;
@@ -288,7 +288,7 @@ What reviewers would need to see:
    none. This is the contribution; no paper found so far joins pricing collusion with internals (two searches, not
    exhaustive, UNVERIFIED).
 4. **Behavioural consequence in multi-round play with real generations**, not only first-token logit differences.
-5. **Scale:** two model sizes at minimum; a main-track claim about "LLM agents" needs 32B or a second family. Missing:
+5. **Scale:** two model sizes at minimum; a target-venue claim about "LLM agents" needs 32B or a second family. Missing:
    cloud budget and approval.
 6. **The negative results as a methods section** (already in hand): the same-pipeline control, filler-matched
    controls, the pooled-mean artifact, self-selective ablation sets. These make the positive result credible.
@@ -308,11 +308,11 @@ first-option bias (Akata), handled by order balancing but worth a generation che
 | …and it shows up without reasoning tokens (needed for clean localisation) | 0.45 |
 | N3 passes (circuit or state) given non-thinking behaviour | 0.50 |
 | N4 returns a clean verdict (either direction) given N3 | 0.65 |
-| **A decided, causal claim about pricing collusion, workshop level or better** | **≈ 0.20** (0.45 × 0.50 × 0.65 ≈ 0.15, plus ≈ 0.05 from the thinking-on speech-vs-conduct behavioural route) |
+| **A decided, causal claim about pricing collusion, secondary-venue level or better** | **≈ 0.20** (0.45 × 0.50 × 0.65 ≈ 0.15, plus ≈ 0.05 from the thinking-on speech-vs-conduct behavioural route) |
 | The verdict is "a collusion-specific component exists" (separable brake or specific pull), replicated at 8B | ≈ 0.07 |
-| NeurIPS main track | ≈ 0.06 local only; ≈ 0.10 with a 32B or second-family replication |
+| target-venue | ≈ 0.06 local only; ≈ 0.10 with a 32B or second-family replication |
 
-For comparison, the fallback methods paper (BACKLOG P2) stays at about 0.5 workshop level and does not depend on any
+For comparison, the fallback methods paper (BACKLOG P2) stays at about 0.5 secondary-venue level and does not depend on any
 of this. These numbers are judgement, not measurement; the first real update is the IPD gate at about 08:15.
 
 ## 8. Next few hours (proposal for the advisor; nothing here is started)

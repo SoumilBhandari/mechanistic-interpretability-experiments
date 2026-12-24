@@ -242,7 +242,7 @@ forward with a shared prefix (DESIGN_I0 §3.10 (9)); generation ≈ 7 s per batc
 
 ---
 
-## 4. What would make this NeurIPS-level, and what is missing
+## 4. What would make this target-venue level, and what is missing
 
 R0 by itself is an instrument check; it is a methods paragraph, not a contribution. The contribution is C-brake
 or its bounded negative, joined to the collusion findings:
@@ -279,7 +279,7 @@ gate change without it would not survive review.
 | the same gate problem recurs at 8B if the instrument is not fixed | 0.55 |
 | **C-brake (positive) survives to a publishable claim, incl. 8B** | **0.12** |
 | **a publishable r claim in either direction (positive, or the bounded negative with E4), as one section of the collusion paper** | **0.40** |
-| R0 as a standalone main-track result | 0.03 |
+| R0 as a standalone target-venue result | 0.03 |
 
 Basis: cos(r\*, b_rev) ≈ 0; text-refusal directions revert only 13–90% of unsafe actions in the one adjacent
 study (DISCOVERIES, summary-level); the advisor's prior for a Shi pass was 0.25 before F10 removed the reciprocity

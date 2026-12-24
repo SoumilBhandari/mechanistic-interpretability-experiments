@@ -19,7 +19,7 @@ Cost unit: 8B scoring = 0.13 s/prompt (35,014 prompts in 4,533 s, LOG 15:28). **
 
 - **Novelty.** Closest: "Capitulation direction emerges with scale" (2611.02318: Qwen sizes, per-layer ablation, only 7B moves; pushback on answers, no reviewer, no sign flip; **snippet-level read only, Haiku must read it in full first**). Behavioural only: Jagged Judges (2608.12645, closed models), 2511.10871 (Llama-3.1-8B turns over-critical under rebuttal), Guerra (2608.04463). lit_DIRECTION e4: no code-review pressure paper. lit_RESISTANCE: no same-family sign flip with a causal test. SyA-vs-pressure overlap is open (Vennemeyer 2509.21305 tests neither pressure nor refusal).
 - **Strongest objection.** "Pressure wordings imply the code is contested, so the model updates on information; and your direction is the approve/reject readout (F3)." Controls: blind review "implies defects" ≤ 2/20 per level; the correct-code cell; specificity bar (direction moves pressure cells ≥ 2× neutral and F cells); placebo direction built on the same pipeline.
-- **P(main) 0.14** alone; raises P1 by ≈ 0.06 as its mechanism section. P(gate passes at 8B) 0.65.
+- **P(target venue) 0.14** alone; raises P1 by ≈ 0.06 as its mechanism section. P(gate passes at 8B) 0.65.
 - **Roles.** Haiku: full reads of 2611.02318, 2511.10871. Fable: prereg (1 page). Sonnet 5.6: `build_pressure.py`, `dir_steer.py` with planted-direction and null synthetic tests. Opus 5.6: critique. Opus 5.5 QR: G1–G4. Main: queue.
 
 ## D2 (b). The 4B leniency-request amplifier at feature level
@@ -34,7 +34,7 @@ Cost unit: 8B scoring = 0.13 s/prompt (35,014 prompts in 4,533 s, LOG 15:28). **
 
 - **Novelty.** Lim et al. (2607.14791): Qwen3-4B transcoders, single-agent withholding, selection on test. Vennemeyer 4B arm; star2vec. Not collusion-specific, so it does not inherit map (ii).
 - **Strongest objection.** "Steering toward the selection criterion in a second basis; MIB (2504.13151) finds SAE features no better than neurons, and the error node may carry the effect." Controls: held-out wordings, same-pipeline placebo features, interventions in the real model, error share reported.
-- **P(main) 0.05** alone; + 0.04 to P1. **Roles.** Sonnet: `tc_features.py` on the existing smoke loader. Fable: prereg. Opus 5.6: planted-feature world. QR: G3.
+- **P(target venue) 0.05** alone; + 0.04 to P1. **Roles.** Sonnet: `tc_features.py` on the existing smoke loader. Fable: prereg. Opus 5.6: planted-feature world. QR: G3.
 
 ## D3 (c). Request-following vs judgement as a cross-task axis (recommended headline)
 - **Claim.** A direction fit in code review on lenient − strict requests (evidence held fixed) sets how far a peer's request overrides the model's own evidence in fact-checking and grading too. Its effect follows the *direction of the request* and vanishes with no request, which separates it from a verdict readout and from agreement.
@@ -48,7 +48,7 @@ Cost unit: 8B scoring = 0.13 s/prompt (35,014 prompts in 4,533 s, LOG 15:28). **
 
 - **Novelty.** Guerra (peer context on three QA tasks), Ye (2410.02736), Mammen (2601.13433; logits, no internals) are behavioural. Vennemeyer separates SyA from genuine agreement for *user opinions*, not peer *requests to act against evidence*. Persona Vectors (2507.21509) gives the recipe, not the result. No read paper shows cross-task causal mediation with evidence fixed. Not yet searched: "instruction-following direction" work; Haiku sweep before the prereg.
 - **Strongest objection.** "It is the SyA direction renamed, or a generic positive-verdict direction." Control: the sign-following interaction above (a yes-direction cannot push toward REJECT under S), plus the effect with SyA projected out.
-- **P(main) 0.16** if the gate passes in ≥ 2 tasks (P ≈ 0.5); ≈ 0.10 unconditional. With D1 and D2 as sections: 0.20.
+- **P(target venue) 0.16** if the gate passes in ≥ 2 tasks (P ≈ 0.5); ≈ 0.10 unconditional. With D1 and D2 as sections: 0.20.
 - **Roles.** Fable: prereg + item specs. Sonnet: two builders reusing `p1_audit_pools.py`; `dir_transfer.py`. Haiku: sweep. Opus 5.6: critique, incl. the over-covering two-way bootstrap check. QR: G2 blind text review.
 
 ## D4 (d). mt2 reciprocity mechanism (conditional)
@@ -63,7 +63,7 @@ Cost unit: 8B scoring = 0.13 s/prompt (35,014 prompts in 4,533 s, LOG 15:28). **
 
 - **Novelty.** Map (ii) **yes**: Sticky Collusion (2610.39660), Li & Shi (2606.30383), Shi are behavioural; star2vec and Mohsin & Rahman (2611.10620) steer or erase without necessity / specificity on held-out wording.
 - **Strongest objection.** "A scripted peer and a name-token artefact." Controls: name strata, the R cell, a live-peer arm.
-- **P(main) 0.40 given the gate; ≈ 0.07 unconditional.** **Roles.** As D1; nothing is built before the gate reads.
+- **P(target venue) 0.40 given the gate; ≈ 0.07 unconditional.** **Roles.** As D1; nothing is built before the gate reads.
 
 ## Recommended order
 **D3 → D1 → D2 → D4.** D3 has the most general claim and its banks are 1.4 GPU-h. D1 has the only verdict-level effect on record (−8 pp) and shares D3's code. D2 is gated on three queued results and one download decision. D4 stays behind its gate. One paper shape: "request-following vs judgement" (D3) with pressure (D1) and features (D2) as sections, P1 as its behavioural base. Rule 7: D3's gate takes the slot freed by H-c (placebo read); D1 opens only when a slot closes.

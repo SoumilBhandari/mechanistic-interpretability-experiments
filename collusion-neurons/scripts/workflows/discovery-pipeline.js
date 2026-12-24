@@ -42,7 +42,7 @@ Write a NEW file ${ROOT}/path_${d.id}.md with:
 (1) the claim in its strongest falsifiable form, plus the decisive result in each direction;
 (2) its evidence grade now vs what's needed;
 (3) an iteration path as a decision tree of 3–6 experiments, each with hypothesis, method on built code, ground truth, controls, a pre-registered bar, GPU-minutes on the compute ladder (smoke/screen/full/confirm), and a decision rule;
-(4) what would make this a NeurIPS-level contribution, and what is still missing;
+(4) what would make this a target-venue level contribution, and what is still missing;
 (5) a probability that it survives to a publishable claim.
 Return a 6-line summary.`,
     { label: `design:${d.id}`, phase: 'Design', model: 'fable' }),

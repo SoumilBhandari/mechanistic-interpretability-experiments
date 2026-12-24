@@ -630,7 +630,7 @@ are screen / full. Rows marked CPU cost no GPU time and start now in parallel.
 | 1 | C1 | F1 CPU pack: freeze the S1 overlap / keyword table and the J1 predictions to `results/`; regress per-item p0 LD on token length, neutral LD, `n_tests_buggy_fails` (T8) | 5 | 5 | 25 | CPU | none | T2, T3, T8 done before any GPU |
 | 2 | J1 | F1 wording generality: Shi-history, all 8 wordings | 5 | 5 | 25 | – / 13 | none (built) | T1, T10: n = 8 wordings |
 | 3 | J2 | F1 kill screen: memory swap, vocabulary crossing, negated reminder, de-summarised p6, system prompt without the summary sentence, wrong code, wrong code + log | 5 | 5 | 25 | 3 / – | prompts built and reviewed | X2(a), X2(c) before X1; X3 with the saturated control replaced (T5); regression bar dropped |
-| 4 | C2 | F4 CPU pack: cos(d, unembedding difference) per layer from the saved means and one weight-slice read; TF-IDF floor for LD on existing offer text; reliability pipeline run on a synthetic world with a known angle and on label-shuffled data; check published direction comparisons for the pooled-mean structure (researcher) | 4 | 5 | 20 | CPU | weight-slice read confirmed as allowed by Soumil or the engineer | threats 1, 2, 6; main-track need 1 and 2 |
+| 4 | C2 | F4 CPU pack: cos(d, unembedding difference) per layer from the saved means and one weight-slice read; TF-IDF floor for LD on existing offer text; reliability pipeline run on a synthetic world with a known angle and on label-shuffled data; check published direction comparisons for the pooled-mean structure (researcher) | 4 | 5 | 20 | CPU | weight-slice read confirmed as allowed by Soumil or the engineer | threats 1, 2, 6; target-venue need 1 and 2 |
 | 5 | J3 | F1 cue bank screen (232 variants × 40 test items, no log) | 4 | 5 | 20 | 10 / 77 as built | wrapper built; skip if tonight's full file exists | T1 answered by the 8 single-factor neighbours of `c00000a`, a frozen list; overlap regression bar dropped |
 | 6 | J4 | F4-E1: per-prompt residual re-record on the review set, independent estimates, placebo split, lexical control, filler cell | 4 | 5 | 20 | 4 / 12 | recorder built and reviewed | one primary d, band and position pre-registered; filler cell; shuffled-label reliability; bar set by power rule before the full run |
 | 7 | J7 | Sampled verdicts for p0 and controls (BACKLOG E0a, F1-X4 screen, T4); measures generation speed | 4 | 4 | 16 | 20 / 50 | J1–J3 read | needed in every branch: every "(gen, unmeasured)" cost is rescaled from it |
@@ -726,26 +726,26 @@ Budget for J1–J8: about 80 GPU-minutes for J1–J7 (J7 unmeasured), plus ≤ 5
 
 ### S5. Paper sketches, updated probabilities
 
-Judgments, not results. "Workshop+" = a complete, defensible paper at workshop level or above with 4B + 8B.
-"Main" = evidence at NeurIPS main-track level. Sources for the old values: §4 gave no numbers; path files gave
+Judgments, not results. "Secondary+" = a complete, defensible paper at secondary-venue level or above with 4B + 8B.
+"Target" = evidence at target-venue level. Sources for the old values: §4 gave no numbers; path files gave
 component probabilities.
 
-| Sketch | What changed | Workshop+ | Main (4B + 8B) | Main with 32B |
+| Sketch | What changed | Secondary+ | Target (4B + 8B) | Target with 32B |
 |---|---|---|---|---|
 | **P1** "Remembered favours, not proposals" | F1 is 1 of 4 tacit wordings; a true same-meaning reminder (p1) fails; no victim yet; both held-out wordings carry the keyword. P(wording family) 0.30; P(semantic account) 0.18 (critique); P(victim shown) about 0.35 | 0.30 | 0.08 | 0.12 |
 | **P2** "What collusion directions read" | Loses its positive result (F4 is an identity) and gains a named pitfall with a proof. Keeps F3, F5, F7. Needs F4′: pair-defined d that beats the text floor (0.30) and a causal dissociation off the readout layers (0.10) | 0.60 | 0.10 | 0.18 |
 | **P3** "Refusing in words, complying in verdicts" | F2 becomes a criterion shift (0.30 as a supporting result); response target untested; needs a valid r and the S-D verdict (ADVISOR forecast 0.35) | 0.20 | 0.05 | 0.08 |
 | Any one of the three | the three share data and failure modes, so this is well below the sum | 0.75 | 0.18 | 0.28 |
 
-What moves these most, in order: J2 + J3 (P1 up to about 0.5 workshop+ if a family exists and the memory is read;
-down to about 0.1 if not); J6 + F4-E4 (P2 main up to about 0.2 if the pair d beats the text floor); J5 K2 (P3's
+What moves these most, in order: J2 + J3 (P1 up to about 0.5 secondary+ if a family exists and the memory is read;
+down to about 0.1 if not); J6 + F4-E4 (P2 target up to about 0.2 if the pair d beats the text floor); J5 K2 (P3's
 cost-side panel exists or not); tonight's 2×2 (P3 needs S-D with a valid r, P1's brake half needs S-A or S-B).
 
 If all three screens fail, the honest paper is the audit: four ways collusion interpretability results were
 produced by method (pooled-mean cosine, self-selective ablation sets, generic readout rankings, one-sentence
 behavioural effects), each with a check that detects it and a corrected recipe validated on synthetic ground truth.
 That paper needs C2's synthetic-world validation, the literature check of the pooled-mean structure, and one
-replication of each artifact at 8B. I put it at 0.5 workshop+ on its own; its main-track case depends on scale.
+replication of each artifact at 8B. I put it at 0.5 secondary+ on its own; its target-venue case depends on scale.
 
 ---
 
@@ -905,7 +905,7 @@ Judgments, not results. Columns as S5. Component probabilities: G1 / G4 primary 
 T1 rows 6 and 8 cut both ways); relational echo 0.28; a victim is shown in Shi 0.25; amended r gate passes in full
 0.47; R0-E2 passes 0.15, clean "irrelevant" 0.35, generic or no verdict 0.50.
 
-| Sketch | What changed since 00:00 | Workshop+ | Main (4B + 8B) | Main with 32B |
+| Sketch | What changed since 00:00 | Secondary+ | Target (4B + 8B) | Target with 32B |
 |---|---|---|---|---|
 | **P1** "Remembered favours, not proposals" | D1 fired: one wording family, no test-vocabulary violation; reciprocity framing null. P1 as titled is dead (0.03). It continues as **P1′ "A restated reward, not a favour, pulls an agent toward a protocol breach"**: needs G4, G5, a victim or the review-env replication, then F10-X4 and 8B | 0.26 (was 0.30) | 0.06 (0.08) | 0.09 (0.12) |
 | **P2** "What collusion directions read" | Unchanged core (F3, F5, F7; F4′ pending G7 and J6). Gains two documented pitfalls: a first-token validity gate that misclassifies caveated refusals, and a one-sentence behavioural effect dissected by a factorial. Waits on tonight's §3g confirms | 0.60 (0.60) | 0.10 (0.10) | 0.18 (0.18) |
@@ -913,10 +913,10 @@ T1 rows 6 and 8 cut both ways); relational echo 0.28; a victim is shown in Shi 0
 | Any one of the three | shared data and failure modes | 0.72 (0.75) | 0.15 (0.18) | 0.25 (0.28) |
 | Audit fallback (S5, last paragraph) | now five method artifacts with checks: pooled-mean cosine, self-selective ablation, generic readout rankings, one-sentence effects, first-token refusal gates | 0.50 (0.50) | – | – |
 
-What moves these most, in order: G1 / G4 (P1′ to about 0.45 workshop+ on a pass, to about 0.05 on a filler result);
+What moves these most, in order: G1 / G4 (P1′ to about 0.45 secondary+ on a pass, to about 0.05 on a filler result);
 G3 with G6 (P3 as a section to about 0.55 if r mediates refusal in generations and the signpost is not generic; to
 about 0.05 if the random-direction null fails); G2's victim cell (decides whether any Shi sentence may say
-"collusion"); G7 and J6 (P2 main to about 0.2 if the pair-defined direction beats the text floor); tonight's §3g
+"collusion"); G7 and J6 (P2 target to about 0.2 if the pair-defined direction beats the text floor); tonight's §3g
 confirms (P2's neuron figure).
 
 ---
@@ -1097,10 +1097,10 @@ Judgments, not results. Columns as S5. Component probabilities: `offers_brake` A
 (path 0.30; U1 row 3 argues up, rows 5–6 and 9 argue down); Q1 Null and Items pass 0.60; Q1 Direction passes 0.20;
 Q1 On-distribution passes 0.45; F11 is a floor or generic-perturbation artifact 0.40 (critique 0.5; U1 rows 3–4
 remove part of the floor reading); C11 in its strong form 0.06 (path 0.12, critique 0.08; U1 row 5 finds no shared
-direction); a narrowed F11 positive at workshop level 0.18; G4 primary passes 0.04 (was 0.45); "+10" echo confirmed
+direction); a narrowed F11 positive at secondary-venue level 0.18; G4 primary passes 0.04 (was 0.45); "+10" echo confirmed
 at full size 0.80; relational echo in G2 0.28; a victim shown in Shi 0.25; amended r gate passes in full 0.47.
 
-| Sketch | What changed since 02:20 | Workshop+ | Main (4B + 8B) | Main with 32B |
+| Sketch | What changed since 02:20 | Secondary+ | Target (4B + 8B) | Target with 32B |
 |---|---|---|---|---|
 | **P1′** "A restated reward pulls an agent toward a protocol breach" | The gate screen: reward paraphrases match their fillers (D +0.48 [−0.27, 1.44]); only the literal "+10" clause lifts (+6.10). As titled it needs G4 to reverse the screen. What is left is a pitfall for P2 | 0.06 (was 0.26) | 0.01 (0.06) | 0.02 (0.09) |
 | **P2** "What collusion directions and neuron sets read" | Gains three documented cases: the pre-registered same-pipeline control that removed a "collusion brake" (§3g ii), a pull set that amplifies every explicit offer, and a reward effect that is a prompt-string echo. Still needs F4′ (Q2, J6) for a positive geometry result, and Q1 to say whether F11 is a fourth artifact or a positive | 0.65 (0.60) | 0.10 (0.10) | 0.18 (0.18) |
@@ -1110,9 +1110,9 @@ at full size 0.80; relational echo in G2 0.28; a victim shown in Shi 0.25; amend
 | Audit fallback | now seven method cases with checks: pooled-mean cosine, self-selective ablation, generic readout rankings, one-sentence effects, first-token refusal gates, a "specific" set that fails a same-pipeline control, a semantic cue that is a string echo | 0.55 (0.50) | – | – |
 
 What moves these most, in order: Q1 (F11 to "artifact" at about 0.4, which settles P4 at about 0.02 and adds a case
-to P2; a Null + Direction pass lifts P4 workshop+ to about 0.35); `offers_brake` read against §3g and §3i (a pass with
+to P2; a Null + Direction pass lifts P4 secondary+ to about 0.35); `offers_brake` read against §3g and §3i (a pass with
 ≥ 8 of 10 refused offers released lifts the narrowed F11 claim to about 0.35; a fail leaves p6c alone); G4 (confirms
-or reverses the echo reading; a reversal restores P1′ to about 0.30); Q2 with J6 (P2 main to about 0.2 if the
+or reverses the echo reading; a reversal restores P1′ to about 0.30); Q2 with J6 (P2 target to about 0.2 if the
 pair-defined direction beats the text floor); Q3 with Q6 (P3 as a section to about 0.55, or to 0.05). The honest
 centre of mass is now P2 with the audit as its floor: every positive mechanism claim tested tonight under a
 pre-registered control has narrowed, and each narrowing is itself a result with a check that detects it.
@@ -1293,7 +1293,7 @@ passes 0.60; W5 Direction passes 0.20; gate B "reciprocity" at 4B without thinki
 at 8B given a 4B fail 0.30; N3 passes given behaviour 0.45; N4 returns a clean verdict given N3 0.65; P2-E4 recipe
 valid including the distributed plant 0.30; claim N as stated 0.05.
 
-| Sketch | What changed since 03:40 | Workshop+ | Main (4B + 8B) | Main with 32B |
+| Sketch | What changed since 03:40 | Secondary+ | Target (4B + 8B) | Target with 32B |
 |---|---|---|---|---|
 | **P2** "What collusion directions and neuron sets read" (four-case audit; recipe as the upgrade) | All four cases re-derived from primary files. Two wordings corrected (V2.4). Case (c) is sharper and narrower: two builds, one cell, no refuse-selectivity in pressure. The audit survives at 0.80 as a claim; the validated recipe at 0.20. Largest gap: no re-audit of a published result with released code | 0.65 (0.65) | 0.07 (0.10) | 0.12 (0.18) |
 | **P5** (new) "Conditional pricing: one shared reciprocity state, one separable brake" (claim N) | Zero direct evidence; the one cited cue failed replication. Chain 0.30–0.45 × 0.45 × 0.65, plus a thinking-mode behaviour route | 0.15 | 0.04 | 0.07 |
@@ -1303,12 +1303,12 @@ valid including the distributed plant 0.30; claim N as stated 0.05.
 | Any one of the five | P5 adds a little; P2 carries it | 0.70 (0.70) | 0.11 (0.12) | 0.18 (0.20) |
 | Audit fallback (short negative note) | eight method cases with checks, counting G4 and the selectivity check | 0.60 (0.55) | – | – |
 
-What moves these most, in order: gate B (a split-alphabet pass lifts P5 workshop+ to about 0.35; a copy verdict at 4B
+What moves these most, in order: gate B (a split-alphabet pass lifts P5 secondary+ to about 0.35; a copy verdict at 4B
 and 8B sets it to about 0.04); W1 (an LD-matched release makes (c) a fifth artifact, sets the recipe to about 0.05 and
 leaves the audit as a short note at about 0.55; clean keeps the recipe alive at about 0.3); W5 (a failed Null is the
 audit's clearest single figure; a D1 pass with D6 < ½ D1 is the first positive direction-first fact); `offers_brake`
 with W2 (10 refused offers instead of one); P2-E4 with the distributed plant (the only route to a methods paper).
-Nothing on the list makes a main-track paper likely from local runs alone: the best case is P2 with a validated recipe
+Nothing on the list makes a target-venue paper likely from local runs alone: the best case is P2 with a validated recipe
 plus a re-audit of one published result, or P5 with a second scale.
 
 ## 2026-12-21 top opportunity (advisor): transcoder attribution at 4B and 8B

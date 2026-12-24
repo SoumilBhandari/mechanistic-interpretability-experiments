@@ -201,9 +201,9 @@ X1 reward vs filler vs phrasing ──fail (filler ≥ ¾)──► F10 retitled
 
 Total to the behavioural verdict (X1 to X3 full): about 50 GPU-minutes. Mechanism and replication: about 150 more.
 
-## 4. What would make this NeurIPS-level, and what is missing
+## 4. What would make this target-venue level, and what is missing
 
-A main-track contribution needs all of:
+A target-venue contribution needs all of:
 1. **A reward claim that survives the filler and phrasing controls** (X1), with a magnitude or valence axis as the
    dose curve. Missing.
 2. **A dissociation from the existing literature:** Sticky Collusion (2610.39660, partial read) reports that a
@@ -231,8 +231,8 @@ The reciprocity null alone is not a contribution: it rests on one test phrasing,
 | The effect is at least partly "+10" token echo (unseen phrasings weaker than "+10" arms by ≥ 2 LD) | 0.60 |
 | Relational echo (C+) holds in X3 | 0.35 |
 | A direction passes X4, given X1 and X2 pass | 0.40 |
-| **F10 survives to a publishable claim** (Claim C as a pre-registered, controlled result inside a workshop-or-better paper) | **0.35** |
-| F10 as the headline of a NeurIPS main-track paper (needs items 1 to 5 above) | 0.07 |
+| **F10 survives to a publishable claim** (Claim C as a pre-registered, controlled result inside a secondary-venue-or-better paper) | **0.35** |
+| F10 as the headline of a target-venue paper (needs items 1 to 5 above) | 0.07 |
 
 Basis: the effect is sign-consistent across all 36 cells and all 80 items, and the fully disjoint phrasing still
 gives +2.41, which favours survival. Against it: no length control, one test phrasing per level, the "+10" token is

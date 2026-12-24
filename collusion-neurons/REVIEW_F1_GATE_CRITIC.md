@@ -93,7 +93,7 @@ The core idea is good: randomise the partner's last verdict at an identical save
 - "First forced-deviation test" is not claimable. Claim the setting and the game contrast.
 - A null is weaker than section 9 says. The pricing papers already report little punishment in prompted LLMs, so reviewers will expect it.
 - Add the general LLM reciprocity literature, which the lit read omits: SODE (2605.23949), CoopEval (2604.15267), The Memory Curse (2605.08060). I read abstracts only; their overlap is UNVERIFIED.
-- **NeurIPS main track:** GO in two families with S1 decay is competitive. GO in one family is borderline. A two-model null is more likely a workshop or Findings-type paper. This is judgement, not a computed figure.
+- **target-venue:** GO in two families with S1 decay is competitive. GO in one family is borderline. A two-model null is more likely a secondary-venue paper. This is judgement, not a computed figure.
 
 ## Cost and the cheapest decisive path
 

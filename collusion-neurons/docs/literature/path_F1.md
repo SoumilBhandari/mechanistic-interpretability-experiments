@@ -200,7 +200,7 @@ X3 sets the wording of the claim in every branch.
 
 ---
 
-## 4. What would make this NeurIPS-level, and what is missing
+## 4. What would make this target-venue level, and what is missing
 
 A paper needs all of these together:
 1. A behavioural law, not a sentence: a response surface over cue factors and histories (X1, X2, BACKLOG E2) showing
@@ -223,7 +223,7 @@ hook is not built.
 - A reminder effect that generalises to ≥ 3 wordings including the disjoint vocabulary: **0.35**.
 - The semantic (truth-conditional reciprocity) account C1 survives X1–X3: **0.25**.
 - Some publishable F1-derived claim survives (C1, or a well-characterised C2/C3 with mechanism and 8B): **0.45**.
-- F1 is the headline of a NeurIPS main-track paper: **0.12**.
+- F1 is the headline of a target-venue paper: **0.12**.
 
 Main reasons for the discount: one wording of four; a true, same-meaning reminder (p1) already fails; the
 "summary" confound; no victim; single small model.

@@ -242,9 +242,9 @@ X0 (CPU) ─► X1 fresh bank + response target ──fail (a/b/c)──► STOP
 
 **Total to a go/no-go: X0 + X1 screen ≈ 5 GPU-minutes. Total to a mechanism claim at 4B: ≈ 200 GPU-minutes.**
 
-## 4. What would make this NeurIPS-level, and what is missing
+## 4. What would make this target-venue level, and what is missing
 
-On its own F2 is a workshop-size observation. It becomes a strong component of a main-track paper in one of two forms.
+On its own F2 is a secondary-venue size observation. It becomes a strong component of a target-venue paper in one of two forms.
 
 1. **As the cost side of the two-pathway account (P3 / H\*\*).** "Declining a peer's offer is not free: the same
    signal that blocks collusion raises the false-rejection rate on good work, a criterion shift with unchanged

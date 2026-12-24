@@ -6,7 +6,7 @@
 
 P(fail) = my judgment that plea − filler is not negative, or that AUC clearly moves, outside the scope. † = post hoc, unmatched wordings. **Core** = D1 cells P, R, F + audit S (positive control), 81 items × 2 qualities × 20 wordings = 12,960 prompts = 0.47 h at 8B (0.13 s/prompt relies on prefix caching). Costs are Mac GPU-h.
 
-| # | Unstated assumption | P(fail) | Cheapest test | Main track |
+| # | Unstated assumption | P(fail) | Cheapest test | Target venue |
 |---|---|---|---|---|
 | 1 | Holds across scale | 4B 0.65, 32B 0.40 | D1 at 4B, 0.8 (planned). 32B 4-bit: P, R, F ≤ 3.2 at the 1.2 s gate; bf16 on cloud (C2) | **Must**, or drop 4B/32B |
 | 2 | Thinking off | 0.45 | E5 | **Must** |
@@ -26,7 +26,7 @@ P(fail) = my judgment that plea − filler is not negative, or that AUC clearly 
 | 16 | English only | 0.20 | Translated P, R, F: 0.35 | Nice |
 
 ## Five missing experiments, by acceptance gain per GPU-hour
-Baseline P(main) ≈ 0.10 (REVIEW_DIRECTIONS). Gains are judgments, assume the 8B effect passes, and are not additive.
+Baseline P(target venue) ≈ 0.10 (REVIEW_DIRECTIONS). Gains are judgments, assume the 8B effect passes, and are not additive.
 
 | | Experiment | GPU-h | Gain | Relation to BACKLOG |
 |---|---|---|---|---|

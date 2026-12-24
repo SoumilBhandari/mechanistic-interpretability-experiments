@@ -82,7 +82,7 @@
 | Option | Cost | What it buys |
 |---|---|---|
 | **Add QA grading (recommended)** | CPU: a small builder, a second set of 48 wordings with blind checks, a second design block on the Mac. GPU: ≈ +1.4 GPU-h per model, ≈ +4.3 in total‡. One more task gate and manipulation gate per model | Enough items for the bf16 row; the title keeps "LLM judge"; ACL/EMNLP stays open |
-| Narrow the title to "code review" | 0 | Nothing for power. TMLR only |
+| Narrow the title to "code review" | 0 | Nothing for power. secondary venue only |
 
 - **Why add:** the cause of the problem is that the code pool is too small, and a narrower title does not fix that. At about 87 tasks the bf16 MDE is about 0.10 LD against a 0.10 SESOI‡ (§7), so that row would be a pilot. R8 already makes the second task mandatory under 100 confirm tasks, which is the expected case.
 - **Item form:** a question, a short answer, and a verdict on whether the answer is correct. Correct = the keyed answer; incorrect = one seeded distractor from a source that ships labelled distractors. No generation and no sandbox. Target ≥ 150 confirm items.
@@ -208,9 +208,9 @@ A control that fails on the frozen pipeline withdraws the "beyond margins" label
 
 | Outcome at S1 + S2 | P | Paper |
 |---|---|---|
-| ≥ 1 arm "beyond margins" in all three | 0.12 | T2; ACL/EMNLP or TMLR |
-| "beyond margins" in 1–2 models | 0.20 | TMLR, named per model |
-| bf16-prod "margins suffice" in all three; NF4 ambiguous or pilot | 0.38 | TMLR: correction suffices for the production stack; SCALE's total shift replicated, its cause left open |
+| ≥ 1 arm "beyond margins" in all three | 0.12 | T2; target venue or secondary venue |
+| "beyond margins" in 1–2 models | 0.20 | secondary venue, named per model |
+| bf16-prod "margins suffice" in all three; NF4 ambiguous or pilot | 0.38 | secondary venue: correction suffices for the production stack; SCALE's total shift replicated, its cause left open |
 | ambiguous or uninformative | 0.30 | one redesign; else a reproducibility note |
 
 ## 9. Pre-mortem: the five strongest rejections

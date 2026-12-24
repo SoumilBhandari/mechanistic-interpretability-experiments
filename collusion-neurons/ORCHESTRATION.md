@@ -1,6 +1,6 @@
 # Orchestration protocol (advisor + swarm), binding
 
-Goal: the strongest true, causal, publishable (NeurIPS-level) result per GPU-hour on one 36 GB Mac Studio GPU,
+Goal: the strongest true, causal, publishable (target-venue level) result per GPU-hour on one 36 GB Mac Studio GPU,
 with fast iteration. GPU time is the scarce resource; agent time is cheap. So every GPU minute must be
 pre-designed, pre-reviewed, pre-registered and placed on the compute ladder, and all thinking runs in parallel on CPU.
 

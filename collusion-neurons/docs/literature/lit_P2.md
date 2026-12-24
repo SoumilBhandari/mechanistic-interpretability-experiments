@@ -74,9 +74,9 @@ Weakest parts, which a reviewer will attack:
 3. Norm/perturbation confound: the selected sets perturb the message about 7x more than the layer-matched null (F11 note). Without a norm-matched null, "specific" and "generic" cannot be separated.
 4. F4 is an artifact and will not carry a paper by itself. Use it as a worked example of a pooled-mean identity only.
 
-Conclusion: a NeurIPS methods/audit paper is plausible only if it is framed as "four neuron-level pipelines that look convincing and fail the controls, plus a recipe that catches them", and it must add what Mohsin & Rahman do not provide. As it stands it is a workshop-scale audit.
+Conclusion: a target-venue methods/audit paper is plausible only if it is framed as "four neuron-level pipelines that look convincing and fail the controls, plus a recipe that catches them", and it must add what Mohsin & Rahman do not provide. As it stands it is a secondary-venue scale audit.
 
-## 4. What is needed for a NeurIPS-level methods contribution
+## 4. What is needed for a target-venue level methods contribution
 
 Concrete asks, in priority order (each mapped to the literature standard):
 

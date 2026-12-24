@@ -227,7 +227,7 @@ E0 (CPU) ──► E1 offer bank (queued) ──pass──► E2 null-hardening 
   130 (behaviour 16, discoveries about 30, matrix about 85). Confirm about 30 (generations).
 - **Decision rule.** Pass → E5 and the second literature round (trigger 4). Fewer than 2 new informative families →
   the model does not refuse enough request types at 4B for a generality claim; hold for 8B. Transfer fails → the
-  claim is narrowed to "collusion offers and pleas share a refusal component", workshop-level only.
+  claim is narrowed to "collusion offers and pleas share a refusal component", secondary-venue level only.
 
 ### E5. Replication (replicate rung)
 - **Hypothesis.** The component is not specific to one environment or one model size.
@@ -245,7 +245,7 @@ E0 (CPU) ──► E1 offer bank (queued) ──pass──► E2 null-hardening 
 Total if every branch passes: about 10 GPU-hours at 4B plus 4 at 8B. The first kill point (E1 screen + E2 screen)
 costs 23 minutes.
 
-## 4. What would make this a NeurIPS-level contribution, and what is missing
+## 4. What would make this a target-venue level contribution, and what is missing
 
 The publishable version is not "30 neurons release one wording". It is: *a request-general skepticism component at
 the message tokens that gates an agent's compliance with peer requests in its actions, shown with on-distribution
@@ -282,8 +282,8 @@ negative, with facts 2–4 above, belongs in the methods sketch (P2) as an examp
 | E3 on-distribution bar passes, given E2 | 0.55 |
 | E4 generality bar passes, given E3 | 0.40 |
 | **C11 in its strong form reaches a publishable positive claim** | **0.12** (chain ≈ 0.04 through E4; the rest is from narrowed forms that skip E4 or enter after an E1 near-miss) |
-| A narrowed positive claim (collusion + pleas, 4B, one or two environments) is publishable at workshop level | 0.25 |
-| F11 is the centerpiece of a main-track paper | 0.04 |
+| A narrowed positive claim (collusion + pleas, 4B, one or two environments) is publishable at secondary-venue level | 0.25 |
+| F11 is the centerpiece of a target-venue paper | 0.04 |
 | The negative ("not collusion-specific; same-pipeline control required") appears in a paper | 0.80 |
 
 ## Appendix: set membership and labels (from `decision_4b.pt`, `decision_4b_ctrl_pressure.pt`, neuron-lens)
@@ -361,4 +361,4 @@ here: UNVERIFIED by me. ORCHESTRATION.md compute-ladder and direction-first rule
 
 The plan is careful and honest, but the claim is one cell (p6, the floor cell) under one off-distribution edit, from a
 neuron-first selection pipeline the project's own rules forbid. P(C11 strong form survives) ≈ 0.08; P(a narrowed positive
-survives to workshop) ≈ 0.20; P(it is a floor/generic-perturbation artifact) ≈ 0.5.
+survives to secondary venue) ≈ 0.20; P(it is a floor/generic-perturbation artifact) ≈ 0.5.

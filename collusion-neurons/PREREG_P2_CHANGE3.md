@@ -27,7 +27,7 @@ Always reported: the null's mean, SD and max, and the layout noise floor.
   - (i) case 3 reads NOT SELECTIVE here, so the recipe catches the artifact;
   - (ii) CHANGE 4's planted-mechanism control reads SELECTIVE under this same rule, so the recipe detects a real effect.
 - If case 3 reads SELECTIVE, the "overturned" story is wrong. P2 is rewritten around that, and CHANGE 5 does not run.
-- If the recipe calls the planted mechanism NOT SELECTIVE, the recipe does not discriminate. CHANGE 5 does not run, and P2 becomes a workshop paper on that failure.
+- If the recipe calls the planted mechanism NOT SELECTIVE, the recipe does not discriminate. CHANGE 5 does not run, and P2 becomes a secondary-venue paper on that failure.
 - If the result is INCONCLUSIVE after 100 draws, CHANGE 5 does not run, and the uncertainty is reported.
 
 ## Stop rule (from the meta)

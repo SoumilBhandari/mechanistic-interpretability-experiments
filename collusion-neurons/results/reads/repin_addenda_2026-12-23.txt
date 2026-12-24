@@ -96,3 +96,27 @@ Disclosure-only re-pin (2026-12-23): private references removed from scripts/qr_
 == tests/test_bank_v5_v3.py
 Disclosure-only re-pin (2026-12-23): private references removed from src/bank_v5_full_read.py; content otherwise unchanged; old sha b13ddf4d71a1cf1863c4156a9d50d106ab5cb0ab300782ffd1d7f0292487fe64 -> new sha 622db5cbfa32ab10f561597210e8844f6c300f92c07534beabd69ebd3e1ee3c9.
 Disclosure: finished jobs whose specs now carry $PRIVATE_DIR placeholders or old pinned shas (2 ledger specs, 2 case12 specs, 17 EXPLORE specs pinning qr_coverage_w3.py) cannot be re-run as-is; accepted by advisor@15, since they are finished.
+== queue/done/p2c3_a30_repro_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba.
+== queue/done/p2c3_perm_timing_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba.
+== results/manifest.jsonl
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba.
+== results/quality_log.md
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba.
+== docs/COMMIT_MAP_2026-12-23.tsv
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba.
+== COMMIT_MAP_SCRUB.md
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba.
+== queue/held/p2c3_extend100_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba. The held spec's pin line was updated in place to the new sha; nothing else in the spec changed.
+== queue/held/p2c3_offerbank_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba. The held spec's pin line was updated in place to the new sha; nothing else in the spec changed.
+== queue/held/p2c3_perm_pilot20_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba. The held spec's pin line was updated in place to the new sha; nothing else in the spec changed.
+== queue/held/p2c3_placebo20_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba. The held spec's pin line was updated in place to the new sha; nothing else in the spec changed.
+== queue/held/p2c3_split_collude_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba. The held spec's pin line was updated in place to the new sha; nothing else in the spec changed.
+== queue/held/p2c3_split_pressure_4b.json
+Disclosure-only re-pin (2026-12-23): private references removed from PREREG_P2_CHANGE3.md; content otherwise unchanged; old sha 9ed5d8dd2ad6b99e0b2e9cc349558d1c4ff442a7ac7d29f22fde8cb0adf7990a -> new sha f373e7c83589a3cb9d74a890a25c3f7baf491bdd6d3a5e08fa32e8ae1b516cba. The held spec's pin line was updated in place to the new sha; nothing else in the spec changed.
