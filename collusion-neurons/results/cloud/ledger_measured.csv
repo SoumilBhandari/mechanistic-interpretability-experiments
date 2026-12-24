@@ -22,3 +22,4 @@ job_id,job_name,study,partition,start,end,elapsed_s,attempts,gpus,billing,gpu_h,
 25617645,cns.s1pilot.qwen13,flagship: s1 pilot,gpuA40x4-interactive,None,2026-12-23T16:35:26,0,1,0,0,0.000000,0.000000,CANCELLED by 101285,0:0,,1
 25618705,cns.f1_s0.record,unmapped,gpuA40x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
 25619182,mech_stageA,mechanism stage A,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25624319,cns.em_a100.gen_qwen8b,effect map,gpuA100x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0

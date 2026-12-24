@@ -34,12 +34,13 @@ FALLBACKS (2026-12-22) for jobs 25560859 / 25560860. Nothing submitted yet; (b) 
 
 All of our Delta jobs since 2026-12-01, failed and cancelled included. GPU-h = ElapsedRaw × allocated GPUs / 3600. Charged = billing/1000 × ElapsedRaw / 3600. Requeued attempts are summed (sacct -D). Machine-readable copy: results/cloud/ledger_measured.csv. Source: `sacct -D -X -n -P -u $USER -S 2026-12-01 -o JobID,JobName,Partition,Start,End,ElapsedRaw,AllocTRES,State,ExitCode`.
 
-**Overall: 23 jobs, 4.108 GPU-h, 6.326 charged.** Not yet final: 7 (their time so far is included).
+**Overall: 24 jobs, 4.108 GPU-h, 6.326 charged.** Not yet final: 8 (their time so far is included).
 
 | Study | Jobs | GPU-h | Charged |
 |---|---|---|---|
 | Delta bring-up | 5 | 0.487 | 0.624 |
 | P1 | 4 | 0.863 | 1.105 |
+| effect map | 1 | 0.000 | 0.000 |
 | flagship: s1 pilot | 7 | 2.758 | 4.598 |
 | mechanism stage A | 1 | 0.000 | 0.000 |
 | multimodel own-turn | 4 | 0.000 | 0.000 |
@@ -47,7 +48,7 @@ All of our Delta jobs since 2026-12-01, failed and cancelled included. GPU-h = E
 
 | Partition | Jobs | GPU-h | Charged |
 |---|---|---|---|
-| gpuA100x4-interactive | 2 | 1.840 | 3.680 |
+| gpuA100x4-interactive | 3 | 1.840 | 3.680 |
 | gpuA40x4 | 10 | 0.000 | 0.000 |
 | gpuA40x4-interactive | 11 | 2.268 | 2.646 |
 
@@ -76,5 +77,6 @@ All of our Delta jobs since 2026-12-01, failed and cancelled included. GPU-h = E
 | 25617645 | cns.s1pilot.qwen13 | gpuA40x4-interactive | None | 0 | 1 | 0 | 0.000 | 0 | 0.000 | CANCELLED by 101285 0:0 |
 | 25618705 | cns.f1_s0.record | gpuA40x4-interactive | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
 | 25619182 | mech_stageA | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25624319 | cns.em_a100.gen_qwen8b | gpuA100x4-interactive | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
 | **total** |  |  |  |  |  |  | **4.108** |  | **6.326** |  |
 <!-- ledger_sync:end -->
