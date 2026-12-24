@@ -4,7 +4,7 @@ set -euo pipefail
 : "${W:?source env.sh first}"
 mkdir -p "$W" "$HF_HOME" && cd "$W"
 [ -d mechanistic-interpretability-experiments ] || git clone https://github.com/SoumilBhandari/mechanistic-interpretability-experiments.git
-cd mechanistic-interpretability-experiments && git checkout collusion-4b-iteration && git pull --ff-only
+cd mechanistic-interpretability-experiments && git checkout main && git pull --ff-only
 set +u; module reset
 module load pytorch-conda; set -u
 python3 -m venv --system-site-packages "$W/venv"

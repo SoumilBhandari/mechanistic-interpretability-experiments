@@ -76,12 +76,11 @@ daily() {
   python3 scripts/budget_reconcile.py --once-a-day --host "$DELTA_HOST" </dev/null 2>&1 | stamp
 }
 
-mainsync() {   # Soumil 2026-12-23: merge the working branch into main once a day, at a quiet hour (04-05 local)
+mainsync() {   # once a day at a quiet hour (04-05 local): commit the day's ledger/log syncs to main and push (rule 2026-12-23)
   [ "${MAINSYNC:-${BUDGET:-1}}" = 0 ] && return 0
   local h st; h=$(date +%H); st="$(git rev-parse --git-common-dir)/main_sync.stamp"
   [ "$h" = 04 ] || return 0
   [ "$(cat "$st" 2>/dev/null)" = "$(date +%F)" ] && return 0
-  # the day's ledger/log syncs ride this one commit (commit rule 2026-12-23), nothing else is staged
   local L=(results/cloud/LEDGER.md results/cloud/ledger_measured.csv results/cloud/BUDGET_DAILY.md
            results/LEDGER_MAC.md results/ledger_mac.csv)
   local C=(); for f in "${L[@]}"; do [ -n "$(git status --porcelain -- "$f")" ] && C+=("$f"); done
@@ -89,8 +88,7 @@ mainsync() {   # Soumil 2026-12-23: merge the working branch into main once a da
     git add -- "${C[@]}" && git -c user.name="Soumil Bhandari" -c user.email=soumil.bhandari@gmail.com \
       commit -q -m "Daily ledger sync ($(date +%F))" -- "${C[@]}" </dev/null 2>&1 | stamp
   fi
-  git push -q origin collusion-4b-iteration </dev/null 2>&1 | stamp
-  if bash scripts/sync_main.sh </dev/null 2>&1 | stamp; then date +%F > "$st"; else notify "main sync failed (see the loop log)"; fi
+  if git push -q origin main </dev/null 2>&1 | stamp; then date +%F > "$st"; else notify "daily ledger push failed (see the loop log)"; fi
 }
 
 tick() {
