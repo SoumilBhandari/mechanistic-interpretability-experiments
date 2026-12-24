@@ -54,3 +54,9 @@ Cycle 2 runs 2026-12-23.
   - weight generation toward ideas that need OUR instruments (patching, the baseline identity, the fork estimand), where crowding is structurally lower.
 - **Files:** NOVELTY_CYCLE_2026-12-23.md and NOVELTY_CYCLE_2026-12-23_screen.md.
 - **Seed (2026-12-23, effect map, Qwen3-4B, W = 3, descriptive):** natural-bug AUC is below 0.5 in every arm (0.29–0.43). The model approves ITS OWN failing natural code more than the reference correct code. It's a possible self-preference signal in monitors. It needs a check that natural failing items aren't easier-looking by surface features (length/style), plus a W ≥ 17 follow-up.
+
+## Cycle 3 outcome (2026-12-23): 0 stand-alone bets
+- **K1 (self-consistency causal and role-dependent): killed.** 2611.27216 flips the agent's own earlier action on a fixed history; 2611.03198 patches and ablates the forced own Yes/No effect in 22 models, including Qwen3-8B and Llama-3.1-8B. The own-turn vs merged cross survives only as a flagship fork control arm.
+- **S1 (role@10 as instruction authority): killed.** 2610.05295 and 2609.37737 cover it, and it's infeasible as written: Qwen renders tool output inside a user turn.
+- **K3 (a logit-margin readout on forks):** moved into the F1 gate design.
+- **Learn:** both killers were partly in our OWN lit notes. Step 0 of every cycle now greps the repo's lit_* files for each candidate before naming finalists. F1-R's write-up cites 2611.27216 and 2611.03198.
