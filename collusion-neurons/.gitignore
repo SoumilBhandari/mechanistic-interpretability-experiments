@@ -41,3 +41,9 @@ results/**/*.part
 
 # Private by path: never tracked (Paper C blind-read keys and reader answers live here)
 data/paper_c/private/
+
+# Private by path: blind-read keys, catch items and reader answers (never tracked)
+data/private/
+
+# F1-cue packet holds the unread planted items: remove this line only after the read is tallied
+data/f1cue/reader/packet.json
