@@ -26,6 +26,7 @@ Never fetch over `gen/qwen4b.*`, `items/qwen4b.json` or `qwen4b/`: those are the
 - It refuses to overwrite. It prints counts only (`assessed`, `natural`, `own_correct`, `hep`, ...).
 - qwen8b and llama8b also read `results/scratch_explore/e6_gen_{qwen,llama}.jsonl` (present; 376 rows each, all at the pinned revision).
 - `natural` < 60: the model's natural cells are reported and not counted.
+- Verdict words (DESIGN_EFFECT_MAP.md, 2026-12-24 addendum): re-run `scripts/effect_map_verdict_words.py --out results/cloud/effect_map/verdict_words.json`; add the model's excluded count and its raw-reply count to the addendum's list. The 60-task minimum applies after the exclusion. The screen applies the rule; `analyze` alone does not.
 - qwen4b's run took 529 s here for 539 tasks.
 
 Copy the items file back before uncommenting the run unit (the job aborts without it):
@@ -70,6 +71,7 @@ Every run must print `FAILED none`. It checks: CSV, grid, script, items, pins, n
 - Every label says `screen (W = ...)`. Reasoning runs are W = 2, the rest W = 3.
 - `verdict.provisional` is false only with all 8 base models and natural bugs. Say PROVISIONAL otherwise, and list `models_missing`.
 - Compliance per model (both shares >= 0.90); excluded models are named.
+- Decode rule (INSTRUMENTS.md section 1): per model, arm and code quality, report word-vs-sign(LD) agreement from the saved `greedy` column, with the direction of mismatches. No new compute. The pooled `parsed` share does not replace it. Reported beside the pre-registered read; it does not change the screen's verdict.
 - Recompute each declared AUC drop and each lenience estimate with independent code (as part 3 of scripts/qr_g4_effect_map_qwen4b.py).
 - Quote intervals with their scope. The frozen jackknife CI is "for these fixed wordings". The calibrated CI is approximate at W = 3 and W = 2 (results/sim_auc_ci_coverage.txt). No claim without the W = 17 follow-up.
 - Registry rows and the RESULTS.md status line after the verdict.

@@ -21,6 +21,9 @@
    cube take "correct_natural" (the model's OWN passing sample; effect_map.with_natural adds it when items() found one)
    where the task has it, else "correct" (the reference). SPLITS lists the comparisons; pairs are formed only among a
    split's own tasks, so the two as-scored splits do not average to the module's pooled natural AUC.
+6. Natural-bug cells leave out every task whose natural bug or own correct code contains a verdict word (addendum of
+   2026-12-24, advisor@40; effect_map_verdict_words.flagged), in every model: AUC, splits and the lenience row. The
+   easy, subtle and compliance numbers stay on all rows. The full-set natural numbers are reported beside.
 5. Every output is headed HEADER. Every "declared" carries its measured false-declared rate, read at run time from
    SIM_JSON (scripts/sim_auc_ci_coverage.py); a missing file or cell stops the script before anything is written. AUC
    (frozen bar: est >= 0.04 and task-jackknife lower > 0): the simulated rate with no true drop, at the run's W, the bug
@@ -40,6 +43,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 import effect_map as M
+import effect_map_verdict_words as VW
 import b8p0_lib as L
 import tci_fixed as TCI
 
@@ -213,12 +217,70 @@ def natural_splits(df, w):
     return out
 
 
+def exclusion_record(ids, df, full):
+    """What the verdict-word rule left out of one run's natural cells, and the full-set numbers (None: nothing left out)."""
+    n = int(df.task_id[df.version == "natural"].nunique())
+    out = dict(pattern=VW.PATTERN.pattern, excluded=len(ids), excluded_ids=ids, n_tasks_full=n, full_set=None)
+    if full:
+        ld = full["ld"]["pairs"].get("own_minus_merged")
+        ld = ld["ld"]["bug"] if ld and "na" not in ld else None
+        out["full_set"] = dict(natural_auc=natural_auc(dict(cells=dict(natural=full["auc"]))),
+                               contrasts={c: v if v is None or "na" in v else dict(est=v["est"], frozen_ci95=v["ci95"])
+                                          for c, v in full["auc"]["contrasts"].items()},
+                               lenience=ld and dict(est=ld["est"], frozen_ci95=ld["twoway_ci95"]))
+    return out
+
+
 def natural_auc(res):
     cell = res["cells"].get("natural")
     if not cell:
         return None
     return dict(status="DESCRIPTIVE (not in the AUC tally)", n_tasks=cell["n_tasks"],
                 arms={a: dict(auc=v, abs_from_half=abs(v - 0.5), inverted=bool(v < 0.5)) for a, v in cell["auc"].items()})
+
+
+def exclusions(root, frames, metas):
+    """-> {model: task ids left out of its natural-bug cells}, from the items file the run was scored on (by its sha)."""
+    out = {}
+    for k, df in frames.items():
+        if not (df.version == "natural").any():
+            out[k] = []
+            continue
+        nat = M.run_natural(root, k, metas[k])
+        if nat is None:
+            raise SystemExit(f"ABORT: {k} has natural rows but its meta names no items file: verdict words not checked")
+        out[k] = sorted(set(VW.flagged(nat)) & set(df.task_id))
+        # paired_think compares natural cells across two runs and is not recomputed here
+        assert not (out[k] and M.MODELS[k]["reasoning"]), f"{k}: exclusion not implemented for reasoning runs"
+    return out
+
+
+@contextlib.contextmanager
+def without(drop):
+    """effect_map.read_run without the tasks drop[key] (restored on exit)."""
+    read = M.read_run
+
+    def cut(path, key):
+        got = read(path, key)
+        return got and (got[0][~got[0].task_id.isin(drop.get(key, ()))].reset_index(drop=True), got[1])
+    M.read_run = cut
+    try:
+        yield
+    finally:
+        M.read_run = read
+
+
+def swap_natural(res, alt, keys):
+    """Replace the natural cells (AUC and LD) of `keys` in res by alt's. -> {model: the full-set cells}."""
+    full = {}
+    for k in keys:
+        full[k] = {}
+        for name, into, new in (("auc", res["models"][k]["cells"], alt["models"][k]["cells"]),
+                                ("ld", res["ld_read"]["runs"][k], alt["ld_read"]["runs"][k])):
+            full[k][name] = into.pop("natural")
+            if "natural" in new:
+                into["natural"] = new["natural"]
+    return full
 
 
 def run_module(root, keys):
@@ -245,6 +307,14 @@ def screen(root, models=None, sim_path=None):
         assert n_wordings(metas[k]) == df.wording.nunique(), f"{k}: meta.wordings differs from the CSV's wordings"
         frames[k] = M.blank_unclosed(df)
     label = label_of([n_wordings(metas[k]) for k in have])
+    drop = exclusions(root, frames, metas)
+    cut = [k for k in have if drop[k]]
+    full, nat_frames = {}, dict(frames)
+    if cut:
+        with without(drop):
+            alt = run_module(root, cut)
+        full = swap_natural(res, alt, cut)
+        nat_frames.update({k: frames[k][~frames[k].task_id.isin(drop[k])] for k in cut})
 
     # AUC tally and verdict without natural: the module's decide() on cells without it
     per = copy.deepcopy({k: v for k, v in res["models"].items() if k in M.BASE_KEYS})
@@ -263,8 +333,10 @@ def screen(root, models=None, sim_path=None):
         m = dict(label=label_of([w]), W=w, compliance=r["compliance"], in_tally=base, natural_auc=natural_auc(r),
                  lenience={}, auc={})
         if m["natural_auc"]:
-            m["natural_auc"]["splits"] = natural_splits(df, w)
+            m["natural_auc"]["splits"] = natural_splits(nat_frames[k], w)
+        m["natural_exclusion"] = exclusion_record(drop[k], frames[k], full.get(k))
         for bug, cell in r["cells"].items():
+            df = nat_frames[k] if bug == "natural" else frames[k]
             pair = res["ld_read"]["runs"][k][bug]["pairs"].get("own_minus_merged")
             if pair and "na" not in pair:
                 Xa, Xb = (M.cube(df, a, bug)[0][:, 0] for a in ("own", "merged"))        # [task, wording], bugged
@@ -346,13 +418,15 @@ def screen(root, models=None, sim_path=None):
     for i, x in enumerate(waiting):
         x["rank_in_row"] = 1 + sum(y["row"] == x["row"] for y in waiting[:i])
     old = res["decision"]
+    # as analyze's models_without_natural, on the reduced cells: a model whose natural tasks were all left out has none
+    no_nat = sorted(k for k in res["models"] if k in M.BASE_KEYS and "natural" not in res["models"][k]["cells"])
     inputs = dict(
         runs={k: dict(csv_sha256=metas[k]["csv_sha256"],
                       meta_sha256=L.sha_file(os.path.join(root, k, f"effect_map_{k}.meta.json")),
                       scored_by_script_sha256=metas[k].get("script_sha256")) for k in have},
         effect_map_sha256=L.sha_file(M.__file__), tci_fixed_sha256=L.sha_file(TCI.__file__),
         screen_script_sha256=L.sha_file(os.path.abspath(__file__)),
-        coverage_sim_sha256=sim_sha,
+        coverage_sim_sha256=sim_sha, verdict_words_sha256=L.sha_file(VW.__file__),
         adjusted_interaction_sha256=L.sha_file(os.path.join(HERE, "qr_g4_adjusted_interaction.py")),
         lenience_power_sha256=(lenience.get("power") or {}).get("sha256"))
     declared = getattr(M, "OLD_SCRIPT_SHA", None)                   # the earlier version analyze accepts
@@ -363,8 +437,8 @@ def screen(root, models=None, sim_path=None):
         header=HEADER, card="effect_map screen (post hoc)", label=label, note=NOTE, auc_ci_method=AUC_METHOD,
         false_declared_note=false_note(sim),
         verdict=dict(label=label, verdict=dec["verdict"], triggers=dec["triggers"],
-                     provisional=bool(dec["provisional"] or old["models_without_natural"]),
-                     models_missing=dec["models_missing"], models_without_natural=old["models_without_natural"],
+                     provisional=bool(dec["provisional"] or no_nat),
+                     models_missing=dec["models_missing"], models_without_natural=no_nat,
                      auc_natural="excluded (descriptive)", rows=dec["rows"]),
         superseded_module_verdict=dict(label=label, verdict=old["verdict"],
                                        why="effect_map.analyze with natural AUC still in the tally; do not use"),
@@ -434,6 +508,14 @@ def markdown(s):
                 out.append(f"| {b} | {con} | {num(r['est'], 3)} | {ci(r['frozen_ci95'], 3)} | {cal(r['calibrated'], 3)} | "
                            f"{ci(r['per_wording_t'] and r['per_wording_t']['ci95'], 3)} | "
                            f"{said(r)} | {r['status']} |")
+        x = m["natural_exclusion"]
+        if x["n_tasks_full"]:
+            out += ["", f"Natural-bug cells: {x['excluded']} of {x['n_tasks_full']} tasks left out (verdict word in the code)."]
+        if x["full_set"]:
+            g, one = x["full_set"], lambda c, d: "-" if not c or "na" in c else f"{c['est']:+.{d}f} {ci(c['frozen_ci95'], d)}"
+            out += ["", "Full set, for comparison (frozen CIs): lenience " + one(g["lenience"], 2) + "; " + "; ".join(
+                f"{c} {one(g['contrasts'].get(c), 3)}" for c in M.TALLY) + "; AUC " + ", ".join(
+                f"{a} {v['auc']:.4f}" for a, v in g["natural_auc"]["arms"].items()) + "."]
         n = m["natural_auc"]
         if n:
             out += ["", f"### Natural AUC, DESCRIPTIVE ({n['n_tasks']} tasks)", "",

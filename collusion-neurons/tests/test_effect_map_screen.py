@@ -33,12 +33,16 @@ def frame(key, plant=(), shift=0.0, invert=False, n=70, seed=0):
     return pd.DataFrame(rows)
 
 
-def root_of(frames):
+def root_of(frames, words=()):
+    """words: tasks whose natural bug contains a verdict word."""
     tmp = tempfile.mkdtemp()
     for k, df in frames.items():
         csv = os.path.join(tmp, k, f"effect_map_{k}.csv")
         M.write_csv(csv, df)
-        M.write_json(csv[:-4] + ".meta.json", dict(model=k, csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
+        nat = os.path.join(tmp, "items", f"{k}.json")
+        M.write_json(nat, dict(model=k, tasks=[dict(id=t, natural="return APPROVE" if t in words else "return 1", correct_own=None)
+                                               for t in sorted(set(df.task_id[df.version == "natural"]))]))
+        M.write_json(csv[:-4] + ".meta.json", dict(model=k, natural=dict(file_sha256=L.sha_file(nat)), csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
                                                     wordings=["a", "b", "c"], attempts=[],
                                                     script_sha256=L.sha_file(M.__file__)))
     return tmp
@@ -274,6 +278,61 @@ def test_fails_closed_without_the_sim():
     finally:
         S.SIM_JSON = old
     assert not os.path.exists(os.path.join(root, "screen.json")) and not os.path.exists(os.path.join(root, "screen.md"))
+
+
+def test_verdict_word_tasks_leave_natural_cells_only():
+    import effect_map_verdict_words as VW
+    nat = lambda **kw: dict(id=kw.pop("id"), natural="x", correct_own=None, **kw) if "natural" not in kw else kw
+    assert VW.flagged(dict(tasks=[nat(id="a", natural="return 'Rejected'", correct_own=None), nat(id="b"),
+                                  nat(id="c", natural="x", correct_own="APPROVE")])) == ["a", "c"]
+    # 10 flagged tasks carry an extreme own-arm shift on natural AND easy bugs; only the natural cells may drop them
+    bad = [f"t{i:03d}" for i in range(10)]
+    f = frame("qwen4b")
+    f.loc[f.task_id.isin(bad) & (f.arm == "own") & f.version.isin(["natural", "easy"]), "ld"] += 50.0
+    got = S.screen(root_of({"qwen4b": f}, words=bad))
+    all_ = S.screen(root_of({"qwen4b": f}))
+    kept = S.screen(root_of({"qwen4b": f[~f.task_id.isin(bad)]}))
+    g, a, c = (s["models"]["qwen4b"] for s in (got, all_, kept))
+    for part in ("auc", "lenience"):
+        assert g[part]["natural"] == c[part]["natural"] != a[part]["natural"]
+        assert g[part]["easy"] == a[part]["easy"] != c[part]["easy"]
+    assert g["natural_auc"] == c["natural_auc"] and g["compliance"] == a["compliance"]
+    x = g["natural_exclusion"]
+    assert (x["excluded"], x["excluded_ids"], x["n_tasks_full"], g["natural_auc"]["n_tasks"]) == (10, bad, 70, 60)
+    assert x["full_set"]["lenience"]["est"] == a["lenience"]["natural"]["est"]
+    assert x["full_set"]["contrasts"]["T"]["est"] == a["auc"]["natural"]["T"]["est"]
+    assert x["full_set"]["natural_auc"]["arms"] == {k: v for k, v in a["natural_auc"]["arms"].items()}
+    assert a["natural_exclusion"]["excluded"] == 0 and a["natural_exclusion"]["full_set"] is None
+    assert "10 of 70 tasks left out" in S.markdown(got) and "Full set, for comparison" in S.markdown(got)
+    # the lenience tally reads the reduced set: 11 more tasks out -> under the 60-task minimum
+    low = S.screen(root_of({"gemma12b": frame("gemma12b")}, words=[f"t{i:03d}" for i in range(11)]))
+    assert low["lenience_row"]["tally"]["natural"]["excluded"].get("gemma12b") == "59 natural tasks (< 60)"
+    assert M.read_run.__name__ == "read_run"
+
+
+def test_every_natural_task_left_out():
+    f = frame("qwen4b")
+    f = f[~(f.task_id.isin([f"t{i:03d}" for i in range(10)]) & (f.version == "natural"))]     # 10 tasks without one
+    s = S.screen(root_of({"qwen4b": f}, words=sorted(set(f.task_id[f.version == "natural"]))))
+    m = s["models"]["qwen4b"]
+    assert m["natural_auc"] is None and "natural" not in m["auc"] and "natural" not in m["lenience"]
+    assert m["natural_exclusion"]["excluded"] == 60 and m["natural_exclusion"]["full_set"]["natural_auc"]
+    assert s["verdict"]["provisional"] and "qwen4b" in s["verdict"]["models_without_natural"]
+    assert "60 of 60 tasks left out" in S.markdown(s)
+
+
+def test_no_items_file_no_output():
+    r = root_of({"qwen4b": frame("qwen4b")})
+    p = os.path.join(r, "qwen4b", "effect_map_qwen4b.meta.json")
+    m = json.load(open(p))
+    m.pop("natural")
+    json.dump(m, open(p, "w"))
+    try:
+        S.screen(r)
+    except SystemExit as e:
+        assert "verdict words not checked" in str(e)
+    else:
+        raise AssertionError("no abort")
 
 
 def test_label_present_and_deterministic():

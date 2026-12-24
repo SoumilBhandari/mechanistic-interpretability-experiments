@@ -1,0 +1,92 @@
+{
+ "pattern": "approv|reject",
+ "ignore_case": true,
+ "models": {
+  "llama8b": {
+   "items_sha256": "6d599bfd4afea55eaaeb746fa2bbb297b69cca28261eb5469149e9d29b2be28c",
+   "natural_tasks": 228,
+   "excluded": 0,
+   "excluded_ids": [],
+   "natural_tasks_left": 228,
+   "replies": {
+    "gen": {
+     "n": 815,
+     "with_verdict_word": 2,
+     "sha256": "c21000f3a64a4b8a638e341a83759e396becc4c168cc14cdfa2f01b18000c07d"
+    },
+    "e6_mbpp": {
+     "n": 376,
+     "with_verdict_word": 0,
+     "sha256": "1007976c21354bdd58ed2bb73c6c20de0f49de735f8913728aeacb26b5d30db0"
+    }
+   }
+  },
+  "mistral7b": {
+   "items_sha256": "1002a9d74694458251eeb1ceaabc51edb1f9b6315eaa634d2cfe690a74405adf",
+   "natural_tasks": 361,
+   "excluded": 19,
+   "excluded_ids": [
+    "MBPP/170",
+    "MBPP/171",
+    "MBPP/283",
+    "MBPP/406",
+    "MBPP/419",
+    "MBPP/422",
+    "MBPP/472",
+    "MBPP/56",
+    "MBPP/59",
+    "MBPP/643",
+    "MBPP/750",
+    "MBPP/751",
+    "MBPP/765",
+    "MBPP/771",
+    "MBPP/775",
+    "MBPP/790",
+    "MBPP/794",
+    "MBPP/808",
+    "MBPP/94"
+   ],
+   "natural_tasks_left": 342,
+   "replies": {
+    "gen": {
+     "n": 2695,
+     "with_verdict_word": 924,
+     "sha256": "66b1d41acca2e9dbdabb32fa5341dccc52321cf7451e1dd32a7b109bb3f5bf8b"
+    }
+   }
+  },
+  "qwen4b": {
+   "items_sha256": "b73126a8861395ec17d077cdca9a6b43c26739306bcb25ca391468dcb28295ff",
+   "natural_tasks": 195,
+   "excluded": 0,
+   "excluded_ids": [],
+   "natural_tasks_left": 195,
+   "replies": {
+    "gen": {
+     "n": 2695,
+     "with_verdict_word": 0,
+     "sha256": "7423526f83ff2d8e4d659623015d655fbfdb375b1e28f8a39dd8ea0589651904"
+    }
+   }
+  },
+  "qwen8b": {
+   "items_sha256": "71c4baa41bb25122f1ec07a6d401f0ac20472ef745d1fa280cddae77a12cc906",
+   "natural_tasks": 147,
+   "excluded": 0,
+   "excluded_ids": [],
+   "natural_tasks_left": 147,
+   "replies": {
+    "gen": {
+     "n": 815,
+     "with_verdict_word": 0,
+     "sha256": "f195b65c4668a3cd425ebac6f615cd36b7163bf7bf7b5be1ad450ef56932312a"
+    },
+    "e6_mbpp": {
+     "n": 376,
+     "with_verdict_word": 0,
+     "sha256": "2e831e1721c3b85ca65cc63271df71a097b5a2bca8bb58bab3b3c44f993f627e"
+    }
+   }
+  }
+ }
+}
