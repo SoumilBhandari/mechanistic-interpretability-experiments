@@ -5,6 +5,7 @@
 #   - shell_lint (fail-open pipes) and the Python 3.11 compile BLOCK;
 #   - BLOCKS any staged path under papers/ or data/paper_c/private/, whatever the names (scripts/rootcause/private_paths.py;
 #     advisor: privacy by path). Untracking (git rm --cached) is allowed.
+#   - BLOCKS private references added to public files: papers@<sha>, papers/<file>, private labels (private_text.py);
 #   - facts.py on staged HIGHLIGHTS/RESULTS/EXPERIMENTS/INSTRUMENTS/registry (staged blobs; warn-only unless ROOTCAUSE_FACTS_BLOCK=1);
 #   - claim_lint on added lines of the CLAIM files (ADVISOR, BETS, RESULTS, HIGHLIGHTS, ...; not specs/rules) is WARN-ONLY unless ROOTCAUSE_CLAIM_BLOCK=1 (first week: warn).
 # Replay mode (no blocking, for false-positive counts): precommit.sh --commit <sha>  lints that commit's changed files
@@ -35,6 +36,11 @@ else
     [ -n "$out" ] && sed 's/^/  /' <<< "$out" || echo "  private_paths.py could not check (rc=$rc): failing closed"
     exit 1
   fi
+fi
+if [ "${1:-}" != --commit ]; then   # private TEXT in public files (added lines only; labels from a private list)
+  out=$(python3 "$HERE/private_text.py" --staged 2>/dev/null); rc=$?
+  [ -n "$out" ] && sed 's/^/  /' <<< "$out"
+  if [ $rc != 0 ]; then echo "BLOCK private reference in a public file (rewrite it, e.g. 'a private review file')"; exit 1; fi
 fi
 files=$(grep -v -E '(^|/)(papers|data/paper_c)/' <<< "$files" || true)
 [ -n "$files" ] || exit 0

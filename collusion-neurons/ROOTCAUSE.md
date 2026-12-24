@@ -127,6 +127,16 @@ Each class gives the symptom → proximate cause → root (why × n) → existin
   the whole directory is private, whatever the names. Enforce this in three places: sync_main.sh, the pre-commit hook (refuse to stage any path under them) and `.gitignore`.
   Test: plant `data/paper_c/x.json` in a temp repo and assert that the guard refuses it. Moving the 16 files and any history purge is the advisor's and Soumil's call.
 
+### C11, third channel (feed 42): private references arriving through relayed text
+- **Case:** main drafted a public design note that relayed the advisor's wording, including a private paper label and a commit of the private
+  papers repo. Only the auto-mode classifier stopped the write.
+- **Root:** the path guard covers private *files*, but not private *references* written into public files, and relaying text copies them verbatim.
+- **Fix (built, blocking in the hook):** `scripts/rootcause/private_text.py` scans only lines *added* to staged public files, so legacy rule text
+  doesn't block. It blocks private-repo commit refs, specific private file paths, and any term from a **private** label list that is read
+  locally and never tracked. A label hit is reported by number and never echoed, so the hook's own output can't leak it. It warns on bare private directory names.
+  Tests: tests/test_private_text.py. Whether bare "Paper X" labels count as private is **the advisor's ruling** ("Paper C" is also a public
+  experiment-line name); the list file encodes the answer.
+
 ### C10, C11 (small)
 - C10 yield/format: the existing assumption ledger and yield dry run cover it; no new fix.
 - C11 search scope: recursive searches from the root reach papers/ and data/paper_c/. **Root:** the exclusion is a flag each
