@@ -162,14 +162,26 @@ def act_on(p, act, dest, free, size, cls, why, entry=None):
     """Delete or move one item and return its log row, with the measured change in free space."""
     entry = entry or {}
     before = free_bytes()
-    if act == "moved":   # copy, check the copy's sha256 matches, only then remove the original
-        dst = os.path.join(DISK_ARCHIVE_DIR[0], short(p).replace("/", "__").replace("~", "home"))
+    if act == "moved":   # copy, check the copy's sha256 (and any committed hash), only then remove the original
         if os.path.isdir(p):
             raise SystemExit(f"archive moves are per file: {short(p)} is a folder")
+        rel = short(p)
+        dst = os.path.join(DISK_ARCHIVE_DIR[0], "archive", datetime.date.today().strftime("%Y-%m"), rel.lstrip("/~"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        want = entry.get("sha256") or committed_hash(p)
+        h = sha256(p)
+        if want and h != want:
+            raise SystemExit(f"{rel} does not match its recorded sha256; nothing moved")
         shutil.copy2(p, dst)
-        if sha256(p) != sha256(dst):
-            os.remove(dst); raise SystemExit(f"copy of {short(p)} failed its sha256 check; original kept")
+        if sha256(dst) != h:
+            os.remove(dst); raise SystemExit(f"copy of {rel} failed its sha256 check; original kept")
+        man = os.path.join(DISK_ARCHIVE_DIR[0], "archive", "MANIFEST.tsv")
+        if not os.path.exists(man):
+            open(man, "w").write(MANIFEST_HEAD)
+        with open(man, "a") as m:
+            m.write("\t".join([rel, h, str(size), datetime.date.today().isoformat(), why]) + "\n")
         os.remove(p)
+        dest = os.path.relpath(dst, DISK_ARCHIVE_DIR[0]) + f" (sha256 {h})"
     elif entry.get("hf"):
         hf = os.path.join(ROOT, ".venv", "bin", "hf")
         subprocess.run([hf, "cache", "rm", "--yes", entry["hf"]], check=True)
@@ -183,6 +195,48 @@ def act_on(p, act, dest, free, size, cls, why, entry=None):
 
 
 DISK_ARCHIVE_DIR = [None]
+DRIVE_BUDGET_GB = {"models": 80, "activations": 80, "delta-mirror": 40, "transcripts": 20, "archive": 60}  # docs/STORAGE.md
+RETAIN_DAYS = 183
+MANIFEST_HEAD = "path\tsha256\tsize\tdate\treason\n"
+
+
+def drive_report(drive):
+    """Per-folder use against its budget, plus archive items past the 6-month retention (reported, never deleted here)."""
+    lines, over = [], []
+    for folder, budget in DRIVE_BUDGET_GB.items():
+        p = os.path.join(drive, folder)
+        os.makedirs(p, exist_ok=True)
+        man = os.path.join(p, "MANIFEST.tsv")
+        if not os.path.exists(man):
+            open(man, "w").write(MANIFEST_HEAD)
+        used = du(p)
+        flag = "OVER" if used > budget * 2**30 else "ok"
+        if flag == "OVER":
+            over.append(folder)
+        lines.append(f"{folder:<14}{gb(used):>10} of {budget} GB  {flag}")
+    cutoff = datetime.date.today() - datetime.timedelta(days=RETAIN_DAYS)
+    man = os.path.join(drive, "archive", "MANIFEST.tsv")
+    for row in open(man).read().splitlines()[1:]:
+        f = row.split("\t")
+        if len(f) >= 4 and f[3] < cutoff.isoformat():
+            lines.append(f"retention: {f[0]} archived {f[3]} is past 6 months; may be deleted if its result is registered")
+    return lines, over
+
+
+def committed_hash(p):
+    """sha256 recorded for p in a sibling *_arrays.json (name -> hash, or name -> {sha256: ...}), if any."""
+    d = os.path.dirname(p)
+    for f in os.listdir(d):
+        if f.endswith("_arrays.json"):
+            try:
+                v = json.load(open(os.path.join(d, f))).get(os.path.basename(p))
+            except (OSError, ValueError, AttributeError):
+                continue
+            if isinstance(v, dict):
+                v = v.get("sha256")
+            if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
+                return v
+    return None
 
 
 def sha256(p):
@@ -215,10 +269,17 @@ def free_bytes():
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true"); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--drive", action="store_true", help="report archive-drive folder budgets and retention")
     ap.add_argument("--caches", action="store_true", help="also clear tool caches (needs its own yes)")
-    ap.add_argument("--archive", default=os.environ.get("DISK_ARCHIVE"))
+    ap.add_argument("--archive", default=os.environ.get("DISK_ARCHIVE", "/Volumes/Research Archive"))
     a = ap.parse_args(argv)
     DISK_ARCHIVE_DIR[0] = a.archive
+    if a.drive:
+        if not (a.archive and os.path.ismount(a.archive)):
+            print("archive drive not mounted", file=sys.stderr); return 1
+        lines, over = drive_report(a.archive)
+        print(*lines, sep="\n")
+        return 1 if over else 0
     if a.check:
         f = free_bytes()
         if f < FLOOR_GB * 2**30:
@@ -243,11 +304,18 @@ def main(argv=None):
             if e.get("class") != "DONE" or not e.get("approved"):
                 continue
             full = os.path.expanduser(path) if path.startswith("~") else os.path.join(ROOT, path)
+            mounted = bool(a.archive) and os.path.ismount(a.archive)
+            if e.get("archive_only") and not mounted:
+                print(f"refused: {path} is archive-only and the archive drive is not mounted", file=sys.stderr)
+                continue
             if not os.path.exists(full):
                 continue
             size = model_size(full) if e.get("hf") else du(full) if os.path.isdir(full) else os.path.getsize(full)
             src = e.get("source", "-") + (f", sha256 {e['sha256']}" if e.get("sha256") else "")
-            if a.archive and os.path.isdir(a.archive) and not e.get("hf"):
+            if not path.startswith("~") and classify("repo", full, refs, {})[0] in ("NEVER", "ACTIVE"):
+                print(f"refused: {path} is protected or still named by a job or the pinned set", file=sys.stderr)
+                continue
+            if mounted and not e.get("hf"):
                 done.append(act_on(full, "moved", "archive drive", size, size, "DONE", e.get("reason", ""), e))
             elif e.get("reproducible") and not e.get("archive_only"):
                 done.append(act_on(full, "deleted", src, size, size, "DONE", e.get("reason", ""), e))

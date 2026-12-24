@@ -36,3 +36,23 @@ def test_archive_move_verifies(tmp_path):
     d.DISK_ARCHIVE_DIR[0] = str(arc)
     d.act_on(str(src), "moved", "archive drive", 1000, 1000, "DONE", "t")
     assert not src.exists() and len(list(arc.iterdir())) == 1
+
+
+def test_archive_refused_when_unmounted(tmp_path, monkeypatch, capsys):
+    import json
+    pol = tmp_path / "pol.json"
+    pol.write_text(json.dumps({"results/none.npy": {"class": "DONE", "archive_only": True, "approved": "t"}}))
+    monkeypatch.setattr(d, "POLICY", str(pol)); monkeypatch.setattr(d, "candidates", lambda: [])
+    d.main(["--apply", "--archive", str(tmp_path)])        # tmp_path is not a mount point
+    assert "not mounted" in capsys.readouterr().err
+
+
+def test_drive_report_budget_and_retention(tmp_path, monkeypatch):
+    monkeypatch.setattr(d, "DRIVE_BUDGET_GB", {"archive": 0, "models": 80})
+    d.drive_report(str(tmp_path))
+    (tmp_path / "archive" / "big").write_bytes(b"x" * 10)
+    with open(tmp_path / "archive" / "MANIFEST.tsv", "a") as m:
+        m.write("results/old.npy\tabc\t10\t2020-01-01\tdone\n")
+    lines, over = d.drive_report(str(tmp_path))
+    assert over == ["archive"] and any("retention: results/old.npy" in l for l in lines)
+    assert (tmp_path / "models" / "MANIFEST.tsv").exists()

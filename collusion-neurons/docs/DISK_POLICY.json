@@ -69,55 +69,63 @@
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_qwen.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/qwen_D_prose_fit.npy": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_qwen.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/qwen_D_prose_held.npy": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_qwen.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/qwen_M.npz": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_qwen.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/llama_D_code.npy": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_llama.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/llama_D_prose_fit.npy": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_llama.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/llama_D_prose_held.npy": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_llama.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  },
  "results/scratch_b8p1/llama_M.npz": {
   "class": "DONE",
   "reproducible": false,
   "archive_only": true,
   "hashes_in": "results/b8p1_gate_label_llama.json",
-  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay"
+  "reason": "gate read done; copy, verify sha256, then remove; folder and small files stay",
+  "approved": "main cleared; Soumil gave the archive drive, 2026-12-24"
  }
 }
