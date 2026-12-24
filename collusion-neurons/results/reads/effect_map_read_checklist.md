@@ -27,6 +27,7 @@ Never fetch over `gen/qwen4b.*`, `items/qwen4b.json` or `qwen4b/`: those are the
 - qwen8b and llama8b also read `results/scratch_explore/e6_gen_{qwen,llama}.jsonl` (present; 376 rows each, all at the pinned revision).
 - `natural` < 60: the model's natural cells are reported and not counted.
 - Verdict words (DESIGN_EFFECT_MAP.md, 2026-12-24 addendum): re-run `scripts/effect_map_verdict_words.py --out results/cloud/effect_map/verdict_words.json`; add the model's excluded count and its raw-reply count to the addendum's list. The 60-task minimum applies after the exclusion. The screen applies the rule; `analyze` alone does not.
+- Reasoning pairs (qwen8b_think / qwen8b, gptoss_high / gptoss_low): `natural.file_sha256` is the same in both metas. If not, stop and report: `analyze` can abort on different tasks.
 - qwen4b's run took 529 s here for 539 tasks.
 
 Copy the items file back before uncommenting the run unit (the job aborts without it):

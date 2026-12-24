@@ -138,4 +138,6 @@ fm_size_qwen17,2026-12-24T13:52:49,2026-12-24T13:55:56,186.4,True,True,measured
 fm_decomp_qwen8,2026-12-24T13:55:56,2026-12-24T15:03:50,4074.1,True,True,measured
 fm_livegame_qwen8,2026-12-24T15:03:50,2026-12-24T15:59:55,3365.6,True,True,measured
 explore_e9b_llama,2026-12-24T15:59:56,2026-12-24T16:05:56,360.3,True,True,measured
-fm_readout_qwen8,2026-12-24T16:05:56,,,,True,running
+fm_readout_qwen8,2026-12-24T16:05:56,2026-12-24T16:25:48,1191.8,True,True,measured
+fm_readout_llama8,2026-12-24T16:25:48,2026-12-24T16:48:25,1357.2,True,True,measured
+fm_preject_qwen8,2026-12-24T16:48:25,,,,True,running

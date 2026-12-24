@@ -47,6 +47,7 @@ Record: `$W/dryrun/<jobname>_<HEAD>.json` (the only file written under $W; a new
 Gates:
 - **mm_submit.sh: gate by code.** It refuses unless the record for EXPECT_SHA is ok, matches the job script's sha256 and covers the model. After moving $W/repo_mm, run the dry run again.
 - **stream_tick.sh (S1, F1, em): gate by procedure, not code (frozen).** Run dryrun_cpu.sh on the stream's job script; it must pass at the same sha before enabling the stream (ENABLED=1) or raising EXPECT_SHA. No profile exists yet for the em_* (effect map) jobs.
+- **Cost inputs for a stream: gate by procedure until F1 unfreezes stream_tick.sh, then by code (from 2026-12-24).** Before a NEW stream is enabled, or any stream's cap is raised, write its launch file (format: the header of scripts/rootcause/launch_inputs.py) and run `python3 scripts/rootcause/launch_inputs.py <file>.json`. Enable only if it prints "ready"; keep the file and the output with the stream's records. Streams enabled before this date keep their approved caps. mm_submit.sh does not use it: it already refuses a full run unless `--project` passes on its own timing files.
 - **cq_submit.sh: gate by procedure, not code (frozen).** Run dryrun_cpu.sh on job_confirm_qwen.slurm; it must pass at the same sha before running cq_submit.sh.
 
 Tests: `bash scripts/test_dryrun_cpu.sh`.

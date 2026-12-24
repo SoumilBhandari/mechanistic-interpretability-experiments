@@ -250,8 +250,6 @@ def exclusions(root, frames, metas):
         if nat is None:
             raise SystemExit(f"ABORT: {k} has natural rows but its meta names no items file: verdict words not checked")
         out[k] = sorted(set(VW.flagged(nat)) & set(df.task_id))
-        # paired_think compares natural cells across two runs and is not recomputed here
-        assert not (out[k] and M.MODELS[k]["reasoning"]), f"{k}: exclusion not implemented for reasoning runs"
     return out
 
 
@@ -316,7 +314,8 @@ def screen(root, models=None, sim_path=None):
         full = swap_natural(res, alt, cut)
         nat_frames.update({k: frames[k][~frames[k].task_id.isin(drop[k])] for k in cut})
 
-    # AUC tally and verdict without natural: the module's decide() on cells without it
+    # AUC tally and verdict without natural: the module's decide() on cells without it. The natural reasoning pair in
+    # res["think_pairs"] is full-set, but decide() looks a pair up only for a bug type that reaches, so it is never used
     per = copy.deepcopy({k: v for k, v in res["models"].items() if k in M.BASE_KEYS})
     for v in per.values():
         v["cells"].pop("natural", None)

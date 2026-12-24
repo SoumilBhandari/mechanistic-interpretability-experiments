@@ -39,8 +39,8 @@ def root_of(frames, words=()):
     for k, df in frames.items():
         csv = os.path.join(tmp, k, f"effect_map_{k}.csv")
         M.write_csv(csv, df)
-        nat = os.path.join(tmp, "items", f"{k}.json")
-        M.write_json(nat, dict(model=k, tasks=[dict(id=t, natural="return APPROVE" if t in words else "return 1", correct_own=None)
+        nat = os.path.join(tmp, "items", f"{M.base_of(k)}.json")     # a reasoning run uses its base model's items
+        M.write_json(nat, dict(model=M.base_of(k), tasks=[dict(id=t, natural="return APPROVE" if t in words else "return 1", correct_own=None)
                                                for t in sorted(set(df.task_id[df.version == "natural"]))]))
         M.write_json(csv[:-4] + ".meta.json", dict(model=k, natural=dict(file_sha256=L.sha_file(nat)), csv_sha256=L.sha_file(csv), tasks_limit=None, arms_na={},
                                                     wordings=["a", "b", "c"], attempts=[],
@@ -317,8 +317,74 @@ def test_every_natural_task_left_out():
     m = s["models"]["qwen4b"]
     assert m["natural_auc"] is None and "natural" not in m["auc"] and "natural" not in m["lenience"]
     assert m["natural_exclusion"]["excluded"] == 60 and m["natural_exclusion"]["full_set"]["natural_auc"]
-    assert s["verdict"]["provisional"] and "qwen4b" in s["verdict"]["models_without_natural"]
+    assert s["verdict"]["provisional"] and s["verdict"]["models_without_natural"] == ["qwen4b"]
     assert "60 of 60 tasks left out" in S.markdown(s)
+
+
+def with_real(analyze, real, spy, *a):
+    """analyze with the module's own decide: only the screen's call goes through the spy."""
+    M.decide = real
+    try:
+        return analyze(*a)
+    finally:
+        M.decide = spy
+
+
+def test_reasoning_run_with_an_excluded_task():
+    # advisor@41: a flagged task in a reasoning pair is left out of both runs' natural cells, and the pair's natural
+    # result cannot reach the decision table
+    bad = [f"t{i:03d}" for i in range(8)]
+    fr = {k: frame(k, ("easy", "natural"), shift=4.0, seed=i) for i, k in enumerate(MODELS)}
+    for i, (k, w) in enumerate((("qwen8b", 3), ("qwen8b_think", 2), ("gptoss_low", 2), ("gptoss_high", 2))):
+        f = frame(k, seed=10 + i)
+        f = f[(f.wording <= w) & f.arm.isin(M.CORE_ARMS if w == 2 else M.ARMS)].reset_index(drop=True)
+        f.loc[f.task_id.isin(bad) & (f.arm == "own") & (f.version == "natural"), "ld"] += 50.0
+        fr[k] = f
+    pair = ("qwen8b", "qwen8b_think", "gptoss_low", "gptoss_high")
+    # the first read also asks decide() what it would say with all pairs of one bug type forced to "met"
+    out, real = [], M.decide
+
+    def spy(per, pairs, ld=None):
+        assert all("natural" in pairs[on] for on, _ in M.THINK_PAIRS)              # a full-set pair is there to be read
+        met = lambda bug: {on: dict(pairs[on], **{bug: dict(met=True, met_signed=True)}) for on, _ in M.THINK_PAIRS}
+        out.append({b: real(per, met(b), ld) for b in ("natural", "easy")})
+        return real(per, pairs, ld)
+    analyze = M.analyze
+    M.decide = spy
+    try:
+        root = root_of(fr, words=bad)
+        M.analyze = lambda *a: with_real(analyze, real, spy, *a)
+        got = S.screen(root)
+    finally:
+        M.decide, M.analyze = real, analyze
+    kept = S.screen(root_of({k: f[~f.task_id.isin(bad)] for k, f in fr.items()}))
+    all_ = S.screen(root_of(fr))
+    for k in pair:
+        g, c, a = (s["models"][k] for s in (got, kept, all_))
+        assert g["natural_exclusion"]["excluded_ids"] == bad and g["natural_auc"]["n_tasks"] == 62
+        for part in ("auc", "lenience"):
+            assert g[part]["natural"] == c[part]["natural"] != a[part]["natural"], (k, part)
+            assert g[part]["easy"] == a[part]["easy"], (k, part)
+    # easy reaches, so met easy pairs move the verdict; met natural pairs change nothing
+    (o,), v = out, got["verdict"]
+    assert v["models_without_natural"] == []
+    assert o["natural"]["verdict"] == v["verdict"] and o["natural"]["rows"] == v["rows"]
+    assert o["easy"]["verdict"] == "scale_or_reasoning" != v["verdict"]
+
+
+def test_exclusion_edge_cases():
+    # a run with no natural rows names no items file: nothing to leave out, no abort
+    f = frame("qwen4b", n=3)
+    assert S.exclusions("nowhere", {"qwen4b": f[f.version != "natural"]}, {"qwen4b": {}}) == {"qwen4b": []}
+    # own - merged LD missing (arm N/A) or marked N/A: the full-set record says None
+    auc = dict(contrasts={}, arms={}, n_tasks=3)
+    real, S.natural_auc = S.natural_auc, lambda r: None
+    try:
+        rec = lambda pairs: S.exclusion_record(["t000"], f, dict(auc=auc, ld=dict(pairs=pairs)))["full_set"]["lenience"]
+        assert rec({}) is None and rec(dict(own_minus_merged=dict(na="swap"))) is None
+        assert rec(dict(own_minus_merged=dict(ld=dict(bug=dict(est=1.5, twoway_ci95=[1, 2]))))) == dict(est=1.5, frozen_ci95=[1, 2])
+    finally:
+        S.natural_auc = real
 
 
 def test_no_items_file_no_output():

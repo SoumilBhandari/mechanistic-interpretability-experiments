@@ -480,3 +480,9 @@
 {"time": "2026-12-24T16:05:56", "event": "finish", "job": "explore_e9b_llama", "ok": true, "exit": 0, "seconds": 360.3, "missing": null}
 {"time": "2026-12-24T16:05:56", "event": "queue_change", "added": ["fm_preject_llama8", "fm_preject_qwen8"], "removed": null, "changed": null}
 {"time": "2026-12-24T16:05:56", "event": "start", "job": "fm_readout_qwen8", "commit": "78f0213", "est_min": 40, "priority": 18.9}
+{"time": "2026-12-24T16:25:48", "event": "finish", "job": "fm_readout_qwen8", "ok": true, "exit": 0, "seconds": 1191.8, "missing": null}
+{"time": "2026-12-24T16:25:48", "event": "not_committed_ignored", "job": "fm_readout_qwen8", "paths": "scout/out/fm_readout_qwen8.csv,scout/out/fm_readout_qwen8.log"}
+{"time": "2026-12-24T16:25:48", "event": "start", "job": "fm_readout_llama8", "commit": "872e05b", "est_min": 40, "priority": 18.85}
+{"time": "2026-12-24T16:48:25", "event": "finish", "job": "fm_readout_llama8", "ok": true, "exit": 0, "seconds": 1357.2, "missing": null}
+{"time": "2026-12-24T16:48:25", "event": "not_committed_ignored", "job": "fm_readout_llama8", "paths": "scout/out/fm_readout_llama8.csv,scout/out/fm_readout_llama8.log"}
+{"time": "2026-12-24T16:48:25", "event": "start", "job": "fm_preject_qwen8", "commit": "0171474", "est_min": 125, "priority": 10.0}
