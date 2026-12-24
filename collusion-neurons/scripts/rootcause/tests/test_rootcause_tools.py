@@ -185,3 +185,115 @@ def test_remap_shas_only_known_commits(tmp_path):
     f = tmp_path / "doc.md"; f.write_text("commit aaaaaaa1 and file pin 15d07901 stay apart\n")
     assert remap_shas.main([str(mp), str(f), "--write"]) == 0
     assert f.read_text() == "commit bbbbbbbb and file pin 15d07901 stay apart\n"
+
+
+# ---- facts.py: each check must FAIL on a fault planted in a copy of the REAL files (X1), and pass on them as they are.
+REPO = os.path.dirname(os.path.dirname(TOOLS))
+
+
+def _facts(tmp_path, edit_file=None, old=None, new=None):
+    import facts, shutil
+    for f in ("HIGHLIGHTS.md", "INSTRUMENTS.md"):
+        shutil.copy(os.path.join(REPO, f), tmp_path / f)
+    shutil.copy(os.path.join(REPO, "results/TEST_REGISTRY.md"), tmp_path / "TEST_REGISTRY.md")
+    if edit_file:
+        p = tmp_path / edit_file; t = p.read_text()
+        assert old in t, f"planting needs '{old}' in {edit_file}"
+        p.write_text(t.replace(old, new, 1))
+    facts.EXEMPT.clear(); facts._HIST.clear()
+    return facts.main(["check", str(tmp_path / "HIGHLIGHTS.md"), str(tmp_path / "INSTRUMENTS.md"),
+                       "--registry", str(tmp_path / "TEST_REGISTRY.md"), "--instruments", str(tmp_path / "INSTRUMENTS.md")])
+
+
+def test_facts_real_files_pass(tmp_path):
+    assert _facts(tmp_path) == 0
+
+
+def test_facts_k1_unknown_row(tmp_path):
+    assert _facts(tmp_path, "HIGHLIGHTS.md", "registry explore-e7c-8B", "registry explore-e7z-8B") == 1
+
+
+def test_facts_k2_rung_above_warrant(tmp_path):
+    assert _facts(tmp_path, "HIGHLIGHTS.md", "- [rung 0] EXPLORE E4e", "- [rung 1] EXPLORE E4e") == 1
+
+
+def test_facts_k3_missing_provisional(tmp_path):
+    assert _facts(tmp_path, "HIGHLIGHTS.md", "- [rung 0] PROVISIONAL (R4: patched-state readout not yet decode-checked). EXPLORE E7c",
+                  "- [rung 0] EXPLORE E7c") == 1
+
+
+def test_facts_k3_stale_label(tmp_path):
+    assert _facts(tmp_path, "HIGHLIGHTS.md", "- [rung 0] PROVISIONAL (R4: patched-state readout not yet decode-checked). EXPLORE E7c",
+                  "- [rung 0] PROVISIONAL (R1: x). PROVISIONAL (R4: x). EXPLORE E7c") == 1
+
+
+def test_facts_k4_pin_matches_no_version(tmp_path):
+    assert _facts(tmp_path, "HIGHLIGHTS.md", "results/explore_e7c_qwen.json 3b3cfb86", "results/explore_e7c_qwen.json 3b3cfb87") == 1
+
+
+def test_facts_k5_row_tagged_number_must_match(tmp_path):
+    import facts, registry as Rg
+    rows = Rg.rows(os.path.join(REPO, "results/TEST_REGISTRY.md")); insts = Rg.instruments(os.path.join(REPO, "INSTRUMENTS.md"))
+    est = rows["explore-e4d-qwen-8B"]["estimate"]
+    good = next(n for n in facts.NUM.findall(est) if "." in n)
+    bad = facts.norm_num(good) + "7"
+    ok = facts.check_line("x", 1, f"own − system {good} [row: explore-e4d-qwen-8B]", rows, insts, False)
+    ko = facts.check_line("x", 1, f"own − system {bad} [row: explore-e4d-qwen-8B]", rows, insts, False)
+    assert not [o for o in ok if o[3] == "K5"] and [o for o in ko if o[3] == "K5"]
+
+
+def test_facts_k6_instrument_copies_disagree(tmp_path):
+    assert _facts(tmp_path, "INSTRUMENTS.md", "| explore-e7c-8B | R4 (patched states and fractions only) |\n", "") == 1
+
+
+def test_facts_render_matches_registry():
+    import facts, registry as Rg
+    rows = Rg.rows(os.path.join(REPO, "results/TEST_REGISTRY.md")); insts = Rg.instruments(os.path.join(REPO, "INSTRUMENTS.md"))
+    line = facts.render_line(rows["explore-e7c-8B"], insts)
+    assert line.startswith("[rung 0] PROVISIONAL (R4) explore-e7c-8B")
+
+
+def test_facts_parsers_nested_labels_braces_italics():
+    import facts
+    assert facts.label_ids("**PROVISIONAL (B8: no catches (D1, D1b); B7: one reader).** x") == {"B8", "B7"}
+    rows = {"i12-H1-8B": 1, "i12-H2-8B": 1, "i12-H3-8B": 1, "d3-s0-fact-a-8B": 1, "d3-s0-grade-b-8B": 1, "mt2-V-8B": 1}
+    assert facts.expand("i12-H{1,2}-8B", rows) == ["i12-H1-8B", "i12-H2-8B"]
+    assert facts.expand("d3-s0-{fact,grade}-*-8B", rows) == ["d3-s0-fact-a-8B", "d3-s0-grade-b-8B"]
+    assert facts.cited("*Rung 0; registry: mt2-V-8B.*", rows) == ["mt2-V-8B"]
+    assert facts.cited("Registry rows i12-H{1,2}-8B and mt2-V-8B.", rows) == ["i12-H1-8B", "i12-H2-8B", "mt2-V-8B"]
+
+
+def test_facts_sync_is_noop_on_real_highlights_and_regenerates_a_planted_drift(tmp_path):
+    import facts, shutil
+    shutil.copy(os.path.join(REPO, "HIGHLIGHTS.md"), tmp_path / "H.md")
+    reg, ins = os.path.join(REPO, "results/TEST_REGISTRY.md"), os.path.join(REPO, "INSTRUMENTS.md")
+    args = lambda *x: ["sync", str(tmp_path / "H.md"), *x, "--registry", reg, "--instruments", ins]
+    facts.EXEMPT.clear()
+    assert facts.main(args()) == 0                                       # real file: nothing to generate
+    t = (tmp_path / "H.md").read_text()
+    drift = t.replace("- [rung 0] PROVISIONAL (R4: patched-state readout not yet decode-checked). EXPLORE E7c",
+                      "- [rung 2] EXPLORE E7c", 1)
+    assert drift != t
+    (tmp_path / "H.md").write_text(drift)
+    assert facts.main(args("--write")) == 1
+    fixed = (tmp_path / "H.md").read_text()
+    line = next(l for l in fixed.split("\n") if "EXPLORE E7c" in l)
+    assert line.startswith("- [rung 0] PROVISIONAL (R4") and "E7c (reverse patches" in line   # prose kept
+    assert facts.main(args()) == 0                                       # idempotent
+
+
+def test_hook_facts_warns_on_staged_drift_and_blocks_on_request(tmp_path):
+    import shutil
+    r, g, hook = _hook_repo(tmp_path)
+    for src, dst in (("HIGHLIGHTS.md", "HIGHLIGHTS.md"), ("RESULTS.md", "RESULTS.md"), ("INSTRUMENTS.md", "INSTRUMENTS.md"),
+                     ("results/TEST_REGISTRY.md", "results/TEST_REGISTRY.md")):
+        d = r / "collusion-neurons" / dst; d.parent.mkdir(parents=True, exist_ok=True); shutil.copy(os.path.join(REPO, src), d)
+        g("add", str(d))
+    assert hook().returncode == 0                                        # real facts: clean
+    g("commit", "-qm", "facts", "--no-verify")
+    h = r / "collusion-neurons/HIGHLIGHTS.md"
+    h.write_text(h.read_text().replace("- [rung 0] EXPLORE E4e", "- [rung 1] EXPLORE E4e", 1)); g("add", str(h))
+    w = hook(); assert w.returncode == 0 and "WARN facts" in w.stdout and "K2" in w.stdout, w.stdout
+    b = subprocess.run(["bash", str(r / "collusion-neurons/scripts/rootcause/precommit.sh")], cwd=r, capture_output=True,
+                       text=True, env={**os.environ, "ROOTCAUSE_FACTS_BLOCK": "1"})
+    assert b.returncode == 1

@@ -5,6 +5,7 @@
 #   - shell_lint (fail-open pipes) and the Python 3.11 compile BLOCK;
 #   - BLOCKS any staged path under papers/ or data/paper_c/private/, whatever the names (scripts/rootcause/private_paths.py;
 #     advisor: privacy by path). Untracking (git rm --cached) is allowed.
+#   - facts.py on staged HIGHLIGHTS/RESULTS/INSTRUMENTS/registry (staged blobs; warn-only unless ROOTCAUSE_FACTS_BLOCK=1);
 #   - claim_lint on added lines of the CLAIM files (ADVISOR, BETS, RESULTS, HIGHLIGHTS, ...; not specs/rules) is WARN-ONLY unless ROOTCAUSE_CLAIM_BLOCK=1 (first week: warn).
 # Replay mode (no blocking, for false-positive counts): precommit.sh --commit <sha>  lints that commit's changed files
 # at that commit against its parent.  Exit: 0 pass/warn, 1 block.
@@ -64,5 +65,23 @@ while IFS= read -r f; do
       fi ;;
   esac
 done <<< "$files"
+# Facts (ROOTCAUSE X4): when a fact file is staged, check the STAGED HIGHLIGHTS/RESULTS/INSTRUMENTS against the STAGED
+# registry + INSTRUMENTS. Warn-only until main switches HIGHLIGHTS to generated headers (ROOTCAUSE_FACTS_BLOCK=1 blocks).
+if [ "${1:-}" != --commit ] && grep -q -E '(^|/)(HIGHLIGHTS\.md|RESULTS\.md|INSTRUMENTS\.md|results/TEST_REGISTRY\.md)$' <<< "$files"; then
+  P=collusion-neurons/
+  git cat-file -e ":${P}results/TEST_REGISTRY.md" 2>/dev/null || P=
+  for g in HIGHLIGHTS.md RESULTS.md INSTRUMENTS.md results/TEST_REGISTRY.md; do
+    git show ":${P}$g" > "$TMP/fact_$(basename "$g")" 2>/dev/null || true
+  done
+  if [ -s "$TMP/fact_TEST_REGISTRY.md" ] && [ -s "$TMP/fact_INSTRUMENTS.md" ]; then
+    out=$(python3 "$HERE/facts.py" check "$TMP/fact_HIGHLIGHTS.md" "$TMP/fact_RESULTS.md" "$TMP/fact_INSTRUMENTS.md" \
+          --registry "$TMP/fact_TEST_REGISTRY.md" --instruments "$TMP/fact_INSTRUMENTS.md" 2>&1)
+    frc=$?
+    if [ $frc != 0 ]; then
+      grep -v '^[0-9]* FAIL' <<< "$out" | sed "s#$TMP/fact_##; s/^/WARN facts /"
+      [ "${ROOTCAUSE_FACTS_BLOCK:-0}" = 1 ] && block=1
+    fi
+  fi
+fi
 [ "${1:-}" = --commit ] && exit 0
 exit $block

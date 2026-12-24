@@ -229,6 +229,44 @@ TEST_REGISTRY 79, LOG 31, PREREG_F1_STAGE0 12, ...). Do **not** bulk-rewrite the
 freeze records. The reduction: leave history-citing text as written and **resolve** old ids through the map (old → new). New writing cites
 the new ids.
 
+## 5c. X4 built: facts by generation (advisor, 12-23)
+
+**Design.** The registry (results/TEST_REGISTRY.md) and INSTRUMENTS.md are the only homes of a result's facts: rung, status,
+estimate, primary file + sha, and PROVISIONAL dependence. Every other copy is either **generated** from them or **checked** against them.
+- `scripts/rootcause/registry.py` parses both. Cells are split on unescaped pipes. It handles 239 rows and 76 instruments, with counts equal to
+  INSTRUMENTS.md's own count line (21/23/31/1), and 98 PROVISIONAL rows, equal to main's sweep.
+- `scripts/rootcause/facts.py`:
+  - `render`: the generated fact line per row.
+  - `sync FILE [--write]`: *generates* each HIGHLIGHTS bullet's header (`[rung N]` and missing `PROVISIONAL (<inst>)`) from the sources.
+    It never removes prose, it is idempotent, and its exit code is 1 when a change is due.
+  - `check`: the divergence and stale-fact detector:
+    - K1: an unknown row id (braces/globs such as `i12-H{1,2}-8B` and `explore-f1r-*` are expanded);
+    - K2: a rung above the registry rung;
+    - K3: a missing or stale PROVISIONAL label, on lines that *report* the row (they quote a decimal from its estimate);
+      INSTRUMENTS.md's "report no estimate" sentence is honoured;
+    - K4: a `path sha8` pin matching no committed version of the file;
+    - K5: `<number> [row: id]` must occur in that row's estimate (this is the stale-fact detector);
+    - K6: INSTRUMENTS.md's two copies of row → UNVALIDATED instrument must agree.
+- **Hook:** `precommit.sh` runs `check` on the staged blobs whenever a fact file is staged. It is warn-only (`ROOTCAUSE_FACTS_BLOCK=1` blocks).
+- **Proven to fail (X1):** each of K1–K6 and `sync` has a test that plants the fault in a copy of the real files. 32/32 tests pass.
+
+**On the real files today:** 0 FAIL over 54 lines citing 82 of 239 rows (HIGHLIGHTS, RESULTS, INSTRUMENTS, BETS,
+NOVELTY_BETS, PORTFOLIO). Main's PROVISIONAL sweep had just landed. Building it surfaced four checker bugs, each caught by a planted test
+or a false positive, and each fixed:
+- lowercase-only "registry" matching skipped every "Registry …" bullet;
+- nested parentheses inside labels;
+- brace shorthand ids;
+- the digits of model names read as numbers.
+`--info` lists 32 lines whose decimals have no home in the cited rows' estimates, for example E7d's shuffled control "+0.2 [−2.7, +2.7]". These
+are facts that live only in prose. Under the `[row: id]` convention each must move into its row, or be marked as derived.
+
+**Proposed switch-over (main owns the files; nothing has been changed in them):**
+1. HIGHLIGHTS: a bullet = generated header (`facts.py sync --write`) + hand prose. A new highlight starts from `facts.py render --ids <id>`.
+2. RESULTS status lines: same `check`. The hook's facts check becomes blocking once 1 lands.
+3. New result numbers in HIGHLIGHTS/RESULTS carry `[row: id]` (K5-checked). The 32 INFO lines convert as they are next edited.
+4. Retire INSTRUMENTS.md's hand-kept row table: K6 shows it is a pure duplicate of the dependents column, so `render` could generate it.
+**Recurrence metric:** C4 defects/day (28 on 12-23) and K-check FAILs at the hook.
+
 ## 6. Measurement log
 
 | Date | C1 | C2 | C3 | C4 | C5 | C6 | C7 | Notes |
