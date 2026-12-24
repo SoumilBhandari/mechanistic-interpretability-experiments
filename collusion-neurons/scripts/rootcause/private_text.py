@@ -10,6 +10,10 @@ such as "never open papers/ledger_test" does not block. Per added line:
          LABELS.txt in the private papers folder (never tracked), or $ROOTCAUSE_PRIVATE_LABELS. A hit is reported as "private label #n", never
          echoed, so the hook's own output cannot leak it. With no list, label checks are skipped (said once).
   WARN   papers/<dir>                 a private directory named in public text (rule text is usually fine)
+Generic paper names ("Paper X": a list term of the form Paper + one letter or digit) are EXEMPT in the append-only logs
+(queue/events.jsonl, results/manifest.jsonl, results/quality_log.md), per the advisor's label-sweep ruling: those lines
+quote pinned history. Titles, venue/submission plans, private-repo commits and private paths still block there.
+Runs on every commit, results/queue-only ones included (it sits before the hook's runner-style skip).
 Files under scripts/rootcause/tests/ are exempt (planted fixtures). Exit 1 if any BLOCK.
 Usage: private_text.py --staged | FILE...
 """
@@ -19,6 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 PRIVATE = ("papers/", "data/paper_c/private/")
 EXEMPT = ("scripts/rootcause/tests/",)
+APPEND_ONLY = ("queue/events.jsonl", "results/manifest.jsonl", "results/quality_log.md")
+GENERIC = re.compile(r"paper\s+[a-z0-9]", re.I)
 SHA = re.compile(r"\bpapers@[0-9a-f]{6,40}\b")
 FILE = re.compile(r"(?<![\w/])papers/(?:[\w.-]+/)*[\w-]+\.[A-Za-z0-9]{1,6}\b")
 DIR = re.compile(r"(?<![\w/])papers/[\w-]+/?(?![\w.])")
@@ -35,7 +41,7 @@ def load_labels(path):
     for ln in open(path, encoding="utf-8"):
         t = ln.split("#", 1)[0].strip()
         if t:
-            out.append(re.compile(r"(?<!\w)" + re.escape(t) + r"(?!\w)", re.I))
+            out.append((re.compile(r"(?<!\w)" + re.escape(t) + r"(?!\w)", re.I), bool(GENERIC.fullmatch(t))))
     return out
 
 
@@ -49,7 +55,9 @@ def scan(fname, lines, labels):
         if not FILE.search(ln):
             for m in DIR.finditer(ln):
                 out.append(("WARN", fname, no, f"private directory named: {m.group(0)}"))
-        for k, rx in enumerate(labels or [], 1):
+        for k, (rx, generic) in enumerate(labels or [], 1):
+            if generic and fname in APPEND_ONLY:
+                continue
             if rx.search(ln):
                 out.append(("BLOCK", fname, no, f"private label #{k} (from the private list; not shown)"))
     return out

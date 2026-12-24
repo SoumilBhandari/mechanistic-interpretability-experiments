@@ -42,3 +42,25 @@ def test_file_mode_skips_binary_and_keeps_scanning(tmp_path):
     r = subprocess.run([sys.executable, os.path.join(TOOLS, "private_text.py"), str(b), str(t)], capture_output=True, text=True,
                        env={**os.environ, "ROOTCAUSE_PRIVATE_LABELS": str(tmp_path / "none")})
     assert r.returncode == 1 and "papers@deadbeef1" in r.stdout
+
+
+def test_generic_label_exempt_only_in_append_only_logs(tmp_path):
+    lab = tmp_path / "LABELS.txt"; lab.write_text("Paper Q\nSecret Working Title\n")
+    L = P.load_labels(str(lab))
+    assert P.scan("queue/events.jsonl", [(1, '{"note": "Paper Q stage A"}')], L) == []            # generic: exempt here
+    assert P.scan("DESIGN.md", [(1, "Paper Q stage A")], L)                                       # ...but not elsewhere
+    assert P.scan("queue/events.jsonl", [(1, '{"t": "Secret Working Title"}')], L)                # titles block everywhere
+    assert P.scan("results/manifest.jsonl", [(1, '{"p": "papers/plan.md"}')], L)                  # paths block everywhere
+
+
+def test_hook_checks_results_only_commits(tmp_path):
+    import shutil
+    r = tmp_path / "repo"; (r / "collusion-neurons" / "scripts").mkdir(parents=True)
+    shutil.copytree(TOOLS, r / "collusion-neurons" / "scripts" / "rootcause", ignore=shutil.ignore_patterns("tests", "__pycache__", "*.jsonl"))
+    g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=r, capture_output=True, text=True)
+    g("init", "-q"); (r / "README").write_text("x\n"); g("add", "README"); g("commit", "-qm", "i", "--no-verify")
+    f = r / "collusion-neurons/results/out.json"; f.parent.mkdir(parents=True); f.write_text('{"spec": "papers@cafe1234"}\n')
+    g("add", str(f))
+    h = subprocess.run(["bash", str(r / "collusion-neurons/scripts/rootcause/precommit.sh")], cwd=r, capture_output=True, text=True,
+                       env={**os.environ, "ROOTCAUSE_PRIVATE_LABELS": str(tmp_path / "none")})
+    assert h.returncode == 1 and "private reference" in h.stdout, h.stdout
