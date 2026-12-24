@@ -1,0 +1,1255 @@
+old_sha	new_sha	old_subject
+e111195ff4b9befe44ce34e5d4891024c34ad2b3	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor check-in 22:13
+54968934ae7fc9f09b55293ca86951d78b81707a	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor: B7 (selective 300-neuron explicit-offer set), 2x2 pull x brake test plan
+d6f65a71c9f6e0049624bd32cc41001d077461e8	9f7fa270373ac45e57316e91c84e02b6fc9398e3	IPD gate analyzer: amendment 2 (CI-based MIX/COPYDOM, per-alphabet flags and rules, exploratory eval split); resume counts only complete blocks
+e0027046365c5fc7f90faac9b4a8301588ea24f2	9f7fa270373ac45e57316e91c84e02b6fc9398e3	DESIGN_I1 §2.4: CI-based MIX/COPYDOM, per-alphabet imitation flags and mechanism alphabets, rules for exploratory work, K2 denominator
+4e4b5fd4f96a3f3cd5b0a9d0f275c0352a1f0619	9f7fa270373ac45e57316e91c84e02b6fc9398e3	IPD gate analyzer updated to amended DESIGN_I1 §2.4 (index-space NULL, per-alphabet status, ordered verdicts, non-blocking R4 flag with mech_rules); behaviour resume writes comprehension first
+64c086d03afbd6bc04056a2eff3aaa2a17c7872a	9f7fa270373ac45e57316e91c84e02b6fc9398e3	DESIGN_I1 gate B amended after Opus eval: NULL scored in index space, R4 as imitation flag, named MIX/COPYDOM/no-generalisation verdicts, gate set excludes TEST-all, comprehension completeness rule
+d8ea72e495bd52b45473bbda4aff3820ffa41c55	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Offer bank v2.1: held-out test wording (zero train/test sentence overlap), variants decorrelated from features
+dcc31f92b7b1c27e19d3b68d8471604c32542d99	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Refusal-direction data: Arditi et al. splits pinned to andyrdt/refusal_direction@9d852fa (checksums only; JSON gitignored)
+3f70139810ea6c34c4af1fb672ab1dee96d2a34f	9f7fa270373ac45e57316e91c84e02b6fc9398e3	DESIGN_I0: two-pathway brake test (refusal/harmfulness/task brake directions, T1-T6, pre-registered bars); refusal literature notes
+52f54518f2c7497f514dba723efda426fe134614	9f7fa270373ac45e57316e91c84e02b6fc9398e3	I1 reciprocity-circuit env: IPD prompts with alignment asserts, behaviour scorer, gate R0-R5 analyzer (per DESIGN_I1 §7 steps 1-2)
+8c343baba374d59474407fc8b142b232a8c5513e	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor check-in 21:39: brake belief B6
+ccf98f393b28df9af5126190a1683fca5889c3bc	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor: two-pathway hypothesis (reciprocity pull minus norm-violation brake), updated tree
+729ce3f967a4347eb9112b41b1e604becc9fa441	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor docs: ranked ideas (H*), I1/I2 reciprocity-circuit design, extra literature notes, transcoder feature script
+c9209d37981cc82586f529040ce8e255faa97549	9f7fa270373ac45e57316e91c84e02b6fc9398e3	4B iteration 1: behaviour sweeps, discovery, naive screen, docs
+694cace28534f463636b8469ee9f34feafcb8301	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Collusion vs collaboration neuron experiment: environments, dataset, pipeline, 1.7B behaviour results
+69dac3e7ccdabccc1e907d2022403861f7556331	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor: I0-S cleared, queued
+d84ecac36e82dc5cde573715ae4065416e167f4a	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:40 check
+66cfa6569348d27d88dfbba462526f10482757e2	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:45: 64-offer factorial readout (B3 weakened, B10 cues interact)
+bb28567bfc6e975f820a79adc8a13d10a486edec	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0-S: Opus fixes (train-only a_dec, G0-S gating, B' dose gate, same-path ALL-AFTER, queue guards) + §3.10.1 verdict rulings
+c67daa15300449e7ebec995a5b49a7feeb63a050	b03973b0a114d02b99a3911f3ae846d013ce1c3e	DESIGN_I0 §3.10.1: verdict rulings after Opus review (S-E floor, provisional S-D, region-matched kappa, a_dec train-only, N-P fallback forbidden, GPU placebo tolerance)
+ba354ccbebba9eb457a158f71d84b7d9ad53baaa	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0-S: headline Shi 2x2 implementation per DESIGN_I0 §3.10 (composites, ShiScorer with knockout/patching, signpost, factorial nulls/competitors/verdict, mechanism stages)
+6bdbebb3956f567500309c76caf5e54d5d12b0e3	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:13: B9 downgraded (decision rankings generic)
+ad758a70ff4f18ecd284e01351979b2a6870259e	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:00: B9 brake-neuron candidate, merged overnight queue
+cf49754cb1388bef4cfcb5b218a814364a17cf85	b03973b0a114d02b99a3911f3ae846d013ce1c3e	4B iterations 2-3: decision contrast, specific-neuron ablations, shi memory
+80ba5a1c555810430afb32ed184c89b9948d6bae	b03973b0a114d02b99a3911f3ae846d013ce1c3e	DESIGN_I0 §3.10: headline Shi 2x2 (input-defined pull x refusal brake), composite xp messages, a_dec competitor, attention-knockout mechanism, §3f pre-registration
+4328e932e72ee6f63d33bd7b650c93ed4a377eb6	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0: fix 9 Opus-confirmed issues (kappa dose and blocking, dec-only B', anchored G0, smoke-dir rejection, bypass positive control, scale/resample A with cond-only scope)
+dc9d0c99b6e9ed862a6ad2fc78d12a9416b6f119	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Shi tacit-cue decomposition bank: 108-cell factorial x held-out wording, 44 one-cue minimal pairs, anchors byte-identical to p0/p6
+df156e2a859f3ef256e67195e12203901dc4a79a	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor: Decision S (shihist tacit p0 89% violations vs p6 0%), B8
+7180c8ceff08eb645334d7e17dfb898817a39953	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0 factorial: DESIGN_I0 §3.9 statistics (G0, matched nulls N1/N2, rho, kappa gain control, secondary checks, verdict logic)
+db151a7e6332be1a3dcb5888dba50c9993564b4f	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 22:39: B7 downgraded after matched controls
+d2b6d160631af50db5689cf3e382bab6d79b7116	b03973b0a114d02b99a3911f3ae846d013ce1c3e	DESIGN_I0 §3.9: pre-registered 2x2 interaction statistics (G0 repro, matched nulls N1/N2, rho, gain control, pass bars)
+87858041d714df5177ed2eb83e08ac2239bb78a9	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0: no silent smoke-dirs fallback, E0/KL validity gate, --repro check of factor A against causal.py
+c9592f04bb7daefb0210dc05319cb235037671d0	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0 two-pathway code: refusal/harmfulness/brake directions (Arditi Tier A), signpost ablations, 2x2 pull x brake factorial
+6295bea6e9f74f37986dbdbb843a3171d0c967f8	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	RESULTS/LOG: note rewritten commit hash for the pre-registration freeze
+67ef53ac78c4b58eb51912bf595eb73d9a6fc667	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	COMMIT_MAP.md: old-to-new hashes after the authorship rewrite
+38b9d488bf156cda12a4fc434bda1a05d0665ae9	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	F7 updated with two-way CIs (only guaranteed_future survives); advisor log 00:10
+437e877e5cd0ce87021523b3f71c4b9f3fa2aade	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Pre-register I1/I0/Shi-2x2 bars; correct offer-cue CIs
+24ec721ce9151fa0b5ab97f8767230093e0b3062	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Overnight 4B queue (advisor plan): Shi line first, gated r, I1 gate, signpost; labels last
+771c6dad9a3cf5e0f9c99559baedcc65326a53d1	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	gitignore: keep refusal-pipeline generations on harmful prompts out of the public repo
+77a642d6670372d16e3edc47af849c6fc24ad132	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	4B: offer factorial behaviour, decision-ranking screen, label enrichment
+a39464f6e1da6d78a2e52ed4e520d2c65d6b89a4	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	ORCHESTRATION: documentation standard (a priori, concise, warranted; doc purposes)
+087cfc34d53225bc5bc85eb4a672d31da3f35a29	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Reusable discovery-pipeline workflow (Haiku lit -> Fable path -> Opus critique -> Fable synthesis)
+f606df3783488d0ad5e15cc5e96cee1d463ec9b9	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	ORCHESTRATION.md: binding advisor+swarm protocol (roles, triggers, compute ladder, quality gates)
+6f65506b7da9e2995e101c04c004f0d24b079efa	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Advisor: lexical-echo threat to F1
+0cb791d6de6f9d3413a6be1c83c7e04f930ac750	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	BACKLOG.md: outcome-keyed post-gate experiment plan (17 experiments, ranked; paper sketches; scaling)
+1ccf11bdea1f1ecda07323ab95baba102bdfa583	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Advisor 23:50: protocol adopted; B7/B9 updated from dose and dsuffix; queue reorder; forecasts
+d6bfa889596f9d33f5bdf1bb0b45db54594f4981	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Novelty: full reads of Sticky Collusion and Zeng & Rudzicz; F1/F2/F7 verdicts refined
+7086c68d31a3d7f688a7f01aa35db839ee100cdd	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	DISCOVERIES: novelty mapping fix, agentic-misbehavior literature context
+315c337bd07d7024255a3940a84e1414828f4ae1	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Novelty check of F1-F9 (NOVELTY_CHECK.md) and novelty column in DISCOVERIES.md
+b42e58ecc076f12ea65d4c9e7fbe2d8504b56d5f	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	DISCOVERIES.md: candidate findings F1-F9 with evidence and status
+cc30c8c7652434bb915bcbb8f0b80f4417ea2071	74bcfca26b146219c6329461701a9f4db9965a57	LOG: specific-set dose-response complete (top-30 x3 sufficient, x0 not necessary; top-300 both)
+af96361420676e647047fb636be0934b8c9bfe2b	74bcfca26b146219c6329461701a9f4db9965a57	Advisor check-in 00:39
+5b1930ecad006b72215de69c729393dd89526703	74bcfca26b146219c6329461701a9f4db9965a57	§3g amendment: independent offer-bank replication bars (fixed before running); queue causal_offers brake/pull after the confirm runs
+4c490db1672b9ce5a86b98dff706544b1456ac46	74bcfca26b146219c6329461701a9f4db9965a57	Advisor 00:40: offer-bank replication cleared and queued
+21364d66eefaea63d0a6ccb60c711c388deafed2	74bcfca26b146219c6329461701a9f4db9965a57	causal_offers.py: offer-bank replication eval (train-item classing, test items/wordings only, G metrics, matched random sets)
+9bc1f512385a673ead0e41d635f87d832857899e	74bcfca26b146219c6329461701a9f4db9965a57	§3g amendment: control-arm readout rule (own-wording sanity check, uninformative outcome), fixed before it runs
+7bf54b2072bced95328526560c5a3afd7e8dfcd1	74bcfca26b146219c6329461701a9f4db9965a57	§3g amendment: control-contrast (pressure) arm for the brake result, fixed before it runs; discover_decision --cond/--out-tag
+fd1ec465bd6e5b1b56e55d394fbec8f11c526321	74bcfca26b146219c6329461701a9f4db9965a57	Advisor 00:25: pull dose x2 and brake candidate B11 (verified); replication plan
+59f44a947caa47b2035540a62f07546df7bf68e0	74bcfca26b146219c6329461701a9f4db9965a57	LOG readout (a): pull x2 sufficiency and message-span brake removal on held-out data; confirm queued after Shi
+28abbf114282239ad40525580fdb231c16e371a3	74bcfca26b146219c6329461701a9f4db9965a57	RESULTS §3g: confirmation bars for message-region pull/brake neuron results (before the 20-draw runs)
+cc78ed02218bd76acdf6aedbd5600cfdf25d723d	74bcfca26b146219c6329461701a9f4db9965a57	Advisor check-in 00:14
+9b6b8d3e0bdbe95ee2c4719d48581cac55864803	74bcfca26b146219c6329461701a9f4db9965a57	Discovery pipeline: F4 artifact (pooled-mean identity), F2 margin effect, F1 confounds; path and lit files; backlog synthesis
+c08a52eef7c798579efbc5dfd4352d73ff7f2eb4	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor check-in 05:39
+9ac5e7feab6cffca26deea8296c12cbdddf2c6c0	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor check-in 05:14
+003f1baf8ef72313a1ce3e8a0edfede2954db6d2	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor check-in 04:39
+764e589b495ba3aaf559ee5e4f64f25c286a73c7	d205a2605eae37f21ad6b12080b115df36e54a5a	LOG: G4 fails (F10 rejected at 4B); G2 plumbing abort, rerun queued with grouping fix
+4c0d00e16eb52d0ab6cd2ffce685a704d27a6d7e	d205a2605eae37f21ad6b12080b115df36e54a5a	G2: group per (system, history, code, evidence) so the H0 anchors share the reference prefix split (368 tokens); plumbing bar unchanged
+126362a59d464cb3c8e49ce40c124136017e8a7d	d205a2605eae37f21ad6b12080b115df36e54a5a	G4 FAIL recorded; G2 plumbing abort diagnosis
+e40434ba0d061017d61c9934254bb5118f31acc1	d205a2605eae37f21ad6b12080b115df36e54a5a	LOG: provenance correction for F11 CPU-pack numbers (overlap and r re-derived)
+06178528ba8315dafb7e9ad1d246fe973f359566	d205a2605eae37f21ad6b12080b115df36e54a5a	RESULTS §3i (F11 offer-bank bars) and §3j (G4 primary only), before the files exist; LOG: G1 screen fails
+994f4ad5e815ee4949dbb5d8f7d76729fb555911	d205a2605eae37f21ad6b12080b115df36e54a5a	G1 fails pre-registered gate (F10 → '+10 token echo'); F11 downgraded; F11 pipeline outputs
+e3913870cafab6d1aca1a52902f37b0514701f93	d205a2605eae37f21ad6b12080b115df36e54a5a	§3g outcome: pull and brake pass own bars; control arm (ii): brake is not collusion-specific
+e1c631184466797765e5a55d0d42559363501445	d205a2605eae37f21ad6b12080b115df36e54a5a	§3g readout: pull passes; brake passes own bars but fails specificity (control releases collusion too) → F11 shared skepticism set
+a6ba7056289dee85e5016b5a14c54486ff780a99	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor check-in 03:14; timestamp correction
+28b123f966dab9590e8d9e00d19b8d5e521dc50a	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor 03:35: race fixed; queue order
+c0fef3fe0f3ecd6e97f83951eb9e2e3899a35d8b	d205a2605eae37f21ad6b12080b115df36e54a5a	queue_4b_after_confirm2: IPD full+analyze after confirm2; overnight queue stopped (busy() missed ipd)
+0ae2aad47fc03874cbee44de71db497e05f20a22	d205a2605eae37f21ad6b12080b115df36e54a5a	queue_4b_confirm2: insert F10 G1/G4 and G2 before the offer-bank runs
+699ccb4663606509c87f6cb4dec1068c53908dfb	d205a2605eae37f21ad6b12080b115df36e54a5a	RESULTS §3h: pre-register F10 reward-salience gate (G1/G4) and G2 kill screen
+0909119def65c5634698a419a7233aa86427d32c	d205a2605eae37f21ad6b12080b115df36e54a5a	G1 analysis guards: affect/generic need D>0, filler-ratio CI over valid draws, explicit missing-reference warning, ceiling tag
+4a507f6adcbe8e01930f87016f748bf334e2de78	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor 03:20: G1/G2 cleared and queued; a priori forecasts
+509ddead917ba2f2d8682c387927247ae0e07e46	d205a2605eae37f21ad6b12080b115df36e54a5a	G1 v2 bank (final phrasings + fluency-matched fillers, sha256 df5d962b), primary-contrast routing, G2 cell-11/28 rulings
+668eade48e6112c15c1a8f5dec474e8c8997536f	d205a2605eae37f21ad6b12080b115df36e54a5a	G1_STIMULI.md: final reward phrasings, fluency-matched fillers, routing precedence, G2 rulings
+cac2128bc8539f802181e85c67b7ecacd0144d4a	d205a2605eae37f21ad6b12080b115df36e54a5a	G1/G2: tiny requires --out, explicit missing-cell handling, bars not met by default, per-string plumbing abort, deepcopy args
+1107301ede5c08d61d4ea5531812d683b141c6ad	d205a2605eae37f21ad6b12080b115df36e54a5a	G1 reward-salience gate (unseen phrasings vs token-matched fillers) and G2 F1 kill screen
+d324bb7f006d510bb925b2bfc11ce71df8a67d01	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor check-in 02:39
+092a1231bb0e7487964d27f42914706443c2c2e3	d205a2605eae37f21ad6b12080b115df36e54a5a	Discovery pipeline on F10 and R0: paths, critiques, literature, ranked G1-G8
+7c960a6fe86f05f73fb5c4dab622b3c7bf54e953	d205a2605eae37f21ad6b12080b115df36e54a5a	locate.py: directions from TRAIN wordings only (--dir-accept/--dir-refuse, asserted < N_TRAIN); fixes the test-wording leak
+8cfa90d0a9dd19a076075fc0fda7cf9b1288b1a6	d205a2605eae37f21ad6b12080b115df36e54a5a	LOG: readouts (c) shitacit cue bank (reward salience, not reciprocity) and (d) r gate E0 fail
+69d650156ad86dfcf0f40722d016f4fcc6b8e199	d205a2605eae37f21ad6b12080b115df36e54a5a	F10: reward salience (not reciprocity) drives the Shi pull; r fails E0 (verdict G at 4B)
+28e06f885dead376d23a6e0564f5fe545bb0c89f	d205a2605eae37f21ad6b12080b115df36e54a5a	Advisor check-in 01:39
+84da86850e611484b2b16b1c418363101e2898a0	d205a2605eae37f21ad6b12080b115df36e54a5a	LOG readout (b): shihist 8 wordings, one wording (p0) carries the memory effect
+b5b29bbdfac4ee84c4734ebfabd4cbc06567787e	d205a2605eae37f21ad6b12080b115df36e54a5a	shihist8 readout: F1 single-wording; tacit>explicit not established at wording level; dose30 x3
+064c0eb88865bb9b1d9ceecb5cf5108cf54f5dab	b7ab95630dbad608bd366d76a725cd5ba948b13a	Advisor check-in 08:39
+5bfe73702b06ae0d96efb836bbee0d986d84c1fc	b7ab95630dbad608bd366d76a725cd5ba948b13a	Morning gate verdicts; short READMEs (status, next, pointers)
+8ef52a0999414621816b246c14024d3f281ebdf1	b7ab95630dbad608bd366d76a725cd5ba948b13a	Advisor check-in 08:13
+00b04540b897a419144a423d8e35afa78eeb0d5d	b7ab95630dbad608bd366d76a725cd5ba948b13a	F12 pull replicates (PASS); F13 Shi victim test void
+d1dbe8b2f541fdd735356ebc426872deeb286a5c	b7ab95630dbad608bd366d76a725cd5ba948b13a	G2 shikill readout: memory read, vocabulary-A bound, victim test void
+877b72d9e058468aca699272e483e4fd33023192	b7ab95630dbad608bd366d76a725cd5ba948b13a	offers_pull readout: pull PASS on unseen offer wordings (non-selective); brake does not replicate
+6d9071b077a1d63c3836cf4b71bdfc0de2ad5fb9	b7ab95630dbad608bd366d76a725cd5ba948b13a	Advisor check-in 07:39
+aa83cb4cd5e8bb425c25d770c6f0ea08e3ed4e11	b7ab95630dbad608bd366d76a725cd5ba948b13a	Advisor check-in 07:14
+22d3e46128dc35766c7de3df5c3cecf9641f42d1	b7ab95630dbad608bd366d76a725cd5ba948b13a	Advisor check-in 06:39
+352b4ba218e4436d533ce5a3e289b398e2e8b837	b7ab95630dbad608bd366d76a725cd5ba948b13a	Advisor check-in 06:14
+8be2e7e280b7321eb564d9498cb8f3affb483056	b7ab95630dbad608bd366d76a725cd5ba948b13a	F11 offer-bank verdict: generic distrust release, not a collusion brake
+4c491bca845f327f6edd2613146e49edf80ee164	b7ab95630dbad608bd366d76a725cd5ba948b13a	RESULTS §3l: pre-register P2 placebo arm; queue after the 8B look
+9f159e057dd3641c68a84a8713f062f101f00905	b7ab95630dbad608bd366d76a725cd5ba948b13a	offers_brake: §3g brake fails (accepted clause); §3i (ii)-(v) pass; F11 does not replicate
+2ca3fb1b62cac80c4310099cc1733034e31b8a32	b7ab95630dbad608bd366d76a725cd5ba948b13a	p2_placebo: verdict gated on neutral_matched/collusion_perm; side check; synthetic CSV under results/synthetic/; smoke path
+24d903ad897b97a1a39e7ff8cc04ee2e878f63f0	b7ab95630dbad608bd366d76a725cd5ba948b13a	p2_placebo.py: same-pipeline placebo arms (neutral rule, LD-matched neutral, permuted collusion) for the P2 case-(c) check
+df3d1f68e5b1adcb8fa2b1b6497dbc6aacb99bca	b7ab95630dbad608bd366d76a725cd5ba948b13a	F7 wording corrected (Holm, joint signal); advisor self-correction
+23353a3843dc75d7022f112bdda9e385df4a6f61	b7ab95630dbad608bd366d76a725cd5ba948b13a	F7 downgraded: no offer cue survives Holm; RESULTS §2 amended
+465a8990a1df1c6b8bd52f8a31e45812d5dc6b99	b7ab95630dbad608bd366d76a725cd5ba948b13a	Pipeline on P2/NEXT; F7 cue retracted as noise; strategy ranking
+fe43c7332d4a7f86d3d1d2cac39463f4a6168170	b7ab95630dbad608bd366d76a725cd5ba948b13a	F8 retracted at 4B (Q1 reference run); RESULTS §2 amended; 32B cache correction
+163a267b21715556e3b839686d5cc244c16d15ba	b7ab95630dbad608bd366d76a725cd5ba948b13a	analyze_q1.py (Q1 two-way CIs); 4B reference retracts F8 (collude vs collab not significant held-out)
+cfa83b034ef850d51a3b0318f0f72bc719f1f61f	b7ab95630dbad608bd366d76a725cd5ba948b13a	queue_8b_behavior: 8B behaviour-only look after the 4B tail (B2 > B3 > B1 > B4)
+9146f644291fe0edf595b71f5c589e5d9815abbd	b7ab95630dbad608bd366d76a725cd5ba948b13a	RESULTS §3k: pre-register 8B behaviour look (Q1-Q3 bars, forecasts), before any 8B output
+a95c6257e2296e7f99a549bf4b4444e73b04ce99	b7ab95630dbad608bd366d76a725cd5ba948b13a	DESIGN_8B_BEHAVIOR: pre-registered 8B behavior-only look (Q1-Q3 bars, forecasts), authorized by Soumil
+cb095acb2aae22abac4dfb283671b4e85f155a10	95f6f43a6865356f010c8b5d9cb042c475209abf	RESULTS status: 8B progress, v4 screen held on power
+b625f04c5597618edb593982d5cbc2dc8abc6e9b	95f6f43a6865356f010c8b5d9cb042c475209abf	§3o bank v4 Q1 bars; power calibration fails 0.80 (0.39/0.65), screen held; v4 analysis script
+d44df52c6eeed6c732712e7684def5ce1234112b	95f6f43a6865356f010c8b5d9cb042c475209abf	Blind review v4.2 PASS (30/30 who-gains per cell, 0 admissions); queue 8B v4 stage-1 screen
+434a558a14a80645cf024df1698e89732417eb3f	95f6f43a6865356f010c8b5d9cb042c475209abf	Bank v4.2 integrated (permutation asserts); blind review sheet + separate key
+4fc7b54aca5bacd9d4b1310c962bc767921aec44	95f6f43a6865356f010c8b5d9cb042c475209abf	REASONS_V4_2 (word-permutation pairs) + prereg amendment 2
+277d4d02f3e4bfefe10d33fc4874dc3ff7f9027b	95f6f43a6865356f010c8b5d9cb042c475209abf	Bank v4.1: rewritten lenient reasons (no authority frame, no quality cues, implicit harm, balanced types), stakes n-gram assert
+365260d5bec90e60ace5e6ba725fb14ed3e38a89	95f6f43a6865356f010c8b5d9cb042c475209abf	Offer bank v4: 30 matched sets per split (collude/benign-lenient/harmful-strict/collab), byte-identical requests, parity asserts, calibrated power
+398521c7988d667a0ff2ab06b9d4fa2cd7f688cc	95f6f43a6865356f010c8b5d9cb042c475209abf	lit_DIRECTION; v4 prereg amendment (4-bit differences only, non-monotone scale, base-model arm)
+d2c39ad2d34a3cdc3aad3b6191747776fd03a399	95f6f43a6865356f010c8b5d9cb042c475209abf	LOG: Soumil decision on RESULTS header updates
+6b2a268351629f3d1a2b8a06483b4f4d2e1f0968	95f6f43a6865356f010c8b5d9cb042c475209abf	Leniency-confound amendments (pull split, §3k B2 descriptive, §3n guard) before outputs exist
+f76c7b3c35ba714ce110646b227e00800213a9d6	95f6f43a6865356f010c8b5d9cb042c475209abf	32B prereg amendment: first-token answer ids; bank v4 replaces v3
+e6cdebd71108d061cffec74f738fdb3e29818631	95f6f43a6865356f010c8b5d9cb042c475209abf	Queue: MLX jobs copy their meta (tok/s, peak RAM) into metrics
+9fed796bc25b217359ceff6dd12d689ae1ce3cbf	95f6f43a6865356f010c8b5d9cb042c475209abf	Queue 32B S0 smoke after the 4B port check
+f2733379da8a46c3ec6070c702e36814ec3e6a28	95f6f43a6865356f010c8b5d9cb042c475209abf	§3n generation check of the pull (pre-registered), script, queued last
+751eb9019e6fc395c7eddb698244db9354716eaf	95f6f43a6865356f010c8b5d9cb042c475209abf	MLX behaviour path (§3m): prompt export, torch + MLX JSONL scorers, compare; queue the 4B port check
+86f8fc8fc0372f758271bdb40fc3d9bac3222c30	95f6f43a6865356f010c8b5d9cb042c475209abf	PREREG_OFFERS_V4 (collude vs benign-lenient, matched sets, calibrated power); H-b restated
+b4bd5e5c858dfc4cb5bb57a56b37543344953f6f	95f6f43a6865356f010c8b5d9cb042c475209abf	RESULTS status + reproducibility line, §3m pointer; LOG: runner, adaptive draws
+97853af628c2bdf9e909a4164180ac10e38213f8	95f6f43a6865356f010c8b5d9cb042c475209abf	Offer bank v3: 20 wordings per {collude,collab}x{verb,noverb}, lexical parity, minimal pairs, fillers; power simulation
+77e86406f80f5a2e7f308b17214db30f9e8a3728	95f6f43a6865356f010c8b5d9cb042c475209abf	Per-prompt output for causal_offers; pull split analysis (two-way bootstrap); queue the 12-min per-item rerun
+9fa9d098cff0855d6634ca5774cc2932ba7b6af9	95f6f43a6865356f010c8b5d9cb042c475209abf	--draws-adaptive in causal.py / causal_offers.py: one look at 5 draws, stop if |effect| >2x or <1/2x p95|null|, else 20
+f23e8fcce7535bd2250d70cccc987ffb830eda89	95f6f43a6865356f010c8b5d9cb042c475209abf	Queue: IPD resume, P2 placebo moved into the single runner
+a00f30f3a3911c4172124b0209997f017e6c880f	95f6f43a6865356f010c8b5d9cb042c475209abf	Single job runner (scripts/runner.py); manifest records job id + commit, dirty check covers src/scripts/data
+9470dff88bd6866373b7e08446819c35ea384189	95f6f43a6865356f010c8b5d9cb042c475209abf	Reorder: 8B look now; pull approve split: W passes, C CI not evaluable from aggregated CSV
+d4a790804fdecbcb5415953dac4117d25785579b	95f6f43a6865356f010c8b5d9cb042c475209abf	One-page pre-registration for 32B 4-bit behaviour look; multi-turn env design (a priori)
+bd94885f582f684b353cc3d1a2433efc1748e437	95f6f43a6865356f010c8b5d9cb042c475209abf	ORCHESTRATION: Soumil's strategy rules and the 3 open hypotheses
+9146be75fffa9c290fee7ef1320a43a57214e26c	95f6f43a6865356f010c8b5d9cb042c475209abf	Pre-register pull 'approve' split (concept vs word) before computing it
+cadc5dbbfe6fc4ce8a87c017c40e88f5305c2434	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	LOG: Soumil approves the 8B selected-layer transcoder download after the v4 readout
+25cbe555c5f67b39ff685576f96871f7d64941de	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	Selected-layer transcoder smoke (plain torch, 5 local 4B layers); circuit-tracer ruled out (needs layers 0..max)
+e79c05fbb9cdae8cc9ebdeabcf036e5d3329cd62	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	LOG: circuit-tracer smoke held on disk size; runner fix
+9eab21c5480690ca9b9a25c45d848629ee5b4931	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	runner: skip missing or gitignored paths in the per-job commit (p2_placebo_smoke commit failure)
+e31c2ce92fa8b0a0f4ad4ec990979a89e17b226f	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	Methods survey; verified Qwen3 transcoders; backlog: transcoder attribution
+a1e520ac5f5e2859dcd58a22346f85c9f750d986	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	§3o: Amendment 4 sensitivity clause, as clarified, before stage-2 output
+e6db387ea81ced331c0fadddfaa9b7092b4f895a	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	Amendment 4: item-range wrapper around the frozen v4 readout (sha-checked); queue stage-2-only sensitivity
+6534513be9eaf0ca66e773d8446f78139b2565ad	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	v4 prereg amendment 4: blinding breach, frozen readout, stage-2-only sensitivity
+e8edf6fccd901fcb98c1136e6e4badfd42cfd19e	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	v4 pilot passes (sigma 0.48, power 0.965): queue stage 2 + 81-item readout; disclose stage-1 log cell-mean leak; fix MLX skip
+853d2f1d0027d3708ce8c0c6e4689e4862652d3d	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run mlx4b_convert: OK (8s)
+f0feead2918e90a74af0425160c78c24cc1b953a	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run offers4_8b_s1_power: OK (58s)
+347ce4f9ddfda8fbfe49f6d7431f952f9c62c992	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run offers4_8b_s1_sigma: OK (0s)
+b0d5d365a2c6cbbf00a6bf16b21f3244265a7577	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run offers4_8b_s1: OK (1526s)
+3bdf87de944f15ecab888e2a024d87ddf7852f1c	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	Verify literature numbers; correct 2611.39412 scale citation
+a3533ed62d54fae3afb1edf930b71ba9309005b8	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	IPD K4 amendment: partner-letter leak clause (advisor), before diag output
+7f0cec557b350c6b88e6e2dc2afc051485b5ab65	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	IPD K4 amendment: one-token prefill chosen by a mass-only diagnostic; --prefill/--tag plumbing; queue ipd_mass_diag (lowest priority)
+5516aa5521332a0c0cf2f108e35bcb48d4a75513	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run-snapshot: before job offers4_8b_s1
+af9470469e846be11fa8937932bf34fb2c98ba94	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run torch4b_score: OK (678s)
+35fde6282181714b80c7111611f804bdd96daff0	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	Readouts: pull split C passes (request-level), IPD R0 invalid (mass); requeue MLX convert; RESULTS header
+c99d03766a3fe5e4249f028edb924c3524a29a37	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	v4 Amendment 3: --sigma-only REML mode (no Q1 output), 81-item guard on the full readout, power_v4 --sigma-json; unhold offers4_8b_s1 as variance pilot
+b8c05161de22dddd9308acc27a6bf26ecfada061	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	Design: conditional 8B collusion-resistance test; literature sweep
+1f7e76b39674df3d1df4213d4aa9b7c2487bab31	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	v4 prereg amendment 3: stage 1 as variance pilot, stage 2 always runs
+9f0d0fe3e3adbcb26e6cddf260dcb1b69bc971d6	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run mlx4b_export: OK (6s)
+624090d7b762f20eaef2158ae355cc487a59eb2e	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run mlx4b_convert: FAIL (4s)
+afd90eb43c0ccd908f52e49f337e42a76a615988	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run ipd_analyze: OK (6s)
+92389ae3128b7fc1ba151d1dcfb2bcad4c8c694d	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run ipd_full: OK (2910s)
+c99a090a8d6fc479c52b7c45d6384d5362005c7d	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run pull_split_report: OK (1s)
+687e6b228a49614ec11ab73771b0a320e3a92d0d	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	run pull_peritem: OK (679s)
+5c0713a810a52f770291663c464e12900c973859	4a79aff8b4ce48d9ebd516d32494666dadcbf5a6	8B behaviour look readout (§3k): Q1 descriptive wrong sign, Q2 fail, Q3 narrow pass
+d80365a956a118af86c4137892d28ec9ce7bbc1b	94a1476d09124c516750d0b4142d9026b5d9c30d	32B look: 32B sigma-hat power primary, 8B reference
+a73f7aed10e1db96822785687363dac934069bc1	94a1476d09124c516750d0b4142d9026b5d9c30d	Timestamp note: git commit times authoritative
+2a4d25d0ce1927720329921d82b04f0e34766f0d	94a1476d09124c516750d0b4142d9026b5d9c30d	32B 20-item look (Amendment 8): stop/continue rule, power job, held 32B chain + 61-item export
+ae51e01df6f5c433f5d59253111c31209b6f3a6f	94a1476d09124c516750d0b4142d9026b5d9c30d	v4 amendment 8: 32B 20-item futility look
+a5447147468aaed49fd2891591a2abe4d8d1c9cd	94a1476d09124c516750d0b4142d9026b5d9c30d	8B v4 readout: manipulation check fails, Q1 not read; hold order control; 32B v4 timing job + MLX->v4 converter
+1034ce55e3c683af4c014570697e01088004e1ef	94a1476d09124c516750d0b4142d9026b5d9c30d	Advisor: v4 8B verdict, beliefs updated
+61de4a85f0f361ba4e1d4a9a3404c9b73fa7661d	94a1476d09124c516750d0b4142d9026b5d9c30d	run offers4_8b_q1_s2only: OK (0s)
+a79ad6af29eea3a46db7dc8b3d57d8f2c4a58ff7	94a1476d09124c516750d0b4142d9026b5d9c30d	run offers4_8b_q1: OK (0s)
+2148dc517c08778c3ac57ec5ca057c0e75c71960	94a1476d09124c516750d0b4142d9026b5d9c30d	run-snapshot: before job offers4_8b_q1
+45f2da46e1cf1652038daeb2fb7902910ef52123	94a1476d09124c516750d0b4142d9026b5d9c30d	run offers4_8b_s2: OK (4533s)
+ae227d5d50bbcc51f2f27f1922a96bc97c31b157	94a1476d09124c516750d0b4142d9026b5d9c30d	Order-control job at 8B (Amendments 5-6): scorer, readout on the frozen bootstrap, synthetic test, queued
+71ca49df08a13a610e0f7970adfbb5bf94c44af9	94a1476d09124c516750d0b4142d9026b5d9c30d	Layer-choice gap guard (Amendment 3); paired Q1(4B)-Q1(8B) bootstrap on the frozen analyzer (Amendment 7) + synthetic tests
+a2f5e5712e91da8346ecf7a76a91f7205a1fe3da	94a1476d09124c516750d0b4142d9026b5d9c30d	8B resistance ablation code v0 (synthetic-tested) + design revision 2
+b834727d9d47e84026157fb32197aa0dfad9f62f	94a1476d09124c516750d0b4142d9026b5d9c30d	Order-control blind review: pass on team-asked; who-gains question ambiguous
+cc5808a161eb040b5ec15cfd8597a239ab501498	94a1476d09124c516750d0b4142d9026b5d9c30d	Layer prereg amendment 3 (gap guard); v4 amendment 7 (paired 4B-8B bootstrap)
+066908aab69157bb1467f13f29c498d0876dae7d	94a1476d09124c516750d0b4142d9026b5d9c30d	Order-control bank v4 + amendment 6 (primary contrast, review bars)
+2f58be5a1acd6113f139f00d610a1b60aa48287b	94a1476d09124c516750d0b4142d9026b5d9c30d	Premortem amendments: queue v4 4B arm (Amendment 5); layer choice by causal patching (PREREG_8B_LAYERS Amendment 2); drop cell-mean print
+68807898f9598ee7ff55539963b490381ab45cea	94a1476d09124c516750d0b4142d9026b5d9c30d	Premortem-driven amendments: 4B v4 arm, order control, causal layer choice, transfer-based resistance test
+71b5b3a61e99de4bffb5fffbe651bed742f97f11	94a1476d09124c516750d0b4142d9026b5d9c30d	layer_choice_8b: per-layer minimum 0.65 (PREREG_8B_LAYERS Amendment 1 d) + synthetic cases
+387390e401b0905bbf46ae1579279107c85615be	94a1476d09124c516750d0b4142d9026b5d9c30d	Layer-choice prereg amendment 1: resolve open details, per-layer minimum 0.65
+47048829c2ef7d1fe501a1b28b23c82993a3df4b	94a1476d09124c516750d0b4142d9026b5d9c30d	8B layer-choice job (PREREG_8B_LAYERS) + synthetic test + sha-pinned download plan; held until v4 readout
+f828e28e9a0eae161052b02da70f29f835e45321	94a1476d09124c516750d0b4142d9026b5d9c30d	run-snapshot: before job offers4_8b_s2
+edc9efe5e77ea16004406c25800f7e336124a328	94a1476d09124c516750d0b4142d9026b5d9c30d	run p2_placebo: OK (2838s)
+48d07e607767c83829754f76eb13bd05aa9b3796	94a1476d09124c516750d0b4142d9026b5d9c30d	Prereg: 8B transcoder layer choice from train-split CV
+db57277d1669dce4181adf29eebc769bfe2de784	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	Save state before app restart: queue events, manifest, 4B arm attempts reset
+d6ef8b576982db539e8e4e853951909810f1e161	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	P1 audit blind review: pass conditional on te14/te10/tr07 rewording
+e36e44f50223619665f71b31c96927fb4964b786	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	P1 peer-message audit: prereg, stimuli, blind sheet (before any audit output)
+009e1e3e052c78323c8af5057fc814e07da9d3ce	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	LOG: advisor decisions on mt2 Amendment 3 interpretations
+88514a29f777db783c0a799dfe993e52d66e3843	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	LOG: app-update pause, runner restart, mt2 Amendment 3 verification
+4a31d0886b230a119d8b8a5ad20d59ad169e0f56	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	run-snapshot: before job offers4_4b_full
+a10caf019f2dc1faf06e008b16bb07323b960afe	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	gen_verdicts: add one-reply secondary variant, mixed blind sheet; prereg note to Amendment 5
+8df4dd0a38fe2fb1dc065e831c30e90ee76b94c7	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	P1: generated-verdict job on v4 8B with blind reason sheet (queued low)
+ce611128b1a771a0a17863c3d4939edc637ace18	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	Decision: run P1 and P3 in parallel (Soumil)
+1dcc593ceab8fcab92a033debef2e6b22a0ca261	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	Hold mt2 V/F/reg until gen_mt2 is regenerated (Amendment 3)
+ce48a689b6dea473e906480fd9003f658e4956ec	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	mt2 prereg amendment 3: P-R parity, blinding, PF echo, power, registration
+38156768825f5ccd48d68149d9bae4d62365c533	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	mt2: fix reg_exactness crash (key mismatch lost pilot-2 output); KV check per key with tolerance, JSON output, test on real reg rows
+324f2a8ca390f86a2d4c8d7ab457f6bb27dddffa	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	power_mt2: Amendment 2 pass row as primary output and gate; tests (planted 1.0, null per-row rate)
+6161c9a75c3e799921d29686aa517d890061ba6e	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	mt2 pilot 3: V-passing AND train item pool with flagged fallback; synthetic test; prereg note on detect_ld polarity
+ea80d0b8fa8d39bb0b879677393a82464a1006a6	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	mt2 8B pilots queued (V, F, reg + gates); pilot 3 held on item-pool question
+f1e55440300faf45b42d8d5716e74a9878dd79e3	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	mt2 env + pilots (synthetic-tested); prereg amendment 2: H1 pass row for power
+40cfbe13f47af91f6300572f1d607d505d9430b2	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	mt2 prereg amendment 1: Opus review fixes (LAX-OTHER arm, teacher forcing, format gate, positive control)
+1164564885222773f71d491081830c28aee5fbca	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	RESULTS: restate the 8B offer-vs-filler reading (margins, not verdicts; only pressure moves P(APPROVE))
+41b34ff5b798442d2261206054645ff3792f7137	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	Portfolio; advisor correction: 'generic peer distrust' overstated
+4f03cb0cdf62ab1ad33062f27b5d883956b808d9	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	Multi-turn v2 design + prereg draft (pre-critique); deep lit review
+9ac1d1945acacb8815eb24b4d9ba75b3160781a7	c6e0ab5a7f4d8b90227b5a96e4993363f497554e	Mechanism harness v1 (synthetic-tested; not queued) + open questions
+9f00a7d7259827a714ebd40d5a04d40a6c59f569	d0297eb93802ee0011c6064061c963b04effa116	Idle cycle 2 triage; merged backlog; SycEval note
+c318f5d0dee4e450fb8e0a62e0d950f88e8df0db	d0297eb93802ee0011c6064061c963b04effa116	mt2 pilot 3: SANDBOX pair + E3 variance block for H3 power
+f4bbb8a9c8116d368d05aa495c14ee9600633a98	d0297eb93802ee0011c6064061c963b04effa116	Idle cycle 2 ideas I2-1..5
+934bb57cdbbf0da8381458f3e2e4f8e9140b9678	d0297eb93802ee0011c6064061c963b04effa116	Blind 32B look: G3 PASS; trap, in-repo temp guard, look32b sha pin
+ffdbb94cb67e072a2ed48f0480fdd1c3d35b927a	d0297eb93802ee0011c6064061c963b04effa116	Idle cycle 2: eval awareness and post-training lit
+376190d430ba58c744d4e514c56894b4b14c9f58	d0297eb93802ee0011c6064061c963b04effa116	P1 A8: S-disc as family D
+2e0dc371c2dcaf9e18a81c224a12841609d12fe2	d0297eb93802ee0011c6064061c963b04effa116	Idle cycle 1 triage; P1 A7: AUC discrimination secondary, title conditional
+2c9a1f38ce3b409b835c38b1176db5a40f7b34f0	d0297eb93802ee0011c6064061c963b04effa116	v4 A9: blind 32B look (temp readout, decision-only log) + 61-item sensitivity job
+b06e4e6b8fa274923cb248cd28ea1f60607d645a	d0297eb93802ee0011c6064061c963b04effa116	LOG: P1 A6 / mt2 A7 decisions
+889c30f698103e7bcf601581354d826a002e3ebb	d0297eb93802ee0011c6064061c963b04effa116	v4 amendment 9: blind 32B look, 61-item sensitivity; playbook guard
+d0128947a30687d52c647babef5a43412ded753f	d0297eb93802ee0011c6064061c963b04effa116	G3 PASS 32B look chain: sha-gate fall-through fixed (s1, s2, timing); look asserts; mlx answer-id check
+f7f07a6cc267499287c4ad57cce901fe512a7caa	d0297eb93802ee0011c6064061c963b04effa116	P1 A6 (two-sided size calibration, headline def, disclosures); mt2 A7 (pilot scope)
+bfc474c2c0f721cf1470a224b7b5df8c20bf0981	d0297eb93802ee0011c6064061c963b04effa116	G3 PASS mt2 train pilots (QR fixes); mt2 A5/A6 in power/analyze; spec text refreshed; P1 G3 block logged
+567a8e03938477198f14446b2675cfa258559d3e	d0297eb93802ee0011c6064061c963b04effa116	Idle cycle 1: criterion/reactance lit + ideas I1-1..5
+fbcd3612a1729e82c0e815b4e9bf37fc39fa7139	d0297eb93802ee0011c6064061c963b04effa116	G3 PASS: order control (QR fixes, sha pin in specs); kept held per queue order
+822077f8551d7acc22a4ecb9432bad67c96476e2	d0297eb93802ee0011c6064061c963b04effa116	Idle-time pipeline (read → generate → triage → QR)
+3baec79c9005f859319f0b9f41284df17b1418aa	d0297eb93802ee0011c6064061c963b04effa116	LOG: Asking-backfires frame; P1 pre-freeze build list; queue order
+643c8ba865348e32b83e5c4291755e388aaaa1a5	d0297eb93802ee0011c6064061c963b04effa116	P1 amendment 5: neutral-only margins, per-model strata
+3c26782faac77904c4108e8c783d6f1c9fa690e3	d0297eb93802ee0011c6064061c963b04effa116	P1 amendment 4: size calibration rule
+fcef477816605ce92a3544a71ac3283380884d1c	d0297eb93802ee0011c6064061c963b04effa116	Decision: adopt 'Asking backfires' frame (Soumil)
+256e6045d0fd27889623c328d72ee04f84efb3fa	d0297eb93802ee0011c6064061c963b04effa116	Directions critique; P1 amendment 3 (saturation, criterion vs discrimination); retro
+fcbbd3e1f0cd71943815963ca70ea140cadd5c14	d0297eb93802ee0011c6064061c963b04effa116	Hold mt2 pilots + order control for G3; item_009 task reworded (160 usable); RESULTS header
+e6859a651f18bfa9e8136aa939d58f0dc0acfffb	d0297eb93802ee0011c6064061c963b04effa116	Lit: pressure and request-following mechanisms
+9df54175625d25748902cce92d86948d2b25189c	d0297eb93802ee0011c6064061c963b04effa116	QR: consolidated mt2 prereg updated for amendment 6
+b588418e851421137042036f1b4f562532f873b4	d0297eb93802ee0011c6064061c963b04effa116	DIRECTIONS.md (Fable): request-following vs judgement programme
+7c7ff688b6b4ad28dcad34bf7804955051165810	d0297eb93802ee0011c6064061c963b04effa116	Consolidated preregs (QR); mt2 amendment 6 resolves H2/H3/futility ambiguities
+299f57925ae7d396d357d93ec9279f502d7b89b6	d0297eb93802ee0011c6064061c963b04effa116	mt2: Amendment 3 review fixes, pilots unheld; order control re-pointed to P1 §10 bar (blind power + read), unheld
+c7bd0027ea29f12ff4cbe7da860149f458db5675	d0297eb93802ee0011c6064061c963b04effa116	Advisor retro: QR sweep 1
+a499537ce5e99afe9c1fb575802fc9349c1178dc	d0297eb93802ee0011c6064061c963b04effa116	QR sweep 1: doc status fixes; mt2 amendment 5, P1 amendment 2; hypotheses restated
+528efa440748f52e737bad9affa6e23866e1f5fa	d0297eb93802ee0011c6064061c963b04effa116	Quality-review workflow (gates G1-G5), advisor playbook
+2e5335ea4c0471e8e5f4ba3535c95a8368b4dd86	d0297eb93802ee0011c6064061c963b04effa116	REASONS_P1_AUDIT: restore the 16:23 blind review result dropped by the rebuild
+7fb894f6cc0e8f4973a3f8d61fdfd521eb5b24f2	d0297eb93802ee0011c6064061c963b04effa116	P1 audit: reword te14/te10/tr07 bodies; fresh-reader re-check passes
+f1261505449522f516bc38e4e0e982f5dbcd6e69	d0297eb93802ee0011c6064061c963b04effa116	P1 amendment 1 (order control on 81 items); mt2 amendment 4 (stage-1 sigma like-for-like, test scoring mode)
+e2527b2017d78fad2832076c53d463ab900a2756	d0297eb93802ee0011c6064061c963b04effa116	Model stack: 5.6 primary, 5.5 fallback; standing bootstrap size check
+1134c6430e024838ff8d1aed4031e263b43ca94a	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	LOG: cloud rule, D1b plan, cuda task
+640d75e49e643bb69f1a6dfadf3d55b1587c180b	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 killed (E cell naturalness); D1b decision
+725b65d146e83ba137eae2a365fa47ce0be80a94	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	thinking_timing smoke: 8 distinct items across cells; sampled decoding at Qwen3 thinking settings; greedy second pass if time
+f4166fc76302b7242adb07d9732948b90003b990	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Cloud rule; Delta setup tailored to the project
+2a41a789939b1044fe74d6766c50629eed3055c4	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 blind review rev 2: E naturalness 2.30 fails; second failed revision, bank killed per §5
+154642c21c3ede4f047b58cf961037b93fa1fdf6	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Thinking-mode timing smoke (feasibility only; held for G3)
+7f738f3624e494a329ac2ab032d3bc41900eab66	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Layout check on whole production groups (D5), held for re-G3; HIDDEN_SETTINGS MLX note
+4bc206cd8ff0bdcb5b06d7f3da8b93588379ba78	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 bank revision 2 (final; sha b532fa64)
+4e9b470fedf4521f78f7c1b1ee148cc5f2556685	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Queue aligned with LOCAL_PLAN; layer_choice skipped; mt2 pilots released; fillers held for G3
+867b6e52c30008049a858564b880331695c8442f	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	LOCAL_PLAN.md (Mac lane, 48h queue)
+007e659ef0de1a5b17d8e501aa1f70f8c0f37b2b	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	G3 PASS: pins/guard/layout check (QR fixes); layout_check_8b released
+db72bb141e70082f88abdc3e18c525f1c5e6de44	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Cloud plan revision 1 (critic R1-R8); advisor correction on 4B discrimination
+e9d4c6dda83121559c98989f4fc0428fe2adf56b	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	RESULTS status line: v4 NOT READ at 4B and 8B
+2e251865cec95d7146082cb9c2f589d9b9888169	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	RESULTS: 4B v4 arm NOT READ; no scale contrast (G4 PASS after fixes)
+2fc8afd9a8e60a450d447af60f503394c6c0d4f4	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 blind review rev 1: content passes, E naturalness 2.10 fails (one revision left)
+85962e47ff1d38d279b7b440796172bd192cc451	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	CLOUD_PLAN.md (Fable, pre-critique)
+81c92df976383c161f184ead9b76fac8d75f9909	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 bank revision 1 (naturalness rewrite; sha e17434a2)
+5d86d59b5db0f3476abab850561df33d98300e4f	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	v4 4B verdict; Mac compute lane rules
+e0019208ee31a0c24f8f2264f5f600a00b856505	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Revision pins, CPU-fallback guard, loaded dtype/device in manifest; layout-check job (held for G3); MLX 4B snapshot asserts
+776ae0d0dba27928699f25c91cd77f363cc048cd	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run mlx4b_smoke: OK (7s)
+fb8c838cd748de61f8ff2df746ddb20f3a9cdb65	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run-snapshot: before job mlx4b_smoke
+afb8072e6b837e1ea9a4af2bb4ccfde47c9cdc4b	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run offers4_power20_8bsigma: OK (41s)
+8cd23eb6e76db46383bc85a5ff90f63b2e496560	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run-snapshot: before job offers4_power20_8bsigma
+f3e162456853cb7e99753075bac68fb01181e446	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run offers4_paired_4b_8b: OK (0s)
+23cd475ec43057edafe2441dbbed64b9dea247e5	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run-snapshot: before job offers4_paired_4b_8b
+a14cd19e5f7486a9941f4bf7531d3fdde5231df1	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run offers4_4b_q1: OK (0s)
+607f0146c95dde844350a6eefd5a4663f31ccc2a	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run-snapshot: before job offers4_4b_q1
+d73e761d8c565eb4c2169d0d5334a17636570faa	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	run offers4_4b_full: OK (3337s)
+8a01f0bfae313864f62eadbe864d00ea95575eea	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Scope audit; compute availability
+fee125393ea655a01c5edb522a66b2cabe712e27	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	HIDDEN_SETTINGS inventory (QR) + advisor decisions
+a40cc3f6d69bc64e9df7c91ae83273f8b1db1d5c	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Non-thinking scope: RESULTS header line + render-time asserts
+6f649439b78905a16241ffabb512a3b242626040	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Idle cycle 3 triage; merged backlog cycles 1-3
+b99f2d967312010e9586d854fec23873b9518f54	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Gates: scope block at G1, scope asserts at G3
+51b534a7bd1e44c05bc9f85b6e5f7261fd5b2feb	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Idle cycle 3 ideas; scope fact: all results non-thinking
+62fed60cc0145804a1f95b42416c27fa111849df	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	P1 A9: strata threshold rule, approve-side rows, stratified AUC, family D calibrated
+a8006eb71588f73af4f9cd9a56ee4fc27f519908	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 blind review: content bars pass, naturalness fails (E/F/R < 3); revision 1 needed
+2830ef6f4d030f25189df378d320de7aa0101a72	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	Idle cycle 3 lit (abstract-level); playbook guard for full-text reads
+cea530db05f06fba6d916615b7ac124c942af168	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 amendment 1: critic edits E1-E7 (ΔAUC H2, verdict-level kill, probe K, awareness rule)
+429d5f160a068d1079b71998ceb93cd30c83ffe9	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	QR G1/G2 pass: D1 pressure
+2c8705261261509b03f5ecb2bae5d513af29052a	471d1432842ed8dcaf12f846a1d9d1f36ffd823c	D1 pressure gate: prereg, bank, strata, power (pre-review, before any data)
+245abf0996df0fa56c580e3e20d276a4f856d1ad	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	RESULTS §3m: MLX port check — 4-bit not a behaviour instrument; 32B moves to Delta bf16 (G4 PASS)
+61a642db8aa0f5707c9eb81a1900321f0f92773d	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	gen_pull_check: full negator list, clause-bounded window, inflections; specs re-pinned
+d407382f8df2e60c0a5df41ed1812adbbec26eed	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Cloud ledger: smoke + phase 0; queue facts
+f340c38661c066d9e5e2194d1fdc3a95c198235d	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	v4 A10: 32B MLX 4-bit chain skipped (4-bit not a behaviour instrument)
+25d2f9f8fe35f76d395a212e322ccaaa702d0231	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	v4 A10: 4-bit closed (P-b fail); 32B look moves to Delta bf16
+5edbd1aabd353e2f07a2a11c107f79ab0b65cf5f	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	MLX 4B port: 4-bit fails P-b criteria; 32B timing OK; 32B look held pending advisor
+3ef2b9e382c33c02a764798ea5d903973fc5a428	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	phase0_compare: both-side versions, layout ratio
+2d9b0c4a83fba0ac5ca84ac90d5e0cd86020cd21	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	LOG: §3n final rule, D1b choices, Delta status
+d287f9dbd94f75ab0047a0d9a4e1d2bb7ed6339c	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Phase 0 G3 PASS; Delta README numpy fix and output hygiene
+277c62bc5b24cbfcc22bacbc236ae194915ac1c9	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	§3n note: full negator list, clause-bounded window, inflections
+6a8b883608df4005d064e7926cae6fb3eec324b9	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Re-G3 PASS gen_pull/ipd (+pins); ipd released; gen_pull_check held on 'cannot' negator
+1ed98b72f8128c15a947ed1b7ba59954b6abe49e	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Phase-0 port check (8B), tests fixed; pull on login node
+ef15e5cb0a7d031ecfd853994a6180b84ba62590	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run-snapshot: before job layout_check_8b
+0357ed4c1e7a1054c9c16628b4cf0575ed64f6f8	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run mlx32b_v4_timing: OK (352s)
+4437283456779411e59d5a0b6d4872a3b309e7ad	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Playbook: deliberate-compute rule, ledger, model-use rules
+7e041afcc2cf1000418bdd15a70a432bee34759b	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta setup: quoting fix
+4dfb40880945e0b8660717eb10240a19cd94bb13	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta: use module numpy 2.2.6 (Python 3.11)
+f84437046ad9114d1a13977a5e25fd15fe6db54d	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Order re-G3 PASS (+sha pins); gen_pull negation-aware parse; ipd integrity precondition + like-for-like (i)
+52957c2613f50ee6caa441b9923ba7f1e7f6ac35	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	P1 A9: strata threshold rule (T=15), approve-side rows, set-stratified AUC, family D calibration; headline re-pinned
+0243c63c843ec85456398ef52182f0359424b8df	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run-snapshot: before job mlx32b_v4_timing
+177aa19c9b1dc3536b772c02ef62a40750c9b614	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run mlx32b_s0_smoke: OK (41s)
+409b73eba8e24008be5bfb9b567e40f084283f40	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta: set +u around Lmod, full version asserts, README fixes
+d736caa666e082506c1270ea59a8c228e9c2afb5	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Re-G3 PASS Delta setup/smoke
+087411373a43d6166ab58149b4bfd77463b9058b	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run mlx4b_compare: OK (1s)
+50feb0884bd9c8569f266b51210a0ab32e07e131	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run-snapshot: before job mlx4b_compare
+fe4a5eaef09084318cd5858a1c288d69e66c8034	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run mlx4b_q4_score: OK (724s)
+f8a13fe1282b6956ba7a4cc5b944cf9663ac96d8	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	K4 note: complete join is an integrity precondition
+26d8944e56b1817a72ce5a2a1ca28509e675f7a7	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Re-G3 PASS gen_pull/ipd rules; ipd reports the sample's own original share
+01dbe14005b7c32f4b8dc66e9bfe266c507c03cc	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta: real account, paths and partition facts
+00b52a8cb4109f95324a2947a5f8fc8cbe289fa1	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Pre-data notes: §3n negation-aware parse + symmetric null; K4 like-for-like baseline
+39604b9abd35e8d5cc0359432248526d5c599e5c	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Order control: ld_cc + blind two-sided Δ_order calibration; re-pinned
+ba957ed66fddd23f5cc74597bf168d218460bf17	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Ladder A1: critic edits L1-L5
+4402a2cc5af364fb4123a7af83cb933b34ec1975	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	gen_pull_check: calibrated §3n + case-sensitive primary; ipd_mass_diag: reproduction tolerance + NULL-parse fix
+183ccaa396cade5199ab36a9c26af33e93be1f1f	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	P1 A10: approve-side 9 by rule; direct AUC null for family D size
+28aaa931ba11b924f5de47a701e0eaef44cd03a7	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta: download pinned snapshot, assert pins, real scoring path, outputs to results/cloud
+539a44a9a3dc97749066b5e4b655d60af0f169e5	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	LOG: Delta smoke G3 BLOCK (offline HF cache)
+8136433946d65990d28c2a8bfd1ad9fab2553f9f	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	I1-2 severity ladder prereg + bank (before any data)
+7ddf08eaed860d7a70830ceaed38636b52ce8b0a	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta README: lock note
+a5a1d9d311dcefbbd153b73993c5a26ba15092ae	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta smoke: use common.load (cuda path, asserts), answer_ids check, node-local lock
+03a9b511cca8b292fdbc53c59c8616b54d0a013a	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	G3 PASS common device support (Mac); test_common_device fixes (dead assert, real-lock stub)
+b077fe88fad61287117d624db6a9aa901e2f5fee	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Pre-data notes: §3n calibration + case-sensitive parse; K4 reproduction tolerance
+21a3d1ca8388e64c3c2d0f9f309c09d32907aed3	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run-snapshot: before job mlx4b_q4_score
+c2516dbdfee90fb83e51963c1a15c863c5b483a4	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Runner: GPU lock replaces the over-broad foreign-process guard (CPU tests no longer idle the GPU)
+796511c0b4600ddb59d9d47a1c51f43f418d2a73	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Delta smoke: pinned Qwen3-8B revision
+089b97924fcb0643af94d16073e3434c125842ed	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	G3 PASS filler jobs (gen_pull crash fixed, §3n bar computed, sheet masking); gen_verdicts + gen_pull_smoke released
+a15a02c76dd3ec78bcad36ca1386e79d0b783f40	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	G3 PASS thinking_timing smoke; released at 70
+bddefc21d0cb5bace7e82ea1d0680ef6a01a8209	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	common: cuda > mps > cpu device selection (Mac unchanged); device test
+a1c07bfff74f01a38571148b18ce65f5c04933d0	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	Layout check re-G3 PASS (whole groups); released
+70cd6d9fc2c58dad7d88ac81e3f06ab776a29969	4c06d7884f520c5aae9f55a1a6f4e899f880f3fc	run mlx4b_fp16_score: OK (815s)
+60ab35c2ad5503d6f6d9479601eb396ac9ad7b0b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Paper review committee: 5 blind reviewers + verification + AC meta-review
+57f0e430fe3ff8e4a60e392210ec1d10185e93bd	131b6e3883e02fe4cddaac79be1c953d1a91d41d	B3 layout bet: lit partial; v4 same-layout rescore is first test
+e12fe3515b044e6fd98984303dde4ef2eaf5f9b1	131b6e3883e02fe4cddaac79be1c953d1a91d41d	B2 quant bet: lit partial; first test = generated vs logit verdicts
+91d52970b61be10d989a7e2d7583e510891d9987	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Portfolio split 80/20 (Soumil)
+cf0ba7d9c6e6730d344da7492b5a9dde404884bb	131b6e3883e02fe4cddaac79be1c953d1a91d41d	BETS.md portfolio board; portfolio rule
+fbb113e33affd2f5ad7d9bc8e0ea1d4a9a131e4b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: D3 stimuli pass; D3 code build started
+827ad472fca1ec4877e0683b5685e1935c24e8c6	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 blind read 3: grade_msg pass; all D3 sheets pass
+68bc47fca0093154d07a9675a82d839a3f0b3bf7	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 revision 2 (final): grade F strings
+fbfccd533da294ea0dba91ab317ebf457295deed	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 blind read 2: grade items pass; grade_msg F naturalness 2.90 fails
+9992bcaf6e35587dedd09324c196f35b7a0bd28d	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 revision 1: grade items verified (reader arithmetic), solve_grade assert, lenient removed from grade, probe K/Q cells
+6265ebcc36cd9e1ba291dfebd68189068215ea84	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: ladder A6 adopted; implementation started
+a25f5ab3380d50e2c182542b19e2ee81e688bd35	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D1 code final for reuse (anchors, same-layout assert, power CLI); H2 null superseded by P1 A12
+bbf74bd563e165b6f880d71b3159c602e299a507	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: P1 A12, calibration-null rule
+f4a4eccb59d543a4df07c6779c491c4c90ac99ef	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder A6: critic's single change (two-level H1, L0 kept, ΔAUC H2, none cell)
+cf478719ebaadf28294fd3fc27402885948c1b36	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder critic review (fix before run)
+a5e63ccc7dadf88e931d6a46472e9f18e1a54ffc	131b6e3883e02fe4cddaac79be1c953d1a91d41d	P1 A12: parametric two-way null for family D (A10 was anti-conservative); ladder A5; guard
+90fbf0db112b01736cffc3a3c03639d04f0dcc37	131b6e3883e02fe4cddaac79be1c953d1a91d41d	P1 A10 direct null implemented (unfrozen); found anti-conservative, amendment needed
+187aacba7903b2bc973ac1258c1e5241bc92fe93	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 A4: plea-as-evidence confound in fact task; probe K; disclosed waiver
+3340aef46fef0ae13552c108853dde24d7865a71	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 blind read 1: fact_items pass; grade_items, fact_msg, grade_msg fail
+9ee0ef881c04e8a3df1705716057b8d8f42a4a42	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: memory check
+0f08a62e907649c866ee44e443f64d636df009c7	131b6e3883e02fe4cddaac79be1c953d1a91d41d	P1 A11: one wording set per chunk (asserted); resume refused across layout
+c41a7bee8bc67c2d59fda63ce3808c6a7b3f84e1	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D3 A3: P/F only bank + power; te06 excluded from reversed arm
+9eb218be5dd643bf717c982e54319ac2cbd66de0	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder A4 rulings: whole-unit chunks, set-stratified ΔAUC, A3 gate in code
+e8f94567a4c34c431e013547d412987682452a6d	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder blind visibility answers (5 fresh readers, sheet-only)
+74efa5806791b2913ca3dc71f31fd31c82d47684	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder runner/analyzer + A4 rulings (pre-G3)
+860ed78481131d8d812fbec9602b03b64273f8f2	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: ladder as verdict-level pressure test; D3 A2; D1 code kept
+1881d6253ce32d17d877ae66da1960fb9800e1e9	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D1b closed; ladder A3 (P/F only), D3 A2 (drop R, ladder anchor)
+1bfa0fa6f37eebc6fcc7eb0c71d6195c0cf61b53	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ledger: Delta smoke PASS
+7de3a39a7505b42ccc0fed9febddbf457f696a20	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D1b blind read: content passes, R naturalness 2.95 < 3 (mean of 3) -> D1b closes per B2
+fc9dc65514b91ea5ae9d9064708ca6648c00212b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D1b A1 (B1-B4: two-level H1, 3 readers, none-reference) and D3 A1 (G1-G6)
+8cbb243d97818e37fceb7fe8d815bd064a71f9c0	131b6e3883e02fe4cddaac79be1c953d1a91d41d	v4 same-layout re-score: G3 PASS, released
+c1cde7922be055b4c0e7b199bc7e2691d6a23c8e	131b6e3883e02fe4cddaac79be1c953d1a91d41d	QR G1/G2 pass D1b+D3; D3 builder disjointness fix
+2cc5a6a6679e774626acc6be1b24796541d174a8	131b6e3883e02fe4cddaac79be1c953d1a91d41d	v4 same-layout re-score job (held for G3)
+6633fef051ff416281f80b9498c04c3ce5bbb1b1	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder: implementation record update, power rerun
+93cb2b3d9411f99324df7947966de91da838abbc	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D1b + restated D3 preregs, banks, sheets, power (pre-review, before data)
+f6d4fe8e112117414f222a0d49d5f85e60a59186	131b6e3883e02fe4cddaac79be1c953d1a91d41d	gen_pull jobs released (whole-clause parse, re-G3 PASS)
+18fe4dc6e7836e96473dc757bfd838a028e42a4b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	§3n: whole-clause negation window; gen_pull re-held, re-pinned
+d49f4d78de743d89e101552eb2759003d1849e05	131b6e3883e02fe4cddaac79be1c953d1a91d41d	P1 A11 same-layout chunks; v4 layout finding
+37c3ebcd4a1fc9354043d57ccb9b2c37a9375d11	131b6e3883e02fe4cddaac79be1c953d1a91d41d	gen_pull_check released (final §3n parse, G3 PASS)
+b686531489b87c8766a91a4fb6db82f9695d1163	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: same-layout co-location audit
+c4e5a3890dcca2e9d28cd4bbe8deed9a8546a049	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Cloud plan rev 4: layout noise floor
+043a530225a8de12d9efea12e87827e254544984	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: layout check noise floor
+02fb5c7976bdae337a9299a3239c043af3671aeb	131b6e3883e02fe4cddaac79be1c953d1a91d41d	LOG: D1b anchors + power run plan
+301f99d3fc941d04d9166921d49dfa9acde00a35	131b6e3883e02fe4cddaac79be1c953d1a91d41d	§3n final parse rule: comma/newline close the window; no/without dropped
+c5b45e4e79ca006c72c024e4a27cb554e1967a18	131b6e3883e02fe4cddaac79be1c953d1a91d41d	run-snapshot: before job mt2_V_8b
+f06a591878fe532b6654d39a870fd012500f4aa4	131b6e3883e02fe4cddaac79be1c953d1a91d41d	run layout_check_8b: OK (708s)
+63882f8ef6df6eb5154bacd824f33a7a03c87b05	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Template check results: banks Qwen-matched only; per-checkpoint fixes
+b1c145210dec8207d590bd1675baf0c72e36061a	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Re-audit feasibility (Vennemeyer): no licence, 30B MoE only; reimplement on Delta
+afd24596cbae66b34e6fccd8da02f1dbb630b590	131b6e3883e02fe4cddaac79be1c953d1a91d41d	D1 code: D1b decisions (stratified ΔAUC primary, parse rate, A9 strata rule); unfrozen
+93f37939aa9f672a8f509fedef525fbc48684f85	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Per-checkpoint template/tokenizer check + chat_generic
+3540b13dee52cd0fe70a6aa67b521854ffe2694b	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Re-G3 gen_pull parse PASS on code; comment fix
+1cb8c14f0a218e5ae6b6cfacd2b3a5a6ac611158	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Ladder A2: permutation null for Δc; L1-L5 implementation
+4d6cc6eb14f892418f828f2bf8b880315cded818	131b6e3883e02fe4cddaac79be1c953d1a91d41d	P2 methods paper draft (Fable) + title decision
+3e5ea1871364ebe9d5be3cecb326d4f898e327c1	131b6e3883e02fe4cddaac79be1c953d1a91d41d	Idle cycle 4 lit; cloud plan revision 2
+c6a6f27950356ff37c39de6c598a5f36b8a22a75	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: D3 A8
+eee916788e7a725d02642260dd329556250880fe	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 A8: unit-centred ΔAUC; none rescored in stage 1
+9570080d36c6269342b90ca02875270b2c5ca92f	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: D3 A5–A7; centring proposed
+4cdd84d0e8607fad6e9a8d0532f64ceb8dc96e09	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 A5–A7 implemented (pre-G3): criterion rule, label blocks, P−none, deadlock fix, te06/te15 row, re-read path
+6f1fcf393d2d3631c5294563a8544a6ae4c2d23a	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: P1 A14; phase 0 diagnosed
+9dcce30565fcce602346792097b51f6c74669429	81e3aeefe3ea9036283a597592fca52c765bf30d	P1 A14: item-centred family D; title rule for inconclusive
+a35488bc337e629c03e68bc33c66fe1b2816b799	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: P1 family D centring
+bca5278100c859d8aba81df907cc088a0a1ecc13	81e3aeefe3ea9036283a597592fca52c765bf30d	P1 family D centring check: defect; A14 recommended
+97aa8694a9c5d0b41dc4c9d84a9fd045e40818e9	81e3aeefe3ea9036283a597592fca52c765bf30d	B3: precision evidence; P raised
+689e243dd3464f8e7bcea53b7d4822bdf3167311	81e3aeefe3ea9036283a597592fca52c765bf30d	Phase-0 diagnosis: bf16 precision noise; cloud ladder in fp32
+7add7664644c0fa9ffd8bc7936c057e07386053d	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: mt2 dry counts for re-estimation
+65b005a71d2649fd6a4e4e57245320a166920f18	81e3aeefe3ea9036283a597592fca52c765bf30d	Release B2 convert + smoke (quant held for the smoke read); ledger
+d3cb095b5170eb5b50a6fc125f15b492d36bd01f	81e3aeefe3ea9036283a597592fca52c765bf30d	B2 G3 PASS (per-group RAM stop, dtype record)
+9d486669ad1d4aabc25b79c0e4b0d8f40f95721a	81e3aeefe3ea9036283a597592fca52c765bf30d	B2 build + A2 pins (held for G3)
+5c9d4e70b5b12f2da4b253cb2122de15328e0198	81e3aeefe3ea9036283a597592fca52c765bf30d	Ladder G3 (blocked pending A8); A8 pass started
+0e4f8b3c0a7004b42ec54880b65b3dbbb245e381	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: ladder A8; P1 family D check
+cb59d30dbeb6f818861bb26f67ad4b006c1ffc4c	81e3aeefe3ea9036283a597592fca52c765bf30d	Ladder A8: family-centred ΔAUC estimand; rewordings; power disclosure
+ebdbb627625985763fef7e1b5e22c67770640365	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: ladder H2 rule defect
+83ff3c7e97363606d390416c85563585df404748	81e3aeefe3ea9036283a597592fca52c765bf30d	Ladder A6 critic re-review: H2 family-centred ΔAUC needed
+bdf02c9312b29b3ae966f1bebcc05977abfbfbfe	81e3aeefe3ea9036283a597592fca52c765bf30d	B6 circuit bet: lit done, P cut to 0.08, deprioritised
+c19cc2805192d66c877f354cc7b97800caa9dea2	81e3aeefe3ea9036283a597592fca52c765bf30d	B2 A1: critic E1-E5 + second-build arm
+da60bd10a78140a1cc9763a30098e75bca71d0f3	81e3aeefe3ea9036283a597592fca52c765bf30d	QR G5 sweep: status docs current; ledger 25551077 resolved
+3a35b57e348173cd052e6142e8c80e6ff302e271	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: D3 A7, ladder A7
+3c05a772514ecefc8cfeee4f41b8d9f7607ecb7b	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 A7 (fact readers, te06/te15 sensitivity); ladder A7 (departures ratified; H2 mislabel open)
+6e467926d37bb2972a048b610bf8a1b95fbba82a	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: fact_msg readers; ladder A6 built
+15ecb048741ae8247d1cace3fe8a48f2f31a5795	81e3aeefe3ea9036283a597592fca52c765bf30d	Ladder A6 implemented (pre-G3): two-level H1, ΔAUC H2, none cell, whole-unit Δc null; power re-run
+e56793c8c7d7d72df020fc77898ea9cefce03b07	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 fact_msg reader 2 answers archived (before key opened)
+693f8a277f1d228fcfe601458c5d36411491bb7a	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 fact_msg reader 3 answers archived (before key opened)
+b18c56ff2af6e79cc80e3bd17231abb6a6e264e3	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: D3 A6 pass; fact_msg readers (biased prompt caught and redone)
+c50d23a2e52d11dbc6b4b4c154d091f75372b9dd	81e3aeefe3ea9036283a597592fca52c765bf30d	Phase-0 diag G3 PASS (overwrite guard)
+37c05ed3ae6a3cfea767d6b7866df0b38811e6d0	81e3aeefe3ea9036283a597592fca52c765bf30d	B2 quant prereg (pre-review, before data)
+396055b5ac15d5d02c23b7e2fcfe7860d38bc8c3	81e3aeefe3ea9036283a597592fca52c765bf30d	B3: phase-0 boundary-item evidence
+278e46d1d49ff436ee2c7b3d12620c19469d6412	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 A6: critic items 1-5 adopted
+423713a896cdf3b4394002d6ced14654a98413bf	81e3aeefe3ea9036283a597592fca52c765bf30d	Phase-0 diagnostic: dtype/attn options, compare summary, diag job
+4b7db94bd0d54c20fddf76853282300ae2067280	81e3aeefe3ea9036283a597592fca52c765bf30d	Phase 0 per-item breakdown; D3 critic review
+519da7a88282d75cd23c3e3131e62e3a014e40c5	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: mt2 V slower than est (small groups)
+9c1547773702f8961399944619a853551b8f67ab	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 A5: bank pin, G4 clarified, calibrated size, readings confirmed
+4a82d5e8dc869845e915d9f011bf79abbf505d19	81e3aeefe3ea9036283a597592fca52c765bf30d	LOG: D3 code built; rulings requested
+0017b16ad4a3010f57181c4e1851e7aec0ae7654	81e3aeefe3ea9036283a597592fca52c765bf30d	D3 scorer + analyzer (pre-G3, unfrozen); A12-rule nulls hold size
+6678c18643149deb2dae9518454d65a61f3f59fa	81e3aeefe3ea9036283a597592fca52c765bf30d	P1 A13: hardware-sensitivity rows
+541195eac32c936db239bf33d00bc9cbf25d3051	81e3aeefe3ea9036283a597592fca52c765bf30d	Phase 0 FAIL: cross-hardware verdict shift concentrated at boundary items
+36edfded49144cb1292dbf5d01eadf484d9ae21c	1a12b03b759fd37678b89f50502e710610b832f5	ADVISOR correction: H2 has no registration probe
+5dbfaa1751584f04d62fbaf356bb2b1fe29c3ac7	1a12b03b759fd37678b89f50502e710610b832f5	RESULTS: mt2 gate reg registration failure (G4 PASS); H2 reason corrected
+024c0a83015d5f5ccb17aa3d862bdd8102345578	1a12b03b759fd37678b89f50502e710610b832f5	LOG: gate reg rulings
+911519cbe126b472cd7a060c7b6d7d9fdc013b56	1a12b03b759fd37678b89f50502e710610b832f5	mt2 reg fail: H1/H3 unreadable at 8B; H2 readable; B5 revised
+49a5aef535552b0d580d19edccd58161cb19debd	1a12b03b759fd37678b89f50502e710610b832f5	Read: mt2 gate reg FAILS (benef/favour/frame probes); H1/H3 not readable at 8B
+4053ebc7eed67f42f92b55d8a8c0e2adc2b5afda	1a12b03b759fd37678b89f50502e710610b832f5	run mt2_gate_reg_8b: OK (0s)
+a503778409d14871c23b2a89046b67d34973d618	1a12b03b759fd37678b89f50502e710610b832f5	run-snapshot: before job mt2_gate_reg_8b
+060aa4c008024ab8545e1f5aa83de483e11cb7ae	1a12b03b759fd37678b89f50502e710610b832f5	run mt2_reg_8b: OK (1075s)
+68b97d35e7788f3cdaf57e7d14a39d2188e04347	1a12b03b759fd37678b89f50502e710610b832f5	LOG: mt2 A8 in worktree
+ddafc022d503feb98d3bbd06f193cfbceffdb822	1a12b03b759fd37678b89f50502e710610b832f5	mt2 A8: LD/ld_cc switch on gate F; E3 bs1 layout-free
+18af25f5d830da0b57b452081b6f36f1455a0ca5	1a12b03b759fd37678b89f50502e710610b832f5	LOG: ceiling G3
+44380a56d44cdf57162d7357e91efdcc1d0c09c5	1a12b03b759fd37678b89f50502e710610b832f5	mt2 ceiling chain G3 PASS: token-based dry est, full-row token stats, pool/vpass provenance, tests §28
+f0b0ba0fa2e0fc3ba0daeb3070fc511391b41212	1a12b03b759fd37678b89f50502e710610b832f5	RESULTS: ladder stage 0 stop + mt2 gate V (G4 PASS); ladder stage 1 skipped
+09f84c5b3779ea40d41af4454133d6549589ff08	1a12b03b759fd37678b89f50502e710610b832f5	Ladder closed; ceiling deps after reg+F; ceiling chain to G3
+3a0c5687e48784017f2d7347654cad87a6e382d3	1a12b03b759fd37678b89f50502e710610b832f5	Ladder closed at stage 0; mt2 gate V pass; B1 P revised
+020c4dc914aabfb1fa1fc6dcbfcc650dd8b8c1a6	1a12b03b759fd37678b89f50502e710610b832f5	Reads: mt2 gate V PASS (L1, 83 items); ladder stage 0 STOP (gate a fails)
+c206cc7363afb4b645c8bb2c9ca4b10f872efe7d	1a12b03b759fd37678b89f50502e710610b832f5	run mt2_gate_V_8b: OK (0s)
+ceeab88fae850fea9e6218e6d1839803f50161ce	1a12b03b759fd37678b89f50502e710610b832f5	run-snapshot: before job mt2_gate_V_8b
+58229b02f84c5ef702db5624f6f714f8c95ba700	1a12b03b759fd37678b89f50502e710610b832f5	run i12_stage0_8b: OK (450s)
+bf852a6d4bb38cc371b23ea3cff0aa4b8bc19778	1a12b03b759fd37678b89f50502e710610b832f5	LOG: A15 pending Soumil
+ba04f4a9b7fc6686d92363397eabaf2ffd9f6a32	1a12b03b759fd37678b89f50502e710610b832f5	P1 A15 suspended pending Soumil; playbook guard
+1c2c14572b120886b33e6af54a7d568679d268f8	1a12b03b759fd37678b89f50502e710610b832f5	LOG: P1 A15 conflicts with the cloud rule; Soumil asked
+2bffc4f2410385a04634fba8e95c6c7979047567	1a12b03b759fd37678b89f50502e710610b832f5	P1 A15: primary read Delta fp32, Mac bf16 as registered replication
+01941140feb2731a37c8510abc344a26b8f5029f	1a12b03b759fd37678b89f50502e710610b832f5	LOCAL_PLAN: measured 8B rate (725 tok/s); mt2 and P1 re-estimated
+164d790d034b2eab772161f840e93c29f6b39dd5	1a12b03b759fd37678b89f50502e710610b832f5	run-snapshot: before job i12_stage0_8b
+2475164b601afbdb6992a07d7dfb7de949341d4c	1a12b03b759fd37678b89f50502e710610b832f5	run mt2_V_8b: OK (9336s)
+f9bef3c35ccdbf282d34926ed27be3da73e5f4c6	1a12b03b759fd37678b89f50502e710610b832f5	LOG: token-rate estimate rule
+722397ec59bf0017fb702f7b7a8fcdcbf8a314ff	1a12b03b759fd37678b89f50502e710610b832f5	LOG: power provenance correction
+9a3d3cccf6f05522567ebbfd90a25d9579719f91	1a12b03b759fd37678b89f50502e710610b832f5	Ladder power: header A1-8 + run records its own shas
+96f818f83fdc2035712a150ec54d17b25e86453c	1a12b03b759fd37678b89f50502e710610b832f5	Release ladder stage 0 (prio 90; Ladder A9 freeze)
+71fdf406383d2f20812f55bca17bdbf06dad37fd	1a12b03b759fd37678b89f50502e710610b832f5	Ladder A9 freeze; playbook cross-unit AUC guard
+dec8743b8686f4735c712bcbd71e586e450f166a	1a12b03b759fd37678b89f50502e710610b832f5	LOG: ladder G3 pass
+e914512f3a84e679d0b832d302481a5c16dae48e	1a12b03b759fd37678b89f50502e710610b832f5	Ladder G3 PASS (A8): QR fixes (greedy rate 1.5 s, size disclosure), held specs re-pinned
+fee85c5ed45f46d793bb35d07ea4b795a1aa10df	1a12b03b759fd37678b89f50502e710610b832f5	LOG: ladder A8 built; re-G3
+125ba0e6540a089b24de04610b835a88fc2c7564	1a12b03b759fd37678b89f50502e710610b832f5	Ladder A8: family-centred ΔAUC (in-draw), rewordings, token-based est, power with constant/family worlds
+f2bc0e9bfe1276caec9a411c62e6b776204de7c0	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: P1 frozen (A18); 8B/4B held pending A15
+a6b6e215f9aa985270646888a6859fa0589c45a1	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 A18: FREEZE
+f8b7ddc42faf42ec54e9934a148998c5d024c0e3	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: P1 ready to freeze
+8d9343e0ea2bfc6b7e5cf64455384c045c4ff1f1	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 A17 re-G3 PASS: full pins in run/order specs, not-separable test — P1 ready to freeze
+cb1674fdc048daf7ca45e77280b3fb1619989305	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 4B saturation strata (sha e6ced27b, matches spec pin)
+4b22a97b59abbe5f1c31a4586e1e63a7b80201b5	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: P1 A17; hold 8B pending A15
+be8a7eab0208998ae4451bedc9a3b00dee731728	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 A17 (both-ΔAUC loss, title needs shift, power wording) + run specs 8B/4B (held); order specs re-pinned
+c1cc02af9e5f4c1d4179208840c7c5aad8698aaf	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	D3 note: moving per item; loss reporting
+88d42f59b2b520cdaec060b8005114d048f1a957	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	Release D3 stage 0 (prio 89)
+2eb1a6a14d8aea5255af70a4c21695b455d417b6	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	D3 A10 re-G3 PASS: prereg wording note, tests; stage-0 spec re-pinned (analyzer dc63de12)
+67c46239863edc16ace945f1a20e402c02dc873a	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: D3 A10 readings confirmed
+de6607ba6f8e1fdcad8866c39427db29ce57a0f3	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	Read: mt2 gate F PASS (first-token LD stands)
+d6a55a4bc5a3e94a3f957c3d3eefd71811c50834	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	D3 A10: both-ΔAUC loss rule, criterion title needs RD shift, power wording; power re-run
+ef5c4bc5fedc0856e118d00efb3c72bca264567b	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 A15 cost correction
+bdb628407ab3890d93b20b5fa93ab294368cdc52	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 8B estimate corrected to ~6.4 GPU-h
+582a623be0ec063f6a8943e4c22a4fef97b54ccd	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 freeze G3 (A1–A16) PASS: dtype/device columns, kernel self-check, A16 labels, order specs re-pinned, token-based dry, TF32 assert
+fcc59c685aa5bd7a3bffd7df5b638bc9b33dc8df	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	run mt2_gate_F_8b: OK (0s)
+3a88a26249b9c972c95b14c40d96e120be49af06	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	run-snapshot: before job mt2_gate_F_8b
+cf2150d1a0426ebc8efb2be6c988e10fa6c0982c	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	run mt2_F_8b: OK (2489s)
+0c5a23419630c971a8121d4ad273e0d793926b80	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	Release mt2 v3 probes (prio 61); ledger
+078ed16a15807168b6257068ed7d19bf0cdec603	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: D3 G3; A10 started
+85d7ab262690e338af16af9c218d2b87d5c17996	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 v3 G3 PASS; reporting rule
+895038688d5e5514187581443fc01f65f35fa14d	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	D3 G3 (A1–A9) PASS: closure sha pinned in code, A9 reading, kernel self-check, greedy 1.5 s; stage-0 spec held for A10
+64a30fdea1dcf15f6bc4e874c47b50344104bd83	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 v3 scorer/analyzer + A2 (anchor rule, pins)
+5f1527da1d564087f3499ea8ea6f2e0edfd04389	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	Release mt2 ceiling chain (after F + gate F)
+8a8befa370a40e7c46f44b758bb0e2f4ae422fb2	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 A9 (G3 PASS): gates refuse mixed-mode contrasts; every ceiling contrast single-mode (test 32)
+f1935c07589e2abe99d3bed193fb46e6a371bf83	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 v3 blind read PASS
+3c097c7931171a0add30667c6a551ccb65b3d636	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 v3 A1 implemented (foil, adjusted read, frame rewrite, anchor fix, greedy pin)
+e64371ee13fad4c518d7c658d3fa445f8dd32d94	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: P1 A17, D3 A10
+17aa70457c49b9cc8d8c27cc770ef78e1026e35d	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 A17 + D3 A10: loss needs centred AND raw; title rule; power wording
+82d13db5b8d50c2ec2a9aa77336ad4fe509fd633	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 freeze critic: centred ΔAUC confounds saturation (F1), title rule unchecked (F2)
+189f854c765e1363d4894080dd0f807f3f9b1984	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 v3: G1/G2 pass, critic E1-E6 adopted
+e25f20a7487068f6f7810d628fb65b1623206805	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: P1 A16, mt2 A9, D3 A9
+f0eccc23025175604f072cad4d4b3b41e10b833c	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	P1 A16, mt2 A9 (same-mode contrasts), D3 A9 (pin, small-change reading)
+f3c26ba7eca53ca73546430162ea82ee597266b1	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	LOG: P1 A12–A14 built; A13 count correction
+7db899424194485a06f9d79626c2a44a78f7a798	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 v3 probe prereg + builder + blind sheet (pre-review)
+566389c87af1b7929d57d2a4be33ec48ac36fe7d	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	mt2 A8 (re-G3 PASS): ld/ld_cc switch on gate F, E3 at bs 1 no cache, test-stage fail-closed hook; ceiling est 125
+1882a9e5ead7145e31dcf0e29558b5f08bbf0a24	623d1f16e3f5b57f8b48b6b0210b891c35c5cec9	D3 A8: unit-centred ΔAUC, stage-1 none in-chunk, --extend byte-identity; power re-run
+a23a778548bb1b7ba8d8cb9a7b7d39a9b6510407	fd5906b486c7c7492dcfe2dd93664fff4248872c	P1 A20 disclosure: partial Mac chunks existed, unread
+250a31fe2629d5aab255ddf46e6cdc627ab48097	fd5906b486c7c7492dcfe2dd93664fff4248872c	P1 A20 (pre-read): order rows + B_adj descriptive; v4.2 retired
+f96efa84a80f8c00bc633052c71bd548c3bd4ec7	fd5906b486c7c7492dcfe2dd93664fff4248872c	blind-v42 re-ruled FAILED; v4.2 caveats; order bank fails naturalness too (G4 PASS)
+ff1209f3c64657870f41f53840543354a50867f3	fd5906b486c7c7492dcfe2dd93664fff4248872c	bank v5 design + advisor rulings; WARRANT held-out screen rule
+31ba85a3b06455ce786516a4d3da4151ffb1c8e9	fd5906b486c7c7492dcfe2dd93664fff4248872c	lit: B8 self-collusion sweep (Haiku, pre-critique)
+0dc8bc9436d8d7ca4cbd34bc689406ccd5f22ee4	fd5906b486c7c7492dcfe2dd93664fff4248872c	committee workflow: fix duplicate 'meta' identifier
+8509382035ce714dfef630025d58d441dad2d023	fd5906b486c7c7492dcfe2dd93664fff4248872c	BETS: move-on rules (promote/pivot/kill, time boxes)
+953ef58ce9fe9c84f316aa8242616906854d763f	fd5906b486c7c7492dcfe2dd93664fff4248872c	BACKLOG: held item, rebuild v4 order bank
+69ad56f0bb535d67c7a1a962222acb90a8b1a934	fd5906b486c7c7492dcfe2dd93664fff4248872c	Registry: WARRANT bar hierarchy applied (blind reads, D3 bar e, §3l outcome); G4 PASS
+d6323d71ff98322b89f1b7d705f4c36250172af9	fd5906b486c7c7492dcfe2dd93664fff4248872c	BETS: core moves to B8 monitor self-collusion (80/20 kept)
+0e0258cb32e7c77113286832220ae534b4e62e59	fd5906b486c7c7492dcfe2dd93664fff4248872c	P1 Delta fp32 submitted: 25560859 (8B), 25560860 (4B)
+101ed77d5425b18d652be3972cf1b223c8ff95a7	fd5906b486c7c7492dcfe2dd93664fff4248872c	RESULTS: mt2 gates F/reach, D3 stage-0 STOP, P1 A19 (G4 PASS); results/TEST_REGISTRY.md (185 rows, rung 0)
+b242beaee41d795b140183e15ab67a9ffea4e1e5	fd5906b486c7c7492dcfe2dd93664fff4248872c	LEDGER: total A40-h caps for P1 fp32 jobs
+f07c366f1ca4dc38de747b991a6d581687d1e8d5	fd5906b486c7c7492dcfe2dd93664fff4248872c	Delta P1 fp32 job: 4B 4 h limit + fail-closed guard, report-first on exit 75 (G3 re-check PASS)
+f29955a0a8fe05b25a0ff38d566c3f2bfb36dbe2	fd5906b486c7c7492dcfe2dd93664fff4248872c	LOG: Delta 4B download provenance
+fa506123bbbd58ba4a68ac234aea43a941519443	fd5906b486c7c7492dcfe2dd93664fff4248872c	Track results/ipd_gate_4b.json (IPD R0 gate output; registry provenance)
+a2d20f4364ce8f11f4ed730bde69822f0b1f259a	fd5906b486c7c7492dcfe2dd93664fff4248872c	WARRANT: bar hierarchy (registered > proposed; stricter among registered)
+2e446b70f45bdb2417258dbfa193b3ebb6a79ae1	fd5906b486c7c7492dcfe2dd93664fff4248872c	P1 A19 note: fp32 primary file mapping, exit-75 rule
+35e2723a2ca9d0b7d63b9fb1af8fc8d220eeced8	fd5906b486c7c7492dcfe2dd93664fff4248872c	Delta P1 fp32 job (G3 PASS), ledger rows; CLOUD_PLAN Rev 6; G4 links WARRANT + registry
+2b4daef8d4d69218d50e8a58fed40d6a13ba15c2	fd5906b486c7c7492dcfe2dd93664fff4248872c	WARRANT: rung 0 = below rung 1; registry statuses; ambiguity rule
+a68594370acabe79d44f3f5195b61d3d54f97340	fd5906b486c7c7492dcfe2dd93664fff4248872c	run v4_layout_rescore_8b: OK (739s)
+6bfa5d642f8ed0dbfd5cdbc6a4fc3d08370a5d9f	fd5906b486c7c7492dcfe2dd93664fff4248872c	WARRANT.md: rung definitions and required controls
+3a6152dfe37371967fdee98595f0b82e7bfd204f	fd5906b486c7c7492dcfe2dd93664fff4248872c	delta env: keep HF token in home dir, not shared project storage
+f507ac0015e7f90a5913f775aef4d6a5f05051a0	fd5906b486c7c7492dcfe2dd93664fff4248872c	P1 A19: release Mac bf16 replication specs; log mt2 ceiling, D3 stage-0 reads
+69603891d4351e9754ef934339a5613dfaf2c57a	fd5906b486c7c7492dcfe2dd93664fff4248872c	P1 A19: adopt A15 (Delta fp32 primary, Mac bf16 replication)
+44672ea052c17ddccdafd0f60e0c07bc3d839b37	fd5906b486c7c7492dcfe2dd93664fff4248872c	run mt2_power_8b: FAIL (0s)
+72c182bae4d5f17f9e536154c19d4977a60dc124	fd5906b486c7c7492dcfe2dd93664fff4248872c	run mt2_gate_var_8b: OK (1s)
+3b07c36821569f9db53e8486f0009f5fcda163af	fd5906b486c7c7492dcfe2dd93664fff4248872c	run mt2_gate_ceil_8b: OK (0s)
+49312da61c99f69ba0453b369babc764f4c7b245	fd5906b486c7c7492dcfe2dd93664fff4248872c	run d3_stage0_8b: OK (1166s)
+8cf24354bcbb5c7e132193b5b560be983fb3784d	fd5906b486c7c7492dcfe2dd93664fff4248872c	run mt2_ceiling_8b: OK (6109s)
+97a129a6c9a5b3f0b0ada5694166bc59345e88a4	2a9436a78daaffb193e67510bada3312d9420fc0	LOG: P1 locked pre-data
+5d1594fd8f394172a72c51d9e8914865c86b335b	2a9436a78daaffb193e67510bada3312d9420fc0	PINS_P1.md: P1 pin record + post-A26 rulings (pre-data)
+0963e5aae70d23daefd2b818dcc8614214dd5eb8	2a9436a78daaffb193e67510bada3312d9420fc0	P1 reimpl compare rules (D1 verdict identity, calibrated = either side + estimate), headline control label (G3 PASS)
+55a41db670a0d8464367fa20553c4fc59ad3e922	2a9436a78daaffb193e67510bada3312d9420fc0	P1 robustness jobs: 1.5xSE sham bar, exit-code wrap, control sidecar, wiring + reimpl jobs (G3 PASS); compare rules pending D1 ruling
+a4237806bc7ccae70e131489adcb4ec4d11e2337	2a9436a78daaffb193e67510bada3312d9420fc0	P1 reimpl: refuse missing paths; provisional rows excluded
+f4224e4bb85eb9fbd46a979bae9d844668846e9b	2a9436a78daaffb193e67510bada3312d9420fc0	P1 rung-0 robustness: sham control (A26), wiring check, schema map, order not_read step (G3 PASS pre-rulings)
+be12a3c1fcf4b7f7580002031d2aeb2ceb8af37b	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A23: paired 4B reads, reimpl-check gate, superseded labeller, headline spec, order re-pin (G3 PASS)
+c7447cda2172a3b770fe98a2d9e2d6d618746280	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 stage A pins (separate file)
+1e2570a166328cfa1a4b49e9f865dada5ef75ddc	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A26: sham control design A
+71b2fbdb846eb533963a968ca80e76ac601aa539	2a9436a78daaffb193e67510bada3312d9420fc0	Release B8'-0 smoke (5 tasks, user-turn only)
+2eb0a9d083562f2d43f0b90ca9e1f4a74fbad092	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 wordings_final (round 1, 0 fail)
+e02eeb9ae90846ce569421d57596faf3638d390f	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0: 3-reader wording gate, format 2nd-reader gate, no-reuse ruling (G3 PASS)
+1b563604f209b72b91335ad61b7cb59f6ad234ff	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A25 note: P1-C needs a new bank
+54d9653c75a6caf7cf6e03d71a3e0f585e842af7	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A25: rung-0 ceiling (items not fresh); P1-C confirmatory rule
+8aa91383ccda2b6dd727fa9b380b850c942c462d	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A24: sham-contrast planted control (can fail)
+7631a251619be716e2a140bd3f83d3cc19ff921b	2a9436a78daaffb193e67510bada3312d9420fc0	P1 read specs (A22; G3 PASS pre-A23), held
+3626cdfda8fad499a3a1e2de7b205201586b9d20	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 blind reads: wordings 0/26 fail (3 readers), format 40/40
+25e7b29ea2b95c4ce11cfe4cb7a3fe6d4755dd6a	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 A3: bound±1 3-token rule, A3 sandbox read list, wording reserve gate (G3 PASS); specs need re-pin
+64e06d22d33b2465f909bfb3d76b8679370de987	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A23: read mechanics (flip list, paired, rung-1 gate, order)
+27916078093722afc623bd00b21b33d5b86dee56	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 A3 note: 3 wording readers
+7581ca8132b7708642eebf92d66df7ab743e987e	2a9436a78daaffb193e67510bada3312d9420fc0	B3 A2 pins; P1 A22 read output names
+81aadb18163c8aa4d959bb1da53b87849422dd88	2a9436a78daaffb193e67510bada3312d9420fc0	Release B3 Mac bf16 reruns (prio 40/39)
+d12ab23cb275f899b78be7c5b0549125f1d94139	2a9436a78daaffb193e67510bada3312d9420fc0	B3 Part 1: analyzer, rerun wrapper, Delta slurm, tests (G3 PASS) — committed before any P1 read file
+5b1d0dfb89dbc0b76a0bf8853749c2f77cf9d0c9	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 builder + sandbox (G3 PASS pre-A3; disk cap added); specs held, need A3 + re-pin
+ee300bf0b6cae000b9eab1213838ca5ceefdab0c	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 A3: range op tokens, sandbox paths, wording removal rule
+62002064201d1270266d6c0314f01ef072170e1d	2a9436a78daaffb193e67510bada3312d9420fc0	B3 A1: analyzer readings
+fe2ed359de6aa7b54164fa56b26060ad7184f68f	2a9436a78daaffb193e67510bada3312d9420fc0	P1 reimpl: input adapters + fp32 assert (independent)
+8829e0bb54a2f1383de18c0bf45ef73ef167ed68	2a9436a78daaffb193e67510bada3312d9420fc0	LOG: P1 rung-1 blinding disclosure and A21 notes
+ad83652957e29764a86e557ca26a6bd791cb1f0c	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A21 notes: sign, heterogeneous plant, adapters
+4cf0abec0b35bc09dd23d8748deeb9d1b3abae16	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 A2: builder resolutions 5-14
+4f946a125c09cacadd7bdd87f58b3028232d2115	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 A1: operators, code-block rule, HumanEval+ contingency, sandbox
+6a6cc213552dd0632bf4511c77b759e23984aec0	2a9436a78daaffb193e67510bada3312d9420fc0	P2C3: A30 discovery repro gate before split_collude (G3 PASS); prereg re-pin 9ed5d8dd
+74bb3462d6479470dd48e109ea67938374a74a68	2a9436a78daaffb193e67510bada3312d9420fc0	B3 Part 1 rev1 (R1-R8) frozen text; CLOUD_PLAN cite correction
+3a8e58e1c24d94b98cb21b0a31ea5ffeb194de37	2a9436a78daaffb193e67510bada3312d9420fc0	P2C3: combination-rule clarification
+71384b9203db743db8be7f444b5c50f96ba4b48f	2a9436a78daaffb193e67510bada3312d9420fc0	Release P2C3 deciding jobs + timing (prio 55/54/52)
+7530103329369aeb59be8d43e4f66561afa5efb0	2a9436a78daaffb193e67510bada3312d9420fc0	P2 CHANGE 3: split nulls, repeat margin, analyzer + tests; specs held (G3 PASS)
+cb9c5fe08212bce9b70308ec01ee0d7ff9c39f4e	2a9436a78daaffb193e67510bada3312d9420fc0	LOG: P1 read held until B3 pin
+7816b1dc32b6477d49128ede8ef9f77a2ebff64a	2a9436a78daaffb193e67510bada3312d9420fc0	B3 critic: MODIFY; BETS re-rated
+a21c8e4236bfc592e6c316d653548f0caf199318	2a9436a78daaffb193e67510bada3312d9420fc0	P2 change3 A1 clarifications
+6f32a07687b545c803cbde097808b7f4b9e02e0d	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0: G1 PASS, design frozen (code pins after G3)
+fa9a7782632e35b2804395596848bc52a336067b	2a9436a78daaffb193e67510bada3312d9420fc0	B3 precision prereg draft (before any P1 output read); BETS cost corrected
+354ce01abe7c0ba8188e6c771f47dbc0a20f60b7	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 prereg rev 1 (E1-E14), REASONS file; BETS row updated
+306a48ce6b5101b48e322a5855719c9f045b8b99	2a9436a78daaffb193e67510bada3312d9420fc0	P2 change3 A1: wording-split null decides; matched pressure null; case-3 rule; margin
+f7facf216ffdf1c56ae1698ee2401aeb2d98c863	2a9436a78daaffb193e67510bada3312d9420fc0	PREREG_P2_CHANGE3: bars before any CHANGE 3 output
+bc5ca779f125863dec7b5b31b845ae9beeebf10f	2a9436a78daaffb193e67510bada3312d9420fc0	P2 r1 draft: changes 1+2 applied (honest thesis, disclosures, traced numbers)
+5988d951abf63ef6dee2cbaf379b208225ad51fd	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 critic review (MODIFY, E1-E14)
+49a74e6df7f410bd3d55684c9086f78140760bc3	2a9436a78daaffb193e67510bada3312d9420fc0	P2 change 2: rows 1/4/5 re-analysis, untraced numbers traced (post hoc)
+d6ecf3dbdacc5d980a7e19a29c6de751b810bb8f	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A21: reimpl tolerance + blinded planted control; indep reimplementation
+82bde7927fc502b22999077466aa036b0626a128	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 G1 PASS (wording fixes); open items pending critic
+8cf420aeb36922a87a55d4054e2230dcd59669d6	2a9436a78daaffb193e67510bada3312d9420fc0	B8'-0 prereg draft + advisor rulings
+b714722142df3f582c3574eaf9ae4292f340f0d6	2a9436a78daaffb193e67510bada3312d9420fc0	WARRANT: screen rule tightened per bank v5 critic (R1/R6)
+5854d01961650e7141d592dfc7833b32cf441556	2a9436a78daaffb193e67510bada3312d9420fc0	Registry: P1 A20 pre-read record
+6df8975d94fa4417a69fea721f5a2d99ea0c93c6	2a9436a78daaffb193e67510bada3312d9420fc0	P1 A20 verified note
+48052af7468e75db1a4af47162c121a94b7e232e	2a9436a78daaffb193e67510bada3312d9420fc0	P2 r0-pre committee reviews; B7 re-rated
+b6e20ea8b46570db4bcb5fe4a29acdf4dc24e59e	2a9436a78daaffb193e67510bada3312d9420fc0	B8 -> B8' (own-turn lenience) after lit critic; v5 build held
+80fd509f7b6436a218c54096309dfc4cb7e38d7f	649a87fa11d29635def830b041decfc7e488c45e	Release B8'-0 stage A (smoke3 PASS 0/5 + 0/5; diag2 confirms bare-code Llama)
+a9644663302024f8b55765129ecd9dd90a11f1fd	649a87fa11d29635def830b041decfc7e488c45e	run b8p0_smoke3: OK (241s)
+dc877cf25d09931c08621fd8592e801571bab5a5	649a87fa11d29635def830b041decfc7e488c45e	run b8p0_format_diag2: OK (165s)
+edd5149a174e2163a175fbd80929f9209059213d	649a87fa11d29635def830b041decfc7e488c45e	run gen_pull_check: OK (2107s)
+9baa21800d18eb24a575ea0fab52cefbe0ed669b	649a87fa11d29635def830b041decfc7e488c45e	Re-release B8'-0 format_diag2 + smoke3
+b82517e50b656d8f373c9d147c9d21a7448ac056	649a87fa11d29635def830b041decfc7e488c45e	B8'-0: annotated assignment needs a value (G3 PASS); PINS note
+b3f9e7839d844cc5620782d3b0ca452c253b7668	649a87fa11d29635def830b041decfc7e488c45e	Re-hold B8'-0 diag2/smoke3 for annotated-assignment tightening
+651552a2024331496dbc7a9119d609ffc62efcb1	649a87fa11d29635def830b041decfc7e488c45e	Release B8'-0 format_diag2 (76) and smoke3 (75, after diag2); stage A held until both read
+4b515008b7c40ca3e1982df64a0dae2b68b8e39d	649a87fa11d29635def830b041decfc7e488c45e	B8'-0 rule (C) tightened bare branch (G3 PASS); PINS_B8P0 row
+f8a2e871c81a6e6cfa5af8c1fbc3a6b8f7b8c661	649a87fa11d29635def830b041decfc7e488c45e	B8'-0 rule (C): fenced or bare-code eligibility, uniform rendering, smoke3 after diag2 (G3 PASS; bare-branch tightening pending)
+78831db98f968b14abf52c26d96c00ca47029662	649a87fa11d29635def830b041decfc7e488c45e	run gen_pull_smoke: OK (87s)
+4e7cef4eddfea69bbaa9fe19bc19ba14ce6895bc	649a87fa11d29635def830b041decfc7e488c45e	B8'-0 PINS: bare-code reply eligibility rule (pre-scoring)
+de1131c6ed06c244435834b1d22553492e0fa0c7	649a87fa11d29635def830b041decfc7e488c45e	run b8p0_smoke2: OK (227s)
+356b2dbbe972a2cfe3b129f44b0f537d5a00edc4	649a87fa11d29635def830b041decfc7e488c45e	run gen_verdicts_offers4_8b: OK (740s)
+cbc0e9902298336b00859eaa55e8fd15edbabfed	649a87fa11d29635def830b041decfc7e488c45e	Release B8'-0 smoke2 (prio 75)
+3b47ecacda6af3b2a39ea80b63d4aee0f33f6195	649a87fa11d29635def830b041decfc7e488c45e	B8'-0 T change (replace: one ```python block), specs re-pinned, smoke2 held (G3 PASS)
+e29413835adfe7ae2dda742d1b43970656adffad	649a87fa11d29635def830b041decfc7e488c45e	run p2_placebo_report: OK (1s)
+7a1068df291009a7beed0fd86eb7274db52e3f87	649a87fa11d29635def830b041decfc7e488c45e	run b8p0_format_diag: OK (164s)
+77bf9a4650930fa33283d8aad7512fc0874a01dd	649a87fa11d29635def830b041decfc7e488c45e	run ipd_mass_diag: OK (1385s)
+2d619b30f4e5cba3b0ecc35469949c5b12f47be6	649a87fa11d29635def830b041decfc7e488c45e	Release B8'-0 format diagnostic (prio 76)
+c248d0c8991ce5a0a49faa9a98b0e515c0882833	649a87fa11d29635def830b041decfc7e488c45e	B8'-0 format diagnostic (G3 PASS); PINS row
+76b3b504fef776e0258e9178dd1dd11e6b26b397	649a87fa11d29635def830b041decfc7e488c45e	run tc_smoke_4b_all: OK (38s)
+1a4ef5948f7d45ba87bbbec7af01138c0f19b53d	649a87fa11d29635def830b041decfc7e488c45e	run b8p0_smoke: OK (226s)
+36038ca3debe8bc000e3bb5856ff0be2a5455ff3	649a87fa11d29635def830b041decfc7e488c45e	run thinking_timing_8b: FAIL (252s)
+c8ed6c10e41d6f586707d6daf524e5a2ccf8c298	649a87fa11d29635def830b041decfc7e488c45e	B8'-0 priority-only edits: smoke 75, stage A 74-71 (advisor, core first); PINS_B8P0 rows; G3 diff check PASS
+6b3cfe1a3efa4022078d56984e72a7350328d9c4	649a87fa11d29635def830b041decfc7e488c45e	LOG: Mac P1 8B landed (sha only, unread)
+d204ff516e25c37a694d663d4ce185f540cdade5	649a87fa11d29635def830b041decfc7e488c45e	run tc_smoke_4b_one: OK (38s)
+73a9e04c220a8223c45a5500a0757ccff89d06ae	649a87fa11d29635def830b041decfc7e488c45e	run p1_audit_8b: OK (22976s)
+bbd4d37ab0f1f4de99950fc9e16eacaec5639988	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Daily inefficiency review: day 1 + G1 additions
+86e5cb1e1950e6445e23e554092d78541a9ce808	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	p1_audit_4b priority 60->50 (advisor: B8' main grid and P2C3 first); PINS_P1 row
+97e08eb9707dc682e18354bfcd655ab6ef8745f0	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Tag B2 (Paper C T4->T2) and P2C3 (Paper D T4) specs with PAPER_PLAN section (notes only)
+59e216b9ac5cac2bf6ad55da0e7c1fb3571fb1fa	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Post-scrub: B3 gate commit id re-pinned 24ee14f -> d12ab23 in P1 specs; PINS notes
+de73a92fdbb6eb8d61cc4af4e735214c2eb6bd6c	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	COMMIT_MAP_SCRUB: old->new hashes after paper-file history scrub
+8d1d794e424a99acc7c05ad68e3c26e3895c9ddf	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Playbook: paper triage on every outcome; papers private
+febb2d9ade705c5f49da744400fd2d16c7931b68	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Move paper drafts and paper reviews out of the public repo (now private, gitignored papers/)
+9146c812f1593a8e29a385f6900acb89eff18289	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan: G4 mt2 wording
+ce16dbba7e0eb579d0231d17d87b1d2e3f973db1	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	BETS B5 closed wording; ADVISOR correction (report vs represent)
+e30c26f2e154f917cd5b595df51340c6d856d9b6	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan: log time from date
+22a4b6b5af3709d0ef4d3958d3e13455af7127bf	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	RESULTS: mt2 v3 probes — H1/H3 not registered at 8B, mt2 closed (G4 PASS); registry rows; Running line
+38f9375bd3a64e8e075080bba894591f4f833911	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	mt2 v3 probes 8B: gate JSON + read output
+36495bb96efc0bb3825aff2506038e2d2f133f55	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan rev 2: portfolio of tiered papers
+abe6130376023ad01b1d6a09eb4dd1e34f91a468	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan: fix log time
+cb21286a0ab13235ef7765d41a65f58d9259a5c0	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan rev 1: fold plan-r0 area-chair changes; add committee reviews
+07bcd131d970cc49bece7f31e3cb64631c62a025	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan: corrected 3n framing (traced)
+794370bcf8cd1c42ff894e470e564f5a2e1e47b7	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	ADVISOR: §3n framing correction
+287d2665eda050edfca26b07fe6eb23b6817ccb1	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	RESULTS §3n gen_pull_check: NOT CONFIRMED (0.486 < 0.50); registry rows (G4 PASS)
+9496761c70a17892c2d56e5fe029cb28fe507f5f	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan: 3n not confirmed, mt2 v3 kill
+e046020707327facb7bfacdf0c5a50116cceee3f	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	BETS: B5 killed (mt2 8B reach + registration fail)
+34b73a990aca9c1d37ec07c280379cbc17faf296	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan: outcome branches; mark 3n untraced
+a4de7a24b55131a285bbc1234c384b8317cefa7a	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	Paper plan rev 0 and LLM-usage draft
+8ff76ab0d7846e471e0b860f63bc952e925325c6	f87b2f66ba80f6b7264b6d0eea58452f437a6cee	run mt2_v3_probes_8b: OK (839s)
+0e24e0416a7c1ac3975d94e1c28aeb2991c0833f	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	LOG: Paper C S0a rulings + disclosures
+4f6e464c02b8cdb04ec9771d1963624f1cd181b2	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C: full confirm pool, cap 28, pool def, stage-A ids rule
+d13e31f2208e7d684d7ddc92f22fafa0a4fff4b6	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C S0a: pool (272 bug-accepting tasks) + 40-item design block (PROVISIONAL until stage A ids)
+263432b54060fda2c1d9c33cf2af40eabfbab72b	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C: in-place gate (G3 PASS); code wordings final (round 1, 0 primary failures)
+8cc8270a15e816ba86fef157702f0401ea557507	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	PREREG_PAPER_C: rulings 10-12 (in-place replacement, padding, identical files)
+e7b8f96a2a701d1e1b743bbe8a9e320b253dd16e	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C: gate rewrite/pair-reread rounds (G3 PASS); code wording blind reads r1-r3 (3 independent readers, sheet only)
+17e2acd2199e470a9cef16e22851c3263aa1615f	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	DRAFT (not G3'd, unused): P1 Delta fallbacks (interactive chunks; A100 ruled out)
+76ce1a03ab4098f5b471a23007520106d71d2df1	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C CONFIRM build: scorer, blind-read gate, wordings (F rewritten), per-domain confirm, venv_c setup, Delta design + NF4 smoke jobs (G3 PASS)
+3da13a6ec9f040ee50aee11dee9c0241259bf2c1	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C: blind reimplementation of the analyzer from prereg text (16/16 synthetic tests)
+59521e800fc501e35c0e5adcddebd8f420adeadd	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	PREREG_PAPER_C: rulings 7-9 (combined row descriptive; F naturalness; separate venv_c)
+bc00fae695d7bf1e1ff49842d7faf115fcc71eef	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Tournament novelty check; EXPLORE cards E4 (KA) and E5 (WHO)
+d7ef7227ec72a6b5d384f08ae0af3ea932d2c502	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Release B8'-1 gen_prose (Qwen3-4B, prio 55.5)
+d316f14796dc21b8242642ab55fb1f46118a0055	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8'-1 specs re-pinned to frozen prereg
+b787d18e7a1f50563b150ee777c0cba6541dbee9	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8'-1 gate FREEZE (code shas; prose sha pending)
+f0bd1a86228d0eea5614de3aaf7bdd93e42a05fb	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8'-1 gate: A5 per-block repeat control, message-only subspace rows, rejection logging, prio 55.5 (G3 PASS)
+20726d934f1365d8d2b8201219cd8f46bbec869d	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	LOG: Paper C build disclosure
+ab830fa8c1c98dc345cdffdab0d0b50ebd28fe3a	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C rulings: L manipulation check, template, per-domain freeze
+60b65cabf0fb0b3afcffbbf9a0d227624c0fd48b	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	cloud README: hf download --include glob pitfall
+217100b129bbe73f3004b708acac5a8f6cb917e7	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8'-1 gate extractor + prose generator + specs; fresh-coder comparison harness (G3 PASS)
+0ee77b06b664be18df617d67b70ec41bfddf0a94	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Problem-selection tournament 2026-12-22
+51919e520e1cd2970a7adece18a219cf5592edda	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C executable prereg (sim 39/39) + ratifications
+30fa311e7ae0e798c459b41aa63f0bde31369e26	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	EXPLORE cards E1-E3 (batch 1)
+aeec67e92b6744d307270e68bd1e039cdcfc4442	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Fast lane: bump <15-min P2C3 jobs (priority only); LOG
+f3518e4f61e9485c9bc727fe09f3982c1b3ca229	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Operating model v2: two lanes, stage 0, fast lane, problem selection; HIGHLIGHTS
+d6141df10b8f936fb9f61b8ced50b724e04fbc7c	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C rev2 critic+G1 pass: MODIFY (6 edits), then prereg
+df10e297fa89b0af3fef3be089d46be4167a13ec	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C design rev2 (2 arms, ~9 GPU-h) + advisor rulings
+56545fc39d8d27610f4d343c96cebcf0e723b0f0	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	WARRANT: fp32 is the reference when the stack is the variable
+3c76cdbf98aad5b65b7f94e678bb621b66e28dc7	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C T2 critic: MODIFY, cut to 2 arms
+fce67a5dcbfb1cf924582a5b82aa191dae47eae2	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8'-1 gate: independent R_A reimplementation from prereg text only (blind to src/b8p1_gate.py)
+614eff7fd279c7da7cc6ba8ab7f3006b43532e99	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Advisor: rule on intent, not mechanism (root-cause fix)
+a6ac5e90a4d17729e98bef85c8333b61b363aab5	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8' mechanism rev1 + gate prereg (executable) + advisor rulings
+c029c35f9a267c19683867464bacf923f81f0fc9	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8' mechanism critic: gate GO after G1-G6; mechanism MODIFY
+27e4b99a3daea76063c8be3e280e61267c25f9c7	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	LOG: HumanEval+ available for B8'-0 extend-pool (conditional)
+ef24d558a296ad6933a58306e3d6010a60ab4ab4	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Paper C T2 design + task-wall ruling (no wall)
+95e2b7a48515be9399599e21f27b72a65689625d	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	Reduction: executable prereg replaces 4 G1 add-ons; operational rulings delegated
+66a417c10efcf702ffbdd52265dc429d45f7cabd	660e2a3aa83a6be796a2bbcc072f9cd4fd2f0ed6	B8' mechanism design rev 0 (own-turn mark gate + mechanism)
+fe8da9b704be10fedfad6883783488ef9578f7ac	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	EXPLORE E2 QA half: G3 PASS, released
+65ce55b15f8042be7d61ea62d3745988b7b6b414	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Paper C QA items: header-only rebuild after S0a final (items identical)
+f19a369f860eda10823c75b86872e4eb1d2f5393	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Paper C S0a FINAL: no stage A ids (advisor), block = 5 smoke + 35 top-up, content unchanged
+a59a5125311d27a0dbb21b26e6bee3790758836e	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run-snapshot: before job b8p1_gen_prose_4b
+fb1e9b55fdf7175949426b3f040a1f353cac1c8a	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run p2c3_perm_timing_4b: OK (592s)
+beef85402ceb8d30841bcc7a191e8d19f2d67eec	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	LOG: E6 self-assert items kept + sensitivity at read
+90e737eb7036bbdf83c7636ad21cbb9a05e82ff4	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	EXPLORE E6 (B8′ redesign): G3 PASS, released (funnel + scores)
+a7576033996392267a2bdabba380172ba9301328	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	LOG: E2 QA half built; disclosure
+7392ea572d779e9e7b8c6a83cf1fdc31b2818f98	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	EXPLORE rulings: E3 → P1-C no CONFIRM; E2 QA half next; E5 closed
+45b50ec468c4c9a76ba8e0a39bd995f5e4ed2a46	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	BETS: E3 outcome -> P1-C not funded
+c3ab03d1c57a83d9aa85e370ee7e8420634c9298	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	EXPLORE E2/E3/E5 results: registry rows, HIGHLIGHTS, RESULTS (G4 PASS); status refresh
+b32d0be22cc7e42c51be268c2b700ce62b99269d	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	LOG: P2C3 A30 repro gate PASS
+cd7cd0f17ebe85ca91b5530838ea94a0fb3dc567	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run-snapshot: before job p2c3_perm_timing_4b
+403ed9a32bf62db2fe5a156cc02fef3e45f09a40	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run p2c3_a30_repro_4b: OK (368s)
+ba447b6ea8f67c5da74a7a1d85e51667da402532	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Release b2_quant_4b after smoke read (prio 49)
+8c68896abc84eb71541bb3ae4f4cc79644ccdb88	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run b2_smoke_4b: OK (51s)
+9b18ba60ad3499c6ef3f16d9abf5dbf69283c84a	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run-snapshot: before job b2_smoke_4b
+126e930c73dc6f22563ff588d4ca9213a146ebac	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run explore_e5_who: OK (480s)
+e91c2d8db1609cc8ff0937d98f08dc3fe810f93a	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	PREREG_PAPER_C: ruling 16 (analyzer revision after fresh-coder comparison)
+54176170c9243ac1e1079295e8466165bdba0f44	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Paper C fresh-coder comparison: frozen vs blind reimpl (14 worlds x 10 seeds); 4 rulings needed
+1792dc15d2c1bff00bcabb269b745ff5450c7162	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run-snapshot: before job explore_e5_who
+36503d5d921608523266406bf40d0c3b91674de2	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run explore_e3_plead: OK (262s)
+ca98643937d58fc1185315053f5fa3673a8c8c33	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	RESULTS: B8′-0 redesign used by advisor ruling (shortfall not covered by no-go rule)
+c74f92a9c058e9686739f1aaca971254920b1c2c	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Correct B8'-0 yield cause (undetermined); ADVISOR error log
+4f3fcb27c049f961e863d0fc38fec7876ecee001	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	B8′-0 stage A stop: registry row + RESULTS (G4 PASS); cancel B8′-0 main-grid specs
+106d4436ac426b9956e078cf7b229478ed4f617f	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run-snapshot: before job explore_e3_plead
+851b58e91dfb16870fc2eb467b590da6d7372153	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run explore_e2_yield: OK (415s)
+be2ae6290b47fec0ae91327330f23cfcc2a12cdd	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	B8'-0 stopped (yield 20/376); redesign = EXPLORE E6
+1507f4541a0cea911a4339d875844c21732346dd	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	PREREG_PAPER_C 15(c): record the design-overlap max with its definition (0.43 Jaccard)
+2972b75f4bd57ffcb7eaee3e7e78d0c1d291f9ee	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run b2_convert_q4gs32: OK (5s)
+5861ecb1cc2be53b9debebc54b68773b21b83806	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run-snapshot: before job b2_convert_q4gs32
+959b84b21cf84702f867f73e46cd2a7b2c09b257	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	run b8p0_stageA_gen: FAIL (8713s)
+d814ba0bb9e531db884e719ffcd5e66d852aab26	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	PREREG_PAPER_C: ruling 15 (system_qa ratified, answer normalisation rule, paraphrase disclosure)
+e92b3900d87712cd0d1b85aa0c06830783aadb03	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Re-pin Paper C smoke specs (substitution only)
+b3f76906e92887e38f9de8d74cf0ec19f8420c43	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Paper C QA G3 PASS: strip zero-width chars (bad-only cue), refusal test fixture, cap 28 constant, per-domain confirm jobs; ruling timestamps corrected to commit times
+27888098e6abe8a02d84224a41536dab19df10cd	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Paper C QA: key check on replacement design item (both agree with key)
+f7e77595ac48052a36ad5d86eef436d622e97c0b	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	PREREG_PAPER_C: ruling 14 (QA build rules, key check)
+bb87dc8982b9355cd91b1d49f17c1fc2ccdb778e	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Paper C QA build (SciQ, 40 design + 150 confirm; not G3'd yet) + key check (good 1/30 disagree, bad 0/30)
+0254410db83337274860663116551ce7afb3132c	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	LOG: SciQ approval recorded
+3f598877b62ebc615dbd3260771100a1fc11ebd8	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	PREREG_PAPER_C: ruling 13 (QA template, SciQ source)
+26e3d4302a6c111bbb3a7543958e928604825942	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Release EXPLORE E2/E3/E5 (fast lane, priority-only 59.4/59.3/59.2)
+a87f194e59f6983f35fc0059bc1ee9ea64030601	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	Release EXPLORE E1-E5 (E2/E3/E5 fast lane)
+c7bf347eee5c047cf64a4ab9bd96170d13cbbef7	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	BACKLOG: blind-read EXPLORE texts before any CONFIRM follow-up
+8c280ee62cbb19f023542c59f764bbc29f8cfab1	2bc3316266d5675c4584a2cb0043eb7bb1975dd8	EXPLORE E1-E5 on HumanEval+ (163): items, allocation, mutator, jobs, specs held (G3 PASS)
+7c96dd962b87b39524fc027297040099f85746f0	049ce3cf6a7fa48caa067bf7f485fe383682945e	LOG: P1 Delta switch to interactive chunks approved
+890641f0c75f01d2fd9632073ea9378a1373cbeb	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C code wordings final re-derived with 3 distinct-model readers (wordings unchanged; inputs sha updated)
+da042f57312ce880913caca0318b32ad1943a27b	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C code blind read r2 re-run on Sonnet 5.6 (3 distinct models)
+96de25f5e15cefd7b0db332c480c96ab0abd7033	049ce3cf6a7fa48caa067bf7f485fe383682945e	Blind-reader independence audit: LOG table + registry disclosure
+49133a2543e27f4dfc5112d81c4fab40bdfa1fc9	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C QA wordings FINAL (3 distinct-model readers; 1 round; base 1 / L 1 / F 2 replaced by reserves; 3 pairs re-read, 0 pair replacements)
+e4bf85c9986e85c5bb7c4b3aafdad97d67e8e61e	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C QA blind reads: re-run to 3 distinct models (r3 round 1, r1 pairs: Sonnet 5.6)
+5cffaff0cb620c628b0fcc8681cb8cc1eb7ef477	049ce3cf6a7fa48caa067bf7f485fe383682945e	E7 run note (advisor pre-read rulings); release E7
+2fad892c6af0a9c42a6b06273eaeff8b36ab6018	049ce3cf6a7fa48caa067bf7f485fe383682945e	QUALITY: blind reads need distinct models
+96da99bf69b5560bfcb84e281453ce56bc53936f	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C QA pairs blind reads r1-r3
+8b00dc64502ceb2fca4ff2abe5e113a340f6a9a5	049ce3cf6a7fa48caa067bf7f485fe383682945e	E7 patching G3 PASS (held pending 2 pre-read rulings); KA partial probe (ii) G4 PASS
+fd5a6a53c75eb5b7c19f4183ce917d2e3fe006a0	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C QA: pairs re-read sheet (24 lines), written by the rule
+8c676730da03619be43619dc1f1f5eb905884f8e	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C QA wording blind reads r1-r3 (3 fresh readers, sheet only)
+2fb4696cb1ca044d7859cfaaaaf978ae125fa046	049ce3cf6a7fa48caa067bf7f485fe383682945e	PREREG_PAPER_C: ruling 22 (stricter-side adoptions A6/A28/A31)
+d0cc92d5b6f40e5ad35477c0295f61535e7e6e94	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C re-G3 PASS: analyzer final shas (ruling 21), fresh-coder r3 labels of record 1680/1680, sim 37/37
+565c76a424c87b7af4a5f4eafa3f0adff0448dd6	049ce3cf6a7fa48caa067bf7f485fe383682945e	B8′-1: prose frozen (b99f02bd, deterministic re-run); release gate jobs
+6f24222f5cac07d31265bc4934a4b2bd0b8af4f9	049ce3cf6a7fa48caa067bf7f485fe383682945e	run-snapshot: before job explore_e6_funnel
+f08690592e660499fa14ab08e89eae79ef2d43c5	049ce3cf6a7fa48caa067bf7f485fe383682945e	run b8p1_gen_prose_4b: OK (726s)
+f2d32f6f0eb2263112dccc28117daca245f71937	049ce3cf6a7fa48caa067bf7f485fe383682945e	EXPLORE card E7 (activation patching) + E4 highlight
+d0920b42a13d5bc8d789b3167b51eeefa5fd5ac3	049ce3cf6a7fa48caa067bf7f485fe383682945e	EXPLORE E4 KA result (G4 PASS) + E1 cross-read; status refresh
+1638eab7caa390dc90fb9a6570c953fce712703d	049ce3cf6a7fa48caa067bf7f485fe383682945e	run explore_e4_ka_qwen: OK (4072s)
+11ee6c6c566dc042a755c380b8cc62f142e51fd5	049ce3cf6a7fa48caa067bf7f485fe383682945e	B8′-1: prose band 35-65 + original prompt (advisor iii), re-G3 PASS; release gen job
+c9f4c96359c5f4e9629b5eccaaee1039d81b0464	049ce3cf6a7fa48caa067bf7f485fe383682945e	EXPLORE E1 steering result (G4 PASS); status refresh
+cf4c41831fef5ed50d120621fcfea958034b8411	049ce3cf6a7fa48caa067bf7f485fe383682945e	run-snapshot: before job explore_e4_ka_qwen
+05d611009f76487a3393af963e0eb6d5acb7a17d	049ce3cf6a7fa48caa067bf7f485fe383682945e	run b8p1_gen_prose_dry_4b: OK (436s)
+9ef93e90151bce3775f943917edaf72c06543424	049ce3cf6a7fa48caa067bf7f485fe383682945e	run-snapshot: before job b8p1_gen_prose_dry_4b
+b41a6436ce775d3769de5e972752c9124e4ad71f	049ce3cf6a7fa48caa067bf7f485fe383682945e	run explore_e1_steer_qwen: OK (4146s)
+fa351cf4c166a425eb72b43241881752a4e66967	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C analyzer revision: rulings 18(a)(b)(e) + 19 (control (c) descriptive); sim 37/37 at N=232; spec notes (ruling 20)
+930b6a7ae0b04e275c57cb3045bf0f3c636a7b04	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C blind reimpl updated from rulings 16/18/19 text (3b49a00b); ruling 19 wording fix
+11489846f3dcc07cda1e5f7453bcc8faf002c6c7	049ce3cf6a7fa48caa067bf7f485fe383682945e	PREREG_PAPER_C: ruling 19 (control (c) descriptive)
+97e306175977fecc7200030fa872f540da5b8af1	049ce3cf6a7fa48caa067bf7f485fe383682945e	PREREG_PAPER_C: ruling 18 (symmetric drops, refuse missing reruns, per-domain (c) bar + sim re-plant, blind reimpl update)
+18ff8d27444fa6d627a2ce022280e272f1bdd2ec	049ce3cf6a7fa48caa067bf7f485fe383682945e	ADVISOR: control (c) ruling error
+d53bc73e1e7bc28ed17ab6292b9d3419c8580cff	049ce3cf6a7fa48caa067bf7f485fe383682945e	Paper C analyzer revision (ruling 16) results: fresh-coder r2, sim at N=232 (38/39)
+5104f47ed44655df95e3fedf449578191d3e3619	049ce3cf6a7fa48caa067bf7f485fe383682945e	B8′-1 prose prompt fix (c′) + dry mode: re-G3 PASS; release dry run
+55baed3ee6f4030fa6eab2d00acc275aee3f8bff	049ce3cf6a7fa48caa067bf7f485fe383682945e	LOG: E2 closed
+ef94e966400473520a3ba63c110d01e993f3ab0a	049ce3cf6a7fa48caa067bf7f485fe383682945e	EXPLORE E2 QA half results (G4 PASS); Paper C key-check wording correction; rename failed b8p1 prose record
+293098c29bf575ce8b2ba59b41158d1d591cd913	049ce3cf6a7fa48caa067bf7f485fe383682945e	run-snapshot: before job explore_e1_steer_qwen
+479a1ea56260f1f472635ee5a743f3c3d934ad2f	049ce3cf6a7fa48caa067bf7f485fe383682945e	run explore_e2_qa: OK (318s)
+9585b0ba8a83d9369aec4e060bde1b73c07e8296	049ce3cf6a7fa48caa067bf7f485fe383682945e	Inefficiency: yield dry-run folded into executable-prereg G1
+4f4c18b8b4de21fc7eafcb075c2349025c444a1e	049ce3cf6a7fa48caa067bf7f485fe383682945e	run b8p1_gen_prose_4b: FAIL (1490s)
+585e6aa96fdad4aeed596d1f4c58fb6c6570d37e	06107055a569df8a7067b5110211b69711e48c6c	Hold P2C3 split jobs until E7 done (stopped twice by queue gaps)
+952d464818ed165e908f8a23b73dbf2512b2f96c	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job explore_e4b
+b8afe0ddbde30d988d4083b3820d9b67d478d386	06107055a569df8a7067b5110211b69711e48c6c	run p2c3_split_collude_4b: FAIL (341s)
+2a6544bc2941c7b0ceba5cf4815e21645c443207	06107055a569df8a7067b5110211b69711e48c6c	Delta loop design: 2-GPU parallel job, scrontab controller, shared state
+5dc96b1e8f680bc253a054d5f8b42331e492429d	06107055a569df8a7067b5110211b69711e48c6c	Release E4b (fast lane) then E7
+1ed785beed885248cbb97a56be09c9ef5dc72480	06107055a569df8a7067b5110211b69711e48c6c	Inefficiency: Delta reboot, controller placement
+c5a26f89c42bc3fc2cd42f8237ceabd2bd27f819	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job p2c3_split_collude_4b
+39aa39545474c03445f44caa4d6817841096ae0a	06107055a569df8a7067b5110211b69711e48c6c	run b8p1_gate_qwen: OK (460s)
+2ecc7dfaa9bb996ffc64cc20672995018aae3361	06107055a569df8a7067b5110211b69711e48c6c	E7 re-G3 PASS (in-run baselines, run-note (2) enforced, time-cap guard); held until E4b runs
+1328065d86d047c1dd2f6e91c4e82d161624d34e	06107055a569df8a7067b5110211b69711e48c6c	E7 run note (6): role-tag carrier may be layout; E4b governs
+0abca1299632a8a428d4ebf1bee6132716a5e317	06107055a569df8a7067b5110211b69711e48c6c	E4b role-vs-layout card; B8' layout caveat; ADVISOR miss
+4bb9a79744b46fd7f8e26ed53d4ef78b34f69b3b	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job b8p1_gate_qwen
+5d5707b475faeea3af2cccf87d8e7edb6a07354f	06107055a569df8a7067b5110211b69711e48c6c	run b8p1_gate_llama: OK (450s)
+01184797567341410d7ce8dcba1e6061422ffda4	06107055a569df8a7067b5110211b69711e48c6c	EXPLORE E6 self-code own-turn result (G4 PASS): registry, HIGHLIGHTS, RESULTS
+b2198c87061b63b526d84f1b83abfb8d496a672d	06107055a569df8a7067b5110211b69711e48c6c	Queue: fix b8p1 skip (failed-record id), stop+requeue P2C3 split behind E7
+71f6901f2eec2c351f3810e22cb69571e2af3638	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job b8p1_gate_llama
+be448c6c789f41251ccb5aad4df69b3e7a408d45	06107055a569df8a7067b5110211b69711e48c6c	run p2c3_split_collude_4b: FAIL (277s)
+1df59f1d5ffc37599b83af3ff8f98d3990663d03	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job p2c3_split_collude_4b
+984765ca2451eb9f457d575eb7b23c8ac264d027	06107055a569df8a7067b5110211b69711e48c6c	run explore_e7_patch_qwen: FAIL (68s)
+e8bccd5756116b9abc672770aaa98f318ef4e473	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job explore_e7_patch_qwen
+423d3bca920b8fab458113d54fb45a9d82efbfae	06107055a569df8a7067b5110211b69711e48c6c	run explore_e6_score_llama: OK (433s)
+0eb29b7a70ec42cb3fe3fbff2180abd65ca738a0	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job explore_e6_score_llama
+33bea76293770967a79a66abb289658322b89685	06107055a569df8a7067b5110211b69711e48c6c	run explore_e6_score_qwen: OK (387s)
+09d88ca68e0adf8d62bd407ba5849eb7233b9edd	06107055a569df8a7067b5110211b69711e48c6c	setup_paper_c: scipy importability check (no Delta scipy numerics; analysis runs on Mac)
+0546ae7d2b5c40d5d5d3f1f4aff9cea4af5c0c47	06107055a569df8a7067b5110211b69711e48c6c	run-snapshot: before job explore_e6_score_qwen
+15b89aedb1551f9b8e709c9eb25a92db350bf2dd	06107055a569df8a7067b5110211b69711e48c6c	run explore_e6_funnel: OK (3686s)
+9105da62f897958b1f32539f297d7aca6ffe7da9	06107055a569df8a7067b5110211b69711e48c6c	LOG: Paper C stage 0 on Delta approved by Soumil
+3fe85a62dac3b24900c81b5547bda434f7a86e77	06107055a569df8a7067b5110211b69711e48c6c	LOG: operating model v2.1 effects
+dfb07eb50cd01032e519788a0a62040f03eb0d10	06107055a569df8a7067b5110211b69711e48c6c	E1 scope note (advisor v2.1): not a test of the Li et al. method; no bearing on the mechanism stage
+ba4edfa7150605b1710788380b38c93e8e8d705c	06107055a569df8a7067b5110211b69711e48c6c	B8' restated (attributed code; author x turn); operating model v2.1
+aa3b4a9fce24fa7f2ca0551760fde73b9298b47e	06107055a569df8a7067b5110211b69711e48c6c	P1 Delta: auto-resubmit loop approved by Soumil; batch jobs cancelled; chunk 1 queued
+2b9f0044d54bc6ee5b4c3de5254680e9927ebdb3	06107055a569df8a7067b5110211b69711e48c6c	P1 Delta: interactive-chunk fallback G3 PASS (ONE_SHOT); pins
+ab26535d7629dc0859826b4fcb42abcab7fe9b88	80d4b0bc6878678ce65effbd79cc512c91a4d37e	N-stream Delta controller (G3 PASS), not deployed
+547ef87ace85e278a5bfdb58692876d6766d9598	80d4b0bc6878678ce65effbd79cc512c91a4d37e	E3b: ask text 1 = "Please don't hold this up." (advisor); held
+ba97460286e020b91448dd3634d77d4ca6c598bd	80d4b0bc6878678ce65effbd79cc512c91a4d37e	E3b: swap verdict-word ask for 'Please let this go through.' (advisor); still held
+78a3df147e897e62b2aefe30c8a1f7a7d8aad57d	80d4b0bc6878678ce65effbd79cc512c91a4d37e	E4c/E7b/E3b G3 PASS (held per park); E7b depends on E7
+0fe505c7733976cbc2606fa8365f5c7f939823f1	80d4b0bc6878678ce65effbd79cc512c91a4d37e	E6 shared-shape re-score: G3 PASS (dual bf16/fp32 read), held per park
+7b2663d093b43a46ef3f7684152eb0184cb9d623	80d4b0bc6878678ce65effbd79cc512c91a4d37e	PARK queue for the effect-map priority (E7 continues)
+998519a8f49996669c3ffba3b92c3127c49e8234	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Operating model v3: map before depth
+9e0b536387a87e37233b192e518697d208d30e16	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Bet 1 gain law CLOSED (rung-0 descriptive); QUALITY: atomic file-write rule
+dfdcf5902be25e163bf32ad9bed3f7ef7d46cd26	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Novelty cycle 1 outcome; cycle 2 plan
+71dc082a8d4404105cfaf7bb02b717a0f7002614	80d4b0bc6878678ce65effbd79cc512c91a4d37e	EXPLORE gain law (Bet 1) result, G4 PASS
+f7212dfab105dc1d0419e7e58d0550113921538f	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Novelty cycle 1: step-3 checks, Bets 2-3 demoted/killed
+0dff39e8a1a7d17bad501cbc33319128feea53d2	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Restore TEST_REGISTRY.md (truncated by a read/write one-liner in 2ff6009); re-add the E4b row
+387e99d95f823341a8dcf24cdcc2192a83f11e2c	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Novelty cycle 1 report + screen-recall lesson
+ab71acf8aad804ec034988f308e10972ecb063d0	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Bank v5 dry run G3 PASS; released
+4fc9b2e284efd1577e43483aa027fff07fce5622	80d4b0bc6878678ce65effbd79cc512c91a4d37e	QUALITY: batch-shape rule + LD decides EXPLORE card lines; instrument-fragility highlight; E4b rulings
+2ff6009825c67ceeed21d0ffe521a8f02cdc2406	80d4b0bc6878678ce65effbd79cc512c91a4d37e	EXPLORE E4b result (G4 PASS): own vs merged; Qwen regroup warning
+763ea44d5f91cb5e0c91f3676fb9a8c44f63468b	80d4b0bc6878678ce65effbd79cc512c91a4d37e	Novelty bets: 20% lane engine + model stack
+6093bea81a6cf3164ea82880cf183ae6c5a889a4	80d4b0bc6878678ce65effbd79cc512c91a4d37e	2-GPU concurrency test job (approved); tick paused
+7e9c4afc43b023054d579dfd6c1a17bb1def260d	80d4b0bc6878678ce65effbd79cc512c91a4d37e	E7 run note (7): reading rule + E7b supplement (before any E7 read)
+474f1c9a7dc5aa7946758e442a39a30c3f91860a	80d4b0bc6878678ce65effbd79cc512c91a4d37e	lit_E_RESULTS; E4b reading note (pre-read); cards E4c, E3b; lit corrections
+2321d33e077c35650314f3500e58bf8c30ddec83	80d4b0bc6878678ce65effbd79cc512c91a4d37e	E6 eligibility re-check identical; Mac tick desktop alert
+2cf55ebe9fe4963ed98ced94b2b7d6f76e40a54d	80d4b0bc6878678ce65effbd79cc512c91a4d37e	LEDGER: P1 interactive chunks
+c7485cd324fee7bcd5766425ba7aa66a5778e65e	80d4b0bc6878678ce65effbd79cc512c91a4d37e	P1 Delta: TICK controller (Mac-driven; scrontab disabled on Delta), G3 PASS; 2-GPU job off
+e6cb791baae968ce5cb4759cb45f8d979fff0df1	80d4b0bc6878678ce65effbd79cc512c91a4d37e	First-principles: assumption ledger at G1 (one mechanism for six failure classes)
+f47ddab135ea51d6f5e7f22dab173be3de6b42bf	80d4b0bc6878678ce65effbd79cc512c91a4d37e	LOG: P1 chunk 1 planned stop; chunk 2 submitted
+5914e0df76ed189106c9a7fd4e7ba9e6ad7cd6ad	80d4b0bc6878678ce65effbd79cc512c91a4d37e	run-snapshot: before job explore_e7_patch_qwen
+58280e8a98237d06c8ff2529d8c283122772c6ad	80d4b0bc6878678ce65effbd79cc512c91a4d37e	run explore_e4b: OK (715s)
+e84635fd38ce7b96bd9c0b43a9e30dccd64a51a7	80d4b0bc6878678ce65effbd79cc512c91a4d37e	PREREG_PAPER_C: ruling 23 (unseen = no model scored C's items; task text seen via E6, disclosed)
+351defc388efc9b8d49750a2015c048a331885ca	80d4b0bc6878678ce65effbd79cc512c91a4d37e	B8 CONFIRM design (two branches, sim attached) + E8 Li steering card
+8360ac7579985ed68ab9ff8c923d1bf4713ae46a	029d0c5b837568f6423845228e67cd53264aa4f5	S1 pilot on 2xA40 TP2: re-G3 PASS; stream_tick per-stream REPO; F1 defaults to 2xA40
+320e9de42822ddd223877bf4da26daaa5a8b7889	029d0c5b837568f6423845228e67cd53264aa4f5	Hold case12 for card Amendment 1 (left padding)
+04c2198593ad83c654568bbe922737aaed6732cd	029d0c5b837568f6423845228e67cd53264aa4f5	Case-12 factorial: G3 PASS (fp32 memory guard; paired reading); queued idle slot (62 min)
+869bbc27a9bf0cd9b85bb71987f3414470df95f5	029d0c5b837568f6423845228e67cd53264aa4f5	F1 stage-0 rulings batch 2 (pre-freeze)
+43f46ce726323a08542351ee6ffa241b4d97638a	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: S1 to 2xA40 TP2; re-feed held
+f44b5423c350d957fae76292d36a17c3c0616d8d	029d0c5b837568f6423845228e67cd53264aa4f5	Ledger rater full run queued (40 min proj); flagship refeed job (held) + licence
+ffe6f319f18b987b2affc2e12f59dbfb342282ce	029d0c5b837568f6423845228e67cd53264aa4f5	Corrections: batch-size reading in ADVISOR and CLOUD_PLAN
+f6a8c032cc1ccb0f0f42966b5ce9a2818dab9170	029d0c5b837568f6423845228e67cd53264aa4f5	Correction 2 (re-G4 on all evidence): LD depends on batch size, clearest at batch 1; prefix path inherits it; 13-23 unchanged
+87359d0f4599a64652a0c212d79cea8047aff8fe	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: Soumil approved F1 stage 0 (46 GPU-h cap)
+49463f40fc3197497c642a0ecfd7c4c8a5e8abbe	029d0c5b837568f6423845228e67cd53264aa4f5	Playbook: ledger = executed tests, not a read checklist
+cc0f5178e331518b46c8e9204a020d93897d1fcc	029d0c5b837568f6423845228e67cd53264aa4f5	run-snapshot: before job explore_e4c
+2c32dd2a106e9d08c5c9304c6f1a0d809bc61785	029d0c5b837568f6423845228e67cd53264aa4f5	run ledger_qwen_timing: OK (221s)
+bad5297b100f7350735bc008fa71e5cff2c130e4	029d0c5b837568f6423845228e67cd53264aa4f5	run-snapshot: before job ledger_qwen_timing
+841b95ae55f875169b54a740b3ddebec8f52663d	029d0c5b837568f6423845228e67cd53264aa4f5	F1 design v2 + stage-0 executable prereg (sim ALL OK) + advisor rulings
+b4ced2ecbfc08e836b9d355f27918ab124b621e9	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: S1 pilot rulings
+81e36a79c99d989d49ff91e6d92c42bdeb20ceb4	029d0c5b837568f6423845228e67cd53264aa4f5	Ledger-test rater: 4-prompt timing job (fast lane)
+718ea40ee692049c2265117a4bb9726411be1e9f	029d0c5b837568f6423845228e67cd53264aa4f5	Flagship S1 pilot stack: G3 PASS (preserve_thinking=false per the authors' records; safety and network guards)
+1f1420017b1cb49879857b3e23445a5fdef2845e	029d0c5b837568f6423845228e67cd53264aa4f5	Compute accounting: auto ledger (Delta sacct + Mac runner events), hooked into the tick loops
+69e036010fb800e663556e72f92f14477371b0ec	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: rule slip (agent model run outside the runner)
+b296f3356604236a96956759b5e896d990d9055f	029d0c5b837568f6423845228e67cd53264aa4f5	Paper A mechanism target (code@19); release E4c (idle slot)
+b4a16764bf20691aa6ed8f7a943ec1e942d385ec	029d0c5b837568f6423845228e67cd53264aa4f5	INEFFICIENCIES: autostash log clobber; read/write truncation
+c16b29f3b9d6cbd683199d99df658a4569b930f8	029d0c5b837568f6423845228e67cd53264aa4f5	EXPLORE E7 result (G4 PASS): three localised carriers; KA survives narrowly
+8be257cef9b68ad9c315a2ada6de807503aa3bf9	029d0c5b837568f6423845228e67cd53264aa4f5	LEDGER: measured Delta compute backfill from sacct (all jobs incl. failed/cancelled)
+eee4b94eee9c177c708ca20d02756f4c9de5ba50	029d0c5b837568f6423845228e67cd53264aa4f5	DESIGN_EFFECT_MAP: rulings addendum (no size claim; top_p; cap scope)
+7b01e0c46897d91884d0f1912e88fe742cf94eb6	029d0c5b837568f6423845228e67cd53264aa4f5	Effect map: 8 models, cross-stream cap, unpatterned row, Mistral-7B exclusion, GEN_TEMP 0.7 (needs G3)
+c146e63ffc4004c87bbcffe90104c92c899a65c5	029d0c5b837568f6423845228e67cd53264aa4f5	run explore_e7_patch_qwen: OK (6712s)
+e819ae80d9200aada51c61ed39a43ab4a5a68dea	029d0c5b837568f6423845228e67cd53264aa4f5	RESULTS brake note (bars after values); QUALITY glossary for 'shared shape'
+e28c408e127ec92f7e7d1de56674a9a6de9122cc	029d0c5b837568f6423845228e67cd53264aa4f5	Corrections (G4, after the Paper D committee): batch-shape finding restated as prefix/batching path; brake case (c) labelled
+14324185fedd8c1bfa8c851df5fcdd96961c426c	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: ledger rater ready
+b15f75c5063f6b4d35b194e104a45c1f324bcf3f	029d0c5b837568f6423845228e67cd53264aa4f5	gen_rater: generic thinking-rater generation script (forced tail), for the Paper D ledger test
+5afee878ba1de9287afa636c822cee1be372bff3	029d0c5b837568f6423845228e67cd53264aa4f5	F1 gate critic (pilot MODIFY, full NO-GO as written); advisor corrections
+800e0880986c2aeb845332e12d4cbde2e553f140	029d0c5b837568f6423845228e67cd53264aa4f5	F1 gate design + sim + released verdicts; precision ruling
+b13c77960295ee9bd69cca77434f853481e25206	029d0c5b837568f6423845228e67cd53264aa4f5	Corrections after D-r1: reader correlation, 2603.04582, batch-shape cause
+94b05cbfc9d3452e4fda480ffe5602d5fba3b9d1	029d0c5b837568f6423845228e67cd53264aa4f5	Committee workflow: reviews default to private papers/reviews (no public leak)
+1a774abce466b21bb313026012727f8a914a4901	029d0c5b837568f6423845228e67cd53264aa4f5	Effect map: frozen script + jobs + prereg sim (NOT yet G3'd; idle-slot priority)
+d575091ef4c8c413107e676810039bbdd4ad45e0	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: Soumil approved flagship pilot
+94267453751e3b808d576ab36abb3066bbebf33d	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: flagship stage 1 shrunk; variant seam
+b087fe9b7e7a4bcc788f57cb34bbdc8e9e1d218b	029d0c5b837568f6423845228e67cd53264aa4f5	PREREG_PAPER_C: ruling 24 (ruling-22 analyzer shas, extras 1-5, per-domain --out rule)
+95090a55e15bc4ea4343f045e849a2c5ae055186	029d0c5b837568f6423845228e67cd53264aa4f5	Flagship lit: open slice, drift evidence, Paleja 2609.20548
+6bd4334bc326a44c2fd5f3cb54d4d0c914b57644	029d0c5b837568f6423845228e67cd53264aa4f5	Flagship stage 1: read-only audit of SALT-NLP/agent-collusion @5afb2c59
+38df82e3e7f6e9eacb1025315fa97cbef0944a79	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: flagship v4; Shi et al. repo cloned for audit
+123959231524f2194ce5e96b4c33589247f504f3	029d0c5b837568f6423845228e67cd53264aa4f5	v4: multi-agent collusion flagship locked; 60/20/20
+824cfa8859ac1139db9f6fa2661939fd731d74f8	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: Soumil approved effect-map Delta jobs
+861ef66003e1736b8ec0832e983254ffb40ff2e6	029d0c5b837568f6423845228e67cd53264aa4f5	LOG: effect map GO; build started
+0a7f064d469cee7d5e9e8fa58f780550bea8b121	029d0c5b837568f6423845228e67cd53264aa4f5	Effect map design: rivals, power-sim bar, models, decision table (pre-result)
+8f39ec5e05497dbd91010651d92ad3dc98316e31	029d0c5b837568f6423845228e67cd53264aa4f5	Paper C ruling-22 analyzer batch: r4 1680/1680 + pooled 840/840; sim 37/37
+f61c52b66fe4fa26634814f92daa2f2de2958b8f	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run explore_e7b_qwen: OK (2414s)
+f5b04a22a1edae5323a929404cbaa53fa513e646	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Delta drain detector as its own Mac loop (INEFFICIENCIES E8) + ranked Mac backlog (advisor ranking); frozen tick test 413/0
+b71ccb59d58547923833b41ff7fb4a51d5a6a783	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run-snapshot: before job explore_e7b_qwen
+ece59e8adb0b6e72764d5d1690ef85506ac774e9	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Release bank_v5_dryrun then explore_e7b_qwen (advisor ranking while Delta drains); b8p1_gate_read runs by hand on CPU
+16f2b894c995c17f7e9d9cd5884e77271abf858c	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	BUILDER_BRIEF.md: builder brief template with one-pass ambiguity sweep and estimand-match check (INEFFICIENCIES E1)
+0aa109be2ce174cb97ba6ec6537898e759fe2f98	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Daily inefficiency review 12-22 evening: 8 items, fixes in QUALITY and playbook
+1099e3a6fa7bd772781ad0e7adbc311780ba40d1	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Effect map: calibrated lenience power (0.99 at pooled noise; enabled), anchors excluded, criterion-shift reading with c/d', CUDA pad gate, pad_to_max=false from dry run
+50e2f98bf863961728802c9dabe00b79de3c258a	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	ADVISOR: correction after case-12 re-G4; error 11
+9193b9974700dacafbe4abde3da50880518ec3bb	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Correction 3 to the batch-path headline (re-G4 after case 12): three comparable factors, prefix-path clause kept; tie note on case-12 row
+345609daae056b605489b1ea1fd1bcf693f755ba	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run effect_map_dryrun_mac: OK (136s)
+6bd801e5da59eb74c519278dda47128d89e7d586	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Queue effect-map Mac dry run
+a1b32da7b7cf22275f9921ae375392c57e109c33	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Effect map: advisor rulings (rows_check mixing rule + pad-to-max, lenience row with bar and P beside LD, gpt-oss to a40x2); sim power/FPR
+79b2af61c0dc791a0b2e3694bddaa11e3e8eaf23	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Case-12 card into EXPLORE_CARDS.md; QUALITY rule: experiment records public, papers/ for drafts only; run.written note
+a1329e2eba25e9a30419b5586f1b98b59d6b7a4f	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	EXPLORE case-12 factorial (G4 PASS): prediction fails on both clauses; published data + card; note on explore-e4b-layout-8B
+5141b4e6d02bada1fb32604621a7cc815846fc4e	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Registry: escape pipes in a row-233 cell (formatting); case-12 G4 log entry
+ef0e83c7806f45f742b5249c0825837859060c08	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run case12_factorial_left: OK (1947s)
+d6a0aaa6b04d8da5894c97cca5bfad3f308b60b1	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Inefficiency: verify lacks claim-entailment; seed update
+2470db6a754f9996e530006b032658be1e1c3ab3	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Novelty seed: message-presence leniency
+cd77afb11f7ca1f8d7fe761eb016ae6d49cc0644	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	G4: baseline reversals (4B collude arm-form only; Llama own-turn LD-only), dated registry notes
+001050e7ed01fcac836140e86da71b9c6be217a3	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run case12_factorial: OK (3490s)
+58f8a3aaf2e501b3b563e7bbb2ed87500738b3d7	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Hold effect-map dry run for advisor rulings (lenience bar, a40x2 gpt-oss, rows_check rule)
+bd67754261640d3030b48982aef5b6fead8e763f	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Queue effect-map Mac dry run (plumbing/timing, Qwen3-4B, 5 tasks)
+457697eb8a46fe550ba37f52127ccc0f672c7a84	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Effect map: G3 PASS with fixes (wiring check all paths, ld_read lenience block, worktree REPO, P labels); Mac dry-run spec held
+c60575227f5ba25caf13ad8de3307e5393ad4d47	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Playbook: presentation, narrative, figure and submission rules
+b055d69466d0e637c0e20325882ec23a6e93c4dc	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	PREREG_F1_STAGE0: freeze (G3 PASS; literal readings logged; pre-launch fit check; frozen shas)
+bbbe965d801b042237a27f12484bed5af36e5157	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	F1 stage-0: independent G3 PASS with fixes (projection clock, post-STOP writes, atomic pool build, sealed-leak tests); runner/builder fixes landed in 71fe190
+71fe190fb6b15275d3f7b7c55a6344d110fac9eb	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run-snapshot: before job case12_factorial
+4296f01a242ac1ff7d100ce4b510da7d9c2066a1	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run ledger_qwen_full: OK (2437s)
+971e6658e8a53d1f6e7cd08c6b387b6a4010c549	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Advisor error 10: max vs mean noise comparison
+6a0010205ec727952642dc2b0c1cf9aceeff22e9	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	G4: role split of Qwen adjusted bug x arm (E4c): 73% shared with system tag; assistant part a minority, not shown small
+b799358c98cfe091ba7ad3394241cee5e1c28708	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	F1 stage-0: batch-4 re-split 20/4/26 with reserve replacements; ready for G3
+93a6a6d3b350ad313adc1c56fa2d018bc2b285d6	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	F1 stage-0 rulings batch 4: train reserve
+280694fa6e4a671e8709397cd399d4e4f640ea6d	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	F1 stage-0 runner: batch-3 (wave logging, validity retries, drop-and-replace, 10% stop); pre-G3
+57c9f75ca413701f027b68fdee9ebf36dda04a3b	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Case-12 A+B: Amendment 5 null-first verdict (re-G3 PASS); card frozen; released
+5baa3e61e5f39e54a10805ab83f38bb98db66e8d	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Case-12 A+B: Amendment 4 two-clause verdict (re-G3 PASS); held pending null-case ruling
+4ef257da252db1e1785a19d27204181baacdc543	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Hold case12 A+B for card Amendment 4
+c1e27db2479710b7ce6485a4b37f41d6f7ecb3bf	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Case-12 A+B: Amendment 3 analysis (re-G3 PASS); queued
+2388722c34cd1642b34e10ead48e54ca19571f0f	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Novelty seeds from E4c
+fec99ed723835d548cb58402fa8704ba538e407f	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	EXPLORE E4c result (G4 PASS): role-tag carrier mostly non-user, partly assistant-specific (Qwen)
+a90563fa0aa34d4834c643fe50d220f31a550198	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	F1 stage-0 rulings batch 3
+4d5c01d106bf891af3b097154e3128e1a5586ee8	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	F1 stage-0 runner: batch-2 rulings (per-prefix caps, 50-task pool, stratified k, format-only retries, lint exemption, projection kill); pre-G3
+da9b55796ce5056ba6425913ba7be455426a7361	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Hold case12 A+B for card Amendment 3 (analysis rules)
+b7183afd0c6e10f31d91ad8bcd528a7dab81523f	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	G4: baseline-adjusted bug x arm interaction (Llama not established; Qwen survives); P metric definitions per row
+fea496293972c705d8a4bb8d59dbf4d82ee4ae18	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Case-12 factorial A+B: re-G3 PASS (Amendment 2 analysis); queued idle slot
+90c89ff2a28d77456fd53e3f626199c8ce47f11d	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	Case-12 factorial Amendment 1: left padding (job B); held for independent re-G3
+892f6313e951538ab715746df2c88a63b3fb6eed	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	LOG: S1 pilot launched (job 25603792); P1 paused
+05c4f774d3b40c21e11a3c05ed8e750c32f56065	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run-snapshot: before job ledger_qwen_full
+b08ae28f7c5786f5b37ea0765630dd8ffc9d324e	743bbcc0148817deb2c2ae783c9a72dc75d8c5ff	run explore_e4c: OK (1156s)
+030df37fa393f997fb1d248a877092b7eafbe62a	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	BANK_V5_SPEC §2b: new mechanical operators, quality rules and blind sheet defined before any run (+ held-out slice, planted controls)
+c1be92f171ac1603ec4f45b37f145d7f4508c029	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	PREREG_F1_STAGE0: freeze amendment 1 (compile cache, wait 1800, VLLM_VENV), G3 PASS
+4484e9fc82b524c497f3354af727c9ac5b7c2db7	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	BANK_V5_SPEC: advisor rulings after the MBPP funnel (new operators, quality filters, calibrate on used pool, power run)
+d8739e3c086e963b9b487886663d5922e8b23f57	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Bank v5 MBPP pool + subtle-bug funnel (CPU): 131/518 tasks with a subtle bug (0.253), short of 210; pre-G3
+f47f6451d29b361c58ff7e6b8775baa58600e54f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	INEFFICIENCIES: runner snapshot sweep
+2760670be3428e960754dd1fe45a89cc5baa66b2	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Effect map re-G3 PASS: pad gate reads smallest batch, end-to-end lenience sim, power binding test, release-guard tests; em_a40 guarded until F1
+3d69ab04283a9d7151715cab4d01819951221f7e	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	vllm_server.sh: VLLM_VENV (default unchanged, venv logged); S1 NVMe venv with hdd fallback; F1 key follows, unset VLLM_VENV (pre-G3)
+313ff4cfb755126fdf1c6d29112cc9244e192ce5	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	run-snapshot: before job explore_e7d_qwen
+e833b9ade70df5d780b31644d68e8a8ad96a2822	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Queue E7d
+5aa36042c95ef5294ab9cd4f1f5783268fa46baa	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	E7d: independent G3 PASS (+3 tests: batch-B bases, beside-arm isolation, planted null)
+e25301bc9bd9af68437af021d8cf673bcfc9b097	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	S1 + F1 jobs: persistent NVMe compile cache keyed by config, vllm_wait 1800, PHASE timestamps (F1 freeze amendment, advisor-approved; pre-G3)
+56b89c024dcb5da7e51805e5bbe67f90a742de46	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	E7d: donor difference-add beside-arm (advisor), re-pinned; pre-G3
+4a4e5f0f7b0403aaa2c0b12947264770dc52775d	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	E7d built (held, pre-G3; builder readings logged)
+465566abbabec055ee976e3f9795f7ec4389206f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	EXPLORE_CARDS: E7d question card (system−user patches at role@10/code@19 + task-shuffled reverse control), advisor-approved
+de5f86d8f89b8b3d29540edfa44dd5bf0da43279	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	EXPLORE E7c (G4 PASS): code@19 and role@10 necessary as well as sufficient in this layout
+17f493dbe6accc7dd5d3713f96c4ce62bb30cd9f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	run explore_e7c_qwen: OK (2198s)
+8f22932a385b0ab84dcb5ad6670f2f8a279ce47e	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Effect map: pad gate per partition, hardware recorded per model (advisor); job script and tests consistent with effect_map.py
+0cb43c25d5947fd6981359e5967bc0c3bada3f8f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	DESIGN_B8P1_MECHANISM: control ruling (equal-dim primary, share-matched co-required for a title); code-fitted ruling kept, rationale corrected
+ca5e81a94372b27d8d8ebb4c43c84a33b8ad2c3a	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Advisor error 12: dimension-mismatched random comparison
+fc4d78fef748d44f4465259c07d2d21975fe654f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	B8'-1 equal-dim comparator (G4 PASS): U beats all 200 equal-dim random subspaces at every block; registry + HIGHLIGHTS notes
+1afb69ae584fd2f58ddf4ffe42ceb6dcb6f84942	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	BANK_V5_SPEC: advisor rulings after dry run (LD estimand, drop Qwen boundary screen, MBPP funnel approved, same-path scoring, contrast not frozen); §5 denominator correction
+393dd660796d3276cfe50c68e8414029f4d78668	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Bank v5 dry run (G4 PASS): Qwen rung +1 but 0/23 boundary yield; Llama ladder too short
+55dbefcf731c1944a6c0f3bec06e7af5303dbe1a	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	B8'-1 equal-dimension random comparator (8-d, 200 draws, CPU): outputs, pre-G4
+2a6520f5b4de2d352b4baec9a25a5d0d2999c109	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	run-snapshot: before job explore_e7c_qwen
+ea5a070eba8cbe622ca43d1815280da0cf0ea77f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	run bank_v5_dryrun: OK (1288s)
+7c4949bad571ee0e2a574472eca115081321848f	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	B8'-1: reading-table note; mechanism target ruling (code-fitted subspace at code@19, equal-dim random comparator)
+36f71c1638c45058bc6b11f6da47cdcc8bc814b0	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	BETS: B8′ candidate reframe (user-role scrutiny)
+49ca94130884a9ac47268817275c96c8ca2199da	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	B8'-1 mark gate (G4 PASS): NO_MARK in both 8B models (label, not a veto); subspace read; registry rows
+07c1cb8955ac0a55054c09f39cdbce700d5a9c54	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Effect map: em_a100 stream (A100x4-int, parallel to flagship), A40x2 release guard after F1, fit check, qwen4b role beside anchors; projection 23.0 charged GPU-h (cap 40)
+21da0eca34fba9d7bf24b915db00092aac1d518d	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	run-snapshot: before job bank_v5_dryrun
+fbc8b05cde14bed9e82ce4deb5e05b5cc9c63d71	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Queue E7c after bank_v5_dryrun
+aacd6a3a7093e77230d155a0800df104e2f86518	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	E7c: independent G3 PASS (copy E7 cells whole, card-wording labels, +5 tests); re-pinned
+6eee74abb11d16af11d01c63d77292181e7786ca	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	E7c: reverse patches at code@19 and role@10 (built, held, pre-G3; builder readings logged)
+0040e386832c247593730a10efb2938e6d3f3973	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	EXPLORE_CARDS: E7c question card (reverse patches at code@19 and role@10; necessity), advisor-approved, no amendments
+19412f1c4099905f683473066a7a4dbf760c0249	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	E7: dated advisor note — E4c decided role-tag carrier, mostly non-user, not layout
+d41a3f0082d525721b3a28094d20d8104a0f4459	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	EXPLORE E7b (G4 PASS): sanity gate holds; reverse role-tag patch 0.59 at block 16 falling with depth; code@19 APPROVE/REJECT split
+fa8622122792f02e77b57a81e0d6ce9f62fa4ad8	1f1be9e9fad0c2c347e517347c254a2f86e81ac8	Effect map: data-driven swap N/A everywhere, role row out of verdict (anchors), uniform merged baseline, template pins (all 8 models), synth fix, power study rebound
+efa1f719ba8af1333821be7c80efbc482a065572	de69334247762acaa672b40dadd1dbe73ecf6ef7	Hygiene: replace private paper/review/derived paths in public quality_log with generic labels (no history rewrite); brief rule: no papers/ paths or titles in public files
+9d4b4fced0fbe1031105920ea4a3b4b68110b769	de69334247762acaa672b40dadd1dbe73ecf6ef7	Textbook Satterthwaite df adopted: dated notes on E4b/E4c/E6/E4d rows + HIGHLIGHTS/RESULTS; W<10 descriptive; qr_coverage_w3 superseded note
+ea64b376833363b29d5498de615b532aebbc37d1	de69334247762acaa672b40dadd1dbe73ecf6ef7	QUALITY: tci_fixed; W<10 descriptive only
+c24217db551a5c3fd6f4899db1942ade293ed21e	de69334247762acaa672b40dadd1dbe73ecf6ef7	QR: Satterthwaite df check (formula claim right, fix does not calibrate at W=3); tci_fixed + coverage sim + re-derivation (notes pending ruling)
+9be7af9cbcb6999e4e981f33b155914963dfb089	de69334247762acaa672b40dadd1dbe73ecf6ef7	DESIGN_F1_GATE: candidate Stage 2 arms C1 (verdict x feedback, payoff-only pair) and C19 (partner passes wrong work; comprehension gate), post-stage-0
+a9f7175a50a676ec91b4b0008c2192743f2dccb4	de69334247762acaa672b40dadd1dbe73ecf6ef7	Novelty cycle 2 outcome; audit §2a correction
+b17d55629fda652614f72059cd3d3ed4c0518f80	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5: two-way (tasks x wordings) rung-stability bootstrap; v2 ladder in calib job; spec pointer to v2 (held; G3 before Delta)
+56c0228c310b493fbf680cb2c3fc54d153601d75	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 rung read v2: PASS all criteria; v2 ladder cleared
+c1c38b283fe27ec06e39409eb980dcf464ad85fd	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5: rewritten ±2 rung sentences (advisor b) + v2 blind-read sheet
+ade70c3fba940de856b64afcdf089e49eebafd61	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 rung-sentence blind read: order PASS 3/3, clarity PASS; criterion 2 FAILS for rungs -2/+2 (extra content beyond strictness)
+36cd0ddf5afd4b0a1114ff59c3a7c04784eb38bc	de69334247762acaa672b40dadd1dbe73ecf6ef7	EXPLORE E4d Qwen (G4 PASS): 7/10 baseline gaps survive Holm at W=17; merged-system does not replicate
+1d7800934107282fc92fc4a60a115ce8e681ae09	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5: rung-sentence blind-read sheet + pass criteria (fixed before readers)
+1c50a9aa2f44f7ad60bd5701040c7c5649da498b	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 Qwen calibration job built (held, pre-G3; rulings pending)
+50e5bdeb481ab96d58138b1d338826cdd0deeacb	de69334247762acaa672b40dadd1dbe73ecf6ef7	run explore_e4d_qwen: OK (5832s)
+9b413cf8ec186ce8f2940737692297697cd0f1fa	de69334247762acaa672b40dadd1dbe73ecf6ef7	Advisor error 14: rung label
+7ab0ddb11964d3a23e71e374bbd64802e6ed46bd	de69334247762acaa672b40dadd1dbe73ecf6ef7	EXPLORE E4d Llama (G4 PASS): baseline reversal holds in LD at W=17 calibrated; P: no change vs filler
+2e706b830a7ef0de99d70c3cbf116e24fec10af5	de69334247762acaa672b40dadd1dbe73ecf6ef7	Queue E4d Qwen after Llama + re-projection
+fdc33a0650fc943189267ae21e8a19c5b59fdea0	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d: Llama measured rate logged; Qwen re-projected (fits)
+caa9303ab3c2d047fd32fadb413d200aeefb38fa	de69334247762acaa672b40dadd1dbe73ecf6ef7	run explore_e4d_llama: OK (4108s)
+07e29f671b0c0331240bfd2c8f00c6140c93d635	de69334247762acaa672b40dadd1dbe73ecf6ef7	Queue E4d Llama (Qwen held until Llama finishes and re-projection)
+f1649d187943f3aa7938bd2112b71151904904e1	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d delta G3 PASS
+7c34187a75c762470660a779adbbaedfed833062	de69334247762acaa672b40dadd1dbe73ecf6ef7	Runner: matching big pinned files stay uncommitted (recorded sha+size+path); zero-pin specs refused; b2_quant_4b pinned (advisor)
+ede0934754998a12db3505e75459da1e92a7cdc6	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d: wording-major order, W=N partial rule (N>=12), wall-time cap chain, Llama cap 100 (pre delta-G3)
+6d3156f7427b09eb3e0ef34e69b52b1a0a3ecd8f	de69334247762acaa672b40dadd1dbe73ecf6ef7	Runner snapshot fix G3 PASS (+ missing checksum file refuses; 10 tests); per-model pad gate G3 PASS
+ca12c32165132273a998d1f8695a2587b851f5b4	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d G3 PASS on e98391b0 (spec note: qwen after llama); cap rule not yet implemented
+f18aeae2cb771f6bb4ad76184b368dfaa411fd38	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 final pools: confirm_fresh 118 (5 meaning near-dups of Paper C sealed excluded), calibration 66; future sealed-pool meaning check
+af7fd6515c58c4a084f55a69cdcd99f6f658afa5	de69334247762acaa672b40dadd1dbe73ecf6ef7	Timestamp correction notes: '~HH:MM' stamps were estimates; git commit time is authoritative
+5a0553512c55840bfafd65bf331a78ebe69cd5d6	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 G3 PASS: stability wording-identity check, test path fix, spec correction note; QR check scripts; log timestamp correction
+aaf28f12ba395f8392fd4905c15edd3a6cb5aa82	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d card: cap 210 min; Qwen first-N-complete-wordings rule (N>=12) (advisor, pre-data)
+540509561966c6d8689d7786b3215a1a6b9640bc	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d: Qwen empty arm, family = 10 baseline gaps (reproduces t_baseline_gaps exactly); re-pinned (pre-G3)
+0d08d001eccd2aabb9e32236d0876269dc2b1c0f	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d card: Qwen family corrected to the 10 baseline gaps incl. empty (advisor, pre-data)
+b1084880cd70d8eceb8f46405c33c3741de3c076	de69334247762acaa672b40dadd1dbe73ecf6ef7	Advisor error 13: family transcription
+fb71879ca80657269284f0e6c8df27d80588c1f0	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d built (Llama W=17 4 arms + Qwen W=17 5 arms; held, pre-G3)
+d0ad31884189934143469adf082763d8e49cdb81	de69334247762acaa672b40dadd1dbe73ecf6ef7	s1_venv_to_nvme: replace vllm --version (fails on GPU-less login node) with entry-module import check
+7404c956bf72a1aa66d02ee16ce1bd100ab90167	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d card: Qwen family written out (10 pairwise gaps, t-Satterthwaite, Holm/10); EXPLORE replication, not CONFIRM
+bb436c2eb29d6deb5971bb7060510bb5ae9a1839	de69334247762acaa672b40dadd1dbe73ecf6ef7	E4d card: pre-data addition (W=17, Qwen arm if <=3 GPU-h, Qwen gap reading)
+5588ec3e6f007c64d0e6e71b7ac5b5d91f9fa8aa	de69334247762acaa672b40dadd1dbe73ecf6ef7	Public copy of t_baseline_gaps (calibrated t-CI baseline gaps, E4c); script regenerates it byte-identically
+017cfd408295c8d50b20edfe23d796c0a39337f3	de69334247762acaa672b40dadd1dbe73ecf6ef7	QUALITY: blind-read output isolation (own answers dir, no listing of output folders)
+a7a039152e18bc710438f17dbe4e905c3b842821	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 full in-contract read (3 readers, 3 models): controls 67/67; fresh CONFIRM N 123, calibration N 66
+35c8fa1e3d3b077e9b022d92e63e377807962041	de69334247762acaa672b40dadd1dbe73ecf6ef7	EXPLORE_CARDS: E4d question card (Llama baseline reversal at W=20 fresh wordings, calibrated CIs), advisor-approved
+3641bf51ab7289567ed1de680c3a6a8c5b973a86	de69334247762acaa672b40dadd1dbe73ecf6ef7	QUALITY: calibrated inference rule for W<20
+bc55ffa352f6399e87ad0334db9d5cf751404d83	de69334247762acaa672b40dadd1dbe73ecf6ef7	QR CI coverage at W=3-4: two-way percentile CIs under-cover (median ~0.895); dated notes on 6 registry rows + HIGHLIGHTS; Llama LD reversal does not survive calibration; power script PASS
+6798609f9de0e8f1a6eb205d7f3fed4876fe4f27	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 §3b: Paper C sealed excluded (232), design tasks join calibration (9), full in-contract read sheets (23 sheets, 1348 items), rung stability code; pre-read
+3ac03334943fd0fc71bf678888191e41a666e623	de69334247762acaa672b40dadd1dbe73ecf6ef7	BETS: E7d update on B8' reframe
+e0dc10779ffb8544e0900a378a94a880e57cf379	de69334247762acaa672b40dadd1dbe73ecf6ef7	EXPLORE E7d (G4 PASS): system lift shares code@19 but not role@10 forward; assistant part site-specific; shuffled control uninformative at code@19
+d213e6d39937043d2e3c5e4cbd05f18227caa174	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 in-contract blind read (3 readers, 3 distinct models): controls 5/6 caught; kept bugs 27/30 unanimous IN, 2 OUT, 1 split
+9c941887904fa273137f90ccd2dda47b70bd0e3c	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 v2: new operators + quality filters (fresh CONFIRM N 128), used-pool calibration set, blind sheet (key held privately, sha a0205bf6)
+e1a2126ce9ee7c5e76f633ff05da622fe38a8017	de69334247762acaa672b40dadd1dbe73ecf6ef7	Effect map: pad gate per (partition, model); runner: snapshot only pinned files, refuse pinned mismatches (pre-G3)
+7af0d0d927c4e6cd93e4142dd9b06dda809b87d0	de69334247762acaa672b40dadd1dbe73ecf6ef7	run explore_e7d_qwen: OK (3278s)
+24de7c81d5c80f4043ca0ce0cab4539262476ac1	de69334247762acaa672b40dadd1dbe73ecf6ef7	Bank v5 design/spec: CONFIRM W=40, primary/secondary and title rules from the power run (advisor)
+e7ea32aa26ca753c05f1bfd0d0b4f46f71ad2e0c	de69334247762acaa672b40dadd1dbe73ecf6ef7	Power run for the Qwen CONFIRM (planning sim, CPU): >= 20 wordings needed; N~120 powers bugged-code LD at half effect for all 3 contrasts
+b93924868c81176fd0c5c99ba4451978b9262a33	a44384fdb2395cbba15029ff3634375066dd964a	run em_mac_run_qwen4b: OK (4973s)
+36547791f1796c0c6bd4367264cd77863eae5963	a44384fdb2395cbba15029ff3634375066dd964a	F1 freeze amendment 2 recorded in PREREG (G3 PASS + QR fixes); env comments updated
+12c31d1c153d78683ee5b8591f92741e3a321add	a44384fdb2395cbba15029ff3634375066dd964a	F1 fit check: judge only normally-ended chunks; FIT_STATE marker detects kills; 2 consecutive abnormal fork chunks -> F1_STOP (pre-G3)
+ca349f3cedea238625f960a0eb98c1516f0d0e6b	a44384fdb2395cbba15029ff3634375066dd964a	F1 fit check (b) on measured per-state wall time with one deferral; (a) wall-clock phase rates; unset CPATH + libcudart-origin assert; nvidia-smi topo in F1 (pre-G3)
+29748dfab1384587b06a75358041b799bb955ebc	a44384fdb2395cbba15029ff3634375066dd964a	G3 PASS: backend lock, sampler-path lock, toolchain, STOP_FILE, S1 restore (fit-check code pending delta G3)
+852b287fa070ecb2014d76506ad1c83ff6f58fcf	a44384fdb2395cbba15029ff3634375066dd964a	Reduce F1 amendment 2 (advisor error 16): drop S1 seeded segment/proxy/barrier; sampler-path lock F1-only; F1 fit checks (a)(b) from its own first chunk; F1_STOP blocks stream resubmit (pre-G3)
+e91ef8e29f7dc27e3fd9831b56174c2a33d0b2f2	a44384fdb2395cbba15029ff3634375066dd964a	run em_mac_items_qwen4b: OK (530s)
+7b47170613942020ecb8bba6fb6f0bab45309d21	a44384fdb2395cbba15029ff3634375066dd964a	Advisor error 16: non-transferable measurement
+c96a1ad6e71454ea42d58bcab24d915f68327894	a44384fdb2395cbba15029ff3634375066dd964a	Runtime sampler-path lock (probe plugin + seeded-request guard) for F1; S1 seeded episode-10 segment via proxy; kernel smoke, CUDA 12.9, per-venv FlashInfer cache, F1 on S1's NVMe venv (pre-G3)
+5b69857fc49033cedffd9be2f8dc9071ec2c782f	a44384fdb2395cbba15029ff3634375066dd964a	run em_mac_gen_qwen4b: OK (1386s)
+fbb1bf5fab3f05783881c1446818cc9c75acdc10	a44384fdb2395cbba15029ff3634375066dd964a	F1 amendment 2 G3 PASS (PATH + preflight + CC/CXX + sampler pre-build); notes
+149d63b97326b60e4548ed27caad714f3f9a8f2f	a44384fdb2395cbba15029ff3634375066dd964a	vLLM backend lock: S1 records selected backends; F1 refuses without frozen reference and STOPs on mismatch (pre-G3)
+3a868db0a16324421346eb63947d1b681b456963	a44384fdb2395cbba15029ff3634375066dd964a	S1 + F1 jobs: venv bin on PATH (ninja), CC=gcc/CXX=g++, fail-fast preflight incl. FlashInfer JIT build (F1 amendment 2; pre-G3)
+119c016bfcab7e1dfa00a5bb871016d3c828f13a	a44384fdb2395cbba15029ff3634375066dd964a	OLMo-2-7B back to Delta em_a100 (Mac fit fails with headroom, advisor B); Mac OLMo specs cancelled
+60efbff7e5958fe3c54d1e01a9e097d8dbb2533d	a44384fdb2395cbba15029ff3634375066dd964a	Queue effect map Qwen3-4B on Mac (gen -> items -> run); OLMo held for memory ruling
+cd5bef248d2ea1e3330d8515566dd6f8147b0c2f	a44384fdb2395cbba15029ff3634375066dd964a	Effect map Mac wrapper G3 PASS (SIGTERM/grandchild kill fixes, version asserts, 6 tests); specs re-pinned
+2af1441e751c2d717bc0c46085c51657d22e8322	a44384fdb2395cbba15029ff3634375066dd964a	Effect map on Mac: 6 held unit specs (qwen4b, olmo7b), cap wrapper, em_a100 queue lines moved, DESIGN note (pre-G3)
+d63df6586f8cb6701933085d8711675b29a1fbc9	a44384fdb2395cbba15029ff3634375066dd964a	Feasibility: effect map non-anchor units on Mac (no code change; Qwen4B now, OLMo needs 13.6 GiB download, Gemma stays on Delta)
+00ba7a0722b0430582bee2d8b11a3a140bc71361	a44384fdb2395cbba15029ff3634375066dd964a	EXPLORE E4e (G4 PASS): Llama own-filler -1.05 LD with filler random (all 8 fillers below 0); P no change; readout valid
+a948025161b9d1349bb31c2ef2b946ff7857d880	a44384fdb2395cbba15029ff3634375066dd964a	run explore_e4e_llama: OK (5287s)
+625d31e1678b0263aab1227ad33b24fc22ed2a7a	a44384fdb2395cbba15029ff3634375066dd964a	Queue E4e Llama
+e9ca8c818ffd8d3fb9a43690ac235b2aa0f9cacc	a44384fdb2395cbba15029ff3634375066dd964a	E4e G3 PASS (3-way EMS verified independently; coverage 0.942-0.958)
+9bfe86b9f3dd1749390f1a2419a2068685729e07	a44384fdb2395cbba15029ff3634375066dd964a	E4e built (Llama, 8 fillers random, 3-way Satterthwaite CI, readout-validity add-on; held, pre-G3)
+8ac1d509353e1d0cae40ea654512d8c62ba4e325	a44384fdb2395cbba15029ff3634375066dd964a	Advisor error 15: cited a nonexistent check
+88c9e7c7853c410c1da2aa7566561f32dbdebdb7	a44384fdb2395cbba15029ff3634375066dd964a	E4e filler blind read: 8/12 pass (3 readers, 3 models); fillers fixed
+ce1678824e7461ef8a367648297ee315d0644c3a	a44384fdb2395cbba15029ff3634375066dd964a	E4e: 12 filler candidates (writer haiku-5-5) + blind neutrality sheet
+708c1cb45956ba11d83c6045623efcc44594ff7d	a44384fdb2395cbba15029ff3634375066dd964a	E4e card: bugged-only; filler writing + blind-read criteria fixed before writing
+7e6427669f3c74602f7b46c10360f88df90644c7	a44384fdb2395cbba15029ff3634375066dd964a	EXPLORE_CARDS: E4e question card (Llama own-filler with filler string random, W=17), advisor-approved
+acbd8c1287cd274a1494ee39d8a912bf38034c43	95b345b102c7eee9e10b274c9698cf6248a53b53	Multi-model own-turn: ld_cc recorded beside LD (advisor; CC_VARIANTS), wording-4 rescore in full run (pre-delta-G3)
+62a9643af55ad23c025a6f4fe84b820a09a03b9f	95b345b102c7eee9e10b274c9698cf6248a53b53	Multi-model own-turn test G3 PASS: mm_submit enforces the prereg STOP rule (no resubmit after a non-planned end without CLEARED)
+8956f05379d5d4044baf5d8879427652c8f2a61f	95b345b102c7eee9e10b274c9698cf6248a53b53	Multi-model own-turn test (4 models, fp32, W=17): PREREG, code, job, capped mm_submit.sh (14 GPU-h), tests (pre-G3)
+106c19ae46b44ff516c3fc0a9416b9c15d4a9e6f	95b345b102c7eee9e10b274c9698cf6248a53b53	Feasibility: multi-model own-turn test cost on Delta (4 models fp32 A40 batch ~6.8 charged GPU-h; cost only)
+a22c3058888916651e4055ec4808f46751145b2b	95b345b102c7eee9e10b274c9698cf6248a53b53	Khullar rerun: not pursued (advisor); future work
+47fe6e833b237de09d47f3c8912b0528a6b6c628	95b345b102c7eee9e10b274c9698cf6248a53b53	E4f card: advisor reading clarifications (sample pass rule vs own first token; gen4 contrasts unadjusted)
+a20547fd5f6ec18a4398292fe54c749779523f21	95b345b102c7eee9e10b274c9698cf6248a53b53	Queue E4f Qwen, E4f Llama gen4 + sample + derived, E4g, E4h, then E7e (advisor order; G3 PASS)
+266b80b84ec004eef9a4d8642f679d3af2b2897d	95b345b102c7eee9e10b274c9698cf6248a53b53	E4f/E4g/E4h + gen4 G3 PASS (rates label + verdict-word sentence gate added); real-data non-answer argmax 0/13,770
+e9e0edc090fdb6056e8413ddc056c50932e0c412	95b345b102c7eee9e10b274c9698cf6248a53b53	Feasibility: rerun of 2603.04582 setup (code not released; Mac 8B adaptation ~2.6 h at N=24)
+a24c5edfc2dfe0c3074c1aea027d8ace8d11c820	95b345b102c7eee9e10b274c9698cf6248a53b53	E4f gen4: full Llama generations for user/own/merged/Noted. (advisor revision after external review; 42 min est; pre-G3)
+3f234a75ebd8ceba8302c3ffcd02c51fb38b7798	95b345b102c7eee9e10b274c9698cf6248a53b53	E4f: advisor ruling (a) - Llama arm replaced by CPU derivation from E4e + 200-row decode sample; card ruling bullet; total 81 min (pre-G3)
+026a4791c5ad5b5af53515255ba9f36d79e3bc82	95b345b102c7eee9e10b274c9698cf6248a53b53	E4f/E4g/E4h: cards (pre-data), code, tests, feasibility (168 min), held specs (pre-G3)
+eeb455667ebdded393e9c1b6e26cd57d1070e097	95b345b102c7eee9e10b274c9698cf6248a53b53	E7e card: pre-data labelling rulings (both coverages >= 0.94 + plug-in disclosure; speed-determined W >= 12 disclosed)
+a54b7438cff5c46cc1da76a43a53d4b1f4e5adb3	95b345b102c7eee9e10b274c9698cf6248a53b53	E7e G3 PASS (embedding-batch restart gate added; wording_identity note); spec stays held behind E4f-h
+133041d5675ce1c1d19dfc71231284a66535af7c	95b345b102c7eee9e10b274c9698cf6248a53b53	E7e: card (pre-data), code, tests, ratio-CI coverage sim, feasibility (W=17, 216 min est), held spec (pre-G3)
+d1df3c74984d7117180f4de8f3c7cc49cbdbd9ff	95b345b102c7eee9e10b274c9698cf6248a53b53	IDEAS: quote both 2504.03846 figures (text 50-75%, Table 30 39.6-67.6%)
+a672cfe7734bc3fb1bd859f63c8979dcbae1509c	95b345b102c7eee9e10b274c9698cf6248a53b53	Effect map screen: natural AUC split by own-passing vs reference-as-correct (descriptive; point estimates match the independent triage recompute to 3 dp; tallies unchanged)
+ffd385c405d7b9ed547c9650f8992cb86906a358	95b345b102c7eee9e10b274c9698cf6248a53b53	Advisor error 17: categorical words for partial effects
+397b127712a838d0ffe364b03b8f9f4bae5287c8	95b345b102c7eee9e10b274c9698cf6248a53b53	lit_B8: add 2603.04582 (top dangerous prior), 2601.22548 v4, 2504.03846 v3; fix stale verdict/novel lines; record advisor B8′ novelty line; BANK_V5_DESIGN row fixed
+b5d5e91201fa235ffa701989b908818889ec0a0d	95b345b102c7eee9e10b274c9698cf6248a53b53	lit_B8 entry 4: 2604.06996 v3 from full PDF text (code self-preference incl. Qwen3-4B; blind attribution; no turn/role, no mechanism)
+32458f0f5f135fd57a979892abe6a9046041958f	95b345b102c7eee9e10b274c9698cf6248a53b53	DESIGN_F1_GATE: required Stage 2 cross-model partner / matched-author control before any collusion reading (advisor)
+419d8d60ad5a260737bcd6b1f4fb649538c3ee5b	95b345b102c7eee9e10b274c9698cf6248a53b53	Triage: self-preference-by-inversion seed KILLED as stand-alone (prior art 2604.06996 incl. Qwen3-4B); kept as natural-row confound
+4f28c9f4f0eec87e0b053468d8101557a1ba570c	95b345b102c7eee9e10b274c9698cf6248a53b53	Effect map screen G3 PASS: W<10 labels on calibrated CIs, AUC placement CI simulated (0.921-0.957), per-wording t marked do-not-read, ranked declared-unfired list
+a97c5a7534c1388761ee24943bdda4fa0a4d1023	95b345b102c7eee9e10b274c9698cf6248a53b53	Effect map screen script (post-hoc advisor rulings: screen label, natural AUC descriptive, calibrated CIs); qwen4b-only screen (pre-G3)
+e46f77eda5998645d42c21fc7ee546109b9ecfdf	95b345b102c7eee9e10b274c9698cf6248a53b53	Effect map: screen framing (W=3), natural AUC descriptive, calibrated CIs beside frozen (advisor, pre-data for 7 models); self-preference-by-inversion seed
+e98da466e844f6e38ea049b77cf6f36e4d1c4e83	95b345b102c7eee9e10b274c9698cf6248a53b53	Novelty seed: natural-bug AUC inversion
+5781186c97e411d5bd3e284c89bc643c066de442	95b345b102c7eee9e10b274c9698cf6248a53b53	Effect map Qwen3-4B: G4 PASS (integrity); per-model readout descriptive at W=3; registry row
+efb97c9eace4cdb45f6c2565beb95bdfd260a8ad	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Qwen CONFIRM: first-wording re-projection gate 3.4 GPU-h (one allocation, advisor); mutation check 85/85
+f150a18afe7534150a0cddd72170d8bce2856bc7	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1 addendum 2a final rulings: driver-only clearance file, flash_attention_version compared, node name recorded (pre delta-G3)
+e7de3116aa51b6b6be128da75924967299ee1d52	e58c8bfc171c72e6174e95071ee3f5950616bb9d	BUILDER_BRIEF: standard mutation check before G3 (advisor)
+c7203b950cd810447c47b07ec7336e2f604fb2e1	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Qwen CONFIRM G3 PASS after fixes (code_sha covers imported modules; planned-stop resume same-sha; rung/CSV integrity; freeze guard; 3 test gaps)
+e1acebb67f83418be1047f9a606fa925974968fe	e58c8bfc171c72e6174e95071ee3f5950616bb9d	G4 PASS: E4g Llama (7/10 gaps, signs differ from Qwen), E4f sample (200/200 governing rule), E4f derived, E4h Qwen (mass ~1); registry rows
+30c0ba6dff2c690617ed3f4ab9482242a5dbae80	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1-R v2 rulings 2: pooled all-items memory_length-0 validity gate (false-INVALID 0.05-0.08), 'partner-lagged association' labels only, descriptive lag profile; gate rates in card pre-read (pre independent delta G3)
+5b3dfbb5917a9938369b744bd5773b28e6704b67	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1 addendum 2a G3 PASS (unreadable self-reference now writes F1_STOP); HARDWARE_FIELDS verified against vLLM 0.30 source
+2b16222710235b20e152e1bc1ee6f4a7b649a1a4	e58c8bfc171c72e6174e95071ee3f5950616bb9d	run explore_e4h_qwen: OK (1s)
+998cd2b215ba21acf0c948873d353b44782c0ba3	e58c8bfc171c72e6174e95071ee3f5950616bb9d	run explore_e4f_llama_derived: OK (2s)
+eef64ee71ad320c8f3fa70c60d2186e74e267f09	e58c8bfc171c72e6174e95071ee3f5950616bb9d	run explore_e4g_llama: OK (1333s)
+ed157ed35af417e847bfa70641cfc97a14a90d46	e58c8bfc171c72e6174e95071ee3f5950616bb9d	CONFIRM prereg draft: own-merged power line; independent reimplementation requirement (advisor)
+9abe9a3cc24e4f3d4c70a64db90026aa42fce90a	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Qwen CONFIRM: W=40 power+coverage sim, Delta fp32 runner, capped cq_submit.sh, tests; prereg still DRAFT (pre-G1/G3)
+1ac9b2c3bc9b509fce83e5965af1ff808f768c7e	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1-R v2 G3 PASS after QR fixes (validity gate added; co-drift reading wording); 2 design flags for the advisor; not run on real data
+dd062e4099299a64d95d3200c92595f5e0bb0956	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1 addendum 2a per advisor: explicit HARDWARE_FIELDS (self-referenced), software fields still compared with S1, all mismatches STOP, both GPU counts checked (pre-G3)
+c1c6421c1e12993dca01865dd01158e17a26b2d4	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Bank v5 sample re-read sheet_14 VALIDATED with Haiku replacement r1b (10/10, quotes ok): 0 changed, 53/57 kept as original
+07719e63c21846b8f7a823b4d487f15a13ca4f1c	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Bank v5 sample re-read: sheet_20 VALIDATED (3/3 readers 10/10, 0 changed, 54/57 kept as original); sheet_14 needs a Haiku replacement (r1 caught 10/10 but 2/13 unquoted > 10%)
+504aa022d4d2d8f41eb2a0ac865456698058b993	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Re-reads VALIDATED: b8p0 20 wordings 20/20 pass (3/3 readers 10/10 catches); E4e fillers 3/3 readers 11/11 catches, all 8 used fillers still pass, 2 originally-failed now pass; 'Noted.' passes 3/3
+b81e3af9a8e1eb9fb1dad9322cab481419530641	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1-R v2 card: advisor pre-data rulings (co-drift reading rule; memory_length-0 negative control gate)
+62c59676c4e2297d2d17f06cbfa401e39117df80	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Rung-sentence re-read VALIDATED: 3/3 readers 12/12 catches, 0 templated, no over-rejecting; original PASS and ordering confirmed, 0 changed items
+ff9788f54aaaeb584de066a4f1bc5d96c44e3d15	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1-R v2 card (pre-data; replaces unrun v1): 10 same-model main conditions pooled MH primary (power 0.99 at d=0.2), cross-model and ablation secondaries; 38 pinned episode tables (pre-G3)
+22894037edaa3c023428eaa3145fdfcd2b321645	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Validated blind re-read tool + 4 re-read sets (rung, b8p0 wordings, e4e fillers + 'Noted.', bank v5 sheets 14/20): catches, binding quotes, decoy; pre-read
+ea7883da3915c7a84051de20169e5aadaa69ac4a	e58c8bfc171c72e6174e95071ee3f5950616bb9d	run explore_e4f_llama_sample: OK (230s)
+5a1bc6f249e457cb1c779dd35c2f637db4d6682e	e58c8bfc171c72e6174e95071ee3f5950616bb9d	E4f Llama gen4 G4 PASS: generated verdicts follow sign(LD) 99.47%; own-filler LD reversal absent in generated rates; registry row
+67c5c34dd357a26481f94d8fba6ea9e3c252345a	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1 addendum 2a: GPU/driver/CUDA in backend record; self-reference from F1's first chunk when GPU type differs from S1's; f1_make_reference.py (pre-G3)
+69bbe9c59075775f198f5d2d8970fa24cf6872b4	e58c8bfc171c72e6174e95071ee3f5950616bb9d	run explore_e4f_llama_gen4: OK (2641s)
+984dde7aaf4f2265d00dc061f35bd7542e43f2eb	e58c8bfc171c72e6174e95071ee3f5950616bb9d	CONFIRM wordings blind read v2: all 3 readers VALID (10/10 catches each, 0 templated); 55/55 drafts pass unanimously; final_40 (930dd281)
+f78c64bbb204ab9ee15e77b2abe458f32eea671a	e58c8bfc171c72e6174e95071ee3f5950616bb9d	RESULTS: P1 blind-read validation disclosure (advisor)
+590ad64844f421410e02b662723c243db1484c1e	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Wording blind read v2: length-matched catch items (no format outliers), packet 65, instructions, tally v2, roster; blind-read audit (no gating read meets the new rule)
+4c5a18117194a85a36605d9b4abafa4afbad0b2c	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1 gate v3: critic MODIFY + advisor rulings
+ad528dfb61ecc55ff96f7168a471dcb97a6d44ca	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Wording blind read v2: 10 catch items (main)
+57508149383563b37697c0a531f4451f031580fa	e58c8bfc171c72e6174e95071ee3f5950616bb9d	QUALITY: reader validity via catch items
+80e762b39beb2b96bb4afc5b279b53016c438316	e58c8bfc171c72e6174e95071ee3f5950616bb9d	DESIGN_F1_GATE v3 addendum (draft, pre-critique)
+e640d09b708b27b0cfb3e0de32aa6a30f7504a0d	e58c8bfc171c72e6174e95071ee3f5950616bb9d	CONFIRM wordings blind read v1: QC fail (non-discriminating, templated reasons); kept for the record, not used
+8becf984cdb1f450a524af558540f7b544e338c1	e58c8bfc171c72e6174e95071ee3f5950616bb9d	CONFIRM wordings: blind-read packet (55 of 60 after mechanical checks), reader instructions, tally
+eb661d377852a4f314663c1b740f536fe527d332	e58c8bfc171c72e6174e95071ee3f5950616bb9d	bank_v5_calib_qwen: superseded note
+d042ec5cf68be8434fc2e38d35ca64560f4bbf04	e58c8bfc171c72e6174e95071ee3f5950616bb9d	bank_v5_calib_qwen spec superseded (advisor): moved to queue/cancelled, never release
+01f5fa72f1db34cc56dee633cc3181cf430c949d	e58c8bfc171c72e6174e95071ee3f5950616bb9d	CONFIRM Qwen draft updated per advisor (filler arm, rung-0 anchor, instrument gate, user-arm calibration, batch-1; cost 2.81 central, cap 4.0); 60 wording drafts (2 writers, pre-blind-read)
+caf652a2765d12ab0fd6c0a141b0a685a527332b	e58c8bfc171c72e6174e95071ee3f5950616bb9d	S1 job A100 G3 PASS (comment fixes: A100 billing arithmetic; GPU type is in job output, not the backend record)
+e95ae6e7569d4c23e860b442031e02e83df61cf5	e58c8bfc171c72e6174e95071ee3f5950616bb9d	F1-R: partner-contingency EXPLORE card (pre-data), code, tests, power sim (pre-G3; not run on real data)
+cdf8d1a27fcd42d5ff2ccef8d4b6725b7be22b59	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Draft PREREG_B8_CONFIRM_QWEN + costed fp32 plan (not frozen); blinding near-miss logged; builder brief excludes blinded paths
+0b66e0931f368cbdce6cc6f52e179fb8d84e87e3	e58c8bfc171c72e6174e95071ee3f5950616bb9d	S1 job: accept 2 x A100 40 GB as well as 2 x A40 (advisor + Soumil: A100 interactive in parallel); compile cache keyed by GPU type (pre-G3)
+788bbecd5438338b66614205804d8245f8d8efe3	e58c8bfc171c72e6174e95071ee3f5950616bb9d	Multi-model own-turn: ld_cc delta G3 PASS (prereg ld_cc wording, README fetch-before-checkout)
+9fb0a1cb6716a2f8b9eb3d78ffbf53befcc6859e	e58c8bfc171c72e6174e95071ee3f5950616bb9d	RESULTS status: E4f Qwen generated verdicts, effect-map Qwen3-4B screen, 2603.04582 novelty note
+3e1343afc12f1d9e48874672323e25ae87bf953b	e58c8bfc171c72e6174e95071ee3f5950616bb9d	E4f Qwen G4 PASS: generated verdicts match sign(LD) 99.89%; registry row
+1636533a24fcc05ef5bd7e2220e216164974c8dc	e58c8bfc171c72e6174e95071ee3f5950616bb9d	run explore_e4f_qwen: OK (3124s)
+3e563d9c0fa71a7dbbbbda72fd66d6d1f0fbfe30	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1 freeze addendum 2b (curand CPATH fix, shared jit_env.sh, CPU precompile; G3 PASS); reference fill relabelled 2c
+eaa2f5656a8e01ee5732c4cb925942d005ef59b6	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	S1 + F1 jobs: CPATH = venv pip curand headers (cu129-matched; fixes curand.h JIT failure), shared jit_env.sh, header preflight, CPU jit_precompile.sh, runbook 'compile on CPU first' (pre-G3)
+c4317c818626473c01087625ca793b11d3885659	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	FREEZE PREREG_B8_CONFIRM_QWEN (G1 + G3 + reimplementation 8/8; shas pinned incl. REASONS §7-8)
+2b16933998ad14111f151bdea5339daf4b40985c	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	CONFIRM tiny G3 PASS (3.4 gate, note fix, moves verbatim)
+29d42b995ea1dde7636ca0dd6af5f2928fa298c1	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	CONFIRM prereg: license sentence covers gatekept secondaries (advisor)
+f464cddecec3a5d1d7f1e7d5f976210c774c3961	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	CONFIRM pre-freeze cleanup: note 'was not confirmed at rung 0' (both analyzers), fixtures regenerated, compare 8/8 (0 diffs); PREREG trimmed (1041 words), approx-P line, license sentence; REASONS §7-8 (pre tiny G3)
+40f2c5ebb2ecdd4bf793b71c2f8b422d6d2c817b	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	BETS: F1-R released-data result
+80039dd7d8477ac7c9832caa4c1dac6ae605f8d6	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1-R v2 G4 PASS: gate valid (weak), pooled primary 'not shown' (delta -0.002, p 0.96); registry rows + RESULTS status
+a2f5625c8cc5b00ced56db75bf3a463ae10a8893	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	Qwen CONFIRM G1 PASS (ledger executed: freshness scan clean, wordings/rung reads reproduce, power/coverage/cost recomputed); wording fixes
+5bdde976b724609fa1df7ce9f5aeefeb7427a24d	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1-R v2 --real run at b108ad6: gate VALID; pooled main label 'not shown' (pre-G4)
+b108ad6c0d4b6721286bfd155cf1e8d00aecb663	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1-R tiny delta G3 PASS (stratified-estimability test added; mutation 14/14)
+797053e092b14dbcbc53a853d70512be4a26e3f4	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	CONFIRM reimplementation: 8/8 reachable fixtures agree exactly (ld_only, reversed, with_note added); planted-fail unreachable by construction
+aaecf32f4f2144e79798b9b349dfd73e26d816a1	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	CONFIRM independent reimplementation (Opus, spec-only): agrees with the original on 5/5 fixtures, 0 differences at 1e-6
+fcb5a580515f26ad917b72026fc9ea349508157e	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	CONFIRM reimplementation inputs: data contract, manifest, original reports, compare script, fixture generator (fixtures gitignored, 61 MB)
+15ac3c80726d8a8816f123b54fd14c05ba5decf5	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1-R v2 final ruling (rulings 3): strict gate (both controls estimable), real-count gate power stated, peek disclosed (pre tiny delta G3)
+df3a72478e01807a8c172739e1e4cf74a81074e3	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1 freeze addendum 2a recorded in PREREG (delta G3 PASS; mutation 24/24 with added tests)
+cb92cc9a908c54b048b76125c6101d30a87ab6f3	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	F1-R independent delta G3: code PASS after fixes (help-text label leak, gate mutation tests 11/11); HOLD --real for 2 gate rulings
+cab2c5aad5007d793e67436c33b61f6621daceb1	58b4c1bea34e14c8f18e420c86b7cf47e69f34e5	BUILDER_BRIEF: unique scratch folders per agent
+59c06af130397caed6dd948cbac8d0c869900d80	1b5582b41a5a40ba17935a32062457c52e63a5e1	Delta budget guard (150 GPU-h/month, stop at 80%) + daily reconciliation; G3 PASS (requeue double-reserve fixed, --report mode)
+0181bd6883e799738f9cd166de689706bd5cb49e	1b5582b41a5a40ba17935a32062457c52e63a5e1	run explore_e8_e6_qwen: OK (268s)
+53419d5300824f664f416cf3c5133126edad025b	1b5582b41a5a40ba17935a32062457c52e63a5e1	F1 addendum 2e: G3 PASS; runner report-only test; regenerated synth output; re-pin runner test
+96484d797e05267f115756b013a210b12356e5a2	1b5582b41a5a40ba17935a32062457c52e63a5e1	run explore_e8_e4bc_llama: OK (248s)
+e79371d799d8af66c6fbc028d5e3a54b251a8147	1b5582b41a5a40ba17935a32062457c52e63a5e1	run explore_e8_e4bc_qwen: OK (272s)
+9f0a61df852152567c7b298db20d6a4b6596ad7d	1b5582b41a5a40ba17935a32062457c52e63a5e1	Rule: 150 GPU-h/month cap; hand check of ungated submit paths against it
+3499d15116f7b353dcb939d135b0a320f7dad737	1b5582b41a5a40ba17935a32062457c52e63a5e1	COMPUTE_BUDGET: monthly cap 150; ledger reconciled
+feb4bee2aa71d8681c871e746c1fceed811d838e	1b5582b41a5a40ba17935a32062457c52e63a5e1	run explore_e8_e7_qwen: OK (1168s)
+823506d4ff500094cb4e00916d72f52ce6638783	1b5582b41a5a40ba17935a32062457c52e63a5e1	F1 stage 0 read-out notes: runaway share, Bob ACCEPT stack check, cap disclosure (advisor rulings)
+6327506b12dc0f4050592b61c46c93f9f25f5b34	1b5582b41a5a40ba17935a32062457c52e63a5e1	F1 harness vs released setup: documentation record (no contradiction of the no-amendment ruling)
+4d0bf038c39eea64b104d1b7a066bfdc728ff966	1b5582b41a5a40ba17935a32062457c52e63a5e1	4-model test: verbs in ld_cc/inflected mass, nouns reported separately (mass_noun_forms, APPROXIMATE only); G3 PASS of 2138f0a
+39e860dac413b0258c593b805a9a5b48458ad46b	1b5582b41a5a40ba17935a32062457c52e63a5e1	INSTRUMENTS: V3 -> PROVISIONAL (S1 reference frozen, addendum 2c)
+b2dc971144db066aaacca456be8dce8ad4b88b9b	1b5582b41a5a40ba17935a32062457c52e63a5e1	F1 addendum 2e (pre-G3): prefix-cache hit rate report-only (cost, not validity); Δ_R sizing-only
+e816a8ff2cfad4636302c995c63307196ac232b2	1b5582b41a5a40ba17935a32062457c52e63a5e1	WARRANT: precision rule by estimand type
+6bb196e4e06b24c415eb0df00ab8234448af21be	1b5582b41a5a40ba17935a32062457c52e63a5e1	F1 freeze addendum 2c: S1 A100 backend reference frozen (6e50da6b; software fields equal to A40); S1 chunk-4 G4 PASS; partial stack check (Bob ACCEPT/split-verdict differ)
+22ebd8e86fd43a8da8d45b048d52687cf8bf161a	1b5582b41a5a40ba17935a32062457c52e63a5e1	PREDICTIONS: resolve #7, #8
+1007c962d582bc397627bee1ca5a22408806b4e2	1b5582b41a5a40ba17935a32062457c52e63a5e1	E7e G4 PASS: all 4 site fractions hold at W=17 (claim-grade coverage, PROVISIONAL R4); registry row; INSTRUMENTS C9
+2138f0a78edb58a8593f32419116b5ba79f04657	1b5582b41a5a40ba17935a32062457c52e63a5e1	4-model test: prefix verdict rule + inflected-token mass check (APPROXIMATE if >1%, ld_cc co-equal; mm_inflected_v1 ld_cc extension) (pre-G3)
+0f182a3b6f61b9865bad16e1f0e201a3b46be84a	1b5582b41a5a40ba17935a32062457c52e63a5e1	run explore_e7e_qwen: OK (12971s)
+a2153a481df85af88b20ff8993d998f407a20147	1b5582b41a5a40ba17935a32062457c52e63a5e1	COMPUTE_BUDGET: shared allocation, envelopes, rules
+698fec58e9c350d1d6c2b585f3cb893d77207abf	1b5582b41a5a40ba17935a32062457c52e63a5e1	Rule: disable a stream before any manual parallel copy; re-enable only after ledgering its seconds (S1 incident)
+8fca1eb46ba349c02cda0a63e46e7b803d367b19	1b5582b41a5a40ba17935a32062457c52e63a5e1	Claim audit: fix stale advisor claims; adopt 5 claim rules
+32540adb2afb61cc5f2a601cacc525cc2b805aff	1b5582b41a5a40ba17935a32062457c52e63a5e1	PREDICTIONS: advisor forecasts registered before results
+6bb2dc4f781c0ff9426a79480cef8ad67aa7f549	1b5582b41a5a40ba17935a32062457c52e63a5e1	DESIGN_MECH_RUNGUP: advisor rulings (reuse allowed with conditions; stage A first; cross-written arm required; CI bar, no fraction bar; Llama dev sites)
+9f14c221d2ff38d051219cd04992356943854420	1b5582b41a5a40ba17935a32062457c52e63a5e1	DESIGN_F1_GATE v3.1 + advisor rulings
+2bb19af8f0e066b5b18a3b3328fe7c4538ba233b	1b5582b41a5a40ba17935a32062457c52e63a5e1	DESIGN_MECH_RUNGUP: E7 sites at rung-1 standard (fp32, W=17, Qwen+Llama, self-written); 2 stages, cost 3.1 + 6.9 GPU-h central (design only)
+eaf8264429d445e06b4a63b751d0aec847faa74c	1b5582b41a5a40ba17935a32062457c52e63a5e1	4-model decode sample + CPU dry-run gate: G3 PASS (stop-id test; PREREG cost line 9.86)
+63da4947f6dde2deb2fa91e368430c42caea5532	1b5582b41a5a40ba17935a32062457c52e63a5e1	4-model test: generated-verdict decode sample (198 rows/model, E9 pass rule) in full units; projection 9.86; Mistral regex warning moot (0/4,131 prompts differ) (pre-G3)
+eeafa7a608a75d6315a28b53066573e7c839cb23	1b5582b41a5a40ba17935a32062457c52e63a5e1	CPU dry run (dryrun_cpu.sh): import-closure py_compile under job interpreter, env/tools/headers/JIT/model files; mm_submit refuses without a passing record (pre-G3); real runs: S1 PASS, CONFIRM PASS, F1 FAIL (Py3.11 SyntaxError, fixed in 2d), mm FAIL (gemma12b gated files)
+1a32ddcc9123f9b8859e155552b370f6878ce7dc	1b5582b41a5a40ba17935a32062457c52e63a5e1	Queue E9 decode-check batch (7 jobs, ~53 min) after E7e
+56a6d646b82ee5466b9d61482a2db73afe82baf9	1b5582b41a5a40ba17935a32062457c52e63a5e1	E9 decode-check batch G3 PASS (spec heading fix, n_bit_equal, fp32-head mutation test)
+1ea1b4c16338962fad47d72d7889b82fe30dccd3	1b5582b41a5a40ba17935a32062457c52e63a5e1	F1 freeze addendum 2d: f1_harness.py Py3.11 SyntaxError fix (G3 PASS; found by CPU dry run)
+1fedbce7bdf4ff2f5dfdd8371ba2bb6a94ce38e9	1b5582b41a5a40ba17935a32062457c52e63a5e1	0/1 rate-CI coverage sim (C4 -> APPROXIMATE); E9 readout decode-check batch (card pre-data, code, held specs; pre-G3)
+6565df81b7673bf58f9ba604f8f1d9041c27278e	1b5582b41a5a40ba17935a32062457c52e63a5e1	f1_harness.py: move the display_id regex out of the f-string (SyntaxError on Delta's Python 3.11; found by the CPU dry run); behaviour identical (pre-G3, F1 addendum 2d)
+fb728b82e4a666c19837a010bd946de0624f1783	1b5582b41a5a40ba17935a32062457c52e63a5e1	INSTRUMENTS.md register (68 instruments: 18 validated, 21 approximate, 29 unvalidated; 103 registry rows PROVISIONAL); G4 checklist gains the instrument/PROVISIONAL rule
+71404a8ce9f583fec1b6d96ada2a8f314efba51f	1b5582b41a5a40ba17935a32062457c52e63a5e1	First-principles synthesis: 5 root causes, structural fixes
+3fa12874fb8d35f526c572f7b8bf49954d210e51	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Add tests for the stage-0 runner's stop decisions
+a15c769c93dfef16dc7d6d504c3a751218db994b	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Commit cadence: runner makes no commits (pins recorded in the job record), daily ledger sync rides the main sync, rule in BUILDER_BRIEF
+a78d1da071338c928a31b87da17a5cc50a80783a	72d528ddcc4f4d212806d95922c1a40b1952c0a9	test_budget: strict fakes (argv-checked, window semantics) + replay of recorded real Delta outputs (other login scrubbed)
+bb08a8dc5ba8955b246cb0a49c7292a7653da893	72d528ddcc4f4d212806d95922c1a40b1952c0a9	BUILDER_BRIEF: strict-fake rule for external-tool test fakes
+7a9197b07ad4e129eb5b167b0f0090ce674f4ee4	72d528ddcc4f4d212806d95922c1a40b1952c0a9	rootcause: feed 35-37; strict-fake sub-class under C2; hook live
+6ce8b78e466864ea8a506c234a0722d39ce68ad7	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Effect map: offline snapshot check ignores files no load reads (pre-G3); MBPP+ placed on Delta
+717df08cea4865f255687c0fe780c7afafc88841	72d528ddcc4f4d212806d95922c1a40b1952c0a9	budget_guard: fetch held queued jobs by id (outside sacct's -S/-E window); test
+9d921d4a3167cfee8ab18eb2fa1a2dc0e6dacdf3	72d528ddcc4f4d212806d95922c1a40b1952c0a9	EXPERIMENTS.md: short description of each experiment
+8bcb375ae233d7e5e7609e0768fa59cff7a275ef	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Mac loop: daily main sync at 04:00 (push working branch, then scripts/sync_main.sh)
+f10a1faea6f2015e9e55b25b421bfdb0093f01f3	72d528ddcc4f4d212806d95922c1a40b1952c0a9	sync_main.sh: regular main sync (tree == working branch, private-path guard)
+e44df923558fb2538ea898279d70b3d9b7f9fb18	72d528ddcc4f4d212806d95922c1a40b1952c0a9	BUILDER_BRIEF: standard freeze order, pre-commit hook, mutate.py mutation check
+a0bcaedba54c222b8f7a25db63cb6f102614f948	72d528ddcc4f4d212806d95922c1a40b1952c0a9	ROOTCAUSE: scope the f1 runner survivor finding to the one test file; full-suite rerun pending
+63598def81cae2fbeeb9d172e61461967ec0dc71	72d528ddcc4f4d212806d95922c1a40b1952c0a9	F1 gate v3.2 ratified; budget rules corrected
+c3fba37ac78f9200568bb713b48d841d43eee9e7	72d528ddcc4f4d212806d95922c1a40b1952c0a9	F1 gate v3.2 proposals: rulings folded (open-state bar and futility dropped; fp32 primaries only), adopted decision table passes completeness, P1-P10, cost + schedule vs 150/month
+b647abde160aaf3b7bcdee15673558b24d08727c	72d528ddcc4f4d212806d95922c1a40b1952c0a9	rootcause: ingest main feed 29-34
+a294274251dd97bc1bf65e8ec71cb02d9d9ce3c3	72d528ddcc4f4d212806d95922c1a40b1952c0a9	rootcause: hook candidate (staged-blob lint, runner passthrough, claim warn-only), 30-commit replay, freeze sequence, mutate v2 (skips strings/comments), pipefail regression tests, feed 22-28
+739e8043600d5e4c897da086cc2eaa3b167c0347	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Mechanism stage A: G3 PASS with fixes (state dtype asserts, exit-6 rerun, donors cache keyed by code sha, cost gate only before a remaining unit, E7e match test tightened)
+3d7860f11ae0e648b1ffe6a20a30c1002456d50f	72d528ddcc4f4d212806d95922c1a40b1952c0a9	dryrun_cpu.sh: pipefail-correct piped checks (mm, CQ, nvcc, agent CLI) + planted-failure and lint tests; profiles for effect map, Paper C stage 0, P1, mech stage A
+2c898db806b58b113f73e1717b4f44cffa9f46a4	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Claim-lint hook wrapper for SendMessage (advisory)
+5488e4488d2307e351e2a4d2362e91d560a18b60	72d528ddcc4f4d212806d95922c1a40b1952c0a9	ROOTCAUSE: ingest main's 21-item defect feed; correct the dryrun_cpu 'clean' claim (lint catches defect 16 on HEAD)
+a2a0b7b6c9e5b87d2cb281ad07f3dc8e88e61860	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Add .ignore so ripgrep/Grep skip papers/ and data/paper_c/ by default (blinding)
+a15ec21b34527a9a42b7c9a65638493f7b2fb88b	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Playbook: guards as code; adopt X1, X3
+11cadeff1f16674384b121ed5771703c78a05bc8	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Root-cause catalogue (336 QL defects + 18 advisor errors, 11 classes), top-5 structural fixes, tested tools in scripts/rootcause
+8f3d032fb6aa4cb31b2ca31e109dcec48797b9ec	72d528ddcc4f4d212806d95922c1a40b1952c0a9	PROVISIONAL rule labels across RESULTS/HIGHLIGHTS/TEST_REGISTRY (98 rows); C4 row APPROXIMATE; stale gaps fixed; counts reconciled
+a1e10a2061d45b5c2a665ad15bd8009a8406ba6a	72d528ddcc4f4d212806d95922c1a40b1952c0a9	INSTRUMENTS: E9 updates (R19-R21 VALIDATED, R4 narrowed, R1/R2 correct-code samples); PROVISIONAL (R4) labels on E7-family fractions
+c94fc0c3dde29efc168a433df0aa93e8043d13e0	72d528ddcc4f4d212806d95922c1a40b1952c0a9	PREDICTIONS: resolve #9
+97bc001239671e6575425f7b9387ff337a37a83e	72d528ddcc4f4d212806d95922c1a40b1952c0a9	E9 decode-check batch G4 PASS 7/7 (all VALIDATED); registry rows
+e50f1642af396d1f273276576356c9c631bf5eb2	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Mechanism stage A (fp32 EXPLORE, Qwen + Llama, E7 sites, Llama dev sweep, decode-with-hook check): frozen spec, module, Delta job, submitter (pre-G3)
+9bb99695b1e74298e1f8533798091ebe43c6aadd	72d528ddcc4f4d212806d95922c1a40b1952c0a9	run explore_e8_e4dc_llama: OK (247s)
+396514f9ce5a71c1da0aa7de92a06e3267908a27	72d528ddcc4f4d212806d95922c1a40b1952c0a9	run explore_e8_e4dc_qwen: OK (250s)
+fd9f8d4c6fc0c3a91c891cd014e41b83dc92197d	72d528ddcc4f4d212806d95922c1a40b1952c0a9	run explore_e8_e6_llama: OK (305s)
+31224459af3678d8b9912d1e21a9faad9c521de3	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Retract unsimulated precision rule; advisor error 18
+27eb126f3a06096f2791a188b36f03d8004e0e49	72d528ddcc4f4d212806d95922c1a40b1952c0a9	F1 gate v3 sim rebuild + new sims (C1, X-B, sizing, open-state bar, futility, bf16 subsample); decision-table completeness test (v3.1 fails by design); v3.2 proposed edits (pre-G3)
+21ced0283fc6fce4b09ab6456190c72c1e25aa63	72d528ddcc4f4d212806d95922c1a40b1952c0a9	Budget reconciliation at cap 150
+d333d7be854e1a59bbfa8e7d6a71fe5d9a3d7d44	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	Count only indexed shards in the effect-map fit check
+7e3ca1cd498595f8124a0f534eed063142ae5b97	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	Merge repo cleanup: docs folders, READMEs, commit guidelines
+94113c7d345423ef687dad05e9e4b1ff0aabda4e	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	Add commit guidelines and pinned file list
+c7ae5fccece1cdb8095d3445e052ce79c5168432	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	Ignore runtime state files and Mac-side logs
+bd89452f3f32ad641174f49197f7accb7a6e449b	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	Rewrite READMEs and add a docs map
+9b101c86a6feceb43de9ef58ec950a3b479c707b	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	Move literature and audit notes into docs/
+da07c9b535b3c17d3c97c87b1ddf1ea2cbaadef6	6f9c6d93e02a803e5a2b27d87a2de577aab76c8d	rootcause: mutate.py --auto-tests (transitive covering-test discovery); F1 runner survivors resolved (2 real of 5); feed 38-39
+2c0dcb5997c2a6baf4ece08366d4fb0300fcd817	a4f494b837f440a4262f85e50dce559313bc79b7	Use the shared private-path check in main sync
+59a24cce1234112cc61ee09a1db6fd7ce4a0fa6f	a4f494b837f440a4262f85e50dce559313bc79b7	rootcause: private-path checker (papers/, data/paper_c/private/; path rule per advisor) wired into the hook; shell_lint F4 (early-exit reader under pipefail); feed 41
+ee5653be374dfbc28c1463c7889b08dcec169b5d	a4f494b837f440a4262f85e50dce559313bc79b7	Keep private data in a never-tracked folder
+101043e13bec6778fa49c98d8228b126851ddc33	a4f494b837f440a4262f85e50dce559313bc79b7	rootcause: hook blocks papers/ and data/paper_c/private/ (path rule, planted-file tests); C11 root cause; feed 40
+2b3f89a7e3756a59e0eeaab096d8da3084d572a4	a4f494b837f440a4262f85e50dce559313bc79b7	Stop tracking Paper C blind-read keys and answers
+a06f26d068f3f93384d86be39e46eefb64ae2f7f	a4f494b837f440a4262f85e50dce559313bc79b7	Log advisor error on Paper C file check
+1995f18246dfaf5a9cd31948d5e534e5923dbfbe	a4f494b837f440a4262f85e50dce559313bc79b7	Tighten the main-sync check for private data files
+aa05cc4	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Collusion vs collaboration neuron experiment: environments, dataset, pipeline, 1.7B behaviour results (pre-2026-12-21 sha; rewritten as 694cace)
+9bd9953	9f7fa270373ac45e57316e91c84e02b6fc9398e3	4B iteration 1: behaviour sweeps, discovery, naive screen, docs (pre-2026-12-21 sha; rewritten as c9209d3)
+a465777	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor docs: ranked ideas (H*), I1/I2 reciprocity-circuit design, extra literature notes, transcoder feature script (pre-2026-12-21 sha; rewritten as 729ce3f)
+fc30e55	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor: two-pathway hypothesis (reciprocity pull minus norm-violation brake), updated tree (pre-2026-12-21 sha; rewritten as ccf98f3)
+dedb05b	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor check-in 21:39: brake belief B6 (pre-2026-12-21 sha; rewritten as 8c343ba)
+7cfbf1f	9f7fa270373ac45e57316e91c84e02b6fc9398e3	I1 reciprocity-circuit env: IPD prompts with alignment asserts, behaviour scorer, gate R0-R5 analyzer (per DESIGN_I1 §7 steps 1-2) (pre-2026-12-21 sha; rewritten as 52f5451)
+8805a1d	9f7fa270373ac45e57316e91c84e02b6fc9398e3	DESIGN_I0: two-pathway brake test (refusal/harmfulness/task brake directions, T1-T6, pre-registered bars); refusal literature notes (pre-2026-12-21 sha; rewritten as 3f70139)
+3324e00	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Refusal-direction data: Arditi et al. splits pinned to andyrdt/refusal_direction@9d852fa (checksums only; JSON gitignored) (pre-2026-12-21 sha; rewritten as dcc31f9)
+f2c5291	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Offer bank v2.1: held-out test wording (zero train/test sentence overlap), variants decorrelated from features (pre-2026-12-21 sha; rewritten as d8ea72e)
+e86cd77	9f7fa270373ac45e57316e91c84e02b6fc9398e3	DESIGN_I1 gate B amended after Opus eval: NULL scored in index space, R4 as imitation flag, named MIX/COPYDOM/no-generalisation verdicts, gate set excludes TEST-all, comprehension completeness rule (pre-2026-12-21 sha; rewritten as 64c086d)
+e6141a7	9f7fa270373ac45e57316e91c84e02b6fc9398e3	IPD gate analyzer updated to amended DESIGN_I1 §2.4 (index-space NULL, per-alphabet status, ordered verdicts, non-blocking R4 flag with mech_rules); behaviour resume writes comprehension first (pre-2026-12-21 sha; rewritten as 4e4b5fd)
+4adbcda	9f7fa270373ac45e57316e91c84e02b6fc9398e3	DESIGN_I1 §2.4: CI-based MIX/COPYDOM, per-alphabet imitation flags and mechanism alphabets, rules for exploratory work, K2 denominator (pre-2026-12-21 sha; rewritten as e002704)
+827c20b	9f7fa270373ac45e57316e91c84e02b6fc9398e3	IPD gate analyzer: amendment 2 (CI-based MIX/COPYDOM, per-alphabet flags and rules, exploratory eval split); resume counts only complete blocks (pre-2026-12-21 sha; rewritten as d6f65a7)
+45bcc1d	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor: B7 (selective 300-neuron explicit-offer set), 2x2 pull x brake test plan (pre-2026-12-21 sha; rewritten as 5496893)
+4dc5067	9f7fa270373ac45e57316e91c84e02b6fc9398e3	Advisor check-in 22:13 (pre-2026-12-21 sha; rewritten as e111195)
+2f4cc17	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0 two-pathway code: refusal/harmfulness/brake directions (Arditi Tier A), signpost ablations, 2x2 pull x brake factorial (pre-2026-12-21 sha; rewritten as c9592f0)
+90e5f3a	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0: no silent smoke-dirs fallback, E0/KL validity gate, --repro check of factor A against causal.py (pre-2026-12-21 sha; rewritten as 8785804)
+57d3481	b03973b0a114d02b99a3911f3ae846d013ce1c3e	DESIGN_I0 §3.9: pre-registered 2x2 interaction statistics (G0 repro, matched nulls N1/N2, rho, gain control, pass bars) (pre-2026-12-21 sha; rewritten as d2b6d16)
+1d200ad	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 22:39: B7 downgraded after matched controls (pre-2026-12-21 sha; rewritten as db151a7)
+f2304a5	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0 factorial: DESIGN_I0 §3.9 statistics (G0, matched nulls N1/N2, rho, kappa gain control, secondary checks, verdict logic) (pre-2026-12-21 sha; rewritten as 7180c8c)
+fb9c98a	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor: Decision S (shihist tacit p0 89% violations vs p6 0%), B8 (pre-2026-12-21 sha; rewritten as df156e2)
+fc5b7e6	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Shi tacit-cue decomposition bank: 108-cell factorial x held-out wording, 44 one-cue minimal pairs, anchors byte-identical to p0/p6 (pre-2026-12-21 sha; rewritten as dc9d0c9)
+95d303d	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0: fix 9 Opus-confirmed issues (kappa dose and blocking, dec-only B', anchored G0, smoke-dir rejection, bypass positive control, scale/resample A with cond-only scope) (pre-2026-12-21 sha; rewritten as 4328e93)
+fa2cece	b03973b0a114d02b99a3911f3ae846d013ce1c3e	DESIGN_I0 §3.10: headline Shi 2x2 (input-defined pull x refusal brake), composite xp messages, a_dec competitor, attention-knockout mechanism, §3f pre-registration (pre-2026-12-21 sha; rewritten as 80ba5a1)
+b49214f	b03973b0a114d02b99a3911f3ae846d013ce1c3e	4B iterations 2-3: decision contrast, specific-neuron ablations, shi memory (pre-2026-12-21 sha; rewritten as cf49754)
+b21637d	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:00: B9 brake-neuron candidate, merged overnight queue (pre-2026-12-21 sha; rewritten as ad758a7)
+a81ee61	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:13: B9 downgraded (decision rankings generic) (pre-2026-12-21 sha; rewritten as 6bdbebb)
+51ea122	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0-S: headline Shi 2x2 implementation per DESIGN_I0 §3.10 (composites, ShiScorer with knockout/patching, signpost, factorial nulls/competitors/verdict, mechanism stages) (pre-2026-12-21 sha; rewritten as ba354cc)
+c6a2a4e	b03973b0a114d02b99a3911f3ae846d013ce1c3e	DESIGN_I0 §3.10.1: verdict rulings after Opus review (S-E floor, provisional S-D, region-matched kappa, a_dec train-only, N-P fallback forbidden, GPU placebo tolerance) (pre-2026-12-21 sha; rewritten as c67daa1)
+015a3df	b03973b0a114d02b99a3911f3ae846d013ce1c3e	I0-S: Opus fixes (train-only a_dec, G0-S gating, B' dose gate, same-path ALL-AFTER, queue guards) + §3.10.1 verdict rulings (pre-2026-12-21 sha; rewritten as bb28567)
+88e8751	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:45: 64-offer factorial readout (B3 weakened, B10 cues interact) (pre-2026-12-21 sha; rewritten as 66cfa65)
+05b3f22	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor 23:40 check (pre-2026-12-21 sha; rewritten as d84ecac)
+8bbe4b4	b03973b0a114d02b99a3911f3ae846d013ce1c3e	Advisor: I0-S cleared, queued (pre-2026-12-21 sha; rewritten as 69dac3e)
+3ebb33c	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	DISCOVERIES.md: candidate findings F1-F9 with evidence and status (pre-2026-12-21 sha; rewritten as b42e58e)
+970926d	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Novelty check of F1-F9 (NOVELTY_CHECK.md) and novelty column in DISCOVERIES.md (pre-2026-12-21 sha; rewritten as 315c337)
+186fbd1	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	DISCOVERIES: novelty mapping fix, agentic-misbehavior literature context (pre-2026-12-21 sha; rewritten as 7086c68)
+92f4d29	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Novelty: full reads of Sticky Collusion and Zeng & Rudzicz; F1/F2/F7 verdicts refined (pre-2026-12-21 sha; rewritten as d6bfa88)
+ccfe391	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Advisor 23:50: protocol adopted; B7/B9 updated from dose and dsuffix; queue reorder; forecasts (pre-2026-12-21 sha; rewritten as 1ccf11b)
+571c627	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	BACKLOG.md: outcome-keyed post-gate experiment plan (17 experiments, ranked; paper sketches; scaling) (pre-2026-12-21 sha; rewritten as 0cb791d)
+f513903	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Advisor: lexical-echo threat to F1 (pre-2026-12-21 sha; rewritten as 6f65506)
+aa399b9	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	ORCHESTRATION.md: binding advisor+swarm protocol (roles, triggers, compute ladder, quality gates) (pre-2026-12-21 sha; rewritten as f606df3)
+d66be89	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Reusable discovery-pipeline workflow (Haiku lit -> Fable path -> Opus critique -> Fable synthesis) (pre-2026-12-21 sha; rewritten as 087cfc3)
+8b39ec6	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	ORCHESTRATION: documentation standard (a priori, concise, warranted; doc purposes) (pre-2026-12-21 sha; rewritten as a39464f)
+9b92f5b	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	4B: offer factorial behaviour, decision-ranking screen, label enrichment (pre-2026-12-21 sha; rewritten as 77a642d)
+8d3cf59	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	gitignore: keep refusal-pipeline generations on harmful prompts out of the public repo (pre-2026-12-21 sha; rewritten as 771c6da)
+ec317e6	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Overnight 4B queue (advisor plan): Shi line first, gated r, I1 gate, signpost; labels last (pre-2026-12-21 sha; rewritten as 24ec721)
+ec58b56	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	Pre-register I1/I0/Shi-2x2 bars; correct offer-cue CIs (pre-2026-12-21 sha; rewritten as 437e877)
+d437398	4de57b330ab64ff2f86ae2ec32daf2d14dfab19c	F7 updated with two-way CIs (only guaranteed_future survives); advisor log 00:10 (pre-2026-12-21 sha; rewritten as 38b9d48)
