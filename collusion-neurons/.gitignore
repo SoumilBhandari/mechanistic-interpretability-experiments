@@ -32,3 +32,9 @@ results/confirm_qwen_reimpl/fixtures/
 # mechanism stage A: per-wording part files (the final CSVs are the data)
 results/cloud/mech_stageA/parts/
 .claude/settings.local.json
+
+# local runtime state and Mac-side logs (not results)
+results/**/*_mac.log
+results/cloud/*.state
+results/cloud/.budget_daily.stamp
+results/**/*.part

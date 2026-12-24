@@ -574,7 +574,7 @@ procedure, with the same bars, gives the same verdict.
 
 ## Discovery-pipeline synthesis (2026-12-21 00:00)
 
-Reasoning lead. Inputs: [path_F1.md](path_F1.md), [path_F2.md](path_F2.md), [path_F4.md](path_F4.md) with their Opus
+Reasoning lead. Inputs: [docs/literature/path_F1.md](docs/literature/path_F1.md), [docs/literature/path_F2.md](docs/literature/path_F2.md), [docs/literature/path_F4.md](docs/literature/path_F4.md) with their Opus
 critiques, §0–§6 above, [DISCOVERIES.md](DISCOVERIES.md), [ADVISOR.md](ADVISOR.md), [ORCHESTRATION.md](ORCHESTRATION.md).
 Nothing was run on the GPU and no model was loaded. This section supersedes §3 (ranking) and the §3 schedule; §1
 (tree on tonight's verdicts), §2 (experiment definitions) and §5 (scaling) stand except where a row below says otherwise.
@@ -751,7 +751,7 @@ replication of each artifact at 8B. I put it at 0.5 workshop+ on its own; its ma
 
 ## Discovery-pipeline synthesis (2026-12-21 02:20)
 
-Reasoning lead. Inputs: [path_F10.md](path_F10.md) and [path_R0.md](path_R0.md) with their Opus critiques; path_F1 / F2 / F4;
+Reasoning lead. Inputs: [docs/literature/path_F10.md](docs/literature/path_F10.md) and [docs/literature/path_R0.md](docs/literature/path_R0.md) with their Opus critiques; path_F1 / F2 / F4;
 the 00:00 synthesis above; [DISCOVERIES.md](DISCOVERIES.md), [ADVISOR.md](ADVISOR.md), [ORCHESTRATION.md](ORCHESTRATION.md),
 LOG.md 00:39–02:20. No model was loaded and no GPU job was run; every number in T1 was recomputed on CPU (pandas) from
 the result files named there. This section supersedes S3, S4 and S5 of the 00:00 synthesis. §1, §2 and §5 stand except
@@ -923,7 +923,7 @@ confirms (P2's neuron figure).
 
 ## Discovery-pipeline synthesis (2026-12-21 03:40)
 
-Reasoning lead. Inputs: [path_F11.md](path_F11.md) with its Opus critique; path_F1 / F2 / F4 / F10 / R0 (through the
+Reasoning lead. Inputs: [docs/literature/path_F11.md](docs/literature/path_F11.md) with its Opus critique; path_F1 / F2 / F4 / F10 / R0 (through the
 00:00 and 02:20 syntheses above); [DISCOVERIES.md](DISCOVERIES.md), [ADVISOR.md](ADVISOR.md),
 [ORCHESTRATION.md](ORCHESTRATION.md), LOG.md to 03:45, RESULTS.md §3g / §3h, `scripts/queue_4b_confirm2.sh`. No model
 was loaded and no GPU job was run. Every number in U1 was recomputed on CPU (pandas; torch on the saved attribution
@@ -1121,7 +1121,7 @@ pre-registered control has narrowed, and each narrowing is itself a result with 
 
 ## Discovery-pipeline synthesis (2026-12-21 05:50)
 
-Reasoning lead. Inputs: [path_P2.md](path_P2.md) and [path_NEXT.md](path_NEXT.md) with their Opus critiques; the other
+Reasoning lead. Inputs: [path_P2.md](path_P2.md) and [docs/literature/path_NEXT.md](docs/literature/path_NEXT.md) with their Opus critiques; the other
 six path files through the 00:00 / 02:20 / 03:40 syntheses above; DISCOVERIES.md, ADVISOR.md, RESULTS.md section list,
 `results/overnight_master.log` to 05:52, the three queue scripts. No model was loaded, no GPU job was run, no existing
 file was edited. Every number in V1 was recomputed on CPU (pandas) at 05:55–06:00. This section supersedes U3, U4 and
@@ -1312,7 +1312,7 @@ Nothing on the list makes a main-track paper likely from local runs alone: the b
 plus a re-audit of one published result, or P5 with a second scale.
 
 ## 2026-12-21 top opportunity (advisor): transcoder attribution at 4B and 8B
-Pretrained MLP transcoders exist for the exact Qwen/Qwen3-4B and Qwen/Qwen3-8B checkpoints we use (lit_METHODS_2026.md, verified). The plan:
+Pretrained MLP transcoders exist for the exact Qwen/Qwen3-4B and Qwen/Qwen3-8B checkpoints we use (docs/literature/lit_METHODS_2026.md, verified). The plan:
 1. Runner smoke test: circuit-tracer on MPS at 4B, then 8B. One prompt; record memory and time.
 2. Pre-register a feature-level discovery: on train wordings, rank features by attribution to LD on collude minus benign-lenient pairs.
 3. Test on held-out wordings: ablate or steer the top-k features, against random-feature and refusal-feature controls, with the same bars as DESIGN_8B_RESIST.

@@ -1,6 +1,6 @@
 # Deep literature review and novelty map (2026-12-21)
 
-Scope: 2023-2026 work on LLM multi-agent collusion, multi-turn agent environments with victims or principals, interpretability of deceptive or agentic behaviour, and negative/methods results. Built on the existing notes (LITERATURE_REVIEW.md, LITERATURE_EXTRA.md, lit_DIRECTION.md, lit_RESISTANCE.md, lit_METHODS_2026.md), which are not repeated in full here.
+Scope: 2023-2026 work on LLM multi-agent collusion, multi-turn agent environments with victims or principals, interpretability of deceptive or agentic behaviour, and negative/methods results. Built on the existing notes (LITERATURE_REVIEW.md, LITERATURE_EXTRA.md, lit_DIRECTION.md, lit_RESISTANCE.md, docs/literature/lit_METHODS_2026.md), which are not repeated in full here.
 
 **Read-depth key**
 - **[V-FULL]**: read this session via WebFetch of the arXiv HTML. The fetch tool returns a model-written extraction, not verbatim text, and it covered only the first ~100k characters of long papers. Re-check every number against the PDF before it goes in a paper.

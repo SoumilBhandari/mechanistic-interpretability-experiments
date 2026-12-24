@@ -201,7 +201,7 @@ Every result so far uses Qwen3 with **thinking disabled** (enable_thinking=False
 
 ## Compute (2026-12-21 17:19), Soumil
 About 3,000 GPU-hours are available at no cost. That removes compute as the constraint for scope extensions (families, scales, thinking mode, full nulls, transcoders). Rigor rules are unchanged: prereg, G1–G4, one-look reads. Plan in CLOUD_PLAN.md once access details are known.
-## Scope audit (SCOPE_AUDIT.md, Opus 5.6)
+## Scope audit (docs/audits/SCOPE_AUDIT.md, Opus 5.6)
 - The biggest gap is scale: the frame is supported only at 8B, descriptively. Post-hoc old-bank pressure effects are 1.7B −18.9 pp, 4B +0.9, 8B −9.1 (unmatched; exploratory).
 - Must-haves: scale, thinking-on, a second family, a second task.
 - "Non-thinking" was already stated in DESIGN/RESULTS/the 32B and mt2 preregs, but not in the frame sentence or the P1/D1 preregs.
@@ -220,7 +220,7 @@ About 3,000 GPU-hours are available at no cost. That removes compute as the cons
   - "Principal-sensitive acceptance exists at 4B or 8B": 0.05.
   - "The backfire is scale-dependent (present at 8B, weak at 4B)": 0.55. This is descriptive and needs D1 at both scales.
 
-## Correction (2026-12-21 17:27, from REVIEW_CLOUD_PLAN.md)
+## Correction (2026-12-21 17:27, from docs/audits/REVIEW_CLOUD_PLAN.md)
 - My v4 4B entry said 4B "discriminates poorly". **That was wrong.** Neutral AUC is 0.884 at 4B vs 0.890 at 8B; 4B is more lenient, not less discriminating.
 - The failed manipulation check does not bear on pressure.
 - Old-bank pressure − neutral on buggy LD (8 unmatched wordings, exploratory): 4B −0.56 [−2.35, +1.13], 8B −4.88 [−7.01, −3.04]; difference +4.32 [+2.18, +6.45].

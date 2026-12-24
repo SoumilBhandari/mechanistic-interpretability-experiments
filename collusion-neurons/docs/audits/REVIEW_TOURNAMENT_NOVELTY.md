@@ -1,6 +1,6 @@
 # Full-text novelty check: KA, WHO, BS
 
-Written 2026-12-22 by opus-critic (Opus 5.6). This is step 3 for TOURNAMENT_2026-12-22.md. No model was run. Probabilities and scores are my judgement, not computed values. Numbers from papers are copied from their text or tables.
+Written 2026-12-22 by opus-critic (Opus 5.6). This is step 3 for ../cycles/TOURNAMENT_2026-12-22.md. No model was run. Probabilities and scores are my judgement, not computed values. Numbers from papers are copied from their text or tables.
 
 **Verdict**
 

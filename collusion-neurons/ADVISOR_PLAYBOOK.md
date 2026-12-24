@@ -94,7 +94,7 @@ Weekly, the advisor scores realised value per GPU-h from the ledger, and cuts th
 - Each day, one idle-pipeline idea gets a de-risk test.
 - Bets are promoted or killed only on their pre-stated criteria.
 - Side findings (quantisation, layout, plea-as-evidence) are bets in their own right, not footnotes.
-- **Paper review committee:** REVIEW_COMMITTEE.md and scripts/workflows/paper-review-committee.js run before any draft leaves. A draft needs AC ≥ weak accept and 0 untraced numbers.
+- **Paper review committee:** docs/audits/REVIEW_COMMITTEE.md and scripts/workflows/paper-review-committee.js run before any draft leaves. A draft needs AC ≥ weak accept and 0 untraced numbers.
 | Cross-unit AUC: ΔAUC across different items or families reads a varying criterion shift as "loss" (found 3× independently: ladder A8, P1 A14, D3 A8) | G1: any ΔAUC is unit-centred inside each bootstrap draw; power includes varying-shift worlds |
 | Amending a prereg in a way that overrides a rule Soumil set (P1 A15 vs the cloud rule) | Before any amendment, check ORCHESTRATION and CLOUD_PLAN for Soumil-owned rules; anything that changes one goes to Soumil first |
 | Centring alone turns scale compression (saturated LD) into a false "loss" (P1 freeze critic F1, real v4 data) | Every centred ΔAUC "loss" also needs the raw ΔAUC CI < 0 |
@@ -142,7 +142,7 @@ The ledger's value is in EXECUTING each assumption's cheapest falsifying test: d
 6. **Attention follows allocation:** flagship > A > C > D. Paper sessions report in batches.
 7. **One ruling round per study per day.** A second round is logged with its cause.
 
-## Claim rules from the 2026-12-23 claim audit (ADVISOR_CLAIM_AUDIT_2026-12-23.md: 13/27 accurate, 7 overstated, 4 wrong, 3 stale)
+## Claim rules from the 2026-12-23 claim audit (docs/audits/ADVISOR_CLAIM_AUDIT_2026-12-23.md: 13/27 accurate, 7 overstated, 4 wrong, 3 stale)
 1. **Every result number** carries its registry row id, scale, CI, W, rung, and a PROVISIONAL flag if one applies (or "UNREGISTERED").
 2. **Write each effect as "a − b".** Numbers compared in one sentence share arms, pool, aggregation level and null dimension.
 3. **Word lint before sending:** necessary, sufficient, causes, clean, any, only, is-layout, robust, confirms, generalises. Each hit names its licensing test or gets deleted, even when a G4 used the word.

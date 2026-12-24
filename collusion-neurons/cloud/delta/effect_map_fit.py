@@ -20,8 +20,16 @@ MIN_GPU_GIB, HEADROOM, TIGHT = 39.0, 3 * GIB, 4 * GIB
 
 
 def numel(snapshot):
+    """Parameters of the files the load reads: the shards the index names (a snapshot may also hold the same weights a
+    second time, e.g. Mistral's consolidated.safetensors); every *.safetensors only when there is no index."""
+    index = os.path.join(snapshot, "model.safetensors.index.json")
+    if os.path.exists(index):
+        with open(index) as h:
+            files = [os.path.join(snapshot, s) for s in sorted(set(json.load(h)["weight_map"].values()))]
+    else:
+        files = glob.glob(os.path.join(snapshot, "*.safetensors"))
     n = 0
-    for f in glob.glob(os.path.join(snapshot, "*.safetensors")):
+    for f in files:
         with open(f, "rb") as h:
             head = json.loads(h.read(struct.unpack("<Q", h.read(8))[0]))
         n += sum(math.prod(v["shape"]) for k, v in head.items() if k != "__metadata__")

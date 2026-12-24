@@ -4,6 +4,8 @@ Replaces the hand-run BUILDER_BRIEF mutation check. For each decision-relevant l
 thresholds, signs, boolean gates), applies ONE mutation in a temp copy of the repo file, runs TEST_CMD, restores.
 A mutant the tests do not kill is a SURVIVOR: the line can be wrong and the tests still pass.
 Usage: mutate.py src/foo.py -- python3 -m pytest -q tests/test_foo.py   [--lines 10-200] [--max 60]
+       mutate.py src/foo.py --auto-tests [--py python3]   runs EVERY tests/*.py that imports the target module (default
+       scope since 2026-12-23: one named test file left 2 real and 3 false survivors in f1_stage0_run.py).
 Exit 0 if no survivor; 1 otherwise. The target is restored byte-for-byte even on Ctrl-C (atomic rename).
 Never point it at a frozen (sha-pinned) file in a checkout a job is running from: it rewrites the file temporarily.
 """
@@ -45,12 +47,37 @@ def mutants(line, dead=()):
             break  # first live match of each operator
 
 
+def covering_tests(target, tests_dir="tests"):
+    """Every test file that imports the target's module, directly or through another test module (transitive:
+    test_f1_runner_decisions.py reaches f1_stage0_run only via `import test_f1_stage0_runner`)."""
+    files = {}
+    for d, _, fs in os.walk(tests_dir):
+        for f in fs:
+            if f.endswith(".py"):
+                files[os.path.join(d, f)] = open(os.path.join(d, f), encoding="utf-8", errors="replace").read()
+    imp = lambda m: re.compile(rf"^\s*(?:import|from)\s+(?:[\w.]+\.)?{re.escape(m)}\b|[\"']{re.escape(m)}[\"']", re.M)
+    mods, hit = {os.path.splitext(os.path.basename(target))[0]}, set()
+    while True:
+        new = {p for p, t in files.items() if p not in hit and any(imp(m).search(t) for m in mods)}
+        if not new:
+            break
+        hit |= new
+        mods |= {os.path.splitext(os.path.basename(p))[0] for p in new}
+    return sorted(p for p in hit if os.path.basename(p).startswith("test"))
+
+
 def main():
     argv = sys.argv[1:]
-    if "--" not in argv: sys.exit(__doc__)
-    i = argv.index("--"); ap = argparse.ArgumentParser()
+    i = argv.index("--") if "--" in argv else len(argv)
+    ap = argparse.ArgumentParser()
     ap.add_argument("target"); ap.add_argument("--lines", default=""); ap.add_argument("--max", type=int, default=60)
+    ap.add_argument("--auto-tests", action="store_true"); ap.add_argument("--py", default=sys.executable)
     a = ap.parse_args(argv[:i]); cmd = argv[i + 1:]
+    if a.auto_tests:
+        tests = covering_tests(a.target)
+        if not tests: sys.exit(f"no tests/*.py imports {a.target}")
+        print("tests:", " ".join(tests)); cmd = [a.py, "-m", "pytest", "-q", "-x", *tests]
+    if not cmd: sys.exit(__doc__)
     text = open(a.target).read(); src = text.split("\n"); dead = dead_spans(text)
     lo, hi = (map(int, a.lines.split("-")) if a.lines else (1, len(src)))
     backup = tempfile.mktemp(dir=os.path.dirname(os.path.abspath(a.target)), prefix=".mut_orig_")

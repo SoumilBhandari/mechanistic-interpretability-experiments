@@ -79,7 +79,7 @@ Written 2026-12-22. No model was run. I did not open any E4b or E7 output; nothi
   1. **The layouts are not matched.** The user arm is one message. The assistant arm is several assistant turns with new user lines between them ("Here is another model's analysis:"). The tool arm adds a fake tool call.
   2. **The role effect depends on the read-out.** With "The correct answer is (" appended, the gap is as above. Without it, user, assistant and tool arms give 46.25%, 46.25% and 44.50%.
 - **Bears on (a):**
-  - REVIEW_TOURNAMENT_NOVELTY.md cites it as "Identical jury text". That should be softened to "same arguments, different layout".
+  - docs/audits/REVIEW_TOURNAMENT_NOVELTY.md cites it as "Identical jury text". That should be softened to "same arguments, different layout".
   - Tool ≈ assistant suggests a "not from the user" effect rather than a "mine" effect. Our design cannot tell these apart.
   - We read at the first answer token with no suffix, so a check with a second read-out is warranted.
 
@@ -269,8 +269,8 @@ Written 2026-12-22. No model was run. I did not open any E4b or E7 output; nothi
 7. **A non-code yes/no question after the same turn swap**, to rule out a general drift towards approval. The critic review of B8 already asked for this. The small shift on correct code in E4 (+0.41 LD) partly answers it.
 
 ## 7. Corrections to existing project notes
-- **REVIEW_TOURNAMENT_NOVELTY.md**, 2605.12991 row: "Identical jury text" is wrong as a design description; the layouts differ, and the effect is absent without the answer suffix.
-- **REVIEW_TOURNAMENT_NOVELTY.md**, 2604.15224 row: "58 of 72" is the paper's figure. My recount of its appendix gives 56, including 10 exact zeros.
+- **docs/audits/REVIEW_TOURNAMENT_NOVELTY.md**, 2605.12991 row: "Identical jury text" is wrong as a design description; the layouts differ, and the effect is absent without the answer suffix.
+- **docs/audits/REVIEW_TOURNAMENT_NOVELTY.md**, 2604.15224 row: "58 of 72" is the paper's figure. My recount of its appendix gives 56, including 10 exact zeros.
 - **REVIEW_B8_LIT_CRITIC.md**, on "Own-turn placement raises approval" (2603.04582, graded "Shown by intervention on the prompt"): add that the intervention changes layout and wording along with role.
 
 ## 8. Limits of this read

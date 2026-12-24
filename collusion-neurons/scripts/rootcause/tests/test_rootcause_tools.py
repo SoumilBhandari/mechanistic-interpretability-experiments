@@ -94,3 +94,14 @@ def test_mutate_skips_strings_comments_and_flags():
     text = 'y = g(f"a and b", flush=True) or z  # p and q\n'
     got = list(mutate.mutants(text.rstrip("\n"), mutate.dead_spans(text).get(1, [])))
     assert got == ['y = g(f"a and b", flush=True) and z  # p and q']
+
+
+def test_covering_tests_finds_every_importer(tmp_path):
+    import mutate
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_a.py").write_text("import f1_run\n")
+    (tmp_path / "tests" / "test_b.py").write_text("from src.f1_run import go\n")
+    (tmp_path / "tests" / "test_c.py").write_text("import other\n")
+    (tmp_path / "tests" / "test_d.py").write_text("import test_a as T\n")   # transitive, as test_f1_runner_decisions
+    got = mutate.covering_tests("src/f1_run.py", str(tmp_path / "tests"))
+    assert [os.path.basename(p) for p in got] == ["test_a.py", "test_b.py", "test_d.py"]

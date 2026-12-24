@@ -5,7 +5,7 @@ process or design decision (not a person), and proposes ONE structural fix per c
 not a new checklist item. The tools are in `scripts/rootcause/` and every one has a test that plants a fault and
 shows the tool catching it (`uv run --no-project --with pytest python -m pytest -q scripts/rootcause/tests`).
 
-**Sources:** ADVISOR.md errors 1–18; INEFFICIENCIES.md (R1–R5, P1–P2, 12-22 items); ADVISOR_CLAIM_AUDIT_2026-12-23.md
+**Sources:** ADVISOR.md errors 1–18; INEFFICIENCIES.md (R1–R5, P1–P2, 12-22 items); docs/audits/ADVISOR_CLAIM_AUDIT_2026-12-23.md
 (38 claims); results/quality_log.md (239 reviews → **336 defects**, extracted by four readers into
 `scripts/rootcause/defects_quality_log.jsonl`); today's six live incidents. papers/ and data/paper_c/ were not read.
 **Recount:** `python3 scripts/rootcause/recount.py` (class × day; "late" = found after data was run or after a freeze/READY).
@@ -198,8 +198,11 @@ tags `--comment=stream:<name>`. The cap counts `sacct --format=Comment` for our 
 worktree): v1 gave 3/13 killed, but 6 of the survivors were noise (mutations inside f-strings, comments and `flush=`). v2 skips strings, comments and flag kwargs:
 **3/8 killed; 5 real survivors** on decision lines 1093 (record STOP check), 1096 (`over and left`), 1101 (the cache-note gate) and 1104
 (the DONE condition, 2 mutants), **against that one test file only**. Main notes that tests/test_f1_stage0_runner.py (32 tests) may
-kill them, and a reviewer is re-running mutate.py against the full runner test set. Pending: whether this is a real gap. Lesson for
-X1: mutation scope = **every test that imports the target**, not the test named for the change. mutate.py should default to that.
+kill them, and a reviewer is re-running mutate.py against the full runner test set. **Resolved (main, 3fa1287):** against the full pinned set,
+3 were killed by the end-to-end test and **2 were genuine** (1101, the log-only NOTE; 1104, the DONE/record-summary condition, crash window only).
+The new tests/test_f1_runner_decisions.py kills 8/8, and was disclosed tests-only. The frozen code is unchanged, and the running code does not act wrongly.
+**Tool change:** `mutate.py --auto-tests` runs every test that imports the target, *transitively* (the two runner test files reach it
+only via `import test_f1_stage0_runner`). On f1_stage0_run.py it finds 5 files. One named test file overstated the gap 5 vs 2.
 
 **Hook live:** main reports the pre-commit hook's first real warning (F1, warn-only) on 6ce8b78.
 

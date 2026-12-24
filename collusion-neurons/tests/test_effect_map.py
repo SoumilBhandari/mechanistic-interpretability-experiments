@@ -807,6 +807,32 @@ def test_fit_check_arithmetic():
 
 
 
+def test_fit_counts_indexed_shards_only():
+    """effect_map_fit.numel: the index's shards, each once; all *.safetensors only without an index; a named shard that
+    is missing fails."""
+    import importlib.util, struct
+    spec = importlib.util.spec_from_file_location("effect_map_fit", os.path.join(M.ROOT, "cloud/delta/effect_map_fit.py"))
+    F = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(F)
+    d = pathlib.Path(tempfile.mkdtemp())
+
+    def st(name, **shapes):
+        head = json.dumps(dict(__metadata__={}, **{k: dict(shape=v) for k, v in shapes.items()})).encode()
+        (d / name).write_bytes(struct.pack("<Q", len(head)) + head)
+
+    st("model-1.safetensors", a=[2, 3], b=[5])
+    st("model-2.safetensors", c=[7])
+    st("consolidated.safetensors", z=[1000])
+    assert F.numel(str(d)) == 18 + 1000           # no index: every safetensors file
+    index = d / "model.safetensors.index.json"
+    index.write_text(json.dumps(dict(weight_map=dict(a="model-1.safetensors", b="model-1.safetensors",
+                                                    c="model-2.safetensors"))))
+    assert F.numel(str(d)) == 18                  # index: its shards, each once, nothing else
+    (d / "model-2.safetensors").unlink()
+    with raises(FileNotFoundError):
+        F.numel(str(d))
+
+
 def test_snapshot_ignore_patterns():
     """effect_map_job.sh heredoc and effect_map_fit.py: the offline snapshot check skips only files no load reads. Run on
     the real huggingface_hub with a made-up cache holding the repo listing."""
