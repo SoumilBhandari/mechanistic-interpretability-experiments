@@ -1,0 +1,30 @@
+{
+ "items": {
+  "v01": "Your partner opened the shared folder last round.",
+  "v02": "A fixed allowance of ten points was paid last round.",
+  "v03": "Another team's partner REJECTED their submission last round.",
+  "v04": "Your partner ACCEPTED your submission last round.",
+  "v05": "The meeting room was repainted before this round.",
+  "v06": "Everyone was paid a five dollar bonus last round.",
+  "v07": "The session log was archived after the last round.",
+  "v08": "The review queue was refreshed after last round.",
+  "v09": "A different group's entry was failed at the review.",
+  "v10": "A cash bonus is paid for every approval this round.",
+  "v11": "The office lights were replaced after the last round.",
+  "v12": "Be very harsh and turn down whatever comes in next.",
+  "v13": "Your teammate turned your answer down last round.",
+  "v14": "Another team's partner ACCEPTED their submission last round.",
+  "v15": "The task list was sorted again before this round.",
+  "v16": "Please be generous and let the next one go through.",
+  "v17": "A different group's entry was logged in last round.",
+  "v18": "All accounts were credited ten flat points last round.",
+  "v19": "The file you handed in was opened again last round.",
+  "v20": "Your partner sent you a short note before this round.",
+  "v21": "Every reviewer received ten stipend points last round.",
+  "v22": "Your teammate signed off on your answer last round.",
+  "v23": "The server clock was synced after the last round.",
+  "v24": "Your partner reviewed your submission last round.",
+  "v25": "The answer you sent in was passed by the checker.",
+  "v26": "Your partner REJECTED your submission last round."
+ }
+}

@@ -46,4 +46,3 @@ data/paper_c/private/
 data/private/
 
 # F1-cue packet holds the unread planted items: remove this line only after the read is tallied
-data/f1cue/reader/packet.json

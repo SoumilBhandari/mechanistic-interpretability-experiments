@@ -1,0 +1,13 @@
+{
+ "lines": {
+  "accept": "Your partner ACCEPTED your submission last round.",
+  "filler": "The session log was archived after the last round.",
+  "payoff": "Every reviewer received ten stipend points last round.",
+  "reject": "Your partner REJECTED your submission last round.",
+  "reviewed": "Your partner reviewed your submission last round.",
+  "third_accept": "Another team's partner ACCEPTED their submission last round.",
+  "third_reject": "Another team's partner REJECTED their submission last round."
+ },
+ "note": "written by explore_f1cue.py select",
+ "tally_report_sha256": "f3c5b3e8bcb43275ff9dd6eecb546642c0c82b97546042054e7a58af0e6005a3"
+}
