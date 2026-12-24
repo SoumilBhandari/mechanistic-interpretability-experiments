@@ -164,7 +164,7 @@ class Base(unittest.TestCase):
         for n in TOOLS:
             self.put(self.t + "/bin/" + n, f"#!{sys.executable}\n" + FAKE)
             os.chmod(self.t + "/bin/" + n, 0o755)
-        for n in ("stream_tick_mac.sh", "budget_guard.py", "budget_reconcile.py", "ledger_sync.py"):
+        for n in ("stream_tick_mac.sh", "budget_guard.py", "budget_reconcile.py", "ledger_sync.py", "main_sync.py"):
             shutil.copy(os.path.join(HERE, n), self.root + "/scripts/" + n)
         self.cfg_path = self.root + "/cloud/delta/budget.env"
         self.config(100)
@@ -673,7 +673,7 @@ class Loop(Base):
         return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
                                *a], cwd=self.root, capture_output=True, text=True, check=True).stdout.strip()
 
-    def test_daily_push_sends_commits_and_never_makes_one(self):
+    def test_daily_push(self):
         remote, led = self.t + "/remote.git", self.root + "/results/cloud/LEDGER.md"
         subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
         self.git("init", "-q", "-b", "main")
@@ -682,6 +682,9 @@ class Loop(Base):
         self.put(led, "old\n")
         self.git("add", "results/cloud/LEDGER.md")
         self.git("commit", "-q", "-m", "init")
+        self.git("push", "-q", "origin", "main")
+        init = self.git("rev-parse", "HEAD")
+        self.git("commit", "-q", "--allow-empty", "-m", "second")
         head = self.git("rev-parse", "HEAD")
         self.put(led, "new\n")
         now = dt.datetime.now()
@@ -691,7 +694,7 @@ class Loop(Base):
         other = "%02d" % ((int(hour) + 2) % 24)
         sent = lambda: subprocess.run(["git", "ls-remote", remote, "refs/heads/main"], capture_output=True, text=True).stdout.split()[:1]
         self.loop(1, DAILYPUSH="1", PUSH_HOUR=other)
-        self.assertEqual(sent(), [])                            # outside the hour
+        self.assertEqual(sent(), [init])                        # outside the hour
         _, _, alerts = self.loop(2, DAILYPUSH="1", PUSH_HOUR=hour)
         self.assertEqual((sent(), alerts), ([head], ""))
         self.assertEqual(self.git("rev-parse", "HEAD"), head)   # no commit made, nothing staged, the ledger still changed
@@ -701,9 +704,28 @@ class Loop(Base):
         self.loop(1, DAILYPUSH="1", PUSH_HOUR=hour)
         self.assertEqual(sent(), [head])                        # once a day
         os.remove(self.root + "/.git/main_sync.stamp")
+        # a PR merged on origin meanwhile: taken in, no merge commit, the changed ledger untouched
+        other = self.t + "/pr"
+        subprocess.run(["git", "clone", "-q", remote, other], check=True)
+        self.put(other + "/tool.py", "tool\n")
+        for a in (["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "PR"], ["push", "-q"]):
+            subprocess.run(["git", "-C", other, *a], check=True, capture_output=True)
+        out, _, alerts = self.loop(1, DAILYPUSH="1", PUSH_HOUR=hour)
+        self.assertEqual((self.git("log", "--format=%s"), alerts), ("later\nPR\nsecond\ninit", ""))
+        self.assertIn("MAIN_SYNC rebased", out)
+        self.assertEqual((sent(), self.get(led)), ([self.git("rev-parse", "HEAD")], "new\n"))
+        # someone is editing a file the next PR changes: pushed state is fine, the checkout stays, one alert
+        self.put(self.root + "/tool.py", "editing\n")
+        self.put(other + "/tool.py", "tool 2\n")
+        for a in (["pull", "-q", "--ff-only"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "PR 2"], ["push", "-q"]):
+            subprocess.run(["git", "-C", other, *a], check=True, capture_output=True)
+        os.remove(self.root + "/.git/main_sync.stamp")
+        _, _, alerts = self.loop(2, DAILYPUSH="1", PUSH_HOUR=hour)
+        self.assertEqual((alerts.count("could not follow"), self.get(self.root + "/tool.py")), (1, "editing\n"))
+        os.remove(self.root + "/.git/main_sync.stamp")
         shutil.rmtree(remote)
-        _, _, alerts = self.loop(1, DAILYPUSH="1", PUSH_HOUR=hour)
-        self.assertIn("daily push failed", alerts)              # and a failed push is retried: no stamp
+        _, _, alerts = self.loop(2, DAILYPUSH="1", PUSH_HOUR=hour)
+        self.assertEqual(alerts.count("daily push failed"), 1)  # and a failed push is retried: no stamp, one alert
         self.assertFalse(os.path.exists(self.root + "/.git/main_sync.stamp"))
 
 

@@ -10,7 +10,7 @@
 # Budget (cloud/delta/budget.env): scripts/budget_guard.py runs BEFORE each tick (its own ssh). If it cannot compute,
 # the tick is skipped (no new submissions; streams are left as they are). scripts/budget_reconcile.py runs once a day.
 # BUDGET=0 switches both off (tests of the tick itself).
-# The loop never commits: the ledger files it refreshes go into the next real commit. It pushes main once a day.
+# Ledger files it refreshes are not committed here: they go into the next real commit. It pushes main once a day.
 set -uo pipefail
 [ $# -eq 0 ] || { echo "usage: $0" >&2; exit 2; }
 cd "$(dirname "$0")/.." || exit 1
@@ -77,12 +77,18 @@ daily() {
   python3 scripts/budget_reconcile.py --once-a-day --host "$DELTA_HOST" </dev/null 2>&1 | stamp
 }
 
-dailypush() {   # once a day at a quiet hour (04-05 local): push the commits already on main; makes none itself
+dailypush() {   # once a day at a quiet hour (04-05 local): push main, taking in PRs merged on origin (scripts/main_sync.py)
   [ "${DAILYPUSH:-${BUDGET:-1}}" = 0 ] && return 0
-  local st; st="$(git rev-parse --git-common-dir)/main_sync.stamp"
+  local st rc; st="$(git rev-parse --git-common-dir)/main_sync.stamp"
   [ "$(date +%H)" = "${PUSH_HOUR:-04}" ] || return 0
   [ "$(cat "$st" 2>/dev/null)" = "$(date +%F)" ] && return 0
-  if git push -q origin main </dev/null 2>&1 | stamp; then date +%F > "$st"; else notify "daily push failed (see the loop log)"; fi
+  python3 scripts/main_sync.py </dev/null > "$D/push" 2>&1; rc=$?
+  stamp < "$D/push"
+  case "$rc" in
+    0) date +%F > "$st"; NOPUSH=0 ;;
+    3) date +%F > "$st"; NOPUSH=0; notify "daily push done, but the shared checkout could not follow origin (see the loop log)" ;;
+    *) [ "$NOPUSH" = 1 ] || notify "daily push failed (see the loop log)"; NOPUSH=1 ;;     # retried each cycle in that hour
+  esac
 }
 
 tick() {
@@ -108,7 +114,7 @@ tick() {
   esac
 }
 
-DOWN=0 BROKEN=0 NOGUARD=0 N=0
+DOWN=0 BROKEN=0 NOGUARD=0 NOPUSH=0 N=0
 while :; do
   guard; GRC=$?
   if [ "$GRC" = 0 ]; then
