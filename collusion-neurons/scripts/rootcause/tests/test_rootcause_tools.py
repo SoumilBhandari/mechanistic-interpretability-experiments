@@ -341,7 +341,9 @@ def test_k7_label_without_dependent(tmp_path):
 def test_k8_count_line_and_row_sentence(tmp_path):
     base = _k78(tmp_path)
     assert not [m for k, m in base if k == "K8"]                      # the real file agrees with itself today
-    got = _k78(tmp_path, ins_edit=("21 VALIDATED, 23 APPROXIMATE", "22 VALIDATED, 23 APPROXIMATE"))
+    import re
+    m = re.search(r"(\d+) VALIDATED, ", open(os.path.join(REPO, "INSTRUMENTS.md")).read())   # read today's count, don't pin it
+    got = _k78(tmp_path, ins_edit=(m.group(0), f"{int(m.group(1)) + 1} VALIDATED, "))
     assert any(k == "K8" and "count line" in m for k, m in got)
     got = _k78(tmp_path, ins_edit=("98 rows with a reported result", "97 rows with a reported result"))
     assert any(k == "K8" and "PROVISIONAL rows" in m for k, m in got)
@@ -355,3 +357,21 @@ def test_experiments_backtick_citation_rung_checked():
     typo = facts.check_line("E", 1, "  - Status: killed. `mt2-reach-8B`, rung 0. See registry mt2-reachh-8B.", rows, insts, False)
     assert not ok and [o for o in ko if o[3] == "K2"] and [o for o in typo if o[3] == "K1"]
     assert facts.cited("`e0-refusal-4B`, `i0-*`, PROVISIONAL (R17).", rows)[0] == "e0-refusal-4B"
+
+
+def test_covering_tests_ignores_bare_word_but_finds_own_tests(tmp_path):
+    import mutate
+    t = tmp_path / "tests"; t.mkdir()
+    (t / "test_mode.py").write_text('MODE = "widget"\n')                       # the word, not an import
+    (t / "test_imp.py").write_text("import widget\n")
+    (t / "test_path.py").write_text('SRC = "src/widget.py"\n')
+    tool = tmp_path / "tool"; (tool / "tests").mkdir(parents=True)
+    (tool / "tests" / "test_own.py").write_text("import widget\n")
+    got = mutate.covering_tests(str(tool / "widget.py"), str(t))
+    assert [os.path.basename(p) for p in got] == ["test_imp.py", "test_path.py"]
+    cwd = os.getcwd(); os.chdir(tmp_path)
+    try:
+        own = mutate.covering_tests("tool/widget.py")
+    finally:
+        os.chdir(cwd)
+    assert sorted(os.path.basename(p) for p in own) == ["test_imp.py", "test_own.py", "test_path.py"]

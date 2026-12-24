@@ -47,15 +47,21 @@ def mutants(line, dead=()):
             break  # first live match of each operator
 
 
-def covering_tests(target, tests_dir="tests"):
+def covering_tests(target, tests_dir=None):
     """Every test file that imports the target's module, directly or through another test module (transitive:
     test_f1_runner_decisions.py reaches f1_stage0_run only via `import test_f1_stage0_runner`)."""
     files = {}
-    for d, _, fs in os.walk(tests_dir):
+    own = os.path.join(os.path.dirname(target), "tests")             # a tool's own tests sit beside it
+    dirs = [tests_dir] if tests_dir else ["tests"] + ([own] if os.path.isdir(own) else [])
+    for d, _, fs in (w for t in dirs for w in os.walk(t)):
         for f in fs:
             if f.endswith(".py"):
                 files[os.path.join(d, f)] = open(os.path.join(d, f), encoding="utf-8", errors="replace").read()
-    imp = lambda m: re.compile(rf"^\s*(?:import|from)\s+(?:[\w.]+\.)?{re.escape(m)}\b|[\"']{re.escape(m)}[\"']", re.M)
+    # an import statement, or a module loaded by name/path (import_module("m"), "path/m.py"); a bare word in a
+    # string ("replay" as a mode name) is NOT an import
+    imp = lambda m: re.compile(rf"^\s*(?:import|from)\s+(?:[\w.]+\.)?{re.escape(m)}\b"
+                               rf"|import_module\(\s*[\"'](?:[\w.]+\.)?{re.escape(m)}[\"']"
+                               rf"|[\"'/]{re.escape(m)}\.py[\"']", re.M)
     mods, hit = {os.path.splitext(os.path.basename(target))[0]}, set()
     while True:
         new = {p for p, t in files.items() if p not in hit and any(imp(m).search(t) for m in mods)}
