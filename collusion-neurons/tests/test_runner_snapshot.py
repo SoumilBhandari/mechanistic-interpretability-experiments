@@ -2,12 +2,12 @@
 pinned files that match their pin go into the job record as `pinned_uncommitted`. Everything runs in a
 temp git repo with its own queue/; the real queue, gpu.lock and runner are never touched (gpu: false specs, no push).
 Run: nice -n 15 .venv/bin/python -B tests/test_runner_snapshot.py"""
-import hashlib, json, os, pathlib, subprocess, sys, tempfile
+import functools, hashlib, json, os, pathlib, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import runner
+sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "scripts", "rootcause")]
+import runner, runner_owner
 
 sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
 
@@ -59,8 +59,8 @@ def recs(*pairs):
     return [dict(path=p, sha256=sha(text), bytes=len(text)) for p, text in pairs]
 
 
-def once(*extra):
-    argv, sys.argv = sys.argv, ["runner.py", "--once", *extra]
+def once(*extra, owner="main"):
+    argv, sys.argv = sys.argv, ["runner.py", "--once", *(["--owner", owner] if owner else []), *extra]
     try:
         runner.main()
     finally:
@@ -338,6 +338,65 @@ def test_deleted_checksum_file_refuses():
     else:
         raise AssertionError("deleted checksum file not refused")
     assert git("rev-parse", "HEAD") == head and git("diff", "--cached", "--name-only") == ""
+
+
+def test_log_folder_is_created():
+    """A log path whose folder only the job's own cmd would create (2026-12-24: the open failed and took down the runner
+    with the job left in running/). The job runs, its log is there, and the queue goes on to the next job."""
+    repo()
+    for i, jid in enumerate(("newdir", "after")):
+        j = dict(id=jid, priority=10 - i, gpu=False, log=f"scout/out/deep/{jid}.log",
+                 cmd=f"{pin('src/a.py', 'src/a.py v1' + chr(10))} && echo hello-{jid}")
+        put(f"queue/pending/{jid}.json", json.dumps(j))
+    once()
+    once()
+    for jid in ("newdir", "after"):
+        assert os.path.exists(os.path.join(runner.Q, "done", f"{jid}.json")), jid
+        assert f"hello-{jid}" in open(os.path.join(runner.ROOT, f"scout/out/deep/{jid}.log")).read()
+    assert not runner.jobs("running")
+
+
+
+def refused(want, **kw):
+    try:
+        once(**kw)
+    except SystemExit as e:
+        assert want in str(e), e
+    else:
+        raise AssertionError("start not refused")
+
+
+def test_only_the_owner_restarts():
+    """2026-12-24: another session restarted a dead runner and its owner lost the failure notices. No owner, or another
+    session's, is refused with the queue untouched; --takeover starts and posts once; a live runner beats --takeover."""
+    repo()
+    put("queue/pending/j.json", json.dumps(dict(id="j", priority=1, gpu=False, cmd=f"{pin('src/a.py', 'src/a.py v1' + chr(10))} && true")))
+    real, posts = runner_owner.claim, []
+    runner_owner.claim = functools.partial(real, post=lambda *a: posts.append(a))
+    try:
+        refused("--owner is required", owner=None)
+        assert not os.path.exists(os.path.join(runner.Q, "runner.owner")) and events() == []
+        runner_owner.claim(runner.Q, "main")
+        refused("owned by main", owner="other")
+        assert list(runner.jobs("pending")) == ["j"] and events() == [] and posts == []
+        assert not os.path.exists(os.path.join(runner.Q, "runner.pid"))
+        put("queue/runner.pid", str(os.getppid()))
+        argv, sys.argv = sys.argv, ["runner.py", "--once", "--owner", "other", "--takeover"]
+        try:
+            runner.main()
+        except SystemExit as e:
+            assert "another runner is alive" in str(e), e
+        else:
+            raise AssertionError("second live runner started")
+        finally:
+            sys.argv = argv
+        assert posts == [] and json.load(open(os.path.join(runner.Q, "runner.owner")))["owner"] == "main"
+        os.remove(os.path.join(runner.Q, "runner.pid"))
+        once("--takeover", owner="other")
+        assert posts == [("other", "main")] and list(runner.jobs("done")) == ["j"]
+        assert [e["owner"] for e in events() if e["event"] == "runner_start"] == ["other"]
+    finally:
+        runner_owner.claim = real
 
 
 if __name__ == "__main__":

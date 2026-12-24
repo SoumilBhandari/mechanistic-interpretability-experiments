@@ -2,7 +2,7 @@
 
 `scripts/runner.py` is the only thing that starts model runs. Launch it once, in the background, from collusion-neurons/:
 
-    .venv/bin/python scripts/runner.py > queue/runner.out 2>&1
+    .venv/bin/python scripts/runner.py --owner main > queue/runner.out 2>&1
 
 Status: `.venv/bin/python scripts/runner.py --status`. Every event is in `queue/events.jsonl`.
 

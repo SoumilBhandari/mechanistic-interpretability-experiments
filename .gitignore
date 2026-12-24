@@ -17,6 +17,7 @@ collusion-neurons/results/i0_refusal_gens_*.jsonl
 collusion-neurons/results/*refusal_gens*
 # job runner runtime files
 collusion-neurons/queue/runner.pid
+collusion-neurons/queue/runner.owner
 collusion-neurons/queue/**/*.tmp
 collusion-neurons/queue/runner.out
 collusion-neurons/results/prompts_*.jsonl

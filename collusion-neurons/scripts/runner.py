@@ -30,9 +30,11 @@ Rules:
   uncommitted in the work tree. Outputs over 50 MB (`output_not_committed`) and git-ignored paths
   (`not_committed_ignored`) are logged so that they are left out of the results commit.
 
-Usage:  .venv/bin/python scripts/runner.py [--once] [--poll 10]
+Usage:  .venv/bin/python scripts/runner.py --owner NAME [--takeover] [--once] [--poll 10]
         .venv/bin/python scripts/runner.py --status
-`--push` is still accepted but does nothing (logged once at start), so old launch commands keep working.
+--owner is the session that gets the failure notices. A start by a session that is not the one in queue/runner.owner is
+refused, unless --takeover (posted to the status board; scripts/rootcause/runner_owner.py).
+`--push` is still accepted but does nothing (logged once at start).
 """
 import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
@@ -268,6 +270,7 @@ def run_job(j):
     snap = snapshot_pins(jid, j["cmd"])
     commit = snap["commit"]
     log = j.get("log") or f"results/{jid}.log"
+    os.makedirs(os.path.dirname(os.path.join(ROOT, log)), exist_ok=True)   # before the job's own cmd can make it
     j.update(started=now(), **snap, log=log, runner_pid=os.getpid())
     move(jid, "pending", "running", j)
     manifest(dict(job_id=jid, commit=commit, phase="start", cmd=j["cmd"]))
@@ -341,6 +344,8 @@ def main():
     ap.add_argument("--push", action="store_true", help="no-op: the runner never commits or pushes")
     ap.add_argument("--poll", type=float, default=10)
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--owner", help="session that owns this runner (required to start)")
+    ap.add_argument("--takeover", action="store_true", help="take the runner from another owner (posted to the board)")
     a = ap.parse_args()
     for s in DIRS:
         os.makedirs(os.path.join(Q, s), exist_ok=True)
@@ -349,10 +354,16 @@ def main():
     lock = os.path.join(Q, "runner.pid")
     if os.path.exists(lock) and pid_alive(int(open(lock).read().strip() or 0)):
         raise SystemExit(f"another runner is alive (pid {open(lock).read().strip()})")
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "rootcause"))
+    import runner_owner     # only a start needs it: backlog_check imports this file for its queue functions
+    ok, msg = runner_owner.claim(Q, a.owner, a.takeover)     # after the live-runner check: a refused start changes nothing
+    if not ok:
+        raise SystemExit(msg)
+    print(msg, flush=True)
     open(lock, "w").write(str(os.getpid()))
     try:
         recover()
-        event("runner_start", pid=os.getpid())
+        event("runner_start", pid=os.getpid(), owner=a.owner)
         if a.push:
             event("push_disabled", note="push disabled (commit rule 2026-12-23)")
         last_fp, waiting_logged, paused_logged, idle_logged = None, False, False, False
