@@ -3,7 +3,7 @@
 
 Used by facts.py (generate the fact views, check hand-edited copies against them). Library only; no writes.
   rows(path)        -> {test_id: {"study", "hypothesis", "family", "sided", "split", "precision", "status", "estimate",
-                                  "rung" (int or None), "file", "file_sha", "commit", "line"}}
+                                  "unit" (independent unit and n), "rung" (int or None), "file", "file_sha", "commit", "line"}}
   instruments(path) -> {inst_id: {"name", "status", "dependents": {test_id: qualifier or ""}, "line"}}
   provisional(row_id, insts) -> [inst ids that are UNVALIDATED and list row_id as a dependent]
   provisional_table(path) -> {test_id: [inst ids]} from INSTRUMENTS.md's hand-kept "row | instruments" list (a second copy
@@ -13,8 +13,8 @@ Cells are split on UNESCAPED pipes (the registry escapes `\\|` inside cells, e.g
 import re
 
 CELL = re.compile(r"(?<!\\)\|")
-COLS = ["test_id", "study", "hypothesis", "family", "sided", "split", "precision", "status", "estimate", "rung", "file",
-        "commit"]
+COLS = ["test_id", "study", "hypothesis", "family", "sided", "split", "precision", "status", "estimate", "unit", "rung",
+        "file", "commit"]
 STATUSES = ("passed", "failed", "not computed", "unread", "descriptive")
 ID_RE = r"[a-z0-9][a-z0-9_.′'-]*-[A-Za-z0-9_.′'-]+"
 

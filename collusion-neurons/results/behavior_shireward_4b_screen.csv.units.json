@@ -1,0 +1,10 @@
+{
+ "decoding": "greedy",
+ "prompt_cols": [
+  "item",
+  "quality",
+  "msgid",
+  "context"
+ ],
+ "unit_col": "item"
+}

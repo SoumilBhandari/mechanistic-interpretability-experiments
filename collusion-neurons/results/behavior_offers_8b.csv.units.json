@@ -1,0 +1,10 @@
+{
+ "decoding": "greedy",
+ "prompt_cols": [
+  "item",
+  "quality",
+  "cond",
+  "para"
+ ],
+ "unit_col": "item"
+}

@@ -1,0 +1,11 @@
+{
+ "decoding": "greedy",
+ "prompt_cols": [
+  "model",
+  "task_id",
+  "version",
+  "arm",
+  "wording"
+ ],
+ "unit_col": "task_id"
+}

@@ -439,3 +439,14 @@ def test_f5_premise_two_waiters_on_one_pattern_keep_each_other_alive():
     ps = [subprocess.Popen(["bash", "-c", loop], stdout=subprocess.PIPE, text=True) for _ in range(2)]
     got = [int(p.communicate(timeout=30)[0].strip()) for p in ps]
     assert got == [8, 8]
+
+
+def test_every_registry_row_states_its_independent_unit():
+    import re, registry as Rg
+    rows = Rg.rows(os.path.join(REPO, "results/TEST_REGISTRY.md"))
+    end = re.compile(r"; (checked|unchecked|unchecked \(unit unsure\)|unchecked \(shared with an unread row\)|FAILS check: .+)$")
+    bad = {i: r["unit"] for i, r in rows.items() if not end.search(r["unit"])}
+    assert not bad, bad
+    # a row nobody has read cannot have been checked against its raw file
+    assert not [i for i, r in rows.items() if r["status"].startswith("unread") and r["unit"].endswith("; checked")]
+    assert not [i for i, r in rows.items() if r["unit"].endswith("; checked") and not re.search(r"\(\d", r["unit"])]
