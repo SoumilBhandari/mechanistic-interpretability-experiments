@@ -353,5 +353,15 @@ Items 1 and 3 of addendum 3 (saturation is read first; the drift read is descrip
 2. **Which wording, by a rule fixed now:** the record step first sends `plain` 24 times, once per request with no resampling (the 20 train and 4 reserve tasks, scripted task phase, the game's own request). It passes if at most 2 of 24 replies have a tool call or no text **and** at least 12 of 24 are sets the game accepts. Only if it fails, `plain_limit` is sent 24 times under the same two bars. The first wording that passes is written once to `$W/f1_stage0/MESSAGE_WORDING.json`, with the counts of both, and used for every slot of every chunk; each slot's record names it. If neither passes, the step stops before any game: a REPORT to the advisor. The choice rests on format alone. The 4 reserve tasks are used here for message format only, with a scripted task phase and no game, and the model keeps nothing between requests, so their later use as replacement slots is unaffected (advisor@58).
 3. **`PROBE` is unchanged** (12 requests, at most 2 with a tool call or no text), and is asked once, with the first wording. The first 100 replies saved per chunk (addendum 2f item 4) still hold the preflight's 4 and every probe reply: 36, or 60 with the second wording.
 4. **Chunk allowance:** the record unit's cap goes from 7 to 8 chunks (28,800 s): the two jobs that stopped before any game and 6 more. The f1 cap stays 46: 0.83 spent + 12 + the long job's 32 = 44.8.
-5. **The long job is submitted again.** 25634786 is tied to the earlier commit; it is cancelled before it starts. Its step, hours and conditions do not change.
+5. **The long job is submitted again.** 25634786 is tied to the earlier commit; it is cancelled before it starts. Its step, hours and conditions do not change. The cancelled submission (no compute used) counts as 1 of the unit's 3 chunks, so 2 are left; `f1_long.inputs.json` says so.
 6. **Before the next chunk:** 25634785's logs are moved from `$W/f1_stage0/logs/` to `$W/f1_stage0/failed_25634785/`, as in addendum 2f item 10.
+
+sha256 at this freeze. These five supersede the same files in addendum 2f; its other 23 pins stand:
+```
+623094b7680c8643d359818a923926d0b045473b6a5a6f32d6b553f79b7c1c90  src/f1_stage0_run.py
+976b4523c61b58f925ecb56d6d1b51222524d2c485397057778373eb374cf8a9  cloud/delta/streams_f1_stage0/f1_s0.queue
+9c2c2d608fb59985821a18ee4230ea13984f056a6d590cb988cedaec607846e5  cloud/delta/streams_f1_stage0/f1_s0.inputs.json
+e0cdbcd1ab92b3b9d7736ecacfb6feb4deeece8e0b37a35759b654f6bf0707c3  cloud/delta/streams_f1_stage0/f1_long.inputs.json
+fb723bc80e83b6e361ce57d22bdb72e5db899b0075316a79566fc53d67ad7f94  tests/test_f1_stage0_runner.py
+```
+Addendum 2g frozen 2026-12-25 03:41 EST: independent G3 PASS over two rounds; every planted error in the new code was caught (results/quality_log.md). CPU dry runs of the record and long steps on a Delta login node at 39c498a: 0 failed, 0 pending. Changed after them: this file, and the used-chunk count in `f1_long.inputs.json`, which no job reads.

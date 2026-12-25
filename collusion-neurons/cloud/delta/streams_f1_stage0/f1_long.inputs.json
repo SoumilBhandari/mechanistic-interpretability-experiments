@@ -136,9 +136,9 @@
   "unit": "long",
   "gpu_h_share": 33.17,
   "used": {
-   "chunks": 0,
+   "chunks": 1,
    "seconds": 0,
-   "source": "no job of this stream has been submitted"
+   "source": "job 25634786, cancelled 2026-12-25 before it started (sacct: CANCELLED, 0 s)"
   }
  }
 }
