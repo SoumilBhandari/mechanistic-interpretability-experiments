@@ -26,6 +26,9 @@ Rules:
   the files in `pinned_uncommitted`; a job that needs a file committed must have it committed before it is queued.
 - Edits to queue/pending/ (new jobs, removed jobs, changed priority or deps), PAUSE and STOP are read only at a job
   boundary; each change is logged as a `queue_change` event, so an instruction takes effect at the next boundary.
+- No job starts while the disk has less than MIN_FREE_GB free (`waiting_disk` event); it starts by itself once there is
+  space. If the disk fills while a job runs, the runner waits and saves the job's record when there is space, it does not
+  crash (2026-12-24: a full disk killed it in the middle of saving a finished job).
 - After each job: the job record, its metrics (sha256 and size of the log and listed outputs) and the manifest are left
   uncommitted in the work tree. Outputs over 50 MB (`output_not_committed`) and git-ignored paths
   (`not_committed_ignored`) are logged so that they are left out of the results commit.
@@ -36,7 +39,7 @@ Usage:  .venv/bin/python scripts/runner.py --owner NAME [--takeover] [--once] [-
 refused, unless --takeover (posted to the status board; scripts/rootcause/runner_owner.py).
 `--push` is still accepted but does nothing (logged once at start).
 """
-import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, time
+import argparse, errno, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 Q = os.path.join(ROOT, "queue")
@@ -46,6 +49,8 @@ PIN = re.compile(r"""(?<![\w$])([0-9a-f]{64}|\$\{?\w+\}?)  \*?([^\s'"\\;|&()<>$]
 SUM_LINE = re.compile(r"^([0-9a-f]{64}) [ *](.+?)\s*$", re.M)
 MAX_UNTRACKED_MB = 20
 MAX_OUTPUT_MB = 50
+MIN_FREE_GB = 40        # docs/STORAGE.md: keep at least this much of the internal disk free
+FULL_DISK_WAIT = 60     # seconds between tries while a save finds the disk full
 
 
 def now():
@@ -59,11 +64,48 @@ def sh(args, check=True, **kw):
     return r.stdout.strip()
 
 
+def say(msg):
+    """Print to the runner's log. That log (queue/runner.out) is on the same disk, so a full disk must not stop the runner."""
+    try:
+        print(msg, flush=True)
+    except OSError:
+        pass
+
+
+def wait_for_space(write, path):
+    """Call write() until it does not fail on a full disk. Any other error is raised."""
+    told = False
+    while True:
+        try:
+            return write()
+        except OSError as e:
+            if e.errno not in (errno.ENOSPC, errno.EDQUOT):
+                raise
+            if not told:
+                say(f"{now()} disk_full path={path}: waiting for space to save it")
+                told = True
+            time.sleep(FULL_DISK_WAIT)
+
+
+def append_line(path, line):
+    """Append one line, waiting while the disk is full. A failed try can leave part of the line: the next try starts on a
+    new line, so the lines before and after it stay readable."""
+    def write():
+        with open(path, "ab+") as f:
+            if f.tell() and (f.seek(-1, os.SEEK_END), f.read(1))[1] != b"\n":
+                f.write(b"\n")
+            f.write(line.encode() + b"\n")
+    wait_for_space(write, path)
+
+
+def free_gb():
+    return shutil.disk_usage(ROOT).free / 1e9
+
+
 def event(kind, **kw):
     rec = dict(time=now(), event=kind, **kw)
-    with open(os.path.join(Q, "events.jsonl"), "a") as f:
-        f.write(json.dumps(rec) + "\n")
-    print(f"{rec['time']} {kind} " + " ".join(f"{k}={v}" for k, v in kw.items()), flush=True)
+    append_line(os.path.join(Q, "events.jsonl"), json.dumps(rec))
+    say(f"{rec['time']} {kind} " + " ".join(f"{k}={v}" for k, v in kw.items()))
 
 
 def load(path):
@@ -72,11 +114,13 @@ def load(path):
 
 
 def save(path, obj):
-    tmp = path + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(obj, f, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
+    def write():
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(obj, f, indent=2)
+            f.write("\n")
+        os.replace(tmp, path)
+    wait_for_space(write, path)
 
 
 def jobs(state):
@@ -246,8 +290,7 @@ def snapshot_pins(jid, cmd):
 
 
 def manifest(rec):
-    with open(os.path.join(ROOT, "results", "manifest.jsonl"), "a") as f:
-        f.write(json.dumps(dict(time=now(), step="runner", **rec)) + "\n")
+    append_line(os.path.join(ROOT, "results", "manifest.jsonl"), json.dumps(dict(time=now(), step="runner", **rec)))
 
 
 def sha256(path):
@@ -366,7 +409,7 @@ def main():
         event("runner_start", pid=os.getpid(), owner=a.owner)
         if a.push:
             event("push_disabled", note="push disabled (commit rule 2026-12-23)")
-        last_fp, waiting_logged, paused_logged, idle_logged = None, False, False, False
+        last_fp, waiting_logged, paused_logged, idle_logged, disk_logged = None, False, False, False, False
         while True:
             # --- job boundary: read instructions ---
             if os.path.exists(os.path.join(Q, "STOP")):
@@ -402,6 +445,15 @@ def main():
                 time.sleep(a.poll)
                 continue
             idle_logged = False
+            if free_gb() < MIN_FREE_GB:
+                if not disk_logged:
+                    event("waiting_disk", job=j["id"], free_gb=round(free_gb(), 1), need_gb=MIN_FREE_GB)
+                    disk_logged = True
+                if a.once:
+                    break
+                time.sleep(a.poll)
+                continue
+            disk_logged = False
             if j.get("gpu", True):
                 busy = foreign_gpu()
                 if busy:

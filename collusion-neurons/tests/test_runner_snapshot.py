@@ -2,13 +2,16 @@
 pinned files that match their pin go into the job record as `pinned_uncommitted`. Everything runs in a
 temp git repo with its own queue/; the real queue, gpu.lock and runner are never touched (gpu: false specs, no push).
 Run: nice -n 15 .venv/bin/python -B tests/test_runner_snapshot.py"""
-import functools, hashlib, json, os, pathlib, subprocess, sys, tempfile
+import atexit, contextlib, errno, functools, io, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "scripts", "rootcause")]
 import runner, runner_owner
 
+tempfile.tempdir = tempfile.mkdtemp(prefix="runnertest_")     # every folder made below goes in here, removed at exit
+atexit.register(shutil.rmtree, tempfile.tempdir, ignore_errors=True)
+runner.free_gb = lambda: 1000.0     # the tests do not depend on this disk's free space
 sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
 
 
@@ -397,6 +400,138 @@ def test_only_the_owner_restarts():
         assert [e["owner"] for e in events() if e["event"] == "runner_start"] == ["other"]
     finally:
         runner_owner.claim = real
+
+
+def test_no_job_starts_below_the_free_space_floor():
+    repo()
+    spec = dict(id="j", cmd=f"{pin('src/a.py', 'src/a.py v1' + chr(10))} && echo hi > out.txt", gpu=False)
+    runner.save(os.path.join(runner.Q, "pending", "j.json"), spec)
+    old = runner.free_gb
+    try:
+        runner.free_gb = lambda: runner.MIN_FREE_GB - 0.1
+        once()
+        assert set(runner.jobs("pending")) == {"j"} and not runner.jobs("done") and not runner.jobs("failed")
+        w = [e for e in events() if e["event"] == "waiting_disk"]
+        assert [(e["job"], e["free_gb"], e["need_gb"]) for e in w] == [("j", 39.9, 40)], w
+        runner.free_gb = lambda: runner.MIN_FREE_GB
+        once()
+        assert set(runner.jobs("done")) == {"j"}
+    finally:
+        runner.free_gb = old
+    assert old() == 1000.0
+
+
+def test_a_full_disk_waits_and_keeps_the_record():
+    """The disk is full for the first tries of every save: nothing is lost and nothing raises."""
+    repo()
+    real, sleeps, fails = open, [], {"n": 0}
+
+    class Full:
+        """A file that writes half of the first chunk, then reports a full disk."""
+        def __init__(self, f): self.f = f
+        def __enter__(self): return self
+        def __exit__(self, *a): self.f.close()
+        def __getattr__(self, k): return getattr(self.f, k)
+        def write(self, s):
+            self.f.write(s[: len(s) // 2])
+            raise OSError(fails["errno"], "planted")
+
+    def fake(path, mode="r", *a, **k):
+        f = real(path, mode, *a, **k)
+        if fails["n"] and mode != "r":
+            fails["n"] -= 1
+            return Full(f)
+        return f
+    runner.open, sleep = fake, runner.time.sleep
+    runner.time.sleep = sleeps.append
+    ev = os.path.join(runner.Q, "events.jsonl")
+    try:
+        for code in (errno.ENOSPC, errno.EDQUOT):
+            fails.update(n=2, errno=code)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                runner.save(os.path.join(runner.Q, "done", "x.json"), {"id": "x", "code": code})
+            assert runner.load(os.path.join(runner.Q, "done", "x.json"))["code"] == code
+            assert buf.getvalue().count("disk_full") == 1, buf.getvalue()     # said once per save, not per try
+        assert sleeps == [runner.FULL_DISK_WAIT] * 4
+        runner.event("before")
+        fails.update(n=1, errno=errno.ENOSPC)
+        runner.event("during")
+        runner.event("after")
+        good = []
+        for line in real(ev).read().splitlines():
+            try:
+                good.append(json.loads(line)["event"])
+            except ValueError:
+                pass
+        assert good == ["before", "during", "after"], real(ev).read()
+        fails.update(n=1, errno=errno.EACCES)             # any other error is still raised
+        try:
+            runner.save(os.path.join(runner.Q, "done", "y.json"), {"id": "y"})
+        except OSError as e:
+            assert e.errno == errno.EACCES
+        else:
+            raise AssertionError("a permission error was swallowed")
+        assert len(sleeps) == 5
+    finally:
+        fails["n"] = 0
+        del runner.open
+        runner.time.sleep = sleep
+
+
+def test_a_full_disk_under_the_runner_log_does_not_stop_it():
+    """queue/runner.out is on the same disk: printing to it fails too, and must not raise."""
+    repo()
+    class FullOut:
+        def write(self, s): raise OSError(errno.ENOSPC, "planted")
+        def flush(self): raise OSError(errno.ENOSPC, "planted")
+    out, sleep, sleeps, fails = sys.stdout, runner.time.sleep, [], {"n": 1}
+    real = open
+    def fake(path, mode="r", *a, **k):
+        if fails["n"] and mode != "r":
+            fails["n"] -= 1
+            raise OSError(errno.ENOSPC, "planted")
+        return real(path, mode, *a, **k)
+    try:
+        sys.stdout, runner.time.sleep, runner.open = FullOut(), sleeps.append, fake
+        runner.save(os.path.join(runner.Q, "done", "z.json"), {"id": "z"})
+        runner.event("logged")
+    finally:
+        sys.stdout, runner.time.sleep = out, sleep
+        del runner.open
+    assert runner.load(os.path.join(runner.Q, "done", "z.json")) == {"id": "z"} and sleeps == [runner.FULL_DISK_WAIT]
+    assert [e["event"] for e in events()][-1] == "logged"
+
+
+def test_the_runner_waits_for_space_and_stop_still_ends_it():
+    """Not --once: the wait is logged once per job, the job starts by itself once there is space, a second low-space
+    wait is logged again, and STOP ends the runner while it waits."""
+    repo()
+    marker = os.path.join(runner.ROOT, "ran")
+    for jid, prio in (("j1", 2), ("j2", 1)):
+        runner.save(os.path.join(runner.Q, "pending", f"{jid}.json"),
+                    dict(id=jid, cmd=f"{pin('src/a.py', 'src/a.py v1' + chr(10))} && touch {marker}", gpu=False, priority=prio))
+    st = {"phase": 0, "sleeps": 0}
+    def free():
+        if st["phase"] == 1 and os.path.exists(marker):
+            st["phase"] = 2
+        return 1000.0 if st["phase"] == 1 else 1.0
+    def nap(_):
+        st["sleeps"] += 1
+        if st["sleeps"] == 2:
+            st["phase"] = 1
+        if st["sleeps"] == 3:
+            open(os.path.join(runner.Q, "STOP"), "w").close()
+    old, sleep, argv = runner.free_gb, runner.time.sleep, sys.argv
+    try:
+        runner.free_gb, runner.time.sleep = free, nap
+        sys.argv = ["runner.py", "--owner", "main", "--poll", "0"]
+        runner.main()
+    finally:
+        runner.free_gb, runner.time.sleep, sys.argv = old, sleep, argv
+    assert set(runner.jobs("done")) == {"j1"} and set(runner.jobs("pending")) == {"j2"}
+    assert [e["job"] for e in events() if e["event"] == "waiting_disk"] == ["j1", "j2"], events()
+    assert events()[-1]["event"] == "stop_file" and st["sleeps"] == 3
 
 
 if __name__ == "__main__":

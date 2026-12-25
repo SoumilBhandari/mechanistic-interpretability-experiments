@@ -26,3 +26,4 @@ Every deletion or move made by `scripts/disk_hygiene.py`.
 2026-12-24 archive run: 8 scratch_b8p1 arrays (11.6 GB) moved to the archive drive at archive/2026-12/, each sha256-checked against the committed hashes; free space 43.1 GB before, 54.6 GB after.
 2026-12-24 registered 3 scout models on the archive drive (models/MANIFEST.tsv): Qwen3-0.6B, Qwen3-1.7B, Mistral-7B-Instruct-v0.3.
 | 2026-12-24 | archive drive models/hf-cache shared blob f4f49916… | 14 GB | REGENERABLE | deleted by the advisor | unreferenced duplicate from a wrong download | - |
+2026-12-24 one leftover scratch copy of the 7 transcoder files (layers 7, 8, 23, 24, 26, 29, 31; 11.7 GB, made for a mutation test) moved to the archive drive at scratch_moved_2026-12-24/emcov_mut_low_transcoders/, each file sha256-checked against the rows above. Six more identical copies (~70 GB) are still in session scratch; deleting them needs Soumil's yes.
