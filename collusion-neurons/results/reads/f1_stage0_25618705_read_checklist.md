@@ -16,9 +16,9 @@ only. See the builder report for the logging patch (cloud/delta/f1_seeded_run.py
 ## 2. Fetch
 ```
 mkdir -p $F
-rsync -av delta:/work/hdd/bkfk/sbhandari6/f1_stage0/ $F/
-rsync -av 'delta:/work/hdd/bkfk/sbhandari6/repo_f1/collusion-neurons/results/cloud/cns.f1_s0*' $F/job_out/
-rsync -av 'delta:/work/hdd/bkfk/sbhandari6/streams/f1_s0*.log' $F/streams/
+rsync -av --exclude 'replies_*' --exclude 'failed_*' delta:/work/hdd/bkfk/sbhandari6/f1_stage0/ $F/   # replies stay on Delta (addendum 2f, item 4)
+rsync -av 'delta:/work/hdd/bkfk/sbhandari6/repo_f1/collusion-neurons/results/cloud/cns.f1_*' $F/job_out/
+rsync -av 'delta:/work/hdd/bkfk/sbhandari6/streams/f1_*.log' $F/streams/
 ```
 
 ## 3. Expected files in $F
@@ -33,6 +33,11 @@ rsync -av 'delta:/work/hdd/bkfk/sbhandari6/streams/f1_s0*.log' $F/streams/
 nice -n 15 .venv/bin/python -B scripts/f1_stage0_read.py --dir $F                # must end ALL PASS
 nice -n 15 .venv/bin/python -B scripts/f1_stage0_readout.py --dir $F --out results/f1_stage0_readout.json
 ```
+Then the go/no-go page, in one pass (it runs the first check itself, prices the full test and withholds every effect if a check fails):
+```
+nice -n 15 .venv/bin/python -B scripts/f1_stage0_page.py --dir $F --month-used <this month's charged GPU-h, used + reserved> --out results/f1_stage0_page
+```
+Before committing its output: it copies stop reasons word for word, so run scripts/rootcause/private_text.py and private_paths.py on it.
 The first rebuilds ep/meta/fk with the frozen runner's own decide() on a copy and compares with the job's files; the
 analyzer is not run by hand. It needs third_party/agent-collusion and data/f1 locally.
 
