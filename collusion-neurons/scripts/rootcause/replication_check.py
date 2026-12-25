@@ -15,7 +15,7 @@ FAIL when
     gives the same reply, so it adds no information).
 Without --claim-n it reports the counts and fails only on declaration errors.
 Exit 0 pass, 1 fail.  Usage:
-  replication_check.py FILE [--claim-n N]
+  replication_check.py FILE [--claim-n N] [--where COL=VALUE ...]
   replication_check.py --dir DIR      # every csv/jsonl in DIR, counts only
 """
 import argparse, csv, json, os, sys
@@ -68,13 +68,30 @@ def counts(rows, decl):
     return c, None
 
 
-def check(path, claim_n=None):
-    """Return (ok, lines)."""
+def parse_where(items):
+    w = {}
+    for it in items or []:
+        if "=" not in it:
+            raise ValueError(f"--where needs COL=VALUE, got {it!r}")
+        k, v = it.split("=", 1)
+        w.setdefault(k, set()).add(v)
+    return w
+
+
+def check(path, claim_n=None, where=None):
+    """Return (ok, lines). where: {col: {allowed values}} keeps only matching rows."""
     name = os.path.basename(path)
     decl, err = load_decl(path)
     if err:
         return False, [f"FAIL {name}: {err}"]
     rows = load_rows(path)
+    if where:
+        cols = set().union(*(r.keys() for r in rows)) if rows else set()
+        bad = [k for k in where if k not in cols]
+        if bad:
+            return False, [f"FAIL {name}: --where columns not in data: {', '.join(bad)}"]
+        rows = [r for r in rows if all(_v(r, k) in vs for k, vs in where.items())]
+        name += " [" + "; ".join(f"{k} in {sorted(vs)}" for k, vs in sorted(where.items())) + "]"
     if not rows:
         return False, [f"FAIL {name}: no rows"]
     c, err = counts(rows, decl)
@@ -102,6 +119,8 @@ def main(argv=None):
     ap.add_argument("file", nargs="?")
     ap.add_argument("--claim-n", type=int)
     ap.add_argument("--dir")
+    ap.add_argument("--where", action="append", metavar="COL=VALUE",
+                    help="keep rows with COL=VALUE; repeat (same COL = any of)")
     a = ap.parse_args(argv)
     if bool(a.file) == bool(a.dir):
         ap.error("give FILE or --dir")
@@ -116,7 +135,11 @@ def main(argv=None):
             ok &= r
             print("\n".join(lines))
         return 0 if ok else 1
-    r, lines = check(a.file, a.claim_n)
+    try:
+        where = parse_where(a.where)
+    except ValueError as e:
+        ap.error(str(e))
+    r, lines = check(a.file, a.claim_n, where)
     print("\n".join(lines))
     return 0 if r else 1
 

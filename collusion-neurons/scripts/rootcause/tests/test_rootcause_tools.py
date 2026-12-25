@@ -66,6 +66,23 @@ def test_mutate_finds_survivor_and_restores(tmp_path):
     assert mod.read_text() == before
 
 
+
+def test_mutate_refuses_when_disk_low(tmp_path):
+    mod = tmp_path / "gate.py"; mod.write_text("def go(x):\n    return x >= 0.5\n")
+    r = subprocess.run([sys.executable, os.path.join(TOOLS, "mutate.py"), str(mod), "--min-free-gb", "1e9", "--",
+                        sys.executable, "-c", "0"], capture_output=True, text=True)
+    assert r.returncode != 0 and "GB free" in r.stderr
+    assert not list(tmp_path.glob(".mut_orig_*"))
+
+
+def test_mutate_restore_uses_no_new_data(tmp_path):
+    sys.path.insert(0, TOOLS); import mutate
+    b = tmp_path / "b"; b.write_text("orig"); t = tmp_path / "t"; t.write_text("mutant")
+    (tmp_path / "t.mut_rst").write_text("stale")
+    mutate.restore(str(b), str(t))
+    assert t.read_text() == "orig" and os.stat(b).st_ino == os.stat(t).st_ino
+    assert not (tmp_path / "t.mut_rst").exists()
+
 # Regression: the committed dryrun_cpu.sh lines 355 and 379 (main's defect 16, 2026-12-23). chk runs `bash -c`, a child
 # shell that does NOT inherit the parent's pipefail; only ( ) subshells do.
 DRY355 = """#!/bin/bash

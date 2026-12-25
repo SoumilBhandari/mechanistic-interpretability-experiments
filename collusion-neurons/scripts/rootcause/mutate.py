@@ -72,18 +72,29 @@ def covering_tests(target, tests_dir=None):
     return sorted(p for p in hit if os.path.basename(p).startswith("test"))
 
 
+def restore(backup, target):
+    """Put the original back by hard link + rename: needs no free data blocks."""
+    tmp = target + ".mut_rst"
+    if os.path.lexists(tmp): os.remove(tmp)
+    os.link(backup, tmp); os.replace(tmp, target)
+
+
 def main():
     argv = sys.argv[1:]
     i = argv.index("--") if "--" in argv else len(argv)
     ap = argparse.ArgumentParser()
     ap.add_argument("target"); ap.add_argument("--lines", default=""); ap.add_argument("--max", type=int, default=60)
     ap.add_argument("--auto-tests", action="store_true"); ap.add_argument("--py", default=sys.executable)
+    ap.add_argument("--min-free-gb", type=float, default=5.0)
     a = ap.parse_args(argv[:i]); cmd = argv[i + 1:]
     if a.auto_tests:
         tests = covering_tests(a.target)
         if not tests: sys.exit(f"no tests/*.py imports {a.target}")
         print("tests:", " ".join(tests)); cmd = [a.py, "-m", "pytest", "-q", "-x", *tests]
     if not cmd: sys.exit(__doc__)
+    free = shutil.disk_usage(os.path.dirname(os.path.abspath(a.target))).free / 2**30
+    if free < a.min_free_gb:
+        sys.exit(f"only {free:.1f} GB free (< {a.min_free_gb}): free space first; do not copy the repo to mutate")
     text = open(a.target).read(); src = text.split("\n"); dead = dead_spans(text)
     lo, hi = (map(int, a.lines.split("-")) if a.lines else (1, len(src)))
     backup = tempfile.mktemp(dir=os.path.dirname(os.path.abspath(a.target)), prefix=".mut_orig_")
@@ -98,7 +109,7 @@ def main():
                 tmp = a.target + ".mut_tmp"
                 open(tmp, "w").write("\n".join(src[:n] + [new] + src[n + 1:])); os.replace(tmp, a.target)
                 r = subprocess.run(cmd, capture_output=True, timeout=600)
-                shutil.copy2(backup, a.target)
+                restore(backup, a.target)
                 if r.returncode == 0:
                     surv += 1; print(f"SURVIVOR {a.target}:{n + 1}: {src[n].strip()}  ->  {new.strip()}")
                 else:

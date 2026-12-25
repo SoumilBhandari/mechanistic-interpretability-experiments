@@ -134,3 +134,20 @@ def test_greedy_more_replies_than_prompts_warns(tmp_path):
     assert ok and "WARN 6 distinct replies > 2 prompts" in lines[-1]
     ok, lines = rc.check(write(str(tmp_path), r, dict(G, decoding="sampled"), "s.csv"), 2)
     assert ok and len(lines) == 1
+
+
+def test_where_filters_subset(tmp_path):
+    p = write(str(tmp_path), rows(4, 2), G)
+    assert rc.check(p, 4)[0]
+    ok, lines = rc.check(p, 4, {"task": {"0", "1"}})
+    assert not ok and "> 2 distinct task" in "\n".join(lines) and "task in ['0', '1']" in lines[0]
+    assert rc.main([p, "--claim-n", "2", "--where", "task=0", "--where", "task=1"]) == 0
+    assert rc.main([p, "--claim-n", "1", "--where", "task=0", "--where", "rep=1"]) == 0
+
+
+def test_where_errors(tmp_path):
+    p = write(str(tmp_path), rows(2, 2), G)
+    assert not rc.check(p, None, {"nope": {"x"}})[0]
+    assert not rc.check(p, None, {"task": {"9"}})[0]
+    with pytest.raises(SystemExit):
+        rc.main([p, "--where", "task"])
