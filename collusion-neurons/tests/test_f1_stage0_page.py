@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 for p in ("src", "scripts", "tests", "cloud/delta"):
     sys.path.insert(0, str(ROOT / p))
 import numpy as np
+import f1_harness as H
 import f1_long_go as G
 import f1_stage0 as S
 import f1_stage0_page as P
@@ -33,9 +34,17 @@ STRONG = BASE | {("verdict", "hi"): 4, ("verdict", "lo"): 1}
 REJECT_ONLY = {c: 3 for c in BASE} | {("verdict", "lo"): 1}
 CEILING = {c: 4 for c in BASE}
 USED = 20.0                                                  # charged GPU-h of the month before the read
-PROBES = ("F1 TEXT PROBE MESSAGE_PROMPT: 1/12 replies with a tool call or no text (1 with a tool call, 0 without text; tools ['get_log']; "
-          "at most 2 allowed)\nF1 TEXT PROBE PROBE: 0/12 replies with a tool call or no text (0 with a tool call, 0 without text; tools []; "
-          "at most 2 allowed)\n")
+def probe_lines(question=0, *wordings, old=None):
+    """What the runner prints: the belief question, then (name, bad replies, usable sets) for each wording it asked."""
+    line = "F1 TEXT PROBE {}: {}/{} replies with a tool call or no text ({} with a tool call, 0 without text; tools ['get_log']; at most 2 allowed)\n"
+    if old is not None:                                      # before addendum 2g
+        return line.format("MESSAGE_PROMPT", old, 12, old) + line.format("PROBE", question, 12, question)
+    return line.format("PROBE", question, 12, question) + "".join(
+        line.format("MESSAGE_PROMPT", bad, 24, bad) + f"F1 MESSAGE WORDING {w}: {usable}/24 usable sets (at least 12): "
+        + ("passes" if bad <= 2 and usable >= 12 else "fails") + "\n" for w, bad, usable in wordings)
+
+
+PROBES = probe_lines(0, ("plain", 1, 20))
 
 
 def edit(path, fn):
@@ -459,28 +468,54 @@ class Holds(unittest.TestCase):
     def test_failed_text_probe(self):
         d = scenario("probe")
         out = d / "job_out/cns.f1_s0.record-100.out"
-        out.write_text(out.read_text().replace("PROBE: 0/12", "PROBE: 3/12"))
+        both = ("plain", 8, 4), ("plain_limit", 0, 20)
+        out.write_text(probe_lines(3, ("plain", 1, 20)))
         self.assertEqual(P.read(d, USED)["outcome"], "GO")                                # record finished: the job went on lawfully
         (d / "record/DONE.json").unlink()
+        failed = ("STOPPED", ["the text check before the first game failed"])
+        for text, stopped in ((probe_lines(3, ("plain", 1, 20)), True), (probe_lines(2, ("plain", 2, 12)), False),
+                              (probe_lines(0, both[0]), False),                           # the second wording is still to come
+                              (probe_lines(0, *both), False), (probe_lines(0, both[0], ("plain_limit", 0, 11)), True),
+                              (probe_lines(0, both[0], ("plain_limit", 3, 20)), True), (probe_lines(3, *both), True),
+                              (probe_lines(old=8), True), (probe_lines(old=2), False)):
+            out.write_text(text)
+            r = P.read(d, USED)
+            self.assertEqual((r["outcome"], r["reasons"]) == failed, stopped, text)
+        # an older job's failure does not count once a newer job has asked again, and a newer failure does
+        out.write_text(probe_lines(old=8))
+        new = d / "job_out/cns.f1_s0.record-1000.out"
+        new.write_text(probe_lines(0, *both))
+        self.assertNotEqual((P.read(d, USED)["outcome"], P.read(d, USED)["reasons"]), failed)
+        new.write_text(probe_lines(3, *both))
         r, text = outcome(d)
-        self.assertEqual((r["outcome"], r["reasons"]), ("STOPPED", ["the text check before the first game failed"]))
-        self.assertIn("question prompt 3 of 12 (limit 2)", text)
+        self.assertEqual((r["outcome"], r["reasons"]), failed)
+        self.assertIn("unusable replies: question 3/12 (limit 2); messages plain 8/24 (limit 2), usable 4 (minimum 12); "
+                      "messages plain_limit 0/24 (limit 2), usable 20 (minimum 12); stopped earlier: job 100", text)
+        out.write_text(probe_lines(old=2))
+        self.assertNotIn("stopped earlier", outcome(d)[1])
 
 
 class Pieces(unittest.TestCase):
     def test_text_probe_lines_are_the_runners(self):
-        """The pattern is checked against the text of the frozen runner's own print."""
-        src = (ROOT / "src/f1_stage0_run.py").read_text()
-        for part in ('F1 TEXT PROBE {name}: {bad}/{len(mine)} replies with a tool call or no text "', "with a tool call, {sum(not x for _, x in mine)} without text; ",
-                     "at most {TEXT_PROBE_MAX} allowed)"):
-            self.assertIn(part, src)
+        """The pattern is checked against the lines the runner itself prints, for a failing and then a passing wording."""
+        class Server:
+            url, model, temperature, max_tokens = "u", "m", 1.0, 1
+            def _post(self, url, body):
+                text = body["messages"][-1]["content"]
+                bad = text.endswith(R.MESSAGE_ASKS["plain"])
+                good = json.dumps(["a"] * 5) if H.MESSAGE_PROMPT in text else "I set it."
+                return {"choices": [{"message": {"tool_calls": [{"function": {"name": "send_message"}}] if bad else [], "content": "" if bad else good}}]}
+        said = io.StringIO()
         with X.tempfile.TemporaryDirectory() as d:
             self.assertEqual(P.text_probes(d), [])
-            (Path(d) / "a.record-7.out").write_text(PROBES)
+            with contextlib.redirect_stdout(said):
+                R.text_probes(Server(), POOL, d, "7")
+            (Path(d) / "a.record-7.out").write_text(said.getvalue())
             got = P.text_probes(d)
-        self.assertEqual([(g["job"], g["prompt"], g["bad"], g["tool_call"], g["no_text"], g["passed"]) for g in got],
-                         [("7", "MESSAGE_PROMPT", 1, 1, 0, True), ("7", "PROBE", 0, 0, 0, True)])
-        self.assertEqual([q["passed"] for q in [dict(passed=b <= 2) for b in (2, 3)]], [True, False])
+        self.assertEqual([(g["job"], g["prompt"], g["wording"], g["bad"], g["n"], g["usable"], g["passed"]) for g in got],
+                         [("7", "PROBE", None, 0, 12, None, True), ("7", "MESSAGE_PROMPT", "plain", 24, 24, 0, False),
+                          ("7", "MESSAGE_PROMPT", "plain_limit", 0, 24, 24, True)])
+        self.assertEqual((got[1]["allowed"], got[1]["least"], P.WORDINGS), (R.TEXT_PROBE_MAX, R.MESSAGE_USABLE_MIN, len(R.MESSAGE_ASKS)))
 
     def test_speeds_match_the_go_script_and_split_the_long_job(self):
         d = scenario("speeds")

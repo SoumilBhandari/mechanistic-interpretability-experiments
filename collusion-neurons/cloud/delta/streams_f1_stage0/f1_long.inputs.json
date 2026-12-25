@@ -134,7 +134,7 @@
  "limits": {
   "queue": "cloud/delta/streams_f1_stage0/f1_long.queue",
   "unit": "long",
-  "gpu_h_share": 33.65,
+  "gpu_h_share": 33.17,
   "used": {
    "chunks": 0,
    "seconds": 0,

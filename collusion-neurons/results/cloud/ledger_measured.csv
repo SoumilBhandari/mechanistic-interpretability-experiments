@@ -25,6 +25,7 @@ job_id,job_name,study,partition,start,end,elapsed_s,attempts,gpus,billing,gpu_h,
 25624319,cns.em_a100.gen_qwen8b,effect map,gpuA100x4-interactive,2026-12-24T03:17:53,2026-12-24T03:37:34,1181,1,1,2000,0.328056,0.656111,COMPLETED,0:0,"billing=2000,cpu=8,gres/gpu=1,mem=60G,node=1",1
 25627720,cns.em_a100.gen_mistral7b,effect map,gpuA100x4-interactive,2026-12-24T03:43:38,2026-12-24T04:20:56,2238,1,1,2000,0.621667,1.243333,COMPLETED,0:0,"billing=2000,cpu=8,gres/gpu=1,mem=60G,node=1",1
 25628319,cns.em_a100.gen_llama8b,effect map,gpuA100x4-interactive,2026-12-24T14:49:54,2026-12-24T15:02:48,774,1,1,2000,0.215000,0.430000,COMPLETED,0:0,"billing=2000,cpu=8,gres/gpu=1,mem=60G,node=1",1
-25634785,cns.f1_s0.record,unmapped,gpuA40x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25634785,cns.f1_s0.record,unmapped,gpuA40x4-interactive,2026-12-25T01:48:48,2026-12-25T02:03:09,861,1,2,2000,0.478333,0.478333,FAILED,1:0,"billing=2000,cpu=16,gres/gpu=2,mem=120G,node=1",1
 25634786,cns.f1_long.long,unmapped,gpuA40x4,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
-25636730,cns.em_a100.gen_gemma12b,effect map,gpuA100x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0
+25636730,cns.em_a100.gen_gemma12b,effect map,gpuA100x4-interactive,2026-12-25T00:56:45,2026-12-25T01:43:40,2815,1,1,2000,0.781944,1.563889,FAILED,75:0,"billing=2000,cpu=8,gres/gpu=1,mem=60G,node=1",1
+25647071,cns.em_a100.gen_gemma12b,effect map,gpuA100x4-interactive,Unknown,Unknown,0,1,0,0,0.000000,0.000000,PENDING,0:0,,0

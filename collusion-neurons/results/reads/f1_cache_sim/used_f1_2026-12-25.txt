@@ -1,0 +1,4 @@
+Fri Dec 25 02:15 CST 2026: sacct -j 25618705,25634785 -X -P -o JobID,JobName,State,ElapsedRaw,ExitCode,AllocTRES
+JobID|JobName|State|ElapsedRaw|ExitCode|AllocTRES
+25618705|cns.f1_s0.record|FAILED|636|1:0|billing=2000,cpu=16,gres/gpu=2,mem=120G,node=1
+25634785|cns.f1_s0.record|FAILED|861|1:0|billing=2000,cpu=16,gres/gpu=2,mem=120G,node=1

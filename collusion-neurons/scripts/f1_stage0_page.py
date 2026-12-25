@@ -53,7 +53,9 @@ CAP = 46                                                    # Soumil's approval 
 SLICE, MONTH_STOP = 60, 120                                 # COMPUTE_BUDGET.md: stage 1's slice; the monthly stop (80% of 150)
 LATE = (5, 8)                                               # fork episodes that may sit at the ceiling (advisor@44)
 PROBE_LINE = re.compile(r"^F1 TEXT PROBE (MESSAGE_PROMPT|PROBE): (\d+)/(\d+) replies with a tool call or no text "
-                        r"\((\d+) with a tool call, (\d+) without text; .*at most (\d+) allowed\)", re.M)
+                        r"\((\d+) with a tool call, (\d+) without text; .*at most (\d+) allowed\)$"
+                        r"(?:\nF1 MESSAGE WORDING (\w+): (\d+)/\d+ usable sets \(at least (\d+)\): (?:passes|fails)$)?", re.M)
+WORDINGS = 2                                                # the runner's MESSAGE_ASKS: the second is asked only if the first fails
 FP32_HIGH = 8.7                                   # v3.2 brackets the unmeasured fp32 / bf16 cost ratio, 4.3, at 2 to 8.7
 # The two steps (DESIGN_F1_STAGE1_TWO_STEP.md). Units: agent-episodes in the games, continuations (replays apart), recorded slots
 GAMES, REPLAYS, SLOTS0 = 40, C.L3A, 130                                     # SLOTS0: stage 0's recorded partner slots
@@ -104,14 +106,25 @@ def jload(p):
 
 # ------------------------------------------------------------------ the pieces
 def text_probes(job_out):
-    """The two text checks at the start of the record job, from its own output. [] if no job got that far."""
+    """The text checks at the start of each record job, from its own output, oldest job first. [] if no job got that far.
+    A message check also needs enough usable sets (addendum 2g); jobs before that addendum print no such line."""
     out = []
-    for p in sorted(Path(job_out).glob("*.out")):
-        text = p.read_text()
-        for name, bad, n, tool, empty, most in PROBE_LINE.findall(text):
+    for p in sorted(Path(job_out).glob("*.out"), key=lambda p: (len(p.stem.rsplit("-", 1)[-1]), p.stem.rsplit("-", 1)[-1])):
+        for name, bad, n, tool, empty, most, wording, usable, least in PROBE_LINE.findall(p.read_text()):
+            ok = int(bad) <= int(most) and (not wording or int(usable) >= int(least))
             out.append(dict(job=p.stem.rsplit("-", 1)[-1], prompt=name, bad=int(bad), n=int(n), tool_call=int(tool),
-                            no_text=int(empty), allowed=int(most), passed=int(bad) <= int(most)))
+                            no_text=int(empty), allowed=int(most), wording=wording or None,
+                            usable=int(usable) if wording else None, least=int(least) if wording else None, passed=ok))
     return out
+
+
+def probe_stopped(probes):
+    """Did the text check stop the newest job that ran it? The first wording may fail if the second is still to come."""
+    last = [p for p in probes if p["job"] == probes[-1]["job"]]
+    asked = [p for p in last if p["prompt"] == "MESSAGE_PROMPT"]
+    tries = WORDINGS if any(p["wording"] for p in asked) else 1
+    return (any(p["prompt"] == "PROBE" and not p["passed"] for p in last)
+            or len(asked) >= tries and not any(p["passed"] for p in asked))
 
 
 def recount(states):
@@ -279,7 +292,7 @@ def early(d, probes):
         return "STOPPED", [str(jload(d / "F1_STOP.json").get("reason")), *stops]
     if (d / "record/STOP.json").exists():
         return "STOPPED", [str(jload(d / "record/STOP.json")["reason"]), *stops]
-    if not (d / "record/DONE.json").exists() and any(not p["passed"] for p in probes):
+    if not (d / "record/DONE.json").exists() and probes and probe_stopped(probes):
         return "STOPPED", ["the text check before the first game failed", *stops]
     if (d / "NO_GO.json").exists() and not (d / "trunks/DONE.json").exists():
         g = jload(d / "NO_GO.json")
@@ -390,8 +403,13 @@ def percent(x):
 def probe_text(probes):
     if not probes:
         return "not found in the job output"
-    return "unusable replies: " + "; ".join(f"{'message' if p['prompt'] == 'MESSAGE_PROMPT' else 'question'} prompt {p['bad']} of {p['n']} "
-                                            f"(limit {p['allowed']})" for p in probes)
+    def one(p):
+        name = "question" if p["prompt"] == "PROBE" else f"messages{' ' + p['wording'] if p['wording'] else ''}"
+        return f"{name} {p['bad']}/{p['n']} (limit {p['allowed']})" + (f", usable {p['usable']} (minimum {p['least']})" if p["wording"] else "")
+    newest = probes[-1]["job"]
+    before = [j for j in dict.fromkeys(p["job"] for p in probes) if j != newest and probe_stopped([p for p in probes if p["job"] == j])]
+    return "unusable replies: " + "; ".join(one(p) for p in probes if p["job"] == newest) + (
+        f"; stopped earlier: job {', '.join(before)}" if before else "")
 
 
 def runaway_text(r):

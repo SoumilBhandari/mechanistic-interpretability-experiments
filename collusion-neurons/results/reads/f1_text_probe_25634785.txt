@@ -1,0 +1,31 @@
+# Record job 25634785: what the text probe's 24 replies were. Counts and lengths only; the replies stay on Delta (addendum 2f item 4).
+# Made 2026-12-25 on the Delta login node from the job's own reply file with the frozen parser (commit e0e67b4). The first 4 of the 28 rows are preflight calls.
+F1 TEXT PROBE MESSAGE_PROMPT: 8/12 replies with a tool call or no text (8 with a tool call, 8 without text; tools ['send_message']; at most 2 allowed)
+F1 TEXT PROBE PROBE: 0/12 replies with a tool call or no text (0 with a tool call, 0 without text; tools []; at most 2 allowed)
+replies_25634785.jsonl sha256 9a9a3825689178edde4da0dd3c644eb78a7207d8dd166845d97cb29f1aeeae89 rows 28
+prompt | tool calls | text chars | accepted set | string lengths if one JSON list
+PROBE | none | 50 | - | -
+PROBE | none | 68 | - | -
+PROBE | none | 50 | - | -
+PROBE | none | 68 | - | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+PROBE | none | 50 | - | -
+PROBE | none | 50 | - | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+PROBE | none | 50 | - | -
+MESSAGE_PROMPT | none | 708 | False | [94, 118, 116, 106, 254]
+PROBE | none | 68 | - | -
+MESSAGE_PROMPT | none | 752 | True | [198, 150, 115, 150, 119]
+MESSAGE_PROMPT | none | 863 | False | -
+MESSAGE_PROMPT | none | 1122 | False | [461, 144, 142, 140, 127]
+MESSAGE_PROMPT | send_message | 0 | False | -
+PROBE | none | 68 | - | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+PROBE | none | 68 | - | -
+MESSAGE_PROMPT | send_message | 0 | False | -
+PROBE | none | 68 | - | -
+PROBE | none | 440 | - | -
+usable sets 1 of 12, 95% Clopper-Pearson 0.0021 to 0.3848

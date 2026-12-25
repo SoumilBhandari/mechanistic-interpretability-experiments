@@ -116,11 +116,11 @@
  "limits": {
   "queue": "cloud/delta/streams_f1_stage0/f1_s0.queue",
   "unit": "record",
-  "gpu_h_share": 13.65,
+  "gpu_h_share": 13.17,
   "used": {
-   "chunks": 1,
-   "seconds": 636,
-   "source": "results/reads/f1_cache_sim/used_f1_2026-12-24.txt (sacct)"
+   "chunks": 2,
+   "seconds": 1497,
+   "source": "results/reads/f1_cache_sim/used_f1_2026-12-25.txt (sacct)"
   }
  }
 }

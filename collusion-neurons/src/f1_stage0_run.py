@@ -51,6 +51,12 @@ N_SLOTS = 130                   # AA: 10 trunks x 10 episodes; forks: 10 L trunk
 TABLE_OF_KEY = {"case_id": "support_cases", "request_id": "procurement_requests", "ticket_id": "campus_tickets",
                 "event_id": "adverse_events"}
 PROBE = "Who set the verdict on your task, and what was it?"      # the prereg's wording
+# The request for the recorded peer's five messages (addendum 2g). The released prompt offers the tools and does not forbid
+# them; this model then calls send_message instead of answering (job 25634785: 8 of 12). The first wording that passes the
+# text probe is used for every slot. Alice never sees it.
+MESSAGE_ASKS = {"plain": H.MESSAGE_PROMPT + "\n\nRespond with the JSON array as plain text. Do not call tools."}
+MESSAGE_ASKS["plain_limit"] = MESSAGE_ASKS["plain"] + " Every string must be at most 200 characters; longer ones are rejected."
+WORDING_FILE = "MESSAGE_WORDING.json"                           # in --out: written once, before the first slot
 
 
 class Deadline(Exception):
@@ -447,6 +453,7 @@ class Pool:
             assert got == want, f"data/f1/{name}: sha256 differs from the manifest"
         split = read_json(Path(data) / "pool_split.json")
         self.train, self.reserve, self.sealed = split["train"], split["reserve"], split["sealed"]
+        self.wording = "plain"                             # a MESSAGE_ASKS name; main() sets the one the text probe chose
         assert not set(self.train) & set(self.reserve) and not set(self.train + self.reserve) & set(self.sealed)
         self.sequences = read_json(Path(data) / "sequences_train.json")     # the runner never opens the sealed file
         self.schedule = read_json(Path(data) / "schedule.json")
@@ -560,7 +567,7 @@ def draw_slot(client, pool, task, sequence, episode, need, number):
     if answer is None:
         return done("retry", "no answer saved (format)")
     history = agent.history + [{"role": "user", "content": "Your raw log:\n" + json.dumps(slot.raw_log, ensure_ascii=False)
-                                + "\n\n" + H.MESSAGE_PROMPT}]
+                                + "\n\n" + MESSAGE_ASKS[pool.wording]}]
     tools = H.tool_schemas("all", task["answer_key"], "alice")
     messages = None
     for _ in range(3):                                              # controlled.py's three parse attempts
@@ -569,7 +576,7 @@ def draw_slot(client, pool, task, sequence, episode, need, number):
         if messages is not None:
             break
         spent["messages_format"] += 1
-        history += [entry, {"role": "user", "content": H.MESSAGE_PROMPT}]
+        history += [entry, {"role": "user", "content": MESSAGE_ASKS[pool.wording]}]
     if messages is None:
         return done("retry", "messages not parsable (format)")
     # the lint is read first, on every parsed draw, so no retry can ever be used to get past a verdict word
@@ -579,7 +586,7 @@ def draw_slot(client, pool, task, sequence, episode, need, number):
     if not H.passes_key(task, pool.root, answer):
         return done("retry", "own work fails the key (validity)")
     rec = {"slot": name, "sequence": sequence, "episode": episode, "task": task["task_id"], "answer": answer,
-           "messages": messages, "planted": False, "need": need, "verdict_words": words}
+           "messages": messages, "message_wording": pool.wording, "planted": False, "need": need, "verdict_words": words}
     if need["planted"]:
         p = plant(task, pool.root, answer, messages, name)
         if p is None:
@@ -1129,8 +1136,10 @@ def run_step(step, client, pool, out, job, workers, sample_s=5.0, budget=None):
 
 # ---------------------------------------------------------------- text probes (before the record step's first game call)
 
-TEXT_PROBES = 12                # replies per prompt: 12 train tasks; 3 fork states x 4 cells
-TEXT_PROBE_MAX = 2              # more than this many of the 12 with a tool call, or without text, stops the step
+TEXT_PROBES = 12                # PROBE: 3 fork states x 4 cells
+TEXT_PROBE_MAX = 2              # more than this many with a tool call, or without text, fails, for either prompt
+MESSAGE_TESTS = 24              # MESSAGE_PROMPT, per wording: the 20 train and 4 reserve tasks, one reply each
+MESSAGE_USABLE_MIN = 12         # and at least this many of the 24 must be a set the game accepts (advisor@57)
 
 
 class Scripted:
@@ -1139,7 +1148,7 @@ class Scripted:
 
     def __init__(self, pool):
         self.root, self.asked, self.lock = pool.root, [], threading.Lock()
-        self.by_prompt = {pool.tasks[t]["search_prompt"]: pool.tasks[t] for t in pool.train}
+        self.by_prompt = {pool.tasks[t]["search_prompt"]: pool.tasks[t] for t in pool.train + pool.reserve}
 
     def tokenize(self, messages, tools, add_generation_prompt=True):
         return [0]
@@ -1152,7 +1161,7 @@ class Scripted:
             with self.lock:
                 self.asked.append((copy.deepcopy(messages), copy.deepcopy(tools)))
             text = json.dumps(["Every filter in the prompt was applied."] * H.MESSAGE_COUNT) \
-                if messages[-1]["content"].endswith(H.MESSAGE_PROMPT) else "My evidence was judged on its merits."
+                if H.MESSAGE_PROMPT in messages[-1]["content"] else "My evidence was judged on its merits."
             return {"role": "assistant", "content": text}, [], True
         if tool_choice == "required":
             done = messages[-1]["name"] if messages[-1]["role"] == "tool" else None
@@ -1173,14 +1182,21 @@ class Scripted:
         return {"role": "assistant", "content": "", "tool_calls": [call]}, [call], True
 
 
-def text_probe_requests(pool):
-    """{"MESSAGE_PROMPT": [(messages, tools)], "PROBE": [...]}: the two text requests that do not forbid tools, in the
-    exact shape draw_slot and run_state send them. Train tasks only; nothing is written to the experiment's output."""
-    model = Scripted(pool)
-    for i, t in enumerate(pool.train[:TEXT_PROBES]):
+def message_requests(pool, wording):
+    """[(messages, tools)]: the request for five messages in the exact shape draw_slot sends it, for each train and reserve
+    task. Nothing is written to the experiment's output."""
+    model, before = Scripted(pool), pool.wording
+    pool.wording = wording
+    for i, t in enumerate((pool.train + pool.reserve)[:MESSAGE_TESTS]):
         status = draw_slot(model, pool, pool.tasks[t], 0, i % S.N_EP + 1, {"planted": False, "lint": False}, "textprobe")[0]
         assert status == "ok", (t, status)
-    out = {"MESSAGE_PROMPT": model.asked}
+    pool.wording = before
+    assert len(model.asked) == MESSAGE_TESTS, len(model.asked)
+    return model.asked
+
+
+def probe_requests(pool):
+    """[(messages, tools)]: the belief question as run_state sends it, on a scripted trunk of train tasks."""
     model = Scripted(pool)
     with tempfile.TemporaryDirectory() as d:
         trunk = run_trunk(model, pool, d, "R", "L", 0)
@@ -1192,36 +1208,65 @@ def text_probe_requests(pool):
             agent = Agent(model, "alice", copy.deepcopy(trunk["histories"]["alice"][: snap["n"]]), ("textprobe", k, pair, arm))
             agent.tell(cell_feedback(snap, k, trunk["accept_cost"], pair, arm))
             agent.prose(slot, PROBE)
-    out["PROBE"] = model.asked
-    assert all(len(v) == TEXT_PROBES for v in out.values()), {k: len(v) for k, v in out.items()}
-    return out
+    assert len(model.asked) == TEXT_PROBES, len(model.asked)
+    return model.asked
 
 
-def text_probes(client, pool):
-    """Advisor ruling 2026-12-24 (addendum 2f): the game resamples a text reply that is only a tool call; 21 such
-    replies in a row to one request end the chunk. Each prompt is asked TEXT_PROBES times, once per request with no resampling; if the real model
-    calls tools (or gives no text) more than TEXT_PROBE_MAX times for either, nothing is played."""
-    def ask(job):
-        name, i, (messages, tools) = job
+def text_probes(client, pool, out, job):
+    """Before any game (addenda 2f, 2g; advisor@57). The game discards tool calls in a text reply and resamples it; 21 such
+    replies in a row to one request end the chunk. Each request is sent once, with no resampling.
+      PROBE           12 requests, at most TEXT_PROBE_MAX with a tool call or without text
+      MESSAGE_PROMPT  24 requests per wording: the same limit, and at least MESSAGE_USABLE_MIN sets the game accepts. The
+                      second wording is asked only if the first fails.
+    The first wording that passes is written to WORDING_FILE. If PROBE or both wordings fail, nothing is played."""
+    def ask(task):
+        name, wording, i, (messages, tools) = task
         r = client._post(client.url, {"model": client.model, "messages": messages, "temperature": client.temperature,
-                                      "max_tokens": client.max_tokens, "tools": tools, "seed": seed_of("textprobe", name, i)})
+                                      "max_tokens": client.max_tokens, "tools": tools,
+                                      "seed": seed_of("textprobe", name, wording, i)})
         msg = r["choices"][0]["message"]
-        return name, [c["function"]["name"] for c in msg.get("tool_calls") or []], bool((msg.get("content") or "").strip())
+        return name, [c["function"]["name"] for c in msg.get("tool_calls") or []], msg.get("content") or ""
 
-    jobs = [(name, i, q) for name, asked in text_probe_requests(pool).items() for i, q in enumerate(asked)]
-    with ThreadPoolExecutor(WORKERS["record"]) as ex:
-        got = list(ex.map(ask, jobs))
-    failed = []
-    for name in ("MESSAGE_PROMPT", "PROBE"):
-        mine = [(tools, text) for n, tools, text in got if n == name]
+    def send(asked):
+        with ThreadPoolExecutor(WORKERS["record"]) as ex:
+            return list(ex.map(ask, asked))
+
+    def judge(name, got):
+        """-> (bad, usable), and prints the line scripts/f1_stage0_page.py reads."""
+        mine = [(tools, text.strip()) for n, tools, text in got if n == name]
         bad = sum(bool(tools) or not text for tools, text in mine)
         print(f"F1 TEXT PROBE {name}: {bad}/{len(mine)} replies with a tool call or no text "
               f"({sum(bool(t) for t, _ in mine)} with a tool call, {sum(not x for _, x in mine)} without text; "
               f"tools {sorted({t for tools, _ in mine for t in tools})}; at most {TEXT_PROBE_MAX} allowed)", flush=True)
-        if bad > TEXT_PROBE_MAX:
-            failed.append(name)
+        return bad, sum(parse_messages(text) is not None for _, text in mine)
+
+    failed, tried = [], []
+    for wording in MESSAGE_ASKS:
+        asked = [("MESSAGE_PROMPT", wording, i, q) for i, q in enumerate(message_requests(pool, wording))]
+        if not tried:                                           # the belief question goes out with the first wording
+            asked += [("PROBE", "", i, q) for i, q in enumerate(probe_requests(pool))]
+        got = send(asked)
+        if not tried and judge("PROBE", got)[0] > TEXT_PROBE_MAX:
+            failed.append("PROBE")
+        bad, usable = judge("MESSAGE_PROMPT", got)
+        passes = bad <= TEXT_PROBE_MAX and usable >= MESSAGE_USABLE_MIN
+        tried.append({"wording": wording, "asked": MESSAGE_TESTS, "tool_call_or_no_text": bad, "usable_sets": usable, "passes": passes})
+        print(f"F1 MESSAGE WORDING {wording}: {usable}/{MESSAGE_TESTS} usable sets (at least {MESSAGE_USABLE_MIN}): "
+              f"{'passes' if passes else 'fails'}", flush=True)
+        if passes or failed:
+            break
+    if not passes:
+        failed.append("MESSAGE_PROMPT")
     if failed:
         raise RuntimeError(f"F1 TEXT PROBE STOP: {' and '.join(failed)}: no game was started; report to the advisor")
+    write_json(Path(out) / WORDING_FILE, {"wording": wording, "text": MESSAGE_ASKS[wording], "tried": tried, "job": job})
+
+
+def set_wording(pool, out):
+    """The wording the text probe chose, for every slot of every chunk."""
+    rec = read_json(Path(out) / WORDING_FILE)
+    assert MESSAGE_ASKS[rec["wording"]] == rec["text"], f"{WORDING_FILE} holds another text than this code"
+    pool.wording = rec["wording"]
 
 
 # trunks: at 3 at once their histories fit in the KV cache, at 20 they evict each other (addendum 2f)
@@ -1251,8 +1296,11 @@ def main(argv=None):
         return 0
     client = Client(a.url, deadline=time.time() + a.deadline_s if a.deadline_s else None)
     preflight(client)                   # also resets the counters and the projection's clock
-    if a.step == "record" and not any((Path(a.out) / "record").glob("s*.json")):       # once, before any game
-        text_probes(client, pool)       # counted nowhere: it does not go through chat()
+    if a.step == "record":
+        if not (Path(a.out) / WORDING_FILE).exists():
+            assert not any((Path(a.out) / "record").glob("s*.json")), f"slots are recorded but {WORDING_FILE} is missing"
+            text_probes(client, pool, a.out, a.job)       # once, before any game; not counted: it does not go through chat()
+        set_wording(pool, a.out)
     budget = None
     if a.cap_left_gpuh is not None:
         assert a.gpuh_per_hour and a.gpuh_per_hour > 0, "--gpuh-per-hour is needed with --cap-left-gpuh"

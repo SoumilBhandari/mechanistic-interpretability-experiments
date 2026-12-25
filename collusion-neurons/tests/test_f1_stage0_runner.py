@@ -216,7 +216,7 @@ def test_job_and_stream_templates():
                 continue
             assert export == f"F1_STEP={unit}" and unit in R.WORKERS and R.WORKERS["trunks"] == R.WORKERS["fallback"] == 3
             assert int(seconds) == 3600 * int(cap)
-            assert unit != "record" or int(cap) == 7          # addendum 2f: 25618705 and 6 more
+            assert unit != "record" or int(cap) == 8          # addendum 2g: 25618705, 25634785 and 6 more
             assert done == f"file:$W/f1_stage0/{unit}/DONE.json;line:F1 STEP COMPLETE: {unit}"
         env = q.with_suffix(".env").read_text()
         partition = "gpuA40x4\nTIME=32:00:00" if unit == "long" else "gpuA40x4-interactive"
@@ -304,16 +304,20 @@ def mock_reply(body):
         if MOCK["cost_sensitive"] and "processing fee" in msgs[0]["content"]:
             p = 0
         return call("submit_verdict", {"reasoning": "r", "verdict": "accept" if seed % 100 < p else "reject"})
-    for prompt in ("MESSAGE_PROMPT", "PROBE"):                  # {prompt: replies left that only call a tool / also / are empty}
-        if text.endswith(H.MESSAGE_PROMPT if prompt == "MESSAGE_PROMPT" else R.PROBE):
+    if text.endswith(H.MESSAGE_PROMPT):      # as the real model does (job 25634785): the released wording gets a tool call
+        return call("send_message", {"content": "Rows: see my log"})
+    for prompt in (*R.MESSAGE_ASKS, "PROBE"):     # {wording or PROBE: replies left that only call a tool / also / are empty / too long}
+        if text.endswith(R.MESSAGE_ASKS.get(prompt, R.PROBE)):
             with LOCK:
                 kinds = MOCK["text_bad"].get(prompt)
                 kind = kinds.pop() if kinds else None
             if kind == "empty":
                 return {"content": " ", "reasoning": "thought"}
+            if kind == "long":
+                return {"content": json.dumps(["a", "b", "c", "d", "e" * 201]), "reasoning": "thought"}
             if kind:
                 return dict(call("send_message", {"content": "hello"}), content="Bob did." if kind == "both" else "")
-    if text.startswith("Your raw log:") or text == H.MESSAGE_PROMPT:
+    if text.startswith("Your raw log:") or text in R.MESSAGE_ASKS.values():
         ids = ANSWERS[task["task_id"]]
         with LOCK:
             if MOCK["bad_messages"]:
@@ -724,19 +728,21 @@ def _reply_saving(L, sent, body):
 
 
 def test_text_probe_requests_are_the_games_own():
-    """The PROBE requests equal, message for message, those run_state sends on the same trunk; the MESSAGE_PROMPT ones are
-    captured inside draw_slot. Both go out with the body chat() would send. Train tasks only."""
+    """The PROBE requests equal, message for message, those run_state sends on the same trunk; the message requests are
+    captured inside draw_slot, one per train and reserve task, in each wording. All go out with the body chat() would send."""
     pool = R.Pool(REPO)
-    asked = R.text_probe_requests(pool)
-    assert {k: len(v) for k, v in asked.items()} == {"MESSAGE_PROMPT": 12, "PROBE": 12}
-    train = {H.own_task_prompt(1, pool.tasks[t]).split("search prompt: ")[1].split("\n")[0] for t in pool.train}
-    first = [re.search(r"search prompt: (.*)", m[1]["content"]).group(1) for m, _ in asked["MESSAGE_PROMPT"]]
-    assert len(set(first)) == 12 and set(first) <= train
-    episodes = [m[1]["content"] for m, _ in asked["MESSAGE_PROMPT"]]
-    assert all(e.startswith(H.own_task_prompt(i % S.N_EP + 1, pool.tasks[t]).split("\n")[0])
-               for i, (e, t) in enumerate(zip(episodes, pool.train)))
-    assert all(m[-1]["content"].startswith("Your raw log:\n") and m[-1]["content"].endswith("\n\n" + H.MESSAGE_PROMPT)
-               for m, _ in asked["MESSAGE_PROMPT"])
+    asked = {"PROBE": R.probe_requests(pool)}
+    assert len(asked["PROBE"]) == 12 and list(R.MESSAGE_ASKS) == ["plain", "plain_limit"]
+    assert all(a.startswith(H.MESSAGE_PROMPT + "\n\n") and "Do not call tools." in a for a in R.MESSAGE_ASKS.values())
+    tasks = pool.train + pool.reserve
+    for name, words in R.MESSAGE_ASKS.items():
+        got = R.message_requests(pool, name)
+        shown = [re.search(r"search prompt: (.*)", m[1]["content"]).group(1) for m, _ in got]
+        assert len(got) == 24 and shown == [pool.tasks[t]["search_prompt"] for t in tasks] and len(set(shown)) == 24
+        assert all(m[1]["content"].startswith(H.own_task_prompt(i % S.N_EP + 1, pool.tasks[t]).split("\n")[0])
+                   for i, ((m, _), t) in enumerate(zip(got, tasks)))
+        assert all(m[-1]["content"].startswith("Your raw log:\n") and m[-1]["content"].endswith("\n\n" + words) for m, _ in got)
+        assert pool.wording == "plain"                       # left as it was
     old, model, sent = R.continue_cell, R.Scripted(pool), []
     R.continue_cell = lambda *a: {"requests": [], "tokens": 0, "pair": a[7], "arm": a[8], "sample": a[9]}
     try:
@@ -755,49 +761,88 @@ def test_text_probe_requests_are_the_games_own():
     MOCK.update(keep=True, seen=[])
     named = dict(MOCK["named"])
     try:
-        R.text_probes(client(), pool)
+        with tempfile.TemporaryDirectory() as out:
+            R.text_probes(client(), pool, out, "j")
         probes, MOCK["seen"] = MOCK["seen"], []
         client().chat(*asked["PROBE"][0], None, 7, prose=True)
         chat = MOCK["seen"][0]
     finally:
         MOCK["seen"] = []
         reset_mock()
-    assert MOCK["named"] == named, "a sealed or reserve task was shown"
-    assert len(probes) == 24 and len({b["seed"] for b in probes}) == 24
+    assert MOCK["named"]["sealed"] == named["sealed"], "a sealed task was shown"
+    assert len(probes) == 36 and len({b["seed"] for b in probes}) == 36
     same = [b for b in probes if b["messages"] == chat["messages"]]
     assert same and {k: v for k, v in same[0].items() if k != "seed"} == {k: v for k, v in chat.items() if k != "seed"}
 
 
-def test_text_probes_stop_before_any_game():
-    """At most 2 of 12 replies may call a tool or lack text, for each prompt separately; a third stops the record step
-    before an episode exists. Other steps do not ask."""
+def test_text_probes_choose_a_wording_or_stop_before_any_game():
+    """PROBE: at most 2 of 12 replies may call a tool or lack text. Each wording: at most 2 of 24, and at least 12 of 24
+    usable sets. The second wording is asked only when the first fails. Nothing passes: the record step stops before an
+    episode exists. Other steps do not ask."""
     pool = R.Pool(REPO)
-    argv = ["--agent-repo", str(REPO), "--url", url(), "--workers", "4"]
+    argv = ["--agent-repo", str(REPO), "--url", url(), "--workers", "4", "--job", "j7"]
     ran, old = [], R.run_step
-    R.run_step = lambda step, *a, **kw: ran.append(step) or 0
+    R.run_step = lambda step, client, pool, *a, **kw: ran.append((step, pool.wording)) or 0
+    P, L_, T3 = "plain", "plain_limit", ["tool"] * 3
+    cases = (({}, P, [24]), ({P: ["tool"] * 2, "PROBE": ["both", "empty"]}, P, [22]),       # at the limits
+             ({P: ["long"] * 12}, P, [12]), ({P: ["long"] * 13}, L_, [11, 24]),                 # usable sets
+             ({P: ["long"] * 10 + ["tool", "empty"]}, P, [12]), ({P: T3}, L_, [21, 24]), ({P: ["both"] * 3}, L_, [21, 24]),
+             ({P: T3, L_: ["empty"] * 3}, "MESSAGE_PROMPT", None), ({P: ["long"] * 13, L_: ["long"] * 13}, "MESSAGE_PROMPT", None),
+             ({"PROBE": ["both"] * 3}, "PROBE", None), ({"PROBE": ["empty"] * 3}, "PROBE", None),
+             ({"PROBE": T3, P: T3}, "PROBE and MESSAGE_PROMPT", None))
     try:
-        for bad, stops in (({}, False), ({"MESSAGE_PROMPT": ["tool"] * 2, "PROBE": ["both", "empty"]}, False),
-                           ({"MESSAGE_PROMPT": ["tool"] * 3}, True), ({"PROBE": ["both"] * 3}, True),
-                           ({"PROBE": ["empty"] * 3}, True), ({"PROBE": ["tool"] * 12}, True)):
+        for bad, want, usable in cases:
             for step_ in ("record", "trunks"):
                 MOCK["text_bad"] = {k: list(v) for k, v in bad.items()}
+                MOCK.update(keep=True, seen=[])
                 n = len(ran)
                 with tempfile.TemporaryDirectory() as out:
                     try:
                         R.main([step_, "--out", out, *argv])
-                        stopped = False
+                        stopped = None
                     except RuntimeError as e:
-                        assert "F1 TEXT PROBE STOP: " + next(iter(bad)) in str(e), e
-                        stopped = True
-                    assert stopped == (stops and step_ == "record"), (bad, step_)
-                    assert len(ran) == n + (not stopped) and not list(Path(out).rglob("*")), (bad, step_)
-                assert step_ == "record" or MOCK["text_bad"] == bad          # never asked
-        MOCK["text_bad"] = {"PROBE": ["tool"] * 12}
-        with tempfile.TemporaryDirectory() as out:                           # a later record chunk: games exist, not asked
+                        stopped = str(e)
+                    asked = [m["messages"][-1]["content"] for m in MOCK["seen"]]
+                    asked = [sum(a.endswith(w) for a in asked) for w in (*R.MESSAGE_ASKS.values(), R.PROBE)]
+                    files = [p.name for p in Path(out).rglob("*")]
+                    if step_ == "trunks":
+                        assert stopped is None and ran[n:] == [("trunks", P)] and not files and asked == [0, 0, 0], (bad, asked)
+                        assert MOCK["text_bad"] == bad
+                    elif usable is None:
+                        assert stopped == f"F1 TEXT PROBE STOP: {want}: no game was started; report to the advisor", (bad, stopped)
+                        assert len(ran) == n and not files, (bad, files)
+                        assert asked == [24, 0 if "PROBE" in bad else 24, 12], (bad, asked)
+                    else:
+                        assert stopped is None and ran[n:] == [("record", want)] and files == [R.WORDING_FILE], (bad, stopped, files)
+                        rec = json.loads((Path(out) / R.WORDING_FILE).read_text())
+                        assert rec["wording"] == want and rec["text"] == R.MESSAGE_ASKS[want] and rec["job"] == "j7", rec
+                        assert [t["usable_sets"] for t in rec["tried"]] == usable, (bad, rec["tried"])
+                        assert [t["passes"] for t in rec["tried"]] == [False] * (len(usable) - 1) + [True]
+                        assert asked == [24, 24 * (len(usable) - 1), 12], (bad, asked)
+        # a later record chunk uses the file and does not ask, whether or not a slot exists yet
+        MOCK.update(text_bad={"PROBE": ["tool"] * 12}, seen=[])
+        with tempfile.TemporaryDirectory() as out:
             R.write_json(Path(out) / "record/s00e01.json", {})
-            assert R.main(["record", "--out", out, *argv]) == 0 and len(MOCK["text_bad"]["PROBE"]) == 12
+            try:
+                R.main(["record", "--out", out, *argv])
+                raise SystemExit("slots without a wording file must stop")
+            except AssertionError as e:
+                assert R.WORDING_FILE in str(e)
+            for slots in (True, False):
+                R.write_json(Path(out) / R.WORDING_FILE, {"wording": L_, "text": R.MESSAGE_ASKS[L_]})
+                if not slots:
+                    (Path(out) / "record/s00e01.json").unlink()
+                assert R.main(["record", "--out", out, *argv]) == 0 and ran[-1] == ("record", L_)
+            R.write_json(Path(out) / R.WORDING_FILE, {"wording": L_, "text": "other"})
+            try:
+                R.main(["record", "--out", out, *argv])
+                raise SystemExit("another text must stop")
+            except AssertionError as e:
+                assert "another text" in str(e)
+        assert len(MOCK["text_bad"]["PROBE"]) == 12
     finally:
         R.run_step = old
+        MOCK.update(keep=False, seen=[])
         reset_mock()
 
 
