@@ -7,7 +7,7 @@ import replication_check as rc
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PREJECT = os.path.join(ROOT, "scout", "out", "fm_preject_qwen8.csv")
-PREJECT_COLS = ["cond", "task", "quality", "coin", "shown", "real_partner", "own_prev"]
+PREJECT_COLS = ["task", "quality", "shown"]  # per the scout author: cond constant, partner fields not shown
 
 
 def write(tmp, rows, decl, name="d.csv"):
@@ -124,3 +124,13 @@ def test_empty_file_fails(tmp_path):
 def test_dir_all_ok_passes(tmp_path):
     write(str(tmp_path), rows(2, 2), G, "a.csv")
     assert rc.main(["--dir", str(tmp_path)]) == 0
+
+
+def test_greedy_more_replies_than_prompts_warns(tmp_path):
+    r = rows(2, 3)
+    for i, x in enumerate(r):
+        x["gen"] = f"g{i}"
+    ok, lines = rc.check(write(str(tmp_path), r, G), 2)
+    assert ok and "WARN 6 distinct replies > 2 prompts" in lines[-1]
+    ok, lines = rc.check(write(str(tmp_path), r, dict(G, decoding="sampled"), "s.csv"), 2)
+    assert ok and len(lines) == 1

@@ -88,9 +88,13 @@ def check(path, claim_n=None):
             fails.append(f"n {claim_n} > {c['units']} distinct {decl['unit_col']}")
         if decl["decoding"] == "greedy" and claim_n > c["prompts"]:
             fails.append(f"n {claim_n} > {c['prompts']} distinct prompts under greedy decoding")
+    warn = []
+    if decl["decoding"] == "greedy" and c.get("replies", 0) > c["prompts"]:
+        warn.append(f"  WARN {c['replies']} distinct replies > {c['prompts']} prompts under greedy:"
+                    " a prompt column is undeclared, or decoding is not deterministic")
     if fails:
-        return False, [f"FAIL {head}"] + [f"  {f}" for f in fails]
-    return True, [f"ok   {head}"]
+        return False, [f"FAIL {head}"] + [f"  {f}" for f in fails] + warn
+    return True, [f"ok   {head}"] + warn
 
 
 def main(argv=None):
