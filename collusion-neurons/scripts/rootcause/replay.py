@@ -5,7 +5,10 @@ real model, so an F1 preflight could never pass on Delta).
 A preflight asks for replies by KEY, the full setup that shaped them:
     model_revision, server_version, parser, prompt_type, prompt_hash (sha of the last user message, or of its fixed
     template where content varies), tools (names + schema hash), tool_choice, thinking, temperature, max_tokens
-and gets only replies recorded under exactly that key. Nothing is ever substituted from a near match. prompt_type is
+and gets only replies recorded under exactly that key. Nothing is ever substituted from a near match. A recorded reply is ONE SAMPLE, never the
+definitive answer, even at temperature 0: greedy replies to one prompt differ between batches (QUALITY.md, batching-path
+rule). Batch size and padding side are not in the key because they would not fix this: both were constant in the run
+that showed it. prompt_type is
 only a label: rewording a prompt changes prompt_hash, so an old reply is never served for new wording.
 
 Store: a folder of *.json files (subfolders allowed, e.g. one per model), one per key:
