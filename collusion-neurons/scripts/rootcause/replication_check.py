@@ -108,7 +108,8 @@ def check(path, claim_n=None, where=None):
     warn = []
     if decl["decoding"] == "greedy" and c.get("replies", 0) > c["prompts"]:
         warn.append(f"  WARN {c['replies']} distinct replies > {c['prompts']} prompts under greedy:"
-                    " a prompt column is undeclared, or decoding is not deterministic")
+                    " usually batch composition or padding (Mac MPS); else an undeclared prompt column"
+                    " or other non-determinism. Repeats still count once.")
     if fails:
         return False, [f"FAIL {head}"] + [f"  {f}" for f in fails] + warn
     return True, [f"ok   {head}"] + warn
