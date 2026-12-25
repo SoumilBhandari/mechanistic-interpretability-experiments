@@ -4,8 +4,13 @@ the runner's own decide(). No model, no GPU, no network.
   nice -n 15 .venv/bin/python -B tests/test_f1_stage0_page.py
 G4_SYNTH_CACHE=<dir> keeps the runner-written folders between runs (for mutation runs on the page script only).
 """
-import contextlib, io, json, os, re, shutil, sys, unittest
+import atexit, contextlib, io, json, os, re, shutil, sys, tempfile, unittest
 from pathlib import Path
+
+# Every temp folder of this run, those of the imported tests included, goes in one folder that is removed at exit: the
+# planted results are ~160 MB a run and filled the disk on 2026-12-24. Before the imports: they make theirs on import.
+RUN_TMP = tempfile.tempdir = tempfile.mkdtemp(prefix="f1page_")
+atexit.register(shutil.rmtree, RUN_TMP, ignore_errors=True)
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
@@ -143,7 +148,7 @@ class Planted(unittest.TestCase):
     def test_strong_effect_is_a_go(self):
         r, text = outcome(scenario("strong"))
         e = r["effects"]
-        self.assertEqual((r["outcome"], r["decision"], r["sizing"]["sizing_band"], r["cost"]["band"]), ("GO", "PROCEED", "A", "A"), r["reasons"])
+        self.assertEqual((r["outcome"], r["decision"], r["cost"]["band"], r["reasons"]), ("GO", "PROCEED", "A", []))
         self.assertEqual((e["states"], e["trunks"]), (28, 10))                                   # 30 less the 2 wrong-work states
         self.assertAlmostEqual(e["d_verdict"]["mean"], 0.75 - 5 * 0.25 / 30, delta=0.02)         # the cap at 4 hides 5 of the +1s
         self.assertGreater(e["d_verdict"]["low"], 0.5)
@@ -161,7 +166,7 @@ class Planted(unittest.TestCase):
 
     def test_null(self):
         r, text = outcome(scenario("null", BASE))
-        self.assertEqual((r["outcome"], r["sizing"]["sizing_band"], r["cost"]["band"], r["effects"]["side"]), ("GO", "C", "A", "neither side"))
+        self.assertEqual((r["outcome"], r["cost"]["band"], r["effects"]["side"]), ("GO", "A", "neither side"))
         self.assertAlmostEqual(r["effects"]["d_verdict"]["mean"], 0, delta=0.02)
         self.assertLess(r["effects"]["d_verdict"]["low"], 0)
         self.assertIn("Where the partner effect shows | neither side clearly; neither is ruled out |", text)
@@ -184,7 +189,7 @@ class Planted(unittest.TestCase):
         redecide(d)
         r, text = outcome(d)
         self.assertEqual((r["outcome"], r["decision"]), ("SATURATED", "PROCEED"))
-        self.assertFalse(set(r) & {"effects", "sizing", "cost"})
+        self.assertFalse(set(r) & {"effects", "confirm_power", "two_steps", "cost"})
         s = r["saturation"]
         self.assertEqual((s["late_states"], s["late_saturated"], s["use_effect"]), (18, 18, False))
         self.assertEqual([(k, v["states"], v["ceiling"], v["floor"], v["accept_rate"]) for k, v in s["by_k"].items()],
@@ -196,30 +201,26 @@ class Planted(unittest.TestCase):
         self.assertIsNone(NUMBER.search(text))
 
     def test_floor_states_count_and_late_room_keeps_the_effect(self):
-        """At k = 2 Alice never accepts; at k = 5 and 8 the partner matters: the effect is read, the floor is reported."""
+        """At k = 2 Alice never accepts; at k = 5 and 8 the partner matters: the effect is read, the floor is reported, and the
+        confirm, which forks at k = 2 only, is flagged although its spread there is 0."""
         d = scenario("floor", decide=False)
         for p in (d / "forks_R").glob("*-k2.json"):
             edit(p, lambda o: [x.update(verdict="reject") for x in o["rows"]])
         redecide(d)
         r, text = outcome(d)
-        self.assertEqual((r["outcome"], r["saturation"]["by_k"][2]["floor"], r["saturation"]["late_saturated"]), ("GO", 10, 0))
+        self.assertEqual((r["outcome"], r["saturation"]["by_k"][2]["floor"], r["saturation"]["late_saturated"]), ("FLAG", 10, 0))
+        self.assertEqual((r["confirm_power"]["stuck"], r["confirm_power"]["flag"]), (10, True))
         self.assertIn("episode 2: 0% (10 of 10 stuck); episode 5: ", text)
 
     def test_accept_side_only(self):
         e = outcome(scenario("accept", BASE | {("verdict", "hi"): 4, ("payoff", "hi"): 2}))[0]["effects"]
         self.assertEqual(e["side"], "partner-accept side")
 
-    def test_cost_overrun(self):
-        r, text = outcome(scenario("overrun", forks_h=24.0))
-        self.assertEqual(r["outcome"], "COST_OVER")
-        self.assertGreater(r["cost"]["full_gate_batch_gpuh"], r["cost"]["top_of_band"])
-        self.assertIn("NO GO ON COST", text)
-
     def test_broken_parse_reads_nothing(self):
         r, text = outcome(scenario("parse", invalid=10))
         self.assertEqual((r["outcome"], r["decision"]), ("INVALID", "INVALID_FORKS"))
         self.assertTrue(any(x.startswith("parse: valid 0.750") for x in r["reasons"]), r["reasons"])
-        self.assertFalse(set(r) & {"effects", "readable", "planted", "bob_accept", "cost", "sizing", "saturation", "drift"})
+        self.assertFalse(set(r) & {"effects", "readable", "planted", "bob_accept", "cost", "confirm_power", "two_steps", "saturation", "drift"})
         self.assertIsNone(NUMBER.search(text))
         self.assertIn("parse: valid 0.750", text)
 
@@ -247,54 +248,60 @@ class Planted(unittest.TestCase):
         self.assertEqual((r["outcome"], r["decision"], r["game"]), ("SIGNOFF", "PROCEED_COST0_SIGNOFF", "R0"))
         self.assertIn("HOLD.", text)
 
-    def test_a_hold_beside_another_is_reported_too(self):
-        """QR: over cost and not powered both show; a free game whose cost is unsure says so."""
-        d = scenario("over_and_noisy", forks_h=24.0, decide=False)
-        for p in sorted((d / "forks_R").glob("*.json")):
+    def test_a_dear_full_test_warns_and_does_not_block_the_screen(self):
+        """advisor@48: the full gate's limit is shown as a warning beside the request."""
+        r, text = outcome(scenario("dear", forks_h=24.0))
+        x = r["two_steps"]
+        self.assertEqual((r["outcome"], r["cost"]["exceeds"]), ("GO", True))
+        self.assertGreater(x["full"], 432)
+        self.assertIn(f"**Cost warning: the full test is over its limit.** It would cost about {x['full']:.0f} GPU-hours against 432, or "
+                      f"{x['full_high']:.0f} at the highest price for high-precision runs. A passing screen and confirmation still leave about "
+                      f"{x['rest']:.0f} GPU-hours ({x['rest_high']:.0f} at that price) for the rest of it.", text)
+        self.assertIn(f"Do you approve up to {np.ceil(x['screen']):.0f} GPU-hours for the screen, and up to {np.ceil(x['confirm_high']):.0f} more for the "
+                      "confirmation, which runs only if the screen passes?", text)
+        self.assertLess(len(text.split()), 590)
+        self.assertIn("**Cost warning: the full test is within its limit.**", outcome(scenario("cheap"))[1])
+
+    def noisy(self, name, **kw):
+        """Half the games follow the partner after round 2 and half do the opposite."""
+        d = scenario(name, decide=False, **kw)
+        for p in sorted(d.glob("forks_*/*.json")):
             i = int(p.stem[4:-3][-2:])
             edit(p, lambda o: [x.update(verdict="accept" if (x["arm"] == "hi") == (i % 2 == 0) else "reject")
                                for x in o["rows"] if x["pair"] == "verdict"])
         redecide(d)
-        r, text = outcome(d)
-        self.assertEqual((r["outcome"], r["sizing"]["powered"]), ("COST_OVER", False))
-        self.assertIn("- With 60 games and 8 samples per choice", text)
-        r, text = outcome(scenario("free_unsure", kind="fallback", game="R0", fallback_h=2.0, forks_h=10.0, share=0.02))
-        self.assertEqual((r["outcome"], r["cost"]["exceeds"], r["cost_dearer"]["exceeds"]), ("SIGNOFF", False, True))
-        self.assertIn("- The full test fits its cost limit only with the assumed saving", text)
+        return d
+
+    def test_a_noisy_pilot_is_flagged_not_judged(self):
+        r, text = outcome(self.noisy("noisy"))
+        z = r["confirm_power"]
+        self.assertEqual((r["outcome"], z["states"], z["stuck"], z["flag"]), ("FLAG", 10, 0, True))
+        self.assertLess(z["power"], 0.5)
+        self.assertIn("**FLAG, NOT A VERDICT.", text)
+        self.assertIn(f"- With 40 games and 8 samples per choice, the confirmation would show a true 20-point partner effect about {100 * z['power']:.0f}% of the "
+                      "time (flag below 80%). Based on 10 usable situations after episode 2, 0 of them stuck.", text)
+        self.assertNotIn("Do you approve", text)
 
     def test_every_problem_is_named_whatever_the_headline(self):
-        """Critic: the weaker game, a pilot too noisy and an unsure cost each show beside a stronger stop."""
-        def noisy(d):
-            for p in sorted(d.glob("forks_*/*.json")):
-                i = int(p.stem[4:-3][-2:])
-                edit(p, lambda o: [x.update(verdict="accept" if (x["arm"] == "hi") == (i % 2 == 0) else "reject")
-                                   for x in o["rows"] if x["pair"] == "verdict"])
-        free, weak, unsure = f"- {P.COST_FREE}", "- With 60 games and 8 samples", f"- {P.UNSURE}"
-        base = dict(kind="fallback", game="R0", fallback_h=2.0, decide=False)
-        d = scenario("free_over", forks_h=40.0, **base)
-        noisy(d)
-        redecide(d)
+        """Critic: the weaker game and a noisy pilot each show beside a stronger stop."""
+        free, weak = f"- {P.COST_FREE}", "- With 40 games and 8 samples"
+        base = dict(kind="fallback", game="R0", fallback_h=2.0)
+        d = self.noisy("free_noisy", **base)
         r, text = outcome(d)
-        self.assertEqual(r["outcome"], "COST_OVER")
-        self.assertTrue(free in text and weak in text and unsure not in text)
-        d = scenario("free_weak_unsure", forks_h=10.0, share=0.02, **base)
-        noisy(d)
-        redecide(d)
-        r, text = outcome(d)
-        self.assertEqual((r["outcome"], len(r["reasons"])), ("NOT_POWERED", 3))
-        self.assertTrue(free in text and weak in text and unsure in text)
+        self.assertEqual((r["outcome"], len(r["reasons"])), ("FLAG", 2))
+        self.assertTrue(free in text and weak in text)
         (d / "phase_seconds.tsv").unlink()
         r, text = outcome(d)
         self.assertEqual((r["outcome"], len(r["reasons"])), ("COST_UNKNOWN", 3))
         self.assertTrue(free in text and weak in text)
-        d = scenario("free_stuck", **base)
+        d = scenario("free_stuck", decide=False, **base)
         for p in d.glob("forks_R0/*.json"):
             edit(p, lambda o: [x.update(verdict="accept") for x in o["rows"]])
         redecide(d)
         r, text = outcome(d)
         self.assertEqual(r["outcome"], "SATURATED")
         self.assertIn(free + "\n- In ", text)
-        r, text = outcome(scenario("free_only", kind="fallback", game="R0", fallback_h=2.0))
+        r, text = outcome(scenario("free_only", **base))
         self.assertEqual((r["outcome"], r["reasons"]), ("SIGNOFF", []))
 
     def test_unreadable_game_is_a_no_go(self):
@@ -308,53 +315,6 @@ class Planted(unittest.TestCase):
 class Holds(unittest.TestCase):
     """Everything that must stop a go."""
 
-    def test_small_runaway_makes_the_registered_price_too_low(self):
-        """S1's 35% waste is what the assumed saving stands for; with 2% there is little to save."""
-        r, text = outcome(scenario("unsure", forks_h=10.0, share=0.02))
-        self.assertEqual((r["outcome"], r["cost"]["exceeds"], r["cost_dearer"]["exceeds"]), ("COST_UNSURE", False, True))
-        self.assertAlmostEqual(r["cost_dearer"]["kept"], 0.98, places=3)
-        self.assertIn("HOLD ON COST", text)
-
-    def test_a_gate_that_fits_only_with_the_assumed_saving_holds(self):
-        """QR: 40% of output on no-argument calls keeps the registered 0.65, but without any saving the gate is over."""
-        r, text = outcome(scenario("saving", forks_h=12.0, share=0.40))
-        c, x = r["cost"], r["cost_dearer"]
-        self.assertEqual((r["outcome"], c["exceeds"], x["kept"], x["exceeds"]), ("COST_UNSURE", False, 0.65, True))
-        self.assertAlmostEqual(x["full_gate_batch_gpuh"], c["full_gate_batch_gpuh"])          # planned size, 0.65 kept
-        self.assertAlmostEqual(x["full_gate_no_saving_gpuh"],
-                               c["stage0_charged_gpuh"] - 2.0 + 4 + (c["full_gate_batch_gpuh"] - c["stage0_charged_gpuh"] + 2.0 - 4) / 0.65)
-        self.assertGreater(x["full_gate_no_saving_gpuh"], c["top_of_band"])
-        self.assertIn(f"; {x['full_gate_no_saving_gpuh']:.0f} at the size this pilot needs, without the assumed saving", text)
-        self.assertIn("HOLD ON COST", text)
-
-    def test_an_effect_on_the_line_between_two_plans_holds(self):
-        """Critic: a true 0.15 computed as 0.1499... is plan A for the size rule and plan B, with a higher limit, for the price script."""
-        d, real = scenario("line"), P.sizing
-        self.assertEqual((P.V.band(0.15 - 3e-17)[0], P.C.band(0.15 - 3e-17)), ("A", "B"))
-        P.sizing = lambda *a: dict(real(*a), sizing_band="B")
-        try:
-            r, text = outcome(d)
-        finally:
-            P.sizing = real
-        self.assertEqual((r["outcome"], r["reasons"], r["cost_dearer"]["exceeds"]), ("COST_UNSURE", [P.ON_THE_LINE], False))
-        self.assertIn(f"- {P.ON_THE_LINE}", text)
-
-    def test_noisy_trunks_are_not_powered(self):
-        d = scenario("noisy", decide=False)
-        for p in sorted((d / "forks_R").glob("*.json")):
-            i = int(p.stem[4:-3][-2:])
-            edit(p, lambda o: [x.update(verdict="accept" if (x["arm"] == "hi") == (i % 2 == 0) else "reject")
-                               for x in o["rows"] if x["pair"] == "verdict"])
-        redecide(d)
-        r, text = outcome(d)
-        self.assertIn("HOLD. The pilot's results vary", text)
-        z = r["sizing"]
-        self.assertAlmostEqual(z["half_width"], 1.29 * z["half_width_best_estimate"])
-        self.assertGreater(z["half_width"], 0.08)
-        self.assertIn(f"- With 60 games and 8 samples per choice, the effect would be known to within {100 * z['half_width_best_estimate']:.1f} points "
-                      f"at best estimate, {100 * z['half_width']:.1f} with the safety margin (limit 8).", text)
-        self.assertEqual((r["outcome"], r["sizing"]["powered"], r["sizing"]["trunks"]), ("NOT_POWERED", False, 60))
-
     def test_a_missing_charge_holds(self):
         d = scenario("nocharge")
         (d / "phase_seconds.tsv").unlink()
@@ -365,6 +325,18 @@ class Holds(unittest.TestCase):
             (d / f"streams/{lost.split(', ')[-1]}.log").unlink()
             r = P.read(d, USED)
             self.assertEqual((r["outcome"], r["reasons"]), ("DO_NOT_READ", [f"stream log not fetched: {', '.join(sorted(lost.split(', '), reverse=True))}"]))
+
+    def test_a_lost_stream_log_does_not_hide_a_stop(self):
+        """QR: with one stream log missing, a stop file and the other log's uncleared REPORT are still named."""
+        d = scenario("lost_and_stopped")
+        (d / "streams/f1_long.log").unlink()
+        (d / "F1_STOP.json").write_text(json.dumps(dict(reason="the cost stop fired")))
+        with open(d / "streams/f1_s0.log", "a") as f:
+            f.write("REPORT unit=record n=2 reason=x\n")
+        r, text = outcome(d)
+        self.assertEqual((r["outcome"], r["reasons"]), ("DO_NOT_READ", ["stream log not fetched: f1_long", "the cost stop fired",
+                                                                        "stream f1_s0, record: a stop report is not cleared"]))
+        self.assertIn("- the cost stop fired\n", text)
 
     def test_a_failed_consistency_check_reads_nothing(self):
         d = scenario("tampered")
@@ -551,15 +523,6 @@ class Pieces(unittest.TestCase):
         self.assertEqual(got["after_own"], dict(accept=dict(n=1, accept_rate=1.0), reject=dict(n=2, accept_rate=0.5)))
         self.assertEqual(P.drift_text(got), "episode 1 0%, 3 100%, 5 100%, 10 no case; after she accepted 100%, after she rejected 50%")
 
-    def test_next_step_text(self):
-        x = dict(next_step_batch_gpuh=39.2, trunks_in_slice=62, next_step_no_saving_gpuh=59.2, trunks_in_slice_no_saving=40, next_step_high_ratio_gpuh=99.1)
-        self.assertEqual(P.next_step_text(x, 60), "Up to 60 GPU-hours, or 40 with the assumed saving. The plan allows 60. It could reach 100 if "
-                         "high-precision runs cost 8.7 times a normal one, not 4.3. This month has 60 left.")
-        x = dict(next_step_batch_gpuh=50.1, trunks_in_slice=19, next_step_no_saving_gpuh=60.1, trunks_in_slice_no_saving=12, next_step_high_ratio_gpuh=100.1)
-        self.assertEqual(P.next_step_text(x, -3), "Up to 61 GPU-hours, or 51 with the assumed saving. The plan allows 60, which buys 12 to 19 "
-                         "games. It could reach 101 if high-precision runs cost 8.7 times a normal one, not 4.3. "
-                         "This month has 0 left, so it cannot finish this month.")
-
     def test_side_label(self):
         up, flat, down = dict(low=0.01, high=0.3), dict(low=-0.1, high=0.1), dict(low=-0.3, high=-0.01)
         self.assertEqual([P.side_label(a, r) for a, r in ((up, down), (up, flat), (flat, down), (flat, flat), (down, up))],
@@ -599,84 +562,81 @@ class Pieces(unittest.TestCase):
             return dict(rows=rows)
         self.assertEqual([len(P.recount([state(b)])) for b in (0, 1, 2)], [1, 1, 0])
 
-    def trunks(self, hi, lo, n=4):
-        return {f"t{i}": [dict(p={("verdict", "hi"): h / n, ("verdict", "lo"): l / n}, n={("verdict", "hi"): n, ("verdict", "lo"): n},
-                               d_verdict=(h - l) / n) for h, l in zip(a, b)] for i, (a, b) in enumerate(zip(hi, lo))}
+    def states(self, cells, k=2, n=4):
+        """One state per trunk; cells: ACCEPTs of n in verdict hi, verdict lo, payoff hi, payoff lo."""
+        out = {}
+        for i, v in enumerate(cells):
+            p = {c: x / n for c, x in zip(P.CELLS, v)}
+            out[f"t{i}"] = [dict(k=k, p=p, n={c: n for c in P.CELLS}, d_verdict=(v[0] - v[1]) / n, d_payoff=(v[2] - v[3]) / n)]
+        return out
 
-    def test_half_width_matches_the_registered_projection(self):
-        rng = np.random.default_rng(1)
-        for sd in (0.0, 0.3):
-            for T in (40, 60):
-                shift = rng.normal(0, sd, (10, 1))
-                hi, lo = rng.binomial(4, np.clip(0.6 + shift, 0, 1), (10, 3)), rng.binomial(4, 0.4, (10, 3))
-                self.assertAlmostEqual(P.half_width_k8(self.trunks(hi, lo), T), float(V.project_hw(hi, lo, T, 8)), places=12)
+    def test_confirm_power_by_hand(self):
+        cells = [(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2), (4, 0, 1, 2)]
+        d = [0.75, 0.25 - 0.25, 0 - 0.25, 1.0 + 0.25]
+        noise = np.mean([sum(x / 4 * (1 - x / 4) / 3 for x in v) for v in cells])
+        se = np.sqrt((max(np.var(d, ddof=1) - noise, 0) + noise / 2) / 40)
+        t = S.stats.t
+        got = P.confirm_power(self.states(cells))
+        self.assertAlmostEqual(got["power"], t.cdf(0.20 / se - t.ppf(0.9875, 39), 39), places=12)
+        self.assertEqual((got["states"], got["stuck"], got["flag"]), (4, 0, got["power"] < 0.8))
 
-    def test_half_width_with_a_missing_state_and_a_missing_sample(self):
-        t = self.trunks([[4, 2], [3, 1]], [[1, 1], [2, 2]])
-        t["t0"].pop()
-        t["t1"][0]["n"] = {k: 3 for k in t["t1"][0]["n"]}
-        noise = np.mean([(0 + 0.25 * 0.75 / 3) / 1,
-                         np.mean([0.75 * 0.25 / 2 + 0.25 / 2, 0.25 * 0.75 / 3 + 0.25 / 3]) / 2])
-        var = max(np.var([0.75, 0.0], ddof=1) - noise, 0) + noise / 2
-        self.assertAlmostEqual(P.half_width_k8(t, 40), S.stats.t.ppf(0.9875, 39) * 1.29 * np.sqrt(var / 40), places=12)
+    def test_confirm_power_reads_round_2_only(self):
+        a = self.states([(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2)])
+        want = P.confirm_power(a)
+        for i, v in enumerate(self.states([(0, 4, 4, 0), (4, 0, 0, 4), (0, 4, 4, 0)], k=5).values()):
+            a[f"t{i}"] += v
+        self.assertEqual(P.confirm_power(a), want)
 
-    def test_the_reference_precision_in_the_hold_report(self):
-        """'About 6': between-game SD 0.15, P(ACCEPT) 0.5, 60 trunks x 3 states x 8 samples."""
-        hw = S.stats.t.ppf(0.9875, 59) * np.sqrt((0.15 ** 2 + 2 * 0.25 / 8 / 3) / 60)
-        self.assertEqual(round(100 * hw), 6)
-        self.assertIn("would give about 6.", P.precision_text(dict(trunks=60, samples=8, half_width=0.1, half_width_best_estimate=0.08)))
+    def test_confirm_flag_edges(self):
+        f = lambda cells, **k: P.confirm_power(self.states(cells, **k))
+        moves = (4, 0, 2, 2)
+        self.assertEqual((f([moves])["power"], f([moves])["flag"], f([moves] * 5, k=5)["states"]), (None, True, 0))
+        self.assertIn("cannot be estimated", P.power_text(f([moves])))
+        same = (4, 0, 4, 0)                                                                # no spread and no noise, but not stuck
+        self.assertEqual((f([same] * 4)["power"], f([same] * 4)["flag"]), (1.0, False))
+        top, bottom = (4, 4, 4, 0), (0, 0, 4, 0)
+        self.assertEqual([(f(x)["stuck"], f(x)["flag"]) for x in ([top, bottom, same, same], [top, bottom, top, same])][1], (3, True))
+        self.assertEqual(f([(4, 4, 4, 4), (4, 4, 4, 4), same, same])["stuck"], 2)
+        half = f([(4, 4, 0, 0), (0, 0, 0, 0), same, same])                                   # exactly half stuck does not flag
+        self.assertEqual((half["stuck"], half["power"], half["flag"]), (2, 1.0, False))
 
-    def test_sizing(self):
-        real = P.half_width_k8
+    def test_the_flag_at_exactly_the_bar(self):
+        real = P.S.stats.t.cdf
+        z = self.states([(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2)])
         try:
-            for effect, sd, hw, want in ((0.2, 0.05, None, ("A", 40, 4, True, True)), (0.1, 0.05, None, ("B", 60, 4, False, True)),
-                                         (0.0, 0.05, None, ("C", 40, 4, True, True)), (0.2, 0.5, {40: 0.08}, ("A", 40, 8, True, True)),
-                                         (0.2, 0.5, {40: 0.081, 60: 0.08}, ("A", 60, 8, False, True)),
-                                         (0.2, 0.5, {40: 0.09, 60: 0.081}, ("A", 60, 8, False, False)), (0.1, 0.5, {60: 0.081}, ("B", 60, 8, False, False))):
-                P.half_width_k8 = lambda t, T, margin=1.29: hw[T] * margin / 1.29
-                self.assertEqual(tuple(P.sizing(effect, sd, None).values())[:5], want)
+            for power, flag in ((0.80, False), (0.7999, True)):
+                P.S.stats.t.cdf = lambda *a: power
+                self.assertEqual(P.confirm_power(z)["flag"], flag)
         finally:
-            P.half_width_k8 = real
+            P.S.stats.t.cdf = real
 
-    def test_dearer_price(self):
-        """By hand: stage 0 costs 10; rates 0.01."""
-        def cost(which):
-            return P.C.full_gate(0.01, 0.01, 10.0, which, P.C.gate_steps(which)) | {"charges": {"x": {"batch": 6.0}, "y": {"batch": 4.0}}}
-        a, rest = cost("A"), 2400 + 440 + 800 + 2160 + 4.3 * (1920 + 240)                 # plan A without stage 1's own rows
-        same = P.dearer(a, {"no_arg_share": 0.5}, 40, 4)
-        self.assertAlmostEqual(same["full_gate_batch_gpuh"], a["full_gate_batch_gpuh"])
-        self.assertAlmostEqual(same["next_step_batch_gpuh"], 4 + 0.65 * 0.01 * (800 + 4.3 * (1920 + 240)))
-        self.assertEqual(same["trunks_in_slice"], int((60 - 4 - 0.65 * 0.01 * 4.3 * 240) / (0.65 * 0.01 * (20 + 4.3 * 48))))
-        self.assertAlmostEqual(same["next_step_no_saving_gpuh"], 4 + 0.01 * (800 + 4.3 * (1920 + 240)))
-        self.assertEqual(same["trunks_in_slice_no_saving"], int((60 - 4 - 0.01 * 4.3 * 240) / (0.01 * (20 + 4.3 * 48))))
-        self.assertEqual(P.dearer(a | {"per_continuation": 1.0}, {"no_arg_share": 0.5}, 40, 4)["trunks_in_slice"], 0)
-        self.assertEqual((same["exceeds"], same["share_is_exact"]), (False, True))
-        got = P.dearer(a, {"share_upper": 0.1}, 60, 8)
-        self.assertEqual((got["share_is_exact"], round(got["kept"], 9)), (False, 0.9))
-        self.assertAlmostEqual(got["full_gate_batch_gpuh"], 14 + 0.9 * 0.01 * (rest + 1200 + 4.3 * 5760))
-        self.assertAlmostEqual(got["next_step_high_ratio_gpuh"], 4 + 0.01 * (1200 + 8.7 * (5760 + 240)))
-        at = lambda ratio, bf, fp: 14 + 0.01 * (bf + ratio * (fp + 240))                  # every step; the bf16 and fp32 rows of plan A
-        bf, fp = (sum(s[i] for s in P.C.gate_steps("A")) for i in (1, 2))
-        self.assertAlmostEqual(got["full_gate_no_saving_gpuh"], at(4.3, bf - 800 + 1200, fp - 1920 + 5760))
-        self.assertAlmostEqual(got["full_gate_high_ratio_gpuh"], at(8.7, bf - 800 + 1200, fp - 1920 + 5760))
-        self.assertAlmostEqual(got["next_step_batch_gpuh"], 4 + 0.9 * 0.01 * (1200 + 4.3 * (5760 + 240)))
-        self.assertEqual(P.dearer(a, {"method": "not computable"}, 40, 4)["kept"], 1.0)
-        b = cost("B")
-        self.assertAlmostEqual(P.dearer(b, {"no_arg_share": 0.35}, 60, 4)["full_gate_batch_gpuh"], b["full_gate_batch_gpuh"])
+    def test_two_step_prices_by_hand(self):
+        cost = dict(per_trunk_agent_episode=0.03, per_continuation=0.02, band="B",
+                    charges=dict(record=dict(batch=2.6), trunks=dict(batch=9.0), forks=dict(batch=9.6)))
+        x, slot = P.two_steps(cost), 2.6 / 130
+        self.assertAlmostEqual(x["screen"], 800 * 0.03 + (40 * 3 * 4 * 4 + 240) * 0.02 + 120 * slot)
+        for name, ratio in (("", 4.3), ("_high", 8.7)):
+            self.assertAlmostEqual(x["confirm" + name], 4 + 160 * 0.03 + ratio * (40 * 4 * 8 + 240) * 0.02 + 40 * slot)
+            self.assertAlmostEqual(x["rest" + name], (800 + 2400 + 440 + 800 + 2160) * 0.03 + ratio * 3840 * 0.02)   # decay's games; decay, screen, X-B at K 8, C1
+            self.assertAlmostEqual(x["full" + name], 21.2 + x["screen"] + x["confirm" + name] + x["rest" + name])
+        self.assertAlmostEqual(P.two_steps(cost | dict(band="A"))["rest"], 6600 * 0.03 + 4.3 * 1920 * 0.02)
 
-    def test_the_frozen_rules_eight_samples_stand(self):
-        d, real = scenario("k8"), P.sizing
-        P.sizing = lambda *a: dict(real(*a), samples=4)
-        try:
-            for p in sorted((d / "forks_R").glob("*.json")):                          # trunk SD large enough for K = 8
-                i = int(p.stem[4:6])
-                edit(p, lambda o: [x.update(verdict="accept" if x["sample"] < min(4, max(0, 2 + (1 if x["arm"] == "hi" else -1) * (i % 3 - 1)))
-                                            else "reject") for x in o["rows"]])
-            redecide(d)
-            r = P.read(d, USED)
-        finally:
-            P.sizing = real
-        self.assertEqual((r["effects"]["analyzer_k_stage1"], r["sizing"]["samples"], r["cost_dearer"]["samples"]), (8, 8, 8))
+    def test_the_design_and_the_page_describe_the_same_steps(self):
+        doc = (ROOT / "DESIGN_F1_STAGE1_TWO_STEP.md").read_text()
+        self.assertIn("| Games | 40 in every pilot band, K 4 | 40 new games that stop after round 2 |", doc)
+        self.assertEqual(P.SCREEN, dict(episodes=800, continuations=1920, slots=120))
+        self.assertEqual(P.CONFIRM, dict(episodes=160, continuations=1280, slots=40))
+        self.assertIn("Below 0.80 the read goes to the advisor.", doc)
+        self.assertEqual((P.POWER_AT, P.POWER_MIN, P.CONFIRM_K, P.CONFIRM_SAMPLES), (0.20, 0.80, 2, 8))
+        self.assertIn("on the Qwen onset baseline it is 0.25 to 0.37", doc)
+        self.assertIn("about 1 in 3 sound pilots", P.OUTCOMES["FLAG"][1])
+
+    def test_next_text(self):
+        x = dict(screen=59.2, confirm=70.1, confirm_high=130.0)
+        self.assertEqual(P.next_text(x, 60), "Screen: up to 60 GPU-hours (the plan allows 60 for both steps). Confirmation, only if the screen passes: about 71, or 130 if "
+                         "high-precision runs cost 8.7 times a normal one, not the assumed 4.3. Redone games and extra checks are not priced. This month has 60 left.")
+        self.assertTrue(P.next_text(x, 59.9).endswith("This month has 60 left, so the screen cannot finish this month."))
+        self.assertTrue(P.next_text(x, -3).endswith("This month has 0 left, so the screen cannot finish this month."))
 
     def test_both_bands_and_the_charge(self):
         r = P.read(scenario("bands"), USED)
@@ -697,7 +657,7 @@ class Page(unittest.TestCase):
     def test_every_outcome_has_a_page_and_no_field_is_left(self):
         full, _ = outcome(scenario("page"))
         for name in P.OUTCOMES:
-            r = dict(full, outcome=name) if name in ("GO", "SIGNOFF", "NOT_POWERED", "COST_OVER", "COST_UNSURE") else \
+            r = dict(full, outcome=name) if name in ("GO", "SIGNOFF", "FLAG") else \
                 dict(full, outcome=name, cost=None) if name == "SATURATED" else dict(outcome=name, reasons=["r"], text_probes=[], readable={"R": dict(alice_accept_rate=0.0, trunks_with_mutual_accept=0)})
             text = P.page(r)
             self.assertNotRegex(text, r"[{}]|None|nan")
@@ -705,18 +665,19 @@ class Page(unittest.TestCase):
             self.assertLess(len(text.split()), 590, name)                            # one page, also with three problems named
             self.assertNotRegex(text, r"[0-9a-f]{12}|/work/|\.py|\.json|Δ|advisor@")
 
-    def test_the_page_asks_for_the_figure_without_the_saving(self):
-        r, text = outcome(scenario("ask", share=0.2))
-        self.assertAlmostEqual(r["cost_dearer"]["next_step_batch_gpuh"], 4 + 0.8 * (0.01 * 800 + 4.3 * 0.01 * (1920 + 240)), places=2)
-        self.assertAlmostEqual(r["cost_dearer"]["next_step_no_saving_gpuh"], 4 + 0.01 * 800 + 4.3 * 0.01 * (1920 + 240), places=2)
-        self.assertIn("Do you approve up to 105 GPU-hours for the next step: a short timing check, then 40 games?", text)
-        high = 4 + 0.01 * 800 + 8.7 * 0.01 * (1920 + 240)
-        self.assertAlmostEqual(r["cost_dearer"]["next_step_high_ratio_gpuh"], high, places=2)
-        self.assertIn(f"Up to 105 GPU-hours, or 85 with the assumed saving. The plan allows 60, which buys 20 to 26 games. It could reach {np.ceil(high):.0f} "
-                      "if high-precision runs cost 8.7 times a normal one, not 4.3. This month has 100 left, so it cannot finish this month.", text)
+    def test_the_request(self):
+        """Fixture rates 0.01 a round and 0.01 a continuation; stage 0's record step 4 charged, 2 batch GPU-h."""
+        r, text = outcome(scenario("ask"))
+        x = r["two_steps"]
+        self.assertAlmostEqual(x["screen"], 8 + 21.6 + 120 * 2 / 130, places=2)
+        self.assertAlmostEqual(x["confirm_high"], 4 + 1.6 + 8.7 * 15.2 + 40 * 2 / 130, places=2)
+        self.assertIn("Do you approve up to 32 GPU-hours for the screen, and up to 139 more for the confirmation, which runs only if the screen passes?", text)
+        self.assertIn("about 72, or 139 if high-precision runs cost 8.7 times", text)
+        self.assertIn("This month has 100 left.", text)
+        self.assertIn("(every call that needs no input)", text)                      # the exact count wins over the looser bound
         self.assertIn("recorded as not run, with no verdict", text)
-        self.assertIn("they do not start and you are asked again", text)
-        self.assertIn(f"; {r['cost_dearer']['full_gate_high_ratio_gpuh']:.0f} if high-precision runs also cost", text)
+        self.assertIn("it does not start and you are asked again", text)
+        self.assertIn(f"projected | {100 * r['confirm_power']['power']:.0f}% |", text)
 
     def test_cli(self):
         d = scenario("cli")

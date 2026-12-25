@@ -6,7 +6,7 @@ baselines are the registered ones (four released drift tables, that of Qwen at k
 of the effect; the mean effect is solved to be the stated one with that SD and the clipping at 0 and 1 included.
 `half-width` is the mean over runs of the 97.5% t half-width of the stage-1 effect; P(GO, partner-specific) adds the
 paired CI lower of verdict minus payoff-only > 0 (sim_f1_gate_checks_v3.specific). Each range is lowest - highest over the
-baselines. Assumes every state usable. Prices: the formula of f1_stage0_page.dearer() (0.65 kept), at the pre-launch
+baselines. Assumes every state usable. Prices: the formula of sim_f1_stage0_page.dearer() (0.65 kept), at the pre-launch
 rates (point values), two UNVERIFIED factors inside."""
 import sys
 from pathlib import Path

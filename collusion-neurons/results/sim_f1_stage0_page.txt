@@ -3,7 +3,7 @@ How often does the stage-0 page name the right side, stop for a ceiling, and wha
 Binomial verdicts (10 trunks x 3 states x 4 cells x 4 samples) around a baseline P(ACCEPT) with a per-trunk shift shared
 by all cells (SD 0.15) and, in half the rows, a per-trunk SD of 0.15 on the partner effect. All own work correct. The
 "true" sides are before clipping at 0 and 1, so near the ceiling the realised effect is smaller. Read by
-f1_stage0_page.effects() and sizing(). Then the ceiling rule, and stage 1's price at the pre-launch rates (point values). 
+f1_stage0_page.effects() and by sizing() below. Then the ceiling rule, and stage 1's price at the pre-launch rates (point values). 
 N = 1000 per row, seed 20261224. 'effect' is the mean and SD of the pilot's estimate over the 1000 pilots.
 
 base  true accept/reject side  effect SD | effect (mean, SD) | both sides | partner-accept side | partner-reject side | neither side | plan B (0.05-0.15) | not powered

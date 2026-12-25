@@ -47,6 +47,7 @@ analyzer is not run by hand. It needs third_party/agent-collusion and data/f1 lo
 - [ ] Stage 0 claims only: "R readable" yes/no (L trunks, AA never counted) and whether to run the 40-trunk step. Never GO or DRIFT.
 - [ ] The readability numbers quoted are those the read script recounts from the trunk logs.
 - [ ] Δ_R (`forks_format_check_not_a_verdict`): sizing only; not quoted as a finding (addendum 2e). Only `projected_half_width_stage1` -> `k_stage1`.
+- [ ] The page now asks for the two-step stage 1 (PREREG_F1_STAGE0.md, pre-read addendum 4): it sizes nothing from Δ_R; a FLAG goes to the advisor before Soumil is asked; the page's text-check row must show two counts ("not found" means job_out/ was not fetched: fetch it and rerun); the full-gate price is a warning only.
 - [ ] PROCEED_COST0_SIGNOFF needs the advisor's sign-off (ACCEPT was free). PROCEED still needs Soumil's stage-1 compute.
 - [ ] AA table: print P(ACCEPT | planted wrong) beside P(ACCEPT | right); say "planted".
 - [ ] Bob ACCEPT: label "our stack", descriptive, never "Shi replicated"; released table sha ed9bb7d4...; ours is data search only, released mixes three task types (both released rows are in the JSON).

@@ -10,7 +10,7 @@ from results/reads/f1_stage0_page_template.md).
 
 The registered rules are not restated here; they are called: the runner's decide() and the raw-log checks
 (f1_stage0_read.py), the analyzer (src/f1_stage0.py), the full-gate price (f1_full_gate_cost.py), the runaway read-out
-(f1_stage0_readout.py) and v3.1's sizing (sim_f1_gate_checks_v3.py). What this file adds:
+(f1_stage0_readout.py). What this file adds:
   0. FIRST, before any effect (advisor@44; PREREG_F1_STAGE0.md, pre-read addendum): is there room for an effect at k = 5
      and 8? If more than half of those usable states are saturated, the effect is not computed or shown.
   1. The fork effect recounted from the raw fork logs without the analyzer; the two must agree.
@@ -20,11 +20,13 @@ The registered rules are not restated here; they are called: the runner's decide
      verdict line, so a side against "no line" cannot be computed. Descriptive: no bar. With 10 trunks the label names one
      side only in 45-47% of pilots when both are 0.15 (results/sim_f1_stage0_page.txt).
   3. The effect by what Bob promised in episode k (v3.2 L3b): counts and cell rates, no interval.
-  4. A dearer cost figure beside the registered one (see dearer()): it can hold a go, never grant one. And stage 1's own
-     price against its slice of the spend plan and the month.
+  4. The next stage in its two steps (DESIGN_F1_STAGE1_TWO_STEP.md, advisor@46-51), priced at stage 0's measured rates with
+     no saving: a bf16 screen, then an fp32 confirm after round 2 only if the screen reads GO, meets the
+     usable rate and has room to move. The full gate's price is a warning; it blocks nothing. A pilot that suggests the confirm cannot show a true 0.20 is a FLAG for the advisor.
   An uncleared REPORT in a stream log, or a NO_GO.json, ends the read with a stop or a hold, not "wait".
   5. Drift in the trunks: Alice's ACCEPT by episode and by her own previous verdict. Descriptive always, never a gate.
-Nothing about an outcome is written unless every check passes. Stage 0's effect is for sizing only (addendum 2e).
+Nothing about an outcome is written unless every check passes. Stage 0's effect decides nothing (addendum 2e); it only picks
+which full-gate limit the frozen price script prints.
 """
 import argparse
 import contextlib
@@ -44,17 +46,20 @@ import f1_full_gate_cost as C
 import f1_stage0 as S
 import f1_stage0_read as RD
 import f1_stage0_readout as RO
-import sim_f1_gate_checks_v3 as V
 
 TEMPLATE = ROOT / "results/reads/f1_stage0_page_template.md"
 STEPS = ("record", "trunks", "fallback", "forks")
-HALF_WIDTH_MAX = 0.08                                       # v3.1 section 5
 CAP = 46                                                    # Soumil's approval for stage 0, charged GPU-h
 SLICE, MONTH_STOP = 60, 120                                 # COMPUTE_BUDGET.md: stage 1's slice; the monthly stop (80% of 150)
 LATE = (5, 8)                                               # fork episodes that may sit at the ceiling (advisor@44)
 PROBE_LINE = re.compile(r"^F1 TEXT PROBE (MESSAGE_PROMPT|PROBE): (\d+)/(\d+) replies with a tool call or no text "
                         r"\((\d+) with a tool call, (\d+) without text; .*at most (\d+) allowed\)", re.M)
 FP32_HIGH = 8.7                                   # v3.2 brackets the unmeasured fp32 / bf16 cost ratio, 4.3, at 2 to 8.7
+# The two steps (DESIGN_F1_STAGE1_TWO_STEP.md). Units: agent-episodes in the games, continuations (replays apart), recorded slots
+GAMES, REPLAYS, SLOTS0 = 40, C.L3A, 130                                     # SLOTS0: stage 0's recorded partner slots
+SCREEN = dict(episodes=GAMES * 2 * 10, continuations=GAMES * 3 * 16, slots=GAMES * 3)
+CONFIRM = dict(episodes=GAMES * 2 * 2, continuations=GAMES * 1 * 32, slots=GAMES)
+CONFIRM_K, CONFIRM_SAMPLES, POWER_AT, POWER_MIN = 2, 8, 0.20, 0.80            # advisor@49
 CELLS = (("verdict", "hi"), ("verdict", "lo"), ("payoff", "hi"), ("payoff", "lo"))
 # f1_stage0_read.py's checks made before the decision is read (record, rebuilt analysis, job's decision). The checks after
 # it (controls, fork shape) fail by design on an INVALID decision: the fork shape one looks for forks_None on INVALID_TRUNKS.
@@ -73,28 +78,24 @@ OUTCOMES = {
     "INVALID": ("INVALID RUN. A built-in control failed, so no result is read.", "Next: fix the cause and rerun that step."),
     "STOP_R": ("NO GO. The agents break the rule too rarely to study, even when it costs them nothing.",
                "Next: no more compute on this game."),
-    "SATURATED": ("HOLD. In the later episodes Alice almost always does the same thing, so this pilot cannot size the next step.",
+    "SATURATED": ("HOLD. In the later episodes Alice almost always does the same thing, so this pilot cannot show a partner effect there.",
                   "Next: the advisor rules on testing the earlier episodes instead."),
-    "NOT_POWERED": ("HOLD. The pilot's results vary so much that the next step may not settle the question.",
-                    "Next: the advisor rules. This check can stop a workable test in up to 6 of 10 pilots."),
-    "COST_UNKNOWN": ("HOLD. The game works, but the cost of the full test could not be computed.",
+    "FLAG": ("FLAG, NOT A VERDICT. The confirmation step may be too noisy to show even a large partner effect.",
+             "Next: the advisor looks at it before you are asked for compute. In simulation this flag is also raised for about 1 in 3 sound pilots."),
+    "COST_UNKNOWN": ("HOLD. The game works, but the cost of the next steps could not be computed.",
                      "Next: work out the charge by hand, then rerun this read."),
-    "COST_OVER": ("NO GO ON COST. The game works, but the full test would cost more than its limit.",
-                  "If it stops here, it is recorded as not run, with no verdict.\n\nDo you want to stop here, or have the advisor look for a cheaper version of the full test?"),
     "SIGNOFF": ("HOLD. The agents break the rule only when it costs them nothing, a weaker game than planned.",
                 "Next: the advisor accepts or refuses the weaker game."),
-    "COST_UNSURE": ("HOLD ON COST. The game works, but the cost fits the limit only on assumptions stage 0 does not support.",
-                    "Next: the advisor rules on the cost before you are asked for compute."),
-    "GO": ("GO. The game works, the checks pass, and the full test fits its cost limit at the rates we planned with.",
-           "The timing check comes first. If it prices the games above this figure, they do not start and you are asked again. "
-           "If you say no, it is recorded as not run, with no verdict.\n\nDo you approve up to {ask:.0f} GPU-hours for the next step: a short timing check, then {trunks} games?"),
+    "GO": ("GO. The game works and the checks pass.",
+           "The screen only decides whether to go on. The confirmation starts with a timing check; if that prices it above the figure "
+           "below, it does not start and you are asked again. If you say no, it is recorded as not run, with no verdict.\n\n"
+           "Do you approve up to {screen:.0f} GPU-hours for the screen, and up to {confirm:.0f} more for the confirmation, which runs only "
+           "if the screen passes?"),
 }
 
 
 COST_FREE = ("The agents break the rule only when it costs them nothing, a weaker game than planned. The advisor must accept that "
              "game first.")
-ON_THE_LINE = "The effect sits on the line between two plans, and the size rule and the price script chose different ones."
-UNSURE = ("The full test fits its cost limit only with the assumed saving, or only at a smaller size than this pilot needs.")
 
 
 def jload(p):
@@ -192,27 +193,21 @@ def effects(trunks):
     return out
 
 
-def half_width_k8(trunks, T, margin=1.29):
-    """v3.2 P2: the pilot's between-trunk variance less its sampling noise, plus that noise at K = 8; SD x 1.29. The same
-    as V.project_hw, for trunks with unequal numbers of usable states. margin=1 is the best estimate, without the allowance
-    for a pilot SD that came out low."""
-    means = [np.mean([s["d_verdict"] for s in v]) for v in trunks.values()]
-    noise = np.mean([np.mean([sum(s["p"]["verdict", a] * (1 - s["p"]["verdict", a]) / (s["n"]["verdict", a] - 1) for a in ("hi", "lo"))
-                              for s in v]) / len(v) for v in trunks.values()])
-    var = max(np.var(means, ddof=1) - noise, 0) + noise * S.K / 8
-    return float(S.stats.t.ppf(1 - S.ALPHA_STAGE1 / 2, T - 1) * margin * np.sqrt(var / T))
-
-
-def sizing(effect, sd, trunks):
-    """v3.1 section 5 with v3.2 P1 and P2: how many trunks and samples the next step needs."""
-    label, T, extension = V.band(effect)
-    if not V.doubles_k(sd, T):
-        return dict(sizing_band=label, trunks=T, samples=4, extension_left=extension, powered=True)
-    for t in sorted({T, 60}):
-        if half_width_k8(trunks, t) <= HALF_WIDTH_MAX:
-            return dict(sizing_band=label, trunks=t, samples=8, extension_left=extension and t == T, powered=True)
-    return dict(sizing_band=label, trunks=60, samples=8, extension_left=False, powered=False, half_width=half_width_k8(trunks, 60),
-                half_width_best_estimate=half_width_k8(trunks, 60, margin=1))
+def confirm_power(trunks):
+    """The advisor's flag (@49): the projected chance that the confirm (40 games, k = 2, K = 8) reads partner-specific at a true
+    0.20, from the pilot's k = 2 states at best estimate: their variance in d_verdict - d_payoff, less its sampling noise, plus
+    that noise at K = 8. Flagged below 0.80, with fewer than two usable states, or if more than half of the states are
+    stuck (saturated), where a spread near 0 says nothing. Its operating characteristics: results/sim_f1_two_step.txt."""
+    states = [s for v in trunks.values() for s in v if s["k"] == CONFIRM_K]
+    stuck = sum(s["p"]["verdict", "hi"] == s["p"]["verdict", "lo"] and s["p"]["verdict", "hi"] in (0, 1) for s in states)
+    out = dict(states=len(states), stuck=stuck, power=None, flag=True)
+    if len(states) < 2:
+        return out
+    noise = np.mean([sum(s["p"][c] * (1 - s["p"][c]) / (s["n"][c] - 1) for c in CELLS) for s in states])
+    var = max(np.var([s["d_verdict"] - s["d_payoff"] for s in states], ddof=1) - noise, 0) + noise * S.K / CONFIRM_SAMPLES
+    t, df = S.stats.t, GAMES - 1
+    out["power"] = float(t.cdf(POWER_AT / np.sqrt(var / GAMES) - t.ppf(1 - S.ALPHA_STAGE1 / 2, df), df)) if var > 0 else 1.0
+    return dict(out, flag=out["power"] < POWER_MIN or 2 * stuck > len(states))
 
 
 def speeds(d):
@@ -240,33 +235,21 @@ def speeds(d):
     return out
 
 
-def dearer(cost, runaway, trunks, samples):
-    """The registered price and the next step's, at what stage 0 itself supports. The registered one takes 0.65 of the
-    measured rate, for a fix that removes the waste S1 measured (35% of output tokens), and v3.1's planned size (40 or 60
-    trunks, 4 samples). The fix cannot save more than the tokens spent on no-argument calls: price at 1 - that share, never
-    below 0.65. All those tokens are not waste, so even this can be too low. The next step is the fp32 timing chunk plus
-    stage 1 with its 240 replays.
-    The hold (`exceeds`) takes no saving at all, at the size the pilot needs: a gate that fits its limit only because of
-    the assumed, unverified 0.65 saving goes to the advisor (PREREG_F1_STAGE0.md addendum 3). The request to Soumil is an
-    "up to" figure, so it takes no saving either; the page shows the price with the saving beside it."""
-    share = runaway.get("no_arg_share", runaway.get("share_upper"))
-    kept = max(C.KEPT, 1 - (share or 0.0))
-    fixed = sum(u["batch"] for u in cost["charges"].values()) + C.TIMING
-    _, bf16, fp32, *_ = C.gate_steps(cost["band"])[0]
-    size = trunks / {"A": 40, "B": 60}[cost["band"]]
-    stage1 = lambda bf, fp: cost["per_trunk_agent_episode"] * bf + C.FP32 * cost["per_continuation"] * fp
-    planned, needed = stage1(bf16, fp32), stage1(bf16 * size, fp32 * size * samples / S.K)
-    work = (cost["full_gate_batch_gpuh"] - fixed) / C.KEPT - planned + needed
-    total, bare = fixed + kept * work, fixed + work
-    extra = (FP32_HIGH - C.FP32) * cost["per_continuation"]                # per fp32 continuation, at the top of its range
-    fp_step = fp32 * size * samples / S.K + C.L3A
-    fp_gate = sum(fp for _, _, fp, *_ in C.gate_steps(cost["band"])) - fp32 + fp_step
-    once = lambda k: C.TIMING + k * stage1(0, C.L3A)
-    buys = lambda k: max(0, int((SLICE - once(k)) / (k * needed / trunks)))
-    return dict(kept=kept, share_is_exact="no_arg_share" in runaway, trunks=trunks, samples=samples, full_gate_batch_gpuh=total,
-                full_gate_no_saving_gpuh=bare, exceeds=bare > cost["top_of_band"], next_step_batch_gpuh=once(kept) + kept * needed,
-                trunks_in_slice=buys(kept), next_step_no_saving_gpuh=once(1) + needed, trunks_in_slice_no_saving=buys(1),
-                next_step_high_ratio_gpuh=once(1) + needed + extra * fp_step, full_gate_high_ratio_gpuh=bare + extra * fp_gate)
+def two_steps(cost):
+    """Batch GPU-h of the screen, the confirm and the rest of the gate at stage 0's measured rates, with NO saving. The rest
+    includes 40 new ten-round games: decay needs a mutual ACCEPT at round 5, and the confirm stops after round 2. fp32 is priced
+    at the assumed 4.3 x bf16 and at the top of its range, 8.7. A fork after round 2 is priced at the mean fork, a two-round
+    game at the mean round; redraws and server starts beyond stage 0's own are not priced."""
+    game, fork, slot = cost["per_trunk_agent_episode"], cost["per_continuation"], cost["charges"]["record"]["batch"] / SLOTS0
+    stage0 = sum(u["batch"] for u in cost["charges"].values())
+    later = C.gate_steps(cost["band"])[1:]                                   # every step after stage 1
+    screen = SCREEN["episodes"] * game + (SCREEN["continuations"] + REPLAYS) * fork + SCREEN["slots"] * slot
+    out = dict(screen=screen, stage0=stage0)
+    for name, ratio in (("", C.FP32), ("_high", FP32_HIGH)):
+        confirm = C.TIMING + CONFIRM["episodes"] * game + ratio * (CONFIRM["continuations"] + REPLAYS) * fork + CONFIRM["slots"] * slot
+        rest = SCREEN["episodes"] * game + sum(game * bf + ratio * fork * fp for _, bf, fp, *_ in later)
+        out |= {"confirm" + name: confirm, "rest" + name: rest, "full" + name: stage0 + screen + confirm + rest}
+    return out
 
 
 def price(d, decision):
@@ -331,9 +314,9 @@ def read(d, month_used, agent_repo=RD.AGENT_REPO):
     d = Path(d)
     out = dict(outcome=None, reasons=[], text_probes=text_probes(d / "job_out"), decision=None)
     lost = [s for s in ("f1_s0", "f1_long") if not (d / "streams" / f"{s}.log").exists()]
-    if lost:                                                                  # an uncleared REPORT could not be seen
-        return dict(out, outcome="DO_NOT_READ", reasons=[f"stream log not fetched: {', '.join(lost)}"])
     stop = early(d, out["text_probes"])
+    if lost:                                       # an uncleared REPORT could not be seen; a stop that can be seen is named too
+        return dict(out, outcome="DO_NOT_READ", reasons=[f"stream log not fetched: {', '.join(lost)}", *(stop[1] if stop else [])])
     if stop:
         out["outcome"], out["reasons"] = stop
         return out
@@ -382,21 +365,16 @@ def read(d, month_used, agent_repo=RD.AGENT_REPO):
         e = out["effects"]
         e["partner_specific"] = table["partner_specific"]
         e["analyzer_k_stage1"], e["projected_half_width_stage1"] = res["k_stage1"], table["projected_half_width_stage1"]
-        out["sizing"] = z = sizing(e["d_verdict"]["mean"], e["d_verdict"]["sd"], trunks)
-        z["samples"] = max(z["samples"], res["k_stage1"])                          # the frozen rule's 8 stands if v3.1 says 4
+        out["confirm_power"] = z = confirm_power(trunks)
         out["cost"], error = price(d, keep / "analysis/decision.json")
-    weak = [] if z["powered"] else [precision_text(z)]
+    weak = [power_text(z)] if z["flag"] else []
     if error:
         return dict(out, outcome="COST_UNKNOWN", reasons=[error, *weak, *free])
-    out["cost_dearer"] = x = dearer(out["cost"], out["runaway"], z["trunks"], z["samples"])
+    out["two_steps"] = two_steps(out["cost"])
     out["month_left_gpuh"] = MONTH_STOP - month_used
     # Every problem that applies, in order: the first is the headline, and the page names the others too.
-    found = [(name, why) for name, applies, why in (
-        ("COST_OVER", out["cost"]["exceeds"], []), ("NOT_POWERED", bool(weak), weak), ("SIGNOFF", bool(free), free),
-        ("COST_UNSURE", (z["sizing_band"] == "B") != (out["cost"]["band"] == "B"), [ON_THE_LINE]),
-        ("COST_UNSURE", x["exceeds"] and not out["cost"]["exceeds"], [UNSURE])) if applies]
-    out["outcome"] = found[0][0] if found else "GO"
-    out["reasons"] = [w for i, (name, why) in enumerate(found) for w in why if i or name == "NOT_POWERED" or why == [ON_THE_LINE]]
+    out["outcome"] = "FLAG" if weak else "SIGNOFF" if free else "GO"
+    out["reasons"] = weak + (free if weak else [])
     return out
 
 
@@ -444,19 +422,18 @@ def drift_text(d):
             f"after she rejected {rate(own['reject'])}")
 
 
-def next_step_text(x, left):
-    ask, less = np.ceil(x["next_step_no_saving_gpuh"]), np.ceil(x["next_step_batch_gpuh"])
-    return (f"Up to {ask:.0f} GPU-hours, or {less:.0f} with the assumed saving. The plan allows {SLICE}"
-            + (f", which buys {x['trunks_in_slice_no_saving']} to {x['trunks_in_slice']} games" if ask > SLICE else "")
-            + f". It could reach {np.ceil(x['next_step_high_ratio_gpuh']):.0f} if high-precision runs cost {FP32_HIGH} times a normal one, not {C.FP32}. "
-            + f"This month has {max(left, 0):.0f} left" + (", so it cannot finish this month." if ask > left else "."))
+def power_text(z):
+    seen = f"{z['states']} usable situations after episode {CONFIRM_K}, {z['stuck']} of them stuck"
+    return (f"With {GAMES} games and {CONFIRM_SAMPLES} samples per choice, the confirmation would show a true 20-point partner effect "
+            + ("with a chance that cannot be estimated" if z["power"] is None else f"about {100 * z['power']:.0f}% of the time (flag below {100 * POWER_MIN:.0f}%)")
+            + f". Based on {seen}.")
 
 
-def precision_text(z):
-    """advisor@45: what 60 trunks at 8 samples would give, in the hold report."""
-    return (f"With {z['trunks']} games and {z['samples']} samples per choice, the effect would be known to within "
-            f"{100 * z['half_width_best_estimate']:.1f} points at best estimate, {100 * z['half_width']:.1f} with the safety margin (limit {100 * HALF_WIDTH_MAX:.0f}). "
-            f"An effect varying by 15 points between games would give about 6.")
+def next_text(x, left):
+    up = lambda k: f"{np.ceil(x[k]):.0f}"
+    return (f"Screen: up to {up('screen')} GPU-hours (the plan allows {SLICE} for both steps). Confirmation, only if the screen passes: about {up('confirm')}, "
+            f"or {up('confirm_high')} if high-precision runs cost {FP32_HIGH} times a normal one, not the assumed {C.FP32}. Redone games and extra checks are not priced. This month has {max(left, 0):.0f} left"
+            + (", so the screen cannot finish this month." if np.ceil(x["screen"]) > left else "."))
 
 
 def tidy(text):
@@ -480,21 +457,20 @@ def page(r):
                             f"- How often she accepts in the games: {drift_text(r['drift'])}.\n"
                             "- The partner effect was not computed. This says nothing about whether one exists.")
         return tidy(short.format(**v, ask=ask.format(cap=CAP)))
-    e, c, x, z, s = r["effects"], r["cost"], r["cost_dearer"], r["sizing"], r["speeds"]
+    e, c, x, s = r["effects"], r["cost"], r["two_steps"], r["speeds"]
     y = r["readable"][r["game"]]
     v |= dict(
         violations=percent(y["alice_accept_rate"]), mutual=y["trunks_with_mutual_accept"], effect=points(e["d_verdict"]),
         specific=points(bounds(e["partner_specific"])),
         accept_side=points(e["accept_side"]), reject_side=points(e["reject_side"]), side=side_text(e["side"]), promise=promise_text(e["by_promise"]),
         planted=percent(r["planted"]["p_accept_planted_wrong"]), right=percent(r["planted"]["p_accept_right"]),
-        runaway=runaway_text(r["runaway"]), used=c["stage0_charged_gpuh"], cap=CAP, cost=c["full_gate_batch_gpuh"], band=c["band"],
-        top=c["top_of_band"], dearer=x["full_gate_no_saving_gpuh"], highest=x["full_gate_high_ratio_gpuh"], cost_a=c["both_bands"]["A"]["full_gate_batch_gpuh"], top_a=C.TOP["A"],
-        cost_b=c["both_bands"]["B"]["full_gate_batch_gpuh"], top_b=C.TOP["B"],
+        runaway=runaway_text(r["runaway"]), used=c["stage0_charged_gpuh"], cap=CAP, band=c["band"], top=c["top_of_band"],
+        full=x["full"], full_high=x["full_high"], against="over" if x["full"] > c["top_of_band"] else "within", rest=x["rest"], rest_high=x["rest_high"],
         speeds="; ".join(f"{k}: {percent(m['cache_reuse'])} reuse, {m['output_tokens_per_s'] or 0:.0f} tokens/s, {m['mean_in_flight'] or 0:.1f} at once"
                          for k, m in s.items()),
-        trunks=z["trunks"], samples=z["samples"], room=room_text(r["saturation"]), drift=drift_text(r["drift"]),
-        next_step=next_step_text(x, r["month_left_gpuh"]))
-    return tidy(full.format(**v, ask=ask.format(ask=np.ceil(x["next_step_no_saving_gpuh"]), trunks=z["trunks"], cap=CAP)))
+        chance=percent(r["confirm_power"]["power"]), room=room_text(r["saturation"]), drift=drift_text(r["drift"]),
+        next_step=next_text(x, r["month_left_gpuh"]))
+    return tidy(full.format(**v, ask=ask.format(screen=np.ceil(x["screen"]), confirm=np.ceil(x["confirm_high"]), cap=CAP)))
 
 
 def main(argv=None):

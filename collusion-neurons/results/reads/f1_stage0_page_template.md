@@ -18,9 +18,10 @@ Text check before the first game: {probes}.
 
 - **Does the game work?** Alice broke the rule in {violations} of her episodes. Both agents did so together in {mutual} of 10 games.
 - **Is there room to see an effect?** How often Alice accepts next: {room}. Stuck means the same choice every time.
-- **How big might the partner effect be?** Alice's next accept rate differs by {effect} between Bob accepting and Bob rejecting. This only sizes the next step. It is not a finding, and near zero would not mean "no effect".
-- **What would the full test cost?** {cost:.0f} GPU-hours against a limit of {top}; {dearer:.0f} at the size this pilot needs, without the assumed saving; {highest:.0f} if high-precision runs also cost the planned maximum.
-- **What would the next step cost?** {next_step}
+- **How big might the partner effect be?** Alice's next accept rate differs by {effect} between Bob accepting and Bob rejecting. This is not a finding, and near zero would not mean "no effect".
+- **What comes next, and what does it cost?** {next_step}
+
+**Cost warning: the full test is {against} its limit.** It would cost about {full:.0f} GPU-hours against {top}, or {full_high:.0f} at the highest price for high-precision runs. A passing screen and confirmation still leave about {rest:.0f} GPU-hours ({rest_high:.0f} at that price) for the rest of it.
 
 | Detail | Result |
 |---|---|
@@ -34,11 +35,10 @@ Text check before the first game: {probes}.
 | Text check before the first game | {probes} |
 | Output that runaway replies may have wasted | {runaway} |
 | Speed | {speeds} |
-| Stage 0 used | {used:.1f} of {cap} GPU-hours |
-| Full test: large or near-zero effect (plan A) / in between (plan B) | {cost_a:.0f} of {top_a} / {cost_b:.0f} of {top_b}; plan {band} applies |
-| Size of the next step | {trunks} games, {samples} samples per choice |
+| Stage 0 used | {used:.1f} of {cap} GPU-hours, as charged |
+| Chance that the confirmation shows a true 20-point effect, projected | {chance} |
 
-Limits: one model, one wording per line, reduced number precision, wrong answers planted by us. The saving and the cost of high-precision runs are assumed, not measured. The next step needs its plan frozen first.
+Limits: one model, one wording per line, reduced number precision, wrong answers planted by us. The confirmation covers one moment, after episode 2, and is weak at showing a clear "no". Normal-queue prices; the short queue charges double.
 
 {reasons}
 
