@@ -151,3 +151,14 @@ def test_where_errors(tmp_path):
     assert not rc.check(p, None, {"task": {"9"}})[0]
     with pytest.raises(SystemExit):
         rc.main([p, "--where", "task"])
+
+
+def test_loads_only_declared_columns(tmp_path):
+    r = [dict(x, secret="S") for x in rows(2, 2)]
+    p = write(str(tmp_path), r, G)
+    got, cols = rc.load_rows(p, rc.needed(G))
+    assert "secret" in cols and all("secret" not in x for x in got)
+    jp = os.path.join(str(tmp_path), "d.jsonl")
+    open(jp, "w").write("".join(json.dumps(x) + "\n" for x in r))
+    got, cols = rc.load_rows(jp, ["task"])
+    assert "secret" in cols and got[0] == {"task": "0"}

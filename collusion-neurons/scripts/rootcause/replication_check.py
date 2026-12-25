@@ -23,13 +23,25 @@ import argparse, csv, json, os, sys
 DATA_EXT = (".csv", ".jsonl")
 
 
-def load_rows(path):
+def load_rows(path, keep):
+    """Rows holding only the columns in `keep` (blinding: nothing else is kept),
+    and the set of column names the file has."""
+    keep, rows, cols = set(keep), [], set()
     if path.endswith(".jsonl"):
         with open(path) as f:
-            return [json.loads(l) for l in f if l.strip()]
+            for l in f:
+                if l.strip():
+                    d = json.loads(l)
+                    cols.update(d)
+                    rows.append({k: d[k] for k in keep if k in d})
+        return rows, cols
     csv.field_size_limit(sys.maxsize)
     with open(path, newline="") as f:
-        return list(csv.DictReader(f))
+        rd = csv.DictReader(f)
+        cols.update(rd.fieldnames or [])
+        for r in rd:
+            rows.append({k: r[k] for k in keep if k in r})
+    return rows, cols
 
 
 def side_path(path):
@@ -54,9 +66,12 @@ def _v(r, c):
     return "" if v is None else str(v)
 
 
-def counts(rows, decl):
-    cols = set().union(*(r.keys() for r in rows)) if rows else set()
-    need = list(decl["prompt_cols"]) + [decl["unit_col"]] + ([decl["reply_col"]] if decl.get("reply_col") else [])
+def needed(decl):
+    return list(decl["prompt_cols"]) + [decl["unit_col"]] + ([decl["reply_col"]] if decl.get("reply_col") else [])
+
+
+def counts(rows, decl, cols):
+    need = needed(decl)
     missing = [c for c in need if c not in cols]
     if missing:
         return None, f"columns not in data: {', '.join(missing)}"
@@ -84,9 +99,8 @@ def check(path, claim_n=None, where=None):
     decl, err = load_decl(path)
     if err:
         return False, [f"FAIL {name}: {err}"]
-    rows = load_rows(path)
+    rows, cols = load_rows(path, needed(decl) + list(where or {}))
     if where:
-        cols = set().union(*(r.keys() for r in rows)) if rows else set()
         bad = [k for k in where if k not in cols]
         if bad:
             return False, [f"FAIL {name}: --where columns not in data: {', '.join(bad)}"]
@@ -94,7 +108,7 @@ def check(path, claim_n=None, where=None):
         name += " [" + "; ".join(f"{k} in {sorted(vs)}" for k, vs in sorted(where.items())) + "]"
     if not rows:
         return False, [f"FAIL {name}: no rows"]
-    c, err = counts(rows, decl)
+    c, err = counts(rows, decl, cols)
     if err:
         return False, [f"FAIL {name}: {err}"]
     desc = ", ".join(f"{k} {v}" for k, v in c.items())
