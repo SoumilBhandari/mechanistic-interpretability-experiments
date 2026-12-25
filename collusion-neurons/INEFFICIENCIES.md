@@ -2,6 +2,16 @@
 
 Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them systematically. One entry per day, with the newest on top. Each item gives what it cost, its root cause, a systematic fix, and an owner.
 
+## 2026-12-24/25: disk full, false leads, design loops
+
+| # | What happened | Cost | Root cause | Systematic fix | Owner |
+|---|---|---|---|---|---|
+| F1 | The Mac disk filled to 0; the runner crashed mid-save and 4 scouts stalled; no command can run | All local work stopped, hours | The page tests created planted folders and never deleted them (697 folders, 110 GB), on top of copied model files; the daily low-disk alert didn't stop writers | Tests use per-run temp folders that are always removed; a free-space check before each mutation run and each runner job; the runner refuses to start a job below the floor | Main + root cause |
+| F2 | A partner-reject "lead" in Llama was pseudo-replication: 6,400 rows were 128 prompts from 16 tasks | One false lead, a retest queued then withdrawn, a retraction to Soumil | No game history plus greedy decoding gave copies; game-level CIs; my approval asked about size, not about independence | Every CI names its independent unit and resamples at it; a duplicate-count checker on raw outputs; temperature > 0 for repeats | Root cause (checker), Finding Machine |
+| F3 | The stage-1 design went through ~9 ruling rounds overnight (bands, holds, room rule, log-odds, MH form) | Many advisor rounds; each fix exposed the next flaw | The power simulations used identical rates across arms and games, so failures only appeared on review | Simulations vary rates across arms, games and tasks by default; contrasts are checked in log-odds; one shared sizing calculation | Main (sim defaults), root cause |
+| F4 | Four advisor errors (21–24): an unobservable read-out, a threshold ruled without reading the code, a gap attributed to the wrong cause, a sample size approved without its unit | Rework and two corrections to Soumil | Ruling from summaries, not from the code or the null arm | Before any ruling on a number: open the cited code line, read the no-treatment arm, name the independent unit | Advisor |
+| F5 | Scout leads repeatedly dissolved (RE token, mutual-approval framing, batching, pseudo-replication) | ~6 Mac scout rounds for zero surviving partner leads | Controls matched words, not framing or lexical overlap; post-hoc picks | Halve every scout estimate; one factor per retest; controls must match framing and avoid shared tokens with the answer | Finding Machine |
+
 ## 2026-12-23 (evening): late findings, queue choice, privacy cleanup
 
 | # | What happened | Cost | Root cause | Systematic fix | Owner |

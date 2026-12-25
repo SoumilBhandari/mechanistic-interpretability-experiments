@@ -183,3 +183,4 @@ Each was cheap to find early and expensive to find late. So:
 5. **A weekly retrospective** (with root cause and Researcher): what we stopped doing, which loop failed to shrink its error class, the recall trend, prediction calibration. One page, with decisions, not a narrative.
 
 6. **Pre-submission audit.** Nothing is marked ready to submit until a full-text novelty audit dated after the last content change says its contribution survives.
+7. **Before ruling on any number:** open the code line it comes from, read the no-treatment arm, and name the independent unit behind its n. (Errors 21–24.)
