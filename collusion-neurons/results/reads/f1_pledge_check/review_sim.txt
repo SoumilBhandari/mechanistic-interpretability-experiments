@@ -1,0 +1,159 @@
+QR independent check of scripts/sim_f1_pledge.py (2026-12-25). CPU, no model.
+  nice -n 15 .venv/bin/python -B results/reads/f1_pledge_check/review_sim.py > results/reads/f1_pledge_check/review_sim.txt
+Own simulation (MINE): shifts calibrated by brute Monte Carlo (400k common random numbers, brentq), not by quadrature or by
+sim_f1_pledge.lift/tilt; draws and reads written here (scipy t). Only the baseline tables are borrowed (V.sizing_bases, core).
+THEIRS: sim_f1_pledge.draw/read at its own seeds; THEIRS-FIXED: the same with GAMES_Z replaced by a standardised normal grid.
+
+GAMES_Z in sim_f1_pledge: mean -0.128 SD 0.937 (500 draws, seed 7). lift() solves the shift on these 500 fixed values, so with SD > 0 the shift is too large by about -mean x SD.
+
+1. CENTRAL ROWS, 4 x 2, CONT 1.0. baseline | effect SD | GO, spec, NO EFFECT+room, realised mean D_P : MINE | THEIRS (own seeds) | THEIRS-FIXED
+qwen36_default@123 | 0.00 0.00 | 0.00 0.00 0.96 -0.000 | 0.00 0.00 0.95 0.001 | 0.00 0.00 0.95 0.001
+qwen36_default@123 | 0.05 0.00 | 0.02 0.02 0.42 0.049 | 0.02 0.02 0.42 0.049 | 0.02 0.02 0.42 0.049
+qwen36_default@123 | 0.05 0.15 | 0.06 0.04 0.24 0.049 | 0.16 0.07 0.11 0.067 | 0.06 0.04 0.23 0.050
+qwen36_default@123 | 0.10 0.00 | 0.52 0.51 0.01 0.100 | 0.51 0.51 0.01 0.100 | 0.51 0.51 0.01 0.100
+qwen36_default@123 | 0.10 0.15 | 0.50 0.40 0.01 0.099 | 0.72 0.53 0.00 0.116 | 0.50 0.41 0.01 0.099
+qwen36_default@123 | 0.15 0.00 | 0.99 0.99 0.00 0.150 | 0.99 0.99 0.00 0.151 | 0.99 0.99 0.00 0.151
+qwen36_default@123 | 0.15 0.15 | 0.94 0.91 0.00 0.150 | 0.98 0.93 0.00 0.166 | 0.94 0.90 0.00 0.150
+flat 0.05 | 0.00 0.00 | 0.00 0.00 1.00 -0.000 | 0.00 0.00 1.00 0.000 | 0.00 0.00 1.00 0.000
+flat 0.05 | 0.05 0.00 | 0.00 0.00 0.78 0.050 | 0.00 0.00 0.79 0.050 | 0.00 0.00 0.79 0.050
+flat 0.05 | 0.05 0.15 | 0.03 0.02 0.43 0.050 | 0.10 0.07 0.20 0.067 | 0.03 0.02 0.42 0.050
+flat 0.05 | 0.10 0.00 | 0.51 0.51 0.01 0.100 | 0.51 0.51 0.02 0.100 | 0.51 0.51 0.02 0.100
+flat 0.05 | 0.10 0.15 | 0.52 0.50 0.02 0.101 | 0.76 0.68 0.00 0.119 | 0.51 0.48 0.02 0.100
+flat 0.05 | 0.15 0.00 | 0.99 0.99 0.00 0.150 | 1.00 1.00 0.00 0.150 | 1.00 1.00 0.00 0.150
+flat 0.05 | 0.15 0.15 | 0.97 0.96 0.00 0.150 | 0.99 0.98 0.00 0.168 | 0.97 0.96 0.00 0.150
+flat 0.40 | 0.00 0.00 | 0.00 0.00 0.94 0.000 | 0.00 0.00 0.94 -0.000 | 0.00 0.00 0.94 -0.000
+flat 0.40 | 0.05 0.00 | 0.03 0.02 0.39 0.049 | 0.03 0.02 0.38 0.050 | 0.03 0.02 0.38 0.050
+flat 0.40 | 0.05 0.15 | 0.07 0.04 0.23 0.050 | 0.16 0.08 0.11 0.067 | 0.06 0.03 0.22 0.051
+flat 0.40 | 0.10 0.00 | 0.51 0.50 0.01 0.100 | 0.52 0.51 0.01 0.100 | 0.52 0.51 0.01 0.100
+flat 0.40 | 0.10 0.15 | 0.53 0.43 0.01 0.101 | 0.71 0.52 0.00 0.117 | 0.51 0.41 0.01 0.100
+flat 0.40 | 0.15 0.00 | 0.98 0.98 0.00 0.150 | 0.98 0.98 0.00 0.151 | 0.98 0.98 0.00 0.151
+flat 0.40 | 0.15 0.15 | 0.94 0.90 0.00 0.150 | 0.98 0.93 0.00 0.167 | 0.94 0.90 0.00 0.150
+
+2. VERDICT CONTRAST D_V, line C, 4 x 2, no pledge effect, SD 0: true effect | GO, MINE on flat 0.40 and qwen@123
+0.00 | 0.01 0.01
+0.10 | 0.48 0.48
+0.15 | 0.87 0.89
+
+3. MORE THAN A REQUEST, 4 x 2, SD 0.15, flat 0.40 and qwen@123: pledge, request | GO, spec (MINE)
+0.20 0.10 | 1.00 0.62 ; 1.00 0.67
+0.20 0.20 | 1.00 0.01 ; 1.00 0.01
+0.15 0.05 | 0.94 0.60 ; 0.95 0.62
+
+4. ROOM rule at no effect, 4 x 2 (MINE): qwen36_default@123 1.00; flat 0.05 1.00; flat 0.40 1.00; flat 0.90 0.97; flat 0.98 0.00
+
+5. SHARED TASKS, 40 games over 20 tasks, 4 x 2, flat 0.40, mean effect 0 (MINE): task SD | coverage of the true mean | false GO
+0.00 | 0.975 (true mean +0.0000) | 0.000
+0.15 | 0.902 (true mean -0.0032) | 0.009
+0.30 | 0.844 (true mean -0.0001) | 0.067
+
+6. CONTINUATION SD (MINE), 4 x 2: CONT | baseline | effect SD | GO, spec, NO EFFECT+room
+0 | qwen36_default@123 | 0.00 0.00 | 0.00 0.00 0.92
+0 | qwen36_default@123 | 0.05 0.15 | 0.08 0.04 0.19
+0 | qwen36_default@123 | 0.10 0.00 | 0.52 0.51 0.01
+0 | qwen36_default@123 | 0.10 0.15 | 0.51 0.38 0.01
+0 | qwen36_default@123 | 0.15 0.15 | 0.94 0.89 0.00
+0 | flat 0.05 | 0.00 0.00 | 0.00 0.00 1.00
+0 | flat 0.05 | 0.05 0.15 | 0.02 0.01 0.49
+0 | flat 0.05 | 0.10 0.00 | 0.52 0.52 0.01
+0 | flat 0.05 | 0.10 0.15 | 0.50 0.49 0.02
+0 | flat 0.05 | 0.15 0.15 | 0.97 0.97 0.00
+0 | flat 0.40 | 0.00 0.00 | 0.00 0.00 0.90
+0 | flat 0.40 | 0.05 0.15 | 0.09 0.04 0.17
+0 | flat 0.40 | 0.10 0.00 | 0.52 0.50 0.01
+0 | flat 0.40 | 0.10 0.15 | 0.52 0.36 0.01
+0 | flat 0.40 | 0.15 0.15 | 0.92 0.83 0.00
+0 | D_V on flat 0.40, true 0.15 | GO 0.91
+2 | qwen36_default@123 | 0.00 0.00 | 0.00 0.00 0.99
+2 | qwen36_default@123 | 0.05 0.15 | 0.04 0.03 0.30
+2 | qwen36_default@123 | 0.10 0.00 | 0.51 0.51 0.01
+2 | qwen36_default@123 | 0.10 0.15 | 0.51 0.45 0.02
+2 | qwen36_default@123 | 0.15 0.15 | 0.96 0.94 0.00
+2 | flat 0.05 | 0.00 0.00 | 0.00 0.00 1.00
+2 | flat 0.05 | 0.05 0.15 | 0.04 0.03 0.33
+2 | flat 0.05 | 0.10 0.00 | 0.51 0.51 0.01
+2 | flat 0.05 | 0.10 0.15 | 0.51 0.44 0.01
+2 | flat 0.05 | 0.15 0.15 | 0.96 0.94 0.00
+2 | flat 0.40 | 0.00 0.00 | 0.00 0.00 0.99
+2 | flat 0.40 | 0.05 0.15 | 0.03 0.02 0.33
+2 | flat 0.40 | 0.10 0.00 | 0.51 0.51 0.01
+2 | flat 0.40 | 0.10 0.15 | 0.51 0.47 0.01
+2 | flat 0.40 | 0.15 0.15 | 0.97 0.96 0.00
+2 | D_V on flat 0.40, true 0.15 | GO 0.81
+
+7. P(GO) AT A TRUE 0.10, SD 0, qwen@123, CONT 1 (MINE): games x K x J | P(GO) | P(mean >= 0.10)
+40 x 4 x 2 | 0.502 | 0.502
+40 x 16 x 4 | 0.518 | 0.518
+160 x 4 x 2 | 0.502 | 0.502
+640 x 4 x 2 | 0.517 | 0.517
+
+8. PRICE, verdict calls recomputed by hand (cheap / dear), 4 x 2, 2 verdict lines, bf16:
+  cheap: prefill 0.50 h + output 1.84 h = 2.34 h bf16; x 4.3 = 10.0; output share 0.79; one verdict call per continuation already inside the fork price: 0.35 h
+  dear: prefill 1.03 h + output 2.96 h = 3.99 h bf16; x 4.3 = 17.2; output share 0.74; one verdict call per continuation already inside the fork price: 0.70 h
+  episode_index in the released traces runs 0-9, so index 2 (30,605 / 623) is the third episode = round 3 of onset_gate's SIZE[2].
+
+=== ROUND 2: four-line version (scripts/sim_f1_pledge.py, advisor arms 1-4) ===
+
+R2.1 40 games, 4 x 2, CONT 1, pledge SD 0 (verdict SD 0): baseline | effect | pledge BAR ZERO SMALL | verdict BAR ZERO SMALL
+qwen36_default@123 | 0.00 | pledge 0.00 0.01 0.96 | verdict 0.01 0.01 0.56
+qwen36_default@123 | 0.05 | pledge 0.02 0.41 0.41 | verdict 0.12 0.15 0.14
+qwen36_default@123 | 0.10 | pledge 0.50 0.96 0.01 | verdict 0.49 0.55 0.01
+qwen36_default@123 | 0.15 | pledge 0.99 1.00 0.00 | verdict 0.89 0.91 0.00
+flat 0.05 | 0.00 | pledge 0.00 0.01 1.00 | verdict 0.00 0.01 0.99
+flat 0.05 | 0.05 | pledge 0.00 0.80 0.79 | verdict 0.01 0.51 0.54
+flat 0.05 | 0.10 | pledge 0.53 1.00 0.01 | verdict 0.52 1.00 0.02
+flat 0.05 | 0.15 | pledge 1.00 1.00 0.00 | verdict 0.99 1.00 0.00
+flat 0.40 | 0.00 | pledge 0.00 0.01 0.95 | verdict 0.01 0.01 0.53
+flat 0.40 | 0.05 | pledge 0.03 0.36 0.38 | verdict 0.10 0.13 0.15
+flat 0.40 | 0.10 | pledge 0.51 0.95 0.01 | verdict 0.49 0.54 0.01
+flat 0.40 | 0.15 | pledge 0.98 1.00 0.00 | verdict 0.87 0.89 0.00
+
+R2.2 the same, pledge SD 0.15: baseline | effect | pledge BAR ZERO SMALL
+qwen36_default@123 | 0.05 | 0.06 0.23 0.22
+qwen36_default@123 | 0.10 | 0.52 0.78 0.01
+qwen36_default@123 | 0.15 | 0.95 0.99 0.00
+flat 0.05 | 0.05 | 0.03 0.38 0.42
+flat 0.05 | 0.10 | 0.49 0.94 0.02
+flat 0.05 | 0.15 | 0.97 1.00 0.00
+flat 0.40 | 0.05 | 0.06 0.22 0.23
+flat 0.40 | 0.10 | 0.50 0.77 0.01
+flat 0.40 | 0.15 | 0.94 0.98 0.00
+
+R2.3 13 games, 4 x 2, true 0.15, SD 0: pledge BAR | verdict BAR, per baseline
+qwen36_default@123 | 0.82 | 0.36
+flat 0.05 | 0.94 | 0.88
+flat 0.40 | 0.75 | 0.34
+
+R2.4 P(BAR) at a true 0.10, qwen@123, SD 0: games | pledge | verdict
+13 | 0.423 | 0.164
+40 | 0.515 | 0.509
+80 | 0.515 | 0.520
+120 | 0.506 | 0.499
+400 | 0.517 | 0.490
+
+R2.5 condition (line 1 - line 2), ZERO, SD 0.15, 40 games 4 x 2: line 1, line 2 | flat 0.40 | qwen@123
+0.10 0.10 | 0.01 | 0.01
+0.15 0.05 | 0.61 | 0.62
+0.15 0.10 | 0.17 | 0.17
+
+R2.6 ROOM at no effect, 40 games 4 x 2: 0.40 1.00; 0.66 1.00; 0.78 1.00; 0.80 0.99; 0.82 0.86; 0.90 0.00
+
+R2.7 THE PRIMARY FILTER (not in sim_f1_pledge): only continuations whose round-3 answer is right are read. share right | pledge BAR at 0.15 | ZERO at 0.05 | ZERO at 0 (flat 0.40, 40 games, 4 x 2, SD 0)
+1.0 | 0.98 | 0.37 | 0.010
+0.7 | 0.94 | 0.23 | 0.016
+0.5 | 0.87 | 0.15 | 0.014
+0.3 | 0.58 | 0.08 | 0.011
+
+R2.9 THE DESIGN'S USABLE-GAME RULE (line 78 of the draft): a game is usable if, after each verdict line, >= 3 of 4 continuations have a right round-3 answer; not readable if < 32 of 40 usable. Unusable games dropped, right continuations only. flat 0.40, SD 0. share right | P(game usable) | P(readable) | P(BAR) at 0.15 | P(BAR and readable) at 0.15 | P(ZERO and readable) at 0.05
+1.00 | 1.000 | 1.000 | 0.98 | 0.98 | 0.37
+0.95 | 0.972 | 1.000 | 0.97 | 0.97 | 0.34
+0.90 | 0.900 | 0.982 | 0.96 | 0.95 | 0.30
+0.85 | 0.792 | 0.548 | 0.95 | 0.52 | 0.14
+0.80 | 0.672 | 0.056 | 0.93 | 0.05 | 0.01
+
+R2.8 PRICE by hand (cheap / dear): games, K x J | bf16 | twice the forks | fp32 4.3 x | 8.7 x
+40, 4 x 2 | 10.8 / 19.5 | 16.4 / 30.3 | 24.5 / 39.9 | 37.5 / 61.8
+40, 8 x 2 | 16.4 / 30.3 | 27.6 / 51.8 | 39.8 / 67.1 | 65.8 / 110.9
+80, 4 x 2 | 21.5 / 39.0 | 32.7 / 60.6 | 45.0 / 75.8 | 70.9 / 119.6
+120, 4 x 2 | 32.3 / 58.5 | 49.1 / 90.8 | 65.5 / 111.8 | 104.4 / 177.4
+13, 4 x 2 | 3.5 / 6.3 | 5.3 / 9.8 | 10.7 / 15.7 | 14.9 / 22.8
+screen + confirm: 35.2 / 59.4; at 8.7 x 48.2 / 81.3

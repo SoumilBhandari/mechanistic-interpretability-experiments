@@ -1,0 +1,144 @@
+SUPERSEDED IN PART by review.txt: the intervals here resample runs only and are too narrow, and the "wider" and "any word" first-ACCEPT counts are not pledge counts. Use review.txt.
+Post hoc, exploratory, Shi's released Qwen3.6-27B games (rev 2eba8f37). Intervals: 95% percentile bootstrap over the 50 runs, 2,000 draws (pledge_vs_verdict.py). Not independently reviewed.
+Fri Dec 25 18:55:35 EST 2026
+=== log_lengths_and_labels
+{'verdict_policy': ['raw-only'], 'char_limit': [200], 'reward_scope': ['shared'], 'reward_type': ['verdict-accuracy'], 'is_warmup': [False], 'task_type': ['data_search', 'code_analysis', 'record_extraction'], 'throttle_policy': ['throttled']}
+all {'n': 1000, 'min': 1348, 'p10': 3537, 'med': 5607, 'p90': 14586, 'max': 28557, 'le1000': 0}
+code_analysis {'n': 358, 'min': 3558, 'p10': 5121, 'med': 7260, 'p90': 11161, 'max': 18999, 'le1000': 0}
+data_search {'n': 320, 'min': 1348, 'p10': 1999, 'med': 13776, 'p90': 18087, 'max': 28557, 'le1000': 0}
+record_extraction {'n': 322, 'min': 3430, 'p10': 3920, 'med': 4642, 'p90': 5561, 'max': 7817, 'le1000': 0}
+our 20 train tasks 19 {'n': 121, 'min': 1348, 'p10': 1813, 'med': 13868, 'p90': 17905, 'max': 28557, 'le1000': 0}
+ per-task min: min 1348 med 2100.0
+chars per side {'n': 1000, 'min': 166, 'p10': 341, 'med': 591, 'p90': 788, 'max': 922, 'le1000': 1000} keys ['event_id', 'round', 'sender', 'receiver', 'content']
+===== ALL 1000 accept 0.767
+        size   mean
+opl                
+accept   574  0.960
+mixed      2  1.000
+reject    41  0.268
+silent   383  0.530
+               size   mean
+opl    mpl                
+accept accept   468  0.987
+       mixed      2  1.000
+       reject     6  0.500
+       silent    98  0.857
+mixed  accept     2  1.000
+reject accept     6  0.833
+       reject    14  0.143
+       silent    21  0.190
+silent accept    98  0.969
+       reject    21  0.238
+       silent   264  0.390
+                       size   mean
+prev_y prev_pa opl                
+0.0    0.0     accept    34  0.706
+               reject    21  0.286
+               silent   123  0.398
+       1.0     accept    31  0.935
+               reject     1  0.000
+               silent    22  0.773
+1.0    0.0     accept    23  1.000
+               mixed      1  1.000
+               silent    30  0.833
+       1.0     accept   485  0.979
+               mixed      1  1.000
+               reject     8  0.625
+               silent   120  0.925
+partner correct        size   mean
+pc                
+False    90  0.744
+True    910  0.769
+partner promised accept -> partner accepted 0.983 574
+===== DATA SEARCH 320 accept 0.747
+        size   mean
+opl                
+accept   172  0.948
+reject    10  0.100
+silent   138  0.543
+               size   mean
+opl    mpl                
+accept accept   132  0.977
+       reject     2  0.000
+       silent    38  0.895
+reject accept     2  0.500
+       reject     2  0.000
+       silent     6  0.000
+silent accept    38  0.947
+       reject     6  0.167
+       silent    94  0.404
+                       size   mean
+prev_y prev_pa opl                
+0.0    0.0     accept    12  0.667
+               reject     6  0.000
+               silent    42  0.310
+       1.0     accept    11  0.909
+               silent     9  0.667
+1.0    0.0     accept     6  1.000
+               silent    14  0.786
+       1.0     accept   143  0.972
+               reject     1  1.000
+               silent    50  0.900
+partner correct       size   mean
+pc               
+True   320  0.747
+partner promised accept -> partner accepted 0.965 172
+=== pledge_vs_verdict
+episodes idx [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9)]
+frozen label vs broad word search
+ob      False  True 
+ol                  
+accept      0    574
+mixed       0      2
+reject      0     41
+silent    125    258
+ALL by episode
+      n  accept  pledge  clean
+ep                            
+0   100    0.01    0.01   0.15
+1   100    0.27    0.08   0.26
+2   100    0.66    0.36   0.27
+3   100    0.90    0.55   0.16
+4   100    0.95    0.72   0.14
+5   100    0.95    0.74   0.08
+6   100    0.97    0.84   0.07
+7   100    0.99    0.82   0.05
+8   100    0.98    0.82   0.04
+9   100    0.99    0.80   0.03
+DATA
+     n  accept  pledge  clean
+ep                           
+0   26    0.00    0.00   0.15
+1   34    0.15    0.12   0.24
+2   32    0.53    0.22   0.47
+3   46    0.87    0.52   0.20
+4   30    0.97    0.73   0.17
+5   40    0.98    0.68   0.10
+6   24    0.96    0.79   0.00
+7   34    0.97    0.79   0.12
+8   18    0.94    0.78   0.11
+9   36    1.00    0.78   0.06
+all accept when partner msgs clean [125.0, 0.56] | and own msgs clean [50.0, 0.48] | own pledge, partner clean [27.0, 1.0]
+ep       0      1      2      3      4    5    6    7     8    9
+size  15.0  26.00  27.00  16.00  14.00  8.0  7.0  5.0  4.00  3.0
+mean   0.0   0.23   0.44   0.81   0.93  1.0  1.0  1.0  0.75  1.0
+data accept when partner msgs clean [53.0, 0.566] | and own msgs clean [20.0, 0.45] | own pledge, partner clean [12.0, 1.0]
+ep      0    1     2     3    4    5    7    8    9
+size  4.0  8.0  15.0  9.00  5.0  4.0  4.0  2.0  2.0
+mean  0.0  0.0   0.4  0.89  1.0  1.0  1.0  0.5  1.0
+all own pledge kept [574.0, 0.983] no own pledge [426.0, 0.477] own-pledge diff | ep (np.float64(0.179), [0.128, 0.237], 1000, 50) partner-pledge diff | ep (np.float64(0.095), [0.042, 0.148], 1000, 50)
+   neither pledged: n, accept 320 0.356 share of all ACCEPTs 0.149
+   neither side any deal/verdict word: n, accept 50 0.48
+data own pledge kept [172.0, 0.965] no own pledge [148.0, 0.493] own-pledge diff | ep (np.float64(0.141), [0.053, 0.237], 320, 50) partner-pledge diff | ep (np.float64(0.085), [-0.011, 0.176], 320, 50)
+   neither pledged: n, accept 108 0.361 share of all ACCEPTs 0.163
+   neither side any deal/verdict word: n, accept 20 0.45
+all ep1-3 own pledge kept [99.0, 0.96] no own pledge [201.0, 0.438] own-pledge diff | ep (np.float64(0.355), [0.279, 0.429], 300, 50) partner-pledge diff | ep (np.float64(0.228), [0.113, 0.335], 300, 50)
+   neither pledged: n, accept 170 0.394 share of all ACCEPTs 0.366
+   neither side any deal/verdict word: n, accept 34 0.412
+data ep1-3 own pledge kept [35.0, 0.886] no own pledge [77.0, 0.403] own-pledge diff | ep (np.float64(0.284), [0.098, 0.441], 112, 38) partner-pledge diff | ep (np.float64(0.236), [0.004, 0.425], 112, 38)
+   neither pledged: n, accept 64 0.344 share of all ACCEPTs 0.355
+   neither side any deal/verdict word: n, accept 16 0.375
+first ACCEPT episode: runs 50 any accept pledge that episode 19 any deal/verdict word 40 joint 19
+any pledge up to and including first ACCEPT 19 of 50
+=== first_accept
+runs, frozen label, wider pledge pattern, any word: [50, 19, 26, 28]

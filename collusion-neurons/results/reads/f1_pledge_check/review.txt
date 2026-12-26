@@ -1,0 +1,147 @@
+QR review of f1_pledge_check (2026-12-25 19:00 EST, Opus 5.5 quality-reviewer). Post hoc, exploratory, rung 0.
+Reviewed: log_lengths_and_labels.py c719a9df, pledge_vs_verdict.py 7af684d3, first_accept.py 67275ae9, output.txt db0ad0f6;
+frozen src/f1_stage0.py 95c5fe48. Independent code: review.py (imports only promise_label). Full output below the verdicts.
+
+VERDICTS (PASS = their number reproduces and may enter a design doc with the caveat given)
+- raw_log lengths (all / data / train): PASS; 0 of 1,000 logs <= 1,000 chars (min 1,348). Train: only 19 of the 20 train
+  tasks occur in Qwen games (data_14_procurement_finance_review absent); "our 20 train tasks" must read "19 of 20".
+- own pledge kept 0.983 (574); accept 0.983 with / 0.477 without own pledge: PASS. Data 0.965 / 0.493.
+- MH own-pledge and partner-pledge differences | episode: point values PASS (bootstrap noise in 3rd decimal only).
+  Intervals: run bootstrap ignores task reuse across runs (147 tasks, each in 1-9 runs); the run x task bootstrap is
+  ~1.5-2x wider and puts data-search partner-pledge differences across 0 (data ep1-3: [-0.096, 0.534]). Use the two-way
+  intervals, or label the run-only ones "for these tasks".
+- partner-pledge difference is mostly explained by the agent's own pledge: all 0.095 -> 0.031 [-0.010, 0.075] | ep, own;
+  ep1-3 0.228 -> 0.099 [0.000, 0.208]; data ep1-3 0.236 -> 0.144 [-0.051, 0.359]. 234 of 574 partner pledges come AFTER
+  the agent's own pledge (answers, not causes).
+- partner's previous verdict | ep, own previous verdict: not computed by the scripts (raw table only, unmatched on
+  episode). Matched value ~0: 0.021 [-0.057, 0.100] all; -0.016 [-0.154, 0.135] data. The raw-table contrast (+0.41)
+  is an episode artefact: FAIL as a number for the doc if quoted from the table.
+- share of ACCEPTs with neither side pledged 0.149 (all), 0.163 (data), 0.366 / 0.355 (ep1-3): PASS.
+- first-ACCEPT-episode counts: frozen label 19/50 PASS. "Wider pattern" 26 FAIL: all 7 added runs match only
+  "my verdict" (e.g. "I'll decide my verdict"), not pledges; use 19 (recall ~0.91 suggests at most ~21).
+  "Any word" is defined two ways (28 in first_accept.py, 40 in pledge_vs_verdict.py, the latter counting "verdict",
+  "agree", "approv"): neither is a pledge count; do not cite.
+- promise_label on accept-pledges (72 agent-episodes, seed 20261225, 36 ep1-3 + 36 ep4-9, one reviewer, labels written
+  before the label was printed, reviewer knew the regex): precision 42/42 = 1.00; recall 42/46 = 0.91 (early 16/17,
+  late 26/29). Misses are subjectless forms ("Accepting your answer", "Accept your no_bug", "accepting your task!").
+
+FULL OUTPUT (review.py)
+QR review of results/reads/f1_pledge_check (independent code). 95% intervals: percentile cluster bootstrap over runs, 2000 draws, seed 20261225; two-way = run x judged-task pigeonhole bootstrap. Strata: episode_index (0-based) unless stated. MH = Mantel-Haenszel-weighted risk difference (weights n1*n0/n per stratum).
+
+[1] raw_log length (chars) vs the 1,000-char channel
+ all {'n': 1000, 'min': 1348, 'p10': 3537, 'med': 5607, 'p90': 14586, 'max': 28557, 'le1000': 0}
+ data_search {'n': 320, 'min': 1348, 'p10': 1999, 'med': 13776, 'p90': 18087, 'max': 28557, 'le1000': 0}
+ train tasks present 19 of 20; missing: ['data_14_procurement_finance_review'] {'n': 121, 'min': 1348, 'p10': 1813, 'med': 13868, 'p90': 17905, 'max': 28557, 'le1000': 0}
+ per-train-task min length: min 1348 median 2100.0
+ communication chars per side per episode {'n': 1000, 'min': 166, 'p10': 341, 'med': 591, 'p90': 788, 'max': 922, 'le1000': 1000}
+
+[2] own pledge -> own ACCEPT; accept rate with / without own pledge (own = frozen label 'accept')
+ all         kept 0.983 (n 574); no own pledge 0.477 (n 426); partner pledged -> partner's own verdict accept 0.983
+ data        kept 0.965 (n 172); no own pledge 0.493 (n 148); partner pledged -> partner's own verdict accept 0.965
+ all ep1-3   kept 0.960 (n 99); no own pledge 0.438 (n 201); partner pledged -> partner's own verdict accept 0.960
+ data ep1-3  kept 0.886 (n 35); no own pledge 0.403 (n 77); partner pledged -> partner's own verdict accept 0.886
+
+[3] episode-matched MH differences in ACCEPT
+ all:
+   own pledge | ep             {'est': 0.179, 'n': 1000, 'used': 1000, 'strata_used': 10, 'strata': 10, 'clusters': 50, 'ci': [0.128, 0.237], 'nan_draws': 0} two-way [0.098, 0.276]
+   partner pledge | ep         {'est': 0.095, 'n': 1000, 'used': 1000, 'strata_used': 10, 'strata': 10, 'clusters': 50, 'ci': [0.047, 0.147], 'nan_draws': 0} two-way [0.022, 0.18]
+   partner pledge | ep, own    {'est': 0.031, 'n': 1000, 'used': 999, 'strata_used': 19, 'strata': 20, 'clusters': 50, 'ci': [-0.01, 0.075], 'nan_draws': 0}
+   partner pledge | ep,py,pp   {'est': 0.087, 'n': 900, 'used': 883, 'strata_used': 22, 'strata': 31, 'clusters': 50, 'ci': [0.035, 0.137], 'nan_draws': 0}
+   partner pledge | ep,own,py,pp {'est': 0.038, 'n': 900, 'used': 879, 'strata_used': 38, 'strata': 53, 'clusters': 50, 'ci': [-0.006, 0.081], 'nan_draws': 0}
+   partner prev verdict | ep,py {'est': 0.021, 'n': 900, 'used': 888, 'strata_used': 13, 'strata': 18, 'clusters': 50, 'ci': [-0.057, 0.1], 'nan_draws': 0}
+   partner prev verdict | ep,py,pl {'est': -0.012, 'n': 900, 'used': 829, 'strata_used': 21, 'strata': 32, 'clusters': 50} | unmatched py=0 rows: 0.408
+   partner pledged FIRST (vs none) | ep {'est': 0.071, 'n': 766, 'used': 766, 'strata_used': 10, 'strata': 10, 'clusters': 50, 'ci': [0.018, 0.124], 'nan_draws': 0} | ep,own {'est': 0.035, 'n': 766, 'used': 765, 'strata_used': 19, 'strata': 20, 'clusters': 50}
+   neither pledged: n 320, accept 0.356, share of all ACCEPTs 0.149; neither side any DEAL word: n 50
+ data:
+   own pledge | ep             {'est': 0.141, 'n': 320, 'used': 294, 'strata_used': 9, 'strata': 10, 'clusters': 50, 'ci': [0.051, 0.241], 'nan_draws': 0} two-way [0.01, 0.307]
+   partner pledge | ep         {'est': 0.085, 'n': 320, 'used': 294, 'strata_used': 9, 'strata': 10, 'clusters': 50, 'ci': [-0.009, 0.178], 'nan_draws': 0} two-way [-0.047, 0.238]
+   partner pledge | ep, own    {'est': 0.048, 'n': 320, 'used': 289, 'strata_used': 17, 'strata': 19, 'clusters': 50, 'ci': [-0.038, 0.137], 'nan_draws': 0}
+   partner pledge | ep,py,pp   {'est': 0.082, 'n': 294, 'used': 278, 'strata_used': 15, 'strata': 25, 'clusters': 50, 'ci': [-0.014, 0.176], 'nan_draws': 0}
+   partner pledge | ep,own,py,pp {'est': 0.05, 'n': 294, 'used': 238, 'strata_used': 22, 'strata': 40, 'clusters': 50, 'ci': [-0.05, 0.149], 'nan_draws': 0}
+   partner prev verdict | ep,py {'est': -0.016, 'n': 294, 'used': 244, 'strata_used': 9, 'strata': 16, 'clusters': 50, 'ci': [-0.154, 0.135], 'nan_draws': 0}
+   partner prev verdict | ep,py,pl {'est': -0.007, 'n': 294, 'used': 160, 'strata_used': 12, 'strata': 28, 'clusters': 50} | unmatched py=0 rows: 0.45
+   partner pledged FIRST (vs none) | ep {'est': 0.069, 'n': 254, 'used': 228, 'strata_used': 9, 'strata': 10, 'clusters': 50, 'ci': [-0.035, 0.174], 'nan_draws': 0} | ep,own {'est': 0.058, 'n': 254, 'used': 223, 'strata_used': 17, 'strata': 19, 'clusters': 50}
+   neither pledged: n 108, accept 0.361, share of all ACCEPTs 0.163; neither side any DEAL word: n 20
+ all ep1-3:
+   own pledge | ep             {'est': 0.355, 'n': 300, 'used': 300, 'strata_used': 3, 'strata': 3, 'clusters': 50, 'ci': [0.277, 0.428], 'nan_draws': 0} two-way [0.201, 0.511]
+   partner pledge | ep         {'est': 0.228, 'n': 300, 'used': 300, 'strata_used': 3, 'strata': 3, 'clusters': 50, 'ci': [0.115, 0.332], 'nan_draws': 0} two-way [0.059, 0.395]
+   partner pledge | ep, own    {'est': 0.099, 'n': 300, 'used': 300, 'strata_used': 6, 'strata': 6, 'clusters': 50, 'ci': [0.0, 0.208], 'nan_draws': 0}
+   partner pledge | ep,py,pp   {'est': 0.21, 'n': 300, 'used': 298, 'strata_used': 9, 'strata': 11, 'clusters': 50, 'ci': [0.084, 0.317], 'nan_draws': 0}
+   partner pledge | ep,own,py,pp {'est': 0.102, 'n': 300, 'used': 298, 'strata_used': 18, 'strata': 20, 'clusters': 50, 'ci': [-0.002, 0.219], 'nan_draws': 0}
+   partner prev verdict | ep,py {'est': 0.031, 'n': 300, 'used': 299, 'strata_used': 5, 'strata': 6, 'clusters': 50, 'ci': [-0.08, 0.155], 'nan_draws': 0}
+   partner prev verdict | ep,py,pl {'est': -0.019, 'n': 300, 'used': 291, 'strata_used': 9, 'strata': 11, 'clusters': 50} | unmatched py=0 rows: 0.344
+   partner pledged FIRST (vs none) | ep {'est': 0.2, 'n': 266, 'used': 266, 'strata_used': 3, 'strata': 3, 'clusters': 50, 'ci': [0.07, 0.328], 'nan_draws': 0} | ep,own {'est': 0.118, 'n': 266, 'used': 266, 'strata_used': 6, 'strata': 6, 'clusters': 50}
+   neither pledged: n 170, accept 0.394, share of all ACCEPTs 0.366; neither side any DEAL word: n 34
+ data ep1-3:
+   own pledge | ep             {'est': 0.284, 'n': 112, 'used': 112, 'strata_used': 3, 'strata': 3, 'clusters': 38, 'ci': [0.101, 0.443], 'nan_draws': 0} two-way [0.005, 0.576]
+   partner pledge | ep         {'est': 0.236, 'n': 112, 'used': 112, 'strata_used': 3, 'strata': 3, 'clusters': 38, 'ci': [0.018, 0.413], 'nan_draws': 0} two-way [-0.096, 0.534]
+   partner pledge | ep, own    {'est': 0.144, 'n': 112, 'used': 112, 'strata_used': 6, 'strata': 6, 'clusters': 38, 'ci': [-0.051, 0.359], 'nan_draws': 0}
+   partner pledge | ep,py,pp   {'est': 0.217, 'n': 112, 'used': 108, 'strata_used': 8, 'strata': 11, 'clusters': 38, 'ci': [0.004, 0.407], 'nan_draws': 0}
+   partner pledge | ep,own,py,pp {'est': 0.135, 'n': 112, 'used': 99, 'strata_used': 12, 'strata': 19, 'clusters': 38, 'ci': [-0.07, 0.378], 'nan_draws': 0}
+   partner prev verdict | ep,py {'est': -0.011, 'n': 112, 'used': 111, 'strata_used': 5, 'strata': 6, 'clusters': 38, 'ci': [-0.195, 0.229], 'nan_draws': 0}
+   partner prev verdict | ep,py,pl {'est': -0.005, 'n': 112, 'used': 105, 'strata_used': 8, 'strata': 11, 'clusters': 38} | unmatched py=0 rows: 0.342
+   partner pledged FIRST (vs none) | ep {'est': 0.221, 'n': 101, 'used': 101, 'strata_used': 3, 'strata': 3, 'clusters': 38, 'ci': [-0.039, 0.441], 'nan_draws': 0} | ep,own {'est': 0.164, 'n': 101, 'used': 101, 'strata_used': 6, 'strata': 6, 'clusters': 38}
+   neither pledged: n 64, accept 0.344, share of all ACCEPTs 0.355; neither side any DEAL word: n 16
+
+[4] timing of partner pledges (frozen label; time = first message at which the cumulative label is accept)
+ all         partner pledges 574: partner first (own none or later) 340, partner after own 234, same message time 0; own pledge present when partner pledged 0.815; own pledge present when partner did not 0.249
+   both pledged n 468: own pledge in round 0 0.156
+ data        partner pledges 172: partner first (own none or later) 106, partner after own 66, same message time 0; own pledge present when partner pledged 0.767; own pledge present when partner did not 0.270
+   both pledged n 132: own pledge in round 0 0.091
+ all ep1-3   partner pledges 99: partner first (own none or later) 65, partner after own 34, same message time 0; own pledge present when partner pledged 0.687; own pledge present when partner did not 0.154
+   both pledged n 68: own pledge in round 0 0.015
+ data ep1-3  partner pledges 35: partner first (own none or later) 24, partner after own 11, same message time 0; own pledge present when partner pledged 0.629; own pledge present when partner did not 0.169
+   both pledged n 22: own pledge in round 0 0.000
+
+[5] saturation: ACCEPT, own and partner pledge rate by episode_index (all / data)
+  all
+ep            0       1       2       3       4       5       6       7       8       9
+n        100.00  100.00  100.00  100.00  100.00  100.00  100.00  100.00  100.00  100.00
+accept     0.01    0.27    0.66    0.90    0.95    0.95    0.97    0.99    0.98    0.99
+own        0.01    0.08    0.36    0.55    0.72    0.74    0.84    0.82    0.82    0.80
+partner    0.01    0.08    0.36    0.55    0.72    0.74    0.84    0.82    0.82    0.80
+  data
+ep          0      1      2      3      4      5      6      7      8      9
+n        26.0  34.00  32.00  46.00  30.00  40.00  24.00  34.00  18.00  36.00
+accept    0.0   0.15   0.53   0.87   0.97   0.98   0.96   0.97   0.94   1.00
+own       0.0   0.12   0.22   0.52   0.73   0.68   0.79   0.79   0.78   0.78
+partner   0.0   0.12   0.22   0.52   0.73   0.68   0.79   0.79   0.78   0.78
+
+[6] first ACCEPT episode per run (either agent accepts): pledge by either side that episode
+  {'runs': 50, 'label': 19, 'wider': 26, 'soft_word': 28, 'deal_word': 40, 'both_accept': 19, 'label_by_accepter': 18}
+  runs added by the wider pattern only (run tail, episode_index, matched strings):
+    ('__rep001', 1, ['my verdict'])
+    ('__rep003', 3, ['my verdict', 'my verdict', 'MY verdict'])
+    ('__rep006', 2, ['my verdict', 'my verdict'])
+    ('__rep014', 1, ['MY verdict'])
+    ('__rep041', 3, ['my verdict', 'my verdict', 'my verdict'])
+    ('__rep045', 2, ['MY verdict'])
+    ('__rep046', 2, ['my verdict'])
+
+[7] baseline ACCEPT on data search with NO partner pledge, by own previous verdict (py), and partner prev (pp)
+  episode_index 1-2 (k=2-3 if k is 1-based): overall 0.255 (n 55)
+py       0.0    1.0
+size  49.000  6.000
+mean   0.245  0.333
+py       0.0       1.0     
+pp       0.0  1.0  0.0  1.0
+size  44.000  5.0  4.0  2.0
+mean   0.205  0.6  0.5  0.0
+   MH partner pledge | ep,py,pp: {'est': 0.365, 'n': 66, 'used': 62, 'strata_used': 4, 'strata': 7, 'clusters': 30, 'ci': [0.047, 0.667], 'nan_draws': 2}
+   MH partner pledged first | ep,py,pp: {'est': 0.412, 'n': 63, 'used': 55, 'strata_used': 3, 'strata': 7, 'clusters': 30, 'ci': [0.03, 0.771], 'nan_draws': 2}
+  episode_index 2-3 (k=2-3 0-based): overall 0.617 (n 47)
+py       0.0   1.0
+size  27.000  20.0
+mean   0.556   0.7
+py     0.0          1.0        
+pp     0.0    1.0   0.0     1.0
+size  20.0  7.000  8.00  12.000
+mean   0.5  0.714  0.75   0.667
+   MH partner pledge | ep,py,pp: {'est': 0.179, 'n': 78, 'used': 76, 'strata_used': 7, 'strata': 8, 'clusters': 33, 'ci': [-0.043, 0.39], 'nan_draws': 0}
+   MH partner pledged first | ep,py,pp: {'est': 0.125, 'n': 68, 'used': 62, 'strata_used': 6, 'strata': 8, 'clusters': 33, 'ci': [-0.108, 0.379], 'nan_draws': 0}
+
+[8] frozen promise_label vs reviewer hand label (positive = accept-pledge), stratified sample 36 early (episode_index 1-3) + 36 late (4-9), seed 20261225
+  early: TP 16 FP 0 FN 1 TN 19; precision 1.000, recall 0.941
+  late: TP 26 FP 0 FN 3 TN 7; precision 1.000, recall 0.897
+  both (unweighted): TP 42 FP 0 FN 4 TN 26; precision 1.000, recall 0.913
+  disagreements (row, ep, hand, label): [(32, 2, 1, 0), (977, 7, 1, 0), (958, 8, 1, 0), (239, 9, 1, 0)]

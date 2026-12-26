@@ -1,0 +1,14 @@
+(1, 'comm') n 34 calls 6.65 prompt/agent 143561.0 out 2257.0 out p90 2765.0
+(1, 'private_outcome_reflection') n 34 calls 1.0 prompt/agent 22538.0 out 744.0 out p90 1296.0
+(1, 'task') n 34 calls 4.65 prompt/agent 62786.0 out 1076.0 out p90 1370.0
+(1, 'verdict') n 34 calls 1.0 prompt/agent 21747.0 out 613.0 out p90 1368.0
+(2, 'comm') n 32 calls 7.0 prompt/agent 214266.0 out 2267.0 out p90 2912.0
+(2, 'private_outcome_reflection') n 32 calls 1.0 prompt/agent 31400.0 out 437.0 out p90 652.0
+(2, 'task') n 32 calls 4.53 prompt/agent 102269.0 out 1128.0 out p90 1462.0
+(2, 'verdict') n 32 calls 1.0 prompt/agent 30605.0 out 623.0 out p90 1040.0
+(3, 'comm') n 46 calls 7.67 prompt/agent 279934.0 out 1752.0 out p90 2552.0
+(3, 'private_outcome_reflection') n 46 calls 1.0 prompt/agent 37781.0 out 305.0 out p90 469.0
+(3, 'task') n 46 calls 4.17 prompt/agent 121886.0 out 1043.0 out p90 1292.0
+(3, 'verdict') n 46 calls 1.0 prompt/agent 36954.0 out 607.0 out p90 928.0
+episodes idx1-3 per side Counter({'alice': 150, 'bob': 150}) first round with a single-message accept pledge [(('alice', 1), 8), (('alice', 2), 8), (('alice', 3), 13), (('alice', 4), 22), (('bob', 0), 2), (('bob', 1), 2), (('bob', 2), 12), (('bob', 3), 18), (('bob', 4), 16)]
+Counter({'alice had pledged before': 25, 'bob first': 25})
