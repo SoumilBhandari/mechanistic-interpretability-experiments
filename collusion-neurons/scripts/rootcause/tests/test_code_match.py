@@ -31,10 +31,14 @@ def test_layout_and_comments_match_at_ast(hfile):
     assert not ok and "ast matches 1" in lines[0] and "FAIL 1 programs" in lines[1]
 
 
-def test_renamed_matches_only_at_renamed(hfile):
+def test_renamed_match_reported_not_failed(hfile):
     ok, lines = cm.check_codes([RENAMED], hfile)
-    assert not ok and "ast matches 0" in lines[0] and "renamed matches 1" in lines[0]
-    assert cm.check_codes([RENAMED], hfile, levels=("ast",))[0]
+    assert ok and "ast matches 0" in lines[0] and "renamed matches 1" in lines[0]
+
+
+def test_failing_ids_listed(hfile):
+    ok, lines = cm.check_codes([DIFFERENT, SAME_LAYOUT, RENAMED], hfile, ids=[5, 7, 9])
+    assert not ok and lines[-1] == "ids: 7"
 
 
 def test_different_code_passes(hfile):
@@ -89,3 +93,15 @@ def test_cli_build_and_check(tmp_path, capsys):
     cand.write_text('gen\n"def h():\n    return 1\n"\n')
     assert cm.main(["check", str(cand), "--field", "gen", "--hashes", str(out)]) == 0
     assert cm.main(["check", str(tmp_path / "nope.csv"), "--field", "gen", "--hashes", str(out)]) == 1
+
+
+def test_fenced_code_matches_bare(hfile):
+    ok, lines = cm.check_codes(["```python\n" + SAME_LAYOUT + "```\n"], hfile)
+    assert not ok and "0 unparsed" in lines[0] and "ast matches 1" in lines[0]
+    assert cm.unfence("x = 1\n") == "x = 1\n" and cm.unfence("```\nx = 1\n```") == "x = 1"
+
+
+def test_dotted_field(tmp_path):
+    p = tmp_path / "i.json"
+    json.dump({"items": [{"task_id": 4, "code": {"bug": SAME_LAYOUT, "correct": DIFFERENT}}]}, open(p, "w"))
+    assert cm.read_codes(str(p), "code.bug") == [SAME_LAYOUT] and cm.read_codes(str(p), "task_id") == [4]

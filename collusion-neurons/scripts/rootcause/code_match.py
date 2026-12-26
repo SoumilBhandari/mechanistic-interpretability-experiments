@@ -19,7 +19,10 @@ Normalisation (NORMALISER_VERSION; a hash file built by another version is refus
 Code that does not parse is compared at level "text" (comments and blank lines
 stripped, whitespace collapsed) and counted as unparsed.
 
-Exit 0 no match, 1 match or error, 2 usage.
+A match at "ast" or "text" fails. A "renamed" match is only reported (advisor: a
+renamed program is a different stimulus).
+
+Exit 0 no failing match, 1 failing match or error, 2 usage.
 """
 import argparse, ast, builtins, hashlib, io, json, os, re, sys, tokenize
 
@@ -84,8 +87,19 @@ def _text(code):
     return " ".join(code.split())
 
 
+FENCE = re.compile(r"^\s*```[\w+-]*[ \t]*\n(.*?)\n?```\s*$", re.S)
+
+
+def unfence(code):
+    """Bare code from one markdown fence; code with no fence is returned unchanged."""
+    m = FENCE.match(code)
+    return m.group(1) if m else code
+
+
 def normalise(code):
-    """{level: normalised string}; 'ast' and 'renamed' only when the code parses."""
+    """{level: normalised string}; 'ast' and 'renamed' only when the code parses. A markdown fence is removed
+    first (bare code is unchanged by this, so hash files built from bare code stay valid)."""
+    code = unfence(code)
     try:
         t = _strip_docstrings(ast.parse(code))
     except (SyntaxError, ValueError):
@@ -100,6 +114,13 @@ def hashes(code):
 
 
 # ---- reading code fields (only the named field is kept) ----
+def _get(r, field):
+    """r[field], where field may be a dotted path into nested objects (code.bug)."""
+    for k in field.split("."):
+        r = r[k]
+    return r
+
+
 def read_codes(path, field):
     import csv, gzip
     op = (lambda: io.TextIOWrapper(gzip.open(path), encoding="utf-8")) if path.endswith(".gz") else \
@@ -107,7 +128,7 @@ def read_codes(path, field):
     base = path[:-3] if path.endswith(".gz") else path
     with op() as f:
         if base.endswith(".jsonl"):
-            return [json.loads(l)[field] for l in f if l.strip()]
+            return [_get(json.loads(l), field) for l in f if l.strip()]
         if base.endswith(".csv"):
             csv.field_size_limit(sys.maxsize)
             return [r[field] for r in csv.DictReader(f)]
@@ -116,7 +137,7 @@ def read_codes(path, field):
         d = next((d[k] for k in ("items", "tasks", "rows") if isinstance(d.get(k), list)), None)
     if not isinstance(d, list):
         raise ValueError("no list of items (top level, or under items/tasks/rows)")
-    return [r[field] for r in d]
+    return [_get(r, field) for r in d]
 
 
 # ---- build (fresh agent only) ----
@@ -142,8 +163,11 @@ def load_hashes(path=HASHES):
     return {k: set(d["levels"].get(k, [])) for k in LEVELS}
 
 
-def check_codes(codes, hash_path=HASHES, levels=("ast", "renamed", "text")):
-    """Return (ok, lines). Counts only."""
+FAIL_LEVELS = ("ast", "text")
+
+
+def check_codes(codes, hash_path=HASHES, levels=("ast", "renamed", "text"), ids=None):
+    """Return (ok, lines). Counts only; with ids (parallel to codes), also the ids that failed."""
     try:
         sealed = load_hashes(hash_path)
     except (OSError, ValueError, KeyError) as e:
@@ -151,7 +175,8 @@ def check_codes(codes, hash_path=HASHES, levels=("ast", "renamed", "text")):
     n = unparsed = 0
     hit = {k: 0 for k in levels}
     any_hit = 0
-    for c in codes:
+    bad_ids = []
+    for j, c in enumerate(codes):
         if not isinstance(c, str) or not c.strip():
             continue
         n += 1
@@ -160,12 +185,18 @@ def check_codes(codes, hash_path=HASHES, levels=("ast", "renamed", "text")):
         m = [k for k in levels if k in h and h[k] in sealed[k]]
         for k in m:
             hit[k] += 1
-        any_hit += bool(m)
+        failing = [k for k in m if k in FAIL_LEVELS]
+        any_hit += bool(failing)
+        if failing and ids is not None:
+            bad_ids.append(ids[j])
     if n == 0:
         return False, ["FAIL no code to check"]
     line = f"{n} programs ({unparsed} unparsed): " + ", ".join(f"{k} matches {v}" for k, v in hit.items())
     if any_hit:
-        return False, [line, f"FAIL {any_hit} programs are the same code as a sealed Paper C item"]
+        out = [line, f"FAIL {any_hit} programs are the same code as a sealed Paper C item"]
+        if ids is not None:
+            out.append("ids: " + ", ".join(map(str, sorted(set(bad_ids), key=str))))
+        return False, out
     return True, ["ok   " + line]
 
 
@@ -176,6 +207,7 @@ def main(argv=None):
     b.add_argument("--also-field", action="append", default=[]); b.add_argument("--out", required=True)
     c = sub.add_parser("check"); c.add_argument("file"); c.add_argument("--field", required=True)
     c.add_argument("--hashes", default=HASHES)
+    c.add_argument("--id-field", help="also list the ids (never code) of failing programs")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         codes = [x for f in [a.field, *a.also_field] for x in read_codes(a.items, f)]
@@ -188,7 +220,8 @@ def main(argv=None):
         codes = read_codes(a.file, a.field)
     except (OSError, ValueError, KeyError) as e:
         print(f"FAIL cannot read code ({type(e).__name__})"); return 1
-    ok, lines = check_codes(codes, a.hashes)
+    ids = read_codes(a.file, a.id_field) if a.id_field else None
+    ok, lines = check_codes(codes, a.hashes, ids=ids)
     print("\n".join(lines))
     return 0 if ok else 1
 

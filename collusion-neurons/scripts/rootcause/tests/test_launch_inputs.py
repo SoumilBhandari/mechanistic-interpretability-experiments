@@ -368,9 +368,10 @@ def _code_root(tmp_path):
 
 
 @pytest.mark.parametrize("code,ruling,bad", [
-    ("def g(x):\n    return x + 1  # same\n", None, True),
-    ("def g(x):\n    return x + 1\n", "advisor@74 item3", False),
-    ("def g(x):\n    return x + 1\n", "because", True),
+    ("def f(a):\n    return a + 1  # same\n", None, True),
+    ("def g(x):\n    return x + 1\n", None, False),          # renamed only: reported, not failed
+    ("def f(a):  \n    return a+1\n", "advisor@74 item3", False),
+    ("def f(a):\n    return a+1\n", "because", True),
     ("def g(x):\n    return x * 2\n", None, False),
 ])
 def test_draws_code_field(tmp_path, code, ruling, bad):
