@@ -12,9 +12,9 @@ gen_llama8b	cloud/delta/job_effect_map_a100.slurm	MODEL=llama8b,STAGE=gen	1	3600
 gen_gemma12b	cloud/delta/job_effect_map_a100.slurm	MODEL=gemma12b,STAGE=gen	4	10800	file:results/cloud/effect_map_unreserved/gen/gemma12b.jsonl;line:effect_map DONE gen gemma12b	^stopped at --max-minutes 
 gen_olmo7b	cloud/delta/job_effect_map_a100.slurm	MODEL=olmo7b,STAGE=gen	2	7200	file:results/cloud/effect_map_unreserved/gen/olmo7b.jsonl;line:effect_map DONE gen olmo7b	^stopped at --max-minutes 
 # --- uncomment one by one as the items files land ---
-#run_qwen8b	cloud/delta/job_effect_map_a100.slurm	MODEL=qwen8b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/qwen8b/effect_map_qwen8b.csv;line:effect_map DONE run qwen8b	^stopped at --max-minutes 
-#run_mistral7b	cloud/delta/job_effect_map_a100.slurm	MODEL=mistral7b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/mistral7b/effect_map_mistral7b.csv;line:effect_map DONE run mistral7b	^stopped at --max-minutes 
-#run_llama8b	cloud/delta/job_effect_map_a100.slurm	MODEL=llama8b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/llama8b/effect_map_llama8b.csv;line:effect_map DONE run llama8b	^stopped at --max-minutes 
+run_qwen8b	cloud/delta/job_effect_map_a100.slurm	MODEL=qwen8b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/qwen8b/effect_map_qwen8b.csv;line:effect_map DONE run qwen8b	^stopped at --max-minutes 
+run_mistral7b	cloud/delta/job_effect_map_a100.slurm	MODEL=mistral7b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/mistral7b/effect_map_mistral7b.csv;line:effect_map DONE run mistral7b	^stopped at --max-minutes 
+run_llama8b	cloud/delta/job_effect_map_a100.slurm	MODEL=llama8b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/llama8b/effect_map_llama8b.csv;line:effect_map DONE run llama8b	^stopped at --max-minutes 
 #run_gemma12b	cloud/delta/job_effect_map_a100.slurm	MODEL=gemma12b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/gemma12b/effect_map_gemma12b.csv;line:effect_map DONE run gemma12b	^stopped at --max-minutes 
 #run_olmo7b	cloud/delta/job_effect_map_a100.slurm	MODEL=olmo7b,STAGE=run	3	10800	file:results/cloud/effect_map_unreserved/olmo7b/effect_map_olmo7b.csv;line:effect_map DONE run olmo7b	^stopped at --max-minutes 
 #run_qwen8b_think	cloud/delta/job_effect_map_a100.slurm	MODEL=qwen8b_think,STAGE=run	4	14400	file:results/cloud/effect_map_unreserved/qwen8b_think/effect_map_qwen8b_think.csv;line:effect_map DONE run qwen8b_think	^stopped at --max-minutes 
