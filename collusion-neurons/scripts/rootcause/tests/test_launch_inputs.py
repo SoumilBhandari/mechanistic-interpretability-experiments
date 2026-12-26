@@ -26,7 +26,7 @@ def root(tmp_path):
 
 
 def good():
-    s = {"stream": "f1-stage0", "workload": W, "cap_gpu_h": 46, "partition": "gpuA40x4-interactive",
+    s = {"stream": "f1-stage0", "workload": W, "cap_gpu_h": 46, "partition": "gpuA40x4-interactive", "draws": [],
          "required": ["decode_tok_s", "cache_reuse", "a40_prefill_ratio"],
          "inputs": {**copy.deepcopy(BILLING),
              "decode_tok_s": {"kind": "measured", "value": 19.9, "job": "25618705", "log": "logs/s1.log", "workload": W},
@@ -132,7 +132,7 @@ def test_cli_and_no_side_effects(root, tmp_path, capsys):
 
 def _f1_today():
     """F1 as of 2026-12-24, from its cache simulation: the assumed rates have no ruling yet."""
-    s = {"stream": "f1-stage0", "workload": W, "cap_gpu_h": 46, "partition": "gpuA40x4-interactive",
+    s = {"stream": "f1-stage0", "workload": W, "cap_gpu_h": 46, "partition": "gpuA40x4-interactive", "draws": [],
          "required": ["context_limit", "decode_tok_s", "a100_prefill_tok_s", "a40_prefill_ratio", "trunk_reuse",
                       "parallel_decode_exp", "fork_reuse", "concurrent_trunks"],
          "inputs": {**copy.deepcopy(BILLING),
@@ -323,3 +323,36 @@ def test_non_object_input_is_a_fail_line(root, tmp_path, capsys):
 def test_assumed_point_value_still_needs_evaluated_at(root):
     s = good(); s["projection"]["evaluated_at"].pop("billing_rate")          # assumed 2-2: no range, still checked
     assert any("does not say what value it used for assumed input billing_rate" in f for f in fails(s, root))
+
+
+def _draw_root(tmp_path):
+    import gzip
+    (tmp_path / "data" / "bank_v5").mkdir(parents=True)
+    with gzip.open(tmp_path / "data" / "bank_v5" / "used_pool_v2.json.gz", "wt") as f:
+        json.dump({"tasks": [{"task_id": 1, "paper_c_role": "sealed_confirm"}, {"task_id": 3, "paper_c_role": None}]}, f)
+    json.dump({"classes": {"PAPER_C_confirm": [1], "PAPER_C_design": []}}, open(tmp_path / "data" / "task_allocation.json", "w"))
+    return tmp_path
+
+
+@pytest.mark.parametrize("name,body,bad", [
+    ("items.jsonl", '{"task_id": 3}\n{"task_id": 1}\n', True),
+    ("items.jsonl", '{"task_id": 3}\n', False),
+    ("items.csv", "task_id,x\n3,a\n1,b\n", True),
+    ("items.json", '{"items": [{"task_id": 1}]}', True),
+    ("items.json", "[3]", False),
+])
+def test_draws_run_sealed_check(tmp_path, name, body, bad):
+    root = _draw_root(tmp_path); (root / name).write_text(body)
+    fails = L._draws({"draws": [{"file": name, "id_field": "task_id"}]}, str(root))
+    assert bool(fails) == bad and all("sealed" in f for f in fails)
+
+
+def test_draws_required_and_validated(tmp_path):
+    root = _draw_root(tmp_path)
+    assert "missing draws" in L._draws({}, str(root))[0]
+    assert L._draws({"draws": []}, str(root)) == []
+    assert "needs file and id_field" in L._draws({"draws": [{"file": "x"}]}, str(root))[0]
+    assert "cannot read ids" in L._draws({"draws": [{"file": "nope.jsonl", "id_field": "task_id"}]}, str(root))[0]
+    (root / "u.jsonl").write_text('{"task_id": 99}\n')
+    assert "not in the pool" in L._draws({"draws": [{"file": "u.jsonl", "id_field": "task_id"}]}, str(root))[0]
+    assert L._draws({"draws": [{"file": "u.jsonl", "id_field": "task_id", "other_source": "ds"}]}, str(root)) == []

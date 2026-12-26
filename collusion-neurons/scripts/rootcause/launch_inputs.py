@@ -21,6 +21,8 @@ prints each failure, exits 1 if any, and changes nothing. Paths in the file are 
   },
   "limits": {"queue": "<the stream's .queue file>", "unit": "<unit id in it>", "gpu_h_share": 20,
              "used": {"chunks": 1, "seconds": 3600, "source": "<state file or log the counts come from>"}},
+  "draws": [{"file": "<item file the stream reads>", "id_field": "task_id", "other_source": "<optional>"}],
+                                                                [] if it draws no tasks; required either way
   "projection": {"script": "<path>", "output": "<path>", "high_gpu_h": 61, "inputs_stamp": "<stamp>",
                  "evaluated_at": {"<assumed name>": <value used>, ...}}
 }
@@ -38,11 +40,15 @@ Rules:
   limits     the projection's expensive end must fit under the smallest of (a) (chunk cap - chunks used) x chunk_hours
              x billing_rate, (b) (seconds cap - seconds used) / 3600 x billing_rate, (c) gpu_h_share; the caps are
              fields 4 and 5 of the unit's line in the queue file; billing inputs are read at their expensive end
+  draws      every listed item file is read and its task ids passed to sealed_check.py (pool file is the record of
+             what is sealed for Paper C): a sealed id, an id not in the pool without other_source, or an unreadable
+             file fails. Only counts are printed.
 A projection script reads its rates with rates(spec) (assumed inputs at the expensive end, others at value, or the
 end of their range named by `end`) and records stamp(spec), so the projection and this file cannot disagree.
 Usage: launch_inputs.py STREAM.json [--root DIR]
 """
 import argparse, hashlib, json, math, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -88,8 +94,52 @@ def rates(spec, end="high"):
     return out
 
 
-def check(spec, root=ROOT):
+def _item_ids(path, field):
+    """Task ids from a .json/.jsonl/.csv item file (optionally .gz); only `field` is kept."""
+    import csv, gzip, io
+    op = (lambda: io.TextIOWrapper(gzip.open(path), encoding="utf-8")) if path.endswith(".gz") else \
+         (lambda: open(path, encoding="utf-8", newline=""))
+    base = path[:-3] if path.endswith(".gz") else path
+    with op() as f:
+        if base.endswith(".jsonl"):
+            rows = (json.loads(l) for l in f if l.strip())
+            return [r[field] for r in rows]
+        if base.endswith(".csv"):
+            return [r[field] for r in csv.DictReader(f)]
+        d = json.load(f)
+    if isinstance(d, dict):
+        d = next((d[k] for k in ("items", "tasks", "rows") if isinstance(d.get(k), list)), None)
+    if not isinstance(d, list):
+        raise ValueError("no list of items (top level, or under items/tasks/rows)")
+    return [r[field] if isinstance(r, dict) else r for r in d]
+
+
+def _draws(spec, root):
+    import sealed_check as SC
+    draws = spec.get("draws")
+    if draws is None:
+        return ["missing draws: list each item file the stream reads ([] if it draws no tasks)"]
+    if not isinstance(draws, list):
+        return ["draws must be a list"]
     fails = []
+    pool = os.path.join(root, os.path.relpath(SC.POOL, SC.ROOT))
+    alloc = os.path.join(root, os.path.relpath(SC.ALLOC, SC.ROOT))
+    for i, d in enumerate(draws):
+        if not isinstance(d, dict) or not d.get("file") or not d.get("id_field"):
+            fails.append(f"draws[{i}]: needs file and id_field"); continue
+        path = os.path.join(root, d["file"])
+        try:
+            ids = _item_ids(path, d["id_field"])
+        except (OSError, ValueError, KeyError) as e:
+            fails.append(f"draws[{i}] {d['file']}: cannot read ids ({type(e).__name__})"); continue
+        ok, lines = SC.check(ids, d.get("other_source"), pool=pool, alloc=alloc)
+        if not ok:
+            fails.append(f"draws[{i}] {d['file']}: " + "; ".join(l for l in lines if l))
+    return fails
+
+
+def check(spec, root=ROOT):
+    fails = _draws(spec, root)
     exists = lambda p: isinstance(p, str) and p and os.path.isfile(os.path.join(root, p))
     for k in ("stream", "workload", "partition"):
         if not spec.get(k):
