@@ -101,3 +101,22 @@ def test_real_files():
     roles = sc.load_pool()
     sealed = next(iter(sc.sealed_ids(roles)))
     assert not sc.check([sealed])[0]
+
+
+@pytest.mark.parametrize("tid", ["MBPP/1", "Mbpp/1", "mbpp/1", " MBPP / 1 ", "mbppplus:1", "MBPP_1", "1", 1])
+def test_prefixed_sealed_id_refused_even_with_other_source(tmp_path, tid):
+    p, a = ok_files(str(tmp_path))
+    ok, lines = sc.check([tid], other_source="effect map", pool=p, alloc=a)
+    assert not ok and "sealed:sealed_confirm 1" in lines[1]
+
+
+@pytest.mark.parametrize("tid", ["MBPP/x1", "mbpp-", "Mbpp/1/2", True])
+def test_malformed_mbpp_id_refused_whatever_source(tmp_path, tid):
+    p, a = ok_files(str(tmp_path))
+    ok, lines = sc.check([tid], other_source="effect map", pool=p, alloc=a)
+    assert not ok and "malformed 1" in lines[1]
+
+
+def test_prefixed_drawable_and_humaneval_pass(tmp_path):
+    p, a = ok_files(str(tmp_path))
+    assert sc.check(["MBPP/3", "HumanEval/7"], pool=p, alloc=a)[0]

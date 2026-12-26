@@ -393,3 +393,11 @@ def test_draws_code_without_hash_file_fails(tmp_path):
     assert fails and "cannot use hash file" in fails[0]      # a ruling covers matches, never a missing hash file
     d["code_field"] = "nofield"
     assert "cannot read code" in L._draws({"draws": [d]}, str(root))[0]
+
+
+@pytest.mark.parametrize("tid", ["MBPP/1", "Mbpp/1", "mbpp/x"])
+def test_draws_prefixed_ids_refused_with_other_source(tmp_path, tid):
+    root = _draw_root(tmp_path)
+    (root / "items.jsonl").write_text(json.dumps({"task_id": tid}) + "\n")
+    fails = L._draws({"draws": [{"file": "items.jsonl", "id_field": "task_id", "other_source": "effect map"}]}, str(root))
+    assert fails

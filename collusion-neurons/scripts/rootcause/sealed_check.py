@@ -15,7 +15,7 @@ Prints counts only, never task contents. Exit 0 ok, 1 refused, 2 usage.
 
 Importable:  ok, lines = check(ids, other_source=None)
 """
-import argparse, collections, gzip, hashlib, json, os, sys
+import argparse, collections, gzip, hashlib, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 POOL = os.path.join(ROOT, "data", "bank_v5", "used_pool_v2.json.gz")
@@ -40,11 +40,26 @@ def sha256(path):
     return h.hexdigest()
 
 
+MBPP_ID = re.compile(r"^\s*mbpp[a-z+]*\s*[/:_-]?\s*(\d+)\s*$", re.I)
+MALFORMED = object()
+
+
 def norm(x):
-    """MBPP+ ids are ints in both files; HumanEval+ ids are strings."""
-    if isinstance(x, str) and x.strip().lstrip("-").isdigit():
-        return int(x.strip())
-    return x.strip() if isinstance(x, str) else x
+    """MBPP+ ids are ints in both files; HumanEval+ ids are strings. "MBPP/12", "Mbpp/12", "mbppplus:12" -> 12.
+    Any other id that mentions MBPP is MALFORMED and always refused (a prefix must never hide a sealed id)."""
+    if isinstance(x, bool):
+        return MALFORMED
+    if isinstance(x, str):
+        t = x.strip()
+        if t.lstrip("-").isdigit():
+            return int(t)
+        m = MBPP_ID.match(t)
+        if m:
+            return int(m.group(1))
+        if "mbpp" in t.lower():
+            return MALFORMED
+        return t
+    return x
 
 
 def load_pool(path=POOL):
@@ -84,14 +99,18 @@ def check(ids, other_source=None, pool=POOL, alloc=ALLOC, accepted=None):
         return False, lines + ["FAIL no task ids given"]
     c = collections.Counter()
     for i in ids:
-        if i not in roles:
+        if i is MALFORMED:
+            c["malformed"] += 1
+        elif i not in roles:
             c["other:" + other_source if other_source else "unknown"] += 1
         elif roles[i] in SEALED:
             c["sealed:" + roles[i]] += 1
         else:
             c["drawable"] += 1
     lines.append(f"{len(ids)} ids: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
-    bad = sum(v for k, v in c.items() if k.startswith("sealed:") or k == "unknown")
+    bad = sum(v for k, v in c.items() if k.startswith("sealed:") or k in ("unknown", "malformed"))
+    if c["malformed"]:
+        lines.append(f"FAIL {c['malformed']} ids look like MBPP ids but cannot be parsed (refused whatever the source)")
     if c["unknown"]:
         lines.append(f"FAIL {c['unknown']} ids not in the pool: name their source with --other-source")
     if any(k.startswith("sealed:") for k in c):
