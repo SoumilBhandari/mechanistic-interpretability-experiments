@@ -21,7 +21,8 @@ prints each failure, exits 1 if any, and changes nothing. Paths in the file are 
   },
   "limits": {"queue": "<the stream's .queue file>", "unit": "<unit id in it>", "gpu_h_share": 20,
              "used": {"chunks": 1, "seconds": 3600, "source": "<state file or log the counts come from>"}},
-  "draws": [{"file": "<item file the stream reads>", "id_field": "task_id", "other_source": "<optional>"}],
+  "draws": [{"file": "<item file the stream reads>", "id_field": "task_id", "other_source": "<optional>",
+             "code_field": "<optional: field of code the stream scores>", "code_ruling": "<session@N item, optional>"}],
                                                                 [] if it draws no tasks; required either way
   "projection": {"script": "<path>", "output": "<path>", "high_gpu_h": 61, "inputs_stamp": "<stamp>",
                  "evaluated_at": {"<assumed name>": <value used>, ...}}
@@ -42,7 +43,8 @@ Rules:
              fields 4 and 5 of the unit's line in the queue file; billing inputs are read at their expensive end
   draws      every listed item file is read and its task ids passed to sealed_check.py (pool file is the record of
              what is sealed for Paper C): a sealed id, an id not in the pool without other_source, or an unreadable
-             file fails. Only counts are printed.
+             file fails. With code_field, that code is compared with the sealed-code hashes (code_match.py): any
+             match fails unless code_ruling cites a ruling as session@N item. Only counts are printed.
 A projection script reads its rates with rates(spec) (assumed inputs at the expensive end, others at value, or the
 end of their range named by `end`) and records stamp(spec), so the projection and this file cannot disagree.
 Usage: launch_inputs.py STREAM.json [--root DIR]
@@ -135,7 +137,24 @@ def _draws(spec, root):
         ok, lines = SC.check(ids, d.get("other_source"), pool=pool, alloc=alloc)
         if not ok:
             fails.append(f"draws[{i}] {d['file']}: " + "; ".join(l for l in lines if l))
+        if d.get("code_field"):
+            fails += _code_draw(i, d, path, root)
     return fails
+
+
+def _code_draw(i, d, path, root):
+    import code_match as CM
+    try:
+        codes = CM.read_codes(path, d["code_field"])
+    except (OSError, ValueError, KeyError) as e:
+        return [f"draws[{i}] {d['file']}: cannot read code ({type(e).__name__})"]
+    ok, lines = CM.check_codes(codes, os.path.join(root, os.path.relpath(CM.HASHES, CM.ROOT)))
+    if ok:
+        return []
+    matched = any(l.startswith("FAIL ") and "same code" in l for l in lines)
+    if matched and RULING.match(str(d.get("code_ruling") or "")):
+        return []
+    return [f"draws[{i}] {d['file']}: " + "; ".join(lines)]
 
 
 def check(spec, root=ROOT):

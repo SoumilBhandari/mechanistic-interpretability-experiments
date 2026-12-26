@@ -356,3 +356,39 @@ def test_draws_required_and_validated(tmp_path):
     (root / "u.jsonl").write_text('{"task_id": 99}\n')
     assert "not in the pool" in L._draws({"draws": [{"file": "u.jsonl", "id_field": "task_id"}]}, str(root))[0]
     assert L._draws({"draws": [{"file": "u.jsonl", "id_field": "task_id", "other_source": "ds"}]}, str(root)) == []
+
+
+def _code_root(tmp_path):
+    import code_match as CM
+    root = _draw_root(tmp_path)
+    (root / "data" / "paper_c" / "private").mkdir(parents=True)
+    json.dump(CM.build(["def f(a):\n    return a + 1\n"]),
+              open(root / "data" / "paper_c" / "private" / "sealed_code_hashes.json", "w"))
+    return root
+
+
+@pytest.mark.parametrize("code,ruling,bad", [
+    ("def g(x):\n    return x + 1  # same\n", None, True),
+    ("def g(x):\n    return x + 1\n", "advisor@74 item3", False),
+    ("def g(x):\n    return x + 1\n", "because", True),
+    ("def g(x):\n    return x * 2\n", None, False),
+])
+def test_draws_code_field(tmp_path, code, ruling, bad):
+    root = _code_root(tmp_path)
+    (root / "items.jsonl").write_text(json.dumps({"task_id": 3, "gen": code}) + "\n")
+    d = {"file": "items.jsonl", "id_field": "task_id", "code_field": "gen"}
+    if ruling:
+        d["code_ruling"] = ruling
+    fails = L._draws({"draws": [d]}, str(root))
+    assert bool(fails) == bad, fails
+    assert all("return" not in f for f in fails)
+
+
+def test_draws_code_without_hash_file_fails(tmp_path):
+    root = _draw_root(tmp_path)
+    (root / "items.jsonl").write_text(json.dumps({"task_id": 3, "gen": "x = 1"}) + "\n")
+    d = {"file": "items.jsonl", "id_field": "task_id", "code_field": "gen", "code_ruling": "advisor@74 item3"}
+    fails = L._draws({"draws": [d]}, str(root))
+    assert fails and "cannot use hash file" in fails[0]      # a ruling covers matches, never a missing hash file
+    d["code_field"] = "nofield"
+    assert "cannot read code" in L._draws({"draws": [d]}, str(root))[0]
