@@ -184,3 +184,5 @@ Each was cheap to find early and expensive to find late. So:
 
 6. **Pre-submission audit.** Nothing is marked ready to submit until a full-text novelty audit dated after the last content change says its contribution survives.
 7. **Before ruling on any number:** open the code line it comes from, read the no-treatment arm, and name the independent unit behind its n. (Errors 21–24.)
+8. **Read the raw behaviour first.** Before designing an estimand on a setting, read ≥ 20 raw transcripts of it (kill-first step d).
+9. **Before removing data, ask how the removed set differs from what's left. Before assigning work, check the board for an existing item.**

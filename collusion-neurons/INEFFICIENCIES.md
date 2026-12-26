@@ -2,6 +2,16 @@
 
 Soumil, 2026-12-22: every day, find the inefficiencies we hit and fix them systematically. One entry per day, with the newest on top. Each item gives what it cost, its root cause, a systematic fix, and an owner.
 
+## 2026-12-25 (evening): sealing breach, hand counts, late transcript reading
+
+| # | What happened | Cost | Root cause | Systematic fix | Owner |
+|---|---|---|---|---|---|
+| G1 | The effect map scored the reference code of 86 sealed Paper C confirm tasks (Qwen3-4B), plus older E6 code-identical exposures | 92 tasks lost or contested; ~10 ruling rounds; a disclosure | The allocation file was stale after the seal; the seal was a rule in a doc, not a check in code; ids were checked, but code identity never was | Done: `sealed_check.py` (pool file authoritative, prefixed ids), `code_match.py` (normalised code hashes from a fresh agent), both wired into the launch check | Root cause (done) |
+| G2 | Counts worked out by hand were wrong (226 vs 223; 91 vs 376 texts; run-level CIs that ignored repeated tasks) | 3 correction rounds, one to Soumil | Sizes derived by subtraction in prose, not from id sets | Every list size and overlap is computed from id sets by one shared script and quoted with its source | Root cause (queued), main |
+| G3 | The flagship's stage 1 was redesigned from verdict forks to pledge forks on day 3 | ~8 design rounds; the earlier verdict screen work largely superseded | Raw game transcripts weren't read until after the gate was designed; the mechanism (channel pledges) was visible in them | Kill-first gate gets a step (d): read ≥ 20 raw transcripts of the target setting BEFORE designing any estimand on it | Advisor (playbook) |
+| G4 | My rulings had unforeseen side effects: dropping exposed tasks created an easier sample; a pre-ruling assumed scoring; a reader-validity rule was misapplied; I assigned the Finding Machine wordings main already had | Rework and two reversals | Ruling from the summary without asking what the removed or affected set looks like, or what already exists | Before any ruling that removes data: ask how the removed set differs from the rest. Before assigning work: check the swarm board for an existing item | Advisor (playbook) |
+| G5 | The pilot stopped twice on its own prompts (tool calls, message format) | ~1 GPU-h, a re-freeze, ~2 queue waits | Mocks always answered politely; the real model's behaviour on game prompts was never sampled before freeze | Done: replay-recorded real replies; the probe scores replies with the experiment's own parser | Root cause (done) |
+
 ## 2026-12-24/25: disk full, false leads, design loops
 
 | # | What happened | Cost | Root cause | Systematic fix | Owner |
