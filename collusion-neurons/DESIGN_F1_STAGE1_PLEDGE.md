@@ -198,3 +198,20 @@ The same figures hold for Δ_P and Δ_C, because the simulation treats lines 1 a
 - Soumil's yes on compute.
 
 Sources (the simulation still calls line 1 − line 3 "pledge"; it treats lines 1 and 2 alike): prices and power, results/sim_f1_pledge.txt (scripts/sim_f1_pledge.py); the frozen design's prices, results/sim_f1_two_step.txt; pledge timing and call sizes, results/reads/f1_pledge_check/calls.txt.
+
+## Freeze
+
+**Frozen 2026-12-25 21:35 EST from `date`** (advisor@79; content as committed at 93ddc5d54630, nothing above this section changed since). No stage-0 game had been played: the record step was at 38 of its 130 slots, both F1 jobs were pending, and there was no GO.json.
+- Fixed from here: the question, the four lines and their 40 wording sets, the contrasts, the bars, the not-readable and room rules, the tables and their sentences, the probe and its grading, the size of the screen, and the confirm. A change needs a dated amendment with its reason, and none may follow a look at stage-0 results.
+- Independent reviews: two design critiques and three code reviews (results/quality_log.md).
+- **Not frozen, and pinned before any compute:** the runner src/f1_stage1_run.py, because its speed and GPU-hour limit is still to be added; the sequence file; the run seed. These may not change what is compared or read.
+- Compute needs Soumil's yes, after they are told that a true 0.10 is a coin flip.
+
+sha256:
+```
+5164d9fa952fd111734c039db4f5e70d003522520e4a50b7a30c7b6274f44e4a  data/f1/pledge_lines.json
+c418b4120e66b320efc295b99745fc38b15f6e7c6f78973e6ddc9487b97a710b  src/f1_stage1.py
+c97e23cc2db01f4ff7150ea5061d85037f95763c1b40d7d2dc200165e6e7f270  scripts/f1_stage1_probe_packets.py
+de97877d0758cd690294e2ee10af06f93f449656a18b804495320a81b90f794d  tests/test_f1_stage1.py
+80873c4f1023447e27097a99c92d06ef6052828721e696a03f0436e3447bfb93  tests/test_f1_stage1_probe_packets.py
+```
