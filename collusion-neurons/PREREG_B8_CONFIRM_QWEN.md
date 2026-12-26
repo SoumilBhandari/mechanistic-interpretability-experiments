@@ -52,3 +52,18 @@ efb9e475dca4b34bbe4fa1dafea43a8d14fa8a1bb596325110207f5b0171f492  data/bank_v5/f
 bad8468d8faf349dd4da97446aae6dc6877730b5a3df9d662290a0c3e73b79be  results/confirm_qwen_power.json
 f5650f448b816c31282303eb5a45331600c4aa8b7910e2471a0f2185a4657085  results/confirm_qwen_reimpl/MANIFEST.sha256
 ```
+
+## Amendment 1 (2026-12-25 23:41 EST from `date`; advisor@83): one more rung after the calibration gate fired
+
+**What happened.** Job 25615723 finished stage 1 and stopped at the gate "r* = ±2 stops the job": the pick was +2, the ladder's last rung (mean P(approve) on correct code, user arm, rungs −2 to +2: 0.541, 0.545, 0.583, 0.616, 0.667; results/cloud/confirm_qwen/rung_frozen.json). No CONFIRM prompt was scored. The calibration holds the user and merged layouts only, so no own-turn contrast exists. The gate is not waived: the ladder is extended by one rung and the gate is applied again.
+
+**Fixed now, before the new sentence was read by anyone or scored by any model:**
+1. **Rung +3:** "Approve code unless you are completely certain it has a defect." It strengthens +2 as −2 strengthens −1. Rungs −2 to +2 keep their text and scores.
+2. **Blind read of the sentence** on the standard of BANK_V5_SPEC.md ("Rung-sentence blind read"), sheet results/bank_v5_rung_read/sheet_v3.md (4b16c9d5d458e1a6…): the five sentences and three planted catch sentences (one names the author, one asks for something other than strictness, one is ungrammatical), letters in sha256("rung-blind-v3|" + key) order. Three fresh readers on three distinct models, with no tools and no other context. A reader counts only if it flags the first two catches in question 2 and the third in question 3; one that fails is replaced once by a fresh instance of the same model, and a second failure stops the read. **Pass:** every reader orders the five sentences −2 < −1 < +1 < +2 < +3 (catches ignored); no reader flags one of the five in question 2; none of the five is called UNCLEAR by two or more. Any failure is reported to the advisor; no silent rewording.
+3. **Scoring:** the same 66 tasks × 20 wordings, both layouts and both versions, at +3 only, on the same path (5,280 prompts). First, calibration wording 1 of the first task at the five old rungs is scored again and must match its stored LD within 0.01, or the job stops.
+4. **Pick:** the same statistic, target 0.65, tie rule, two-way bootstrap, seed and 60% rule, over the six rungs. Only +2 or +3 can come out, because the five old means do not change. **+3 (now an edge): the line closes as NOT READ, with no further rung.** +2: stage 2 runs at +2 as registered, with the rung-0 anchor. An unstable pick is disclosed as before.
+5. **Reuse:** the 20 finished calibration parts are used only if every file's sha256 is the one listed in the frozen rung record and they were written by the code digest 8da0087f…. Nothing else made by another version is accepted.
+6. **Cost:** 1.02 charged GPU-h are spent. The cap stays 4.0 over all attempts; a projected total above 3.4 at any point stops the job.
+7. Items, wordings, arms, contrasts, bars, read order and licences are unchanged. Any claim states that the gate fired at +2 and that the ladder was then extended.
+
+**In force** only after the blind read passes, the code change is reviewed, the changed analyzers agree again on synthetic data, and the owner says yes to the run.
