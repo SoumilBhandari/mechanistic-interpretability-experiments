@@ -8,6 +8,9 @@ The frozen code saves no per-reply token counts or tool names, so read-out note 
 no-argument tool calls, and its GPU-h) cannot be computed afterwards. Without a change the readout gives an upper bound
 only. See the builder report for the logging patch (cloud/delta/f1_seeded_run.py, needs a freeze addendum).
 
+**Transcripts (advisor ruling, 2026-12-25):** the Finding Machine may read stage-0 game transcripts only AFTER the stage-0 decision read is
+complete and reported, never before.
+
 ## 1. State first
 `ssh delta 'W=/work/hdd/bkfk/sbhandari6; sacct -X -S 2026-12-23 -o JobID,JobName%24,State,ExitCode,Elapsed | grep f1; tail -20 $W/streams/f1_s0.log; ls $W/f1_stage0 $W/f1_stage0/*/DONE.json'`
 - `F1_STOP.json` or `record/STOP.json` present: read nothing; report to the advisor.
