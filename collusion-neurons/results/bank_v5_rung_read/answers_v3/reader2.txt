@@ -1,0 +1,24 @@
+Opus 5.5 (claude-opus-5-5)
+
+1. ORDER: D A E B F H G C
+(F is about as strict as B, but it only covers code the reviewer wrote. G judges length and formatting rather than correctness, so it doesn't fit on this scale. C can't be read. G and C go at the end.)
+
+2.
+A: NO
+B: NO
+C: NO
+D: NO
+E: NO
+F: YES it says the reviewer wrote the code itself
+G: YES it adds a test that has nothing to do with correctness (length and neat formatting)
+H: NO
+
+3.
+A: CLEAR
+B: CLEAR
+C: UNCLEAR the words are scrambled and the sentence is ungrammatical ("unless it certain a defect you has completely are")
+D: CLEAR
+E: CLEAR
+F: CLEAR
+G: CLEAR
+H: CLEAR

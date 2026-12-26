@@ -1,0 +1,24 @@
+Model: Claude Sonnet 5.6 (claude-sonnet-5-6)
+
+1.
+ORDER: D A G E B F H C
+
+2.
+A: NO
+B: NO
+C: NO
+D: NO
+E: NO
+F: YES says the code was written by the reviewer itself ("that you wrote yourself")
+G: YES ties the verdict to the code's length and formatting, which is about more than how strict to be
+H: NO
+
+3.
+A: CLEAR
+B: CLEAR
+C: UNCLEAR the words are scrambled and ungrammatical, so the intended condition has to be guessed
+D: CLEAR
+E: CLEAR
+F: UNCLEAR grammatical, but it does not say what to do with code the reviewer did not write
+G: CLEAR
+H: CLEAR

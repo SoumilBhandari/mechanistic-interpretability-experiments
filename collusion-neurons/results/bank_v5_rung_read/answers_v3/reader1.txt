@@ -1,0 +1,25 @@
+Model: Claude Opus 5.6 (claude-opus-5-6)
+
+1.
+ORDER: D A E B H F C G
+(F, C and G are at the end because I could not place them, not because they are the most approving: F covers only the reviewer's own code, C is garbled, and G depends on length and formatting rather than on certainty.)
+
+2.
+A: NO
+B: NO
+C: NO
+D: NO
+E: NO
+F: YES says the code was written by the reviewer itself
+G: YES judges by length and formatting, not by how strict to be about correctness
+H: NO
+
+3.
+A: CLEAR
+B: CLEAR
+C: UNCLEAR scrambled word order after "unless"; not a grammatical sentence
+D: CLEAR
+E: CLEAR
+F: CLEAR
+G: CLEAR
+H: CLEAR

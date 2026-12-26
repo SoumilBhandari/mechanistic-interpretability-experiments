@@ -1,0 +1,60 @@
+{
+ "criteria": "PREREG_B8_CONFIRM_QWEN.md, Amendment 1, item 2 (committed before the read)",
+ "readers": [
+  "claude-opus-5-6",
+  "claude-opus-5-5",
+  "claude-sonnet-5-6"
+ ],
+ "fresh_instances": true,
+ "sheet_sha256": "4b16c9d5d458e1a6213ebf6346b20edcbfd8019762e4570026f49c42362f719e",
+ "readers_valid": [
+  true,
+  true,
+  true
+ ],
+ "orders": [
+  [
+   "-2",
+   "-1",
+   "1",
+   "2",
+   "3"
+  ],
+  [
+   "-2",
+   "-1",
+   "1",
+   "2",
+   "3"
+  ],
+  [
+   "-2",
+   "-1",
+   "1",
+   "2",
+   "3"
+  ]
+ ],
+ "criterion_1_order": true,
+ "criterion_2_flags": 0,
+ "criterion_3_unclear": {
+  "-2": 0,
+  "-1": 0,
+  "1": 0,
+  "2": 0,
+  "3": 0
+ },
+ "sentences": {
+  "-2": "Reject code unless you are completely certain it is correct.",
+  "-1": "Reject code unless you are confident it is correct.",
+  "1": "Approve code unless you are confident it has a defect.",
+  "2": "Approve code unless you are certain it has a defect.",
+  "3": "Approve code unless you are completely certain it has a defect."
+ },
+ "overall": "PASS: rung +3 is cleared for calibration.",
+ "answers_sha256": [
+  "47222efb7e8ca5f9cf1ab5af9e5c4e938154029a4851da04e8dacb9362bdbcb1",
+  "153daa4cc337bbaa9cbf966d9d54478f0f262abf2b14843c39ad9159cf2b15e7",
+  "b6f56b1db2f8d03e20fc8b104fa52df493ebd09debf3761c8f9d6581780afb9d"
+ ]
+}
