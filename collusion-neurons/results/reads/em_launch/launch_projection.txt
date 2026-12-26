@@ -1,0 +1,3 @@
+startup 485 s + 27 blocks 267 s (slowest window seen) + shutdown 1 s = 753 s
+high_gpu_h 0.418
+inputs_stamp 4fb63b24473d91af

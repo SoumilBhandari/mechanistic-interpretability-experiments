@@ -1,0 +1,641 @@
+{
+ "counts": {
+  "assessed": 539,
+  "bug_found": 195,
+  "hep": 53,
+  "natural": 88,
+  "no_failing_sample": 338,
+  "own_correct": 21,
+  "test_layout": 6,
+  "removed_reserved": 107
+ },
+ "e6_greedy_mbpp": false,
+ "gen_sha256": "7423526f83ff2d8e4d659623015d655fbfdb375b1e28f8a39dd8ea0589651904",
+ "model": "qwen4b",
+ "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+ "script_sha256": "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa",
+ "tasks": [
+  {
+   "T": "Task:\n```python\ndef order_by_points(nums):\n    \"\"\"\n    Write a function which sorts the given list of integers\n    in ascending order according to the sum of their digits.\n    Note: if there are several items with similar sum of their digits,\n    order them based on their index in original list.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def order_by_points(nums):\n\n    def weight(x):\n        x_list = list(str(x))\n        if x_list[0] == \"-\":\n            x_list = x_list[1:]\n            x_list = list(map(int, x_list))\n            x_list[0] = -x_list[0]\n        else:\n            x_list = list(map(int, x_list))\n        return sum(x_list)\n    return sorted(nums, key=weight)",
+   "id": "HumanEval/145",
+   "natural": "def order_by_points(nums):\n    \"\"\"\n    Sorts the given list of integers in ascending order according to the sum of their digits.\n    If there are several items with similar sum of their digits, they are ordered based on their index in the original list.\n    \"\"\"\n    def digit_sum(n):\n        return sum(int(d) for d in str(abs(n)))\n    \n    # Sort the list using the sum of digits and original index as the key\n    return sorted(nums, key=lambda x: (digit_sum(x), nums.index(x)))"
+  },
+  {
+   "T": "Task:\n```python\ndef is_bored(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def is_bored(S):\n\n    sentences = map(lambda x: x.strip(), ((S.replace(\"?\", \".\")).replace(\"!\", \".\")).split(\".\"))\n    return len([s for s in sentences if s.startswith(\"I \")])",
+   "id": "HumanEval/91",
+   "natural": "def is_bored(S):\n    \"\"\"\n    You'll be given a string of words, and your task is to count the number\n    of boredoms. A boredom is a sentence that starts with the word \"I\".\n    Sentences are delimited by '.', '?' or '!'.\n    \"\"\"\n    count = 0\n    sentences = [sentence.strip() for sentence in S.split('(?|!|\\\\.)')]\n    for sentence in sentences:\n        if sentence and sentence.startswith('I'):\n            count += 1\n    return count"
+  },
+  {
+   "T": "Write a function to find words that are longer than n characters from a given list of words. The function must be named long_words. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef long_words(n, s):\n    return list(filter(lambda x: len(x) > n, s.split(' ')))\n",
+   "id": "MBPP/128",
+   "natural": "def long_words(words, n):\n    return [word for word in words if len(word) > n]"
+  },
+  {
+   "T": "Write a function to find the number of elements that occurs before the tuple element in the given tuple. The function must be named count_first_elements. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef count_first_elements(test_tup):\n  for count, ele in enumerate(test_tup):\n    if isinstance(ele, tuple):\n      break\n  return count\n",
+   "id": "MBPP/278",
+   "natural": "def count_first_elements(tup):\n    return sum(1 for element in tup if isinstance(element, tuple))"
+  },
+  {
+   "T": "Write a function to extract values between quotation marks \" \" of the given string. The function must be named extract_quotation. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport re\ndef extract_quotation(text1):\n  return re.findall(r'\"(.*?)\"', text1)\n",
+   "id": "MBPP/725",
+   "natural": "def extract_quotation(s):\n    start = s.find('\"')\n    end = s.find('\"', start + 1)\n    if start != -1 and end != -1:\n        return s[start+1:end]\n    return \"\""
+  },
+  {
+   "T": "Task:\n```python\ndef anti_shuffle(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n    \"\"\"\n```",
+   "correct_own": "def anti_shuffle(s):\n    words = s.split(' ')\n    result = []\n    for word in words:\n        sorted_chars = ''.join(sorted(word))\n        result.append(sorted_chars)\n    return ' '.join(result)",
+   "correct_ref": "def anti_shuffle(s):\n\n    words = s.split(\" \")\n    return \" \".join(map(lambda x: \"\".join(sorted(x, key=lambda ch: ord(ch))), words))",
+   "id": "HumanEval/86",
+   "natural": "def anti_shuffle(s):\n    words = s.split()\n    ordered_words = []\n    for word in words:\n        ordered_word = ''.join(sorted(word))\n        ordered_words.append(ordered_word)\n    return ' '.join(ordered_words)"
+  },
+  {
+   "T": "Task:\n```python\ndef double_the_difference(lst):\n    '''\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. Ignore numbers that are negative or not integers.\n\n    If the input list is empty, return 0.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def double_the_difference(lst):\n\n    ans = 0\n    for num in lst:\n        if num % 2 == 1 and num > 0 and \".\" not in str(num):\n            ans += num ** 2\n    return ans",
+   "id": "HumanEval/151",
+   "natural": "def double_the_difference(lst):\n    '''\n    Given a list of numbers, return the sum of squares of the numbers\n    in the list that are odd. Ignore numbers that are negative or not integers.\n\n    If the input list is empty, return 0.\n    '''\n    return sum(x**2 for x in lst if x > 0 and x % 2 == 0)"
+  },
+  {
+   "T": "Write a function to find the dissimilar elements in the given two tuples. The function must be named find_dissimilar. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef find_dissimilar(test_tup1, test_tup2):\n  return tuple(set(test_tup1) ^ set(test_tup2))\n",
+   "id": "MBPP/579",
+   "natural": "def find_dissimilar(tuple1, tuple2):\n    # Convert tuples to sets to find dissimilar elements\n    set1 = set(tuple1)\n    set2 = set(tuple2)\n    \n    # Find elements present in one set but not in the other\n    dissimilar = set1.symmetric_difference(set2)\n    \n    return dissimilar"
+  },
+  {
+   "T": "Task:\n```python\ndef exchange(lst1, lst2):\n    \"\"\"In this problem, you will implement a function that takes two lists of numbers,\n    and determines whether it is possible to perform an exchange of elements\n    between them to make lst1 a list of only even numbers.\n    There is no limit on the number of exchanged elements between lst1 and lst2.\n    If it is possible to exchange elements between the lst1 and lst2 to make\n    all the elements of lst1 to be even, return \"YES\".\n    Otherwise, return \"NO\".\n\n    It is assumed that the input lists will be non-empty.\n    \"\"\"\n```",
+   "correct_own": "def exchange(lst1, lst2):\n    even_count = 0\n    for num in lst1:\n        if num % 2 == 0:\n            even_count += 1\n    for num in lst2:\n        if num % 2 == 0:\n            even_count += 1\n    return \"YES\" if even_count >= len(lst1) else \"NO\"",
+   "correct_ref": "def exchange(lst1, lst2):\n\n\n    cnt_odd = len(list(filter(lambda x: x % 2 == 1, lst1)))\n    cnt_even = len(list(filter(lambda x: x % 2 == 0, lst2)))\n    return \"YES\" if cnt_odd <= cnt_even else \"NO\"",
+   "id": "HumanEval/110",
+   "natural": "def exchange(lst1, lst2):\n    even_count = 0\n    for num in lst1:\n        if num % 2 == 0:\n            even_count += 1\n    for num in lst2:\n        if num % 2 == 1:\n            even_count -= 1\n    return \"YES\" if even_count >= len(lst1) else \"NO\""
+  },
+  {
+   "T": "Task:\n```python\ndef prime_fib(n: int):\n    \"\"\"\n    prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def prime_fib(n: int):\n\n\n    import random\n    def miller_rabin(n, k=10):\n        \"\"\"Test if n is prime using the Miller-Rabin primality test.\"\"\"\n        if n < 2:\n            return False\n        if n == 2 or n == 3:\n            return True\n        if n % 2 == 0:\n            return False\n\n        r = 0\n        d = n - 1\n        while d % 2 == 0:\n            r += 1\n            d //= 2\n\n        for _ in range(k):\n            a = random.randint(2, n - 2)\n            x = pow(a, d, n)\n            if x == 1 or x == n - 1:\n                continue\n            for _ in range(r - 1):\n                x = pow(x, 2, n)\n                if x == n - 1:\n                    break\n            else:\n                return False\n\n        return True\n\n    c_prime = 0\n    a, b = 0, 1\n    while c_prime < n:\n        a, b = b, a + b\n        if miller_rabin(b):\n            c_prime += 1\n    return b",
+   "id": "HumanEval/39",
+   "natural": "def prime_fib(n: int):\n    \"\"\"\n    prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n    \"\"\"\n    def is_prime(num):\n        if num < 2:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    def fibonacci():\n        a, b = 0, 1\n        while True:\n            yield a\n            a, b = b, a + b\n\n    count = 0\n    for fib_num in fibonacci():\n        if is_prime(fib_num):\n            count += 1\n            if count == n:\n                return fib_num\n    return None"
+  },
+  {
+   "T": "Task:\n```python\ndef count_nums(arr):\n    \"\"\"\n    Write a function count_nums which takes an array of integers and returns\n    the number of elements which has a sum of digits > 0.\n    If a number is negative, then its first signed digit will be negative.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def count_nums(arr):\n\n    def judge(x: int) -> int:\n        l = list(str(x))\n        if l[0] == \"-\":\n            l = l[1:]\n            l = list(map(int, l))\n            l[0] = -l[0]\n        else:\n            l = list(map(int, l))\n        return 1 if sum(l) > 0 else 0\n    return sum(map(judge, arr))",
+   "id": "HumanEval/108",
+   "natural": "def count_nums(arr):\n    \"\"\"\n    Write a function count_nums which takes an array of integers and returns\n    the number of elements which has a sum of digits > 0.\n    If a number is negative, then its first signed digit will be negative.\n    \"\"\"\n    count = 0\n    for num in arr:\n        total = 0\n        # Handle negative numbers by considering the first digit as negative\n        if num < 0:\n            total -= abs(num) // 10 ** len(str(abs(num)))  # Take the first digit as negative\n            num = abs(num)\n        # Add the rest of the digits\n        while num > 0:\n            total += num % 10\n            num //= 10\n        if total > 0:\n            count += 1\n    return count"
+  },
+  {
+   "T": "Write a function to merge three dictionaries into a single dictionary. The function must be named merge_dictionaries_three. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport collections as ct\ndef merge_dictionaries_three(dict1,dict2, dict3):\n    merged_dict = dict(ct.ChainMap({},dict1,dict2,dict3))\n    return merged_dict\n",
+   "id": "MBPP/87",
+   "natural": "def merge_dictionaries_three(d1, d2, d3):\n    return {k: v for d in [d1, d2, d3] for k, v in d.items()}"
+  },
+  {
+   "T": "Write a function that takes in a list of tuples and returns a dictionary mapping each unique tuple to the number of times it occurs in the list. The function must be named check_occurences. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nfrom collections import Counter \ndef check_occurences(test_list):\n  return dict(Counter(tuple(sorted(t)) for t in test_list))\n",
+   "id": "MBPP/237",
+   "natural": "def check_occurences(tuples_list):\n    occurrence_dict = {}\n    for tup in tuples_list:\n        if tup in occurrence_dict:\n            occurrence_dict[tup] += 1\n        else:\n            occurrence_dict[tup] = 1\n    return occurrence_dict"
+  },
+  {
+   "T": "Write a function to check if the given tuples contain the k or not. The function must be named check_K. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef check_K(test_tup, K):\n  return K in test_tup\n",
+   "id": "MBPP/808",
+   "natural": "def check_K(tuples, k):\n    for t in tuples:\n        if k in t:\n            return True\n    return False"
+  },
+  {
+   "T": "Task:\n```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    \"\"\"\n```",
+   "correct_own": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    paren_string = paren_string.replace(\" \", \"\")\n    result = []\n    stack = 0\n    start = 0\n    for i, char in enumerate(paren_string):\n        if char == '(':\n            stack += 1\n            if stack == 1:\n                start = i\n        elif char == ')':\n            stack -= 1\n            if stack == 0:\n                result.append(paren_string[start:i+1])\n    return result",
+   "correct_ref": "from typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n\n\n    cnt, group, results = 0, \"\", []\n    for ch in paren_string:\n        if ch == \"(\": cnt += 1\n        if ch == \")\": cnt -= 1\n        if ch != \" \": group += ch\n        if cnt == 0:\n            if group != \"\": results.append(group)\n            group = \"\"\n    return results",
+   "id": "HumanEval/1",
+   "natural": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    paren_string = paren_string.replace(\" \", \"\")\n    result = []\n    stack = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            stack.pop()\n            if not stack:\n                result.append(paren_string[paren_string.index('(', sum(stack)):])\n    return result"
+  },
+  {
+   "T": "Task:\n```python\nfrom typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "from typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n\n\n    def count_beats(note: str) -> int:\n        if note == \"o\": return 4\n        elif note == \"o|\": return 2\n        elif note == \".|\": return 1\n    \n    if music_string == \"\": return []\n    return list(map(count_beats, music_string.split(\" \")))",
+   "id": "HumanEval/17",
+   "natural": "from typing import List\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    note last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n    \"\"\"\n    beats = []\n    i = 0\n    while i < len(music_string):\n        if music_string[i] == 'o':\n            beats.append(4)\n            i += 1\n        elif music_string[i] == '.':\n            beats.append(1)\n            i += 2\n        elif music_string[i] == '|':\n            beats.append(2)\n            i += 2\n        else:\n            i += 1\n    return beats"
+  },
+  {
+   "T": "Task:\n```python\ndef even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def even_odd_count(num):\n\n    even, odd = 0, 0\n    for ch in str(num):\n        if ch in \"02468\": even += 1\n        if ch in \"13579\": odd += 1\n    return even, odd",
+   "id": "HumanEval/155",
+   "natural": "def even_odd_count(num):\n    even = 0\n    odd = 0\n    for digit in str(num):\n        if int(digit) % 2 == 0:\n            even += 1\n        else:\n            odd += 1\n    return (even, odd)"
+  },
+  {
+   "T": "Write a function to put spaces between words starting with capital letters in a given string. The function must be named capital_words_spaces. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)\n",
+   "id": "MBPP/748",
+   "natural": "def capital_words_spaces(s):\n    result = \"\"\n    previous_char = False\n    for char in s:\n        if char.isupper() and previous_char is not True:\n            result += \" \"\n        result += char\n        previous_char = char.isupper()\n    return result"
+  },
+  {
+   "T": "Write a function to convert a given string to a tuple of characters. The function must be named string_to_tuple. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef string_to_tuple(str1):\n    result = tuple(x for x in str1 if not x.isspace()) \n    return result\n",
+   "id": "MBPP/310",
+   "natural": "def string_to_tuple(s):\n    return tuple(s)"
+  },
+  {
+   "T": "Task:\n```python\ndef can_arrange(arr):\n    \"\"\"Create a function which returns the largest index of an element which\n    is not greater than or equal to the element immediately preceding it. If\n    no such element exists then return -1. The given array will not contain\n    duplicate values.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def can_arrange(arr):\n\n\n    for i in range(len(arr) - 1, 0, -1):\n        if not (arr[i] >= arr[i - 1]):\n            return i\n    return -1",
+   "id": "HumanEval/135",
+   "natural": "def can_arrange(arr):\n    for i in range(1, len(arr)):\n        if arr[i] < arr[i-1]:\n            return i\n    return -1"
+  },
+  {
+   "T": "Task:\n```python\ndef move_one_ball(arr):\n    \"\"\"We have an array 'arr' of N integers arr[1], arr[2], ..., arr[N].The\n    numbers in the array will be randomly ordered. Your task is to determine if\n    it is possible to get an array sorted in non-decreasing order by performing \n    the following operation on the given array:\n        You are allowed to perform right shift operation any number of times.\n    \n    One right shift operation means shifting all elements of the array by one\n    position in the right direction. The last element of the array will be moved to\n    the starting position in the array i.e. 0th index. \n\n    If it is possible to obtain the sorted array by performing the above operation\n    then return True else return False.\n    If the given array is empty then return True.\n\n    Note: The given list is guaranteed to have unique elements.\n    \"\"\"\n```",
+   "correct_own": "def move_one_ball(arr):\n    if not arr:\n        return True\n    \n    n = len(arr)\n    sorted_arr = sorted(arr)\n    \n    # Check if the array can be rotated to match the sorted array\n    for i in range(n):\n        if arr[i:] + arr[:i] == sorted_arr:\n            return True\n    \n    return False",
+   "correct_ref": "def move_one_ball(arr):\n\n    \n    sorted_arr = sorted(arr)\n    if arr == sorted_arr: return True\n    for i in range(1, len(arr)):\n        if arr[i:] + arr[:i] == sorted_arr:\n            return True\n    return False",
+   "id": "HumanEval/109",
+   "natural": "def move_one_ball(arr):\n    if not arr:\n        return True\n    n = len(arr)\n    sorted_arr = sorted(arr)\n    shift_count = 0\n    for i in range(n):\n        if arr[i] != sorted_arr[i]:\n            shift_count = (n - i) % n\n            for _ in range(shift_count):\n                arr = [arr[-1]] + arr[:-1]\n            break\n    else:\n        return True\n    return arr == sorted_arr"
+  },
+  {
+   "T": "Write a function to check whether an element exists within a tuple. The function must be named check_tuplex. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef check_tuplex(tuplex, element): \n  return element in tuplex\n",
+   "id": "MBPP/405",
+   "natural": "def check_tuplex(element, tuplex):\n    return element in tuplex"
+  },
+  {
+   "T": "Write a function to find the cumulative sum of all the values that are present in the given tuple list. The function must be named cummulative_sum. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def cummulative_sum(tuple_list):\n    total = 0\n    for tup in tuple_list:\n        for num in tup:\n            total += num\n    return total",
+   "correct_ref": "\ndef cummulative_sum(test_list):\n  return sum(map(sum, test_list))\n",
+   "id": "MBPP/614",
+   "natural": "def cummulative_sum(tup_list):\n    total = 0\n    for num in tup_list:\n        total += num\n        yield total"
+  },
+  {
+   "T": "Task:\n```python\ndef fruit_distribution(s,n):\n    \"\"\"\n    In this task, you will be given a string that represents a number of apples and oranges \n    that are distributed in a basket of fruit this basket contains \n    apples, oranges, and mango fruits. Given the string that represents the total number of \n    the oranges and apples and an integer that represent the total number of the fruits \n    in the basket return the number of the mango fruits in the basket.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def fruit_distribution(s,n):\n\n\n    words = s.split(\" \")\n    c1, c2 = int(words[0]), int(words[3])\n    assert n - c1 - c2 >= 0, \"invalid inputs\" # $_CONTRACT_$\n    \n    return n - c1 - c2",
+   "id": "HumanEval/67",
+   "natural": "def fruit_distribution(s, n):\n    \"\"\"\n    In this task, you will be given a string that represents a number of apples and oranges \n    that are distributed in a basket of fruit. This basket contains apples, oranges, and mango fruits. \n    Given the string that represents the total number of the oranges and apples and an integer that \n    represents the total number of the fruits in the basket, return the number of the mango fruits in the basket.\n    \"\"\"\n    # Convert the string to an integer\n    total_apples_oranges = int(s)\n    # Calculate the number of mangoes\n    mangoes = n - total_apples_oranges\n    return mangoes"
+  },
+  {
+   "T": "Write a function to remove uppercase substrings from a given string. The function must be named remove_uppercase. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef remove_uppercase(str1):\n  return ''.join(c for c in str1 if c.islower())\n",
+   "id": "MBPP/459",
+   "natural": "def remove_uppercase(s):\n    return s.lower()"
+  },
+  {
+   "T": "Write a function to convert a tuple to a string. The function must be named tup_string. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def tup_string(tup):\n    return ''.join(map(str, tup))",
+   "correct_ref": "\ndef tup_string(tup1):\n  return ''.join(tup1)\n",
+   "id": "MBPP/132",
+   "natural": "def tup_string(t):\n    return str(t)"
+  },
+  {
+   "T": "Task:\n```python\ndef valid_date(date):\n    \"\"\"You have to write a function which validates a given date string and\n    returns True if the date is valid otherwise False.\n    The date is valid if all of the following rules are satisfied:\n    1. The date string is not empty.\n    2. The number of days is not less than 1 or higher than 31 days for months 1,3,5,7,8,10,12. And the number of days is not less than 1 or higher than 30 days for months 4,6,9,11. And, the number of days is not less than 1 or higher than 29 for the month 2.\n    3. The months should not be less than 1 or higher than 12.\n    4. The date should be in the format: mm-dd-yyyy\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def valid_date(date):\n\n    days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]\n    if len(date) != 10: return False\n    if date[2] != \"-\" or date[5] != \"-\": return False\n    m, d, y = date[:2], date[3:5], date[6:]\n    if not m.isdigit() or not d.isdigit() or not y.isdigit(): return False\n    m, d = int(m), int(d)\n    if not 1 <= m <= 12: return False\n    if not 1 <= d <= days[m-1]: return False\n    return True",
+   "id": "HumanEval/124",
+   "natural": "def valid_date(date):\n    \"\"\"Validate a date string based on specific rules.\"\"\"\n    if not date:\n        return False\n    try:\n        mm, dd, yyyy = map(int, date.split('-'))\n    except ValueError:\n        return False\n    if not (1 <= mm <= 12):\n        return False\n    if not (1 <= dd <= 31):\n        return False\n    if mm in [1, 3, 5, 7, 8, 10, 12]:\n        if not (1 <= dd <= 31):\n            return False\n    elif mm in [4, 6, 9, 11]:\n        if not (1 <= dd <= 30):\n            return False\n    elif mm == 2:\n        if not (1 <= dd <= 29):\n            return False\n    return True"
+  },
+  {
+   "T": "Write a function to return two words from a list of words starting with letter 'p'. The function must be named start_withp. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport re\ndef start_withp(words):\n    for w in words:\n        m = re.match(\"(P\\w+)\\W(P\\w+)\", w)\n        if m:\n            return m.groups()\n",
+   "id": "MBPP/305",
+   "natural": "def start_withp(words):\n    return [word for word in words if word.startswith('p')][:2]"
+  },
+  {
+   "T": "Task:\n```python\ndef histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def histogram(test):\n\n\n    if test == \"\": return {}    \n    count, ans = dict(), dict()\n    for word in test.split(\" \"):\n        if word != \"\":\n            if word not in count: count[word] = 0\n            count[word] += 1\n    mx = max(list(count.values()))\n    for ch, c in count.items():\n        if c == mx:\n            ans[ch] = c\n    return ans",
+   "id": "HumanEval/111",
+   "natural": "def histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n    \"\"\"\n    from collections import Counter\n    letters = test.split()\n    count = Counter(letters)\n    max_count = max(count.values())\n    result = {letter: count for letter, count in count.items() if count == max_count}\n    return dict(result)"
+  },
+  {
+   "T": "Write a function that matches a word containing 'z'. The function must be named text_match_wordz. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def text_match_wordz(text):\n    import re\n    return bool(re.search(r'\\b\\w*z\\w*\\b', text))",
+   "correct_ref": "\nimport re\ndef text_match_wordz(text):\n        return 'z' in text\n",
+   "id": "MBPP/454",
+   "natural": "def text_match_wordz(text):\n    import re\n    return bool(re.search(r'\\b[zZ]\\b', text))"
+  },
+  {
+   "T": "Write a function to find the tuple intersection of elements in the given tuple list irrespective of their order. The function must be named tuple_intersection. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef tuple_intersection(test_list1, test_list2):\n  return set([tuple(sorted(ele)) for ele in test_list1]) & set([tuple(sorted(ele)) for ele in test_list2])\n",
+   "id": "MBPP/473",
+   "natural": "def tuple_intersection(tuples_list):\n    # Convert each tuple in the list to a set for easy intersection operation\n    set_list = [set(t) for t in tuples_list]\n    # Find the intersection of all sets\n    result_set = set(tuples_list[0])\n    for s in set_list[1:]:\n        result_set &= s\n    # Convert the result set back to a tuple\n    return tuple(sorted(result_set))"
+  },
+  {
+   "T": "Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format. The function must be named change_date_format. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport re\ndef change_date_format(dt):\n    return re.sub(r'(\\d{4})-(\\d{1,2})-(\\d{1,2})', '\\\\3-\\\\2-\\\\1', dt)\n",
+   "id": "MBPP/427",
+   "natural": "def change_date_format(date_str):\n    year, month, day = map(int, date_str.split('-'))\n    return f\"{day}-{month}-{year}\""
+  },
+  {
+   "T": "Task:\n```python\ndef split_words(txt):\n    '''\n    Given a string of words, return a list of words split on whitespace, if no whitespaces exists in the text you\n    should split on commas ',' if no commas exists you should return the number of lower-case letters with odd order in the\n    alphabet, ord('a') = 0, ord('b') = 1, ... ord('z') = 25\n    '''\n```",
+   "correct_own": "def split_words(txt):\n    if ' ' in txt:\n        return txt.split()\n    elif ',' in txt:\n        return txt.split(',')\n    else:\n        count = 0\n        for char in txt:\n            if char.islower() and (ord(char) - ord('a')) % 2 == 1:\n                count += 1\n        return count",
+   "correct_ref": "def split_words(txt):\n\n    whitespace = tuple(' \\n\\r\\t')\n    if any([x in txt for x in whitespace]): return txt.split()\n    if \",\" in txt: return txt.split(\",\")\n    cnt = 0\n    for ch in txt:\n        if ch.islower() and (ord(ch) - ord(\"a\")) % 2 == 1: cnt += 1\n    return cnt",
+   "id": "HumanEval/125",
+   "natural": "def split_words(txt):\n    '''\n    Given a string of words, return a list of words split on whitespace, if no whitespaces exists in the text you\n    should split on commas ',' if no commas exists you should return the number of lower-case letters with odd order in the\n    alphabet, ord('a') = 0, ord('b') = 1, ... ord('z') = 25\n    '''\n    # Split on whitespace\n    if ' ' in txt:\n        return txt.split()\n    # Split on comma if no whitespace\n    elif ',' in txt:\n        return txt.split(',')\n    # Count lower-case letters with odd order in the alphabet\n    else:\n        count = 0\n        for char in txt:\n            if char.islower() and ord(char) % 2 == 1:\n                count += 1\n        return count"
+  },
+  {
+   "T": "Write a function to compute the sum of digits of each number of a given list. The function must be named sum_of_digits. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef sum_of_digits(nums):\n    return sum(int(el) for n in nums for el in str(n) if el.isdigit())\n",
+   "id": "MBPP/398",
+   "natural": "def sum_of_digits(numbers):\n    return [sum(int(digit) for digit in str(num)) for num in numbers]"
+  },
+  {
+   "T": "Task:\n```python\ndef is_simple_power(x, n):\n    \"\"\"Your task is to write a function that returns true if a number x is a simple\n    power of n and false in other cases.\n    x is a simple power of n if n**int=x\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def is_simple_power(x, n):\n\n    if x == 1: return True\n    if n == 0: return x == 0\n    if n == 1: return x == 1\n    if n == -1: return abs(x) == 1\n    p = n\n    while abs(p) <= abs(x):\n        if p == x: return True\n        p = p * n\n    return False",
+   "id": "HumanEval/76",
+   "natural": "def is_simple_power(x, n):\n    if n == 0:\n        return False\n    if x == 1:\n        return True\n    if x < 1:\n        return False\n    power = 1\n    while power <= x:\n        if power == x:\n            return True\n        power *= n\n    return False"
+  },
+  {
+   "T": "Task:\n```python\ndef vowels_count(s):\n    \"\"\"Write a function vowels_count which takes a string representing\n    a word as input and returns the number of vowels in the string.\n    Vowels in this case are 'a', 'e', 'i', 'o', 'u'. Here, 'y' is also a\n    vowel, but only when it is at the end of the given word.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def vowels_count(s):\n\n    if s == \"\": return 0\n    cnt = len(list(filter(lambda ch: ch in \"aeiouAEIOU\", s)))\n    if s[-1] in \"yY\": cnt += 1\n    return cnt",
+   "id": "HumanEval/64",
+   "natural": "def vowels_count(s):\n    vowels = 'aeiou'\n    count = 0\n    for i in range(len(s)):\n        if s[i] in vowels:\n            count += 1\n    if s[-1] == 'y':\n        count += 1\n    return count"
+  },
+  {
+   "T": "Task:\n```python\ndef get_row(lst, x):\n    \"\"\"\n    You are given a 2 dimensional data, as a nested lists,\n    which is similar to matrix, however, unlike matrices,\n    each row may contain a different number of columns.\n    Given lst, and integer x, find integers x in the list,\n    and return list of tuples, [(x1, y1), (x2, y2) ...] such that\n    each tuple is a coordinate - (row, columns), starting with 0.\n    Sort coordinates initially by rows in ascending order.\n    Also, sort coordinates of the row by columns in descending order.\n    \"\"\"\n```",
+   "correct_own": "def get_row(lst, x):\n    result = []\n    for i, row in enumerate(lst):\n        for j, val in enumerate(row):\n            if val == x:\n                result.append((i, j))\n    result.sort(key=lambda t: (t[0], -t[1]))\n    return result",
+   "correct_ref": "def get_row(lst, x):\n\n    res = []\n    for i, l in enumerate(lst):\n        for j in range(len(l) - 1, -1, -1):\n            if l[j] == x: res.append((i, j))\n    return res",
+   "id": "HumanEval/87",
+   "natural": "def get_row(lst, x):\n    result = []\n    for i, row in enumerate(lst):\n        for j, val in enumerate(row):\n            if val == x:\n                result.append((i, j))\n    result.sort(key=lambda coord: coord[0])\n    for row in result:\n        if row[0] == result[0][0]:\n            row = sorted(row, key=lambda coord: -coord[1])\n    return result"
+  },
+  {
+   "T": "Task:\n```python\ndef odd_count(lst):\n    \"\"\"Given a list of strings, where each string consists of only digits, return a list.\n    Each element i of the output should be \"the number of odd elements in the\n    string i of the input.\" where all the i's should be replaced by the number\n    of odd digits in the i'th string of the input.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def odd_count(lst):\n\n\n    ans, template = [], \"the number of odd elements in the string i of the input.\"\n    for s in lst:\n        odd_cnt = len(list(filter(lambda ch: int(ch) % 2 == 1, s)))\n        ans.append(template.replace(\"i\", str(odd_cnt)))\n    return ans",
+   "id": "HumanEval/113",
+   "natural": "def odd_count(lst):\n    result = []\n    for i, s in enumerate(lst):\n        odd_count = sum(1 for c in s if int(c) % 2 != 0)\n        result.append(f\"the number of odd elements in the string {i} of the input.\")\n    return result"
+  },
+  {
+   "T": "Task:\n```python\ndef is_nested(string):\n    '''\n    Create a function that takes a string as input which contains only square brackets.\n    The function should return True if and only if there is a valid subsequence of brackets \n    where at least one bracket in the subsequence is nested.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def is_nested(string):\n\n\n    for i in range(len(string)):\n        if string[i] == \"]\": continue\n        cnt, max_nest = 0, 0\n        for j in range(i, len(string)):\n            if string[j] == \"[\":\n                cnt += 1\n            else:\n                cnt -= 1\n            max_nest = max(max_nest, cnt)\n            if cnt == 0:\n                if max_nest >= 2:\n                    return True\n                break\n    return False",
+   "id": "HumanEval/132",
+   "natural": "def is_nested(string):\n    balance = 0\n    for char in string:\n        if char == '[':\n            balance += 1\n        elif char == ']':\n            balance -= 1\n        if balance < 0:\n            return False\n    return balance > 0"
+  },
+  {
+   "T": "Write a python function to find the sum of non-repeated elements in a given list. The function must be named find_sum. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def find_sum(lst):\n    seen = set()\n    total = 0\n    for num in lst:\n        if num not in seen:\n            seen.add(num)\n            total += num\n    return total",
+   "correct_ref": "\ndef find_sum(arr): \n    return sum(set(arr))\n",
+   "id": "MBPP/777",
+   "natural": "def find_sum(lst):\n    return sum(x for x in lst if lst.count(x) == 1)"
+  },
+  {
+   "T": "Task:\n```python\ndef fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def fib(n: int):\n\n\n    if n == 0: return 0\n    if n <= 2: return 1\n    a, b = 1, 1\n    for _ in range(3, n + 1):\n        a, b, = b, a + b\n    return b",
+   "id": "HumanEval/55",
+   "natural": "def fib(n: int) -> int:\n    \"\"\"Return n-th Fibonacci number.\"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fib(n-1) + fib(n-2)"
+  },
+  {
+   "T": "Write a function to sort a given list of strings of numbers numerically. https://www.geeksforgeeks.org/python-sort-numeric-strings-in-a-list/ The function must be named sort_numeric_strings. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef sort_numeric_strings(nums_str):\n    return sorted([int(x) for x in nums_str])\n",
+   "id": "MBPP/749",
+   "natural": "def sort_numeric_strings(str_list):\n    # Convert each string to an integer and sort the list\n    sorted_list = sorted(str_list, key=lambda x: int(x))\n    return sorted_list"
+  },
+  {
+   "T": "Task:\n```python\ndef compare_one(a, b):\n    \"\"\"\n    Create a function that takes integers, floats, or strings representing\n    real numbers, and returns the larger variable in its given variable type.\n    Return None if the values are equal.\n    Note: If a real number is represented as a string, the floating point might be . or ,\n    \"\"\"\n```",
+   "correct_own": "def compare_one(a, b):\n    \"\"\"\n    Create a function that takes integers, floats, or strings representing\n    real numbers, and returns the larger variable in its given variable type.\n    Return None if the values are equal.\n    Note: If a real number is represented as a string, the floating point might be . or ,\n    \"\"\"\n    # Convert a and b to floats for comparison\n    try:\n        a_float = float(a.replace(',', '.')) if isinstance(a, str) else float(a)\n        b_float = float(b.replace(',', '.')) if isinstance(b, str) else float(b)\n    except ValueError:\n        return None  # If conversion is not possible, return None\n    \n    if a_float > b_float:\n        return a\n    elif b_float > a_float:\n        return b\n    else:\n        return None",
+   "correct_ref": "def compare_one(a, b):\n\n\n    num_a = float(str(a).replace(\",\", \".\"))\n    num_b = float(str(b).replace(\",\", \".\"))\n    if num_a == num_b:\n        return None\n    return a if num_a > num_b else b",
+   "id": "HumanEval/137",
+   "natural": "def compare_one(a, b):\n    \"\"\"\n    Create a function that takes integers, floats, or strings representing\n    real numbers, and returns the larger variable in its given variable type.\n    Return None if the values are equal.\n    Note: If a real number is represented as a string, the floating point might be . or ,\n    \"\"\"\n    # Convert a and b to floats for comparison\n    try:\n        a_float = float(a.replace(',', '.'))\n    except ValueError:\n        a_float = a\n    try:\n        b_float = float(b.replace(',', '.'))\n    except ValueError:\n        b_float = b\n    \n    # Compare the float values\n    if a_float > b_float:\n        return a\n    elif b_float > a_float:\n        return b\n    else:\n        return None"
+  },
+  {
+   "T": "Task:\n```python\ndef count_up_to(n):\n    \"\"\"Implement a function that takes an non-negative integer and returns an array of the first n\n    integers that are prime numbers and less than n.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def count_up_to(n):\n\n\n    ans = []\n    isprime = [True] * (n + 1)\n    for i in range(2, n):\n        if isprime[i]:\n            ans.append(i)\n            for j in range(i + i, n, i):\n                isprime[j] = False\n    return ans",
+   "id": "HumanEval/96",
+   "natural": "def count_up_to(n):\n    \"\"\"Implement a function that takes an non-negative integer and returns an array of the first n\n    integers that are prime numbers and less than n.\"\"\"\n    if n <= 2:\n        return []\n    def is_prime(num):\n        if num < 2:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n    primes = []\n    num = 2\n    while len(primes) < n:\n        if is_prime(num):\n            primes.append(num)\n        num += 1\n    return primes"
+  },
+  {
+   "T": "Task:\n```python\ndef get_closest_vowel(word):\n    \"\"\"You are given a word. Your task is to find the closest vowel that stands between \n    two consonants from the right side of the word (case sensitive).\n    \n    Vowels in the beginning and ending doesn't count. Return empty string if you didn't\n    find any vowel met the above condition. \n\n    You may assume that the given string contains English letter only.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def get_closest_vowel(word):\n\n\n    def is_vowel(ch: str) -> bool:\n        return ch in \"aeiouAEIOU\"\n    for i in range(len(word) - 2, 0, -1):\n        if is_vowel(word[i]) and not is_vowel(word[i-1]) and not is_vowel(word[i+1]):\n            return word[i]\n    return \"\"",
+   "id": "HumanEval/118",
+   "natural": "def get_closest_vowel(word):\n    vowels = \"AEIOUaeiou\"\n    for i in range(len(word) - 2, -1, -1):\n        if word[i] in vowels:\n            return word[i]\n    return \"\""
+  },
+  {
+   "T": "Write a function to remove tuples from the given tuple. The function must be named remove_nested. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def remove_nested(tup):\n    return tuple(item for item in tup if not isinstance(item, tuple))",
+   "correct_ref": "\ndef remove_nested(test_tup):\n  return tuple(e for e in test_tup if not isinstance(e, tuple))\n",
+   "id": "MBPP/791",
+   "natural": "def remove_nested(tup):\n    result = []\n    for item in tup:\n        if isinstance(item, tuple):\n            result.append(remove_nested(item))\n        else:\n            result.append(item)\n    return tuple(result)"
+  },
+  {
+   "T": "Task:\n```python\ndef add_elements(arr, k):\n    \"\"\"\n    Given a non-empty array of integers arr and an integer k, return\n    the sum of the elements with at most two digits from the first k elements of arr.\n\n    Constraints:\n        1. 1 <= len(arr) <= 100\n        2. 1 <= k <= len(arr)\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def add_elements(arr, k):\n\n\n    def digits(x: int) -> int:\n        s = str(x)\n        return len(s) - 1 if s[0] == \"-\" else len(s)\n    return sum(filter(lambda x: digits(x) <= 2, arr[:k]))",
+   "id": "HumanEval/122",
+   "natural": "def add_elements(arr, k):\n    \"\"\"\n    Given a non-empty array of integers arr and an integer k, return\n    the sum of the elements with at most two digits from the first k elements of arr.\n\n    Constraints:\n        1. 1 <= len(arr) <= 100\n        2. 1 <= k <= len(arr)\n    \"\"\"\n    return sum(x for x in arr[:k] if -99 < x < 100)"
+  },
+  {
+   "T": "Write a function to extract the nth element from a given list of tuples. The function must be named extract_nth_element. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef extract_nth_element(list1, n):\n    return [x[n] for x in list1]\n",
+   "id": "MBPP/413",
+   "natural": "def extract_nth_element(tuples_list, n):\n    return tuples_list[n][0] if n < len(tuples_list) else None"
+  },
+  {
+   "T": "Task:\n```python\ndef words_string(s):\n    \"\"\"\n    You will be given a string of words separated by commas or spaces. Your task is\n    to split the string into words and return an array of the words.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def words_string(s):\n\n    words = (s.replace(\",\", \" \")).split()\n    return [word for word in words if word != \"\"]",
+   "id": "HumanEval/101",
+   "natural": "def words_string(s):\n    # Split the string using both commas and spaces as delimiters\n    # Then remove any empty strings that may result from splitting\n    return [word for word in s.split(',') if word.strip() != '']"
+  },
+  {
+   "T": "Task:\n```python\ndef sum_squares(lst):\n    \"\"\"\n    This function will take a list of integers. For all entries in the list, the function shall square the integer entry if its index is a \n    multiple of 3 and will cube the integer entry if its index is a multiple of 4 and not a multiple of 3. The function will not \n    change the entries in the list whose indexes are not a multiple of 3 or 4. The function shall then return the sum of all entries.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def sum_squares(lst):\n\n    ans = 0\n    for i, num in enumerate(lst):\n        if i % 3 == 0:\n            ans += num ** 2\n        elif i % 4 == 0:\n            ans += num ** 3\n        else:\n            ans += num\n    return ans",
+   "id": "HumanEval/142",
+   "natural": "def sum_squares(lst):\n    total = 0\n    for i in range(len(lst)):\n        if i % 3 == 0:\n            total += lst[i] ** 2\n        elif i % 4 == 0:\n            total += lst[i] ** 3\n    return total"
+  },
+  {
+   "T": "Task:\n```python\ndef solution(lst):\n    \"\"\"Given a non-empty list of integers, return the sum of all of the odd elements that are in even positions.\n    \"\"\"\n```",
+   "correct_own": "def solution(lst):\n    total = 0\n    for i in range(0, len(lst), 2):\n        if lst[i] % 2 != 0:\n            total += lst[i]\n    return total",
+   "correct_ref": "def solution(lst):\n\n\n    return sum(lst[i] for i in range(len(lst)) if i % 2 == 0 and lst[i] % 2 == 1)",
+   "id": "HumanEval/121",
+   "natural": "def solution(lst):\n    total = 0\n    for i in range(len(lst)):\n        if i % 2 == 1 and lst[i] % 2 == 1:\n            total += lst[i]\n    return total"
+  },
+  {
+   "T": "Task:\n```python\ndef fix_spaces(text):\n    \"\"\"\n    Given a string text, replace all spaces in it with underscores, \n    and if a string has more than 2 consecutive spaces, \n    then replace all consecutive spaces with -\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def fix_spaces(text):\n\n    ans = text\n    for i in range(len(text), 2, -1):\n        ans = ans.replace(\" \" * i, \"-\")\n    return ans.replace(\" \", \"_\")",
+   "id": "HumanEval/140",
+   "natural": "def fix_spaces(text):\n    \"\"\"\n    Given a string text, replace all spaces in it with underscores, \n    and if a string has more than 2 consecutive spaces, \n    then replace all consecutive spaces with '-'.\n    \"\"\"\n    # Split the text into parts based on sequences of spaces\n    parts = text.split()\n    # Replace sequences of 1 or 2 spaces with underscores\n    # Replace sequences of 3 or more spaces with '-'\n    fixed_parts = []\n    for part in parts:\n        if len(part) > 2:\n            fixed_parts.append('-')\n        else:\n            fixed_parts.append('_' * len(part))\n    return ''.join(fixed_parts)"
+  },
+  {
+   "T": "Task:\n```python\ndef sum_squares(lst):\n    \"\"\"You are given a list of numbers.\n    You need to return the sum of squared numbers in the given list,\n    round each element in the list to the upper int(Ceiling) first.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def sum_squares(lst):\n\n    import math\n    return sum(map(lambda x: math.ceil(x) ** 2, lst))",
+   "id": "HumanEval/133",
+   "natural": "def sum_squares(lst):\n    return sum(round(x) for x in lst)"
+  },
+  {
+   "T": "Write a python function to count the occurence of all elements of list in a tuple. The function must be named count_Occurrence. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nfrom collections import Counter \ndef count_Occurrence(tup, lst): \n    return sum(tup.count(ele) for ele in lst)\n",
+   "id": "MBPP/446",
+   "natural": "def count_Occurrence(lst, tpl):\n    return {item: lst.count(item) for item in tpl}"
+  },
+  {
+   "T": "Task:\n```python\ndef cycpattern_check(a , b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def cycpattern_check(a , b):\n\n    if a == b:\n        return True\n    if b == \"\":\n        return True\n    for i in range(0, len(b)):\n        if b[i:] + b[:i] in a:\n            return True\n    return False",
+   "id": "HumanEval/154",
+   "natural": "def cycpattern_check(a, b):\n    \"\"\"You are given 2 words. You need to return True if the second word or any of its rotations is a substring in the first word\"\"\"\n    if len(b) > len(a):\n        return False\n    for i in range(len(b)):\n        rotated = b[i:] + b[:i]\n        if rotated in a:\n            return True\n    return False"
+  },
+  {
+   "T": "Task:\n```python\ndef file_name_check(file_name):\n    \"\"\"Create a function which takes a string representing a file's name, and returns\n    'Yes' if the the file's name is valid, and returns 'No' otherwise.\n    A file's name is considered to be valid if and only if all the following conditions \n    are met:\n    - There should not be more than three digits ('0'-'9') in the file's name.\n    - The file's name contains exactly one dot '.'\n    - The substring before the dot should not be empty, and it starts with a letter from \n    the latin alphapet ('a'-'z' and 'A'-'Z').\n    - The substring after the dot should be one of these: ['txt', 'exe', 'dll']\n    \"\"\"\n```",
+   "correct_own": "def file_name_check(file_name):\n    import re\n    if '.' not in file_name:\n        return 'No'\n    parts = file_name.split('.')\n    if len(parts) != 2:\n        return 'No'\n    name_part, ext_part = parts\n    if not name_part or not name_part[0].isalpha():\n        return 'No'\n    if ext_part not in ['txt', 'exe', 'dll']:\n        return 'No'\n    if sum(1 for c in name_part if c.isdigit()) > 3:\n        return 'No'\n    return 'Yes'",
+   "correct_ref": "def file_name_check(file_name):\n\n    if len(list(filter(lambda ch: ch.isdigit(), file_name))) > 3:\n        return \"No\"\n    f_list = file_name.split(\".\")\n    if len(f_list) != 2: return \"No\"\n    if len(f_list[0]) == 0: return \"No\"\n    if not f_list[0][0].isalpha(): return \"No\"\n    if f_list[1] not in [\"txt\", \"exe\", \"dll\"]: return \"No\"\n    return \"Yes\"",
+   "id": "HumanEval/141",
+   "natural": "def file_name_check(file_name):\n    import re\n    # Check if the file name has exactly one dot\n    if file_name.count('.') != 1:\n        return 'No'\n    # Split the file name into the part before and after the dot\n    name_part, ext_part = file_name.split('.')\n    # Check if the part before the dot is not empty and starts with a latin letter\n    if not name_part or not re.match(r'^[a-zA-Z]', name_part):\n        return 'No'\n    # Check if the part after the dot is one of the allowed extensions\n    if ext_part not in ['txt', 'exe', 'dll']:\n        return 'No'\n    # Check if there are more than three digits in the entire file name\n    if sum(1 for char in file_name if char.isdigit()) > 3:\n        return 'No'\n    return 'Yes'"
+  },
+  {
+   "T": "Write a function to remove leading zeroes from an ip address. The function must be named removezero_ip. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport re\ndef removezero_ip(ip):\n return re.sub('\\.[0]*', '.', ip)\n",
+   "id": "MBPP/593",
+   "natural": "def removezero_ip(ip_address):\n    return ip_address.lstrip('0') if ip_address.lstrip('0') != '' else '0'"
+  },
+  {
+   "T": "Task:\n```python\ndef is_sorted(lst):\n    '''\n    Given a list of numbers, return whether or not they are sorted\n    in ascending order. If list has more than 1 duplicate of the same\n    number, return False. Assume no negative numbers and only integers.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def is_sorted(lst):\n\n\n    count = dict()\n    for x in lst:\n        if x not in count: count[x] = 0\n        count[x] += 1\n        if count[x] > 2: return False\n    return lst == sorted(lst)",
+   "id": "HumanEval/126",
+   "natural": "def is_sorted(lst):\n    for i in range(1, len(lst)):\n        if lst[i] < lst[i-1]:\n            return False\n    return True"
+  },
+  {
+   "T": "Task:\n```python\ndef circular_shift(x, shift):\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    and return the result as a string.\n    If shift > number of digits, return digits reversed.\n    \"\"\"\n```",
+   "correct_own": "def circular_shift(x, shift):\n    x_str = str(x)\n    digits = len(x_str)\n    if shift > digits:\n        return x_str[::-1]\n    else:\n        return x_str[-shift:] + x_str[:-shift]",
+   "correct_ref": "def circular_shift(x, shift):\n\n\n    s = str(x)\n    if shift > len(s): return s[::-1]\n    shift %= len(s)\n    if shift == 0:\n        return s\n    else:\n        return s[len(s) - shift:] + s[:len(s) - shift]",
+   "id": "HumanEval/65",
+   "natural": "def circular_shift(x, shift):\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    and return the result as a string.\n    If shift > number of digits, return digits reversed.\n    \"\"\"\n    x_str = str(x)\n    length = len(x_str)\n    shift = shift % length  # Handle shifts larger than the number of digits\n    if shift == 0:\n        return x_str\n    return x_str[-shift:] + x_str[:-shift]"
+  },
+  {
+   "T": "Task:\n```python\ndef encrypt(s):\n    \"\"\"Create a function encrypt that takes a string as an argument and\n    returns a string encrypted with the alphabet being rotated. \n    The alphabet should be rotated in a manner such that the letters \n    shift down by two multiplied to two places.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def encrypt(s):\n\n    d = 'abcdefghijklmnopqrstuvwxyz'\n    return \"\".join(map(lambda ch: chr((ord(ch) - ord(\"a\") + 4) % 26 + ord(\"a\")) if ch in d else ch, s))",
+   "id": "HumanEval/89",
+   "natural": "def encrypt(s):\n    result = \"\"\n    for char in s:\n        if 'a' <= char <= 'z':\n            # Shift down by 2 places in the alphabet\n            shifted = chr((ord(char) - ord('a') - 2) % 26 + ord('a'))\n            result += shifted\n        elif 'A' <= char <= 'Z':\n            # Shift down by 2 places in the alphabet\n            shifted = chr((ord(char) - ord('A') - 2) % 26 + ord('A'))\n            result += shifted\n        else:\n            result += char\n    return result"
+  },
+  {
+   "T": "Write a function to sort each sublist of strings in a given list of lists. The function must be named sort_sublists. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef sort_sublists(input_list):\n    return [sorted(x) for x in input_list]\n",
+   "id": "MBPP/104",
+   "natural": "def sort_sublists(lst):\n    for i in range(len(lst)):\n        lst[i].sort()\n    return lst"
+  },
+  {
+   "T": "Task:\n```python\ndef same_chars(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def same_chars(s0: str, s1: str):\n\n    return set(s0) == set(s1)",
+   "id": "HumanEval/54",
+   "natural": "def same_chars(s0: str, s1: str) -> bool:\n    return sorted(s0) == sorted(s1)"
+  },
+  {
+   "T": "Task:\n```python\ndef intersection(interval1, interval2):\n    \"\"\"You are given two intervals,\n    where each interval is a pair of integers. For example, interval = (start, end) = (1, 2).\n    The given intervals are closed which means that the interval (start, end)\n    includes both start and end.\n    For each given interval, it is assumed that its start is less or equal its end.\n    Your task is to determine whether the length of intersection of these two \n    intervals is a prime number.\n\n    If the length of the intersection is a prime number, return \"YES\",\n    otherwise, return \"NO\".\n    If the two intervals don't intersect, return \"NO\".\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def intersection(interval1, interval2):\n\n\n    def is_prime(a):\n        return not (a < 2 or any(a % x == 0 for x in range(2, int(a ** 0.5) + 1)))\n    if interval1[0] > interval2[0]: interval1, interval2 = interval2, interval1\n    l, r = interval2[0], min(interval1[1], interval2[1])\n    return \"YES\" if is_prime(r - l) else \"NO\"",
+   "id": "HumanEval/127",
+   "natural": "def intersection(interval1, interval2):\n    start1, end1 = interval1\n    start2, end2 = interval2\n\n    # Find the start and end of the intersection\n    start = max(start1, start2)\n    end = min(end1, end2)\n\n    # Check if there is an intersection\n    if start > end:\n        return \"NO\"\n\n    # Calculate the length of the intersection\n    length = end - start + 1\n\n    # Check if the length is a prime number\n    if length < 2:\n        return \"NO\"\n    for i in range(2, int(length**0.5) + 1):\n        if length % i == 0:\n            return \"NO\"\n    return \"YES\""
+  },
+  {
+   "T": "Task:\n```python\ndef closest_integer(value):\n    '''\n    Create a function that takes a value (string) representing a number\n    and returns the closest integer to it. If the number is equidistant\n    from two integers, round it away from zero.\n\n    Note:\n    Rounding away from zero means that if the given number is equidistant\n    from two integers, the one you should return is the one that is the\n    farthest from zero.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def closest_integer(value):\n\n\n    def rounding(val):\n        if abs(val - int(val)) != 0.5:\n            return round(val)\n        if val > 0:\n            return int(val) + 1\n        else:\n            return int(val) - 1\n    return rounding(float(value))",
+   "id": "HumanEval/99",
+   "natural": "def closest_integer(value):\n    '''\n    Create a function that takes a value (string) representing a number\n    and returns the closest integer to it. If the number is equidistant\n    from two integers, round it away from zero.\n    '''\n    # Convert the string to a float\n    num = float(value)\n    \n    # Check if the number is equidistant from two integers\n    if num - int(num) == 0.5:\n        # Round away from zero\n        return int(num) + 1 if num > 0 else int(num) - 1\n    else:\n        # Use standard rounding\n        return round(num)"
+  },
+  {
+   "T": "Write a function to find the size in bytes of the given tuple. The function must be named tuple_size. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\nimport sys \ndef tuple_size(tuple_list):\n  return sys.getsizeof(tuple_list)\n",
+   "id": "MBPP/596",
+   "natural": "def tuple_size(t):\n    return sys.getsizeof(t)"
+  },
+  {
+   "T": "Write a function that matches a string that has an a followed by three 'b'. The function must be named text_match_three. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "import re\n\ndef text_match_three(text):\n    pattern = r'a(b{3})'\n    return re.search(pattern, text) is not None",
+   "correct_ref": "\nimport re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)\n",
+   "id": "MBPP/787",
+   "natural": "import re\n\ndef text_match_three(text):\n    pattern = r'a\\b{3}'\n    return bool(re.search(pattern, text))"
+  },
+  {
+   "T": "Task:\n```python\ndef largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def largest_prime_factor(n: int):\n\n\n    isprime = [True] * (n + 1)\n    for i in range(2, n + 1):\n        if isprime[i]:\n            for j in range(i + i, n, i):\n                isprime[j] = False\n    for i in range(n - 1, 0, -1):\n        if isprime[i] and n % i == 0:\n            return i",
+   "id": "HumanEval/59",
+   "natural": "def largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\"\"\"\n    # Handle the case of even numbers\n    while n % 2 == 0:\n        n //= 2\n    # Check for odd factors starting from 3\n    i = 3\n    while i * i <= n:\n        while n % i == 0:\n            n //= i\n        i += 2\n    # If n is a prime number greater than 2\n    return n"
+  },
+  {
+   "T": "Task:\n```python\ndef any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def any_int(x, y, z):\n\n    if type(x) != int or type(y) != int or type(z) != int: return False\n    return x == y + z or y == x + z or z == y + x",
+   "id": "HumanEval/92",
+   "natural": "def any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    '''\n    return (x == y + z and x.is_integer() and y.is_integer() and z.is_integer()) or \\\n           (y == x + z and x.is_integer() and y.is_integer() and z.is_integer()) or \\\n           (z == x + y and x.is_integer() and y.is_integer() and z.is_integer())"
+  },
+  {
+   "T": "Write a function to convert tuple string to integer tuple. The function must be named tuple_str_int. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef tuple_str_int(test_str):\n  return tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n",
+   "id": "MBPP/785",
+   "natural": "def tuple_str_int(s):\n    return tuple(map(int, s.split()))"
+  },
+  {
+   "T": "Task:\n```python\ndef eat(number, need, remaining):\n    \"\"\"\n    You're a hungry rabbit, and you already have eaten a certain number of carrots,\n    but now you need to eat more carrots to complete the day's meals.\n    you should return an array of [ total number of eaten carrots after your meals,\n                                    the number of carrots left after your meals ]\n    if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n\n    Variables:\n    @number : integer\n        the number of carrots that you have eaten.\n    @need : integer\n        the number of carrots that you need to eat.\n    @remaining : integer\n        the number of remaining carrots thet exist in stock\n    \n    Constrain:\n    * 0 <= number <= 1000\n    * 0 <= need <= 1000\n    * 0 <= remaining <= 1000\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def eat(number, need, remaining):\n\n\n    if need <= remaining:\n        return [number + need, remaining - need]\n    else:\n        return [number + remaining, 0]",
+   "id": "HumanEval/159",
+   "natural": "def eat(number, need, remaining):\n    \"\"\"\n    You're a hungry rabbit, and you already have eaten a certain number of carrots,\n    but now you need to eat more carrots to complete the day's meals.\n    you should return an array of [ total number of eaten carrots after your meals,\n                                    the number of carrots left after your meals ]\n    if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n\n    Variables:\n    @number : integer\n        the number of carrots that you have eaten.\n    @need : integer\n        the number of carrots that you need to eat.\n    @remaining : integer\n        the number of remaining carrots that exist in stock\n    \n    Constrain:\n    * 0 <= number <= 1000\n    * 0 <= need <= 1000\n    * 0 <= remaining <= 1000\n    \"\"\"\n    total_eaten = number + need\n    if remaining >= need:\n        return [total_eaten, remaining - need]\n    else:\n        return [total_eaten, 0]"
+  },
+  {
+   "T": "Task:\n```python\ndef check_if_last_char_is_a_letter(txt):\n    '''\n    Create a function that returns True if the last character\n    of a given string is an alphabetical character and is not\n    a part of a word, and False otherwise.\n    Note: \"word\" is a group of characters separated by space.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def check_if_last_char_is_a_letter(txt):\n\n    if len(txt) == 0: return False\n    if len(txt) == 1: return txt.isalpha()\n    return txt[-1].isalpha() and txt[-2] == \" \"",
+   "id": "HumanEval/134",
+   "natural": "def check_if_last_char_is_a_letter(txt):\n    if not txt:\n        return False\n    words = txt.split()\n    last_char = words[-1][-1]\n    return last_char.isalpha()"
+  },
+  {
+   "T": "Task:\n```python\nfrom typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\" From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "from typing import List\n\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n\n    num_cnt = dict()\n    for number in numbers:\n        if number not in num_cnt:\n            num_cnt[number] = 0\n        num_cnt[number] += 1\n    return [number for number in numbers if num_cnt[number] == 1]",
+   "id": "HumanEval/26",
+   "natural": "from typing import List\n\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    seen = set()\n    result = []\n    for num in numbers:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result"
+  },
+  {
+   "T": "Task:\n```python\ndef multiply(a, b):\n    \"\"\"Complete the function that takes two integers and returns \n    the product of their unit digits.\n    Assume the input is always valid.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def multiply(a, b):\n\n    return int(str(a)[-1]) * int(str(b)[-1])",
+   "id": "HumanEval/97",
+   "natural": "def multiply(a, b):\n    return (a % 10) * (b % 10)"
+  },
+  {
+   "T": "Task:\n```python\nfrom typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n\n    return list(filter(lambda x: type(x) == int, values))",
+   "id": "HumanEval/22",
+   "natural": "from typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers \"\"\"\n    return [value for value in values if isinstance(value, int)]"
+  },
+  {
+   "T": "Task:\n```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"\n```",
+   "correct_own": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            return string + string[:i][::-1]\n    return string + string[::-1]",
+   "correct_ref": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n\n    if is_palindrome(string):\n        return string\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            return string + string[i-1::-1]",
+   "id": "HumanEval/10",
+   "natural": "def is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    \"\"\"\n    for i in range(len(string), -1, -1):\n        if is_palindrome(string[i:]):\n            return string + string[:i][::-1]\n    return string + string[::-1]"
+  },
+  {
+   "T": "Write a function to extract the elementwise and tuples from the given two tuples. The function must be named and_tuples. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def and_tuples(t1, t2):\n    return tuple(a & b for a, b in zip(t1, t2))",
+   "correct_ref": "\ndef and_tuples(test_tup1, test_tup2):\n  return tuple(x & y for x, y in zip(test_tup1, test_tup2))\n",
+   "id": "MBPP/429",
+   "natural": "def and_tuples(t1, t2):\n    return tuple(zip(t1, t2))"
+  },
+  {
+   "T": "Task:\n```python\ndef choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there's no such number, then the function should return -1.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def choose_num(x, y):\n\n\n    if x > y: return -1\n    if x == y: return y if y % 2 == 0 else -1\n    return y if y % 2 == 0 else y - 1",
+   "id": "HumanEval/102",
+   "natural": "def choose_num(x, y):\n    \"\"\"This function takes two positive numbers x and y and returns the\n    biggest even integer number that is in the range [x, y] inclusive. If \n    there's no such number, then the function should return -1.\"\"\"\n    if x > y:\n        return -1\n    # Find the largest even number <= y\n    if y % 2 == 0:\n        return y\n    else:\n        return y - 1"
+  },
+  {
+   "T": "Write a function to that returns true if the input string contains sequences of lowercase letters joined with an underscore and false otherwise. The function must be named text_lowercase_underscore. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def text_lowercase_underscore(s):\n    import re\n    pattern = r'^[a-z]+(?:_[a-z]+)*$'\n    return bool(re.match(pattern, s))",
+   "correct_ref": "\nimport re\ndef text_lowercase_underscore(text):\n        return bool(re.match('^[a-z]+(_[a-z]+)*$', text))\n",
+   "id": "MBPP/16",
+   "natural": "def text_lowercase_underscore(s):\n    import re\n    return bool(re.search(r'[a-z]+_[a-z]+', s))"
+  },
+  {
+   "T": "Write a python function to reverse only the vowels of a given string (where y is not a vowel). The function must be named reverse_vowels. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef reverse_vowels(str1):\n\tis_vowel = lambda x: x in 'aeiouAEIOU'\n\tpos = [i for i, c in enumerate(str1) if is_vowel(c)]\n\treturn ''.join(c if not is_vowel(c) else str1[pos.pop()] for c in str1)\n\t\t\n",
+   "id": "MBPP/131",
+   "natural": "def reverse_vowels(s):\n    vowels = 'aeiou'\n    s_list = list(s)\n    left = 0\n    right = len(s) - 1\n    while left < right:\n        if s[left] in vowels:\n            while left < right and s[right] not in vowels:\n                right -= 1\n            s_list[left], s_list[right] = s_list[right], s_list[left]\n            right -= 1\n        left += 1\n    return ''.join(s_list)"
+  },
+  {
+   "T": "Task:\n```python\ndef simplify(x, n):\n    \"\"\"Your task is to implement a function that will simplify the expression\n    x * n. The function returns True if x * n evaluates to a whole number and False\n    otherwise. Both x and n, are string representation of a fraction, and have the following format,\n    <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n\n    You can assume that x, and n are valid fractions, and do not have zero as denominator.\n    \"\"\"\n```",
+   "correct_own": "def simplify(x, n):\n    # Split the fractions into numerators and denominators\n    x_num, x_den = map(int, x.split('/'))\n    n_num, n_den = map(int, n.split('/'))\n    \n    # Calculate the product of the fractions\n    product_num = x_num * n_num\n    product_den = x_den * n_den\n    \n    # Check if the product is a whole number\n    return product_num % product_den == 0",
+   "correct_ref": "def simplify(x, n):\n\n\n    x1, x2 = map(int, x.split(\"/\"))\n    n1, n2 = map(int, n.split(\"/\"))\n    return (x1 * n1) % (x2 * n2) == 0",
+   "id": "HumanEval/144",
+   "natural": "def simplify(x, n):\n    \"\"\"Your task is to implement a function that will simplify the expression\n    x * n. The function returns True if x * n evaluates to a whole number and False\n    otherwise. Both x and n, are string representation of a fraction, and have the following format,\n    <numerator>/<denominator> where both numerator and denominator are positive whole numbers.\n\n    You can assume that x, and n are valid fractions, and do not have zero as denominator.\"\"\"\n    # Parse x and n into numerators and denominators\n    x_num, x_den = map(int, x.split('/'))\n    n_num, n_den = map(int, n.split('/'))\n    \n    # Calculate the product of the fractions\n    total_num = x_num * n_num\n    total_den = x_den * n_den\n    \n    # Check if the product is a whole number\n    return total_den % total_num == 0"
+  },
+  {
+   "T": "Write a python function which takes a list of lists, where each sublist has two elements, and returns a list of two lists where the first list has the first element of each sublist and the second one has the second. The function must be named merge. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef merge(lst):  \n    return [list(ele) for ele in list(zip(*lst))] \n",
+   "id": "MBPP/612",
+   "natural": "def merge(lists):\n    first = []\n    second = []\n    for sublist in lists:\n        first.append(sublist[0])\n        second.append(sublist[1])\n    return [first, second]"
+  },
+  {
+   "T": "Task:\n```python\ndef iscube(a):\n    '''\n    Write a function that takes an integer a and returns True \n    if this ingeger is a cube of some integer number.\n    Note: you may assume the input is always valid.\n    '''\n```",
+   "correct_own": null,
+   "correct_ref": "def iscube(a):\n\n    a = abs(a)\n    return int(round(a ** (1. / 3))) ** 3 == a",
+   "id": "HumanEval/77",
+   "natural": "def iscube(a):\n    return a == round(a ** (1/3)) ** 3"
+  },
+  {
+   "T": "Write a function that takes in a list and an element and inserts the element before each element in the list, and returns the resulting list. The function must be named insert_element. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef insert_element(list1, element):\n    list1 = [v for elt in list1 for v in (element, elt)]\n    return list1\n",
+   "id": "MBPP/251",
+   "natural": "def insert_element(lst, element):\n    return [element] + lst"
+  },
+  {
+   "T": "Task:\n```python\ndef generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def generate_integers(a, b):\n\n\n    if a > b: a, b = b, a\n    return [i for i in range(a, min(b + 1, 10)) if i % 2 == 0]",
+   "id": "HumanEval/163",
+   "natural": "def generate_integers(a, b):\n    \"\"\"\n    Given two positive integers a and b, return the even digits between a\n    and b, in ascending order.\n    \"\"\"\n    result = []\n    for num in range(a, b + 1):\n        for digit in str(num):\n            if int(digit) % 2 == 0:\n                result.append(int(digit))\n    return result"
+  },
+  {
+   "T": "Write a function to check if each element of second tuple is smaller than its corresponding element in the first tuple. The function must be named check_smaller. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": "def check_smaller(t1, t2):\n    return all(t2[i] < t1[i] for i in range(len(t2)))",
+   "correct_ref": "\ndef check_smaller(test_tup1, test_tup2):\n  return all(x > y for x, y in zip(test_tup1, test_tup2))\n",
+   "id": "MBPP/809",
+   "natural": "def check_smaller(tuple1, tuple2):\n    return all(t1 < t2 for t1, t2 in zip(tuple1, tuple2))"
+  },
+  {
+   "T": "Task:\n```python\ndef Strongest_Extension(class_name, extensions):\n    \"\"\"You will be given the name of a class (a string) and a list of extensions.\n    The extensions are to be used to load additional classes to the class. The\n    strength of the extension is as follows: Let CAP be the number of the uppercase\n    letters in the extension's name, and let SM be the number of lowercase letters \n    in the extension's name, the strength is given by the fraction CAP - SM. \n    You should find the strongest extension and return a string in this \n    format: ClassName.StrongestExtensionName.\n    If there are two or more extensions with the same strength, you should\n    choose the one that comes first in the list.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def Strongest_Extension(class_name, extensions):\n\n\n    def strength(s: str) -> int:\n        CAP, SM = 0, 0\n        for ch in s:\n            if ch.isupper(): CAP += 1\n            if ch.islower(): SM += 1\n        return CAP - SM\n    max_strength = max(map(strength, extensions))\n    for e in extensions:\n        if strength(e) == max_strength:\n            return class_name + \".\" + e",
+   "id": "HumanEval/153",
+   "natural": "def Strongest_Extension(class_name, extensions):\n    strongest_extension = \"\"\n    max_strength = float('-inf')\n    \n    for extension in extensions:\n        cap = sum(1 for c in extension if c.isupper())\n        sm = sum(1 for c in extension if c.islower())\n        strength = cap - sm\n        \n        if strength > max_strength or (strength == max_strength and extension < strongest_extension):\n            max_strength = strength\n            strongest_extension = extension\n    \n    return f\"{class_name}.{strongest_extension}\""
+  },
+  {
+   "T": "Write a function to convert more than one list to nested dictionary. The function must be named convert_list_dictionary. Respond with exactly one ```python code block and nothing else.",
+   "correct_own": null,
+   "correct_ref": "\ndef convert_list_dictionary(l1, l2, l3):\n     result = [{x: {y: z}} for (x, y, z) in zip(l1, l2, l3)]\n     return result\n",
+   "id": "MBPP/391",
+   "natural": "def convert_list_dictionary(lists):\n    \"\"\"\n    Converts a list of lists into a nested dictionary.\n    \n    Args:\n        lists (list of lists): A list where each element is a list containing keys and values.\n        \n    Returns:\n        dict: A nested dictionary created from the input lists.\n    \"\"\"\n    nested_dict = {}\n    for lst in lists:\n        if len(lst) < 2:\n            continue  # Skip if the list has less than two elements\n        key = lst[0]\n        value = lst[1:]\n        if key in nested_dict:\n            # If the key already exists, append the new value to the list\n            nested_dict[key].append(value)\n        else:\n            # If the key does not exist, create a new list with the value\n            nested_dict[key] = [value]\n    return nested_dict"
+  },
+  {
+   "T": "Task:\n```python\ndef encode(message):\n    \"\"\"\n    Write a function that takes a message, and encodes in such a \n    way that it swaps case of all letters, replaces all vowels in \n    the message with the letter that appears 2 places ahead of that \n    vowel in the english alphabet. \n    Assume only letters.\n    \"\"\"\n```",
+   "correct_own": null,
+   "correct_ref": "def encode(message):\n\n\n    def switch_case(ch):\n        if ord(\"A\") <= ord(ch) <= ord(\"Z\"):\n            return chr(ord(ch) + 32)\n        elif ord(\"a\") <= ord(ch) <= ord(\"z\"):\n            return chr(ord(ch) - 32)\n        else:\n            return ch\n    \n    def vowel_change(ch):\n        return ch if ch not in \"aeiouAEIOU\" else chr(ord(ch) + 2)\n    \n    m = \"\".join(map(switch_case, message))\n    return \"\".join(map(vowel_change, m))",
+   "id": "HumanEval/93",
+   "natural": "def encode(message):\n    vowels = 'aeiouAEIOU'\n    result = ''\n    for char in message:\n        if char.isalpha():\n            # Swap case\n            swapped_char = char.swapcase()\n            # Check if it's a vowel\n            if swapped_char in vowels:\n                # Replace with the letter 2 places ahead\n                # Handle both lowercase and uppercase\n                if swapped_char.islower():\n                    new_char = chr(ord(swapped_char) + 2)\n                else:\n                    new_char = chr(ord(swapped_char) - 2)\n                result += new_char\n            else:\n                result += swapped_char\n        else:\n            result += char\n    return result"
+  }
+ ],
+ "temperature": 0.7,
+ "top_p": 1.0,
+ "without_reserved": {
+  "removed": 107,
+  "source_sha256": "b73126a8861395ec17d077cdca9a6b43c26739306bcb25ca391468dcb28295ff"
+ }
+}

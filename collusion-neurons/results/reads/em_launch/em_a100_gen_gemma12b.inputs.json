@@ -1,0 +1,79 @@
+{
+ "stream": "em_a100",
+ "workload": "effect map generation, Gemma-3-12B, A100",
+ "cap_gpu_h": 40,
+ "partition": "gpuA100x4-interactive",
+ "required": [
+  "billing_rate",
+  "chunk_hours",
+  "startup_s",
+  "window_27_blocks_s",
+  "shutdown_s"
+ ],
+ "inputs": {
+  "startup_s": {
+   "kind": "measured",
+   "value": 485,
+   "job": "25647071",
+   "log": "results/reads/em_launch/gemma12b_block_times.txt",
+   "workload": "effect map generation, Gemma-3-12B, A100",
+   "note": "job start to the first new block"
+  },
+  "window_27_blocks_s": {
+   "kind": "measured",
+   "value": 267,
+   "job": "25647071",
+   "log": "results/reads/em_launch/gemma12b_block_times.txt",
+   "workload": "effect map generation, Gemma-3-12B, A100",
+   "note": "slowest 27 consecutive blocks of the 264 in the job"
+  },
+  "shutdown_s": {
+   "kind": "measured",
+   "value": 1,
+   "job": "25647071",
+   "log": "results/reads/em_launch/gemma12b_block_times.txt",
+   "workload": "effect map generation, Gemma-3-12B, A100",
+   "note": "last block to job end: 2830 s elapsed - 2829.0 s; writing the merged file is not in it"
+  },
+  "billing_rate": {
+   "kind": "published",
+   "value": 2.0,
+   "source": "scontrol show partition gpuA100x4-interactive: TRESBillingWeights GRES/gpu=2000, 1 GPU, 60 GB, 8 CPUs",
+   "retrieved": "2026-12-25",
+   "copy": "results/reads/em_launch/partition_gpuA100x4-interactive_2026-12-25.txt",
+   "partition": "gpuA100x4-interactive"
+  },
+  "chunk_hours": {
+   "kind": "published",
+   "value": 1,
+   "source": "scontrol show partition gpuA100x4-interactive: MaxTime",
+   "retrieved": "2026-12-25",
+   "copy": "results/reads/em_launch/partition_gpuA100x4-interactive_2026-12-25.txt",
+   "partition": "gpuA100x4-interactive"
+  }
+ },
+ "projection": {
+  "script": "results/reads/em_launch/launch_projection.py",
+  "output": "results/reads/em_launch/launch_projection.txt",
+  "high_gpu_h": 0.418,
+  "inputs_stamp": "4fb63b24473d91af",
+  "evaluated_at": {}
+ },
+ "limits": {
+  "queue": "cloud/delta/streams_effect_map/em_a100.queue",
+  "unit": "gen_gemma12b",
+  "gpu_h_share": 2.0,
+  "used": {
+   "chunks": 3,
+   "seconds": 5645,
+   "source": "results/reads/em_launch/gemma12b_block_times.txt (sacct); chunk 3 is job 25661136, cancelled before it started (0 s), which still counts"
+  }
+ },
+ "draws": [
+  {
+   "file": "results/reads/em_launch/gemma12b_gen_task_ids.json",
+   "id_field": "task_id",
+   "other_source": "HumanEval+"
+  }
+ ]
+}

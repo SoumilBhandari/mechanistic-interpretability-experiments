@@ -1,0 +1,15 @@
+Fri Dec 25 16:09:22 CST 2026
+PartitionName=gpuA100x4-interactive
+   AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL
+   AllocNodes=ALL Default=NO QoS=gpua100x4intqos
+   DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+   MaxNodes=4 MaxTime=01:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=gpua[001-100]
+   PriorityJobFactor=10000 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO
+   OverTimeLimit=NONE PreemptMode=OFF
+   State=UP TotalCPUs=6400 TotalNodes=100 SelectTypeParameters=NONE
+   JobDefaults=(null)
+   DefMemPerCPU=1000 MaxMemPerNode=UNLIMITED
+   TRES=cpu=6400,mem=25763000M,node=100,billing=805093,gres/gpu=400
+   TRESBillingWeights=CPU=125,Mem=32G,GRES/gpu=2000
+

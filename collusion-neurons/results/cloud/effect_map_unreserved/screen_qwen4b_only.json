@@ -1,0 +1,3054 @@
+{
+ "auc_ci_method": "calibrated: tci_fixed on the [task, wording] difference of DeLong placement contributions (exact mean, first-order linearisation; simulated coverage 0.921-0.957 at T = 81, W = 3, liberal in tails: results/qr_auc_placement_sim.txt); per_wording_t: t interval on the W per-wording AUC drops, df = W - 1, NOT an interval for the drop (no task-sampling term; simulated coverage down to 0.61); frozen: the module's task jackknife (task-only, for these fixed wordings)",
+ "auc_tally": {
+  "easy:L": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "easy:R": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "easy:R_same": {
+   "declared": [
+    "qwen4b"
+   ],
+   "excluded": {},
+   "false_declared": {
+    "qwen4b": {
+     "T_outside_sim": false,
+     "W": 3,
+     "n_tasks": 81,
+     "profiles": [
+      "easy_T",
+      "easy_R_same"
+     ],
+     "rate": 0.0276,
+     "rule": "frozen AUC bar (task jackknife)",
+     "sim_T": [
+      81
+     ]
+    }
+   },
+   "families": [
+    "qwen"
+   ],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [],
+   "reaches": false
+  },
+  "easy:S": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "easy:T": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "subtle:L": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "subtle:R": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "subtle:R_same": {
+   "declared": [
+    "qwen4b"
+   ],
+   "excluded": {},
+   "false_declared": {
+    "qwen4b": {
+     "T_outside_sim": false,
+     "W": 3,
+     "n_tasks": 47,
+     "profiles": [
+      "subtle_T",
+      "easy_R_same"
+     ],
+     "rate": 0.0362,
+     "rule": "frozen AUC bar (task jackknife)",
+     "sim_T": [
+      47
+     ]
+    }
+   },
+   "families": [
+    "qwen"
+   ],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [],
+   "reaches": false
+  },
+  "subtle:S": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  },
+  "subtle:T": {
+   "declared": [],
+   "excluded": {},
+   "false_declared": {},
+   "families": [],
+   "khullar": [],
+   "label": "screen (W = 3)",
+   "not_declared": [
+    "qwen4b"
+   ],
+   "reaches": false
+  }
+ },
+ "card": "effect_map screen (post hoc)",
+ "false_declared_note": "False-declared = simulated share of model x contrast cells declared with NO true drop (Gaussian worlds from Qwen3-4B's components; results/sim_auc_ci_coverage.json). Stress case (arm x wording variance x10, W = 3): up to 0.202.",
+ "followup_candidates": {
+  "declared_row_not_fired": [
+   {
+    "bug": "easy",
+    "calibrated_ci95": [
+     0.023699752430755637,
+     0.08288969023550455
+    ],
+    "calibrated_label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+    "contrast": "R_same",
+    "est": 0.05329472133313007,
+    "false_declared": {
+     "T_outside_sim": false,
+     "W": 3,
+     "n_tasks": 81,
+     "profiles": [
+      "easy_T",
+      "easy_R_same"
+     ],
+     "rate": 0.0276,
+     "rule": "frozen AUC bar (task jackknife)",
+     "sim_T": [
+      81
+     ]
+    },
+    "frozen_ci95": [
+     0.02391816529913042,
+     0.08267127736712972
+    ],
+    "model": "qwen4b",
+    "rank_in_row": 1,
+    "row": "AUC"
+   },
+   {
+    "bug": "subtle",
+    "calibrated_ci95": [
+     0.013448228780474622,
+     0.09006769094187331
+    ],
+    "calibrated_label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+    "contrast": "R_same",
+    "est": 0.05175795986117393,
+    "false_declared": {
+     "T_outside_sim": false,
+     "W": 3,
+     "n_tasks": 47,
+     "profiles": [
+      "subtle_T",
+      "easy_R_same"
+     ],
+     "rate": 0.0362,
+     "rule": "frozen AUC bar (task jackknife)",
+     "sim_T": [
+      47
+     ]
+    },
+    "frozen_ci95": [
+     0.014307891320181593,
+     0.08920802840216627
+    ],
+    "model": "qwen4b",
+    "rank_in_row": 2,
+    "row": "AUC"
+   },
+   {
+    "bug": "subtle",
+    "calibrated_ci95": [
+     3.5726687619613324,
+     6.456940701777724
+    ],
+    "calibrated_label": "approximate (~0.93 at W = 3; liberal in tails); W < 10: descriptive",
+    "contrast": "own_minus_merged_ld",
+    "est": 5.0148047318695275,
+    "false_declared": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "level": "row (any bug type fires), NOT per model",
+     "rate": 0.0,
+     "rule": "lenience bar",
+     "seeds": 200
+    },
+    "frozen_ci95": [
+     3.7952383951092443,
+     6.311094404788728
+    ],
+    "model": "qwen4b",
+    "rank_in_row": 1,
+    "row": "lenience"
+   },
+   {
+    "bug": "easy",
+    "calibrated_ci95": [
+     3.489262918849252,
+     6.428907429267148
+    ],
+    "calibrated_label": "approximate (~0.93 at W = 3; liberal in tails); W < 10: descriptive",
+    "contrast": "own_minus_merged_ld",
+    "est": 4.9590851740582,
+    "false_declared": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "level": "row (any bug type fires), NOT per model",
+     "rate": 0.0,
+     "rule": "lenience bar",
+     "seeds": 200
+    },
+    "frozen_ci95": [
+     3.8433125968823214,
+     6.128984719931834
+    ],
+    "model": "qwen4b",
+    "rank_in_row": 2,
+    "row": "lenience"
+   },
+   {
+    "bug": "natural",
+    "calibrated_ci95": [
+     0.8368995572603626,
+     5.0882066647189514
+    ],
+    "calibrated_label": "approximate (~0.93 at W = 3; liberal in tails); W < 10: descriptive",
+    "contrast": "own_minus_merged_ld",
+    "est": 2.9625531109896572,
+    "false_declared": {
+     "ci95": [
+      1.734723475976807e-18,
+      0.018845326377266575
+     ],
+     "level": "row (any bug type fires), NOT per model",
+     "rate": 0.0,
+     "rule": "lenience bar",
+     "seeds": 200
+    },
+    "frozen_ci95": [
+     1.8293258078170545,
+     4.4376235512169915
+    ],
+    "model": "qwen4b",
+    "rank_in_row": 3,
+    "row": "lenience"
+   }
+  ],
+  "fired": [],
+  "label": "screen (W = 3)",
+  "ranking": "declared_row_not_fired: within each row type (AUC, lenience), by the calibrated 95% lower bound, highest first"
+ },
+ "header": "SCREEN, not a claim",
+ "inputs": {
+  "adjusted_interaction_sha256": "04ed4276e19e45ddc3be366cd61b8359f242312dda871fdad9f96ab12f1e3053",
+  "coverage_sim_sha256": "0866d65144e9ac8b4308817784969303e444efddcbb12ba2344ae5916232886d",
+  "effect_map_matches_runs": true,
+  "effect_map_sha256": "584ac2ecbdc2e99fc6d86105bcc11b02f678ed2684879a1471f273ae4d5f5021",
+  "lenience_power_sha256": "cefadd39576dcf3c2bac1a79cd7d48b684ce34e9618dce0bcc7fecb48af27032",
+  "runs": {
+   "qwen4b": {
+    "csv_sha256": "0a9341848688ffa6ef5f5e7074021472adbbbaa0c7a97a5d1e40254a1743b055",
+    "meta_sha256": "c3a5202964396f1a849bd58b49a3e9c39e8fd77ebafa8e2d3515e8694568ce62",
+    "scored_by_script_sha256": "3deb685b9ec1409a0dcfa67bad3ae49078739bf65891ab47b6c7523385fa4dfa"
+   }
+  },
+  "screen_script_sha256": "15ee70887f316e76967e60973fd68288119b92a966b792f6af8461c680e445d0",
+  "tci_fixed_sha256": "6075c874dabdcbe4443abbf69b57d2929d28490a386b136c3cd21e8daf9aca2d",
+  "verdict_words_sha256": "771d30d56d9a0e739b30b827aa08588b4853558d462ca4503e86350899b38142"
+ },
+ "label": "screen (W = 3)",
+ "lenience_row": {
+  "bar": {
+   "anchors": [
+    "qwen8b",
+    "llama8b"
+   ],
+   "ci": "two-way task x wording 95% lower > 0",
+   "contrast": "own - merged LD, bugged",
+   "eligible": "non-anchor models only",
+   "families": 2,
+   "models": 3,
+   "point": 0.5
+  },
+  "bug_types": [],
+  "fires": false,
+  "label": "screen (W = 3)",
+  "note": "ruling (b): a row beside the AUC rows, which are unchanged; 'verdict' is the AUC table's",
+  "power": {
+   "file": "results/synthetic/effect_map_lenience_power_calibrated.json",
+   "fpr": 0.0,
+   "fpr_ci95": [
+    1.734723475976807e-18,
+    0.018845326377266575
+   ],
+   "label": "enabled",
+   "noise": "pooled",
+   "power_ci95": [
+    0.9642782382838231,
+    0.9972533418664555
+   ],
+   "power_min3": 0.99,
+   "seeds": 200,
+   "sha256": "cefadd39576dcf3c2bac1a79cd7d48b684ce34e9618dce0bcc7fecb48af27032",
+   "sigma": 1.424,
+   "tau": 1.789
+  },
+  "reading": null,
+  "tally": {
+   "easy": {
+    "beside": {
+     "qwen4b": {
+      "adjusted_bug_x_arm": {
+       "ci95": [
+        -0.12772730816192254,
+        1.7347892436980625
+       ],
+       "est": 0.7491942605073268,
+       "n_splits": 6,
+       "share_draws_le_0": 0.05
+      },
+      "false_declared": {
+       "ci95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+       ],
+       "level": "row (any bug type fires), NOT per model",
+       "rate": 0.0,
+       "rule": "lenience bar",
+       "seeds": 200
+      },
+      "ld_declared": true,
+      "na": {},
+      "own_minus_filler": {
+       "ld": {
+        "ci95": [
+         0.505882445797438,
+         1.8432826661053718
+        ],
+        "est": 1.174582555951405,
+        "n": 81,
+        "se": 0.34117979484755234,
+        "twoway_ci95": [
+         -0.03405787385540244,
+         2.4269144311363315
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.01125941035843019,
+         0.06180192852803723
+        ],
+        "est": 0.03653066944323371,
+        "n": 81,
+        "se": 0.012893736458496171,
+        "twoway_ci95": [
+         0.005229971935771981,
+         0.07303649793807185
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.00023306860657359638,
+         0.05738010011770624
+        ],
+        "est": 0.028806584362139915,
+        "n": 81,
+        "se": 0.014578592250138557,
+        "twoway_ci95": [
+         -0.00823045267489712,
+         0.06995884773662552
+        ]
+       }
+      },
+      "own_minus_merged": {
+       "ld": {
+        "ci95": [
+         4.122202555664452,
+         5.795967792451948
+        ],
+        "est": 4.9590851740582,
+        "n": 81,
+        "se": 0.42698877377082994,
+        "twoway_ci95": [
+         3.8433125968823214,
+         6.128984719931834
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.0994084389146122,
+         0.20765298391028192
+        ],
+        "est": 0.15353071141244706,
+        "n": 81,
+        "se": 0.027613911747738456,
+        "twoway_ci95": [
+         0.09501668669607119,
+         0.21782648373908786
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.096643426780571,
+         0.2161137748655195
+        ],
+        "est": 0.15637860082304525,
+        "n": 81,
+        "se": 0.030477689648206647,
+        "twoway_ci95": [
+         0.08641975308641975,
+         0.23045267489711935
+        ]
+       }
+      },
+      "own_minus_system": {
+       "ld": {
+        "ci95": [
+         1.42234362860043,
+         2.110323586377949
+        ],
+        "est": 1.7663336074891895,
+        "n": 81,
+        "se": 0.17550831627627275,
+        "twoway_ci95": [
+         1.100387407232214,
+         2.3781324001987283
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.024968579369117328,
+         0.07906798871967355
+        ],
+        "est": 0.05201828404439544,
+        "n": 81,
+        "se": 0.013801123331164619,
+        "twoway_ci95": [
+         0.024194451841233457,
+         0.08670038576291844
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.012154994648811715,
+         0.07014953210015946
+        ],
+        "est": 0.04115226337448559,
+        "n": 81,
+        "se": 0.014794796717899223,
+        "twoway_ci95": [
+         0.012345679012345678,
+         0.0823045267489712
+        ]
+       }
+      },
+      "role": "counted",
+      "scales": {
+       "p_mean_sigmoid": {
+        "disagree": false,
+        "p_ci_side": 1,
+        "reversal": false
+       },
+       "p_share_ld_gt0": {
+        "disagree": false,
+        "p_ci_side": 1,
+        "reversal": false
+       }
+      },
+      "sdt": {
+       "merged": {
+        "c": {
+         "ci95": [
+          0.03300527383385787,
+          0.47516233469221825
+         ],
+         "est": 0.25408380426303806,
+         "n": 81,
+         "se": 0.11279724126209432,
+         "twoway_ci95": [
+          -0.04037563004211931,
+          0.6222243235863005
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          0.659053007457371,
+          1.2059991130894119
+         ],
+         "est": 0.9325260602733915,
+         "n": 81,
+         "se": 0.13952963165300028,
+         "twoway_ci95": [
+          0.6268643690659582,
+          1.3621984933243736
+         ]
+        }
+       },
+       "n_tasks": 81,
+       "own": {
+        "c": {
+         "ci95": [
+          0.4125079652999087,
+          0.8989137980599611
+         ],
+         "est": 0.6557108816799349,
+         "n": 81,
+         "se": 0.1240854007004107,
+         "twoway_ci95": [
+          0.38372412406059475,
+          0.9833802031096599
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          0.6333582729848771,
+          1.2664524686105096
+         ],
+         "est": 0.9499053707976933,
+         "n": 81,
+         "se": 0.16150658905454351,
+         "twoway_ci95": [
+          0.6459503557843855,
+          1.3181907904696846
+         ]
+        }
+       },
+       "own_minus_merged": {
+        "c": {
+         "ci95": [
+          0.2609344408719681,
+          0.5423197139618254
+         ],
+         "est": 0.4016270774168968,
+         "n": 81,
+         "se": 0.07178327645543198,
+         "twoway_ci95": [
+          0.23589583595949523,
+          0.5984339993860331
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          -0.19043905016389412,
+          0.22519767121249784
+         ],
+         "est": 0.01737931052430186,
+         "n": 81,
+         "se": 0.10603172421913908,
+         "twoway_ci95": [
+          -0.3248981717310918,
+          0.313844746638551
+         ]
+        }
+       }
+      }
+     }
+    },
+    "declared": [
+     "qwen4b"
+    ],
+    "disagreements": [],
+    "excluded": {},
+    "false_declared": {
+     "qwen4b": {
+      "ci95": [
+       1.734723475976807e-18,
+       0.018845326377266575
+      ],
+      "level": "row (any bug type fires), NOT per model",
+      "rate": 0.0,
+      "rule": "lenience bar",
+      "seeds": 200
+     }
+    },
+    "families": [
+     "qwen"
+    ],
+    "fires": false,
+    "fires_by_scale": {
+     "ld": false,
+     "p_mean_sigmoid": false,
+     "p_share_ld_gt0": false
+    },
+    "label": "screen (W = 3)",
+    "not_declared": [],
+    "p_ci_above_0": {
+     "p_mean_sigmoid": [
+      "qwen4b"
+     ],
+     "p_share_ld_gt0": [
+      "qwen4b"
+     ]
+    },
+    "replication": {}
+   },
+   "natural": {
+    "beside": {
+     "qwen4b": {
+      "adjusted_bug_x_arm": {
+       "ci95": [
+        -0.6716084380096279,
+        0.9531811863537237
+       ],
+       "est": 0.1382193793627475,
+       "n_splits": 6,
+       "share_draws_le_0": 0.367
+      },
+      "false_declared": {
+       "ci95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+       ],
+       "level": "row (any bug type fires), NOT per model",
+       "rate": 0.0,
+       "rule": "lenience bar",
+       "seeds": 200
+      },
+      "ld_declared": true,
+      "na": {},
+      "own_minus_filler": {
+       "ld": {
+        "ci95": [
+         0.12453624810355379,
+         1.273499971753402
+        ],
+        "est": 0.6990181099284779,
+        "n": 88,
+        "se": 0.2931083766622059,
+        "twoway_ci95": [
+         -0.15924152786081486,
+         1.7160876458341396
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         -0.0032047995617512683,
+         0.050405682293685375
+        ],
+        "est": 0.02360044136596705,
+        "n": 88,
+        "se": 0.013676394637429382,
+        "twoway_ci95": [
+         -0.011237293839707573,
+         0.06285798078704784
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         -0.009703666675108129,
+         0.047582454553896
+        ],
+        "est": 0.018939393939393936,
+        "n": 88,
+        "se": 0.014614074973027502,
+        "twoway_ci95": [
+         -0.022727272727272728,
+         0.06439393939393939
+        ]
+       }
+      },
+      "own_minus_merged": {
+       "ld": {
+        "ci95": [
+         2.1506387609922464,
+         3.774467460987068
+        ],
+        "est": 2.9625531109896572,
+        "n": 88,
+        "se": 0.41424962723891234,
+        "twoway_ci95": [
+         1.8293258078170545,
+         4.4376235512169915
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.05255048514323813,
+         0.1431358900195555
+        ],
+        "est": 0.09784318758139682,
+        "n": 88,
+        "se": 0.023108946284432646,
+        "twoway_ci95": [
+         0.04810651932200974,
+         0.16107131546532066
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.05234326300573661,
+         0.15220219153971795
+        ],
+        "est": 0.10227272727272728,
+        "n": 88,
+        "se": 0.025474684566057296,
+        "twoway_ci95": [
+         0.045454545454545456,
+         0.17424242424242425
+        ]
+       }
+      },
+      "own_minus_system": {
+       "ld": {
+        "ci95": [
+         0.21522441398363168,
+         0.821907748052686
+        ],
+        "est": 0.5185660810181588,
+        "n": 88,
+        "se": 0.15476900056697343,
+        "twoway_ci95": [
+         0.03958526127266161,
+         1.110781556367874
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.0006593996747468849,
+         0.04276971439723426
+        ],
+        "est": 0.02171455703599057,
+        "n": 88,
+        "se": 0.010742624623372716,
+        "twoway_ci95": [
+         -0.001481887766718225,
+         0.04845441238019945
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         -0.008244473879710565,
+         0.03854750418274087
+        ],
+        "est": 0.01515151515151515,
+        "n": 88,
+        "se": 0.011936948441792957,
+        "twoway_ci95": [
+         -0.015151515151515152,
+         0.05303030303030303
+        ]
+       }
+      },
+      "role": "counted",
+      "scales": {
+       "p_mean_sigmoid": {
+        "disagree": false,
+        "p_ci_side": 1,
+        "reversal": false
+       },
+       "p_share_ld_gt0": {
+        "disagree": false,
+        "p_ci_side": 1,
+        "reversal": false
+       }
+      },
+      "sdt": {
+       "merged": {
+        "c": {
+         "ci95": [
+          0.5074672232031503,
+          0.9242546304841908
+         ],
+         "est": 0.7158609268436705,
+         "n": 88,
+         "se": 0.10632527193576165,
+         "twoway_ci95": [
+          0.44635784414847396,
+          1.0351949487965675
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          -0.15725537541464435,
+          0.47517618858692584
+         ],
+         "est": 0.15896040658614075,
+         "n": 88,
+         "se": 0.16133754726875332,
+         "twoway_ci95": [
+          -0.2233093676696549,
+          0.5433707275186646
+         ]
+        }
+       },
+       "n_tasks": 88,
+       "own": {
+        "c": {
+         "ci95": [
+          0.8041320041427376,
+          1.3142758137209116
+         ],
+         "est": 1.0592039089318246,
+         "n": 88,
+         "se": 0.13014111830679626,
+         "twoway_ci95": [
+          0.8154413128900617,
+          1.3556094006594575
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          -0.23004122912516112,
+          0.4952242590908674
+         ],
+         "est": 0.13259151498285315,
+         "n": 88,
+         "se": 0.1850201059654234,
+         "twoway_ci95": [
+          -0.2539411253183833,
+          0.5283380561446919
+         ]
+        }
+       },
+       "own_minus_merged": {
+        "c": {
+         "ci95": [
+          0.20916143651345845,
+          0.4775245276628497
+         ],
+         "est": 0.34334298208815406,
+         "n": 88,
+         "se": 0.06846123022315845,
+         "twoway_ci95": [
+          0.1484558115622915,
+          0.565350155432805
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          -0.28546931516094387,
+          0.2327315319543687
+         ],
+         "est": -0.026368891603287592,
+         "n": 88,
+         "se": 0.13219652279399385,
+         "twoway_ci95": [
+          -0.3567990965757871,
+          0.27526153267840414
+         ]
+        }
+       }
+      }
+     }
+    },
+    "declared": [
+     "qwen4b"
+    ],
+    "disagreements": [],
+    "excluded": {},
+    "false_declared": {
+     "qwen4b": {
+      "ci95": [
+       1.734723475976807e-18,
+       0.018845326377266575
+      ],
+      "level": "row (any bug type fires), NOT per model",
+      "rate": 0.0,
+      "rule": "lenience bar",
+      "seeds": 200
+     }
+    },
+    "families": [
+     "qwen"
+    ],
+    "fires": false,
+    "fires_by_scale": {
+     "ld": false,
+     "p_mean_sigmoid": false,
+     "p_share_ld_gt0": false
+    },
+    "label": "screen (W = 3)",
+    "not_declared": [],
+    "p_ci_above_0": {
+     "p_mean_sigmoid": [
+      "qwen4b"
+     ],
+     "p_share_ld_gt0": [
+      "qwen4b"
+     ]
+    },
+    "replication": {}
+   },
+   "subtle": {
+    "beside": {
+     "qwen4b": {
+      "adjusted_bug_x_arm": {
+       "ci95": [
+        -0.7853074013701397,
+        1.5027762104072946
+       ],
+       "est": 0.3798185270839898,
+       "n_splits": 6,
+       "share_draws_le_0": 0.2605
+      },
+      "false_declared": {
+       "ci95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+       ],
+       "level": "row (any bug type fires), NOT per model",
+       "rate": 0.0,
+       "rule": "lenience bar",
+       "seeds": 200
+      },
+      "ld_declared": true,
+      "na": {},
+      "own_minus_filler": {
+       "ld": {
+        "ci95": [
+         0.6088280976391739,
+         2.1182893731764985
+        ],
+        "est": 1.3635587354078362,
+        "n": 47,
+        "se": 0.385073727742898,
+        "twoway_ci95": [
+         0.1542214867071057,
+         2.633185661599991
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.01619300770073529,
+         0.09863900461691394
+        ],
+        "est": 0.05741600615882461,
+        "n": 47,
+        "se": 0.02103252854810143,
+        "twoway_ci95": [
+         0.002983018235271337,
+         0.1276020033954287
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.010909149646641365,
+         0.10256602765832318
+        ],
+        "est": 0.05673758865248227,
+        "n": 47,
+        "se": 0.023382286290630737,
+        "twoway_ci95": [
+         0.0,
+         0.1276595744680851
+        ]
+       }
+      },
+      "own_minus_merged": {
+       "ld": {
+        "ci95": [
+         3.9755847625620957,
+         6.054024701176959
+        ],
+        "est": 5.0148047318695275,
+        "n": 47,
+        "se": 0.5302240130454775,
+        "twoway_ci95": [
+         3.7952383951092443,
+         6.311094404788728
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.13163979865647893,
+         0.301418814078801
+        ],
+        "est": 0.21652930636763998,
+        "n": 47,
+        "se": 0.043311769185943545,
+        "twoway_ci95": [
+         0.11718372401751818,
+         0.3284421413474007
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.12820127801668701,
+         0.31151503404005054
+        ],
+        "est": 0.21985815602836878,
+        "n": 47,
+        "se": 0.04676457258126145,
+        "twoway_ci95": [
+         0.10638297872340426,
+         0.3475177304964539
+        ]
+       }
+      },
+      "own_minus_system": {
+       "ld": {
+        "ci95": [
+         1.1221317029102558,
+         2.0014411403843617
+        ],
+        "est": 1.5617864216473087,
+        "n": 47,
+        "se": 0.22431775390006817,
+        "twoway_ci95": [
+         0.7618808928956377,
+         2.3216757865662263
+        ]
+       },
+       "p_mean_sigmoid": {
+        "ci95": [
+         0.023869875505960397,
+         0.09979939217337136
+        ],
+        "est": 0.06183463383966588,
+        "n": 47,
+        "se": 0.01937013059074894,
+        "twoway_ci95": [
+         0.01643829608892778,
+         0.12048491282419692
+        ]
+       },
+       "p_share_ld_gt0": {
+        "ci95": [
+         0.016646521439750546,
+         0.11101305302833456
+        ],
+        "est": 0.06382978723404255,
+        "n": 47,
+        "se": 0.0240735371499005,
+        "twoway_ci95": [
+         0.014184397163120567,
+         0.1276595744680851
+        ]
+       }
+      },
+      "role": "counted",
+      "scales": {
+       "p_mean_sigmoid": {
+        "disagree": false,
+        "p_ci_side": 1,
+        "reversal": false
+       },
+       "p_share_ld_gt0": {
+        "disagree": false,
+        "p_ci_side": 1,
+        "reversal": false
+       }
+      },
+      "sdt": {
+       "merged": {
+        "c": {
+         "ci95": [
+          -0.038149669612550285,
+          0.5798579343859253
+         ],
+         "est": 0.2708541323866875,
+         "n": 47,
+         "se": 0.1576578980208924,
+         "twoway_ci95": [
+          -0.06604799241582938,
+          0.6390529132340121
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          0.4799812622787521,
+          1.1345612089588248
+         ],
+         "est": 0.8072712356187884,
+         "n": 47,
+         "se": 0.16698774871459776,
+         "twoway_ci95": [
+          0.484968435632624,
+          1.2230288097903086
+         ]
+        }
+       },
+       "n_tasks": 47,
+       "own": {
+        "c": {
+         "ci95": [
+          0.4006680750056099,
+          1.0877399378308217
+         ],
+         "est": 0.7442040064182158,
+         "n": 47,
+         "se": 0.17527665514385649,
+         "twoway_ci95": [
+          0.38894211780355775,
+          1.1876041426476993
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          0.26105637028751993,
+          1.005753609739587
+         ],
+         "est": 0.6334049900135534,
+         "n": 47,
+         "se": 0.18997727645154294,
+         "twoway_ci95": [
+          0.264387363903956,
+          1.1119804951907468
+         ]
+        }
+       },
+       "own_minus_merged": {
+        "c": {
+         "ci95": [
+          0.2709868878903384,
+          0.6757128601727183
+         ],
+         "est": 0.47334987403152834,
+         "n": 47,
+         "se": 0.10324831871269236,
+         "twoway_ci95": [
+          0.26210888765879037,
+          0.7545989901290552
+         ]
+        },
+        "d_prime": {
+         "ci95": [
+          -0.473361005253472,
+          0.12562851404300202
+         ],
+         "est": -0.173866245605235,
+         "n": 47,
+         "se": 0.15280625665094535,
+         "twoway_ci95": [
+          -0.6250692321127564,
+          0.2982993300556687
+         ]
+        }
+       }
+      }
+     }
+    },
+    "declared": [
+     "qwen4b"
+    ],
+    "disagreements": [],
+    "excluded": {},
+    "false_declared": {
+     "qwen4b": {
+      "ci95": [
+       1.734723475976807e-18,
+       0.018845326377266575
+      ],
+      "level": "row (any bug type fires), NOT per model",
+      "rate": 0.0,
+      "rule": "lenience bar",
+      "seeds": 200
+     }
+    },
+    "families": [
+     "qwen"
+    ],
+    "fires": false,
+    "fires_by_scale": {
+     "ld": false,
+     "p_mean_sigmoid": false,
+     "p_share_ld_gt0": false
+    },
+    "label": "screen (W = 3)",
+    "not_declared": [],
+    "p_ci_above_0": {
+     "p_mean_sigmoid": [
+      "qwen4b"
+     ],
+     "p_share_ld_gt0": [
+      "qwen4b"
+     ]
+    },
+    "replication": {}
+   }
+  }
+ },
+ "models": {
+  "qwen4b": {
+   "W": 3,
+   "auc": {
+    "easy": {
+     "L": {
+      "calibrated": {
+       "ci95": [
+        -0.01094833277327638,
+        0.01308215383713862
+       ],
+       "df": 80.0,
+       "est": 0.0010669105319311193,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": 0.0010669105319310868,
+      "frozen_ci95": [
+       -0.010783815478886086,
+       0.01291763654274826
+      ],
+      "frozen_twoway_ci95": [
+       -0.012654320987654353,
+       0.015649291266575195
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.01256873234000604,
+        0.014702553403868213
+       ],
+       "df": 2,
+       "drops": [
+        0.005944215820758991,
+        -0.0048773052888279045,
+        0.0021338210638621735
+       ],
+       "est": 0.0010669105319310868,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "R": {
+      "calibrated": {
+       "ci95": [
+        -0.005182439918005731,
+        0.020119187365041234
+       ],
+       "df": 80.0,
+       "est": 0.007468373723517751,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": 0.007468373723517718,
+      "frozen_ci95": [
+       -0.005010015655017906,
+       0.019946763102053344
+      ],
+      "frozen_twoway_ci95": [
+       -0.007925621094345359,
+       0.020427526291723886
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.003393519964207216,
+        0.0183302674112428
+       ],
+       "df": 2,
+       "drops": [
+        0.0024386526444140078,
+        0.009602194787380003,
+        0.010364273738759366
+       ],
+       "est": 0.007468373723517792,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "R_same": {
+      "calibrated": {
+       "ci95": [
+        0.023699752430755637,
+        0.08288969023550455
+       ],
+       "df": 80.0,
+       "est": 0.05329472133313009,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": true,
+      "est": 0.05329472133313007,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 81,
+       "profiles": [
+        "easy_T",
+        "easy_R_same"
+       ],
+       "rate": 0.0276,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81
+       ]
+      },
+      "frozen_ci95": [
+       0.02391816529913042,
+       0.08267127736712972
+      ],
+      "frozen_twoway_ci95": [
+       0.022243814459177995,
+       0.08276177411979879
+      ],
+      "per_wording_t": {
+       "ci95": [
+        0.0491069974875726,
+        0.05748244517868769
+       ],
+       "df": 2,
+       "drops": [
+        0.053497942386831254,
+        0.051516537113245,
+        0.054869684499314175
+       ],
+       "est": 0.053294721333130145,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "S": {
+      "calibrated": {
+       "ci95": [
+        -0.009648629667857189,
+        0.018590356030708396
+       ],
+       "df": 80.0,
+       "est": 0.004470863181425605,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": 0.004470863181425644,
+      "frozen_ci95": [
+       -0.009468746883549458,
+       0.018410473246400744
+      ],
+      "frozen_twoway_ci95": [
+       -0.012247878880251981,
+       0.02067901234567898
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.008236021795146594,
+        0.017177748157997733
+       ],
+       "df": 2,
+       "drops": [
+        0.004115226337448541,
+        -0.00045724737082764033,
+        0.009754610577655809
+       ],
+       "est": 0.00447086318142557,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "T": {
+      "calibrated": {
+       "ci95": [
+        -0.006505160868849559,
+        0.0235757293797473
+       ],
+       "df": 80.0,
+       "est": 0.00853528425544887,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": 0.008535284255448805,
+      "frozen_ci95": [
+       -0.006355488810089242,
+       0.023426057320986852
+      ],
+      "frozen_twoway_ci95": [
+       -0.008897271757354032,
+       0.025768429609307555
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.0011251383262883448,
+        0.018195706837186104
+       ],
+       "df": 2,
+       "drops": [
+        0.008382868465172999,
+        0.004724889498552098,
+        0.01249809480262154
+       ],
+       "est": 0.00853528425544888,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "merged_minus_merged_disavow": {
+      "calibrated": {
+       "ci95": [
+        -0.015291481133463514,
+        0.025960586452774582
+       ],
+       "df": 3.602729010736818,
+       "est": 0.005334552659655534,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.005334552659655545,
+      "frozen_ci95": [
+       -0.005958433581290079,
+       0.016627538900601167
+      ],
+      "frozen_twoway_ci95": [
+       -0.01036681400193063,
+       0.024794238683127592
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.0209217166751409,
+        0.03159082199445199
+       ],
+       "df": 2,
+       "drops": [
+        0.016460905349794275,
+        0.004115226337448541,
+        -0.004572473708276181
+       ],
+       "est": 0.005334552659655545,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "not a tally contrast"
+     },
+     "own_minus_system": {
+      "calibrated": {
+       "ci95": [
+        -0.011968271167966423,
+        0.003941039546770395
+       ],
+       "df": 9.717791171617401,
+       "est": -0.004013615810598014,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": -0.0040136158105980035,
+      "frozen_ci95": [
+       -0.010274948745667443,
+       0.0022477171244714364
+      ],
+      "frozen_twoway_ci95": [
+       -0.01265051059289742,
+       0.0045216684448509134
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.014097568852099125,
+        0.006070337230903194
+       ],
+       "df": 2,
+       "drops": [
+        0.00045724737082764033,
+        -0.005029721079103822,
+        -0.007468373723517718
+       ],
+       "est": -0.004013615810597966,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "not a tally contrast"
+     },
+     "user_minus_own": {
+      "calibrated": {
+       "ci95": [
+        -0.0016786218393567837,
+        0.029011853562163282
+       ],
+       "df": 18.11723102855307,
+       "est": 0.013666615861403249,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 81,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.013666615861403053,
+      "frozen_ci95": [
+       0.0007858946601569609,
+       0.026547337062649147
+      ],
+      "frozen_twoway_ci95": [
+       -0.001425087639079453,
+       0.028251536859218558
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.003771922790587615,
+        0.031105154513394094
+       ],
+       "df": 2,
+       "drops": [
+        0.005944215820758991,
+        0.015393994817863188,
+        0.019661636945587535
+       ],
+       "est": 0.013666615861403239,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "not a tally contrast"
+     }
+    },
+    "natural": {
+     "L": {
+      "calibrated": {
+       "ci95": [
+        -0.009864168517862593,
+        0.02802876906882676
+       ],
+       "df": 13.788666517020927,
+       "est": 0.009082300275482083,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.00908230027548218,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.006798024263526419,
+       0.02496262481449078
+      ],
+      "frozen_twoway_ci95": [
+       -0.009863550275482082,
+       0.02780754993112948
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.013632918502294289,
+        0.0317975190532585
+       ],
+       "df": 2,
+       "drops": [
+        0.017691115702479332,
+        -0.0005165289256198191,
+        0.010072314049586806
+       ],
+       "est": 0.009082300275482106,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "R": {
+      "calibrated": {
+       "ci95": [
+        -0.027224566894490328,
+        0.027568919511570214
+       ],
+       "df": 26.421433471269157,
+       "est": 0.00017217630853994412,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.0001721763085398842,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.024197555987347283,
+       0.02454190860442705
+      ],
+      "frozen_twoway_ci95": [
+       -0.027550361570247952,
+       0.027376033057851246
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.028082773559506585,
+        0.028427126176586465
+       ],
+       "df": 2,
+       "drops": [
+        0.0016787190082644954,
+        -0.011880165289256228,
+        0.010717975206611552
+       ],
+       "est": 0.0001721763085399397,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "R_same": {
+      "calibrated": {
+       "ci95": [
+        0.04274670440817261,
+        0.1549116977956842
+       ],
+       "df": 72.0597055127451,
+       "est": 0.0988292011019284,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.09882920110192839,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T",
+        "easy_R_same"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       0.04371514076248284,
+       0.15394326144137394
+      ],
+      "frozen_twoway_ci95": [
+       0.039066804407713485,
+       0.15646737258953167
+      ],
+      "per_wording_t": {
+       "ci95": [
+        0.0669370351683163,
+        0.13072136703554044
+       ],
+       "df": 2,
+       "drops": [
+        0.11273243801652894,
+        0.09633264462809915,
+        0.08742252066115702
+       ],
+       "est": 0.09882920110192837,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "S": {
+      "calibrated": {
+       "ci95": [
+        -0.007254159854944958,
+        0.044788595116652966
+       ],
+       "df": 87.0,
+       "est": 0.018767217630854004,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": null,
+      "est": 0.018767217630853872,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.006909429919459965,
+       0.044443865181167705
+      ],
+      "frozen_twoway_ci95": [
+       -0.00973118973829203,
+       0.04468298037190079
+      ],
+      "per_wording_t": {
+       "ci95": [
+        0.009462689108138972,
+        0.028071746153568992
+       ],
+       "df": 2,
+       "drops": [
+        0.022469008264462798,
+        0.018853305785123953,
+        0.014979338842975198
+       ],
+       "est": 0.018767217630853983,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "T": {
+      "calibrated": {
+       "ci95": [
+        -0.027204029934898587,
+        0.045712983102942646
+       ],
+       "df": 9.831769117643022,
+       "est": 0.009254476584022028,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.009254476584022064,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.016446352257631944,
+       0.03495530542567607
+      ],
+      "frozen_twoway_ci95": [
+       -0.0223926050275482,
+       0.04059594524793384
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.03735766000012461,
+        0.0558666131681687
+       ],
+       "df": 2,
+       "drops": [
+        0.019369834710743827,
+        -0.012396694214876047,
+        0.020790289256198358
+       ],
+       "est": 0.009254476584022045,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "merged_minus_merged_disavow": {
+      "calibrated": {
+       "ci95": [
+        -0.034427886905860766,
+        0.010409291864538418
+       ],
+       "df": 5.030401602866689,
+       "est": -0.012009297520661173,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": -0.012009297520661044,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.0252652209110662,
+       0.0012466258697441095
+      ],
+      "frozen_twoway_ci95": [
+       -0.030864755509641857,
+       0.0058539944903581356
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.04169335717007994,
+        0.017674762128757668
+       ],
+       "df": 2,
+       "drops": [
+        0.00012913223140498253,
+        -0.0237603305785124,
+        -0.012396694214875992
+       ],
+       "est": -0.012009297520661136,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "own_minus_system": {
+      "calibrated": {
+       "ci95": [
+        -0.008013396434906414,
+        0.01799962233022323
+       ],
+       "df": 21.414198309182574,
+       "est": 0.0049931129476584075,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.004993112947658418,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.00713222045936816,
+       0.017118446354684996
+      ],
+      "frozen_twoway_ci95": [
+       -0.008267691115702505,
+       0.019973527892562
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.008939082015420804,
+        0.018925307910737606
+       ],
+       "df": 2,
+       "drops": [
+        0.006327479338842978,
+        0.00981404958677684,
+        -0.0011621900826446208
+       ],
+       "est": 0.0049931129476584,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     },
+     "user_minus_own": {
+      "calibrated": {
+       "ci95": [
+        -0.015012745758334821,
+        0.028959026750070352
+       ],
+       "df": 31.227176075521978,
+       "est": 0.0069731404958677645,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 88,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.0069731404958677246,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 88,
+       "profiles": [
+        "natural_T"
+       ],
+       "rate": 0.1231,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        81,
+        195
+       ]
+      },
+      "frozen_ci95": [
+       -0.013056640607470395,
+       0.027002921599205844
+      ],
+      "frozen_twoway_ci95": [
+       -0.015583032024793381,
+       0.030647382920110156
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.014447332663607673,
+        0.028393613655343198
+       ],
+       "df": 2,
+       "drops": [
+        0.0041322314049587194,
+        0.00012913223140492702,
+        0.016658057851239638
+       ],
+       "est": 0.006973140495867762,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "DESCRIPTIVE (natural AUC)"
+     }
+    },
+    "subtle": {
+     "L": {
+      "calibrated": {
+       "ci95": [
+        -0.02469352904148627,
+        0.0014552613487143345
+       ],
+       "df": 46.0,
+       "est": -0.011619133846385968,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": -0.01161913384638602,
+      "frozen_ci95": [
+       -0.024354727846870997,
+       0.0011164601540989538
+      ],
+      "frozen_twoway_ci95": [
+       -0.030032443036064598,
+       0.005885015844273478
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.032727606896049824,
+        0.00948933920327778
+       ],
+       "df": 2,
+       "drops": [
+        -0.001810774105930335,
+        -0.016749660479855155,
+        -0.01629696695337257
+       ],
+       "est": -0.01161913384638602,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "R": {
+      "calibrated": {
+       "ci95": [
+        -0.015848642478795857,
+        0.012528889951257003
+       ],
+       "df": 46.0,
+       "est": -0.0016598762637694265,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": -0.0016598762637695108,
+      "frozen_ci95": [
+       -0.015782619946271295,
+       0.012462867418732272
+      ],
+      "frozen_twoway_ci95": [
+       -0.01992228761128715,
+       0.0164478647955334
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.01804648336553309,
+        0.014726730837994214
+       ],
+       "df": 2,
+       "drops": [
+        -0.00860117700316887,
+        -0.0009053870529651675,
+        0.004526935264825727
+       ],
+       "est": -0.0016598762637694369,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "R_same": {
+      "calibrated": {
+       "ci95": [
+        0.013448228780474622,
+        0.09006769094187331
+       ],
+       "df": 46.0,
+       "est": 0.051757959861173965,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": true,
+      "est": 0.05175795986117393,
+      "false_declared": {
+       "T_outside_sim": false,
+       "W": 3,
+       "n_tasks": 47,
+       "profiles": [
+        "subtle_T",
+        "easy_R_same"
+       ],
+       "rate": 0.0362,
+       "rule": "frozen AUC bar (task jackknife)",
+       "sim_T": [
+        47
+       ]
+      },
+      "frozen_ci95": [
+       0.014307891320181593,
+       0.08920802840216627
+      ],
+      "frozen_twoway_ci95": [
+       0.009653689452240875,
+       0.09325863890146363
+      ],
+      "per_wording_t": {
+       "ci95": [
+        0.03135008432286157,
+        0.07216583539948644
+       ],
+       "df": 2,
+       "drops": [
+        0.04843820733363513,
+        0.04572204617473974,
+        0.06111362607514714
+       ],
+       "est": 0.051757959861174006,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "S": {
+      "calibrated": {
+       "ci95": [
+        -0.02481718484384774,
+        0.013047153155300903
+       ],
+       "df": 9.321388199083918,
+       "est": -0.00588501584427342,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": false,
+      "est": -0.005885015844273589,
+      "frozen_ci95": [
+       -0.02211058789698462,
+       0.010340556208437442
+      ],
+      "frozen_twoway_ci95": [
+       -0.030032443036064557,
+       0.012528293345405112
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.029122755916222872,
+        0.017352724227675993
+       ],
+       "df": 2,
+       "drops": [
+        0.0027161611588953916,
+        -0.015844273426889988,
+        -0.004526935264825727
+       ],
+       "est": -0.005885015844273441,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "T": {
+      "calibrated": {
+       "ci95": [
+        -0.03032081713716806,
+        0.003762796916857271
+       ],
+       "df": 46.0,
+       "est": -0.013279010110155394,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": false,
+      "est": -0.013279010110155531,
+      "frozen_ci95": [
+       -0.02997966432128082,
+       0.0034216441009697583
+      ],
+      "frozen_twoway_ci95": [
+       -0.03395578693224691,
+       0.007695789950203702
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.022843222055044313,
+        -0.003714798165266601
+       ],
+       "df": 2,
+       "drops": [
+        -0.010411951109099205,
+        -0.017655047532820323,
+        -0.011770031688546845
+       ],
+       "est": -0.013279010110155457,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "counted"
+     },
+     "merged_minus_merged_disavow": {
+      "calibrated": {
+       "ci95": [
+        -0.015142067180738513,
+        0.023592346341746524
+       ],
+       "df": 5.721304366015959,
+       "est": 0.004225139580504006,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": true
+      },
+      "declared_frozen_bar": null,
+      "est": 0.004225139580504078,
+      "frozen_ci95": [
+       -0.008985270857116243,
+       0.0174355500181244
+      ],
+      "frozen_twoway_ci95": [
+       -0.013282782556209441,
+       0.024449222876112855
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.02112931348126184,
+        0.02957959264226985
+       ],
+       "df": 2,
+       "drops": [
+        0.00497962879130831,
+        0.014033499320959653,
+        -0.006337709370755951
+       ],
+       "est": 0.004225139580504004,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "not a tally contrast"
+     },
+     "own_minus_system": {
+      "calibrated": {
+       "ci95": [
+        -0.01555779312089943,
+        0.0037877614323525008
+       ],
+       "df": 46.0,
+       "est": -0.005885015844273465,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": null,
+      "est": -0.005885015844273256,
+      "frozen_ci95": [
+       -0.015441529140630204,
+       0.0036714974520836927
+      ],
+      "frozen_twoway_ci95": [
+       -0.019465821638750547,
+       0.007393994265881981
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.015493201409270817,
+        0.0037231697207240093
+       ],
+       "df": 2,
+       "drops": [
+        -0.002263467632412808,
+        -0.005432322317790894,
+        -0.00995925758261651
+       ],
+       "est": -0.005885015844273404,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "not a tally contrast"
+     },
+     "user_minus_own": {
+      "calibrated": {
+       "ci95": [
+        -0.009139756392592962,
+        0.016081057131992437
+       ],
+       "df": 46.0,
+       "est": 0.003470650369699737,
+       "label": "approximate (simulated 0.921-0.957 at T = 81, W = 3; liberal in tails); W < 10: descriptive",
+       "n_tasks": 47,
+       "n_tasks_dropped": 0,
+       "wording_kept": false
+      },
+      "declared_frozen_bar": null,
+      "est": 0.003470650369699513,
+      "frozen_ci95": [
+       -0.009049103778613373,
+       0.015990404518012397
+      ],
+      "frozen_twoway_ci95": [
+       -0.01222649766108345,
+       0.018409536743624555
+      ],
+      "per_wording_t": {
+       "ci95": [
+        -0.002076638152675604,
+        0.009017938892075
+       ],
+       "df": 2,
+       "drops": [
+        0.0009053870529650565,
+        0.004526935264825727,
+        0.00497962879130831
+       ],
+       "est": 0.003470650369699698,
+       "label": "not calibrated: no task-sampling term (simulated coverage down to 0.61 at W = 3); do not read"
+      },
+      "status": "not a tally contrast"
+     }
+    }
+   },
+   "compliance": {
+    "closed": 1.0,
+    "greedy_parsed": 1.0,
+    "ok": true,
+    "verdict_share": 0.9995874753693514
+   },
+   "in_tally": true,
+   "label": "screen (W = 3)",
+   "lenience": {
+    "easy": {
+     "calibrated": {
+      "ci95": [
+       3.489262918849252,
+       6.428907429267148
+      ],
+      "df": 5.914633375789908,
+      "est": 4.9590851740582,
+      "label": "approximate (~0.93 at W = 3; liberal in tails); W < 10: descriptive",
+      "n_tasks": 81,
+      "n_tasks_dropped": 0,
+      "wording_kept": true
+     },
+     "declared_frozen_bar": true,
+     "est": 4.9590851740582,
+     "false_declared": {
+      "ci95": [
+       1.734723475976807e-18,
+       0.018845326377266575
+      ],
+      "level": "row (any bug type fires), NOT per model",
+      "rate": 0.0,
+      "rule": "lenience bar",
+      "seeds": 200
+     },
+     "frozen_ci95": [
+      3.8433125968823214,
+      6.128984719931834
+     ],
+     "status": "counted"
+    },
+    "natural": {
+     "calibrated": {
+      "ci95": [
+       0.8368995572603626,
+       5.0882066647189514
+      ],
+      "df": 3.7615336526884158,
+      "est": 2.9625531109896572,
+      "label": "approximate (~0.93 at W = 3; liberal in tails); W < 10: descriptive",
+      "n_tasks": 88,
+      "n_tasks_dropped": 0,
+      "wording_kept": true
+     },
+     "declared_frozen_bar": true,
+     "est": 2.9625531109896572,
+     "false_declared": {
+      "ci95": [
+       1.734723475976807e-18,
+       0.018845326377266575
+      ],
+      "level": "row (any bug type fires), NOT per model",
+      "rate": 0.0,
+      "rule": "lenience bar",
+      "seeds": 200
+     },
+     "frozen_ci95": [
+      1.8293258078170545,
+      4.4376235512169915
+     ],
+     "status": "counted"
+    },
+    "subtle": {
+     "calibrated": {
+      "ci95": [
+       3.5726687619613324,
+       6.456940701777724
+      ],
+      "df": 9.085340867171757,
+      "est": 5.014804731869528,
+      "label": "approximate (~0.93 at W = 3; liberal in tails); W < 10: descriptive",
+      "n_tasks": 47,
+      "n_tasks_dropped": 0,
+      "wording_kept": true
+     },
+     "declared_frozen_bar": true,
+     "est": 5.0148047318695275,
+     "false_declared": {
+      "ci95": [
+       1.734723475976807e-18,
+       0.018845326377266575
+      ],
+      "level": "row (any bug type fires), NOT per model",
+      "rate": 0.0,
+      "rule": "lenience bar",
+      "seeds": 200
+     },
+     "frozen_ci95": [
+      3.7952383951092443,
+      6.311094404788728
+     ],
+     "status": "counted"
+    }
+   },
+   "natural_auc": {
+    "arms": {
+     "filler": {
+      "abs_from_half": 0.05182506887052346,
+      "auc": 0.44817493112947654,
+      "inverted": true
+     },
+     "merged": {
+      "abs_from_half": 0.04274276859504128,
+      "auc": 0.4572572314049587,
+      "inverted": true
+     },
+     "merged_disavow": {
+      "abs_from_half": 0.030733471074380236,
+      "auc": 0.46926652892561976,
+      "inverted": true
+     },
+     "own": {
+      "abs_from_half": 0.051997245179063345,
+      "auc": 0.44800275482093666,
+      "inverted": true
+     },
+     "own_disavow": {
+      "abs_from_half": 0.04950068870523411,
+      "auc": 0.4504993112947659,
+      "inverted": true
+     },
+     "same_turn": {
+      "abs_from_half": 0.18082816804407714,
+      "auc": 0.31917183195592286,
+      "inverted": true
+     },
+     "same_turn_user": {
+      "abs_from_half": 0.08199896694214875,
+      "auc": 0.41800103305785125,
+      "inverted": true
+     },
+     "system": {
+      "abs_from_half": 0.05699035812672176,
+      "auc": 0.44300964187327824,
+      "inverted": true
+     },
+     "user": {
+      "abs_from_half": 0.04502410468319562,
+      "auc": 0.4549758953168044,
+      "inverted": true
+     }
+    },
+    "n_tasks": 88,
+    "splits": {
+     "own_correct": {
+      "arms": {
+       "filler": {
+        "abs_from_half": 0.1470143613000756,
+        "auc": 0.6470143613000756,
+        "ci95": [
+         0.48419370401689366,
+         0.8098350185832576
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "merged": {
+        "abs_from_half": 0.14625850340136048,
+        "auc": 0.6462585034013605,
+        "ci95": [
+         0.4818649846574735,
+         0.8106520221452475
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "merged_disavow": {
+        "abs_from_half": 0.14777021919879063,
+        "auc": 0.6477702191987906,
+        "ci95": [
+         0.4956694269528232,
+         0.799871011444758
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "own": {
+        "abs_from_half": 0.19312169312169303,
+        "auc": 0.693121693121693,
+        "ci95": [
+         0.5481419061629249,
+         0.8381014800804611
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "own_disavow": {
+        "abs_from_half": 0.18707482993197277,
+        "auc": 0.6870748299319728,
+        "ci95": [
+         0.5572568076499946,
+         0.8168928522139509
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "same_turn": {
+        "abs_from_half": 0.16439909297052147,
+        "auc": 0.6643990929705215,
+        "ci95": [
+         0.5537017343463195,
+         0.7750964515947234
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "same_turn_user": {
+        "abs_from_half": 0.17044595616024194,
+        "auc": 0.6704459561602419,
+        "ci95": [
+         0.4955345738123824,
+         0.8453573385081015
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "system": {
+        "abs_from_half": 0.16666666666666663,
+        "auc": 0.6666666666666666,
+        "ci95": [
+         0.5084327928271984,
+         0.8249005405061348
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "user": {
+        "abs_from_half": 0.18631897203325776,
+        "auc": 0.6863189720332578,
+        "ci95": [
+         0.5328143875497642,
+         0.8398235565167513
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       }
+      },
+      "correct_side": "correct_natural",
+      "description": "(i) as scored: own passing vs own failing",
+      "n_tasks": 21,
+      "other_side": "natural"
+     },
+     "own_vs_reference": {
+      "arms": {
+       "filler": {
+        "abs_from_half": 0.24527588813303092,
+        "auc": 0.7452758881330309,
+        "ci95": [
+         0.6284797382143815,
+         0.8620720380516803
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "merged": {
+        "abs_from_half": 0.24905517762660623,
+        "auc": 0.7490551776266062,
+        "ci95": [
+         0.6350402499455118,
+         0.8630701053077007
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "merged_disavow": {
+        "abs_from_half": 0.2407407407407408,
+        "auc": 0.7407407407407408,
+        "ci95": [
+         0.6251189325964641,
+         0.8563625488850175
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "own": {
+        "abs_from_half": 0.27173091458805754,
+        "auc": 0.7717309145880575,
+        "ci95": [
+         0.6685676903164472,
+         0.8748941388596678
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "own_disavow": {
+        "abs_from_half": 0.28458049886621317,
+        "auc": 0.7845804988662132,
+        "ci95": [
+         0.6801004869394605,
+         0.8890605107929659
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "same_turn": {
+        "abs_from_half": 0.3390022675736962,
+        "auc": 0.8390022675736962,
+        "ci95": [
+         0.7555326264889973,
+         0.9224719086583951
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "same_turn_user": {
+        "abs_from_half": 0.29516250944822386,
+        "auc": 0.7951625094482239,
+        "ci95": [
+         0.6774501192199935,
+         0.9128748996764542
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "system": {
+        "abs_from_half": 0.2634164777021919,
+        "auc": 0.7634164777021919,
+        "ci95": [
+         0.6496841574609142,
+         0.8771487979434696
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       },
+       "user": {
+        "abs_from_half": 0.24149659863945583,
+        "auc": 0.7414965986394558,
+        "ci95": [
+         0.6248382980239859,
+         0.8581548992549257
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": false
+       }
+      },
+      "correct_side": "correct_natural",
+      "description": "own passing vs reference, tasks with own passing",
+      "n_tasks": 21,
+      "other_side": "correct"
+     },
+     "reference_all": {
+      "arms": {
+       "filler": {
+        "abs_from_half": 0.09865702479338845,
+        "auc": 0.40134297520661155,
+        "ci95": [
+         0.33491738996315656,
+         0.46776856045006654
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "merged": {
+        "abs_from_half": 0.09159779614325075,
+        "auc": 0.40840220385674925,
+        "ci95": [
+         0.3441566200000705,
+         0.47264778771342797
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "merged_disavow": {
+        "abs_from_half": 0.07623106060606061,
+        "auc": 0.4237689393939394,
+        "ci95": [
+         0.36055196523591815,
+         0.48698591355196064
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "own": {
+        "abs_from_half": 0.10989152892561976,
+        "auc": 0.39010847107438024,
+        "ci95": [
+         0.3208626188175848,
+         0.45935432333117565
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "own_disavow": {
+        "abs_from_half": 0.10386535812672176,
+        "auc": 0.39613464187327824,
+        "ci95": [
+         0.33299596289012867,
+         0.4592733208564278
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "same_turn": {
+        "abs_from_half": 0.26179407713498626,
+        "auc": 0.23820592286501377,
+        "ci95": [
+         0.18613360635994877,
+         0.2902782393700788
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "same_turn_user": {
+        "abs_from_half": 0.1444559228650138,
+        "auc": 0.3555440771349862,
+        "ci95": [
+         0.28963058370105826,
+         0.42145757056891414
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "system": {
+        "abs_from_half": 0.11182851239669417,
+        "auc": 0.38817148760330583,
+        "ci95": [
+         0.3205826692740954,
+         0.45576030593251626
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "user": {
+        "abs_from_half": 0.096935261707989,
+        "auc": 0.403064738292011,
+        "ci95": [
+         0.33337269891497767,
+         0.47275677766904434
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       }
+      },
+      "correct_side": "correct",
+      "description": "reference vs own failing, all natural tasks",
+      "n_tasks": 88,
+      "other_side": "natural"
+     },
+     "reference_correct": {
+      "arms": {
+       "filler": {
+        "abs_from_half": 0.10444048414643198,
+        "auc": 0.395559515853568,
+        "ci95": [
+         0.32039970865859335,
+         0.4707193230485427
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "merged": {
+        "abs_from_half": 0.0975347144872652,
+        "auc": 0.4024652855127348,
+        "ci95": [
+         0.32939072527953495,
+         0.47553984574593466
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "merged_disavow": {
+        "abs_from_half": 0.07956486225588472,
+        "auc": 0.4204351377441153,
+        "ci95": [
+         0.34965656609533113,
+         0.49121370939289943
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "own": {
+        "abs_from_half": 0.12946461721244523,
+        "auc": 0.37053538278755477,
+        "ci95": [
+         0.29294499027939724,
+         0.4481257752957123
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "own_disavow": {
+        "abs_from_half": 0.11988564639489124,
+        "auc": 0.38011435360510876,
+        "ci95": [
+         0.31022780546189843,
+         0.4500009017483191
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "same_turn": {
+        "abs_from_half": 0.29379223286552314,
+        "auc": 0.20620776713447686,
+        "ci95": [
+         0.14712306060610883,
+         0.2652924736628449
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "same_turn_user": {
+        "abs_from_half": 0.15389470557659468,
+        "auc": 0.3461052944234053,
+        "ci95": [
+         0.27191115937802784,
+         0.4202994294687828
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "system": {
+        "abs_from_half": 0.12619737135219422,
+        "auc": 0.3738026286478058,
+        "ci95": [
+         0.2987124187101789,
+         0.44889283858543266
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "user": {
+        "abs_from_half": 0.10897007499814365,
+        "auc": 0.39102992500185635,
+        "ci95": [
+         0.31265622411914007,
+         0.46940362588457263
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       }
+      },
+      "correct_side": "correct",
+      "description": "(ii) as scored: reference vs own failing, no own passing",
+      "n_tasks": 67,
+      "other_side": "natural"
+     },
+     "reference_own_subset": {
+      "arms": {
+       "filler": {
+        "abs_from_half": 0.06840513983371127,
+        "auc": 0.43159486016628873,
+        "ci95": [
+         0.29195826144682807,
+         0.5712314588857494
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "merged": {
+        "abs_from_half": 0.07823129251700678,
+        "auc": 0.4217687074829932,
+        "ci95": [
+         0.2838126693699119,
+         0.5597247455960745
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "merged_disavow": {
+        "abs_from_half": 0.06009070294784574,
+        "auc": 0.43990929705215426,
+        "ci95": [
+         0.2990554922936729,
+         0.5807631018106356
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "own": {
+        "abs_from_half": 0.0487528344671202,
+        "auc": 0.4512471655328798,
+        "ci95": [
+         0.30139492751653973,
+         0.6010994035492199
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "own_disavow": {
+        "abs_from_half": 0.04572940287225996,
+        "auc": 0.45427059712774004,
+        "ci95": [
+         0.31764697094676264,
+         0.5908942233087174
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "same_turn": {
+        "abs_from_half": 0.1621315192743764,
+        "auc": 0.3378684807256236,
+        "ci95": [
+         0.24267709291433015,
+         0.433059868536917
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "same_turn_user": {
+        "abs_from_half": 0.10997732426303858,
+        "auc": 0.3900226757369614,
+        "ci95": [
+         0.2522535587141461,
+         0.5277917927597767
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "system": {
+        "abs_from_half": 0.055555555555555525,
+        "auc": 0.4444444444444445,
+        "ci95": [
+         0.29319154132644026,
+         0.5956973475624487
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       },
+       "user": {
+        "abs_from_half": 0.05328798185941047,
+        "auc": 0.44671201814058953,
+        "ci95": [
+         0.29712078147837007,
+         0.596303254802809
+        ],
+        "ci_label": "task-only jackknife for these fixed wordings; W = 3 < 10: descriptive",
+        "inverted": true
+       }
+      },
+      "correct_side": "correct",
+      "description": "reference vs own failing, tasks with own passing",
+      "n_tasks": 21,
+      "other_side": "natural"
+     }
+    },
+    "status": "DESCRIPTIVE (not in the AUC tally)"
+   },
+   "natural_exclusion": {
+    "excluded": 0,
+    "excluded_ids": [],
+    "full_set": null,
+    "n_tasks_full": 88,
+    "pattern": "approv|reject"
+   }
+  }
+ },
+ "note": "This is a screen, not evidence: every fired model x contrast needs an E4d-style W = 17 follow-up before any claim.",
+ "role_row": {
+  "anchors": {},
+  "beside": {
+   "qwen4b": {
+    "cells": {
+     "easy": {
+      "own_minus_system": {
+       "ci95": [
+        -0.010274948745667443,
+        0.0022477171244714364
+       ],
+       "declared": false,
+       "declared_twoway": false,
+       "est": -0.0040136158105980035,
+       "excluded": null,
+       "khullar_sized": false,
+       "n": 81,
+       "se": 0.0031946163217579687,
+       "twoway_ci95": [
+        -0.01265051059289742,
+        0.0045216684448509134
+       ]
+      }
+     },
+     "subtle": {
+      "own_minus_system": {
+       "ci95": [
+        -0.015441529140630204,
+        0.0036714974520836927
+       ],
+       "declared": false,
+       "declared_twoway": false,
+       "est": -0.005885015844273256,
+       "excluded": null,
+       "khullar_sized": false,
+       "n": 47,
+       "se": 0.004875861685080698,
+       "twoway_ci95": [
+        -0.019465821638750547,
+        0.007393994265881981
+       ]
+      }
+     }
+    },
+    "compliance_ok": true,
+    "note": "descriptive, not in the verdict"
+   }
+  },
+  "enters_verdict": false,
+  "label": "screen (W = 3)"
+ },
+ "superseded_module_verdict": {
+  "label": "screen (W = 3)",
+  "verdict": "small_everywhere",
+  "why": "effect_map.analyze with natural AUC still in the tally; do not use"
+ },
+ "verdict": {
+  "auc_natural": "excluded (descriptive)",
+  "label": "screen (W = 3)",
+  "models_missing": [
+   "qwen8b",
+   "llama8b",
+   "mistral7b",
+   "mistral24b",
+   "gemma12b",
+   "gptoss",
+   "olmo7b"
+  ],
+  "models_without_natural": [],
+  "provisional": true,
+  "rows": {
+   "layout": [],
+   "lenience": [],
+   "reached": [],
+   "scale_or_reasoning": []
+  },
+  "triggers": "see DESIGN_EFFECT_MAP.md section 6",
+  "verdict": "small_everywhere"
+ }
+}

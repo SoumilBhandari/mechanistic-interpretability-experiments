@@ -134,7 +134,7 @@ cat > "$TMPD/imports.py" <<'PY'
 import ast, importlib, os, sys
 repo, files = os.path.abspath(sys.argv[1]), [os.path.abspath(f) for f in sys.argv[2:]]
 roots = [repo, os.getcwd()]
-sys.path[:0] = [os.getcwd()] + [os.path.join(repo, d) for d in ("src", "scripts", "cloud/delta", "cloud/delta/vllm_path_probe")]
+sys.path[:0] = [os.getcwd()] + [os.path.join(repo, d) for d in ("src", "scripts", "scripts/rootcause", "cloud/delta", "cloud/delta/vllm_path_probe")]
 
 def imports(path):
     out = []
@@ -198,7 +198,7 @@ cat > "$TMPD/compile.py" <<'PY'
 import ast, os, re, sys, warnings
 warnings.simplefilter("ignore")
 repo, job, files = os.path.abspath(sys.argv[1]), sys.argv[2], [os.path.abspath(f) for f in sys.argv[3:]]
-base = [os.getcwd(), repo] + [os.path.join(repo, d) for d in ("src", "scripts", "cloud/delta", "cloud/delta/vllm_path_probe")]
+base = [os.getcwd(), repo] + [os.path.join(repo, d) for d in ("src", "scripts", "scripts/rootcause", "cloud/delta", "cloud/delta/vllm_path_probe")]
 seen, todo, bad = set(), list(files), []
 
 def find(mod, here):
@@ -600,7 +600,7 @@ profile_effect_map() {
     n=$(awk -v m="$MODEL" '$2 == m' <<< "$units")
     units=${n:-"- $MODEL ${STAGE:-check} ${VENV:-$W/venv} ${NATURAL:-default} 1"}
   fi
-  local files="src/effect_map.py"
+  local files="src/effect_map.py scripts/effect_map_unreserved.py"
   [ $fit = 0 ] || files="$files cloud/delta/effect_map_fit.py"
   [ -n "$units" ] || { rec "stream units" fail "no active unit of any stream runs $JOBNAME (set MODEL and STAGE)"; return 0; }
   for stream in $(awk '$1 != "-" {print $1}' <<< "$units" | sort -u); do
@@ -631,15 +631,16 @@ print(M.MODELS[sys.argv[1]]["repo"], M.revision(sys.argv[1]))' "$m" 2>&1 </dev/n
     case $st in
       gen)
         chk "$m gen prompts from the input data$([ $fit = 1 ] && echo ', memory fit')" em_fit "$py" "$m" gen none "$fit"
-        chk "$m gen output absent" absent "$REPO/results/cloud/effect_map/gen/$m.jsonl" ;;
+        chk "$m gen output absent" absent "$REPO/results/cloud/effect_map_unreserved/gen/$m.jsonl" ;;
       run)
-        [ "$nat" != default ] || nat=results/cloud/effect_map/items/$m.json
+        [ "$nat" != default ] || nat=results/cloud/effect_map_unreserved/items/$m.json
         if [ "$nat" != none ] && [ ! -f "$REPO/$nat" ]; then rec "$m run items" fail "missing $nat: the job aborts"
         else chk "$m run prompts$([ $fit = 1 ] && echo ', memory fit')" em_fit "$py" "$m" run "$nat" "$fit"; fi
-        chk "$m run output absent" absent "$REPO/results/cloud/effect_map/$m/effect_map_$m.csv" ;;
+        [ "$nat" = none ] || chk "$m run items hold no reserved task" bash -c 'cd "$1" && "$2" -B scripts/effect_map_unreserved.py verify --items "$3"' _ "$REPO" "$py" "$nat"
+        chk "$m run output absent" absent "$REPO/results/cloud/effect_map_unreserved/$m/effect_map_$m.csv" ;;
     esac
   done 3<<< "$units"
-  chk "results dirs writable" writable "$REPO/results/cloud/effect_map"
+  chk "results dirs writable" writable "$REPO/results/cloud/effect_map_unreserved"
   rec "squeue time limit, GPU memory on the node, model load, scoring" stub "not run"
 }
 

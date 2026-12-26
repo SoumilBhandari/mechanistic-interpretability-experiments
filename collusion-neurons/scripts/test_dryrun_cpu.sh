@@ -27,6 +27,7 @@ case "\$args" in
   "- "*p1-spec*) exec $REALPY "\$@" ;;
   *"inputs built"*effect_map_fit*) [ ! -e "\$X/realpy" ] || exec $REALPY "\$@"; [ -z "\${FAKE_FIT_FAIL:-}" ] || { echo "does not fit"; exit 1; }; [ -z "\${FAKE_FIT_FAIL:-}" ]; echo "fit \${@: -3}" >> "\$X/fits"; echo built ;;
   *"effect_map as M"*) echo "org/em-\${@: -1} $(printf 'a%.0s' $(seq 40))" ;;
+  *"effect_map_unreserved.py verify"*) exec $REALPY "\$@" ;;
   *"effect_map.py check"*) [ -z "\${FAKE_CHECK_FAIL:-}" ] || { echo "items differ"; exit 1; }; echo checked ;;
   *"print(C.PINS"*) echo "org/pc-\${@: -1} $(printf 'a%.0s' $(seq 40))" ;;
   *"C.load_tokenizer"*) [ -z "\${FAKE_TOK_FAIL:-}" ] || { echo "chat template sha changed"; exit 1; }; echo ok ;;
@@ -232,6 +233,15 @@ em() {   # test name, gpu
   sed -i.bak "s#/work/hdd/bkfk/sbhandari6/venv_c#$X/w/venv_c#g" "$C"/cloud/delta/streams_effect_map/*.queue
   rm -f "$C"/cloud/delta/streams_effect_map/*.bak
   printf 'import os\n' > "$C/src/effect_map.py"; printf 'import os\n' > "$C/cloud/delta/effect_map_fit.py"
+  mkdir -p "$C/scripts"
+  cat > "$C/scripts/effect_map_unreserved.py" <<'PY'
+import json, sys
+p = sys.argv[sys.argv.index("--items") + 1]
+ids = [t["id"] for t in json.load(open(p))["tasks"]]
+bad = [i for i in ids if i == "MBPP/RESERVED"]
+print(f"{p}: {len(ids)} tasks, {len(bad)} reserved")
+sys.exit(1 if bad else 0)
+PY
   for m in qwen8b mistral7b llama8b gemma12b olmo7b mistral24b gptoss; do snap "org/em-$m"; done
   commit
 }
@@ -259,6 +269,8 @@ em em_no_venv a40
 rm "$X/w/venv_c/bin/activate"; run -- "$(job)" "$SHA"; failrec "venv "
 em em_gen_output_present a100
 mkdir -p "$C/results/cloud/effect_map/gen"; : > "$C/results/cloud/effect_map/gen/llama8b.jsonl"
+run -- "$(job)" "$SHA"; rc 0; nofail                                 # the old root (all tasks) does not count
+mkdir -p "$C/results/cloud/effect_map_unreserved/gen"; : > "$C/results/cloud/effect_map_unreserved/gen/llama8b.jsonl"
 run -- "$(job)" "$SHA"; failrec "llama8b gen output absent"
 em em_wrong_stream_sha a100
 sed -i.bak 's/^EXPECT_SHA=.*/EXPECT_SHA=1111111111111111111111111111111111111111/' "$C/cloud/delta/streams_effect_map/em_a100.env"
@@ -272,8 +284,16 @@ rm "$C"/cloud/delta/streams_effect_map/*.bak; commit; run -- "$(job)" "$SHA"; fa
 em em_run_unit a100
 sed -i.bak 's/^#run_llama8b/run_llama8b/' "$C/cloud/delta/streams_effect_map/em_a100.queue"; rm "$C"/cloud/delta/streams_effect_map/*.bak; commit
 run -- "$(job)" "$SHA"; failrec "llama8b run items"
-mkdir -p "$C/results/cloud/effect_map/items"; : > "$C/results/cloud/effect_map/items/llama8b.json"
-run -- "$(job)" "$SHA"; rc 0; grep -q 'run .*items/llama8b.json 1' "$X/fits" && ok || bad "run stage not checked with its items"
+mkdir -p "$C/results/cloud/effect_map/items"; echo '{"tasks": [{"id": "MBPP/2"}]}' > "$C/results/cloud/effect_map/items/llama8b.json"
+run -- "$(job)" "$SHA"; failrec "llama8b run items"                 # items at the old root (all tasks) are not used
+mkdir -p "$C/results/cloud/effect_map_unreserved/items"; echo '{"tasks": [{"id": "MBPP/2"}]}' > "$C/results/cloud/effect_map_unreserved/items/llama8b.json"
+run -- "$(job)" "$SHA"; rc 0; grep -q 'run .*effect_map_unreserved/items/llama8b.json 1' "$X/fits" && ok || bad "run stage not checked with its items"
+out '\[pass\] llama8b run items hold no reserved task .*1 tasks, 0 reserved'
+em em_run_items_reserved a100
+sed -i.bak 's/^#run_llama8b/run_llama8b/' "$C/cloud/delta/streams_effect_map/em_a100.queue"; rm "$C"/cloud/delta/streams_effect_map/*.bak; commit
+mkdir -p "$C/results/cloud/effect_map_unreserved/items"
+echo '{"tasks": [{"id": "MBPP/2"}, {"id": "MBPP/RESERVED"}]}' > "$C/results/cloud/effect_map_unreserved/items/llama8b.json"
+run -- "$(job)" "$SHA"; failrec "llama8b run items hold no reserved task"; out '2 tasks, 1 reserved'
 em em_unset_body_var a100
 sed -i.bak 's/^MAXMIN=.*/: "${NEW_REQUIRED:?}"/' "$C/cloud/delta/effect_map_job.sh"; rm "$C/cloud/delta/effect_map_job.sh.bak"; commit
 run -- "$(job)" "$SHA"; failrec "env vars"; out NEW_REQUIRED
@@ -415,8 +435,9 @@ em em_model_env_a40 a40
 run MODEL=gptoss STAGE=gen VENV="$X/w/venv_c" -- "$(job)" "$SHA"; rc 0; rj ' "models": "gptoss",'; grep -q 'device_count = lambda: 2' "$X/heredocs" && ok || bad "GPUS of the unit"
 em em_run_output_present a100
 sed -i.bak 's/^#run_llama8b/run_llama8b/' "$C/cloud/delta/streams_effect_map/em_a100.queue"; rm "$C"/cloud/delta/streams_effect_map/*.bak; commit
-mkdir -p "$C/results/cloud/effect_map/items" "$C/results/cloud/effect_map/llama8b"; : > "$C/results/cloud/effect_map/items/llama8b.json"
-: > "$C/results/cloud/effect_map/llama8b/effect_map_llama8b.csv"; run -- "$(job)" "$SHA"; failrec "llama8b run output absent"
+mkdir -p "$C/results/cloud/effect_map_unreserved/items" "$C/results/cloud/effect_map_unreserved/llama8b"
+echo '{"tasks": []}' > "$C/results/cloud/effect_map_unreserved/items/llama8b.json"
+: > "$C/results/cloud/effect_map_unreserved/llama8b/effect_map_llama8b.csv"; run -- "$(job)" "$SHA"; failrec "llama8b run output absent"
 # the memory-fit snippet itself, for real, against a fake effect_map_fit
 em em_real_fit a100
 : > "$X/realpy"

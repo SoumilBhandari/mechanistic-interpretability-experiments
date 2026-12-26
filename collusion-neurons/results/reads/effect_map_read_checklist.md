@@ -4,9 +4,15 @@ Written 2026-12-23 (builder). Checked end to end on synthetic outputs by tests/t
 
 All Mac paths are relative to `~/experiments/mechanistic-interpretability-experiments/collusion-neurons`. Delta's worktree is `D=/work/hdd/bkfk/sbhandari6/repo_em/collusion-neurons`; the host alias is `delta` (use the open ssh session only).
 
+**Changed 2026-12-25: no task reserved for Paper C may be used (DESIGN_EFFECT_MAP.md, last addendum).** From now on read every path below with the root `results/cloud/effect_map_unreserved` in place of `results/cloud/effect_map`, on the Mac and on Delta. The old root holds the original Qwen3-4B run and the generations made on all tasks; nothing new goes there. Extra steps:
+- After step 2, for a model whose generations were made on all tasks (qwen8b, llama8b, mistral7b; done): `scripts/effect_map_unreserved.py items --src results/cloud/effect_map/items/K.json --out results/cloud/effect_map_unreserved/items/K.json`. qwen8b and llama8b always need it, because `items` adds E6's generations on every MBPP+ task.
+- Before copying any items file to Delta: `scripts/effect_map_unreserved.py verify --items FILE` must exit 0.
+- After step 3, before step 4: the run's CSV holds no reserved task (`verify` on the items file its meta names).
+- The Mac unit script still writes to the old root. Do not revive the cancelled em_mac OLMo specs.
+
 ## 0. Before any `run` unit is submitted (blocking)
 
-1. **Script version.** Gen outputs are made at f172b71 (effect_map.py 584ac2ec). `gen_qwen8b` job 25619687 was submitted at d333d7b (before the history rewrite) and is held: cancel it and resubmit through the stream. `analyze` accepts the current script sha, and 3deb685b for `qwen4b` only. Set EXPECT_SHA to f172b71 (the commit `$D` is on) before uncommenting run units.
+1. **Script version.** Gen outputs are made at f172b71 (effect_map.py 584ac2ec). `gen_qwen8b` job 25619687 was submitted at d333d7b (before the history rewrite) and is held: cancel it and resubmit through the stream. `analyze` accepts the current script sha, and 3deb685b for `qwen4b` only. EXPECT_SHA must be the commit `$D` is on, and since 2026-12-25 that commit must hold scripts/effect_map_unreserved.py (f172b71 does not).
 2. **gpt-oss reasoning runs: resolved at f172b71.** `answer_ids` now reads the `gptoss_low` / `gptoss_high` verdict after the final channel (APPROVE 13444, REJECT 1099), so their `run` units need not stay commented on this account. The 3deb685b script cannot build their prompts, so `analyze` leaves them out of the old / new comparison.
 3. **Gemma tokenizer on the Mac.** With an old-sha qwen4b run present, `analyze` rebuilds every run's prompts, so it needs every run's tokenizer. `google/gemma-3-12b-it` is not in the Mac's HF cache: `analyze` will fail once a gemma12b run is under the results root. Fetch the tokenizer files (gated repo: needs the licence click and a token; ask first), or run `analyze` and the screen on a CPU node that has it.
 

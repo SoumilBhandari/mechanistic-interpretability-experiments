@@ -34,23 +34,23 @@ FALLBACKS (2026-12-22) for jobs 25560859 / 25560860. Nothing submitted yet; (b) 
 
 All of our Delta jobs since 2026-12-01, failed and cancelled included. GPU-h = ElapsedRaw × allocated GPUs / 3600. Charged = billing/1000 × ElapsedRaw / 3600. Requeued attempts are summed (sacct -D). Machine-readable copy: results/cloud/ledger_measured.csv. Source: `sacct -D -X -n -P -u $USER -S 2026-12-01 -o JobID,JobName,Partition,Start,End,ElapsedRaw,AllocTRES,State,ExitCode`.
 
-**Overall: 30 jobs, 6.886 GPU-h, 11.051 charged.** Not yet final: 8 (their time so far is included).
+**Overall: 37 jobs, 10.939 GPU-h, 15.179 charged.** Not yet final: 8 (their time so far is included).
 
 | Study | Jobs | GPU-h | Charged |
 |---|---|---|---|
 | Delta bring-up | 5 | 0.487 | 0.624 |
 | P1 | 4 | 0.863 | 1.105 |
-| effect map | 5 | 1.947 | 3.893 |
+| effect map | 5 | 2.733 | 5.466 |
 | flagship: s1 pilot | 7 | 2.758 | 4.598 |
 | mechanism stage A | 1 | 0.000 | 0.000 |
-| multimodel own-turn | 4 | 0.000 | 0.000 |
-| unmapped | 4 | 0.832 | 0.832 |
+| multimodel own-turn | 8 | 1.422 | 0.711 |
+| unmapped | 7 | 2.676 | 2.676 |
 
 | Partition | Jobs | GPU-h | Charged |
 |---|---|---|---|
-| gpuA100x4-interactive | 7 | 3.787 | 7.573 |
-| gpuA40x4 | 11 | 0.000 | 0.000 |
-| gpuA40x4-interactive | 12 | 3.100 | 3.478 |
+| gpuA100x4-interactive | 7 | 4.573 | 9.146 |
+| gpuA40x4 | 16 | 1.422 | 0.711 |
+| gpuA40x4-interactive | 14 | 4.944 | 5.322 |
 
 | JobID | Name | Partition | Start | Elapsed s | Attempts | GPUs | GPU-h | Billing | Charged | State |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -66,10 +66,10 @@ All of our Delta jobs since 2026-12-01, failed and cancelled included. GPU-h = E
 | 25603792 | cns.s1pilot.qwen13 | gpuA40x4-interactive | 2026-12-22T23:12:23 | 1276 | 1 | 2 | 0.709 | 2000 | 0.709 | FAILED 1:0 |
 | 25607451 | cns.s1pilot.qwen13 | gpuA40x4-interactive | 2026-12-23T07:39:35 | 298 | 1 | 2 | 0.166 | 2000 | 0.166 | FAILED 1:0 |
 | 25611886 | cns.s1pilot.qwen13 | gpuA40x4-interactive | 2026-12-23T14:00:05 | 78 | 1 | 2 | 0.043 | 2000 | 0.043 | FAILED 1:0 |
-| 25613681 | mm_timing_olmo7b | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
-| 25613682 | mm_timing_gemma12b | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
-| 25613683 | mm_timing_mistral24b | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
-| 25613684 | mm_timing_gemma4 | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25613681 | mm_timing_olmo7b | gpuA40x4 | 2026-12-25T07:32:02 | 342 | 1 | 1 | 0.095 | 500 | 0.048 | COMPLETED 0:0 |
+| 25613682 | mm_timing_gemma12b | gpuA40x4 | 2026-12-25T11:03:05 | 349 | 1 | 2 | 0.194 | 1000 | 0.097 | COMPLETED 0:0 |
+| 25613683 | mm_timing_mistral24b | gpuA40x4 | 2026-12-25T11:29:05 | 447 | 1 | 3 | 0.372 | 1500 | 0.186 | COMPLETED 0:0 |
+| 25613684 | mm_timing_gemma4 | gpuA40x4 | 2026-12-25T11:34:05 | 685 | 1 | 4 | 0.761 | 2000 | 0.381 | COMPLETED 0:0 |
 | 25614070 | cns.s1pilot.qwen13.a100 | gpuA100x4-interactive | None | 0 | 1 | 0 | 0.000 | 0 | 0.000 | CANCELLED by 101285 0:0 |
 | 25615568 | cns.s1pilot.qwen13.a100 | gpuA100x4-interactive | 2026-12-23T15:38:16 | 3312 | 1 | 2 | 1.840 | 4000 | 3.680 | FAILED 75:0 |
 | 25615616 | cns.s1pilot.qwen13 | gpuA40x4-interactive | None | 0 | 1 | 0 | 0.000 | 0 | 0.000 | CANCELLED by 101285 0:0 |
@@ -81,8 +81,15 @@ All of our Delta jobs since 2026-12-01, failed and cancelled included. GPU-h = E
 | 25627720 | cns.em_a100.gen_mistral7b | gpuA100x4-interactive | 2026-12-24T03:43:38 | 2238 | 1 | 1 | 0.622 | 2000 | 1.243 | COMPLETED 0:0 |
 | 25628319 | cns.em_a100.gen_llama8b | gpuA100x4-interactive | 2026-12-24T14:49:54 | 774 | 1 | 1 | 0.215 | 2000 | 0.430 | COMPLETED 0:0 |
 | 25634785 | cns.f1_s0.record | gpuA40x4-interactive | 2026-12-25T01:48:48 | 861 | 1 | 2 | 0.478 | 2000 | 0.478 | FAILED 1:0 |
-| 25634786 | cns.f1_long.long | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25634786 | cns.f1_long.long | gpuA40x4 | None | 0 | 1 | 0 | 0.000 | 0 | 0.000 | CANCELLED by 101285 0:0 |
 | 25636730 | cns.em_a100.gen_gemma12b | gpuA100x4-interactive | 2026-12-25T00:56:45 | 2815 | 1 | 1 | 0.782 | 2000 | 1.564 | FAILED 75:0 |
-| 25647071 | cns.em_a100.gen_gemma12b | gpuA100x4-interactive | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
-| **total** |  |  |  |  |  |  | **6.886** |  | **11.051** |  |
+| 25647071 | cns.em_a100.gen_gemma12b | gpuA100x4-interactive | 2026-12-25T15:04:52 | 2830 | 1 | 1 | 0.786 | 2000 | 1.572 | FAILED 75:0 |
+| 25648121 | cns.f1_long.long | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25648122 | cns.f1_s0.record | gpuA40x4-interactive | 2026-12-25T15:12:59 | 3320 | 1 | 2 | 1.844 | 2000 | 1.844 | FAILED 75:0 |
+| 25656379 | mm_full_olmo7b | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25656384 | mm_full_gemma12b | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25656386 | mm_full_mistral24b | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25656388 | mm_full_gemma4 | gpuA40x4 | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| 25661023 | cns.f1_s0.record | gpuA40x4-interactive | Unknown | 0 | 1 | 0 | 0.000 | 0 | 0.000 | PENDING 0:0 |
+| **total** |  |  |  |  |  |  | **10.939** |  | **15.179** |  |
 <!-- ledger_sync:end -->
