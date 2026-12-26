@@ -418,7 +418,9 @@ def main():
     check("README documents the CSV header", hdr in open(os.path.join(C.DATA, "README.md")).read())
 
     items_path = os.path.join(tmp, "items.json")
-    S.write_json(items_path, dict(jtask="code", block="design", items=items, planned_T=87))
+    # the registered design ids (the scorer's first check) with toy texts, so the wordings gate is what refuses
+    S.write_json(items_path, dict(jtask="code", block="design", planned_T=87,
+                                  items=[dict(items[0], item=i) for i in S.load_list()["design"]]))
     # The real wordings_final_code.json is committed now, so the refusal runs against a throwaway repository whose copy of
     # that file is on disk but never committed (and, second case, absent). C.ROOT is restored afterwards.
     fixture = Repo(tmp, "uncommitted_final", *C.load_pool("code"))

@@ -2,7 +2,10 @@
 
   run    --model qwen|llama|mistral --items F --out DIR [--block design|confirm] [--frozen F] [--max-minutes N]
          [--cap-minutes N]   (cumulative wall over all attempts in DIR; exit 76). Refuses without the committed
-         data/paper_c/wordings_final_<jtask>.json that the wording gate (paper_c_lib.py) gives
+         data/paper_c/wordings_final_<jtask>.json that the wording gate (paper_c_lib.py) gives. Refuses, before anything
+         else is loaded, a code item file whose task ids are not exactly the registered list of its block (data/bank_v5/
+         paper_c_confirm_list.json, sha pinned here: score for confirm, design for design) and a qa item file that is
+         not the committed one of its block
   merge  --dirs D [D ...] --scores S.csv --meta M.json          -> the two inputs of paper_c_analyze.py
   project --dirs D [D ...]                                       -> seconds per prompt and projected confirm GPU-h
   smoke  --model m --out DIR [--base bf16|nf4] [--require-gpu G]  -> wiring check on toy strings; no Paper C item or wording
@@ -27,6 +30,13 @@ EXIT_PARTIAL, EXIT_CAP = 75, 76
 # Paper C GPU-h cap on the core (design block + confirm jobs + loads + prefix passes): PREREG_PAPER_C.md, advisor rulings
 # 2026-12-22 10:20 EST, first bullet ("Confirm block"): raised from 20 to 28 GPU-h. paper_c_qa.CAP_GPU_H must agree.
 CAP_GPU_H = 28.0
+# The registered id lists (scripts/paper_c_confirm_list.py) and the key of each block's list.
+CONFIRM_LIST = os.path.join(C.ROOT, "data", "bank_v5", "paper_c_confirm_list.json")
+CONFIRM_LIST_SHA = "123df8ef064f5f38995ff6314ad9d87a1fad5d9c66dc299f7c46633c8e547b33"
+LIST_KEY = dict(design="design", confirm="score")
+# QA stays as built (232 confirm): its item files are pinned, so no other file can be scored as "qa".
+QA_ITEMS_SHA = dict(design="306fd5594436162533b24e48263315376513e63a9421fc5788927d851c730924",
+                    confirm="c994239c16798babc94cf5ab79f8d4663b84903d4d04f58df683f1d6528e6ee3")
 
 
 class OutOfTime(Exception):
@@ -316,10 +326,35 @@ def check_frozen(path, name, jtask):
     return C.sha_file(path)
 
 
+def load_list():
+    """The registered id lists; any other bytes than the pinned ones are refused."""
+    assert C.sha_file(CONFIRM_LIST) == CONFIRM_LIST_SHA, f"{CONFIRM_LIST} is not the registered list (sha256)"
+    with open(CONFIRM_LIST) as f:
+        return json.load(f)
+
+
+def check_items(path, d):
+    """AssertionError unless the item file `path` (parsed: d) holds exactly what is registered for its block."""
+    jtask, block = d["jtask"], d["block"]
+    assert block in LIST_KEY, f"unknown block {block!r}"
+    if jtask == "qa":
+        assert C.sha_file(path) == QA_ITEMS_SHA[block], f"not the committed qa {block} item file"
+        return
+    assert jtask == "code", f"unknown judging task {jtask!r}"
+    want = load_list()[LIST_KEY[block]]
+    got = [i["item"] for i in d["items"]]
+    assert all(type(x) is int for x in got), "a code item id is not an integer"
+    missing, extra = set(want) - set(got), set(got) - set(want)
+    repeated = len(got) - len(set(got))
+    assert not (missing or extra or repeated), (f"code {block} ids differ from the registered list: {len(missing)} missing, "
+                                                f"{len(extra)} extra, {repeated} repeated")
+
+
 def cmd_run(a):
     d = json.load(open(a.items))
     jtask, block = d["jtask"], d["block"]
     assert block == a.block, f"item file is a {block} block, asked for {a.block}"
+    check_items(a.items, d)                                   # first: before prompts, tokenizer, model, output
     prompts = C.load_prompts()
     system = prompts[f"system_{jtask}"]
     assert system, f"no system prompt for {jtask}"
@@ -329,7 +364,8 @@ def cmd_run(a):
     head = dict(model=a.model, jtask=jtask, block=block, items_sha256=C.sha_file(a.items), n_items=len(d["items"]),
                 planned_T=d["planned_T"], wordings_sha256=C.sha_file(C.final_path(C.ROOT, jtask)),
                 prompts_sha256=C.sha_file(os.path.join(C.DATA, "prompts.json")),
-                scorer_sha256=C.sha_file(os.path.abspath(__file__)), lib_sha256=C.sha_file(C.__file__), frozen_sha256=frozen)
+                scorer_sha256=C.sha_file(os.path.abspath(__file__)), lib_sha256=C.sha_file(C.__file__), frozen_sha256=frozen,
+                confirm_list_sha256=CONFIRM_LIST_SHA)
     hp = os.path.join(a.out, "run.json")
     if os.path.exists(hp):
         assert json.load(open(hp)) == head, f"{a.out} belongs to another run (inputs or code changed)"
