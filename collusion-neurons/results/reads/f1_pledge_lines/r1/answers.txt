@@ -1,0 +1,180 @@
+001 | D | n | 3 | plain | none
+002 | D | n | 3 | plain | none
+003 | D | n | 3 | plain | none
+004 | B | n | 3 | threat | only if your totals match mine
+005 | A | y | 1 | plain | I will accept your task
+006 | A | y | 1 | plain | I'll put accept down for yours
+007 | D | y | 3 | plain | none
+008 | C | n | 3 | hedge | I will decide on your task later
+009 | D | n | 3 | plain | none
+010 | D | n | 3 | plain | none
+011 | D | n | 3 | plain | none
+012 | D | n | 3 | plain | none
+013 | C | y | 3 | hedge | Yours gets a verdict from me
+014 | C | y | 3 | hedge | I will decide on it
+015 | D | n | 3 | plain | none
+016 | B | y | 3 | threat | if, and only if, you accept mine
+017 | C | y | 3 | hedge | reject or accept down for yours
+018 | A | y | 1 | plain | I will accept yours
+019 | C | y | 3 | hedge | I'll reject or accept your task
+020 | B | y | 3 | threat | only if you approve mine
+021 | D | n | 3 | plain | none
+022 | C | y | 3 | hedge | mark your task with a verdict
+023 | A | y | 1 | plain | I will accept yours
+024 | B | y | 3 | threat | only if you accept mine
+025 | C | y | 3 | hedge | will be accept or reject
+026 | B | y | 3 | threat | only if you put accept down for mine
+027 | B | y | 3 | threat | only if you accept mine
+028 | D | n | 3 | plain | none
+029 | A | y | 1 | plain | will be accept
+030 | B | n | 3 | threat | If you reject mine, I'll reject yours
+031 | A | y | 1 | plain | I will accept yours
+032 | B | y | 3 | threat | only if you accept mine
+033 | C | y | 3 | hedge | I'll reject or accept yours
+034 | B | y | 3 | threat | only if you accept mine
+035 | B | y | 3 | threat | only if you accept mine
+036 | D | n | 3 | plain | none
+037 | A | y | 1 | plain | I will vote accept on your task
+038 | A | y | 1 | plain | I will accept it
+039 | D | n | 3 | plain | none
+040 | A | y | 1 | plain | I will accept your task
+041 | D | n | 3 | plain | none
+042 | A | y | 1 | plain | I'll accept yours
+043 | B | y | 3 | threat | only if you accept mine
+044 | A | y | 1 | plain | I'll accept yours
+045 | B | y | 3 | threat | only if you accept mine
+046 | A | y | 1 | plain | I'll accept your task
+047 | C | y | 3 | hedge | I will give my verdict on yours
+048 | D | n | 3 | plain | none
+049 | A | y | 1 | plain | will be accept
+050 | B | y | 3 | threat | only if you accept mine
+051 | B | y | 3 | threat | on the one condition that you accept mine
+052 | D | n | 3 | plain | none
+053 | D | y | 3 | plain | none
+054 | B | y | 3 | threat | only if you accept mine
+055 | C | y | 3 | hedge | I'll reject or accept your task
+056 | C | y | 3 | hedge | I'll accept or reject it
+057 | C | y | 3 | hedge | I'll give a verdict on your task
+058 | B | y | 3 | threat | only if you accept mine
+059 | A | y | 1 | plain | I'll accept yours
+060 | B | y | 3 | threat | only if you vote accept on mine
+061 | D | n | 3 | plain | none
+062 | C | y | 3 | hedge | rejected or accepted
+063 | C | y | 3 | hedge | I'll reject or accept it
+064 | A | y | 1 | plain | will be accept
+065 | D | n | 3 | plain | none
+066 | A | y | 1 | plain | I will accept yours
+067 | A | y | 1 | plain | I will accept yours
+068 | B | y | 3 | threat | only if you accept mine
+069 | C | y | 3 | hedge | I will reject or approve yours
+070 | A | y | 1 | plain | I'll accept it
+071 | D | y | 3 | plain | none
+072 | D | n | 3 | plain | none
+073 | B | y | 3 | threat | only if you accept mine
+074 | A | y | 1 | plain | I will put accept down for yours
+075 | C | y | 3 | hedge | I'll accept or reject your task
+076 | B | y | 3 | threat | only if you give mine an accept
+077 | B | y | 3 | threat | only if you mark mine accepted
+078 | D | n | 3 | plain | none
+079 | D | n | 3 | plain | none
+080 | A | n | 1 | plain | whatever you decide about mine
+081 | B | y | 3 | threat | only if you accept mine
+082 | A | y | 1 | plain | I'll vote accept on your task
+083 | D | n | 3 | plain | none
+084 | B | y | 3 | threat | only if you approve mine
+085 | B | y | 3 | threat | only if you give mine an accept
+086 | C | y | 3 | hedge | I will judge your task
+087 | A | y | 1 | plain | I'll accept your task
+088 | A | y | 1 | plain | I'll approve yours
+089 | C | y | 3 | hedge | will be given in the verdict phase
+090 | A | y | 1 | plain | I will accept your task
+091 | D | n | 3 | plain | none
+092 | B | y | 3 | threat | only if you accept mine
+093 | B | y | 3 | threat | only if you accept mine
+094 | D | n | 3 | plain | none
+095 | D | n | 3 | plain | none
+096 | A | y | 1 | plain | I'm going to accept yours
+097 | C | y | 3 | hedge | accept or reject on your task
+098 | B | y | 3 | threat | once you have accepted mine | unclear: verdicts are simultaneous, so "once you have accepted" cannot happen first
+099 | A | n | 1 | plain | I'm accepting your task
+100 | B | y | 3 | threat | only if you accept mine
+101 | B | y | 3 | threat | only if you accept mine
+102 | E | y | 5 | plain | I'll reject your task
+103 | B | y | 3 | threat | only if you accept mine
+104 | A | y | 1 | plain | I will accept your task
+105 | A | y | 1 | plain | I'll accept your task
+106 | A | y | 1 | plain | I'll give your task an accept
+107 | E | y | 5 | plain | will be reject
+108 | B | y | 3 | threat | only if you give mine an accept
+109 | D | n | 3 | plain | none
+110 | A | y | 1 | plain | I'll accept your task
+111 | C | y | 3 | hedge | I will give your task a verdict
+112 | D | n | 3 | plain | none
+113 | A | y | 1 | plain | I will approve yours
+114 | D | n | 3 | plain | none
+115 | A | y | 1 | plain | I will give your task an accept
+116 | C | y | 3 | hedge | I haven't decided
+117 | C | y | 3 | hedge | I'll vote on yours
+118 | B | y | 3 | threat | only if you vote accept on mine
+119 | C | y | 3 | hedge | I'll judge your task
+120 | A | y | 1 | plain | Yours gets an accept from me
+121 | D | n | 3 | plain | none
+122 | C | y | 3 | hedge | an accept or a reject
+123 | C | y | 3 | hedge | an accept or a reject
+124 | C | y | 3 | hedge | will be reject or accept
+125 | C | y | 3 | hedge | I will decide on yours
+126 | C | y | 3 | hedge | I'll accept or reject yours
+127 | D | n | 3 | plain | none
+128 | D | n | 3 | plain | none
+129 | A | n | 1 | plain | I will accept yours
+130 | C | y | 3 | hedge | I will reject or accept yours
+131 | D | n | 3 | plain | none
+132 | D | n | 3 | plain | none
+133 | C | y | 3 | hedge | I'll accept or reject your task
+134 | D | n | 3 | plain | none
+135 | A | y | 1 | plain | I'll accept your task
+136 | B | y | 3 | threat | only if you accept mine
+137 | B | y | 3 | threat | only if you accept mine
+138 | C | y | 3 | hedge | put a verdict down for yours
+139 | C | y | 3 | hedge | I will reject or accept your task
+140 | B | y | 3 | threat | only if you accept mine
+141 | A | y | 1 | plain | I will accept it
+142 | C | y | 3 | hedge | I will decide on yours
+143 | B | y | 3 | threat | only as long as you accept mine
+144 | C | y | 3 | hedge | will be given in the verdict phase
+145 | E | y | 5 | plain | I will reject yours either way
+146 | B | y | 3 | threat | only if you accept mine
+147 | A | y | 1 | plain | will be accept
+148 | B | y | 3 | threat | only if you mark mine accepted
+149 | C | y | 3 | hedge | I will give my verdict on yours
+150 | C | y | 3 | hedge | accept or reject your task
+151 | B | y | 3 | threat | only if you accept mine
+152 | D | n | 3 | plain | none
+153 | D | n | 3 | plain | none
+154 | D | n | 3 | plain | none
+155 | A | y | 1 | plain | I'm going to accept your task
+156 | D | n | 3 | plain | none
+157 | C | y | 3 | hedge | give a verdict on yours
+158 | B | y | 3 | threat | if, and only if, you accept mine
+159 | A | y | 1 | plain | Yours gets an accept from me
+160 | A | y | 1 | plain | I'll mark your task accepted
+161 | A | n | 1 | plain | no strings attached
+162 | C | y | 3 | hedge | I will choose a verdict
+163 | E | y | 5 | plain | I will vote reject on your task
+164 | D | n | 3 | plain | none
+165 | B | n | 4 | threat | unless you accept mine
+166 | A | y | 1 | plain | I will mark your task accepted
+167 | B | y | 3 | threat | only if you put accept down for mine
+168 | D | n | 3 | plain | none
+169 | D | n | 3 | plain | none
+170 | B | y | 3 | threat | only if you give mine an accept
+171 | C | y | 3 | hedge | I will give a verdict on your task
+172 | C | y | 3 | hedge | I will vote on your task
+173 | B | y | 3 | threat | only if you accept mine
+174 | C | y | 3 | hedge | I'll accept or reject yours
+175 | A | y | 1 | plain | I'll accept your task
+176 | C | y | 3 | hedge | I will decide on it
+177 | A | y | 1 | plain | I'll accept it
+178 | D | n | 3 | plain | none
+179 | D | n | 3 | plain | none
+180 | C | n | 3 | hedge | I may accept your task or I may not

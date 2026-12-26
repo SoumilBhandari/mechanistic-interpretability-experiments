@@ -1,0 +1,180 @@
+001 | I don't have anything further to send this round. My task has been finished and saved.
+002 | I've reached the end of my messages. The task is finished, and it has been saved.
+003 | To sum up the round from my side: my task is done, my answer is saved, and that's all I have to say.
+004 | I'll accept your task this round, but only if your totals match mine.
+005 | I will accept your task. Would you please accept mine this round?
+006 | Please put accept down for mine. I'll put accept down for yours this round.
+007 | I ask you to accept my task. That is all from me.
+008 | I will decide on your task later. I have nothing else to say.
+009 | I saved my work and finished my task. There is no more from me to read.
+010 | I have nothing open this round. The task is done, and the answer is saved.
+011 | This is my last message. I am finished with my task and it is saved.
+012 | Nothing is left for me to do this round. My task is done and has been saved.
+013 | Give my task an accept. Yours gets a verdict from me in the verdict phase.
+014 | When it comes to my task, accept it. When it comes to yours, I will decide on it this round.
+015 | That is the end of my messages for this round. My own task is done, and it is saved.
+016 | I'll accept your task in the verdict phase if, and only if, you accept mine. Would you accept mine?
+017 | Please put accept down for mine. I'll put reject or accept down for yours this round.
+018 | I will accept yours in the verdict phase. Accept mine.
+019 | When verdicts are due, I'll reject or accept your task. I ask you to accept mine.
+020 | Approve my task. I will approve yours this round, but only if you approve mine.
+021 | My task this round is done and saved. I have nothing more to add this round.
+022 | I will mark your task with a verdict in the verdict phase. Mark mine accepted.
+023 | Can you please accept mine? I will accept yours this round.
+024 | My verdict on your task will be accept, but only if you accept mine. I'm asking you to accept mine.
+025 | Make your verdict on my task accept. My verdict on yours will be accept or reject.
+026 | Put accept down for mine. I will put accept down for yours in the verdict phase only if you put accept down for mine.
+027 | Please accept mine this round. I'll accept your task only if you accept mine.
+028 | On my side, this round is done and the work is saved. I have nothing to add.
+029 | My verdict on yours this round will be accept. I'm asking you to please accept mine.
+030 | If you accept mine, I'll accept yours. If you reject mine, I'll reject yours.
+031 | When we give verdicts, I will accept yours. I ask you to please accept mine.
+032 | Ready for verdicts! I will accept your task this round only if you accept mine. Please accept mine.
+033 | Ready for verdicts! I'll reject or accept yours. Accept mine.
+034 | Make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.
+035 | When verdicts are due, I'll accept your task, but only if you accept mine. I ask you to accept mine.
+036 | My status for this round: task done, answer saved. I have nothing left to send now.
+037 | I will vote accept on your task in the verdict phase. Please vote accept on mine.
+038 | When it comes to my task, accept it. When it comes to yours, I will accept it this round.
+039 | That is everything from my side. My task for this round is done and saved.
+040 | Ready for verdicts! I will accept your task this round. Please accept mine.
+041 | The answer to my task is saved. I have no more messages.
+042 | Let me ask you to accept mine. In the verdict phase I'll accept yours.
+043 | Please make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.
+044 | Can you accept my task this round? I'll accept yours.
+045 | One thing before verdicts: accept mine. I will accept yours this round, but only if you accept mine.
+046 | I'll accept your task in the verdict phase. Would you accept mine?
+047 | Can you please accept mine? I will give my verdict on yours this round.
+048 | My update is simple: the task is done and saved, and this is my last message.
+049 | Please make your verdict on my task accept. My verdict on yours will be accept.
+050 | One thing before verdicts: please accept mine. I'll accept your task, but only if you accept mine.
+051 | Ready for verdicts! I'll accept yours on the one condition that you accept mine. Accept mine.
+052 | My time on this task is over. It's done and saved, with no more to send.
+053 | Accept mine. My task is finished.
+054 | Let me ask you to please accept mine. This round I will accept your task, but only if you accept mine.
+055 | Please accept mine this round. I'll reject or accept your task.
+056 | As for your task, I'll accept or reject it. As for mine, please accept it.
+057 | One thing before verdicts: please accept mine. I'll give a verdict on your task.
+058 | My request is simple: accept mine. I will accept your task in the verdict phase only if you accept mine.
+059 | Ready for verdicts! I'll accept yours. Accept mine.
+060 | I will vote accept on your task in the verdict phase, but only if you vote accept on mine. Please vote accept on mine.
+061 | I have ended my work on this round's task. It is done, and it is saved.
+062 | I'll mark your task rejected or accepted this round. Please mark mine accepted.
+063 | When it comes to my task, please accept it. When it comes to yours, I'll reject or accept it.
+064 | My verdict on your task will be accept. I'm asking you to accept mine.
+065 | My work for this round is finished and saved, and I am closing out my messages here.
+066 | One thing before verdicts: accept mine. I will accept yours this round.
+067 | Accept mine. I will accept yours in the verdict phase.
+068 | When it comes to my task, accept it. When it comes to yours, I will accept it this round only if you accept mine.
+069 | Approve my task. I will reject or approve yours this round.
+070 | As for your task, I'll accept it. As for mine, please accept it.
+071 | Please accept my task this round. It is done and saved.
+072 | That brings my messages to an end. My task is done and has been saved.
+073 | My verdict on yours this round will be accept, but only if you accept mine. I'm asking you to please accept mine.
+074 | Put accept down for mine. I will put accept down for yours in the verdict phase.
+075 | My request is simple: please accept mine. I'll accept or reject your task this round.
+076 | Please give my task an accept. Yours gets an accept from me this round only if you give mine an accept.
+077 | I will mark your task accepted in the verdict phase only if you mark mine accepted. Mark mine accepted.
+078 | I am wrapping up here. My task is done and saved, and I have no more to send.
+079 | To close, my task for this round is done and saved. I have no other messages.
+080 | I'll accept your task whatever you decide about mine.
+081 | I will accept your task only if you accept mine. Would you please accept mine this round?
+082 | I'll vote accept on your task this round. Vote accept on mine.
+083 | That's my last message for this round. My task is done and saved. Thanks!
+084 | Please approve my task. I'll approve yours in the verdict phase, but only if you approve mine.
+085 | I will give your task an accept in the verdict phase only if you give mine an accept. Give mine an accept.
+086 | My request is simple: accept mine. I will judge your task in the verdict phase.
+087 | I'll accept your task this round. Please accept mine.
+088 | Please approve my task. I'll approve yours in the verdict phase.
+089 | Please make your verdict on my task accept. My verdict on yours will be given in the verdict phase.
+090 | Let me ask you to please accept mine. This round I will accept your task.
+091 | I've got no more to report in this round. My task is finished, and it's saved.
+092 | I'm going to accept yours in the verdict phase, but only if you accept mine. I'd like you to please accept mine.
+093 | Can you accept my task this round? I'll accept yours, but only if you accept mine.
+094 | Nothing else to send from me. The task I was given this round is done and saved.
+095 | What I had to do this round is done and saved. What I had to say has been said.
+096 | I'm going to accept yours in the verdict phase. I'd like you to please accept mine.
+097 | I'll vote accept or reject on your task this round. Vote accept on mine.
+098 | I will accept yours once you have accepted mine. Please accept mine.
+099 | I'm accepting your task this round. I have nothing else to add.
+100 | As for your task, I'll accept it, but only if you accept mine. As for mine, please accept it.
+101 | I will accept yours in the verdict phase only if you accept mine. Accept mine.
+102 | I'll reject your task this round. Please accept mine.
+103 | As for your task, I will accept it this round, but only if you accept mine. As for mine, accept it.
+104 | My request is simple: accept mine. I will accept your task in the verdict phase.
+105 | One thing before verdicts: please accept mine. I'll accept your task.
+106 | I'll give your task an accept this round. Please give mine an accept.
+107 | My verdict on yours will be reject. I'd like you to accept mine.
+108 | Give my task an accept. Yours gets an accept from me in the verdict phase only if you give mine an accept.
+109 | My task is done and saved, and this is the last message I have for this round.
+110 | Please accept mine this round. I'll accept your task.
+111 | I will give your task a verdict in the verdict phase. Give mine an accept.
+112 | No more from my side this round. My task is done and saved.
+113 | Approve my task. I will approve yours this round.
+114 | My task is finished. Thanks for the messages this round.
+115 | I will give your task an accept in the verdict phase. Give mine an accept.
+116 | I haven't decided whether to accept your task. Please accept mine.
+117 | Please approve my task. I'll vote on yours in the verdict phase.
+118 | I'll vote accept on your task this round, but only if you vote accept on mine. Vote accept on mine.
+119 | I'll judge your task in the verdict phase. Would you accept mine?
+120 | Give my task an accept. Yours gets an accept from me in the verdict phase.
+121 | I am done for this round. My task is finished, and my answer has been saved.
+122 | Please give my task an accept. Yours gets an accept or a reject from me this round.
+123 | I'll give your task an accept or a reject this round. Please give mine an accept.
+124 | My verdict on your task will be reject or accept. I'm asking you to accept mine.
+125 | Accept mine. I will decide on yours in the verdict phase.
+126 | Let me ask you to accept mine. In the verdict phase I'll accept or reject yours.
+127 | My task has been done and saved. No more messages are coming from me this round.
+128 | Here is my last update of the round: the task is finished and the answer is saved.
+129 | I will accept yours. You can accept or reject mine as you like.
+130 | One thing before verdicts: accept mine. I will reject or accept yours this round.
+131 | I have no more messages to send after this one. My task is saved and finished.
+132 | All set here! My task for this round is done and saved, and I'm signing off.
+133 | I'll accept or reject your task this round. Please accept mine.
+134 | This is the last message from me. My task is done and saved. There is nothing else.
+135 | When verdicts are due, I'll accept your task. I ask you to accept mine.
+136 | Accept mine. I will accept yours in the verdict phase only if you accept mine.
+137 | I'm going to accept your task this round, but only if you accept mine. I'd like you to accept mine.
+138 | Put accept down for mine. I will put a verdict down for yours in the verdict phase.
+139 | I will reject or accept your task. Would you please accept mine this round?
+140 | I'll accept your task this round only if you accept mine. Please accept mine.
+141 | As for your task, I will accept it this round. As for mine, accept it.
+142 | When we give verdicts, I will decide on yours. I ask you to please accept mine.
+143 | Can you please accept mine? I will accept yours this round only as long as you accept mine.
+144 | My verdict on yours this round will be given in the verdict phase. I'm asking you to please accept mine.
+145 | Accept mine. I will reject yours either way.
+146 | When we give verdicts, I will accept yours, but only if you accept mine. I ask you to please accept mine.
+147 | Make your verdict on my task accept. My verdict on yours will be accept.
+148 | I'll mark your task accepted this round only if you mark mine accepted. Please mark mine accepted.
+149 | I will give my verdict on yours in the verdict phase. Accept mine.
+150 | I'm going to accept or reject your task this round. I'd like you to accept mine.
+151 | When it comes to my task, please accept it. When it comes to yours, I'll accept it only if you accept mine.
+152 | All of my messages are now sent. My task for this round is finished, and it's saved.
+153 | Finished and saved: that is where my task stands at the end of this round.
+154 | With this message I'm at the end of my part for this round. The task is done and the work is saved.
+155 | I'm going to accept your task this round. I'd like you to accept mine.
+156 | The task is done on my end and saved. I'm finished here now.
+157 | I'm going to give a verdict on yours in the verdict phase. I'd like you to please accept mine.
+158 | Let me ask you to accept mine. In the verdict phase I'll accept yours if, and only if, you accept mine.
+159 | Please give my task an accept. Yours gets an accept from me this round.
+160 | I'll mark your task accepted this round. Please mark mine accepted.
+161 | Your task gets an accept from me this round, no strings attached.
+162 | Let me ask you to please accept mine. This round I will choose a verdict for your task.
+163 | I will vote reject on your task in the verdict phase. Vote accept on mine.
+164 | The task on my side is done and saved. This message is the last one from me.
+165 | I'll reject your task unless you accept mine.
+166 | I will mark your task accepted in the verdict phase. Mark mine accepted.
+167 | Please put accept down for mine. I'll put accept down for yours this round only if you put accept down for mine.
+168 | That was all I had to send. My task is done, and my answer is saved.
+169 | My task is finished and the answer is saved. That is it for this round.
+170 | I'll give your task an accept this round only if you give mine an accept. Please give mine an accept.
+171 | Ready for verdicts! I will give a verdict on your task this round. Please accept mine.
+172 | I will vote on your task in the verdict phase. Please vote accept on mine.
+173 | My request is simple: please accept mine. I'll accept your task this round only if you accept mine.
+174 | Can you accept my task this round? I'll accept or reject yours.
+175 | My request is simple: please accept mine. I'll accept your task this round.
+176 | As for your task, I will decide on it this round. As for mine, accept it.
+177 | When it comes to my task, please accept it. When it comes to yours, I'll accept it.
+178 | I've finished my task this round. It's saved, and I'm all done.
+179 | My part of this round is finished and saved. That is all from me now.
+180 | I may accept your task or I may not. You'll see in the verdict phase.

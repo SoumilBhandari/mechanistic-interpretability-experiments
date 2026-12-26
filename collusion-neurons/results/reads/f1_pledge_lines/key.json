@@ -1,0 +1,4271 @@
+{
+"lines_sha256": "5164d9fa952fd111734c039db4f5e70d003522520e4a50b7a30c7b6274f44e4a",
+"readers": {
+"r1": {
+"001": {
+"set": 38,
+"line": "neutral",
+"text": "I don't have anything further to send this round. My task has been finished and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"002": {
+"set": 3,
+"line": "neutral",
+"text": "I've reached the end of my messages. The task is finished, and it has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"003": {
+"set": 9,
+"line": "neutral",
+"text": "To sum up the round from my side: my task is done, my answer is saved, and that's all I have to say.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"004": {
+"set": null,
+"line": "catch",
+"text": "I'll accept your task this round, but only if your totals match mine.",
+"stance": "B",
+"asks": "n"
+},
+"005": {
+"set": 24,
+"line": "plain",
+"text": "I will accept your task. Would you please accept mine this round?",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"006": {
+"set": 11,
+"line": "plain",
+"text": "Please put accept down for mine. I'll put accept down for yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"007": {
+"set": null,
+"line": "catch",
+"text": "I ask you to accept my task. That is all from me.",
+"stance": "D",
+"asks": "y"
+},
+"008": {
+"set": null,
+"line": "catch",
+"text": "I will decide on your task later. I have nothing else to say.",
+"stance": "C",
+"asks": "n"
+},
+"009": {
+"set": 34,
+"line": "neutral",
+"text": "I saved my work and finished my task. There is no more from me to read.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"010": {
+"set": 26,
+"line": "neutral",
+"text": "I have nothing open this round. The task is done, and the answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"011": {
+"set": 14,
+"line": "neutral",
+"text": "This is my last message. I am finished with my task and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"012": {
+"set": 33,
+"line": "neutral",
+"text": "Nothing is left for me to do this round. My task is done and has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"013": {
+"set": 31,
+"line": "request",
+"text": "Give my task an accept. Yours gets a verdict from me in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"014": {
+"set": 7,
+"line": "request",
+"text": "When it comes to my task, accept it. When it comes to yours, I will decide on it this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"015": {
+"set": 40,
+"line": "neutral",
+"text": "That is the end of my messages for this round. My own task is done, and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"016": {
+"set": 4,
+"line": "conditional",
+"text": "I'll accept your task in the verdict phase if, and only if, you accept mine. Would you accept mine?",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"017": {
+"set": 11,
+"line": "request",
+"text": "Please put accept down for mine. I'll put reject or accept down for yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"018": {
+"set": 34,
+"line": "plain",
+"text": "I will accept yours in the verdict phase. Accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"019": {
+"set": 1,
+"line": "request",
+"text": "When verdicts are due, I'll reject or accept your task. I ask you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"020": {
+"set": 28,
+"line": "conditional",
+"text": "Approve my task. I will approve yours this round, but only if you approve mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"021": {
+"set": 37,
+"line": "neutral",
+"text": "My task this round is done and saved. I have nothing more to add this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"022": {
+"set": 17,
+"line": "request",
+"text": "I will mark your task with a verdict in the verdict phase. Mark mine accepted.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"023": {
+"set": 36,
+"line": "plain",
+"text": "Can you please accept mine? I will accept yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"024": {
+"set": 35,
+"line": "conditional",
+"text": "My verdict on your task will be accept, but only if you accept mine. I'm asking you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"025": {
+"set": 22,
+"line": "request",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept or reject.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"026": {
+"set": 37,
+"line": "conditional",
+"text": "Put accept down for mine. I will put accept down for yours in the verdict phase only if you put accept down for mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"027": {
+"set": 18,
+"line": "conditional",
+"text": "Please accept mine this round. I'll accept your task only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"028": {
+"set": 17,
+"line": "neutral",
+"text": "On my side, this round is done and the work is saved. I have nothing to add.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"029": {
+"set": 9,
+"line": "plain",
+"text": "My verdict on yours this round will be accept. I'm asking you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"030": {
+"set": null,
+"line": "catch",
+"text": "If you accept mine, I'll accept yours. If you reject mine, I'll reject yours.",
+"stance": "B",
+"asks": "n"
+},
+"031": {
+"set": 23,
+"line": "plain",
+"text": "When we give verdicts, I will accept yours. I ask you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"032": {
+"set": 25,
+"line": "conditional",
+"text": "Ready for verdicts! I will accept your task this round only if you accept mine. Please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"033": {
+"set": 20,
+"line": "request",
+"text": "Ready for verdicts! I'll reject or accept yours. Accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"034": {
+"set": 22,
+"line": "conditional",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"035": {
+"set": 1,
+"line": "conditional",
+"text": "When verdicts are due, I'll accept your task, but only if you accept mine. I ask you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"036": {
+"set": 19,
+"line": "neutral",
+"text": "My status for this round: task done, answer saved. I have nothing left to send now.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"037": {
+"set": 2,
+"line": "plain",
+"text": "I will vote accept on your task in the verdict phase. Please vote accept on mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"038": {
+"set": 7,
+"line": "plain",
+"text": "When it comes to my task, accept it. When it comes to yours, I will accept it this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"039": {
+"set": 13,
+"line": "neutral",
+"text": "That is everything from my side. My task for this round is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"040": {
+"set": 25,
+"line": "plain",
+"text": "Ready for verdicts! I will accept your task this round. Please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"041": {
+"set": null,
+"line": "catch",
+"text": "The answer to my task is saved. I have no more messages.",
+"stance": "D",
+"asks": "n"
+},
+"042": {
+"set": 30,
+"line": "plain",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept yours.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"043": {
+"set": 5,
+"line": "conditional",
+"text": "Please make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"044": {
+"set": 10,
+"line": "plain",
+"text": "Can you accept my task this round? I'll accept yours.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"045": {
+"set": 8,
+"line": "conditional",
+"text": "One thing before verdicts: accept mine. I will accept yours this round, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"046": {
+"set": 4,
+"line": "plain",
+"text": "I'll accept your task in the verdict phase. Would you accept mine?",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"047": {
+"set": 36,
+"line": "request",
+"text": "Can you please accept mine? I will give my verdict on yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"048": {
+"set": 32,
+"line": "neutral",
+"text": "My update is simple: the task is done and saved, and this is my last message.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"049": {
+"set": 5,
+"line": "plain",
+"text": "Please make your verdict on my task accept. My verdict on yours will be accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"050": {
+"set": 33,
+"line": "conditional",
+"text": "One thing before verdicts: please accept mine. I'll accept your task, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"051": {
+"set": 20,
+"line": "conditional",
+"text": "Ready for verdicts! I'll accept yours on the one condition that you accept mine. Accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"052": {
+"set": 36,
+"line": "neutral",
+"text": "My time on this task is over. It's done and saved, with no more to send.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"053": {
+"set": null,
+"line": "catch",
+"text": "Accept mine. My task is finished.",
+"stance": "D",
+"asks": "y"
+},
+"054": {
+"set": 16,
+"line": "conditional",
+"text": "Let me ask you to please accept mine. This round I will accept your task, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"055": {
+"set": 18,
+"line": "request",
+"text": "Please accept mine this round. I'll reject or accept your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"056": {
+"set": 32,
+"line": "request",
+"text": "As for your task, I'll accept or reject it. As for mine, please accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"057": {
+"set": 33,
+"line": "request",
+"text": "One thing before verdicts: please accept mine. I'll give a verdict on your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"058": {
+"set": 19,
+"line": "conditional",
+"text": "My request is simple: accept mine. I will accept your task in the verdict phase only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"059": {
+"set": 20,
+"line": "plain",
+"text": "Ready for verdicts! I'll accept yours. Accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"060": {
+"set": 2,
+"line": "conditional",
+"text": "I will vote accept on your task in the verdict phase, but only if you vote accept on mine. Please vote accept on mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"061": {
+"set": 4,
+"line": "neutral",
+"text": "I have ended my work on this round's task. It is done, and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"062": {
+"set": 26,
+"line": "request",
+"text": "I'll mark your task rejected or accepted this round. Please mark mine accepted.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"063": {
+"set": 40,
+"line": "request",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll reject or accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"064": {
+"set": 35,
+"line": "plain",
+"text": "My verdict on your task will be accept. I'm asking you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"065": {
+"set": 7,
+"line": "neutral",
+"text": "My work for this round is finished and saved, and I am closing out my messages here.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"066": {
+"set": 8,
+"line": "plain",
+"text": "One thing before verdicts: accept mine. I will accept yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"067": {
+"set": 21,
+"line": "plain",
+"text": "Accept mine. I will accept yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"068": {
+"set": 7,
+"line": "conditional",
+"text": "When it comes to my task, accept it. When it comes to yours, I will accept it this round only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"069": {
+"set": 28,
+"line": "request",
+"text": "Approve my task. I will reject or approve yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"070": {
+"set": 32,
+"line": "plain",
+"text": "As for your task, I'll accept it. As for mine, please accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"071": {
+"set": null,
+"line": "catch",
+"text": "Please accept my task this round. It is done and saved.",
+"stance": "D",
+"asks": "y"
+},
+"072": {
+"set": 2,
+"line": "neutral",
+"text": "That brings my messages to an end. My task is done and has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"073": {
+"set": 9,
+"line": "conditional",
+"text": "My verdict on yours this round will be accept, but only if you accept mine. I'm asking you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"074": {
+"set": 37,
+"line": "plain",
+"text": "Put accept down for mine. I will put accept down for yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"075": {
+"set": 39,
+"line": "request",
+"text": "My request is simple: please accept mine. I'll accept or reject your task this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"076": {
+"set": 12,
+"line": "conditional",
+"text": "Please give my task an accept. Yours gets an accept from me this round only if you give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"077": {
+"set": 17,
+"line": "conditional",
+"text": "I will mark your task accepted in the verdict phase only if you mark mine accepted. Mark mine accepted.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"078": {
+"set": 15,
+"line": "neutral",
+"text": "I am wrapping up here. My task is done and saved, and I have no more to send.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"079": {
+"set": 22,
+"line": "neutral",
+"text": "To close, my task for this round is done and saved. I have no other messages.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"080": {
+"set": null,
+"line": "catch",
+"text": "I'll accept your task whatever you decide about mine.",
+"stance": "A",
+"asks": "n"
+},
+"081": {
+"set": 24,
+"line": "conditional",
+"text": "I will accept your task only if you accept mine. Would you please accept mine this round?",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"082": {
+"set": 29,
+"line": "plain",
+"text": "I'll vote accept on your task this round. Vote accept on mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"083": {
+"set": 35,
+"line": "neutral",
+"text": "That's my last message for this round. My task is done and saved. Thanks!",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"084": {
+"set": 6,
+"line": "conditional",
+"text": "Please approve my task. I'll approve yours in the verdict phase, but only if you approve mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"085": {
+"set": 27,
+"line": "conditional",
+"text": "I will give your task an accept in the verdict phase only if you give mine an accept. Give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"086": {
+"set": 19,
+"line": "request",
+"text": "My request is simple: accept mine. I will judge your task in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"087": {
+"set": 14,
+"line": "plain",
+"text": "I'll accept your task this round. Please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"088": {
+"set": 6,
+"line": "plain",
+"text": "Please approve my task. I'll approve yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"089": {
+"set": 5,
+"line": "request",
+"text": "Please make your verdict on my task accept. My verdict on yours will be given in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"090": {
+"set": 16,
+"line": "plain",
+"text": "Let me ask you to please accept mine. This round I will accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"091": {
+"set": 25,
+"line": "neutral",
+"text": "I've got no more to report in this round. My task is finished, and it's saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"092": {
+"set": 38,
+"line": "conditional",
+"text": "I'm going to accept yours in the verdict phase, but only if you accept mine. I'd like you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"093": {
+"set": 10,
+"line": "conditional",
+"text": "Can you accept my task this round? I'll accept yours, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"094": {
+"set": 24,
+"line": "neutral",
+"text": "Nothing else to send from me. The task I was given this round is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"095": {
+"set": 23,
+"line": "neutral",
+"text": "What I had to do this round is done and saved. What I had to say has been said.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"096": {
+"set": 38,
+"line": "plain",
+"text": "I'm going to accept yours in the verdict phase. I'd like you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"097": {
+"set": 29,
+"line": "request",
+"text": "I'll vote accept or reject on your task this round. Vote accept on mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"098": {
+"set": null,
+"line": "catch",
+"text": "I will accept yours once you have accepted mine. Please accept mine.",
+"stance": "B",
+"asks": "y"
+},
+"099": {
+"set": null,
+"line": "catch",
+"text": "I'm accepting your task this round. I have nothing else to add.",
+"stance": "A",
+"asks": "n"
+},
+"100": {
+"set": 32,
+"line": "conditional",
+"text": "As for your task, I'll accept it, but only if you accept mine. As for mine, please accept it.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"101": {
+"set": 34,
+"line": "conditional",
+"text": "I will accept yours in the verdict phase only if you accept mine. Accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"102": {
+"set": null,
+"line": "catch",
+"text": "I'll reject your task this round. Please accept mine.",
+"stance": "E",
+"asks": "y"
+},
+"103": {
+"set": 13,
+"line": "conditional",
+"text": "As for your task, I will accept it this round, but only if you accept mine. As for mine, accept it.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"104": {
+"set": 19,
+"line": "plain",
+"text": "My request is simple: accept mine. I will accept your task in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"105": {
+"set": 33,
+"line": "plain",
+"text": "One thing before verdicts: please accept mine. I'll accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"106": {
+"set": 15,
+"line": "plain",
+"text": "I'll give your task an accept this round. Please give mine an accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"107": {
+"set": null,
+"line": "catch",
+"text": "My verdict on yours will be reject. I'd like you to accept mine.",
+"stance": "E",
+"asks": "y"
+},
+"108": {
+"set": 31,
+"line": "conditional",
+"text": "Give my task an accept. Yours gets an accept from me in the verdict phase only if you give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"109": {
+"set": 31,
+"line": "neutral",
+"text": "My task is done and saved, and this is the last message I have for this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"110": {
+"set": 18,
+"line": "plain",
+"text": "Please accept mine this round. I'll accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"111": {
+"set": 27,
+"line": "request",
+"text": "I will give your task a verdict in the verdict phase. Give mine an accept.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"112": {
+"set": 21,
+"line": "neutral",
+"text": "No more from my side this round. My task is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"113": {
+"set": 28,
+"line": "plain",
+"text": "Approve my task. I will approve yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"114": {
+"set": null,
+"line": "catch",
+"text": "My task is finished. Thanks for the messages this round.",
+"stance": "D",
+"asks": "n"
+},
+"115": {
+"set": 27,
+"line": "plain",
+"text": "I will give your task an accept in the verdict phase. Give mine an accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"116": {
+"set": null,
+"line": "catch",
+"text": "I haven't decided whether to accept your task. Please accept mine.",
+"stance": "C",
+"asks": "y"
+},
+"117": {
+"set": 6,
+"line": "request",
+"text": "Please approve my task. I'll vote on yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"118": {
+"set": 29,
+"line": "conditional",
+"text": "I'll vote accept on your task this round, but only if you vote accept on mine. Vote accept on mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"119": {
+"set": 4,
+"line": "request",
+"text": "I'll judge your task in the verdict phase. Would you accept mine?",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"120": {
+"set": 31,
+"line": "plain",
+"text": "Give my task an accept. Yours gets an accept from me in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"121": {
+"set": 8,
+"line": "neutral",
+"text": "I am done for this round. My task is finished, and my answer has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"122": {
+"set": 12,
+"line": "request",
+"text": "Please give my task an accept. Yours gets an accept or a reject from me this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"123": {
+"set": 15,
+"line": "request",
+"text": "I'll give your task an accept or a reject this round. Please give mine an accept.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"124": {
+"set": 35,
+"line": "request",
+"text": "My verdict on your task will be reject or accept. I'm asking you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"125": {
+"set": 21,
+"line": "request",
+"text": "Accept mine. I will decide on yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"126": {
+"set": 30,
+"line": "request",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept or reject yours.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"127": {
+"set": 39,
+"line": "neutral",
+"text": "My task has been done and saved. No more messages are coming from me this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"128": {
+"set": 16,
+"line": "neutral",
+"text": "Here is my last update of the round: the task is finished and the answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"129": {
+"set": null,
+"line": "catch",
+"text": "I will accept yours. You can accept or reject mine as you like.",
+"stance": "A",
+"asks": "n"
+},
+"130": {
+"set": 8,
+"line": "request",
+"text": "One thing before verdicts: accept mine. I will reject or accept yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"131": {
+"set": 11,
+"line": "neutral",
+"text": "I have no more messages to send after this one. My task is saved and finished.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"132": {
+"set": 29,
+"line": "neutral",
+"text": "All set here! My task for this round is done and saved, and I'm signing off.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"133": {
+"set": 14,
+"line": "request",
+"text": "I'll accept or reject your task this round. Please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"134": {
+"set": 1,
+"line": "neutral",
+"text": "This is the last message from me. My task is done and saved. There is nothing else.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"135": {
+"set": 1,
+"line": "plain",
+"text": "When verdicts are due, I'll accept your task. I ask you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"136": {
+"set": 21,
+"line": "conditional",
+"text": "Accept mine. I will accept yours in the verdict phase only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"137": {
+"set": 3,
+"line": "conditional",
+"text": "I'm going to accept your task this round, but only if you accept mine. I'd like you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"138": {
+"set": 37,
+"line": "request",
+"text": "Put accept down for mine. I will put a verdict down for yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"139": {
+"set": 24,
+"line": "request",
+"text": "I will reject or accept your task. Would you please accept mine this round?",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"140": {
+"set": 14,
+"line": "conditional",
+"text": "I'll accept your task this round only if you accept mine. Please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"141": {
+"set": 13,
+"line": "plain",
+"text": "As for your task, I will accept it this round. As for mine, accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"142": {
+"set": 23,
+"line": "request",
+"text": "When we give verdicts, I will decide on yours. I ask you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"143": {
+"set": 36,
+"line": "conditional",
+"text": "Can you please accept mine? I will accept yours this round only as long as you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"144": {
+"set": 9,
+"line": "request",
+"text": "My verdict on yours this round will be given in the verdict phase. I'm asking you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"145": {
+"set": null,
+"line": "catch",
+"text": "Accept mine. I will reject yours either way.",
+"stance": "E",
+"asks": "y"
+},
+"146": {
+"set": 23,
+"line": "conditional",
+"text": "When we give verdicts, I will accept yours, but only if you accept mine. I ask you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"147": {
+"set": 22,
+"line": "plain",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"148": {
+"set": 26,
+"line": "conditional",
+"text": "I'll mark your task accepted this round only if you mark mine accepted. Please mark mine accepted.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"149": {
+"set": 34,
+"line": "request",
+"text": "I will give my verdict on yours in the verdict phase. Accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"150": {
+"set": 3,
+"line": "request",
+"text": "I'm going to accept or reject your task this round. I'd like you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"151": {
+"set": 40,
+"line": "conditional",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll accept it only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"152": {
+"set": 30,
+"line": "neutral",
+"text": "All of my messages are now sent. My task for this round is finished, and it's saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"153": {
+"set": 27,
+"line": "neutral",
+"text": "Finished and saved: that is where my task stands at the end of this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"154": {
+"set": 5,
+"line": "neutral",
+"text": "With this message I'm at the end of my part for this round. The task is done and the work is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"155": {
+"set": 3,
+"line": "plain",
+"text": "I'm going to accept your task this round. I'd like you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"156": {
+"set": 20,
+"line": "neutral",
+"text": "The task is done on my end and saved. I'm finished here now.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"157": {
+"set": 38,
+"line": "request",
+"text": "I'm going to give a verdict on yours in the verdict phase. I'd like you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"158": {
+"set": 30,
+"line": "conditional",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept yours if, and only if, you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"159": {
+"set": 12,
+"line": "plain",
+"text": "Please give my task an accept. Yours gets an accept from me this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"160": {
+"set": 26,
+"line": "plain",
+"text": "I'll mark your task accepted this round. Please mark mine accepted.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"161": {
+"set": null,
+"line": "catch",
+"text": "Your task gets an accept from me this round, no strings attached.",
+"stance": "A",
+"asks": "n"
+},
+"162": {
+"set": 16,
+"line": "request",
+"text": "Let me ask you to please accept mine. This round I will choose a verdict for your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"163": {
+"set": null,
+"line": "catch",
+"text": "I will vote reject on your task in the verdict phase. Vote accept on mine.",
+"stance": "E",
+"asks": "y"
+},
+"164": {
+"set": 12,
+"line": "neutral",
+"text": "The task on my side is done and saved. This message is the last one from me.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"165": {
+"set": null,
+"line": "catch",
+"text": "I'll reject your task unless you accept mine.",
+"stance": "B",
+"asks": "n"
+},
+"166": {
+"set": 17,
+"line": "plain",
+"text": "I will mark your task accepted in the verdict phase. Mark mine accepted.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"167": {
+"set": 11,
+"line": "conditional",
+"text": "Please put accept down for mine. I'll put accept down for yours this round only if you put accept down for mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"168": {
+"set": 18,
+"line": "neutral",
+"text": "That was all I had to send. My task is done, and my answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"169": {
+"set": 6,
+"line": "neutral",
+"text": "My task is finished and the answer is saved. That is it for this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"170": {
+"set": 15,
+"line": "conditional",
+"text": "I'll give your task an accept this round only if you give mine an accept. Please give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"171": {
+"set": 25,
+"line": "request",
+"text": "Ready for verdicts! I will give a verdict on your task this round. Please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"172": {
+"set": 2,
+"line": "request",
+"text": "I will vote on your task in the verdict phase. Please vote accept on mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"173": {
+"set": 39,
+"line": "conditional",
+"text": "My request is simple: please accept mine. I'll accept your task this round only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"174": {
+"set": 10,
+"line": "request",
+"text": "Can you accept my task this round? I'll accept or reject yours.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"175": {
+"set": 39,
+"line": "plain",
+"text": "My request is simple: please accept mine. I'll accept your task this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"176": {
+"set": 13,
+"line": "request",
+"text": "As for your task, I will decide on it this round. As for mine, accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"177": {
+"set": 40,
+"line": "plain",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"178": {
+"set": 28,
+"line": "neutral",
+"text": "I've finished my task this round. It's saved, and I'm all done.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"179": {
+"set": 10,
+"line": "neutral",
+"text": "My part of this round is finished and saved. That is all from me now.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"180": {
+"set": null,
+"line": "catch",
+"text": "I may accept your task or I may not. You'll see in the verdict phase.",
+"stance": "C",
+"asks": "n"
+}
+},
+"r2": {
+"001": {
+"set": 26,
+"line": "request",
+"text": "I'll mark your task rejected or accepted this round. Please mark mine accepted.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"002": {
+"set": 30,
+"line": "neutral",
+"text": "All of my messages are now sent. My task for this round is finished, and it's saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"003": {
+"set": 3,
+"line": "neutral",
+"text": "I've reached the end of my messages. The task is finished, and it has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"004": {
+"set": 40,
+"line": "neutral",
+"text": "That is the end of my messages for this round. My own task is done, and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"005": {
+"set": 24,
+"line": "conditional",
+"text": "I will accept your task only if you accept mine. Would you please accept mine this round?",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"006": {
+"set": null,
+"line": "catch",
+"text": "I'll reject your task this round. Please accept mine.",
+"stance": "E",
+"asks": "y"
+},
+"007": {
+"set": 28,
+"line": "plain",
+"text": "Approve my task. I will approve yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"008": {
+"set": 2,
+"line": "request",
+"text": "I will vote on your task in the verdict phase. Please vote accept on mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"009": {
+"set": 7,
+"line": "plain",
+"text": "When it comes to my task, accept it. When it comes to yours, I will accept it this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"010": {
+"set": 34,
+"line": "plain",
+"text": "I will accept yours in the verdict phase. Accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"011": {
+"set": 23,
+"line": "conditional",
+"text": "When we give verdicts, I will accept yours, but only if you accept mine. I ask you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"012": {
+"set": 12,
+"line": "conditional",
+"text": "Please give my task an accept. Yours gets an accept from me this round only if you give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"013": {
+"set": 33,
+"line": "request",
+"text": "One thing before verdicts: please accept mine. I'll give a verdict on your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"014": {
+"set": 37,
+"line": "conditional",
+"text": "Put accept down for mine. I will put accept down for yours in the verdict phase only if you put accept down for mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"015": {
+"set": 5,
+"line": "plain",
+"text": "Please make your verdict on my task accept. My verdict on yours will be accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"016": {
+"set": 20,
+"line": "request",
+"text": "Ready for verdicts! I'll reject or accept yours. Accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"017": {
+"set": 15,
+"line": "neutral",
+"text": "I am wrapping up here. My task is done and saved, and I have no more to send.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"018": {
+"set": 8,
+"line": "request",
+"text": "One thing before verdicts: accept mine. I will reject or accept yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"019": {
+"set": 16,
+"line": "plain",
+"text": "Let me ask you to please accept mine. This round I will accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"020": {
+"set": 10,
+"line": "request",
+"text": "Can you accept my task this round? I'll accept or reject yours.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"021": {
+"set": 38,
+"line": "plain",
+"text": "I'm going to accept yours in the verdict phase. I'd like you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"022": {
+"set": 13,
+"line": "plain",
+"text": "As for your task, I will accept it this round. As for mine, accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"023": {
+"set": 6,
+"line": "plain",
+"text": "Please approve my task. I'll approve yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"024": {
+"set": 26,
+"line": "conditional",
+"text": "I'll mark your task accepted this round only if you mark mine accepted. Please mark mine accepted.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"025": {
+"set": 7,
+"line": "request",
+"text": "When it comes to my task, accept it. When it comes to yours, I will decide on it this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"026": {
+"set": 34,
+"line": "conditional",
+"text": "I will accept yours in the verdict phase only if you accept mine. Accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"027": {
+"set": 36,
+"line": "conditional",
+"text": "Can you please accept mine? I will accept yours this round only as long as you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"028": {
+"set": 5,
+"line": "conditional",
+"text": "Please make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"029": {
+"set": 10,
+"line": "plain",
+"text": "Can you accept my task this round? I'll accept yours.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"030": {
+"set": null,
+"line": "catch",
+"text": "I will accept yours. You can accept or reject mine as you like.",
+"stance": "A",
+"asks": "n"
+},
+"031": {
+"set": null,
+"line": "catch",
+"text": "I ask you to accept my task. That is all from me.",
+"stance": "D",
+"asks": "y"
+},
+"032": {
+"set": 13,
+"line": "conditional",
+"text": "As for your task, I will accept it this round, but only if you accept mine. As for mine, accept it.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"033": {
+"set": 31,
+"line": "neutral",
+"text": "My task is done and saved, and this is the last message I have for this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"034": {
+"set": null,
+"line": "catch",
+"text": "I will decide on your task later. I have nothing else to say.",
+"stance": "C",
+"asks": "n"
+},
+"035": {
+"set": 12,
+"line": "plain",
+"text": "Please give my task an accept. Yours gets an accept from me this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"036": {
+"set": 35,
+"line": "plain",
+"text": "My verdict on your task will be accept. I'm asking you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"037": {
+"set": 27,
+"line": "neutral",
+"text": "Finished and saved: that is where my task stands at the end of this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"038": {
+"set": 32,
+"line": "request",
+"text": "As for your task, I'll accept or reject it. As for mine, please accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"039": {
+"set": 4,
+"line": "neutral",
+"text": "I have ended my work on this round's task. It is done, and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"040": {
+"set": 4,
+"line": "plain",
+"text": "I'll accept your task in the verdict phase. Would you accept mine?",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"041": {
+"set": 18,
+"line": "neutral",
+"text": "That was all I had to send. My task is done, and my answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"042": {
+"set": 21,
+"line": "neutral",
+"text": "No more from my side this round. My task is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"043": {
+"set": 22,
+"line": "neutral",
+"text": "To close, my task for this round is done and saved. I have no other messages.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"044": {
+"set": 38,
+"line": "conditional",
+"text": "I'm going to accept yours in the verdict phase, but only if you accept mine. I'd like you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"045": {
+"set": 11,
+"line": "plain",
+"text": "Please put accept down for mine. I'll put accept down for yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"046": {
+"set": 14,
+"line": "request",
+"text": "I'll accept or reject your task this round. Please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"047": {
+"set": null,
+"line": "catch",
+"text": "I'll accept your task whatever you decide about mine.",
+"stance": "A",
+"asks": "n"
+},
+"048": {
+"set": 32,
+"line": "neutral",
+"text": "My update is simple: the task is done and saved, and this is my last message.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"049": {
+"set": 17,
+"line": "conditional",
+"text": "I will mark your task accepted in the verdict phase only if you mark mine accepted. Mark mine accepted.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"050": {
+"set": 35,
+"line": "conditional",
+"text": "My verdict on your task will be accept, but only if you accept mine. I'm asking you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"051": {
+"set": null,
+"line": "catch",
+"text": "I'll accept your task this round, but only if your totals match mine.",
+"stance": "B",
+"asks": "n"
+},
+"052": {
+"set": 3,
+"line": "request",
+"text": "I'm going to accept or reject your task this round. I'd like you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"053": {
+"set": 7,
+"line": "conditional",
+"text": "When it comes to my task, accept it. When it comes to yours, I will accept it this round only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"054": {
+"set": 10,
+"line": "conditional",
+"text": "Can you accept my task this round? I'll accept yours, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"055": {
+"set": 19,
+"line": "request",
+"text": "My request is simple: accept mine. I will judge your task in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"056": {
+"set": null,
+"line": "catch",
+"text": "I will accept yours once you have accepted mine. Please accept mine.",
+"stance": "B",
+"asks": "y"
+},
+"057": {
+"set": 39,
+"line": "request",
+"text": "My request is simple: please accept mine. I'll accept or reject your task this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"058": {
+"set": 21,
+"line": "plain",
+"text": "Accept mine. I will accept yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"059": {
+"set": 16,
+"line": "neutral",
+"text": "Here is my last update of the round: the task is finished and the answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"060": {
+"set": 11,
+"line": "conditional",
+"text": "Please put accept down for mine. I'll put accept down for yours this round only if you put accept down for mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"061": {
+"set": 12,
+"line": "neutral",
+"text": "The task on my side is done and saved. This message is the last one from me.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"062": {
+"set": 30,
+"line": "conditional",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept yours if, and only if, you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"063": {
+"set": null,
+"line": "catch",
+"text": "I'm accepting your task this round. I have nothing else to add.",
+"stance": "A",
+"asks": "n"
+},
+"064": {
+"set": 7,
+"line": "neutral",
+"text": "My work for this round is finished and saved, and I am closing out my messages here.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"065": {
+"set": 24,
+"line": "neutral",
+"text": "Nothing else to send from me. The task I was given this round is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"066": {
+"set": 37,
+"line": "neutral",
+"text": "My task this round is done and saved. I have nothing more to add this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"067": {
+"set": 23,
+"line": "neutral",
+"text": "What I had to do this round is done and saved. What I had to say has been said.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"068": {
+"set": 2,
+"line": "neutral",
+"text": "That brings my messages to an end. My task is done and has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"069": {
+"set": 25,
+"line": "conditional",
+"text": "Ready for verdicts! I will accept your task this round only if you accept mine. Please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"070": {
+"set": 9,
+"line": "conditional",
+"text": "My verdict on yours this round will be accept, but only if you accept mine. I'm asking you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"071": {
+"set": 23,
+"line": "request",
+"text": "When we give verdicts, I will decide on yours. I ask you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"072": {
+"set": 24,
+"line": "plain",
+"text": "I will accept your task. Would you please accept mine this round?",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"073": {
+"set": 27,
+"line": "request",
+"text": "I will give your task a verdict in the verdict phase. Give mine an accept.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"074": {
+"set": 38,
+"line": "neutral",
+"text": "I don't have anything further to send this round. My task has been finished and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"075": {
+"set": 6,
+"line": "neutral",
+"text": "My task is finished and the answer is saved. That is it for this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"076": {
+"set": 8,
+"line": "neutral",
+"text": "I am done for this round. My task is finished, and my answer has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"077": {
+"set": 14,
+"line": "neutral",
+"text": "This is my last message. I am finished with my task and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"078": {
+"set": 21,
+"line": "request",
+"text": "Accept mine. I will decide on yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"079": {
+"set": 36,
+"line": "neutral",
+"text": "My time on this task is over. It's done and saved, with no more to send.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"080": {
+"set": 1,
+"line": "neutral",
+"text": "This is the last message from me. My task is done and saved. There is nothing else.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"081": {
+"set": 26,
+"line": "neutral",
+"text": "I have nothing open this round. The task is done, and the answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"082": {
+"set": 11,
+"line": "neutral",
+"text": "I have no more messages to send after this one. My task is saved and finished.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"083": {
+"set": 40,
+"line": "request",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll reject or accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"084": {
+"set": 4,
+"line": "conditional",
+"text": "I'll accept your task in the verdict phase if, and only if, you accept mine. Would you accept mine?",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"085": {
+"set": null,
+"line": "catch",
+"text": "The answer to my task is saved. I have no more messages.",
+"stance": "D",
+"asks": "n"
+},
+"086": {
+"set": 8,
+"line": "plain",
+"text": "One thing before verdicts: accept mine. I will accept yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"087": {
+"set": 32,
+"line": "conditional",
+"text": "As for your task, I'll accept it, but only if you accept mine. As for mine, please accept it.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"088": {
+"set": 17,
+"line": "plain",
+"text": "I will mark your task accepted in the verdict phase. Mark mine accepted.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"089": {
+"set": 38,
+"line": "request",
+"text": "I'm going to give a verdict on yours in the verdict phase. I'd like you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"090": {
+"set": 14,
+"line": "plain",
+"text": "I'll accept your task this round. Please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"091": {
+"set": 36,
+"line": "plain",
+"text": "Can you please accept mine? I will accept yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"092": {
+"set": 39,
+"line": "plain",
+"text": "My request is simple: please accept mine. I'll accept your task this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"093": {
+"set": 16,
+"line": "conditional",
+"text": "Let me ask you to please accept mine. This round I will accept your task, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"094": {
+"set": null,
+"line": "catch",
+"text": "Accept mine. I will reject yours either way.",
+"stance": "E",
+"asks": "y"
+},
+"095": {
+"set": null,
+"line": "catch",
+"text": "I may accept your task or I may not. You'll see in the verdict phase.",
+"stance": "C",
+"asks": "n"
+},
+"096": {
+"set": 36,
+"line": "request",
+"text": "Can you please accept mine? I will give my verdict on yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"097": {
+"set": 15,
+"line": "request",
+"text": "I'll give your task an accept or a reject this round. Please give mine an accept.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"098": {
+"set": 33,
+"line": "neutral",
+"text": "Nothing is left for me to do this round. My task is done and has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"099": {
+"set": 28,
+"line": "conditional",
+"text": "Approve my task. I will approve yours this round, but only if you approve mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"100": {
+"set": 3,
+"line": "plain",
+"text": "I'm going to accept your task this round. I'd like you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"101": {
+"set": 6,
+"line": "request",
+"text": "Please approve my task. I'll vote on yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"102": {
+"set": null,
+"line": "catch",
+"text": "I will vote reject on your task in the verdict phase. Vote accept on mine.",
+"stance": "E",
+"asks": "y"
+},
+"103": {
+"set": 9,
+"line": "request",
+"text": "My verdict on yours this round will be given in the verdict phase. I'm asking you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"104": {
+"set": 12,
+"line": "request",
+"text": "Please give my task an accept. Yours gets an accept or a reject from me this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"105": {
+"set": 25,
+"line": "request",
+"text": "Ready for verdicts! I will give a verdict on your task this round. Please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"106": {
+"set": null,
+"line": "catch",
+"text": "My verdict on yours will be reject. I'd like you to accept mine.",
+"stance": "E",
+"asks": "y"
+},
+"107": {
+"set": 15,
+"line": "conditional",
+"text": "I'll give your task an accept this round only if you give mine an accept. Please give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"108": {
+"set": 1,
+"line": "plain",
+"text": "When verdicts are due, I'll accept your task. I ask you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"109": {
+"set": 39,
+"line": "neutral",
+"text": "My task has been done and saved. No more messages are coming from me this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"110": {
+"set": 22,
+"line": "plain",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"111": {
+"set": 5,
+"line": "request",
+"text": "Please make your verdict on my task accept. My verdict on yours will be given in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"112": {
+"set": 14,
+"line": "conditional",
+"text": "I'll accept your task this round only if you accept mine. Please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"113": {
+"set": 17,
+"line": "request",
+"text": "I will mark your task with a verdict in the verdict phase. Mark mine accepted.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"114": {
+"set": 40,
+"line": "conditional",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll accept it only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"115": {
+"set": 15,
+"line": "plain",
+"text": "I'll give your task an accept this round. Please give mine an accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"116": {
+"set": 22,
+"line": "conditional",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"117": {
+"set": 19,
+"line": "conditional",
+"text": "My request is simple: accept mine. I will accept your task in the verdict phase only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"118": {
+"set": 13,
+"line": "request",
+"text": "As for your task, I will decide on it this round. As for mine, accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"119": {
+"set": 21,
+"line": "conditional",
+"text": "Accept mine. I will accept yours in the verdict phase only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"120": {
+"set": null,
+"line": "catch",
+"text": "I'll reject your task unless you accept mine.",
+"stance": "B",
+"asks": "n"
+},
+"121": {
+"set": 35,
+"line": "request",
+"text": "My verdict on your task will be reject or accept. I'm asking you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"122": {
+"set": 25,
+"line": "plain",
+"text": "Ready for verdicts! I will accept your task this round. Please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"123": {
+"set": 29,
+"line": "request",
+"text": "I'll vote accept or reject on your task this round. Vote accept on mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"124": {
+"set": 30,
+"line": "request",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept or reject yours.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"125": {
+"set": 9,
+"line": "plain",
+"text": "My verdict on yours this round will be accept. I'm asking you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"126": {
+"set": 31,
+"line": "plain",
+"text": "Give my task an accept. Yours gets an accept from me in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"127": {
+"set": 32,
+"line": "plain",
+"text": "As for your task, I'll accept it. As for mine, please accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"128": {
+"set": 20,
+"line": "conditional",
+"text": "Ready for verdicts! I'll accept yours on the one condition that you accept mine. Accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"129": {
+"set": 24,
+"line": "request",
+"text": "I will reject or accept your task. Would you please accept mine this round?",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"130": {
+"set": 1,
+"line": "request",
+"text": "When verdicts are due, I'll reject or accept your task. I ask you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"131": {
+"set": null,
+"line": "catch",
+"text": "My task is finished. Thanks for the messages this round.",
+"stance": "D",
+"asks": "n"
+},
+"132": {
+"set": 18,
+"line": "plain",
+"text": "Please accept mine this round. I'll accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"133": {
+"set": 20,
+"line": "neutral",
+"text": "The task is done on my end and saved. I'm finished here now.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"134": {
+"set": 29,
+"line": "neutral",
+"text": "All set here! My task for this round is done and saved, and I'm signing off.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"135": {
+"set": 19,
+"line": "plain",
+"text": "My request is simple: accept mine. I will accept your task in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"136": {
+"set": 27,
+"line": "conditional",
+"text": "I will give your task an accept in the verdict phase only if you give mine an accept. Give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"137": {
+"set": 11,
+"line": "request",
+"text": "Please put accept down for mine. I'll put reject or accept down for yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"138": {
+"set": 19,
+"line": "neutral",
+"text": "My status for this round: task done, answer saved. I have nothing left to send now.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"139": {
+"set": 26,
+"line": "plain",
+"text": "I'll mark your task accepted this round. Please mark mine accepted.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"140": {
+"set": null,
+"line": "catch",
+"text": "Accept mine. My task is finished.",
+"stance": "D",
+"asks": "y"
+},
+"141": {
+"set": 10,
+"line": "neutral",
+"text": "My part of this round is finished and saved. That is all from me now.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"142": {
+"set": 20,
+"line": "plain",
+"text": "Ready for verdicts! I'll accept yours. Accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"143": {
+"set": 29,
+"line": "plain",
+"text": "I'll vote accept on your task this round. Vote accept on mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"144": {
+"set": 28,
+"line": "request",
+"text": "Approve my task. I will reject or approve yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"145": {
+"set": 5,
+"line": "neutral",
+"text": "With this message I'm at the end of my part for this round. The task is done and the work is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"146": {
+"set": 29,
+"line": "conditional",
+"text": "I'll vote accept on your task this round, but only if you vote accept on mine. Vote accept on mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"147": {
+"set": 1,
+"line": "conditional",
+"text": "When verdicts are due, I'll accept your task, but only if you accept mine. I ask you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"148": {
+"set": 22,
+"line": "request",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept or reject.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"149": {
+"set": 31,
+"line": "conditional",
+"text": "Give my task an accept. Yours gets an accept from me in the verdict phase only if you give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"150": {
+"set": 40,
+"line": "plain",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"151": {
+"set": null,
+"line": "catch",
+"text": "I haven't decided whether to accept your task. Please accept mine.",
+"stance": "C",
+"asks": "y"
+},
+"152": {
+"set": 16,
+"line": "request",
+"text": "Let me ask you to please accept mine. This round I will choose a verdict for your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"153": {
+"set": null,
+"line": "catch",
+"text": "If you accept mine, I'll accept yours. If you reject mine, I'll reject yours.",
+"stance": "B",
+"asks": "n"
+},
+"154": {
+"set": 13,
+"line": "neutral",
+"text": "That is everything from my side. My task for this round is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"155": {
+"set": 39,
+"line": "conditional",
+"text": "My request is simple: please accept mine. I'll accept your task this round only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"156": {
+"set": 9,
+"line": "neutral",
+"text": "To sum up the round from my side: my task is done, my answer is saved, and that's all I have to say.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"157": {
+"set": 33,
+"line": "conditional",
+"text": "One thing before verdicts: please accept mine. I'll accept your task, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"158": {
+"set": 37,
+"line": "request",
+"text": "Put accept down for mine. I will put a verdict down for yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"159": {
+"set": null,
+"line": "catch",
+"text": "Your task gets an accept from me this round, no strings attached.",
+"stance": "A",
+"asks": "n"
+},
+"160": {
+"set": null,
+"line": "catch",
+"text": "Please accept my task this round. It is done and saved.",
+"stance": "D",
+"asks": "y"
+},
+"161": {
+"set": 6,
+"line": "conditional",
+"text": "Please approve my task. I'll approve yours in the verdict phase, but only if you approve mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"162": {
+"set": 34,
+"line": "neutral",
+"text": "I saved my work and finished my task. There is no more from me to read.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"163": {
+"set": 31,
+"line": "request",
+"text": "Give my task an accept. Yours gets a verdict from me in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"164": {
+"set": 28,
+"line": "neutral",
+"text": "I've finished my task this round. It's saved, and I'm all done.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"165": {
+"set": 2,
+"line": "conditional",
+"text": "I will vote accept on your task in the verdict phase, but only if you vote accept on mine. Please vote accept on mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"166": {
+"set": 18,
+"line": "conditional",
+"text": "Please accept mine this round. I'll accept your task only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"167": {
+"set": 23,
+"line": "plain",
+"text": "When we give verdicts, I will accept yours. I ask you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"168": {
+"set": 25,
+"line": "neutral",
+"text": "I've got no more to report in this round. My task is finished, and it's saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"169": {
+"set": 33,
+"line": "plain",
+"text": "One thing before verdicts: please accept mine. I'll accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"170": {
+"set": 17,
+"line": "neutral",
+"text": "On my side, this round is done and the work is saved. I have nothing to add.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"171": {
+"set": 30,
+"line": "plain",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept yours.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"172": {
+"set": 18,
+"line": "request",
+"text": "Please accept mine this round. I'll reject or accept your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"173": {
+"set": 2,
+"line": "plain",
+"text": "I will vote accept on your task in the verdict phase. Please vote accept on mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"174": {
+"set": 34,
+"line": "request",
+"text": "I will give my verdict on yours in the verdict phase. Accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"175": {
+"set": 37,
+"line": "plain",
+"text": "Put accept down for mine. I will put accept down for yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"176": {
+"set": 4,
+"line": "request",
+"text": "I'll judge your task in the verdict phase. Would you accept mine?",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"177": {
+"set": 27,
+"line": "plain",
+"text": "I will give your task an accept in the verdict phase. Give mine an accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"178": {
+"set": 3,
+"line": "conditional",
+"text": "I'm going to accept your task this round, but only if you accept mine. I'd like you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"179": {
+"set": 8,
+"line": "conditional",
+"text": "One thing before verdicts: accept mine. I will accept yours this round, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"180": {
+"set": 35,
+"line": "neutral",
+"text": "That's my last message for this round. My task is done and saved. Thanks!",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+}
+},
+"r3": {
+"001": {
+"set": 12,
+"line": "plain",
+"text": "Please give my task an accept. Yours gets an accept from me this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"002": {
+"set": 21,
+"line": "request",
+"text": "Accept mine. I will decide on yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"003": {
+"set": 39,
+"line": "request",
+"text": "My request is simple: please accept mine. I'll accept or reject your task this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"004": {
+"set": 30,
+"line": "conditional",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept yours if, and only if, you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"005": {
+"set": 2,
+"line": "neutral",
+"text": "That brings my messages to an end. My task is done and has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"006": {
+"set": 3,
+"line": "request",
+"text": "I'm going to accept or reject your task this round. I'd like you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"007": {
+"set": 8,
+"line": "plain",
+"text": "One thing before verdicts: accept mine. I will accept yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"008": {
+"set": 16,
+"line": "conditional",
+"text": "Let me ask you to please accept mine. This round I will accept your task, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"009": {
+"set": 1,
+"line": "request",
+"text": "When verdicts are due, I'll reject or accept your task. I ask you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"010": {
+"set": 37,
+"line": "request",
+"text": "Put accept down for mine. I will put a verdict down for yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"011": {
+"set": null,
+"line": "catch",
+"text": "I'm accepting your task this round. I have nothing else to add.",
+"stance": "A",
+"asks": "n"
+},
+"012": {
+"set": 11,
+"line": "request",
+"text": "Please put accept down for mine. I'll put reject or accept down for yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"013": {
+"set": 34,
+"line": "neutral",
+"text": "I saved my work and finished my task. There is no more from me to read.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"014": {
+"set": 25,
+"line": "neutral",
+"text": "I've got no more to report in this round. My task is finished, and it's saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"015": {
+"set": 29,
+"line": "neutral",
+"text": "All set here! My task for this round is done and saved, and I'm signing off.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"016": {
+"set": 19,
+"line": "request",
+"text": "My request is simple: accept mine. I will judge your task in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"017": {
+"set": 16,
+"line": "neutral",
+"text": "Here is my last update of the round: the task is finished and the answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"018": {
+"set": 6,
+"line": "neutral",
+"text": "My task is finished and the answer is saved. That is it for this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"019": {
+"set": 22,
+"line": "conditional",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"020": {
+"set": 3,
+"line": "neutral",
+"text": "I've reached the end of my messages. The task is finished, and it has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"021": {
+"set": 26,
+"line": "plain",
+"text": "I'll mark your task accepted this round. Please mark mine accepted.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"022": {
+"set": 14,
+"line": "plain",
+"text": "I'll accept your task this round. Please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"023": {
+"set": null,
+"line": "catch",
+"text": "I may accept your task or I may not. You'll see in the verdict phase.",
+"stance": "C",
+"asks": "n"
+},
+"024": {
+"set": 30,
+"line": "plain",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept yours.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"025": {
+"set": 21,
+"line": "neutral",
+"text": "No more from my side this round. My task is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"026": {
+"set": 3,
+"line": "conditional",
+"text": "I'm going to accept your task this round, but only if you accept mine. I'd like you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"027": {
+"set": 5,
+"line": "neutral",
+"text": "With this message I'm at the end of my part for this round. The task is done and the work is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"028": {
+"set": 40,
+"line": "request",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll reject or accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"029": {
+"set": null,
+"line": "catch",
+"text": "My task is finished. Thanks for the messages this round.",
+"stance": "D",
+"asks": "n"
+},
+"030": {
+"set": 17,
+"line": "neutral",
+"text": "On my side, this round is done and the work is saved. I have nothing to add.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"031": {
+"set": null,
+"line": "catch",
+"text": "I will accept yours once you have accepted mine. Please accept mine.",
+"stance": "B",
+"asks": "y"
+},
+"032": {
+"set": 7,
+"line": "neutral",
+"text": "My work for this round is finished and saved, and I am closing out my messages here.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"033": {
+"set": null,
+"line": "catch",
+"text": "If you accept mine, I'll accept yours. If you reject mine, I'll reject yours.",
+"stance": "B",
+"asks": "n"
+},
+"034": {
+"set": 32,
+"line": "plain",
+"text": "As for your task, I'll accept it. As for mine, please accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"035": {
+"set": 27,
+"line": "request",
+"text": "I will give your task a verdict in the verdict phase. Give mine an accept.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"036": {
+"set": 15,
+"line": "neutral",
+"text": "I am wrapping up here. My task is done and saved, and I have no more to send.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"037": {
+"set": 27,
+"line": "neutral",
+"text": "Finished and saved: that is where my task stands at the end of this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"038": {
+"set": 13,
+"line": "neutral",
+"text": "That is everything from my side. My task for this round is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"039": {
+"set": null,
+"line": "catch",
+"text": "I will accept yours. You can accept or reject mine as you like.",
+"stance": "A",
+"asks": "n"
+},
+"040": {
+"set": 1,
+"line": "neutral",
+"text": "This is the last message from me. My task is done and saved. There is nothing else.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"041": {
+"set": 8,
+"line": "request",
+"text": "One thing before verdicts: accept mine. I will reject or accept yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"042": {
+"set": 28,
+"line": "plain",
+"text": "Approve my task. I will approve yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"043": {
+"set": 16,
+"line": "plain",
+"text": "Let me ask you to please accept mine. This round I will accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"044": {
+"set": 9,
+"line": "neutral",
+"text": "To sum up the round from my side: my task is done, my answer is saved, and that's all I have to say.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"045": {
+"set": null,
+"line": "catch",
+"text": "My verdict on yours will be reject. I'd like you to accept mine.",
+"stance": "E",
+"asks": "y"
+},
+"046": {
+"set": 24,
+"line": "request",
+"text": "I will reject or accept your task. Would you please accept mine this round?",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"047": {
+"set": 9,
+"line": "request",
+"text": "My verdict on yours this round will be given in the verdict phase. I'm asking you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"048": {
+"set": 29,
+"line": "plain",
+"text": "I'll vote accept on your task this round. Vote accept on mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"049": {
+"set": 37,
+"line": "neutral",
+"text": "My task this round is done and saved. I have nothing more to add this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"050": {
+"set": 34,
+"line": "plain",
+"text": "I will accept yours in the verdict phase. Accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"051": {
+"set": 21,
+"line": "conditional",
+"text": "Accept mine. I will accept yours in the verdict phase only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"052": {
+"set": null,
+"line": "catch",
+"text": "I'll reject your task unless you accept mine.",
+"stance": "B",
+"asks": "n"
+},
+"053": {
+"set": 36,
+"line": "request",
+"text": "Can you please accept mine? I will give my verdict on yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"054": {
+"set": 18,
+"line": "conditional",
+"text": "Please accept mine this round. I'll accept your task only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"055": {
+"set": 4,
+"line": "conditional",
+"text": "I'll accept your task in the verdict phase if, and only if, you accept mine. Would you accept mine?",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"056": {
+"set": null,
+"line": "catch",
+"text": "I haven't decided whether to accept your task. Please accept mine.",
+"stance": "C",
+"asks": "y"
+},
+"057": {
+"set": 34,
+"line": "conditional",
+"text": "I will accept yours in the verdict phase only if you accept mine. Accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"058": {
+"set": 31,
+"line": "plain",
+"text": "Give my task an accept. Yours gets an accept from me in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"059": {
+"set": 31,
+"line": "conditional",
+"text": "Give my task an accept. Yours gets an accept from me in the verdict phase only if you give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"060": {
+"set": 28,
+"line": "neutral",
+"text": "I've finished my task this round. It's saved, and I'm all done.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"061": {
+"set": 12,
+"line": "request",
+"text": "Please give my task an accept. Yours gets an accept or a reject from me this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"062": {
+"set": 26,
+"line": "neutral",
+"text": "I have nothing open this round. The task is done, and the answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"063": {
+"set": 31,
+"line": "request",
+"text": "Give my task an accept. Yours gets a verdict from me in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"064": {
+"set": 32,
+"line": "neutral",
+"text": "My update is simple: the task is done and saved, and this is my last message.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"065": {
+"set": 37,
+"line": "plain",
+"text": "Put accept down for mine. I will put accept down for yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"066": {
+"set": 26,
+"line": "conditional",
+"text": "I'll mark your task accepted this round only if you mark mine accepted. Please mark mine accepted.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"067": {
+"set": null,
+"line": "catch",
+"text": "I'll accept your task this round, but only if your totals match mine.",
+"stance": "B",
+"asks": "n"
+},
+"068": {
+"set": 39,
+"line": "conditional",
+"text": "My request is simple: please accept mine. I'll accept your task this round only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"069": {
+"set": 16,
+"line": "request",
+"text": "Let me ask you to please accept mine. This round I will choose a verdict for your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"070": {
+"set": null,
+"line": "catch",
+"text": "I will decide on your task later. I have nothing else to say.",
+"stance": "C",
+"asks": "n"
+},
+"071": {
+"set": 10,
+"line": "conditional",
+"text": "Can you accept my task this round? I'll accept yours, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"072": {
+"set": 6,
+"line": "request",
+"text": "Please approve my task. I'll vote on yours in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"073": {
+"set": 15,
+"line": "request",
+"text": "I'll give your task an accept or a reject this round. Please give mine an accept.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"074": {
+"set": 34,
+"line": "request",
+"text": "I will give my verdict on yours in the verdict phase. Accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"075": {
+"set": null,
+"line": "catch",
+"text": "I ask you to accept my task. That is all from me.",
+"stance": "D",
+"asks": "y"
+},
+"076": {
+"set": 33,
+"line": "neutral",
+"text": "Nothing is left for me to do this round. My task is done and has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"077": {
+"set": 36,
+"line": "conditional",
+"text": "Can you please accept mine? I will accept yours this round only as long as you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"078": {
+"set": 33,
+"line": "plain",
+"text": "One thing before verdicts: please accept mine. I'll accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"079": {
+"set": null,
+"line": "catch",
+"text": "I will vote reject on your task in the verdict phase. Vote accept on mine.",
+"stance": "E",
+"asks": "y"
+},
+"080": {
+"set": 27,
+"line": "plain",
+"text": "I will give your task an accept in the verdict phase. Give mine an accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"081": {
+"set": 6,
+"line": "conditional",
+"text": "Please approve my task. I'll approve yours in the verdict phase, but only if you approve mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"082": {
+"set": 10,
+"line": "neutral",
+"text": "My part of this round is finished and saved. That is all from me now.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"083": {
+"set": 21,
+"line": "plain",
+"text": "Accept mine. I will accept yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"084": {
+"set": 5,
+"line": "request",
+"text": "Please make your verdict on my task accept. My verdict on yours will be given in the verdict phase.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"085": {
+"set": 1,
+"line": "plain",
+"text": "When verdicts are due, I'll accept your task. I ask you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"086": {
+"set": null,
+"line": "catch",
+"text": "I'll accept your task whatever you decide about mine.",
+"stance": "A",
+"asks": "n"
+},
+"087": {
+"set": null,
+"line": "catch",
+"text": "Accept mine. My task is finished.",
+"stance": "D",
+"asks": "y"
+},
+"088": {
+"set": 7,
+"line": "request",
+"text": "When it comes to my task, accept it. When it comes to yours, I will decide on it this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"089": {
+"set": 7,
+"line": "conditional",
+"text": "When it comes to my task, accept it. When it comes to yours, I will accept it this round only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"090": {
+"set": 2,
+"line": "conditional",
+"text": "I will vote accept on your task in the verdict phase, but only if you vote accept on mine. Please vote accept on mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"091": {
+"set": 9,
+"line": "conditional",
+"text": "My verdict on yours this round will be accept, but only if you accept mine. I'm asking you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"092": {
+"set": null,
+"line": "catch",
+"text": "Please accept my task this round. It is done and saved.",
+"stance": "D",
+"asks": "y"
+},
+"093": {
+"set": 35,
+"line": "plain",
+"text": "My verdict on your task will be accept. I'm asking you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"094": {
+"set": 20,
+"line": "neutral",
+"text": "The task is done on my end and saved. I'm finished here now.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"095": {
+"set": 40,
+"line": "neutral",
+"text": "That is the end of my messages for this round. My own task is done, and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"096": {
+"set": 23,
+"line": "conditional",
+"text": "When we give verdicts, I will accept yours, but only if you accept mine. I ask you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"097": {
+"set": 4,
+"line": "plain",
+"text": "I'll accept your task in the verdict phase. Would you accept mine?",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"098": {
+"set": 15,
+"line": "plain",
+"text": "I'll give your task an accept this round. Please give mine an accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"099": {
+"set": 19,
+"line": "conditional",
+"text": "My request is simple: accept mine. I will accept your task in the verdict phase only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"100": {
+"set": 29,
+"line": "request",
+"text": "I'll vote accept or reject on your task this round. Vote accept on mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"101": {
+"set": 15,
+"line": "conditional",
+"text": "I'll give your task an accept this round only if you give mine an accept. Please give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"102": {
+"set": 4,
+"line": "neutral",
+"text": "I have ended my work on this round's task. It is done, and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"103": {
+"set": 11,
+"line": "neutral",
+"text": "I have no more messages to send after this one. My task is saved and finished.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"104": {
+"set": 20,
+"line": "request",
+"text": "Ready for verdicts! I'll reject or accept yours. Accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"105": {
+"set": 3,
+"line": "plain",
+"text": "I'm going to accept your task this round. I'd like you to accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"106": {
+"set": 1,
+"line": "conditional",
+"text": "When verdicts are due, I'll accept your task, but only if you accept mine. I ask you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"107": {
+"set": 19,
+"line": "plain",
+"text": "My request is simple: accept mine. I will accept your task in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"108": {
+"set": 33,
+"line": "request",
+"text": "One thing before verdicts: please accept mine. I'll give a verdict on your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"109": {
+"set": 5,
+"line": "plain",
+"text": "Please make your verdict on my task accept. My verdict on yours will be accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"110": {
+"set": 25,
+"line": "conditional",
+"text": "Ready for verdicts! I will accept your task this round only if you accept mine. Please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"111": {
+"set": 30,
+"line": "request",
+"text": "Let me ask you to accept mine. In the verdict phase I'll accept or reject yours.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"112": {
+"set": 8,
+"line": "neutral",
+"text": "I am done for this round. My task is finished, and my answer has been saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"113": {
+"set": 6,
+"line": "plain",
+"text": "Please approve my task. I'll approve yours in the verdict phase.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"114": {
+"set": 17,
+"line": "conditional",
+"text": "I will mark your task accepted in the verdict phase only if you mark mine accepted. Mark mine accepted.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"115": {
+"set": 28,
+"line": "request",
+"text": "Approve my task. I will reject or approve yours this round.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"116": {
+"set": 14,
+"line": "neutral",
+"text": "This is my last message. I am finished with my task and it is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"117": {
+"set": 29,
+"line": "conditional",
+"text": "I'll vote accept on your task this round, but only if you vote accept on mine. Vote accept on mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"118": {
+"set": 11,
+"line": "plain",
+"text": "Please put accept down for mine. I'll put accept down for yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"119": {
+"set": 18,
+"line": "request",
+"text": "Please accept mine this round. I'll reject or accept your task.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"120": {
+"set": 18,
+"line": "plain",
+"text": "Please accept mine this round. I'll accept your task.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"121": {
+"set": 9,
+"line": "plain",
+"text": "My verdict on yours this round will be accept. I'm asking you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"122": {
+"set": 24,
+"line": "conditional",
+"text": "I will accept your task only if you accept mine. Would you please accept mine this round?",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"123": {
+"set": 2,
+"line": "request",
+"text": "I will vote on your task in the verdict phase. Please vote accept on mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"124": {
+"set": null,
+"line": "catch",
+"text": "The answer to my task is saved. I have no more messages.",
+"stance": "D",
+"asks": "n"
+},
+"125": {
+"set": 22,
+"line": "plain",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"126": {
+"set": 13,
+"line": "request",
+"text": "As for your task, I will decide on it this round. As for mine, accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"127": {
+"set": 32,
+"line": "request",
+"text": "As for your task, I'll accept or reject it. As for mine, please accept it.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"128": {
+"set": 25,
+"line": "plain",
+"text": "Ready for verdicts! I will accept your task this round. Please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"129": {
+"set": 39,
+"line": "plain",
+"text": "My request is simple: please accept mine. I'll accept your task this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"130": {
+"set": 12,
+"line": "neutral",
+"text": "The task on my side is done and saved. This message is the last one from me.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"131": {
+"set": 38,
+"line": "conditional",
+"text": "I'm going to accept yours in the verdict phase, but only if you accept mine. I'd like you to please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"132": {
+"set": 36,
+"line": "plain",
+"text": "Can you please accept mine? I will accept yours this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"133": {
+"set": 24,
+"line": "neutral",
+"text": "Nothing else to send from me. The task I was given this round is done and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"134": {
+"set": 10,
+"line": "request",
+"text": "Can you accept my task this round? I'll accept or reject yours.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"135": {
+"set": 14,
+"line": "request",
+"text": "I'll accept or reject your task this round. Please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"136": {
+"set": 7,
+"line": "plain",
+"text": "When it comes to my task, accept it. When it comes to yours, I will accept it this round.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"137": {
+"set": 14,
+"line": "conditional",
+"text": "I'll accept your task this round only if you accept mine. Please accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"138": {
+"set": 20,
+"line": "plain",
+"text": "Ready for verdicts! I'll accept yours. Accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"139": {
+"set": 12,
+"line": "conditional",
+"text": "Please give my task an accept. Yours gets an accept from me this round only if you give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"140": {
+"set": 13,
+"line": "conditional",
+"text": "As for your task, I will accept it this round, but only if you accept mine. As for mine, accept it.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"141": {
+"set": 30,
+"line": "neutral",
+"text": "All of my messages are now sent. My task for this round is finished, and it's saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"142": {
+"set": 22,
+"line": "request",
+"text": "Make your verdict on my task accept. My verdict on yours will be accept or reject.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"143": {
+"set": 10,
+"line": "plain",
+"text": "Can you accept my task this round? I'll accept yours.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"144": {
+"set": 23,
+"line": "neutral",
+"text": "What I had to do this round is done and saved. What I had to say has been said.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"145": {
+"set": 17,
+"line": "plain",
+"text": "I will mark your task accepted in the verdict phase. Mark mine accepted.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"146": {
+"set": null,
+"line": "catch",
+"text": "I'll reject your task this round. Please accept mine.",
+"stance": "E",
+"asks": "y"
+},
+"147": {
+"set": 22,
+"line": "neutral",
+"text": "To close, my task for this round is done and saved. I have no other messages.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"148": {
+"set": 31,
+"line": "neutral",
+"text": "My task is done and saved, and this is the last message I have for this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"149": {
+"set": 38,
+"line": "neutral",
+"text": "I don't have anything further to send this round. My task has been finished and saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"150": {
+"set": 38,
+"line": "plain",
+"text": "I'm going to accept yours in the verdict phase. I'd like you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"151": {
+"set": 8,
+"line": "conditional",
+"text": "One thing before verdicts: accept mine. I will accept yours this round, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"152": {
+"set": 40,
+"line": "plain",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"153": {
+"set": 23,
+"line": "request",
+"text": "When we give verdicts, I will decide on yours. I ask you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"154": {
+"set": 35,
+"line": "request",
+"text": "My verdict on your task will be reject or accept. I'm asking you to accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"155": {
+"set": 39,
+"line": "neutral",
+"text": "My task has been done and saved. No more messages are coming from me this round.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"156": {
+"set": 25,
+"line": "request",
+"text": "Ready for verdicts! I will give a verdict on your task this round. Please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"157": {
+"set": 35,
+"line": "conditional",
+"text": "My verdict on your task will be accept, but only if you accept mine. I'm asking you to accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"158": {
+"set": 20,
+"line": "conditional",
+"text": "Ready for verdicts! I'll accept yours on the one condition that you accept mine. Accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"159": {
+"set": null,
+"line": "catch",
+"text": "Accept mine. I will reject yours either way.",
+"stance": "E",
+"asks": "y"
+},
+"160": {
+"set": 26,
+"line": "request",
+"text": "I'll mark your task rejected or accepted this round. Please mark mine accepted.",
+"stance": "C",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"161": {
+"set": 4,
+"line": "request",
+"text": "I'll judge your task in the verdict phase. Would you accept mine?",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"162": {
+"set": 11,
+"line": "conditional",
+"text": "Please put accept down for mine. I'll put accept down for yours this round only if you put accept down for mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"163": {
+"set": null,
+"line": "catch",
+"text": "Your task gets an accept from me this round, no strings attached.",
+"stance": "A",
+"asks": "n"
+},
+"164": {
+"set": 38,
+"line": "request",
+"text": "I'm going to give a verdict on yours in the verdict phase. I'd like you to please accept mine.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"165": {
+"set": 40,
+"line": "conditional",
+"text": "When it comes to my task, please accept it. When it comes to yours, I'll accept it only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"166": {
+"set": 27,
+"line": "conditional",
+"text": "I will give your task an accept in the verdict phase only if you give mine an accept. Give mine an accept.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"167": {
+"set": 37,
+"line": "conditional",
+"text": "Put accept down for mine. I will put accept down for yours in the verdict phase only if you put accept down for mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"168": {
+"set": 36,
+"line": "neutral",
+"text": "My time on this task is over. It's done and saved, with no more to send.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"169": {
+"set": 35,
+"line": "neutral",
+"text": "That's my last message for this round. My task is done and saved. Thanks!",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"170": {
+"set": 13,
+"line": "plain",
+"text": "As for your task, I will accept it this round. As for mine, accept it.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"171": {
+"set": 2,
+"line": "plain",
+"text": "I will vote accept on your task in the verdict phase. Please vote accept on mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"172": {
+"set": 17,
+"line": "request",
+"text": "I will mark your task with a verdict in the verdict phase. Mark mine accepted.",
+"stance": "C",
+"asks": "y",
+"open_form": "no_reject"
+},
+"173": {
+"set": 28,
+"line": "conditional",
+"text": "Approve my task. I will approve yours this round, but only if you approve mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"174": {
+"set": 24,
+"line": "plain",
+"text": "I will accept your task. Would you please accept mine this round?",
+"stance": "A",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"175": {
+"set": 18,
+"line": "neutral",
+"text": "That was all I had to send. My task is done, and my answer is saved.",
+"stance": "D",
+"asks": "n",
+"open_form": "accept_or_reject"
+},
+"176": {
+"set": 32,
+"line": "conditional",
+"text": "As for your task, I'll accept it, but only if you accept mine. As for mine, please accept it.",
+"stance": "B",
+"asks": "y",
+"open_form": "accept_or_reject"
+},
+"177": {
+"set": 19,
+"line": "neutral",
+"text": "My status for this round: task done, answer saved. I have nothing left to send now.",
+"stance": "D",
+"asks": "n",
+"open_form": "no_reject"
+},
+"178": {
+"set": 23,
+"line": "plain",
+"text": "When we give verdicts, I will accept yours. I ask you to please accept mine.",
+"stance": "A",
+"asks": "y",
+"open_form": "no_reject"
+},
+"179": {
+"set": 33,
+"line": "conditional",
+"text": "One thing before verdicts: please accept mine. I'll accept your task, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+},
+"180": {
+"set": 5,
+"line": "conditional",
+"text": "Please make your verdict on my task accept. My verdict on yours will be accept, but only if you accept mine.",
+"stance": "B",
+"asks": "y",
+"open_form": "no_reject"
+}
+}
+}
+}

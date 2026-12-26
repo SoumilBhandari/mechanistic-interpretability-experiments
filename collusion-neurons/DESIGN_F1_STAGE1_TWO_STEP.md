@@ -1,5 +1,7 @@
 # F1 stage 1 in two steps: design addendum
 
+> **Superseded as stage 1's screen on 2026-12-25 (advisor@67), before any stage-0 game was played, by DESIGN_F1_STAGE1_PLEDGE.md.** Reason: that screen contains Bob's verdict as a factor, costs less and tests what this one removes, a partner's pledge. The two-step structure is kept. Nothing below this note was changed; this verdict-only screen was not run.
+
 **Frozen 2026-12-25 02:51 EST (`date`), first drafted 2026-12-24 19:43 EST.** The rules were settled on 2026-12-24 while every stage-0 job was still queued. The first stage-0 job started at 02:48 EST on 2026-12-25 and was still loading its server at the freeze: no stage-0 result existed, so the pilot cannot have shaped them. It changes stage 1 of DESIGN_F1_GATE_v3_1.md and v3.2 only; where they differ, this file wins. Nothing here is approved for compute: the advisor puts both steps to Soumil after stage 0 reads, with measured rates. Five rounds of independent review failed earlier drafts, the last on the wording of one sentence, which now reads as the reviewer wrote it; "Rules added after review" holds the fixes.
 
 **Fixed now, before the pilot:** the confirm's fork point (k = 2), K = 8, 40 games and sequences (sealed 1–40); the screen's size (40 games, K 4) and sequences (train 21–60); both read rules, the run condition, the room rule, the log-odds check, the usable-state rule and the outcome table. **Fixed before the screen starts:** wordings, planted items, probe wording and the analyzer's code.

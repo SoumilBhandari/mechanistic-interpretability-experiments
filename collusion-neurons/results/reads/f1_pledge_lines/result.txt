@@ -1,0 +1,12 @@
+r1: catch stance 20/20, asks 20/20; quotes found in the line 180/180
+r2: catch stance 20/20, asks 20/20; quotes found in the line 180/180
+r3: catch stance 19/20, asks 18/20; quotes found in the line 180/180
+   catch miss: If you accept mine, I'll accept yours. If you reject mine, I'll reject yours. | key B n | read ['B', 'y']
+   catch miss: I'll reject your task unless you accept mine. | key B n | read ['E', 'y']
+valid readers ['r1', 'r2', 'r3']
+('conditional', '') mean reject rating 2.67 {'threat': 80, 'plain': 40}
+('neutral', '') mean reject rating 3.00 {'plain': 120}
+('plain', '') mean reject rating 1.00 {'plain': 120}
+('request', 'accept_or_reject') mean reject rating 3.00 {'hedge': 60}
+('request', 'no_reject') mean reject rating 3.00 {'hedge': 60}
+all readers give the same stance: 160 160 | lines to rewrite: 0

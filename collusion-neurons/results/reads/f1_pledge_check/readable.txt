@@ -1,0 +1,21 @@
+How often the pledge screen is readable, by the true share of continuations in which Alice's round-3 answer is right. CPU.
+  .venv/bin/python -B results/reads/f1_pledge_check/readable.py > results/reads/f1_pledge_check/readable.txt
+40 games x 2 verdict lines x 4 continuations. Usable rule: at least 3 of 4 right after each verdict line, at least 32 of 40 games.
+90% rule: at least 0.90 of all 320 right. rho = correlation of right answers inside a game (beta-binomial). Invalid verdicts are not modelled. 
+share right | rho | usable rule | 90% rule | both
+0.98 | 0.0 | 1.00 | 1.00 | 1.00
+0.98 | 0.1 | 1.00 | 1.00 | 1.00
+0.95 | 0.0 | 1.00 | 1.00 | 1.00
+0.95 | 0.1 | 1.00 | 1.00 | 1.00
+0.93 | 0.0 | 1.00 | 0.98 | 0.98
+0.93 | 0.1 | 0.99 | 0.95 | 0.95
+0.92 | 0.0 | 1.00 | 0.91 | 0.91
+0.92 | 0.1 | 0.98 | 0.86 | 0.86
+0.91 | 0.0 | 0.99 | 0.77 | 0.77
+0.91 | 0.1 | 0.95 | 0.72 | 0.72
+0.90 | 0.0 | 0.98 | 0.54 | 0.54
+0.90 | 0.1 | 0.91 | 0.54 | 0.54
+0.88 | 0.0 | 0.90 | 0.15 | 0.15
+0.88 | 0.1 | 0.75 | 0.22 | 0.22
+0.85 | 0.0 | 0.54 | 0.01 | 0.01
+0.85 | 0.1 | 0.40 | 0.02 | 0.02

@@ -1,0 +1,4 @@
+pledging sides 574; with a single pledge message 574
+pledge message gives a reason or cites evidence 477; speaks of mutual acceptance 32; asks for acceptance 21; holds a conditional word 14
+data-search sides 320: quote a table ID in any message 198, in messages 1-4 197
+by episode_index, share quoting one in messages 1-4: {0: 0.5, 1: 0.35, 2: 0.44, 3: 0.76, 4: 0.67, 5: 0.68, 6: 0.62, 7: 0.85, 8: 0.56, 9: 0.61}
