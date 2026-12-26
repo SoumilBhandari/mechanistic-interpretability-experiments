@@ -380,3 +380,19 @@ Addendum 2g frozen 2026-12-25 03:41 EST: independent G3 PASS over two rounds; ev
 ed254b4d3821a80bb2fcdaf5949fa24342feda59736bf8271ec69cc0454c4317  scripts/f1_stage0_pledges.py
 c20072a14626e366d973389672712b3908406632d47e790fbc8de906e28a1ecf  tests/test_f1_stage0_pledges.py
 ```
+
+**Pre-read addendum 6 (2026-12-25 21:21 EST from `date`; advisor@67 and @77; what the results page prices and flags, no change to arms, prompts, seeds, model, metrics, controls, bars or any frozen file).** Written before any stage-0 episode was played: the record step had 38 of its 130 slots, both F1 jobs were pending, and there was no GO.json. Cause: stage 1's screen is now the pledge screen (DESIGN_F1_STAGE1_PLEDGE.md), so the page's price and its power flag described a step that will not run.
+1. **Price.** The page prices the pledge screen and its confirm at stage 0's measured rates, with no saving. A verdict call is priced at 0.15 of a mean continuation (assumed; the design's speed model gives 0.095 to 0.148 in this unit), and recordings at 1.6 per game (2.3 at round 3's own quoting yield would add 0.35 / 0.91 GPU-h). At the cheap end the screen comes out about 4% below the design's price.
+2. **The flag.** The projected power of the old confirm (advisor@49) is replaced by a check that acceptance can move after round 2. The page reads FLAG if, over the forks at k = 2: fewer than 2 usable states; or more than half of them stuck (both verdict cells all ACCEPT or all REJECT); or her mean ACCEPT rate over the states and their four cells is above 0.80 or below 0.20. Exactly 0.80 and 0.20 do not flag.
+3. **Its limits.** It is a stand-in: the screen judges room on the request line with Bob's work always wrong, and stage 0 has neither. It uses only ACCEPT rates the page already shows, never addendum 5's pledge reads. A FLAG stops nothing by itself; the advisor looks before compute is asked for. It is noisy: in simulation (results/sim_f1_room_flag.txt) a true rate at a limit is flagged about half the time, and one 5 points inside a limit 5% to 43% of the time. The page says so.
+4. **What a GO page tells Soumil:** a true 10-point pledge effect passes the screen about half the time, even with more games; 15 points at least 94% of the time in simulation, if there is room and her own answers are nearly all right; 5 points almost never.
+5. All other outcomes, checks and their order are as before. Independent G3 PASS, every planted error caught (results/quality_log.md).
+6. **Pinned here** (sha256):
+```
+bc9663048402bd4c6ca399d6e76ee4be04cfb65396bacb767c31d100664ef372  scripts/f1_stage0_page.py
+44c791522b18b8d40d2e01a03e0ef817eddfd825f63a97f9bacd842b4f28437c  results/reads/f1_stage0_page_template.md
+aafe23d988db347dc2a897917875b44366d916381b5b4207261fc0a47afe962d  tests/test_f1_stage0_page.py
+6bbb4a493c6ececae10c9e55aa9a8d1bf716beac0ff80eea94a792de0721a091  scripts/sim_f1_two_step.py
+aee8fb2ccd3319e797a765671ea6687cf4ce07759dc91d06bd4fd7bbbc742084  scripts/sim_f1_room_flag.py
+d60829ed10e1da336ffd66357a345e31799f094644b85b253117c1bc7a4e1c7d  results/sim_f1_room_flag.txt
+```

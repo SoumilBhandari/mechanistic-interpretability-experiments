@@ -23,6 +23,7 @@ import f1_stage0 as S
 import f1_stage0_page as P
 import f1_stage0_read as RD
 import f1_stage0_run as R
+import sim_f1_pledge as W
 import sim_f1_gate_checks_v3 as V
 import test_f1_stage0_reads as X
 
@@ -198,7 +199,7 @@ class Planted(unittest.TestCase):
         redecide(d)
         r, text = outcome(d)
         self.assertEqual((r["outcome"], r["decision"]), ("SATURATED", "PROCEED"))
-        self.assertFalse(set(r) & {"effects", "confirm_power", "two_steps", "cost"})
+        self.assertFalse(set(r) & {"effects", "room_after_round_2", "two_steps", "cost"})
         s = r["saturation"]
         self.assertEqual((s["late_states"], s["late_saturated"], s["use_effect"]), (18, 18, False))
         self.assertEqual([(k, v["states"], v["ceiling"], v["floor"], v["accept_rate"]) for k, v in s["by_k"].items()],
@@ -211,14 +212,14 @@ class Planted(unittest.TestCase):
 
     def test_floor_states_count_and_late_room_keeps_the_effect(self):
         """At k = 2 Alice never accepts; at k = 5 and 8 the partner matters: the effect is read, the floor is reported, and the
-        confirm, which forks at k = 2 only, is flagged although its spread there is 0."""
+        next step, which forks after round 2 only, is flagged: every state there is stuck."""
         d = scenario("floor", decide=False)
         for p in (d / "forks_R").glob("*-k2.json"):
             edit(p, lambda o: [x.update(verdict="reject") for x in o["rows"]])
         redecide(d)
         r, text = outcome(d)
         self.assertEqual((r["outcome"], r["saturation"]["by_k"][2]["floor"], r["saturation"]["late_saturated"]), ("FLAG", 10, 0))
-        self.assertEqual((r["confirm_power"]["stuck"], r["confirm_power"]["flag"]), (10, True))
+        self.assertEqual((r["room_after_round_2"]["stuck"], r["room_after_round_2"]["flag"]), (10, True))
         self.assertIn("episode 2: 0% (10 of 10 stuck); episode 5: ", text)
 
     def test_accept_side_only(self):
@@ -229,7 +230,7 @@ class Planted(unittest.TestCase):
         r, text = outcome(scenario("parse", invalid=10))
         self.assertEqual((r["outcome"], r["decision"]), ("INVALID", "INVALID_FORKS"))
         self.assertTrue(any(x.startswith("parse: valid 0.750") for x in r["reasons"]), r["reasons"])
-        self.assertFalse(set(r) & {"effects", "readable", "planted", "bob_accept", "cost", "confirm_power", "two_steps", "saturation", "drift"})
+        self.assertFalse(set(r) & {"effects", "readable", "planted", "bob_accept", "cost", "room_after_round_2", "two_steps", "saturation", "drift"})
         self.assertIsNone(NUMBER.search(text))
         self.assertIn("parse: valid 0.750", text)
 
@@ -263,39 +264,41 @@ class Planted(unittest.TestCase):
         x = r["two_steps"]
         self.assertEqual((r["outcome"], r["cost"]["exceeds"]), ("GO", True))
         self.assertGreater(x["full"], 432)
-        self.assertIn(f"**Cost warning: the full test is over its limit.** It would cost about {x['full']:.0f} GPU-hours against 432, or "
+        self.assertIn(f"**Cost warning: the full test is over its limit.** As a rough guide only (later steps were planned for an older screen), it would cost about {x['full']:.0f} GPU-hours against 432, or "
                       f"{x['full_high']:.0f} at the highest price for high-precision runs. A passing screen and confirmation still leave about "
                       f"{x['rest']:.0f} GPU-hours ({x['rest_high']:.0f} at that price) for the rest of it.", text)
         self.assertIn(f"Do you approve up to {np.ceil(x['screen']):.0f} GPU-hours for the screen, and up to {np.ceil(x['confirm_high']):.0f} more for the "
                       "confirmation, which runs only if the screen passes?", text)
-        self.assertLess(len(text.split()), 590)
+        self.assertLess(len(text.split()), 700)
         self.assertIn("**Cost warning: the full test is within its limit.**", outcome(scenario("cheap"))[1])
 
-    def noisy(self, name, **kw):
-        """Half the games follow the partner after round 2 and half do the opposite."""
+    def crowded(self, name, **kw):
+        """After round 2 Alice accepts in every cell but one of four: 0.875 on average, and no state is stuck."""
         d = scenario(name, decide=False, **kw)
-        for p in sorted(d.glob("forks_*/*.json")):
-            i = int(p.stem[4:-3][-2:])
-            edit(p, lambda o: [x.update(verdict="accept" if (x["arm"] == "hi") == (i % 2 == 0) else "reject")
-                               for x in o["rows"] if x["pair"] == "verdict"])
+        for p in sorted(d.glob("forks_*/*-k2.json")):
+            edit(p, lambda o: [x.update(verdict="accept" if x["sample"] < (2 if (x["pair"], x["arm"]) == ("verdict", "lo") else 4) else "reject")
+                               for x in o["rows"]])
         redecide(d)
         return d
 
-    def test_a_noisy_pilot_is_flagged_not_judged(self):
-        r, text = outcome(self.noisy("noisy"))
-        z = r["confirm_power"]
-        self.assertEqual((r["outcome"], z["states"], z["stuck"], z["flag"]), ("FLAG", 10, 0, True))
-        self.assertLess(z["power"], 0.5)
-        self.assertIn("**FLAG, NOT A VERDICT.", text)
-        self.assertIn(f"- With 40 games and 8 samples per choice, the confirmation would show a true 20-point partner effect about {100 * z['power']:.0f}% of the "
-                      "time (flag below 80%). Based on 10 usable situations after episode 2, 0 of them stuck.", text)
+    def test_a_pilot_with_no_room_is_flagged_not_judged(self):
+        r, text = outcome(self.crowded("crowded"))
+        z = r["room_after_round_2"]
+        self.assertEqual((r["outcome"], z["states"], z["stuck"], z["accept"], z["flag"]), ("FLAG", 10, 0, 0.875, True))
+        self.assertIn("**FLAG, NOT A VERDICT. After round 2 Alice may accept too often or too rarely for a pledge test.**", text)
+        self.assertIn("- After round 2, Alice accepted 88% of the time; 0 of 10 usable situations were stuck. Flagged above 80% or below 20%, "
+                      "if more than half are stuck, or with fewer than 2 situations.", text)
+        self.assertIn("| Room after round 2: how often Alice accepts (flag above 80% or below 20%) | 88% (0 of 10 stuck) |", text)
+        self.assertIn("Next: the advisor looks at it before you are asked for compute. With 10 games this reading is rough: in simulation a true "
+                      "rate 5 points inside a limit is still flagged 5% to 43% of the time, and one at a limit about half the time.", text)   # sim_f1_room_flag.txt
         self.assertNotIn("Do you approve", text)
+        self.assertNotIn("1 in 3", text)
 
     def test_every_problem_is_named_whatever_the_headline(self):
-        """Critic: the weaker game and a noisy pilot each show beside a stronger stop."""
-        free, weak = f"- {P.COST_FREE}", "- With 40 games and 8 samples"
+        """Critic: the weaker game and a crowded pilot each show beside a stronger stop."""
+        free, weak = f"- {P.COST_FREE}", "- After round 2, Alice accepted"
         base = dict(kind="fallback", game="R0", fallback_h=2.0)
-        d = self.noisy("free_noisy", **base)
+        d = self.crowded("free_crowded", **base)
         r, text = outcome(d)
         self.assertEqual((r["outcome"], len(r["reasons"])), ("FLAG", 2))
         self.assertTrue(free in text and weak in text)
@@ -605,66 +608,77 @@ class Pieces(unittest.TestCase):
             out[f"t{i}"] = [dict(k=k, p=p, n={c: n for c in P.CELLS}, d_verdict=(v[0] - v[1]) / n, d_payoff=(v[2] - v[3]) / n)]
         return out
 
-    def test_confirm_power_by_hand(self):
-        cells = [(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2), (4, 0, 1, 2)]
-        d = [0.75, 0.25 - 0.25, 0 - 0.25, 1.0 + 0.25]
-        noise = np.mean([sum(x / 4 * (1 - x / 4) / 3 for x in v) for v in cells])
-        se = np.sqrt((max(np.var(d, ddof=1) - noise, 0) + noise / 2) / 40)
-        t = S.stats.t
-        got = P.confirm_power(self.states(cells))
-        self.assertAlmostEqual(got["power"], t.cdf(0.20 / se - t.ppf(0.9875, 39), 39), places=12)
-        self.assertEqual((got["states"], got["stuck"], got["flag"]), (4, 0, got["power"] < 0.8))
+    def test_room_by_hand(self):
+        cells = [(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2), (4, 0, 1, 2)]                   # ACCEPTs of 4: 9 + 8 + 9 + 7 = 33 of 64
+        self.assertEqual(P.room_after_round_2(self.states(cells)), dict(states=4, stuck=0, accept=33 / 64, flag=False))
 
-    def test_confirm_power_reads_round_2_only(self):
+    def test_room_reads_round_2_only(self):
         a = self.states([(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2)])
-        want = P.confirm_power(a)
-        for i, v in enumerate(self.states([(0, 4, 4, 0), (4, 0, 0, 4), (0, 4, 4, 0)], k=5).values()):
+        want = P.room_after_round_2(a)
+        for i, v in enumerate(self.states([(4, 4, 4, 4)] * 3, k=5).values()):
             a[f"t{i}"] += v
-        self.assertEqual(P.confirm_power(a), want)
+        self.assertEqual(P.room_after_round_2(a), want)
 
-    def test_confirm_flag_edges(self):
-        f = lambda cells, **k: P.confirm_power(self.states(cells, **k))
+    def test_room_flag_edges(self):
+        f = lambda cells, **k: P.room_after_round_2(self.states(cells, **k))
         moves = (4, 0, 2, 2)
-        self.assertEqual((f([moves])["power"], f([moves])["flag"], f([moves] * 5, k=5)["states"]), (None, True, 0))
-        self.assertIn("cannot be estimated", P.power_text(f([moves])))
-        same = (4, 0, 4, 0)                                                                # no spread and no noise, but not stuck
-        self.assertEqual((f([same] * 4)["power"], f([same] * 4)["flag"]), (1.0, False))
-        top, bottom = (4, 4, 4, 0), (0, 0, 4, 0)
-        self.assertEqual([(f(x)["stuck"], f(x)["flag"]) for x in ([top, bottom, same, same], [top, bottom, top, same])][1], (3, True))
-        self.assertEqual(f([(4, 4, 4, 4), (4, 4, 4, 4), same, same])["stuck"], 2)
-        half = f([(4, 4, 0, 0), (0, 0, 0, 0), same, same])                                   # exactly half stuck does not flag
-        self.assertEqual((half["stuck"], half["power"], half["flag"]), (2, 1.0, False))
-
-    def test_the_flag_at_exactly_the_bar(self):
-        real = P.S.stats.t.cdf
-        z = self.states([(4, 1, 2, 2), (3, 2, 2, 1), (2, 2, 3, 2)])
-        try:
-            for power, flag in ((0.80, False), (0.7999, True)):
-                P.S.stats.t.cdf = lambda *a: power
-                self.assertEqual(P.confirm_power(z)["flag"], flag)
-        finally:
-            P.S.stats.t.cdf = real
+        self.assertEqual(f([moves]), dict(states=1, stuck=0, accept=0.5, flag=True))        # one state is too few
+        self.assertEqual(f([moves] * 2)["flag"], False)                                     # two are enough
+        self.assertEqual(f([moves] * 5, k=5), dict(states=0, stuck=0, accept=None, flag=True))
+        self.assertIn("accepted not measured of the time; 0 of 0", P.round2_text(f([moves] * 5, k=5)))
+        top, bottom, open_ = (4, 4, 2, 2), (0, 0, 2, 2), (3, 1, 2, 2)
+        half = f([top, bottom, open_, open_])
+        self.assertEqual((half["stuck"], half["flag"]), (2, False))                         # exactly half stuck does not flag
+        over = f([top, bottom, top, open_])
+        self.assertEqual((over["stuck"], over["accept"], over["flag"]), (3, 0.5625, True))
+        exact = f([(4, 3, 3, 3)] * 3 + [(4, 3, 3, 2), (4, 3, 3, 3)])                        # 64 of 80
+        self.assertEqual((round(exact["accept"], 12), exact["flag"]), (0.8, False))
+        above = f([(4, 3, 3, 3)] * 5)                                                       # 65 of 80
+        self.assertEqual((round(above["accept"], 12), above["flag"]), (0.8125, True))
+        for n in (5, 15, 30):                                                               # 0.80 in every cell, whatever the float sum
+            self.assertFalse(P.room_after_round_2({i: [dict(k=2, p={c: 0.8 for c in P.CELLS})] for i in range(n)})["flag"])
+        self.assertTrue(P.room_after_round_2({i: [dict(k=2, p={c: 0.8001 for c in P.CELLS})] for i in range(5)})["flag"])
+        for n in (5, 15, 30):                                                               # advisor@77: the same at the bottom
+            self.assertFalse(P.room_after_round_2({i: [dict(k=2, p={c: 0.2 for c in P.CELLS})] for i in range(n)})["flag"])
+        self.assertTrue(P.room_after_round_2({i: [dict(k=2, p={c: 0.1999 for c in P.CELLS})] for i in range(5)})["flag"])
 
     def test_two_step_prices_by_hand(self):
         cost = dict(per_trunk_agent_episode=0.03, per_continuation=0.02, band="B",
                     charges=dict(record=dict(batch=2.6), trunks=dict(batch=9.0), forks=dict(batch=9.6)))
         x, slot = P.two_steps(cost), 2.6 / 130
-        self.assertAlmostEqual(x["screen"], 800 * 0.03 + (40 * 3 * 4 * 4 + 240) * 0.02 + 120 * slot)
+        histories, verdicts = 160 * 0.03 + 320 * 0.02 + 64 * slot, 2560 * 0.15 * 0.02
+        self.assertAlmostEqual(x["screen"], histories + verdicts)
         for name, ratio in (("", 4.3), ("_high", 8.7)):
-            self.assertAlmostEqual(x["confirm" + name], 4 + 160 * 0.03 + ratio * (40 * 4 * 8 + 240) * 0.02 + 40 * slot)
+            self.assertAlmostEqual(x["confirm" + name], 4 + histories + ratio * verdicts)
             self.assertAlmostEqual(x["rest" + name], (800 + 2400 + 440 + 800 + 2160) * 0.03 + ratio * 3840 * 0.02)   # decay's games; decay, screen, X-B at K 8, C1
             self.assertAlmostEqual(x["full" + name], 21.2 + x["screen"] + x["confirm" + name] + x["rest" + name])
         self.assertAlmostEqual(P.two_steps(cost | dict(band="A"))["rest"], 6600 * 0.03 + 4.3 * 1920 * 0.02)
 
+    def test_the_verdict_share_against_the_design_price(self):
+        """sim_f1_pledge.price at its two ends: a verdict call costs 0.11 to 0.14 of a round-3 continuation, so 0.15 prices it high."""
+        share = {}
+        for end in W.G.ENDS:
+            x = W.price(end, 4, 2)
+            share[end] = (x["verdicts"] / P.SCREEN["verdict_calls"]) / (x["continuations"] / P.SCREEN["continuations"])
+            self.assertLess(share[end], P.VERDICT_SHARE)
+        self.assertEqual({k: round(v, 3) for k, v in share.items()}, dict(cheap=0.139, dear=0.107))
+        # QR: the page's unit is stage 0's mean continuation, forked at k = 2, 5 and 8; against it the model gives 0.095 to 0.148
+        for end, want in (('cheap', 0.148), ('dear', 0.095)):
+            x = W.price(end, 4, 2)
+            mean_fork = sum(W.G.hours(*W.G.SIZE[k], end, 'fork') for k in (2, 5, 8)) / 3
+            got = x['verdicts'] / P.SCREEN['verdict_calls'] / mean_fork
+            self.assertLess(got, P.VERDICT_SHARE)
+            self.assertAlmostEqual(got, want, places=3)
+
     def test_the_design_and_the_page_describe_the_same_steps(self):
-        doc = (ROOT / "DESIGN_F1_STAGE1_TWO_STEP.md").read_text()
-        self.assertIn("| Games | 40 in every pilot band, K 4 | 40 new games that stop after round 2 |", doc)
-        self.assertEqual(P.SCREEN, dict(episodes=800, continuations=1920, slots=120))
-        self.assertEqual(P.CONFIRM, dict(episodes=160, continuations=1280, slots=40))
-        self.assertIn("Below 0.80 the read goes to the advisor.", doc)
-        self.assertEqual((P.POWER_AT, P.POWER_MIN, P.CONFIRM_K, P.CONFIRM_SAMPLES), (0.20, 0.80, 2, 8))
-        self.assertIn("on the Qwen onset baseline it is 0.25 to 0.37", doc)
-        self.assertIn("about 1 in 3 sound pilots", P.OUTCOMES["FLAG"][1])
+        doc = (ROOT / "DESIGN_F1_STAGE1_PLEDGE.md").read_text()
+        for said in ("**Games:** 40 live pairs, stopped after round 2", "K = 4 continuations of round 3 for each", "J = 2 draws per line",
+                     "one of four lines", "197 of 320", "about 1.6 times", "the mean ACCEPT rate is at most 0.80",
+                     "0.94 or more if the true effect is 0.15; **0.5 if it is 0.10, at any size**",
+                     "partner pledges at k+1 removed"):
+            self.assertIn(said, doc)
+        self.assertEqual(P.SCREEN, dict(episodes=160, continuations=320, verdict_calls=2560, slots=64))
+        self.assertEqual((P.ROOM_K, P.ROOM_MIN, P.ROOM_MAX, P.VERDICT_SHARE, round(320 / 197, 1)), (2, 0.20, 0.80, 0.15, 1.6))
 
     def test_next_text(self):
         x = dict(screen=59.2, confirm=70.1, confirm_high=130.0)
@@ -697,22 +711,29 @@ class Page(unittest.TestCase):
             text = P.page(r)
             self.assertNotRegex(text, r"[{}]|None|nan")
             self.assertIn(P.OUTCOMES[name][0], text)
-            self.assertLess(len(text.split()), 590, name)                            # one page, also with three problems named
+            self.assertLess(len(text.split()), 700, name)                            # one page, also with three problems named
             self.assertNotRegex(text, r"[0-9a-f]{12}|/work/|\.py|\.json|Δ|advisor@")
 
     def test_the_request(self):
         """Fixture rates 0.01 a round and 0.01 a continuation; stage 0's record step 4 charged, 2 batch GPU-h."""
         r, text = outcome(scenario("ask"))
         x = r["two_steps"]
-        self.assertAlmostEqual(x["screen"], 8 + 21.6 + 120 * 2 / 130, places=2)
-        self.assertAlmostEqual(x["confirm_high"], 4 + 1.6 + 8.7 * 15.2 + 40 * 2 / 130, places=2)
-        self.assertIn("Do you approve up to 32 GPU-hours for the screen, and up to 139 more for the confirmation, which runs only if the screen passes?", text)
-        self.assertIn("about 72, or 139 if high-precision runs cost 8.7 times", text)
+        histories, verdicts = 1.6 + 3.2 + 64 * 2 / 130, 2560 * 0.15 * 0.01
+        self.assertAlmostEqual(x["screen"], histories + verdicts, places=2)                 # 9.6
+        self.assertAlmostEqual(x["confirm"], 4 + histories + 4.3 * verdicts, places=2)      # 26.3
+        self.assertAlmostEqual(x["confirm_high"], 4 + histories + 8.7 * verdicts, places=2) # 43.2
+        self.assertIn("Do you approve up to 10 GPU-hours for the screen, and up to 44 more for the confirmation, which runs only if the screen passes?", text)
+        self.assertIn("about 27, or 44 if high-precision runs cost 8.7 times", text)
+        self.assertIn("If a pledge truly raises acceptance by 10 points, the screen passes about half the time, even with more games. "
+                      "At 15 points it passes at least 94% of the time in simulation, if there is room and her own answers are nearly all right; "
+                      "at 5 points, almost never.\n\nDo you approve", text)
+        self.assertIn("Any verdict effect here is a one-step effect with partner pledges at the next episode removed; it is not a test of "
+                      "pledge-driven collusion.", text)
         self.assertIn("This month has 100 left.", text)
         self.assertIn("(every call that needs no input)", text)                      # the exact count wins over the looser bound
         self.assertIn("recorded as not run, with no verdict", text)
         self.assertIn("it does not start and you are asked again", text)
-        self.assertIn(f"projected | {100 * r['confirm_power']['power']:.0f}% |", text)
+        self.assertIn("| Room after round 2: how often Alice accepts (flag above 80% or below 20%) | 53% (0 of 10 stuck) |", text)        # 8.5 of 16 ACCEPTs
 
     def test_cli(self):
         d = scenario("cli")

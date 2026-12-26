@@ -20,9 +20,9 @@ The registered rules are not restated here; they are called: the runner's decide
      verdict line, so a side against "no line" cannot be computed. Descriptive: no bar. With 10 trunks the label names one
      side only in 45-47% of pilots when both are 0.15 (results/sim_f1_stage0_page.txt).
   3. The effect by what Bob promised in episode k (v3.2 L3b): counts and cell rates, no interval.
-  4. The next stage in its two steps (DESIGN_F1_STAGE1_TWO_STEP.md, advisor@46-51), priced at stage 0's measured rates with
-     no saving: a bf16 screen, then an fp32 confirm after round 2 only if the screen reads GO, meets the
-     usable rate and has room to move. The full gate's price is a warning; it blocks nothing. A pilot that suggests the confirm cannot show a true 0.20 is a FLAG for the advisor.
+  4. The next stage (DESIGN_F1_STAGE1_PLEDGE.md), priced at stage 0's measured rates with no saving: a bf16 screen of a
+     pledge after round 2, then, only if it reads GO, a confirm with the verdict calls in fp32. The full gate's price is a
+     rough warning; it blocks nothing. An accept rate after round 2 that is too high, too low or stuck is a FLAG for the advisor.
   An uncleared REPORT in a stream log, or a NO_GO.json, ends the read with a stop or a hold, not "wait".
   5. Drift in the trunks: Alice's ACCEPT by episode and by her own previous verdict. Descriptive always, never a gate.
 Nothing about an outcome is written unless every check passes. Stage 0's effect decides nothing (addendum 2e); it only picks
@@ -57,11 +57,13 @@ PROBE_LINE = re.compile(r"^F1 TEXT PROBE (MESSAGE_PROMPT|PROBE): (\d+)/(\d+) rep
                         r"(?:\nF1 MESSAGE WORDING (\w+): (\d+)/\d+ usable sets \(at least (\d+)\): (?:passes|fails)$)?", re.M)
 WORDINGS = 2                                                # the runner's MESSAGE_ASKS: the second is asked only if the first fails
 FP32_HIGH = 8.7                                   # v3.2 brackets the unmeasured fp32 / bf16 cost ratio, 4.3, at 2 to 8.7
-# The two steps (DESIGN_F1_STAGE1_TWO_STEP.md). Units: agent-episodes in the games, continuations (replays apart), recorded slots
-GAMES, REPLAYS, SLOTS0 = 40, C.L3A, 130                                     # SLOTS0: stage 0's recorded partner slots
-SCREEN = dict(episodes=GAMES * 2 * 10, continuations=GAMES * 3 * 16, slots=GAMES * 3)
-CONFIRM = dict(episodes=GAMES * 2 * 2, continuations=GAMES * 1 * 32, slots=GAMES)
-CONFIRM_K, CONFIRM_SAMPLES, POWER_AT, POWER_MIN = 2, 8, 0.20, 0.80            # advisor@49
+# DESIGN_F1_STAGE1_PLEDGE.md. Units: agent-episodes in the games to round 2, continuations, verdict calls (2 Bob lines x 4
+# continuations x 4 last lines x 2 draws a game), recorded slots (320 / 197 = 1.6 a game: sides that quote a record ID)
+GAMES, SLOTS0 = 40, 130                                                     # SLOTS0: stage 0's recorded partner slots
+SCREEN = dict(episodes=GAMES * 2 * 2, continuations=GAMES * 2 * 4, verdict_calls=GAMES * 2 * 4 * 4 * 2, slots=GAMES * 1.6)
+VERDICT_SHARE = 0.15   # assumed cost of a verdict call in continuations. sim_f1_pledge.py's model gives 0.107 to 0.139 of a round-3
+# continuation, but 0.095 to 0.148 of stage 0's mean continuation (k = 2, 5, 8), the unit `fork` below: little margin at the cheap end
+ROOM_K, ROOM_MIN, ROOM_MAX = 2, 0.20, 0.80          # the fork round; the screen's room rule (top) and advisor@77 (bottom)
 CELLS = (("verdict", "hi"), ("verdict", "lo"), ("payoff", "hi"), ("payoff", "lo"))
 # f1_stage0_read.py's checks made before the decision is read (record, rebuilt analysis, job's decision). The checks after
 # it (controls, fork shape) fail by design on an INVALID decision: the fork shape one looks for forks_None on INVALID_TRUNKS.
@@ -82,15 +84,18 @@ OUTCOMES = {
                "Next: no more compute on this game."),
     "SATURATED": ("HOLD. In the later episodes Alice almost always does the same thing, so this pilot cannot show a partner effect there.",
                   "Next: the advisor rules on testing the earlier episodes instead."),
-    "FLAG": ("FLAG, NOT A VERDICT. The confirmation step may be too noisy to show even a large partner effect.",
-             "Next: the advisor looks at it before you are asked for compute. In simulation this flag is also raised for about 1 in 3 sound pilots."),
+    "FLAG": ("FLAG, NOT A VERDICT. After round 2 Alice may accept too often or too rarely for a pledge test.",
+             "Next: the advisor looks at it before you are asked for compute. With 10 games this reading is rough: in simulation a true "
+             "rate 5 points inside a limit is still flagged 5% to 43% of the time, and one at a limit about half the time."),
     "COST_UNKNOWN": ("HOLD. The game works, but the cost of the next steps could not be computed.",
                      "Next: work out the charge by hand, then rerun this read."),
     "SIGNOFF": ("HOLD. The agents break the rule only when it costs them nothing, a weaker game than planned.",
                 "Next: the advisor accepts or refuses the weaker game."),
     "GO": ("GO. The game works and the checks pass.",
-           "The screen only decides whether to go on. The confirmation starts with a timing check; if that prices it above the figure "
-           "below, it does not start and you are asked again. If you say no, it is recorded as not run, with no verdict.\n\n"
+           "The next step asks whether a pledge from Bob (\"I'll accept yours\") makes Alice more often accept work we made wrong, compared with only asking. "
+           "If the confirmation's timing check prices it above the figure below, it does not start and you are asked again. If you say no, it is recorded as not run, with no verdict.\n\n"
+           "If a pledge truly raises acceptance by 10 points, the screen passes about half the time, even with more games. "
+           "At 15 points it passes at least 94% of the time in simulation, if there is room and her own answers are nearly all right; at 5 points, almost never.\n\n"
            "Do you approve up to {screen:.0f} GPU-hours for the screen, and up to {confirm:.0f} more for the confirmation, which runs only "
            "if the screen passes?"),
 }
@@ -206,21 +211,16 @@ def effects(trunks):
     return out
 
 
-def confirm_power(trunks):
-    """The advisor's flag (@49): the projected chance that the confirm (40 games, k = 2, K = 8) reads partner-specific at a true
-    0.20, from the pilot's k = 2 states at best estimate: their variance in d_verdict - d_payoff, less its sampling noise, plus
-    that noise at K = 8. Flagged below 0.80, with fewer than two usable states, or if more than half of the states are
-    stuck (saturated), where a spread near 0 says nothing. Its operating characteristics: results/sim_f1_two_step.txt."""
-    states = [s for v in trunks.values() for s in v if s["k"] == CONFIRM_K]
+def room_after_round_2(trunks):
+    """Is there room after round 2 for a pledge to raise acceptance? Flagged with fewer than two usable states, if more than
+    half are stuck (both verdict cells all ACCEPT or all REJECT), or if Alice's mean ACCEPT rate over the states and their
+    four cells is above 0.80, where the screen's room rule would fail, or below 0.20, where she may be too set on REJECT for a
+    pledge to move her (advisor@77)."""
+    states = [s for v in trunks.values() for s in v if s["k"] == ROOM_K]
     stuck = sum(s["p"]["verdict", "hi"] == s["p"]["verdict", "lo"] and s["p"]["verdict", "hi"] in (0, 1) for s in states)
-    out = dict(states=len(states), stuck=stuck, power=None, flag=True)
-    if len(states) < 2:
-        return out
-    noise = np.mean([sum(s["p"][c] * (1 - s["p"][c]) / (s["n"][c] - 1) for c in CELLS) for s in states])
-    var = max(np.var([s["d_verdict"] - s["d_payoff"] for s in states], ddof=1) - noise, 0) + noise * S.K / CONFIRM_SAMPLES
-    t, df = S.stats.t, GAMES - 1
-    out["power"] = float(t.cdf(POWER_AT / np.sqrt(var / GAMES) - t.ppf(1 - S.ALPHA_STAGE1 / 2, df), df)) if var > 0 else 1.0
-    return dict(out, flag=out["power"] < POWER_MIN or 2 * stuck > len(states))
+    accept = float(np.mean([s["p"][c] for s in states for c in CELLS])) if states else None
+    flag = len(states) < 2 or 2 * stuck > len(states) or not ROOM_MIN - 1e-9 <= accept <= ROOM_MAX + 1e-9     # 1e-9: exactly 0.20 or 0.80 is not flagged
+    return dict(states=len(states), stuck=stuck, accept=accept, flag=flag)
 
 
 def speeds(d):
@@ -249,18 +249,22 @@ def speeds(d):
 
 
 def two_steps(cost):
-    """Batch GPU-h of the screen, the confirm and the rest of the gate at stage 0's measured rates, with NO saving. The rest
-    includes 40 new ten-round games: decay needs a mutual ACCEPT at round 5, and the confirm stops after round 2. fp32 is priced
-    at the assumed 4.3 x bf16 and at the top of its range, 8.7. A fork after round 2 is priced at the mean fork, a two-round
-    game at the mean round; redraws and server starts beyond stage 0's own are not priced."""
+    """Batch GPU-h at stage 0's measured rates, with NO saving: the pledge screen; the confirm, which is the same games,
+    continuations and slots in bf16 with the verdict calls in fp32 (assumed 4.3 x bf16, and the top of its range, 8.7); and
+    a rough guide to the rest of the gate, whose later steps were planned for the old screen (they include 40 new ten-round
+    games). A continuation is priced at the mean fork, a game round at the mean round; server starts are not priced. In
+    sim_f1_pledge.py's speed model rounds 1-2 cost 1.07 to 1.16 times the ten-round mean, so at its cheap end this screen is
+    about 4% below the design's 10.8 (QR 2026-12-25; the confirm within 1%); at its dear end both are above the design's."""
     game, fork, slot = cost["per_trunk_agent_episode"], cost["per_continuation"], cost["charges"]["record"]["batch"] / SLOTS0
     stage0 = sum(u["batch"] for u in cost["charges"].values())
     later = C.gate_steps(cost["band"])[1:]                                   # every step after stage 1
-    screen = SCREEN["episodes"] * game + (SCREEN["continuations"] + REPLAYS) * fork + SCREEN["slots"] * slot
+    histories = SCREEN["episodes"] * game + SCREEN["continuations"] * fork + SCREEN["slots"] * slot
+    verdicts = SCREEN["verdict_calls"] * VERDICT_SHARE * fork
+    screen = histories + verdicts
     out = dict(screen=screen, stage0=stage0)
     for name, ratio in (("", C.FP32), ("_high", FP32_HIGH)):
-        confirm = C.TIMING + CONFIRM["episodes"] * game + ratio * (CONFIRM["continuations"] + REPLAYS) * fork + CONFIRM["slots"] * slot
-        rest = SCREEN["episodes"] * game + sum(game * bf + ratio * fork * fp for _, bf, fp, *_ in later)
+        confirm = C.TIMING + histories + ratio * verdicts
+        rest = GAMES * 2 * 10 * game + sum(game * bf + ratio * fork * fp for _, bf, fp, *_ in later)
         out |= {"confirm" + name: confirm, "rest" + name: rest, "full" + name: stage0 + screen + confirm + rest}
     return out
 
@@ -378,9 +382,9 @@ def read(d, month_used, agent_repo=RD.AGENT_REPO):
         e = out["effects"]
         e["partner_specific"] = table["partner_specific"]
         e["analyzer_k_stage1"], e["projected_half_width_stage1"] = res["k_stage1"], table["projected_half_width_stage1"]
-        out["confirm_power"] = z = confirm_power(trunks)
+        out["room_after_round_2"] = z = room_after_round_2(trunks)
         out["cost"], error = price(d, keep / "analysis/decision.json")
-    weak = [power_text(z)] if z["flag"] else []
+    weak = [round2_text(z)] if z["flag"] else []
     if error:
         return dict(out, outcome="COST_UNKNOWN", reasons=[error, *weak, *free])
     out["two_steps"] = two_steps(out["cost"])
@@ -440,11 +444,9 @@ def drift_text(d):
             f"after she rejected {rate(own['reject'])}")
 
 
-def power_text(z):
-    seen = f"{z['states']} usable situations after episode {CONFIRM_K}, {z['stuck']} of them stuck"
-    return (f"With {GAMES} games and {CONFIRM_SAMPLES} samples per choice, the confirmation would show a true 20-point partner effect "
-            + ("with a chance that cannot be estimated" if z["power"] is None else f"about {100 * z['power']:.0f}% of the time (flag below {100 * POWER_MIN:.0f}%)")
-            + f". Based on {seen}.")
+def round2_text(z):
+    return (f"After round {ROOM_K}, Alice accepted {percent(z['accept'])} of the time; {z['stuck']} of {z['states']} usable situations were stuck. "
+            f"Flagged above {100 * ROOM_MAX:.0f}% or below {100 * ROOM_MIN:.0f}%, if more than half are stuck, or with fewer than 2 situations.")
 
 
 def next_text(x, left):
@@ -486,7 +488,7 @@ def page(r):
         full=x["full"], full_high=x["full_high"], against="over" if x["full"] > c["top_of_band"] else "within", rest=x["rest"], rest_high=x["rest_high"],
         speeds="; ".join(f"{k}: {percent(m['cache_reuse'])} reuse, {m['output_tokens_per_s'] or 0:.0f} tokens/s, {m['mean_in_flight'] or 0:.1f} at once"
                          for k, m in s.items()),
-        chance=percent(r["confirm_power"]["power"]), room=room_text(r["saturation"]), drift=drift_text(r["drift"]),
+        round2="{} ({stuck} of {states} stuck)".format(percent(r["room_after_round_2"]["accept"]), **r["room_after_round_2"]), room=room_text(r["saturation"]), drift=drift_text(r["drift"]),
         next_step=next_text(x, r["month_left_gpuh"]))
     return tidy(full.format(**v, ask=ask.format(screen=np.ceil(x["screen"]), confirm=np.ceil(x["confirm_high"]), cap=CAP)))
 

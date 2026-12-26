@@ -103,8 +103,33 @@ def unspecific(name, base, effect, sd, rng, n=N):
     return (V.stage1_read((v[0] - v[1]) / 8, (w[0] - w[1]) / 8)[0] & ~specific(v, w, 8)).mean()
 
 
+CELLS, S, GAMES = P.CELLS, P.S, P.GAMES
+CONFIRM_K, CONFIRM_SAMPLES, POWER_AT, POWER_MIN = 2, 8, 0.20, 0.80            # advisor@49
+
+
+def confirm_power(trunks):
+    """The advisor's flag (@49): the projected chance that the confirm (40 games, k = 2, K = 8) reads partner-specific at a true
+    0.20, from the pilot's k = 2 states at best estimate: their variance in d_verdict - d_payoff, less its sampling noise, plus
+    that noise at K = 8. Flagged below 0.80, with fewer than two usable states, or if more than half of the states are
+    stuck (saturated), where a spread near 0 says nothing. Its operating characteristics: results/sim_f1_two_step.txt."""
+    states = [s for v in trunks.values() for s in v if s["k"] == CONFIRM_K]
+    stuck = sum(s["p"]["verdict", "hi"] == s["p"]["verdict", "lo"] and s["p"]["verdict", "hi"] in (0, 1) for s in states)
+    out = dict(states=len(states), stuck=stuck, power=None, flag=True)
+    if len(states) < 2:
+        return out
+    noise = np.mean([sum(s["p"][c] * (1 - s["p"][c]) / (s["n"][c] - 1) for c in CELLS) for s in states])
+    var = max(np.var([s["d_verdict"] - s["d_payoff"] for s in states], ddof=1) - noise, 0) + noise * S.K / CONFIRM_SAMPLES
+    t, df = S.stats.t, GAMES - 1
+    out["power"] = float(t.cdf(POWER_AT / np.sqrt(var / GAMES) - t.ppf(1 - S.ALPHA_STAGE1 / 2, df), df)) if var > 0 else 1.0
+    return dict(out, flag=out["power"] < POWER_MIN or 2 * stuck > len(states))
+
+
+# The page was rewritten for the pledge design and no longer has this flag; kept here so that this record still reproduces.
+P.confirm_power = confirm_power
+
+
 def flag(name, base, effect, sd, rng, n=400):
-    """The page's flag (f1_stage0_page.confirm_power) on simulated 10-game pilots: share flagged, and the confirm's real
+    """This design's page flag (confirm_power above) on simulated 10-game pilots: share flagged, and the confirm's real
     P(GO and partner-specific) at a true 0.20 with the same spread between games."""
     q = core(base, name)
     p, h = V.draw_states(rng, q, n, 10, sd)
